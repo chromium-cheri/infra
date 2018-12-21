@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f64c3a4_3bd18de1",
+        "filename": "go/src/infra/cmd/qscheduler/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-21T20:01:47Z",
+      "side": 1,
+      "message": "Add a leading slash so it only matches in the root dir?",
+      "revId": "2b81422d2ab687e9e59ba521e301a592e4805fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
