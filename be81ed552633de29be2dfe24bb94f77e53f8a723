@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb5526e7_9b444427",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 541,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-21T01:47:50Z",
+      "side": 1,
+      "message": "Nope, good catch",
+      "parentUuid": "e9a5e463_923ab41a",
+      "range": {
+        "startLine": 540,
+        "startChar": 4,
+        "endLine": 541,
+        "endChar": 0
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e9eae96_8caac8b9",
         "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7318ffb_61f7250a",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-21T01:47:50Z",
+      "side": 1,
+      "message": "actually I just removed the \u0027if effective_ids\u0027 part.\nThat\u0027s not an optional arg and I should not have treated it like it was.",
+      "parentUuid": "4e9eae96_8caac8b9",
+      "range": {
+        "startLine": 560,
+        "startChar": 6,
+        "endLine": 560,
+        "endChar": 54
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a547243f_04ec7e0e",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-21T01:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3c5590d9_c907bbc3",
+      "range": {
+        "startLine": 578,
+        "startChar": 21,
+        "endLine": 578,
+        "endChar": 50
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28b72814_d48e5a1b",
         "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
         "patchSetId": 7
@@ -91,6 +163,30 @@
       "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f11057a6_3f8ead9f",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 584,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-21T01:47:50Z",
+      "side": 1,
+      "message": "*check it is NOT equal to permissions...?\n\nCreated a non_restricted_choices list to compare this to.",
+      "parentUuid": "28b72814_d48e5a1b",
+      "range": {
+        "startLine": 584,
+        "startChar": 21,
+        "endLine": 584,
+        "endChar": 50
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "c7125566_d010227f",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-21T01:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "904c73ec_cee2a3c7",
+      "range": {
+        "startLine": 618,
+        "startChar": 27,
+        "endLine": 618,
+        "endChar": 48
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "229a0bad_74ed77e5",
         "filename": "appengine/monorail/tracker/tracker_views.py",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "834375ab_f84124bf",
+        "filename": "appengine/monorail/tracker/tracker_views.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-21T01:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "229a0bad_74ed77e5",
+      "range": {
+        "startLine": 525,
+        "startChar": 25,
+        "endLine": 525,
+        "endChar": 38
+      },
+      "revId": "be81ed552633de29be2dfe24bb94f77e53f8a723",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
