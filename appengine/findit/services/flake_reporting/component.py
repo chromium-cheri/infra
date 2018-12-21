@@ -3,9 +3,11 @@ import datetime
 from google.appengine.ext import ndb
 
 from libs import time_util
+from model.flake.detection.flake_occurrence import CQHiddenFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake_type import FLAKE_TYPE_DESCRIPTIONS
+from model.flake.flake_type import FlakeType
 from model.flake.reporting.report import ComponentFlakinessReport
 from model.flake.reporting.report import TestFlakinessReport
 from model.flake.reporting.report import TotalFlakinessReport
@@ -176,8 +178,8 @@ def _UpdateDuplicatedClsBetweenTypes(counters):
       UpdateTallyCLs(t_counters)
 
 
-def _AddDistinctCLsToCounters(counters, flake_info_dict, start, end,
-                              save_test_report):
+def _AddCLsFromFlakeOccurrenceToCounters(counters, flake_info_dict, start, end,
+                                         save_test_report):
   occurrences_query = FlakeOccurrence.query(
       projection=[FlakeOccurrence.flake_type, FlakeOccurrence.gerrit_cl_id
                  ]).filter(
@@ -208,6 +210,63 @@ def _AddDistinctCLsToCounters(counters, flake_info_dict, start, end,
       if save_test_report:
         counters[component][test]['_impacted_cls'][flake_type].add(cl)
 
+
+def _AddCLsFromHiddenFlakesToCounters(counters, flake_info_dict, start, end,
+                                      save_test_report):
+
+  # Ideally we should all occurrences within [start, end):
+  # 1. all occurrences occurred within time range [start, end),
+  # 2. later occurrence(s) occurred within time range [start, end), but earlier
+  # one(s) occurred before start.
+  # 3. earlier occurrence(s) occurred within time range [start, end), but later
+  # one(s) occurred after end.
+  # So the targeted occurrences should have
+  # last_occurrence_time_happened >= start OR
+  # first_occurrence_time_happened < end. But this cannot be implemented by
+  # one query because 'Inequality filters are limited to at most one property',
+  # Reference: https://cloud.google.com/appengine/docs/standard/go/datastore/query-restrictions # pylint: disable=line-too-long
+
+  # This query can cover the first 2 cases.
+  occurrences_query = CQHiddenFlakeOccurrence.query().filter(
+      ndb.AND(CQHiddenFlakeOccurrence.last_occurrence_time_happened >= start,
+              CQHiddenFlakeOccurrence.last_occurrence_time_happened < end))
+
+  # # This query can cover the last 2 cases.
+  # occurrences_query_2 = CQHiddenFlakeOccurrence.query().filter(
+  #     ndb.AND(CQHiddenFlakeOccurrence.first_occurrence_time_happened >= start,
+  #             CQHiddenFlakeOccurrence.first_occurrence_time_happened < end))
+
+  cursor = None
+  more = True
+  while more:
+    occurrences, cursor, more = occurrences_query.fetch_page(
+        500, start_cursor=cursor)
+
+    for occurrence in occurrences:
+      flake_key = occurrence.key.parent()
+      component = flake_info_dict.get(flake_key, {}).get('component')
+      test = flake_info_dict.get(flake_key, {}).get('test')
+
+      # Broken data, bails out on this occurrence.
+      if not component or not counters.get(component):
+        continue
+      if save_test_report and (not test or not counters[component].get(test)):
+        continue
+
+      flake_type = FlakeType.CQ_HIDDEN_FLAKE
+      cls = occurrence.GetGerritCLIds(start_time=start, end_time=end)
+      counters['_impacted_cls'][flake_type].update(cls)
+      counters[component]['_impacted_cls'][flake_type].update(cls)
+      if save_test_report:
+        counters[component][test]['_impacted_cls'][flake_type].update(cls)
+
+
+def _AddDistinctCLsToCounters(counters, flake_info_dict, start, end,
+                              save_test_report):
+  _AddCLsFromFlakeOccurrenceToCounters(counters, flake_info_dict, start, end,
+                                       save_test_report)
+  _AddCLsFromHiddenFlakesToCounters(counters, flake_info_dict, start, end,
+                                    save_test_report)
   _UpdateDuplicatedClsBetweenTypes(counters)
 
 
@@ -237,4 +296,3 @@ def SaveReportToDatastore(counters,
                                           week_number, day))
 
   ndb.put_multi(entities)
-

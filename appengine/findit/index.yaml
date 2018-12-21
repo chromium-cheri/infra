@@ -373,7 +373,13 @@ indexes:
   - name: commit_timestamp
     direction: desc
 
-# For Flake report
+# For generating flake report
+- kind: CQHiddenFlakeOccurrence
+  properties:
+  - name: last_occurrence_time_happened
+  - name: first_occurrence_time_happened
+
+# For displaying flake report
 - kind: ComponentFlakinessReport
   properties:
   - name: tags
