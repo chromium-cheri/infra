@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04d93af2_2d8d915b",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/repeated_flag.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2018-12-21T01:11:13Z",
+      "side": 1,
+      "message": "Why is this exported, is this meant to be used as a library?",
+      "revId": "fd233d5de0ac9e60c7660f4bb53e060f1c03876c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
