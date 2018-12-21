@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "10d325db_55f9fc2a",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2018-12-21T20:56:53Z",
+      "side": 1,
+      "message": "This is not currently accurate, in (with patch), we retry tests up to N times [the exact number varies, sometimes this is 0]. On any success, the the recipe will consider the test to be \"passing\". \n\nThis doesn\u0027t apply to layout tests, and GPU integration tests, which have custom logic that map from test output [pass, fail, time out, etc.] to expected output [e.g. PASS, FAILURE].\n\nIn \u0027retry with patch\u0027, we currently retry tests 10 times, and require that all tests pass in order to consider the test a success. I\u0027m trying to change this behavior: https://chromium-review.googlesource.com/c/chromium/tools/build/+/1351696",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3be0f0a6_45ad5640",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -13,6 +36,30 @@
       "writtenOn": "2018-12-21T20:48:42Z",
       "side": 1,
       "message": "+erikchen please confirm this is what the change made to the recipes.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1771ab2_b3745a18",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2018-12-21T20:56:53Z",
+      "side": 1,
+      "message": "I don\u0027t understand this statement.\n\nIn (without patch), the chromium_tests recipe reruns the failing test 10 times. If any of the runs is a failure, then the chromium_tests recipe considers the test to have PASSED.",
+      "parentUuid": "3be0f0a6_45ad5640",
       "range": {
         "startLine": 16,
         "startChar": 2,
@@ -48,6 +95,29 @@
     },
     {
       "key": {
+        "uuid": "db19336b_0c64bc9b",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2018-12-21T20:56:53Z",
+      "side": 1,
+      "message": "\"a test is failed if there is no successful run even in\"\nThis is true for \u0027with pathc\u0027, not \u0027retry with patch\u0027. See above comment.",
+      "range": {
+        "startLine": 254,
+        "startChar": 26,
+        "endLine": 254,
+        "endChar": 33
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c99f2678_717c7257",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -59,6 +129,30 @@
       "writtenOn": "2018-12-21T20:48:42Z",
       "side": 1,
       "message": "+erikchen same here",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 76
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd1998a4_6986647e",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2018-12-21T20:56:53Z",
+      "side": 1,
+      "message": "As long as there is a single failure in \u0027without patch\u0027, the test is no longer considered a failing test, since it\u0027s also flaky/broken on tip of tree.",
+      "parentUuid": "c99f2678_717c7257",
       "range": {
         "startLine": 252,
         "startChar": 2,
