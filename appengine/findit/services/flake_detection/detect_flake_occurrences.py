@@ -4,6 +4,7 @@
 
 import ast
 import collections
+from datetime import timedelta
 import json
 import logging
 import os
@@ -36,7 +37,11 @@ _MAP_FLAKY_TESTS_QUERY_PATH = {
     FlakeType.RETRY_WITH_PATCH:
         os.path.realpath(
             os.path.join(__file__, os.path.pardir,
-                         'flaky_tests.retry_with_patch.sql'))
+                         'flaky_tests.retry_with_patch.sql')),
+    FlakeType.CQ_HIDDEN_FLAKE:
+        os.path.realpath(
+            os.path.join(__file__, os.path.pardir,
+                         'flaky_tests.hidden_flakes.sql'))
 }
 
 # Url to the file with the mapping from the directories to crbug components.
@@ -62,6 +67,12 @@ SUPPORTED_TAGS = (
     'parent_component',
     'source',
 )
+
+# Runs query for cq hidden flakes every 2 hours.
+_CQ_HIDDEN_FLAKE_QUERY_HOUR_INTERVAL = 2
+
+# Some overlap time between queries to cover some data loss.
+_CQ_HIDDEN_FLAKE_MINUTES_OVERLAP = 20
 
 
 def _CreateFlakeFromRow(row):
@@ -385,16 +396,68 @@ def _UpdateFlakeMetadata(all_occurrences):
       flake.put()
 
 
+def _GetCQHiddenFlakeQueryStartTime():
+  """Gets the latest happen time of cq hidden flakes.
+
+  Uses this time to decide if we should run the query for cq hidden flakes.
+  And also uses this time to decides the start time of the query.
+
+  Returns:
+    (str): String representation of a datetime in the format
+      %Y-%m-%d %H:%M:%S UTC.
+  """
+  latest_occurrences = FlakeOccurrence.query().order(
+      -FlakeOccurrence.time_happened).fetch(1)
+
+  latest_hidden_flake_time = (
+      latest_occurrences[0].last_occurrence_time_happened
+      if latest_occurrences else time_util.GetUTCNow())
+
+  return time_util.FormatDatetime(latest_hidden_flake_time - timedelta(
+      minutes=_CQ_HIDDEN_FLAKE_MINUTES_OVERLAP))
+
+
+def _ShouldRunCQHiddenFlakeQuery():
+  """Uses the latest time_detected to decide whether should run the query."""
+  last_detected_occurrences = FlakeOccurrence.query(
+      FlakeOccurrence.flake_type == FlakeType.CQ_HIDDEN_FLAKE).order(
+          -FlakeOccurrence.time_detected).fetch(1)
+
+  if not last_detected_occurrences:
+    # Should only happen before the first time query.
+    return True
+
+  latest_detected_time = last_detected_occurrences[0].time_detected
+
+  if latest_detected_time <= time_util.GetUTCNow() - timedelta(
+      hours=_CQ_HIDDEN_FLAKE_QUERY_HOUR_INTERVAL):
+    return True
+  return False
+
+
 def QueryAndStoreFlakes(flake_type_enum):
   """Runs the query to fetch flake occurrences and store them."""
+  if (flake_type_enum == FlakeType.CQ_HIDDEN_FLAKE and
+      not _ShouldRunCQHiddenFlakeQuery()):
+    # Only runs this query every 2 hours.
+    return
+
   path = _MAP_FLAKY_TESTS_QUERY_PATH[flake_type_enum]
   flake_type_desc = flake_type.FLAKE_TYPE_DESCRIPTIONS.get(
       flake_type_enum, 'N/A')
   with open(path) as f:
     query = f.read()
 
-  success, rows = bigquery_helper.ExecuteQuery(
-      appengine_util.GetApplicationId(), query)
+  if flake_type_enum == FlakeType.CQ_HIDDEN_FLAKE:
+    start_time_string = _GetCQHiddenFlakeQueryStartTime()
+    success, rows = bigquery_helper.ExecuteQuery(
+        appengine_util.GetApplicationId(),
+        query,
+        parameters=[('hidden_flake_start_time', 'TIMESTAMP',
+                     start_time_string)])
+  else:
+    success, rows = bigquery_helper.ExecuteQuery(
+        appengine_util.GetApplicationId(), query)
 
   if not success:
     logging.error('Failed executing the query to detect %s flakes.',
