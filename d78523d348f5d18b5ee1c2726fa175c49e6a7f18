@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "1e015d6f_0764aaf7",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-21T20:51:05Z",
+      "side": 1,
+      "message": "+kbr can you please confirm this is the full list of test types for GPU tests?",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c99f2678_717c7257",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
