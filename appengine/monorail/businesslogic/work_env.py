@@ -892,6 +892,20 @@ class WorkEnv(object):
       logging.info('related_iids is %r', related_iids)
       return self.services.issue.LookupIssueRefs(self.mc.cnxn, related_iids)
 
+  def BulkUpdateIssueApprovals(self, issue_ids, approval_id, approval_delta,
+                               comment_content, send_email=True):
+    """Update all given issues' specified approval."""
+    issue_ids = []
+    for issue_id in issue_ids:
+      try:
+        UpdateIssueApproval(
+            issue_id, approval_id, approval_delta, comment_content, False,
+            send_email=send_email)
+        issue_ids.append(issue_id)
+      except permissions.PermissionException as e:
+        logging.info('Skipping issue %s, update not allowed: %s', issue_id, e)
+    return issue_ids
+
   def UpdateIssueApproval(self, issue_id, approval_id, approval_delta,
                           comment_content, is_description, attachments=None,
                           send_email=True):
