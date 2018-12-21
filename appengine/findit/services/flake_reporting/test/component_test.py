@@ -5,6 +5,7 @@ import datetime
 import mock
 
 from libs import time_util
+from model.flake.detection.flake_occurrence import CQHiddenFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake import FlakeCountsByType
@@ -66,19 +67,38 @@ def _CreateFlake(flake_data, with_component=True):
         '2018-W%d-4' % occurrence_data[2], '%Y-W%W-%w')
     hour = occurrence_data[3]
     time_happened += datetime.timedelta(hours=hour)
-    occurrence = FlakeOccurrence.Create(
-        flake_type=occurrence_data[0],
-        build_id=123 + hour,
-        step_ui_name='step',
-        test_name=flake.normalized_test_name,
-        luci_project='chromium',
-        luci_bucket='try',
-        luci_builder='builder',
-        legacy_master_name='master',
-        legacy_build_number=42,
-        time_happened=time_happened,
-        gerrit_cl_id=occurrence_data[1],
-        parent_flake_key=flake.key)
+
+    if occurrence_data[0] == FlakeType.CQ_HIDDEN_FLAKE:
+      occurrence = CQHiddenFlakeOccurrence.Create(
+          flake_type=occurrence_data[0],
+          build_id=123 + hour,
+          step_ui_name='step',
+          test_name=flake.normalized_test_name,
+          luci_project='chromium',
+          luci_bucket='try',
+          luci_builder='builder',
+          legacy_master_name='master',
+          legacy_build_number=42,
+          time_happened=time_happened,
+          gerrit_cl_id=occurrence_data[1][0],
+          parent_flake_key=flake.key)
+      for i in xrange(1, len(occurrence_data[1])):
+        occurrence.AddOccurrence(time_happened + datetime.timedelta(hours=i),
+                                 occurrence_data[1][i])
+    else:
+      occurrence = FlakeOccurrence.Create(
+          flake_type=occurrence_data[0],
+          build_id=123 + hour,
+          step_ui_name='step',
+          test_name=flake.normalized_test_name,
+          luci_project='chromium',
+          luci_bucket='try',
+          luci_builder='builder',
+          legacy_master_name='master',
+          legacy_build_number=42,
+          time_happened=time_happened,
+          gerrit_cl_id=occurrence_data[1],
+          parent_flake_key=flake.key)
     occurrence.put()
 
 
@@ -114,10 +134,13 @@ class ReportTest(wf_testcase.WaterfallTestCase):
             'last_occurred_time':
                 '2018-W35-4',
             'counts': {
-                FlakeType.CQ_FALSE_REJECTION: (2, 2)
+                FlakeType.CQ_FALSE_REJECTION: (2, 2),
+                FlakeType.CQ_HIDDEN_FLAKE: (4, 3)
             },
             'occurrences': [(FlakeType.CQ_FALSE_REJECTION, 1002, 35, 1),
-                            (FlakeType.CQ_FALSE_REJECTION, 1003, 35, 2)]
+                            (FlakeType.CQ_FALSE_REJECTION, 1003, 35, 2),
+                            (FlakeType.CQ_HIDDEN_FLAKE, [1002, 1003, 1004], 35,
+                             2)]
         },
         {
             'test': 'testC',
@@ -140,8 +163,7 @@ class ReportTest(wf_testcase.WaterfallTestCase):
                 '2018-W35-4',
             'counts': {
                 FlakeType.CQ_FALSE_REJECTION: (1, 1),
-                FlakeType.RETRY_WITH_PATCH: (1, 0),
-                FlakeType.CQ_HIDDEN_FLAKE: (0, 0)
+                FlakeType.RETRY_WITH_PATCH: (1, 0)
             },
             'occurrences': [(FlakeType.CQ_FALSE_REJECTION, 1002, 35, 1),
                             (FlakeType.RETRY_WITH_PATCH, 1002, 35, 2)]
@@ -198,7 +220,7 @@ class ReportTest(wf_testcase.WaterfallTestCase):
     expected_report_counts = {
         FlakeType.CQ_FALSE_REJECTION: (7, 3),
         FlakeType.RETRY_WITH_PATCH: (1, 0),
-        FlakeType.CQ_HIDDEN_FLAKE: (0, 0)
+        FlakeType.CQ_HIDDEN_FLAKE: (4, 1)
     }
 
     for occurrence_count in report.occurrence_counts:
@@ -216,7 +238,7 @@ class ReportTest(wf_testcase.WaterfallTestCase):
     expected_A_counts = {
         FlakeType.CQ_FALSE_REJECTION: (5, 3),
         FlakeType.RETRY_WITH_PATCH: (1, 0),
-        FlakeType.CQ_HIDDEN_FLAKE: (0, 0)
+        FlakeType.CQ_HIDDEN_FLAKE: (4, 1)
     }
 
     for occurrence_count in component_report_A.occurrence_counts:
@@ -254,7 +276,7 @@ class ReportTest(wf_testcase.WaterfallTestCase):
     expected_A_B_counts = {
         FlakeType.CQ_FALSE_REJECTION: (2, 2),
         FlakeType.RETRY_WITH_PATCH: (0, 0),
-        FlakeType.CQ_HIDDEN_FLAKE: (0, 0)
+        FlakeType.CQ_HIDDEN_FLAKE: (4, 1)
     }
 
     for occurrence_count in component_test_report_A_B.occurrence_counts:
@@ -278,7 +300,7 @@ class ReportTest(wf_testcase.WaterfallTestCase):
     expected_report_counts = {
         FlakeType.CQ_FALSE_REJECTION: (7, 3),
         FlakeType.RETRY_WITH_PATCH: (1, 0),
-        FlakeType.CQ_HIDDEN_FLAKE: (0, 0)
+        FlakeType.CQ_HIDDEN_FLAKE: (4, 1)
     }
 
     for occurrence_count in report.occurrence_counts:
@@ -296,7 +318,7 @@ class ReportTest(wf_testcase.WaterfallTestCase):
     expected_A_counts = {
         FlakeType.CQ_FALSE_REJECTION: (5, 3),
         FlakeType.RETRY_WITH_PATCH: (1, 0),
-        FlakeType.CQ_HIDDEN_FLAKE: (0, 0)
+        FlakeType.CQ_HIDDEN_FLAKE: (4, 1)
     }
 
     for occurrence_count in component_report_A.occurrence_counts:
