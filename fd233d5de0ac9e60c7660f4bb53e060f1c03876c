@@ -16,6 +16,24 @@
       "revId": "fd233d5de0ac9e60c7660f4bb53e060f1c03876c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d5646e_44707e90",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/repeated_flag.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-21T20:27:14Z",
+      "side": 1,
+      "message": "One day, perhaps.\n\nNote that this is part of an internal package anyway, so it\u0027s not exported beyond qscheduler command pacakge.",
+      "parentUuid": "04d93af2_2d8d915b",
+      "revId": "fd233d5de0ac9e60c7660f4bb53e060f1c03876c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
