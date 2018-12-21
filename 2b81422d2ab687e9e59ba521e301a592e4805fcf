@@ -16,6 +16,24 @@
       "revId": "2b81422d2ab687e9e59ba521e301a592e4805fcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1eeea1f4_75c5113c",
+        "filename": "go/src/infra/cmd/qscheduler/.gitignore",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2018-12-21T20:09:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f64c3a4_3bd18de1",
+      "revId": "2b81422d2ab687e9e59ba521e301a592e4805fcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
