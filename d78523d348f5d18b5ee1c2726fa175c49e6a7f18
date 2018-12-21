@@ -119,6 +119,29 @@
     },
     {
       "key": {
+        "uuid": "42972d8f_84f65de2",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-21T23:12:51Z",
+      "side": 1,
+      "message": "This comment is not valid anymore.",
+      "range": {
+        "startLine": 239,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 79
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db19336b_0c64bc9b",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -182,6 +205,29 @@
         "startChar": 2,
         "endLine": 256,
         "endChar": 76
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af1a06f0_e77e1927",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2018-12-21T23:12:51Z",
+      "side": 1,
+      "message": "Based on Erik\u0027s comments, this should be moved to below.\n\nBut I\u0027m pretty concerned about how to make the transition smoothly if https://chromium-review.googlesource.com/c/chromium/tools/build/+/1351696 lands.",
+      "range": {
+        "startLine": 342,
+        "startChar": 56,
+        "endLine": 342,
+        "endChar": 78
       },
       "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
