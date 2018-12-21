@@ -94,6 +94,30 @@
       "revId": "244d881cba210f808def7f3eee59a251ab479ac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200db7dd_9a060d16",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-21T04:59:18Z",
+      "side": 1,
+      "message": "For now, yes, the \u0027luci_project\u0027. But later, we should migrate to use gerrit project or gitiles project instead.\nFor some reason, angle/angle and chromium/src have the same Luci project \u0027chromium\u0027. And that once messed up our data when we first ran flake detection in production.",
+      "parentUuid": "01aa2b50_3847a354",
+      "range": {
+        "startLine": 377,
+        "startChar": 8,
+        "endLine": 377,
+        "endChar": 31
+      },
+      "revId": "244d881cba210f808def7f3eee59a251ab479ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
