@@ -54,6 +54,15 @@ def RunSteps(api):
     api.step('sheriff-o-matic generate js coverage report',
         ['npx', 'nyc', 'report'])
 
+  cwd = api.path['checkout'].join('appengine', 'findit')
+  with api.context(env=env, cwd=cwd):
+    api.step('findit npm install', ['npm', 'install'])
+    api.step('findit bower install', ['npx', 'bower', 'install'])
+    api.step('findit run-wct', ['npx', 'run-wct', '--base', 'ui/',
+        '--dep', 'third_party'])
+    api.step('findit generate js coverage report', ['npx', 'nyc', 'report'])
+
+
 def GenTests(api):
   yield api.test('basic')
   yield api.test('not-linux') + api.platform('win', 32)
