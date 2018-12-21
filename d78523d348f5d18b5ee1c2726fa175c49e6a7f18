@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3be0f0a6_45ad5640",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-21T20:48:42Z",
+      "side": 1,
+      "message": "+erikchen please confirm this is what the change made to the recipes.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c99f2678_717c7257",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-21T20:48:42Z",
+      "side": 1,
+      "message": "+erikchen same here",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 76
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1740580_9ad95709",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-21T20:48:42Z",
+      "side": 1,
+      "message": "+jburodick please confirm this.",
+      "range": {
+        "startLine": 385,
+        "startChar": 4,
+        "endLine": 387,
+        "endChar": 128
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
