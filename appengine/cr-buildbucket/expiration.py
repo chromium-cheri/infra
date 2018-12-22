@@ -103,9 +103,10 @@ def expire_builds():
     if updated:  # pragma: no branch
       events.on_build_completed(build)
 
-  too_long_ago = utils.utcnow() - model.BUILD_TIMEOUT
+  # Utilize time-based build keys.
+  max_id, _ = model.build_id_range(None, utils.utcnow() - model.BUILD_TIMEOUT)
   q = model.Build.query(
-      model.Build.create_time < too_long_ago,
+      model.Build.key > ndb.Key(model.Build, max_id),
       # Cannot use >1 inequality fitlers per query.
       model.Build.status.IN([
           model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED
