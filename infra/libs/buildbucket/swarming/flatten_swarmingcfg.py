@@ -13,6 +13,7 @@ verbosity:
 This code exercises those features and produces a flattened config proto.
 """
 
+import collections
 import copy
 import json
 
@@ -35,11 +36,8 @@ def read_properties(recipe):
 
 
 def parse_dimensions(strings):
-  """Parses dimension strings to a dict {key: (value, expiration_sec)}.
-
-  Repeated dimension keys are not supported.
-  """
-  out = {}
+  """Parses dimension strings to a dict {key: {(value, expiration_sec)}."""
+  out = collections.defaultdict(set)
   for s in strings:
     key, value = s.split(':', 1)
     expiration_secs = 0
@@ -49,7 +47,7 @@ def parse_dimensions(strings):
       pass
     else:
       key, value = value.split(':', 1)
-    out[key] = (value, expiration_secs)
+    out[key].add((value, expiration_secs))
   return out
 
 
@@ -59,20 +57,18 @@ def format_dimensions(dictionary):
   Opposite of parse_dimensions.
   """
   out = []
-  for key, (value, expiration_secs) in dictionary.iteritems():
-    if expiration_secs:
-      out.append('%d:%s:%s' % (expiration_secs, key, value))
-    else:
-      out.append('%s:%s' % (key, value))
+  for key, entries in dictionary.iteritems():
+    for value, expiration_secs in entries:
+      if expiration_secs:
+        out.append('%d:%s:%s' % (expiration_secs, key, value))
+      else:
+        out.append('%s:%s' % (key, value))
   out.sort()
   return out
 
 
 def merge_builder(b1, b2):
-  """Merges Builder message b2 into b1. Expects messages to be valid.
-
-  Repeated dimension keys are not supported.
-  """
+  """Merges Builder message b2 into b1. Expects messages to be valid."""
   assert not b2.mixins, 'do not merge unflattened builders'
 
   dims = parse_dimensions(b1.dimensions)

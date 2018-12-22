@@ -83,7 +83,8 @@ class ProjectCfgTest(unittest.TestCase):
             }
           }
         }
-      ''', '''
+      ''',
+      '''
         name: "builder"
         swarming_tags: "buildertag:yes"
         swarming_tags: "commontag:yes"
@@ -110,7 +111,7 @@ class ProjectCfgTest(unittest.TestCase):
           name: "git_chromium"
           path: "git_cache"
         }
-      '''
+      ''',
     )
 
     # Diamond merge.
@@ -298,6 +299,33 @@ class ProjectCfgTest(unittest.TestCase):
       ''', '''
           name: "ng-1000"
           dimensions: "pool:mixed"
+          auto_builder_dimension: YES
+      '''
+    )
+
+    # repeated dimension keys
+    test(
+        '''
+          builder_mixins {
+            name: "mixme"
+            dimensions: "cores:8"
+          }
+          buckets {
+            name: "bucket"
+            swarming {
+              builders {
+                name: "ng-1000"
+                mixins: "mixme"
+
+                dimensions: "60:cores:64"
+                dimensions: "cores:16"
+              }
+            }
+          }
+      ''', '''
+          name: "ng-1000"
+          dimensions: "60:cores:64"
+          dimensions: "cores:16"
           auto_builder_dimension: YES
       '''
     )
