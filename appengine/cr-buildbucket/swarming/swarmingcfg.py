@@ -45,7 +45,6 @@ def read_dimensions(builder_cfg):  # pragma: no cover
 
   This different from flatten_swarmingcfg.parse_dimensions in that this:
   * Factors in the auto_builder_dimensions field.
-  * Removes empty value fields.
 
   Returns:
     dimensions is returned as dict {key: (value, expiration_secs)}.
@@ -53,10 +52,8 @@ def read_dimensions(builder_cfg):  # pragma: no cover
   dimensions = flatten_swarmingcfg.parse_dimensions(builder_cfg.dimensions)
   if (builder_cfg.auto_builder_dimension == project_config_pb2.YES and
       u'builder' not in dimensions):
-    dimensions[u'builder'] = (builder_cfg.name, 0)
-
-  # Remove empty values.
-  return {k: (v, exp) for k, (v, exp) in dimensions.iteritems() if v}
+    dimensions[u'builder'] = {(builder_cfg.name, 0)}
+  return dimensions
 
 
 def _validate_tag(tag, ctx):
@@ -71,7 +68,7 @@ def _validate_tag(tag, ctx):
     )
 
 
-def _validate_dimension_key(key, known_keys, ctx):
+def _validate_dimension_key(key, ctx):
   if not key:
     ctx.error('no key')
     return
@@ -80,14 +77,10 @@ def _validate_dimension_key(key, known_keys, ctx):
         'key "%s" does not match pattern "%s"', key, _DIMENSION_KEY_RGX.pattern
     )
     return
-  if key in known_keys:
-    ctx.error('duplicate key %s', key)
-    return
-  known_keys.add(key)
 
 
 def _validate_dimensions(field_name, dimensions, ctx):
-  known_keys = set()
+  tombstones = set()
   expirations = set()
   for i, dim in enumerate(dimensions):
     with ctx.prefix('%s #%d: ', field_name, i + 1):
@@ -103,7 +96,7 @@ def _validate_dimensions(field_name, dimensions, ctx):
         pass
       else:
         parts = value.split(':', 1)
-        if len(parts) != 2:
+        if len(parts) != 2 or not parts[1]:
           ctx.error('has expiration_secs but missing value')
           continue
         key, value = parts
@@ -114,7 +107,13 @@ def _validate_dimensions(field_name, dimensions, ctx):
         ctx.error('expiration_secs must be a multiple of 60 seconds')
         continue
       expirations.add(expiration_secs)
-      _validate_dimension_key(key, known_keys, ctx)
+      _validate_dimension_key(key, ctx)
+
+      if key in tombstones:
+        ctx.error('"%s:" and "%s" are mutually exclusive', key, dim)
+      elif not value:
+        tombstones.add(key)
+
   if len(expirations) >= 6:
     ctx.error('at most 6 different expiration_secs values can be used')
 

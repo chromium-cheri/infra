@@ -302,6 +302,33 @@ class ProjectCfgTest(unittest.TestCase):
       '''
     )
 
+    # repeated dimension keys
+    test(
+        '''
+          builder_mixins {
+            name: "mixme"
+            dimensions: "cores:8"
+          }
+          buckets {
+            name: "bucket"
+            swarming {
+              builders {
+                name: "ng-1000"
+                mixins: "mixme"
+
+                dimensions: "60:cores:64"
+                dimensions: "cores:16"
+              }
+            }
+          }
+      ''', '''
+          name: "ng-1000"
+          dimensions: "60:cores:64"
+          dimensions: "cores:16"
+          auto_builder_dimension: YES
+      '''
+    )
+
   def test_merge_toggle(self):
     unset = project_config_pb2.Builder()
     yes = project_config_pb2.Builder(experimental=project_config_pb2.YES)
