@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d79fd9c2_f62d662e",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-22T19:31:26Z",
+      "side": 1,
+      "message": "done. these two pieces of code used to live in tow different places",
+      "parentUuid": "2910f29a_317c3184",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2dc0e52_3e3e5d16",
         "filename": "appengine/cr-buildbucket/expiration.py",
         "patchSetId": 5
@@ -68,6 +92,30 @@
       "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fc39b12_55dd72f7",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-22T19:31:26Z",
+      "side": 1,
+      "message": "no. bb codebase generally avoids making shared async functions as sync to avoid this stuff. on_expired_build_reset just increments a metric in memory",
+      "parentUuid": "a2dc0e52_3e3e5d16",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "fa6d3495_0c97b8f6",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-22T19:31:26Z",
+      "side": 1,
+      "message": "done, ditto",
+      "parentUuid": "471c93d1_7db38d0e",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 63
+      },
+      "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03decd1f_e05926af",
         "filename": "appengine/cr-buildbucket/expiration.py",
         "patchSetId": 5
@@ -115,6 +187,30 @@
       "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef370cab_c1b98fc9",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-22T19:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03decd1f_e05926af",
+      "range": {
+        "startLine": 109,
+        "startChar": 33,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
