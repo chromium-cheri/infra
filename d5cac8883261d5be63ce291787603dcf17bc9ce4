@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82464755_56142538",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-22T01:51:01Z",
+      "side": 1,
+      "message": "this seems a bit too soon...",
+      "range": {
+        "startLine": 15,
+        "startChar": 45,
+        "endLine": 15,
+        "endChar": 49
+      },
+      "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2910f29a_317c3184",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-22T01:51:01Z",
+      "side": 1,
+      "message": "it would be more consistent to use \"not build.is_leased\", as used in Query below",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 55
+      },
+      "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2dc0e52_3e3e5d16",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-22T01:51:01Z",
+      "side": 1,
+      "message": "is this thing async inside? If so, it should be yielded. If not, it\u0027s mixing of async and sync code :(",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "471c93d1_7db38d0e",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-22T01:51:01Z",
+      "side": 1,
+      "message": "it would be more consistent to use \"build.status not in (model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED)\"",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 63
+      },
+      "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03decd1f_e05926af",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-22T01:51:01Z",
+      "side": 1,
+      "message": "\u003e \"fitlers\" is a possible misspelling of \"filters\".\n\nPlease Fix",
+      "parentUuid": "9dfd20a4_af295686",
+      "range": {
+        "startLine": 109,
+        "startChar": 33,
+        "endLine": 109,
+        "endChar": 40
+      },
+      "revId": "d5cac8883261d5be63ce291787603dcf17bc9ce4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
