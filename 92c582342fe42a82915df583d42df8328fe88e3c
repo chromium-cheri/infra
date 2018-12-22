@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab170c6d_5d65b695",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-22T02:24:05Z",
+      "side": 1,
+      "message": "What are the symptoms of accessing such deleted builds from Milo? Have everyone agreed that 18m is long enough? And deleting Build entities without also deleting logdog logs is mostly useless from the privacy point of view, IMHO. I feel this feature is rushed.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "92c582342fe42a82915df583d42df8328fe88e3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a35bd23_4f5fc3b7",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2018-12-22T02:24:05Z",
+      "side": 1,
+      "message": "living",
+      "range": {
+        "startLine": 330,
+        "startChar": 45,
+        "endLine": 330,
+        "endChar": 56
+      },
+      "revId": "92c582342fe42a82915df583d42df8328fe88e3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
