@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0a4fa2e1_5441a943",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2018-12-22T02:52:05Z",
+      "side": 1,
+      "message": "\u003e What are the symptoms of accessing such deleted builds from Milo? \n\nThe build would appear as not found.\n\n\u003e Have everyone agreed that 18m is long enough? \n\nnot sure it is up to \"everyone\". Dirk wrote:\n\n\u003e Yes, we should scope this and see if we can get it done relatively soon (P1, possibly P2 if that means it\u0027ll still get done relatively soon).\n\u003e Anything related to GDPR -- or data retention more generally -- needs to actually get done, it can\u0027t be \"do it whenever\".\n\u003e I need to send out a more general note along these lines once we have a bit better sense of which systems will be affected.\n\n+Dirk\n\n\u003e And deleting Build entities without also deleting logdog logs is mostly useless from the privacy point of view, IMHO. I feel this feature is rushed.\n\nthis CL does its part.\nhttps://docs.google.com/spreadsheets/d/1fgBy_ZwyaC4MbmCXP_NNpvRa9RsAPQJ6V1wFDtd4bz8/edit#gid\u003d0\nsays logdog logs should also be deleted after 18mo",
+      "parentUuid": "ab170c6d_5d65b695",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 24
+      },
+      "revId": "92c582342fe42a82915df583d42df8328fe88e3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2a35bd23_4f5fc3b7",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 5
