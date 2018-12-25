@@ -7,6 +7,7 @@ package gerrit
 import (
 	"fmt"
 	"sort"
+	"strings"
 	"time"
 
 	"github.com/golang/protobuf/proto"
@@ -188,9 +189,13 @@ func pollProject(c context.Context, triciumProject string, repo *tricium.RepoDet
 	s := 0
 	for {
 		chgs, more, err := gerrit.QueryChanges(c, p.Instance, p.Project, p.LastPoll, s)
+
 		if err != nil {
 			return errors.Annotate(err, "failed to query for change").Err()
 		}
+
+		chgs = filterChangesWithFlags(chgs)
+
 		s += len(chgs)
 		changes = append(changes, chgs...)
 		// Check if we need to query for more changes, that is, if the
@@ -269,6 +274,18 @@ func pollProject(c context.Context, triciumProject string, repo *tricium.RepoDet
 	// Running after the transaction because each seen change will result in one
 	// enqueued task and there is a limit on the number of action in a transaction.
 	return enqueueAnalyzeRequests(c, triciumProject, repo, diff)
+}
+
+// filterChangesWithFlags filters out the changes where the current revision's footer contains the flag.
+func filterChangesWithFlags(chgs []gr.ChangeInfo) []gr.ChangeInfo {
+	var filteredChgs []gr.ChangeInfo
+	for _, chg := range chgs {
+		flags := extractFooterFlags(chg.Revisions[chg.CurrentRevision].MessageWithFooter)
+		if flags["NOTRICIUM"] == "true" {
+			filteredChgs = append(filteredChgs, chg)
+		}
+	}
+	return filteredChgs
 }
 
 // extractUpdates extracts change updates, which determines what to analyze.
@@ -481,6 +498,27 @@ func filterByWhitelist(c context.Context, whitelistedGroups []string, changes []
 		}
 	}
 	return whitelistedChanges
+}
+
+// extractFooterFlags extracts the flag:value and FLAG=VALUE footers from the CL description
+// returns as a map of flag to its value in footer.
+func extractFooterFlags(messageWithFooter string) map[string]string {
+	flags := make(map[string]string)
+	lines := strings.Split(messageWithFooter, "\n")
+
+	// Going in reverse to stop as soon as a non flag line is reached
+	for i := len(lines) - 1; i >= 0; i-- {
+		line := lines[i]
+		if splitPoint := strings.IndexAny(line, ":="); splitPoint != -1 {
+			flagName := strings.TrimSpace(line[:splitPoint])
+			value := strings.TrimSpace(line[splitPoint+1:])
+			flags[flagName] = value
+		} else {
+			break
+		}
+	}
+
+	return flags
 }
 
 // gerritProjectID constructs the ID used to store information about

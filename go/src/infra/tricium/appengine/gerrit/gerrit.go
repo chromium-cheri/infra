@@ -280,6 +280,8 @@ func composeChangesQueryURL(host, project string, lastTimestamp time.Time, offse
 	// Including the account emails is necessary to be able to filter based
 	// on the whitelisted_groups field of the project config.
 	v.Add("o", "DETAILED_ACCOUNTS")
+	// Include the footers for the messages.
+	v.Add("o", "COMMIT_FOOTERS")
 	v.Add("q", fmt.Sprintf("project:%s after:\"%s\"", project, ts))
 	return fmt.Sprintf("https://%s/a/changes/?%s", host, v.Encode())
 }
