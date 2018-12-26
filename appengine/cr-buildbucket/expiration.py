@@ -7,9 +7,11 @@
 This includes:
 - expiration of leases
 - expiration of builds after a hard timeout
+- deletion of very old builds
 """
 
 import datetime
+import logging
 
 from google.appengine.ext import ndb
 
@@ -36,7 +38,7 @@ def expire_build_leases():
   def txn_async(build_key):
     now = utils.utcnow()
     build = yield build_key.get_async()
-    if not build or not build.is_leased:  # pragma: no cover
+    if not build or build.lease_expiration_date is None:  # pragma: no cover
       raise ndb.Return(False, build)
 
     is_expired = build.lease_expiration_date <= now
@@ -79,13 +81,11 @@ class CronExpireBuilds(webapp2.RequestHandler):  # pragma: no cover
 def expire_builds():
   """Finds old incomplete builds and marks them as TIMEOUT."""
 
-  expected_statuses = (model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED)
-
   @ndb.transactional_tasklet
   def txn_async(build_key):
     now = utils.utcnow()
     build = yield build_key.get_async()
-    if not build or build.status not in expected_statuses:
+    if not build or build.status == model.BuildStatus.COMPLETED:
       raise ndb.Return(False, build)  # pragma: no cover
 
     build.clear_lease()
@@ -109,7 +109,41 @@ def expire_builds():
   id_low, _ = model.build_id_range(None, utils.utcnow() - model.BUILD_TIMEOUT)
   q = model.Build.query(
       model.Build.key > ndb.Key(model.Build, id_low),
-      # Cannot use >1 inequality filters per query.
-      model.Build.status.IN(expected_statuses),
+      # Cannot use >1 inequality fitlers per query.
+      model.Build.status.IN([
+          model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED
+      ]),
   )
   q.map_async(update_async, keys_only=True).get_result()
+
+
+class CronDeleteBuilds(webapp2.RequestHandler):  # pragma: no cover
+
+  @decorators.require_cronjob
+  def get(self):
+    delete_builds()
+
+
+@ndb.tasklet
+def delete_builds():
+  """Finds very old builds and deletes them and their children.
+
+  Very old is defined by model.BUILD_STORAGE_DURATION.
+  """
+
+  @ndb.transactional_tasklet
+  def txn_async(build_key):
+    to_delete = [build_key]
+    for clazz in model.BUILD_CHILD_CLASSES:
+      keys = yield clazz.query(ancestor=build_key).fetch_async(keys_only=True)
+      to_delete.extend(keys)
+    yield ndb.delete_multi_async(to_delete)
+
+  # Utilize time-based build keys.
+  id_low, _ = model.build_id_range(
+      None,
+      utils.utcnow() - model.BUILD_STORAGE_DURATION
+  )
+  q = model.Build.query(model.Build.key > ndb.Key(model.Build, id_low))
+  nones = q.map_async(txn_async, keys_only=True, limit=1000).get_result()
+  logging.info('Deleted %d builds', len(nones))
