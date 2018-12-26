@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2e2a596a_ba3262b9",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-26T21:34:39Z",
+      "side": 1,
+      "message": "yeah, I was torn between this and just creating a work_env.GetIssueRefs that does nothing but call lookupIssueRefs.\n\nReplaced with we.GetIssueRefs just to avoid another call to self.services.issue methods, which from what I understand, we want to avoid? GetIssueRefs can be made more versatile in the future.",
+      "parentUuid": "2f5dcfe2_e798c13d",
+      "range": {
+        "startLine": 376,
+        "startChar": 24,
+        "endLine": 376,
+        "endChar": 59
+      },
+      "revId": "8ce933ca7425b2d1491563a7f4df29aa982cfca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce3bc7c3_5f718164",
         "filename": "appengine/monorail/api/issues_servicer.py",
         "patchSetId": 4
@@ -142,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "259a471b_07b6508f",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-26T21:34:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2920818c_8ce9ee58",
+      "range": {
+        "startLine": 728,
+        "startChar": 6,
+        "endLine": 728,
+        "endChar": 22
+      },
+      "revId": "8ce933ca7425b2d1491563a7f4df29aa982cfca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c195cb22_c50ef994",
         "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
         "patchSetId": 4
@@ -200,6 +248,30 @@
       "writtenOn": "2018-12-26T20:35:12Z",
       "side": 1,
       "message": "Why not add it and ignore it?",
+      "range": {
+        "startLine": 897,
+        "startChar": 44,
+        "endLine": 897,
+        "endChar": 79
+      },
+      "revId": "8ce933ca7425b2d1491563a7f4df29aa982cfca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e70e64be_97c6b2b4",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-26T21:34:39Z",
+      "side": 1,
+      "message": "Ignore with an \u0027_\u0027? (I\u0027m not aware of any other way)\nIf it\u0027s _send_email here it would have to be \u0027_send_email\u003dFalse/True\u0027 everywhere I call BulkUpdateIssueApprovals. Making it kwargs here would mean just a quick change to \u0027send_email\u0027 w/ no changes to all the calls to BulkUpdateIssueApprovals.",
+      "parentUuid": "ad147f91_b8cd057f",
       "range": {
         "startLine": 897,
         "startChar": 44,
