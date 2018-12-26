@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "271a47c2_c4f605dc",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-26T19:13:27Z",
+      "side": 1,
+      "message": "Neither of these are offered in bulk-editing normal issues. So avoid more complexity for now and keep things consistent.",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 218,
+        "endChar": 66
+      },
+      "revId": "8ce933ca7425b2d1491563a7f4df29aa982cfca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce3bc7c3_5f718164",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-26T19:13:27Z",
+      "side": 1,
+      "message": "This was not caught because this was missed in testing.\nAdding tests for this scenario in another CL.",
+      "range": {
+        "startLine": 399,
+        "startChar": 35,
+        "endLine": 399,
+        "endChar": 50
+      },
+      "revId": "8ce933ca7425b2d1491563a7f4df29aa982cfca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c195cb22_c50ef994",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-26T19:13:27Z",
+      "side": 1,
+      "message": "mock.call needed in new tests.\n\u0027from mock import call\u0027 causes error: https://github.com/pytest-dev/pytest/issues/1217\nSo this needs to be \u0027import mock\u0027 instead.",
+      "range": {
+        "startLine": 11,
+        "startChar": 6,
+        "endLine": 11,
+        "endChar": 11
+      },
+      "revId": "8ce933ca7425b2d1491563a7f4df29aa982cfca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
