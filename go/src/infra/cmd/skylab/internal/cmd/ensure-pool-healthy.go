@@ -101,20 +101,23 @@ func (c *ensurePoolHealthyRun) innerRun(a subcommands.Application, args []string
 		fmt.Printf("DRYRUN: These changes are recommendations. Rerun without dryrun to apply changes.\n")
 	}
 	for _, m := range models {
-		if err := c.ensurePoolForModel(ctx, ic, target, m); err != nil {
+		if err := c.ensurePoolForModel(ctx, ic, target, m, c.dryrun); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (c *ensurePoolHealthyRun) ensurePoolForModel(ctx context.Context, ic fleet.InventoryClient, target, model string) error {
+func (c *ensurePoolHealthyRun) ensurePoolForModel(ctx context.Context, ic fleet.InventoryClient, target, model string, dryrun bool) error {
 	res, err := ic.EnsurePoolHealthy(
 		ctx,
 		&fleet.EnsurePoolHealthyRequest{
 			DutSelector: &fleet.DutSelector{Model: model},
 			TargetPool:  target,
 			SparePool:   c.spare,
+			Options: &fleet.EnsurePoolHealthyRequest_Options{
+				Dryrun: dryrun,
+			},
 		},
 	)
 	if err != nil {
