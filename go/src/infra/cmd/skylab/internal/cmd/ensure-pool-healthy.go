@@ -52,23 +52,10 @@ type ensurePoolHealthyRun struct {
 	spare     string
 }
 
-type userError struct {
-	error
-}
-
-func (c *ensurePoolHealthyRun) printError(err error) {
-	fmt.Fprintf(os.Stderr, "%s\n\n", err)
-	switch err.(type) {
-	case userError:
-		c.Flags.Usage()
-	default:
-		// Nothing more to say
-	}
-}
-
 func (c *ensurePoolHealthyRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		c.printError(err)
+		PrintError(err)
+		//c.printError(err)
 		return 1
 	}
 	return 0
@@ -150,6 +137,7 @@ func (c *ensurePoolHealthyRun) printEnsurePoolHealthyResult(model, target string
 	}
 
 	if len(res.GetChanges()) > 0 {
+		fmt.Fprintf(w, "\n")
 		fmt.Fprintf(w, "Inventory changes:\n")
 		for _, c := range res.GetChanges() {
 			fmt.Fprintf(w, "\t%s: %s\t->\t%s\n", c.DutId, c.OldPool, c.NewPool)
@@ -158,9 +146,9 @@ func (c *ensurePoolHealthyRun) printEnsurePoolHealthyResult(model, target string
 	fmt.Fprintf(w, "\n")
 }
 
-func (*ensurePoolHealthyRun) getTargetPool(args []string) (string, error) {
+func (c *ensurePoolHealthyRun) getTargetPool(args []string) (string, error) {
 	if len(args) < 1 {
-		return "", userError{errors.New("want at least 1 arguments, have none")}
+		return "", NewUserError(errors.New("want at least 1 arguments, have none"), c.Flags)
 	}
 	return args[0], nil
 }
@@ -169,13 +157,13 @@ func (c *ensurePoolHealthyRun) getModels(ctx context.Context, hc *http.Client, a
 	numModelPosArgs := len(args) - 1
 	if c.allModels {
 		if numModelPosArgs > 0 {
-			return []string{}, userError{fmt.Errorf("want no model postional arguments with -all-models, got %d", numModelPosArgs)}
+			return []string{}, NewUserError(fmt.Errorf("want no model postional arguments with -all-models, got %d", numModelPosArgs), c.Flags)
 		}
 		return c.getAllModels(ctx, hc)
 	}
 
 	if numModelPosArgs < 1 {
-		return []string{}, userError{fmt.Errorf("want at least 1 model positional argument, have %d", numModelPosArgs)}
+		return []string{}, NewUserError(fmt.Errorf("want at least 1 model positional argument, have %d", numModelPosArgs), c.Flags)
 	}
 	return args[1:], nil
 }
