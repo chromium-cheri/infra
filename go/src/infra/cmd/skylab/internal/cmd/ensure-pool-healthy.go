@@ -131,29 +131,30 @@ func (c *ensurePoolHealthyRun) printEnsurePoolHealthyResult(model, target string
 	w := bufio.NewWriter(os.Stdout)
 	defer w.Flush()
 
-	fmt.Fprintf(w, "### Model: %s, Target: %s, Spare: %s\n", model, target, c.spare)
+	fmt.Fprintf(w, "Model:\t%s\n", model)
+	fmt.Fprintf(w, "Target:\t%s\n", target)
+	fmt.Fprintf(w, "Spare:\t%s\n", c.spare)
 	tp := res.GetTargetPoolStatus()
-	fmt.Fprintf(w, "New target pool status: %d/%d healthy\n", tp.GetHealthyCount(), tp.GetSize())
+	fmt.Fprintf(w, "New target pool status:\t%d/%d healthy\n", tp.GetHealthyCount(), tp.GetSize())
 	sp := res.GetSparePoolStatus()
-	fmt.Fprintf(w, "New spare pool status: %d/%d healthy\n", sp.GetHealthyCount(), sp.GetSize())
-	if len(res.GetChanges()) > 0 {
-		fmt.Fprintf(w, "\n")
-		fmt.Fprintf(w, "Inventory changes:\n")
-		for _, c := range res.GetChanges() {
-			fmt.Fprintf(w, "  %s: %s --> %s\n", c.DutId, c.OldPool, c.NewPool)
-		}
-	}
+	fmt.Fprintf(w, "New spare pool status:\t%d/%d healthy\n", sp.GetHealthyCount(), sp.GetSize())
 	if len(res.GetFailures()) > 0 {
 		fs := make([]string, 0, len(res.Failures))
 		for _, f := range res.Failures {
 			fs = append(fs, f.String())
 		}
-		fmt.Fprintf(w, "\n")
-		fmt.Fprintf(w, "Failures encountered: %s\n", strings.Join(fs, ", "))
+		fmt.Fprintf(w, "Failures encountered:\t%s\n", strings.Join(fs, ", "))
 	}
 	if res.GetUrl() != "" {
+		fmt.Fprintf(w, "Inventory changes commited at:\t%s\n", res.GetUrl())
+	}
+
+	if len(res.GetChanges()) > 0 {
 		fmt.Fprintf(w, "\n")
-		fmt.Fprintf(w, "Inventory changes commited at: %s\n", res.GetUrl())
+		fmt.Fprintf(w, "Inventory changes:\n")
+		for _, c := range res.GetChanges() {
+			fmt.Fprintf(w, "\t%s: %s\t->\t%s\n", c.DutId, c.OldPool, c.NewPool)
+		}
 	}
 	fmt.Fprintf(w, "\n")
 }
