@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20e190c3_ecd57727",
+        "filename": "appengine/cr-buildbucket/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2018-12-26T20:22:57Z",
+      "side": 1,
+      "message": "this is now the sole doc and it\u0027s internal. Maybe add a TODO to link to public doc once we have export working?",
+      "range": {
+        "startLine": 7,
+        "startChar": 4,
+        "endLine": 7,
+        "endChar": 58
+      },
+      "revId": "010c586bbd9350971b5832285155da55373ce967",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
