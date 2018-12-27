@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8bd7b07_6e72f8e5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-27T20:56:15Z",
+      "side": 1,
+      "message": "[-spare SPARE]\n\nmetavars should be denoted specially.\n\n subcmd FOO BAR BAZ\n subcmd \u003cfoo\u003e \u003cbar\u003e \u003cbaz\u003e\n\nUppercase is standard, but Golang seems to use \u003c\u003e.  Consistency is most important, you can make a call based on what\u0027s common in the repo right now.",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f32bc96f_82388b7a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-27T20:56:15Z",
+      "side": 1,
+      "message": "Does the leading newline get stripped off?",
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55682024_775982c4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-27T20:56:15Z",
+      "side": 1,
+      "message": "I think NewUsageError should just take a format string if it\u0027s going to be used like this.",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bfefcf7_0387537a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-27T20:56:15Z",
+      "side": 1,
+      "message": "I\u0027m all for passing args instead of storing things on c, but since you\u0027re already relying on c to carry values it\u0027s better to store everything there than to pass some of them as args and some implicitly on c, if for no other reason than to avoid the case where you end up using both the spare arg and c.spare which will be VERY confusing.",
+      "range": {
+        "startLine": 80,
+        "startChar": 51,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1957f85_b85c957e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-27T20:56:15Z",
+      "side": 1,
+      "message": "use tabwriter package?",
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
