@@ -150,6 +150,40 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     return response
 
   @monorail_servicer.PRPCMethod
+  def ListApplicableFieldDefs(self, mc, request):
+    """Returns specified issues' applicable field refs in a response proto."""
+    if not request.issue_refs:
+      return issues_pb2.ListApplicableFieldDefsResponse()
+
+     # Check all issue_refs have the same project_name
+    project_names = {ref.project_name for ref in request.issue_refs
+                     if ref.project_name}
+    if not project_names:
+      raise exceptions.InputException('Param `project_name` required.')
+    if len(project_names) != 1:
+      raise exceptions.InputException(
+          'Cross-project applicable FieldDef listing is not supported.')
+
+    project_name = project_names.pop()
+    local_ids = [ref.local_id for ref in request.issue_refs]
+    _project, issue_ids, config = self._GetProjectIssueIDsAndConfig(
+        mc, project_name, local_ids)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      fds = we.ListApplicableFieldDefs(issue_ids, config)
+
+    with mc.profiler.Phase('converting to response objects'):
+      users_involved = tracker_bizobj.UsersInvolvedInConfig(config)
+      users_by_id.update(framework_views.MakeAllUserViews(
+          mc.cnxn, self.services.user, users_involved))
+      field_defs = [
+          converters.ConvertFieldDef(fd, [], users_by_id, config, True)
+          for fd in fds]
+
+    return issues_pb2.ListApplicableFieldDefResponse(field_defs=field_defs)
+
+
+  @monorail_servicer.PRPCMethod
   def UpdateIssue(self, mc, request):
     """Apply a delta and comment to the specified issue, then return it."""
     project, issue, config = self._GetProjectIssueAndConfig(
