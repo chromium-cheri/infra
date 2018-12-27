@@ -60,7 +60,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       config = we.GetProjectConfig(project.project_id, use_cache=use_cache)
       project_local_id_pairs = [(project.project_id, local_id)
                                 for local_id in local_ids]
-    issue_ids = self.services.issue.LookupIssueIDs(
+    issue_ids, _misses = self.services.issue.LookupIssueIDs(
         mc.cnxn, project_local_id_pairs)
     return project, issue_ids, config
 
