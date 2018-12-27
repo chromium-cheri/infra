@@ -1574,3 +1574,14 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ot9f7N)."""
     self.assertEqual(expected_labels, flake_issue_3.labels)
     self.assertEqual(expected_last_updated_time,
                      flake_issue_3.last_updated_time_in_monorail)
+
+  @mock.patch.object(
+      time_util, 'GetUTCNow', return_value=datetime.datetime(2018, 12, 20))
+  def testGetRemainingDailyUpdatesCount(self, _):
+    self.UpdateUnitTestConfigSettings('action_settings',
+                                      {'max_flake_bug_updates_per_day': 5})
+    flake_issue = FlakeIssue.Create('chromium', 12345)
+    flake_issue.last_updated_time_by_flake_detection = datetime.datetime(
+        2018, 12, 19, 12, 0, 0)
+    flake_issue.put()
+    self.assertEqual(4, flake_issue_util.GetRemainingDailyUpdatesCount())
