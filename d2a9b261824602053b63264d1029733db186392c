@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "250591ee_8acd9eda",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-27T02:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d11bc49_af5dc638",
+      "revId": "d2a9b261824602053b63264d1029733db186392c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f5708ad_e3efd9fb",
+        "filename": "appengine/findit/services/actions/test/flake_analysis_actions_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2018-12-27T02:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb3fae6_6cf8d944",
+      "revId": "d2a9b261824602053b63264d1029733db186392c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
