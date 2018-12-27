@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0aaf34c1_a738f4f4",
+        "filename": "appengine/findit/services/test/git_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-27T23:59:40Z",
+      "side": 1,
+      "message": "delete",
+      "range": {
+        "startLine": 241,
+        "startChar": 6,
+        "endLine": 241,
+        "endChar": 17
+      },
+      "revId": "a9571f0f48506f735df3aad54f6805775a1b7fef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
