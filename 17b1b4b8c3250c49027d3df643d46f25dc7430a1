@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "23f3c6ca_762d4432",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-27T20:42:29Z",
+      "side": 1,
+      "message": "Bad squash?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 0
+      },
+      "revId": "17b1b4b8c3250c49027d3df643d46f25dc7430a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5cc5a198_d574b8ba",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
         "patchSetId": 3
