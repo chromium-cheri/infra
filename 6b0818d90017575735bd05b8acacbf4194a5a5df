@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4775fdb3_34de9698",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2018-12-27T20:48:14Z",
+      "side": 1,
+      "message": "Maybe not on this CL, but why not use the real methods, and fake only the services layer?",
+      "range": {
+        "startLine": 1049,
+        "startChar": 28,
+        "endLine": 1049,
+        "endChar": 51
+      },
+      "revId": "6b0818d90017575735bd05b8acacbf4194a5a5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
