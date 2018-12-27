@@ -83,4 +83,16 @@ func TestPylintParsingFunctions(t *testing.T) {
 			So(parseCpplintLine("Total errors found: 24"), ShouldBeNil)
 		})
 	})
+
+	Convey("Command line argument helper functions", t, func() {
+		Convey("Building the verbose argument", func() {
+			So(verboseArg("5"), ShouldEqual, "--verbose=5")
+			So(verboseArg(""), ShouldEqual, "--verbose=4")
+		})
+
+		Convey("Building the filter argument", func() {
+			So(filterArg("-whitespace/braces"), ShouldEqual, "--filter=-whitespace/braces")
+			So(filterArg(""), ShouldEqual, "--filter=-whitespace,-build/header_guard")
+		})
+	})
 }
