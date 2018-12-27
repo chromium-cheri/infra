@@ -22,6 +22,30 @@
       "revId": "6b0818d90017575735bd05b8acacbf4194a5a5df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34057705_f7a4ac90",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1049,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-27T21:52:21Z",
+      "side": 1,
+      "message": "It\u0027s much easier to fake just one work_env method than to fake all the service layer methods it calls.\nIt seems like a lot of extra effort for very diminished returns since the service layer calls are already faked and tested in the work_env.UpdateIssueApproval tests. So as long as work_env methods are \u0027assert_called_with\u0027 here, we should have high confidence.\n\nI\u0027m open to exploring if the extra effort is worth it. And if we decide it is, then this is something we should enforce in all our tests.",
+      "parentUuid": "4775fdb3_34de9698",
+      "range": {
+        "startLine": 1049,
+        "startChar": 28,
+        "endLine": 1049,
+        "endChar": 51
+      },
+      "revId": "6b0818d90017575735bd05b8acacbf4194a5a5df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
