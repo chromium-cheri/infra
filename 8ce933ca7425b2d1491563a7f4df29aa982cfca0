@@ -305,6 +305,30 @@
       "revId": "8ce933ca7425b2d1491563a7f4df29aa982cfca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "73debeb9_609d476e",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 897,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-27T02:38:08Z",
+      "side": 1,
+      "message": "Sure, assumed tricium would complain about no op but it looks fine.",
+      "parentUuid": "159bd569_4b6cf4d5",
+      "range": {
+        "startLine": 897,
+        "startChar": 44,
+        "endLine": 897,
+        "endChar": 79
+      },
+      "revId": "8ce933ca7425b2d1491563a7f4df29aa982cfca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
