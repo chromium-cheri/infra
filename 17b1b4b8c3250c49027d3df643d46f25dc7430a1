@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cc5a198_d574b8ba",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-27T20:42:01Z",
+      "side": 1,
+      "message": "This should be skipped if it\u0027s a UserErrorReporter.  The point is that the raw error strings may be confusing for the end user, so we should be able to control the entire error printing.\n\n(We should also add a common -verbose flag that, among other things also includes the raw error string, but the default behavior should be user friendly.)",
+      "revId": "17b1b4b8c3250c49027d3df643d46f25dc7430a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a398eab_975d88fe",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2018-12-27T20:42:01Z",
+      "side": 1,
+      "message": "This should also print the error itself\n\n skylab: invalid flag -foo\n Usage: ....",
+      "revId": "17b1b4b8c3250c49027d3df643d46f25dc7430a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
