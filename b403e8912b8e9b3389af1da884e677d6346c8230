@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab3a90d6_18e4debd",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-27T05:49:41Z",
+      "side": 1,
+      "message": "Chose between this and raising InputException.\n\nI think for List* methods with only one request field, an empty response for empty requests is more appropriate.",
+      "revId": "b403e8912b8e9b3389af1da884e677d6346c8230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
