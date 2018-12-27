@@ -18,6 +18,7 @@ service Issues {
   rpc GetIssue (GetIssueRequest) returns (IssueResponse) {}
   rpc ListIssues (ListIssuesRequest) returns (ListIssuesResponse) {}
   rpc ListReferencedIssues(ListReferencedIssuesRequest) returns (ListReferencedIssuesResponse) {}
+  rpc ListIssuesFieldRefs(ListIssuesFieldRefsRequest) returns (ListIssuesFieldRefsResponse) {}
   rpc UpdateIssue (UpdateIssueRequest) returns (IssueResponse) {}
   rpc StarIssue (StarIssueRequest) returns (StarIssueResponse) {}
   rpc IsIssueStarred (IsIssueStarredRequest) returns (IsIssueStarredResponse) {}
@@ -100,6 +101,19 @@ message ListReferencedIssuesResponse {
   // refs.
   repeated Issue open_refs = 1;
   repeated Issue closed_refs = 2;
+}
+
+
+// Next available tag: 3
+message ListIssuesFieldRefsRequest {
+  RequestTrace trace = 1;
+  repeated IssueRef issue_refs = 2;
+}
+
+
+// Next available tag: 2
+message ListIssuesFieldRefsResponse {
+  repeated FieldDef field_defs = 1;
 }
 
 

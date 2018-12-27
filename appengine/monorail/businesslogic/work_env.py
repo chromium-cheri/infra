@@ -848,6 +848,24 @@ class WorkEnv(object):
             self.mc, issue_ids, self.services))
     return open_issues, closed_issues
 
+  def ListApplicableFieldDefs(self, issue_ids, config):
+    """Return the applicable FieldDefs for the given issue_ids."""
+    issues_dict = self.GetIssuesDict(issue_ids)
+    issue_labels = []
+    issue_approval_ids = []
+    for issue in issues_dict.values():
+      issue_labels.extend(issue.labels)
+      issue_approval_ids.extend(
+          [approval.approval_id for approval in issue.approval_values])
+    labels_by_prefix = tracker_bizobj.LabelsByPrefix(
+        list(set(issue_labels)), [])
+    types = set(labels_by_prefix.get('type', []))
+    applicable_fds = []
+    for fd in config.field_defs:
+      if (fd.field_id in issue_approval_ids) or (fd.applicable_type in types):
+        applicable_fds.append(fd)
+    return applicable_fds
+
   def GetIssueByLocalID(
       self, project_id, local_id, use_cache=True,
       allow_viewing_deleted=False):
