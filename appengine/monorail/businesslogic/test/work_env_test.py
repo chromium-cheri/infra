@@ -737,6 +737,9 @@ class WorkEnvTest(unittest.TestCase):
     self.assertEqual(expected_open, actual_open)
     self.assertEqual(expected_closed, actual_closed)
 
+  def testListApplicableFieldDefs(self):
+    pass
+
   def testGetIssueByLocalID_Normal(self):
     """We can get an existing issue by project_id and local_id."""
     issue = fake.MakeTestIssue(789, 1, 'sum', 'New', 111L, issue_id=78901)
