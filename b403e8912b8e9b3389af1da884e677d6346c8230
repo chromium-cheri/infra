@@ -57,6 +57,30 @@
       "revId": "b403e8912b8e9b3389af1da884e677d6346c8230",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08c1cc11_66dd2eec",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2018-12-27T21:26:08Z",
+      "side": 1,
+      "message": "Done and agree.\nDoing this in the next CL. There are 2 other functions that could make use of this.",
+      "parentUuid": "e0fd301f_65911b8b",
+      "range": {
+        "startLine": 171,
+        "startChar": 5,
+        "endLine": 171,
+        "endChar": 54
+      },
+      "revId": "b403e8912b8e9b3389af1da884e677d6346c8230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
