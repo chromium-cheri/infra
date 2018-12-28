@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f6da02c_15dbdcdb",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 6
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-28T19:37:51Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we have a separate index for the query? Is this working?",
+      "range": {
+        "startLine": 208,
+        "startChar": 0,
+        "endLine": 210,
+        "endChar": 49
+      },
+      "revId": "6450ae15dfe2a9457cb7ae7870c8bee0d22c36a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
