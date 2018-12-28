@@ -219,7 +219,7 @@ SAMPLE_STEP_METADATA_NOT_SWARMED = {
 }
 
 SAMPLE_FLAKE_REPORT_DATA = {
-    '_id': '2018-W35-1',
+    '_id': '2018-08-27',
     '_bugs': {
         'chromium@123458', 'chromium@123470', 'chromium@123460',
         'chromium@123457'

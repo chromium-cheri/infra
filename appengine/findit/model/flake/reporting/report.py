@@ -30,20 +30,6 @@ from libs import time_util
 from model.flake.flake import TAG_DELIMITER
 from model.flake.flake_type import FlakeType
 
-_REPORT_TIME_PATTERN = re.compile(r'\d+-W\d+-\d')
-
-
-def GetReportDateString(report):
-  """Gets the report time in a string to represent the data.
-
-  Args:
-    report (subclass of ReportRow).
-  """
-  report_time_iso_str = report.key.pairs()[0][1]
-  assert _REPORT_TIME_PATTERN.match(report_time_iso_str), (
-      'Cannot get date string if the time string is not for an ISO tuple.')
-  return time_util.ConvertISOWeekStringToUTCDateString(report_time_iso_str)
-
 
 class _TypeCount(ndb.Model):
   """Counts for a specific flake type."""
@@ -61,11 +47,14 @@ class ReportRow(ndb.Model):
 
   generated_time = ndb.DateTimeProperty(auto_now_add=True)
 
+  # Time of the first day of the week for the weekly report.
+  report_time = ndb.DateTimeProperty()
+
   # Tags of a report row to ease queries.
   tags = ndb.StringProperty(repeated=True)
 
   @classmethod
-  def FromTallies(cls, parent, d, year, week, day):
+  def FromTallies(cls, parent, d, report_time):
     """Create a report element from sets of values in a dict.
 
     The values in the tally may be counts, which will be used directly; or sets,
@@ -90,14 +79,16 @@ class ReportRow(ndb.Model):
             for flake_type, count in d.get('_occurrences', {}).iteritems()
         ],
         test_count=CountIfCollection(d.get('_tests', 0)),
-        tags=cls.GenerateTagList(d, year, week, day))
+        tags=cls.GenerateTagList(d, report_time),
+        report_time=report_time)
 
   @staticmethod
   def GenerateTag(tag_name, tag_value):
     return '{}{}{}'.format(tag_name, TAG_DELIMITER, tag_value)
 
   @staticmethod
-  def GenerateTagList(d, year, week, day):  # pylint: disable=unused-argument
+  def GenerateTagList(d, report_time):  # pylint: disable=unused-argument
+    year, week, day = report_time.isocalendar()
     return [
         ReportRow.GenerateTag('year', year),
         ReportRow.GenerateTag('week', week),
@@ -110,17 +101,6 @@ class ReportRow(ndb.Model):
       if cl_count.flake_type == FlakeType.CQ_FALSE_REJECTION:
         return cl_count.count
     return 0
-
-  def GetReportYearWeek(self):
-    """Gets the year and week of the report.
-
-    Key to a ComponentFlakinessReport:
-      Key(TotalFlakinessReport, '{year}-W{week}-{day}')
-    Key to a ComponentFlakinessReport:
-      Key(TotalFlakinessReport, '{year}-W{week}-{day}',
-          ComponentFlakinessReport, '{component}')
-    """
-    return self.key.pairs()[0][1][:-2]
 
   def GetTotalOccurrenceCount(self):
     return sum([
@@ -159,18 +139,12 @@ class TotalFlakinessReport(ReportRow):
   # the next Monday at the same time.
 
   @staticmethod
-  def MakeId(year, week, day):
-    # Compose a string like '2018-W02' to use as id for the report.
-    return '%d-W%02d-%d' % (year, week, day)
+  def MakeId(report_time):
+    return time_util.FormatDatetime(report_time, day_only=True)
 
   @classmethod
-  def Get(cls, year, week, day):
-    return ndb.Key(cls, cls.MakeId(year, week, day)).get()
-
-  def GetReportTime(self):
-    """Gets the start and end date of the time range of the report."""
-    report_time_iso_str = self.key.pairs()[0][1]
-    return time_util.ConvertISOWeekStringToUTCDateString(report_time_iso_str)
+  def Get(cls, report_time):
+    return ndb.Key(cls, cls.MakeId(report_time)).get()
 
 
 class ComponentFlakinessReport(ReportRow):
@@ -182,9 +156,9 @@ class ComponentFlakinessReport(ReportRow):
     return key.get()
 
   @staticmethod
-  def GenerateTagList(d, year, week, day):
+  def GenerateTagList(d, report_time):
     tags = super(ComponentFlakinessReport,
-                 ComponentFlakinessReport).GenerateTagList(d, year, week, day)
+                 ComponentFlakinessReport).GenerateTagList(d, report_time)
     tags.append(ComponentFlakinessReport.GenerateTag('component', d['_id']))
     return tags
 
@@ -209,8 +183,8 @@ class TestFlakinessReport(ReportRow):
     return key.get()
 
   @staticmethod
-  def GenerateTagList(d, year, week, day):
+  def GenerateTagList(d, report_time):
     tags = super(TestFlakinessReport, TestFlakinessReport).GenerateTagList(
-        d, year, week, day)
+        d, report_time)
     tags.append(TestFlakinessReport.GenerateTag('test', d['_id']))
     return tags
