@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "546f0281_f394854a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/botsummary/botsummary_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-28T17:18:59Z",
+      "side": 1,
+      "message": "Please add a comment explaining what this means in non-test settings. (i.e., why is this a reasonable step between the Insert/Get calls in this test.)",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 50
+      },
+      "revId": "bfd15040e60b7c961db068abeb7dfd33b7142e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cc41ee8_3eee39a4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/botsummary/botsummary_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2018-12-28T17:18:59Z",
+      "side": 1,
+      "message": "Lies!",
+      "range": {
+        "startLine": 148,
+        "startChar": 14,
+        "endLine": 149,
+        "endChar": 25
+      },
+      "revId": "bfd15040e60b7c961db068abeb7dfd33b7142e90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
