@@ -336,6 +336,20 @@ class ConverterFunctionsTest(unittest.TestCase):
          common_pb2.IssueRef(project_name='proj', local_id=2)],
         actual)
 
+  def testConvertIssueRefs(self):
+    """We can convert issue_ids to IssueRefs."""
+    related_refs_dict = {
+        78901: ('proj', 1),
+        78902: ('proj', 2),
+        78903: ('proj2', 1)}
+    actual = converters.ConvertIssueRefs(
+        [78901, 78902, 78903], related_refs_dict, ranks=[200, -10, 34])
+    self.assertEqual(
+        [common_pb2.IssueRef(project_name='proj', local_id=2),
+         common_pb2.IssueRef(project_name='proj2', local_id=1),
+         common_pb2.IssueRef(project_name='proj', local_id=1)],
+        actual)
+
   def testConvertFieldType(self):
     self.assertEqual(
         common_pb2.STR_TYPE,
@@ -491,6 +505,43 @@ class ConverterFunctionsTest(unittest.TestCase):
             issue_objects_pb2.PhaseDef(
               phase_ref=issue_objects_pb2.PhaseRef(phase_name='Beta'),
               rank=2)])
+    self.assertEqual(expected, actual)
+
+  def testConvertIssue_SortedBlockedOnByRank(self):
+    """We can convert a protorpc Issue to a protoc Issue."""
+    related_refs_dict = {
+        78901: ('proj', 1),
+        78902: ('proj', 2),
+        78903: ('proj', 3)}
+    issue = fake.MakeTestIssue(789, 3, 'sum', 'New', 111L, project_name='proj')
+    issue.blocked_on_iids = [78901, 78902, 78903]
+    issue.blocked_on_ranks = [1, 0, 2]
+
+    actual = converters.ConvertIssue(
+        issue, self.users_by_id, related_refs_dict, self.config)
+    expected = issue_objects_pb2.Issue(
+        project_name='proj',
+        local_id=3,
+        summary='sum',
+        status_ref=common_pb2.StatusRef(
+            status='New',
+            means_open=True),
+        owner_ref=common_pb2.UserRef(
+            user_id=111L,
+            display_name='one@example.com'),
+        reporter_ref=common_pb2.UserRef(
+            user_id=111L,
+            display_name='one@example.com'),
+        blocked_on_issue_refs=[
+            common_pb2.IssueRef(
+                project_name='proj',
+                local_id=2),
+            common_pb2.IssueRef(
+                project_name='proj',
+                local_id=1),
+            common_pb2.IssueRef(
+                project_name='proj',
+                local_id=3)])
     self.assertEqual(expected, actual)
 
   def testConvertPhaseDef(self):
