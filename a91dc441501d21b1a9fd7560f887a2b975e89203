@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f0a7049_d2975139",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-28T18:44:47Z",
+      "side": 1,
+      "message": "Do you need to change index.yaml for this?",
+      "range": {
+        "startLine": 482,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 42
+      },
+      "revId": "a91dc441501d21b1a9fd7560f887a2b975e89203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d193cd2_74be5ab7",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2018-12-28T18:44:47Z",
+      "side": 1,
+      "message": "Nit: re the parentheses needed here?",
+      "range": {
+        "startLine": 485,
+        "startChar": 14,
+        "endLine": 486,
+        "endChar": 31
+      },
+      "revId": "a91dc441501d21b1a9fd7560f887a2b975e89203",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
