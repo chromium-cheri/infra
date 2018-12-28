@@ -43,27 +43,36 @@ def GetPreviousISOWeek():
   return year, week, day
 
 
-def _ConvertISOWeekStringToUTCDatetime(iso_week_string):
-  """Convert a string representing an ISO Year/Week/Day tuple to a UTC datetime
-    @ Sun->Mon PST Midnight."""
-  # iso_week_string = '%d-W%d-%d' % (year, week_number, day)
-  naive_midnight = datetime.strptime(iso_week_string, '%Y-W%W-%w')
-  # This is effectively 8AM on Monday of the given week as a naive datetime.
-  utc_equivalent = ConvertPSTToUTC(naive_midnight)
-  return utc_equivalent
-
-
 def ConvertISOWeekToUTCDatetime(year, week_number, day):
   """Convert an ISO Year/Week/Day tuple to a UTC datetime @ Sun->Mon PST
-    Midnight."""
-  iso_week_string = '%d-W%d-%d' % (year, week_number, day)
-  return _ConvertISOWeekStringToUTCDatetime(iso_week_string)
+    Midnight.
+
+  Noted in ISO time representation:
+    + week starts from 1,
+    + for its weekdays 1 is Monday and 7 is Sunday.
+  But for the gregorian time representation:
+    + week starts from 0,
+    + for its weekdays 0 is Sunday and 6 is Saturday.
+  """
+  # Jan 4th always belongs to the same ISO year and Gregorian year, so use it as
+  # a reference point.
+  fourth_jan = datetime(year, 1, 4)
+  _, fourth_jan_week, fourth_jan_day = fourth_jan.isocalendar()
+  gregorian_date = fourth_jan + timedelta(
+      days=day - fourth_jan_day, weeks=week_number - fourth_jan_week)
+  return ConvertPSTToUTC(gregorian_date)
 
 
 def ConvertISOWeekStringToUTCDateString(iso_week_string):
   """Convert a string representing an ISO Year/Week/Day tuple to a string
     representing a date."""
-  utc_equivalent = _ConvertISOWeekStringToUTCDatetime(iso_week_string)
+  iso_parts = iso_week_string.split('-')
+  if len(iso_parts) != 3:
+    return ''
+  year = int(iso_parts[0])
+  week = int(iso_parts[1][1:])
+  day = int(iso_parts[2])
+  utc_equivalent = ConvertISOWeekToUTCDatetime(year, week, day)
   return FormatDatetime(utc_equivalent, day_only=True)
 
 

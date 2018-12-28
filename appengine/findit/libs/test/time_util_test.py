@@ -17,6 +17,8 @@ class TimeUtilTest(unittest.TestCase):
     self.assertEqual(dt, datetime(2018, 1, 1, 8, 0, 0))
     dt = time_util.ConvertISOWeekToUTCDatetime(2018, 52, 1)
     self.assertEqual(dt, datetime(2018, 12, 24, 8, 0, 0))
+    dt = time_util.ConvertISOWeekToUTCDatetime(2018, 52, 7)
+    self.assertEqual(dt, datetime(2018, 12, 30, 8, 0, 0))
 
   def testConvertISOWeekStringToUTCDateString(self):
     self.assertEqual(
