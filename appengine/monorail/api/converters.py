@@ -175,9 +175,13 @@ def ConvertIssueRef(issue_ref_pair):
   return common_pb2.IssueRef(project_name=project_name, local_id=local_id)
 
 
-def ConvertIssueRefs(issue_ids, related_refs_dict):
+def ConvertIssueRefs(issue_ids, related_refs_dict, ranks=None):
   """Convert a list of iids to IssueRef protoc objects."""
-  return [ConvertIssueRef(related_refs_dict[iid]) for iid in issue_ids]
+  issue_refs = [ConvertIssueRef(related_refs_dict[iid]) for iid in issue_ids]
+  if ranks:
+    sorted_refs = sorted(enumerate(issue_refs), key=lambda (i, _): ranks[i])
+    issue_refs = [issue_ref for _, issue_ref in sorted_refs]
+  return issue_refs
 
 
 def ConvertFieldValue(field_id, field_name, value, field_type,
@@ -288,7 +292,7 @@ def ConvertIssue(issue, users_by_id, related_refs, config):
   component_refs = ConvertComponents(
       issue.component_ids, issue.derived_component_ids, config)
   blocked_on_issue_refs = ConvertIssueRefs(
-      issue.blocked_on_iids, related_refs)
+      issue.blocked_on_iids, related_refs, ranks=issue.blocked_on_ranks)
   dangling_blocked_on_refs = [
       ConvertIssueRef((dangling_issue.project, dangling_issue.issue_id))
       for dangling_issue in issue.dangling_blocked_on_refs]
