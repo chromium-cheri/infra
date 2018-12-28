@@ -205,7 +205,9 @@ indexes:
 - kind: FlakeIssue
   properties:
   - name: status
+  - name: last_updated_time_by_flake_detection
   - name: last_updated_time_in_monorail
+  - name: last_updated_time_with_analysis_results
 
 # For ranked flakes dashboard forward paging.
 - kind: Flake
