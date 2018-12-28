@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4e0095d2_ee4590ba",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-28T23:10:55Z",
+      "side": 1,
+      "message": "Corrected. Many thanks!\n\nHere are the high-level assumptions that the flake detection depends on.\nThe details of whether a test has expected output or not are handled in the query below.",
+      "parentUuid": "10d325db_55f9fc2a",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 72
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3be0f0a6_45ad5640",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "765dffc6_ca8dd1fc",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-28T23:10:55Z",
+      "side": 1,
+      "message": "Here, a test failure is defined by comparing its actual outputs to its expected outputs, but not from the perspective of whether the test output will fail a build. For the later, please read further down below.\n\nI understand that it is confusing on how to deal with an existing test failure on tip of tree v.s. a new test failure in recipe modules.\nhttps://chromium.googlesource.com/chromium/tools/build/+/917f9c6/scripts/slave/recipe_modules/test_utils/api.py#331\n\nIf a test is failed in both (with patch) and (without patch), the test is an existing test failure on tip of tree, but the test is NOT a new test failure.\n\nThe chromium_tests recipe module will mark the build as red for new test failures, but just ignore existing test failures on tip of tree. (to simplify it, here I assumed \"retry with patch\" is disabled)",
+      "parentUuid": "e1771ab2_b3745a18",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 42
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ae51851f_08a65ba0",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-28T23:10:55Z",
+      "side": 1,
+      "message": "Many thanks for the confirmation!\n\nNit fixed.",
+      "parentUuid": "c6a5785b_510047de",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42972d8f_84f65de2",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -142,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "46541da1_5a62c85d",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-28T23:10:55Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "42972d8f_84f65de2",
+      "range": {
+        "startLine": 239,
+        "startChar": 8,
+        "endLine": 241,
+        "endChar": 79
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db19336b_0c64bc9b",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -162,6 +258,30 @@
       "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39d483ad_76e30872",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-28T23:10:55Z",
+      "side": 1,
+      "message": "Corrected.",
+      "parentUuid": "db19336b_0c64bc9b",
+      "range": {
+        "startLine": 254,
+        "startChar": 26,
+        "endLine": 254,
+        "endChar": 33
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -212,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "6407f5c3_3132b05a",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-28T23:10:55Z",
+      "side": 1,
+      "message": "It is still a failure, but just not fail the build.",
+      "parentUuid": "bd1998a4_6986647e",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 256,
+        "endChar": 76
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "af1a06f0_e77e1927",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -232,6 +376,30 @@
       "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4a8e54_2444454a",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-28T23:10:55Z",
+      "side": 1,
+      "message": "Done.\n\nWe can\u0027t support both cases during the transition. But we should coordinate in landing that CL and deploying an adaption on Findit side besides the implementation.",
+      "parentUuid": "af1a06f0_e77e1927",
+      "range": {
+        "startLine": 342,
+        "startChar": 56,
+        "endLine": 342,
+        "endChar": 78
+      },
+      "revId": "d78523d348f5d18b5ee1c2726fa175c49e6a7f18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
