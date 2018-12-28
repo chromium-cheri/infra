@@ -5,9 +5,9 @@
 from gae_libs.handlers.base_handler import BaseHandler
 from gae_libs.handlers.base_handler import Permission
 from handlers.flake.detection import flake_detection_utils
+from libs import time_util
 from model.flake.flake import Flake
 from model.flake.reporting.report import ComponentFlakinessReport
-from model.flake.reporting.report import GetReportDateString
 from model.flake.reporting.report import TotalFlakinessReport
 
 # Default to show reports for 12 weeks of data.
@@ -27,7 +27,8 @@ def _GenerateComponentReportJson(component_reports):
   for report in component_reports:
     report_data = report.ToSerializable()
 
-    report_data['report_time'] = GetReportDateString(report)
+    report_data['report_time'] = time_util.FormatDatetime(
+        report.report_time, day_only=True)
     component_reports_json.append(report_data)
 
   return component_reports_json

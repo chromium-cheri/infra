@@ -64,10 +64,11 @@ class FlakeReport(BaseHandler):
       return self.CreateRedirect(
           '/flake/report/component?component=%s' % component)
 
-    year, week, _ = time_util.GetPreviousISOWeek()
+    report_time = time_util.GetPreviousWeekMonday()
+
     # The report is a weekly report, though we may generate reports more
     # frequently. Uses the Monday report for the whole week.
-    total_flakiness_report = TotalFlakinessReport.Get(year, week, 1)
+    total_flakiness_report = TotalFlakinessReport.Get(report_time)
 
     if not total_flakiness_report:
       data['total_report'] = {}

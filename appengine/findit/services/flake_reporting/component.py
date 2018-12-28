@@ -9,6 +9,7 @@ from model.flake.flake_type import FLAKE_TYPE_DESCRIPTIONS
 from model.flake.reporting.report import ComponentFlakinessReport
 from model.flake.reporting.report import TestFlakinessReport
 from model.flake.reporting.report import TotalFlakinessReport
+from services.constants import DAYS_IN_A_WEEK
 
 
 class ReportExistsException(Exception):
@@ -32,16 +33,17 @@ def Report(save_test_report=False):
       False. Noted: an error "too much contention on these datastore entities"
       may fire when also save TestFlakinessReport entries.
   """
-  year, week_number, day = time_util.GetPreviousISOWeek()
-  if TotalFlakinessReport.Get(year, week_number, day):
-    raise ReportExistsException(
-        'Report already exist for %d-W%02d-%d' % (year, week_number, day))
+  report_date = time_util.GetMidnight(
+      time_util.GetDateDaysBeforeNow(days=DAYS_IN_A_WEEK))
+  if TotalFlakinessReport.Get(report_date):
+    raise ReportExistsException('Report already exist for {}'.format(
+        time_util.FormatDatetime(report_date, day_only=True)))
 
   # Data structure to accumulate the counts in.
-  counters = _NewTally(TotalFlakinessReport.MakeId(year, week_number, day))
+  counters = _NewTally(TotalFlakinessReport.MakeId(report_date))
   # After tallying, should look something like this:
   # {
-  #   '_id': '2018-W23-1',
+  #   '_id': '2018-08-27',
   #   # Totals
   #   '_bugs': set([FlakeIssue.key, ...]),
   #   '_impacted_cls': {
@@ -84,13 +86,12 @@ def Report(save_test_report=False):
   # and normalized_test_name.
   flake_info_dict = {}
 
-  start = time_util.ConvertISOWeekToUTCDatetime(year, week_number, day)
-  end = start + datetime.timedelta(days=7)
+  end = report_date + datetime.timedelta(days=7)
 
-  _AddFlakesToCounters(counters, flake_info_dict, start, save_test_report)
-  _AddDistinctCLsToCounters(counters, flake_info_dict, start, end,
+  _AddFlakesToCounters(counters, flake_info_dict, report_date, save_test_report)
+  _AddDistinctCLsToCounters(counters, flake_info_dict, report_date, end,
                             save_test_report)
-  SaveReportToDatastore(counters, year, week_number, day, save_test_report)
+  SaveReportToDatastore(counters, report_date, save_test_report)
 
 
 def _NewTally(id_string):
@@ -211,21 +212,16 @@ def _AddDistinctCLsToCounters(counters, flake_info_dict, start, end,
   _UpdateDuplicatedClsBetweenTypes(counters)
 
 
-def SaveReportToDatastore(counters,
-                          year,
-                          week_number,
-                          day,
-                          save_test_report=False):
+def SaveReportToDatastore(counters, report_date, save_test_report=False):
   # The entities to persist.
   entities = []
-  report = TotalFlakinessReport.FromTallies(None, counters, year, week_number,
-                                            day)
+  report = TotalFlakinessReport.FromTallies(None, counters, report_date)
   entities.append(report)
   for component, c_counters in counters.iteritems():
     if component.startswith('_'):
       continue
     component_row = ComponentFlakinessReport.FromTallies(
-        report.key, c_counters, year, week_number, day)
+        report.key, c_counters, report_date)
     entities.append(component_row)
     if not save_test_report:
       continue
@@ -233,8 +229,7 @@ def SaveReportToDatastore(counters,
       if test.startswith('_'):
         continue
       entities.append(
-          TestFlakinessReport.FromTallies(component_row.key, t_counters, year,
-                                          week_number, day))
+          TestFlakinessReport.FromTallies(component_row.key, t_counters,
+                                          report_date))
 
   ndb.put_multi(entities)
-
