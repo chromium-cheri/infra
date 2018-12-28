@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8345657_9e378577",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2018-12-28T23:35:16Z",
+      "side": 1,
+      "message": "Since we have to regenerate the data after this CL, I\u0027d suggest making the data model support multiple projects just like the flake detection service.",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "0c1476d6b7c665b8449dd7b6720c616607cbd21a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
