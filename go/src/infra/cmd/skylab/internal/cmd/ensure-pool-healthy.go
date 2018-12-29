@@ -8,8 +8,8 @@ import (
 	"bufio"
 	"context"
 	"fmt"
+	"io"
 	"net/http"
-	"os"
 	"strings"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
@@ -55,8 +55,8 @@ type userError struct {
 	error
 }
 
-func (c *ensurePoolHealthyRun) printError(err error) {
-	fmt.Fprintf(os.Stderr, "%s\n\n", err)
+func (c *ensurePoolHealthyRun) printError(w io.Writer, err error) {
+	fmt.Fprintf(w, "%s\n\n", err)
 	switch err.(type) {
 	case userError:
 		c.Flags.Usage()
@@ -67,7 +67,7 @@ func (c *ensurePoolHealthyRun) printError(err error) {
 
 func (c *ensurePoolHealthyRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
-		c.printError(err)
+		c.printError(a.GetErr(), err)
 		return 1
 	}
 	return 0
@@ -97,17 +97,18 @@ func (c *ensurePoolHealthyRun) innerRun(a subcommands.Application, args []string
 	})
 
 	if c.dryrun {
-		fmt.Printf("DRYRUN: These changes are recommendations. Rerun without dryrun to apply changes.\n")
+		fmt.Fprintf(a.GetOut(), "DRYRUN: These changes are recommendations. Rerun without dryrun to apply changes.\n")
 	}
+	out := a.GetOut()
 	for _, m := range models {
-		if err := c.ensurePoolForModel(ctx, ic, target, m); err != nil {
+		if err := c.ensurePoolForModel(ctx, out, ic, target, m); err != nil {
 			return err
 		}
 	}
 	return nil
 }
 
-func (c *ensurePoolHealthyRun) ensurePoolForModel(ctx context.Context, ic fleet.InventoryClient, target, model string) error {
+func (c *ensurePoolHealthyRun) ensurePoolForModel(ctx context.Context, w io.Writer, ic fleet.InventoryClient, target, model string) error {
 	res, err := ic.EnsurePoolHealthy(
 		ctx,
 		&fleet.EnsurePoolHealthyRequest{
@@ -119,24 +120,24 @@ func (c *ensurePoolHealthyRun) ensurePoolForModel(ctx context.Context, ic fleet.
 	if err != nil {
 		return errors.Annotate(err, "ensure pool for %s", model).Err()
 	}
-	c.printEnsurePoolHealthyResult(model, target, res)
+	c.printEnsurePoolHealthyResult(w, model, target, res)
 	return nil
 }
 
-func (c *ensurePoolHealthyRun) printEnsurePoolHealthyResult(model, target string, res *fleet.EnsurePoolHealthyResponse) {
-	w := bufio.NewWriter(os.Stdout)
-	defer w.Flush()
+func (c *ensurePoolHealthyRun) printEnsurePoolHealthyResult(w io.Writer, model, target string, res *fleet.EnsurePoolHealthyResponse) {
+	bw := bufio.NewWriter(w)
+	defer bw.Flush()
 
-	fmt.Fprintf(w, "### Model: %s, Target: %s, Spare: %s\n", model, target, c.spare)
+	fmt.Fprintf(bw, "### Model: %s, Target: %s, Spare: %s\n", model, target, c.spare)
 	tp := res.GetTargetPoolStatus()
-	fmt.Fprintf(w, "New target pool status: %d/%d healthy\n", tp.GetHealthyCount(), tp.GetSize())
+	fmt.Fprintf(bw, "New target pool status: %d/%d healthy\n", tp.GetHealthyCount(), tp.GetSize())
 	sp := res.GetSparePoolStatus()
-	fmt.Fprintf(w, "New spare pool status: %d/%d healthy\n", sp.GetHealthyCount(), sp.GetSize())
+	fmt.Fprintf(bw, "New spare pool status: %d/%d healthy\n", sp.GetHealthyCount(), sp.GetSize())
 	if len(res.GetChanges()) > 0 {
-		fmt.Fprintf(w, "\n")
-		fmt.Fprintf(w, "Inventory changes:\n")
+		fmt.Fprintf(bw, "\n")
+		fmt.Fprintf(bw, "Inventory changes:\n")
 		for _, c := range res.GetChanges() {
-			fmt.Fprintf(w, "  %s: %s --> %s\n", c.DutId, c.OldPool, c.NewPool)
+			fmt.Fprintf(bw, "  %s: %s --> %s\n", c.DutId, c.OldPool, c.NewPool)
 		}
 	}
 	if len(res.GetFailures()) > 0 {
@@ -144,14 +145,14 @@ func (c *ensurePoolHealthyRun) printEnsurePoolHealthyResult(model, target string
 		for _, f := range res.Failures {
 			fs = append(fs, f.String())
 		}
-		fmt.Fprintf(w, "\n")
-		fmt.Fprintf(w, "Failures encountered: %s\n", strings.Join(fs, ", "))
+		fmt.Fprintf(bw, "\n")
+		fmt.Fprintf(bw, "Failures encountered: %s\n", strings.Join(fs, ", "))
 	}
 	if res.GetUrl() != "" {
-		fmt.Fprintf(w, "\n")
-		fmt.Fprintf(w, "Inventory changes commited at: %s\n", res.GetUrl())
+		fmt.Fprintf(bw, "\n")
+		fmt.Fprintf(bw, "Inventory changes commited at: %s\n", res.GetUrl())
 	}
-	fmt.Fprintf(w, "\n")
+	fmt.Fprintf(bw, "\n")
 }
 
 func (*ensurePoolHealthyRun) getTargetPool(args []string) (string, error) {
