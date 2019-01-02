@@ -1,0 +1,30 @@
+'use strict';
+
+class MrIssueTable extends ReduxMixin(Polymer.Element) {
+  static get is() {
+    return 'mr-issue-table';
+  }
+
+  static get properties() {
+    return {
+      columns: {
+        type: Array,
+        value: [],
+      },
+      rows: {
+        type: Array,
+        value: [],
+      },
+    };
+  }
+
+  isIssue(item) {
+    return item.type === 'issue';
+  }
+
+  isText(item) {
+    return item.type === 'text';
+  }
+}
+
+customElements.define(MrIssueTable.is, MrIssueTable);
