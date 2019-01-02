@@ -100,6 +100,7 @@ type usageError struct {
 }
 
 func (e *usageError) ReportUserError() {
+	panic(e)
 	fmt.Fprintf(os.Stderr, "%s\n", e.error)
 	e.flags.Usage()
 }

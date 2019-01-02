@@ -55,6 +55,7 @@ type ensurePoolHealthyRun struct {
 
 func (c *ensurePoolHealthyRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	if err := c.innerRun(a, args, env); err != nil {
+		panic(err)
 		PrintError(err)
 		return 1
 	}
