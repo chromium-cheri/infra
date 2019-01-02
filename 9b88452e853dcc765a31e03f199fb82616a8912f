@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "59b89f6c_5b06a6bc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-02T19:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8bd7b07_6e72f8e5",
+      "range": {
+        "startLine": 25,
+        "startChar": 25,
+        "endLine": 25,
+        "endChar": 35
+      },
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f32bc96f_82388b7a",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc77a4f_75125c03",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-02T19:59:05Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "f32bc96f_82388b7a",
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0e911a9d_06d47c33",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-02T19:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55682024_775982c4",
+      "range": {
+        "startLine": 64,
+        "startChar": 9,
+        "endLine": 64,
+        "endChar": 22
+      },
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bfefcf7_0387537a",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
         "patchSetId": 1
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "0d0a807f_6c521085",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-02T19:59:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bfefcf7_0387537a",
+      "range": {
+        "startLine": 80,
+        "startChar": 51,
+        "endLine": 80,
+        "endChar": 58
+      },
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1957f85_b85c957e",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
         "patchSetId": 1
@@ -102,6 +192,24 @@
       "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b921b30_69142cbe",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-02T19:59:05Z",
+      "side": 1,
+      "message": "Overkill? The only thing to align here is the list of inventory changes, which is aligned easily because the dut IDs are the same length and the pool names need not be aligned.\n\nI didn\u0027t use tabwriter for inventory changes in `ensure-pool-healthy` either.",
+      "parentUuid": "f1957f85_b85c957e",
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
