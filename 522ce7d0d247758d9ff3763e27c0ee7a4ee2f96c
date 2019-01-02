@@ -17,6 +17,24 @@
       "revId": "522ce7d0d247758d9ff3763e27c0ee7a4ee2f96c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd039889_d3357b7f",
+        "filename": "appengine/monorail/static/js/monitoring/client-logger.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-01-02T23:37:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61b0b9ab_edac7a10",
+      "revId": "522ce7d0d247758d9ff3763e27c0ee7a4ee2f96c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
