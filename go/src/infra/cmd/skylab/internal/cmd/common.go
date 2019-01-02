@@ -9,6 +9,7 @@ import (
 	"flag"
 	"fmt"
 	"net/http"
+	"os"
 
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -63,4 +64,42 @@ func newSwarmingService(service string, c *http.Client) (*swarming.Service, erro
 
 func swarmingTaskURL(e site.Environment, taskID string) string {
 	return fmt.Sprintf("%stask?id=%s", e.SwarmingService, taskID)
+}
+
+// UserErrorReporter reports a detailed error message to the user.
+//
+// PrintError() uses a UserErrorReporter to print multi-line user error details
+// along with the actual error.
+type UserErrorReporter interface {
+	ReportUserError()
+}
+
+// PrintError reports errors back to the user.
+//
+// Detailed error information is printed if err is a UserErrorReporter.
+func PrintError(err error) {
+	if u, ok := err.(UserErrorReporter); ok {
+		u.ReportUserError()
+	} else {
+		fmt.Fprintf(os.Stderr, "%s\n", err)
+	}
+}
+
+// NewUsageError creates a new error that also reports flags usage error
+// details.
+func NewUsageError(flags flag.FlagSet, format string, a ...interface{}) error {
+	return &usageError{
+		error: fmt.Errorf(format, a...),
+		flags: flags,
+	}
+}
+
+type usageError struct {
+	error
+	flags flag.FlagSet
+}
+
+func (e *usageError) ReportUserError() {
+	fmt.Fprintf(os.Stderr, "%s\n", e.error)
+	e.flags.Usage()
 }
