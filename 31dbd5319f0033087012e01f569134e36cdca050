@@ -91,6 +91,23 @@
       "revId": "31dbd5319f0033087012e01f569134e36cdca050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a888cab5_36389a33",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-02T21:51:15Z",
+      "side": 1,
+      "message": "I don\u0027t see test_types_without_retry_with_patch is used anywhere?",
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
