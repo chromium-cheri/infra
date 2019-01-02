@@ -1,0 +1,64 @@
+<link rel="import" href="../../../bower_components/polymer/polymer.html">
+
+<link rel="import" href="../../mr-bug-link/mr-bug-link.html">
+<link rel="import" href="../../redux/selectors.html">
+<link rel="import" href="../../redux/redux-mixin.html">
+<link rel="import" href="../shared/mr-flt-styles.html">
+
+<dom-module id="mr-issue-table">
+  <template>
+    <style include="mr-flt-styles">
+      :host {
+        display: block;
+      }
+      table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+      }
+      td, th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+      }
+      tr:nth-child(even) {
+        background-color: #dddddd;
+      }
+      tr.dragged {
+        opacity: .4;
+        background-color: purple;
+      }
+      .draggable {
+        cursor: grab;
+      }
+    </style>
+    <h3 class="medium-heading">Blocked on issues</h3>
+    <br />
+    <table>
+      <tr>
+        <template is="dom-repeat" items="[[columns]]" as="column">
+          <th>[[column]]</th>
+        </template>
+      </tr>
+      <template is="dom-repeat" items="[[rows]]" as="row">
+        <tr>
+          <template is="dom-repeat" items="[[row.cells]]" as="cell">
+            <td>
+              <template is="dom-if" if="[[isIssue(cell)]]">
+                <mr-bug-link
+                  project-name="[[cell.projectName]]"
+                  issue="[[cell.issue]]"
+                  is-closed="[[cell.isClosed]]"
+                ></mr-bug-link>
+              </template>
+              <template is="dom-if" if="[[isText(cell)]]">
+                [[cell.content]]
+              </template>
+            </td>
+          </template>
+        </tr>
+      </template>
+    </table>
+  </template>
+  <script src="./mr-issue-table.js"></script>
+</dom-module>
