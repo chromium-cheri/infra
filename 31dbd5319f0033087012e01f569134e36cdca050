@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b45ec53a_030eea3e",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2019-01-02T20:49:08Z",
+      "side": 1,
+      "message": "I don\u0027t know why this line of code was linked. The logic for this is unfortunately very convoluted. I\u0027ve filed a bug to simplify:\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d918669",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2000d509_286f8f89",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2019-01-02T20:49:08Z",
+      "side": 1,
+      "message": "this statement is accurate, but I found the wording to be confusing. Maybe something like:\n\nIn the \u0027without patch\u0027 test step, test failures from \u0027with patch\u0027 are retried multiple times. A failure on any test run will cause the test to be marked as a failure. This means that the test is flaky or deterministically failing on ToT, and causing the chromium_tests recipe to ignore the test failure in \u0027with patch\u0027.\n\nIn the \u0027retry with patch\u0027 test step, test failures from \u0027with patch\u0027 are retried multiple times. A failure on any test run will cause the test to be marked as failure. If all test runs succeed, then the test will be marked as a success.",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "761a3ff3_562ec34c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2019-01-02T20:49:08Z",
+      "side": 1,
+      "message": "The term \"new test failure\" comes from the code links you used above -- the semantics are rather unclear and suggest that the test was newly introduced. I suggest the following wording:\n\nA build is flaky if it fails and a subsequent retry [same CL/patchset/builder_id] succeeds. A test is flaky if it caused a flaky build to be marked as a failure. The criteria to detect such flaky tests are:",
+      "range": {
+        "startLine": 29,
+        "startChar": 73,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a972e6c_5f6d37fa",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2019-01-02T20:49:08Z",
+      "side": 1,
+      "message": "What about the case where \u0027retry with patch\u0027 is disabled, and \u0027without patch\u0027 is also skipped?",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
