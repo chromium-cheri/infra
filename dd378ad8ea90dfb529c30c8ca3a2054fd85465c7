@@ -16,6 +16,24 @@
       "revId": "dd378ad8ea90dfb529c30c8ca3a2054fd85465c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5706203_54f3b7d2",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/commalist_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-02T19:47:17Z",
+      "side": 1,
+      "message": "I expect that to rarely happen since you\u0027d have to manually quote it:\n\n skylab inventory -labs 2,3,4\n skylab inventory -labs \"2, 3, 4\"\n\nCurrently working on (whether to) adding this as a shared LUCI library where this can be considered.",
+      "parentUuid": "6976a1a0_eeed7829",
+      "revId": "dd378ad8ea90dfb529c30c8ca3a2054fd85465c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
