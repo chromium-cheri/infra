@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0e61209_f9290ec9",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-issue-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-03T00:14:09Z",
+      "side": 1,
+      "message": "I added the styles used in elements/chdir/mr-commit-table and elements/chdir/mr-comments-list.\nI\u0027ll figure out how to put this in one place in a follow-up CL :)",
+      "parentUuid": "bc6aeab0_69d314ca",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 39
+      },
+      "revId": "3c898ae24cb75cf47040c81166f56e433b37b637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "791c4b2e_9c5a8d85",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-issue-table.html",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "3c898ae24cb75cf47040c81166f56e433b37b637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43c65cf_e4293ab8",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-issue-table.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-03T00:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791c4b2e_9c5a8d85",
+      "range": {
+        "startLine": 20,
+        "startChar": 27,
+        "endLine": 20,
+        "endChar": 33
+      },
+      "revId": "3c898ae24cb75cf47040c81166f56e433b37b637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -72,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "bd5e1b5e_44f138be",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-issue-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-03T00:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e3b631c_a3cdf4c2",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "3c898ae24cb75cf47040c81166f56e433b37b637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeaf58fe_8307a182",
         "filename": "appengine/monorail/elements/flt/mr-metadata/mr-metadata.js",
         "patchSetId": 3
@@ -92,6 +164,30 @@
       "revId": "3c898ae24cb75cf47040c81166f56e433b37b637",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65ab03ae_5edd7f0f",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-03T00:14:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeaf58fe_8307a182",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 8
+      },
+      "revId": "3c898ae24cb75cf47040c81166f56e433b37b637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
