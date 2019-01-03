@@ -45,6 +45,30 @@
       "revId": "bd9788d9a470611434663320538627dc9234fd31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f02b5a_b7189c2a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-03T01:52:07Z",
+      "side": 1,
+      "message": "Addendum: the e.flags.Usage() should already have the right output set internally (if not, that\u0027s an upstream bug).  It\u0027s kind of confusing that the output it writes to is passed implicitly like this, but I don\u0027t think you want to solve it here.",
+      "parentUuid": "5d6d789c_16ada26a",
+      "range": {
+        "startLine": 103,
+        "startChar": 13,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "bd9788d9a470611434663320538627dc9234fd31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
