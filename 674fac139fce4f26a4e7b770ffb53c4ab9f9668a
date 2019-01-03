@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12bbbffa_f1ab07a1",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-03T16:25:11Z",
+      "side": 1,
+      "message": "Were these for debugging purpose?",
+      "revId": "674fac139fce4f26a4e7b770ffb53c4ab9f9668a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c77398d8_6232b377",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-03T16:25:11Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "674fac139fce4f26a4e7b770ffb53c4ab9f9668a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
