@@ -8,34 +8,102 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/common/data/stringset"
+
+	"infra/tricium/api/v1"
 )
 
 func TestHelperFunctions(t *testing.T) {
-	Convey("isSkipped skips generated expectations files", t, func() {
-		So(isSkipped("infra/recipes/recipes/foo.expected/bar.json"), ShouldBeTrue)
-		So(isSkipped("infra/recipes/recipes/foo.expected/bar.json"), ShouldBeTrue)
-		So(isSkipped("third_party/blink/web_tests/a/b/foo-expected.txt"), ShouldBeTrue)
+	// TODO(crbug.com/904007): Remove this after switching to .gitattributes files.
+	Convey("isSkipped", t, func() {
+		Convey("skips expectations files based on patterns", func() {
+			So(isSkipped("infra/recipes/recipes/foo.expected/bar.json"), ShouldBeTrue)
+			So(isSkipped("infra/recipes/recipes/foo.expected/bar.json"), ShouldBeTrue)
+			So(isSkipped("third_party/blink/web_tests/a/b/foo-expected.txt"), ShouldBeTrue)
+		})
+
+		Convey("skips proto files based on patterns", func() {
+			So(isSkipped("infra/infra/project/protos/foo_pb2.py"), ShouldBeTrue)
+			So(isSkipped("infra/infra/project/protos/foo.pb.go"), ShouldBeTrue)
+			So(isSkipped("infra/recipes/recipes/foo.expected/bar.json"), ShouldBeTrue)
+			So(isSkipped("third_party/blink/web_tests/a/b/foo-expected.txt"), ShouldBeTrue)
+		})
+
+		Convey("skips third-party files based on pattern", func() {
+			So(isSkipped("third_party/foo/a/b/bar.cc"), ShouldBeTrue)
+			// Blink is an exception.
+			So(isSkipped("third_party/blink/renderer/bar.cc"), ShouldBeFalse)
+		})
+
+		Convey("returns false for paths that shouldn't match", func() {
+			So(isSkipped("a/b/c/foo.cc"), ShouldBeFalse)
+			So(isSkipped("README.md"), ShouldBeFalse)
+			So(isSkipped("foothird_partybar.md"), ShouldBeFalse)
+			So(isSkipped("x/expected.json"), ShouldBeFalse)
+			So(isSkipped("x/expected.txt"), ShouldBeFalse)
+			So(isSkipped("x/expected.html"), ShouldBeFalse)
+			So(isSkipped("x/pb.go"), ShouldBeFalse)
+		})
 	})
 
-	Convey("isSkipped skips generated proto files", t, func() {
-		So(isSkipped("infra/infra/project/protos/foo_pb2.py"), ShouldBeTrue)
-		So(isSkipped("infra/infra/project/protos/foo.pb.go"), ShouldBeTrue)
-		So(isSkipped("infra/recipes/recipes/foo.expected/bar.json"), ShouldBeTrue)
-		So(isSkipped("third_party/blink/web_tests/a/b/foo-expected.txt"), ShouldBeTrue)
+	// TODO(crbug.com/904007): Remove this after switching to .gitattributes files.
+	Convey("filterSkippedFiles filters based on patterns", t, func() {
+		So(filterSkippedFiles(
+			[]*tricium.Data_File{
+				{Path: "a/b/c/foo.proto"},
+				{Path: "a/b/c/foo.pb.go"},
+				{Path: "web_tests/x-expected.txt"},
+				{Path: "web_tests/x.html"},
+			}),
+			ShouldResemble,
+			[]*tricium.Data_File{
+				{Path: "a/b/c/foo.proto"},
+				{Path: "web_tests/x.html"},
+			})
 	})
 
-	Convey("isSkipped skips third_party files except those in blink", t, func() {
-		So(isSkipped("third_party/foo/a/b/bar.cc"), ShouldBeTrue)
-		So(isSkipped("third_party/blink/renderer/bar.cc"), ShouldBeFalse)
+	Convey("Path listing helper functions", t, func() {
+		Convey("possibleGitattributesPaths lists all relevant paths", func() {
+			So(
+				possibleGitattributesPaths([]string{"one/two/foo.c"}),
+				ShouldResemble,
+				[]string{
+					".gitattributes",
+					"one/.gitattributes",
+					"one/two/.gitattributes",
+				})
+		})
+		Convey("possibleGitattributesPaths works for multiple paths", func() {
+			So(
+				possibleGitattributesPaths([]string{
+					"one/bar.c",
+					"one/two/foo.c",
+					"one/two/foo.h",
+					"one/other/x.txt",
+				}),
+				ShouldResemble,
+				[]string{
+					".gitattributes",
+					"one/.gitattributes",
+					"one/other/.gitattributes",
+					"one/two/.gitattributes",
+				})
+		})
+
+		Convey("ancestorDirectories lists all ancestor paths", func() {
+			// ancestorDirectories is a helper function that returns
+			// the union set of ancestor directories for the given paths.
+			So(ancestorDirectories([]string{"a/b/c/foo.proto"}),
+				ShouldResemble,
+				stringset.NewFromSlice("", "a", "a/b", "a/b/c"))
+			So(ancestorDirectories([]string{"a/b/c/foo.proto", "x/y/foo.c"}),
+				ShouldResemble,
+				stringset.NewFromSlice("", "a", "a/b", "a/b/c", "x", "x/y"))
+		})
 	})
 
-	Convey("isSkipped returns false for paths that shouldn't match", t, func() {
-		So(isSkipped("a/b/c/foo.cc"), ShouldBeFalse)
-		So(isSkipped("README.md"), ShouldBeFalse)
-		So(isSkipped("foothird_partybar.md"), ShouldBeFalse)
-		So(isSkipped("x/expected.json"), ShouldBeFalse)
-		So(isSkipped("x/expected.txt"), ShouldBeFalse)
-		So(isSkipped("x/expected.html"), ShouldBeFalse)
-		So(isSkipped("x/pb.go"), ShouldBeFalse)
+	Convey("Splitting null-separated and terminated strings", t, func() {
+		So(splitNull("f 1\x00"), ShouldResemble, []string{"f 1"})
+		So(splitNull("f 1\x00f 2\x00"), ShouldResemble, []string{"f 1", "f 2"})
 	})
 }
