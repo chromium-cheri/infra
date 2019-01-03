@@ -10,3 +10,8 @@
 /infra/__init__.py            recipes
 /infra/tools/__init__.py      recipes
 /infra/tools/dockerbuild/**   recipes
+
+# Skip Tricium for recipe expectation files and generated proto files.
+**/*.expected/*.json skip-tricium
+*.pb.go skip-tricium
+*_pb2.py skip-tricium
