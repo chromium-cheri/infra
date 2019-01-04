@@ -16,7 +16,6 @@ package inventory
 
 import (
 	"fmt"
-	"infra/appengine/crosskylabadmin/app/config"
 	"infra/libs/skylab/inventory"
 	"net/url"
 
@@ -28,47 +27,14 @@ import (
 	"golang.org/x/net/context"
 )
 
-func commitLabInventory(ctx context.Context, client gerrit.GerritClient, lab *inventory.Lab) (url string, err error) {
-	ls, err := inventory.WriteLabToString(lab)
-	if err != nil {
-		return "", errors.Annotate(err, "commit lab inventory changes").Err()
-	}
-
-	cu, err := commitLabInventoryStr(ctx, client, ls)
-	if err != nil {
-		return "", errors.Annotate(err, "commit lab inventory changes").Err()
-	}
-	return cu, nil
-}
-
-func commitLabInventoryStr(ctx context.Context, client gerrit.GerritClient, lab string) (url string, err error) {
-	inventoryConfig := config.Get(ctx).Inventory
-	path := inventoryConfig.LabDataPath
-	return commitStringToFile(ctx, client, lab, path)
-}
-
 func commitInfraInventory(ctx context.Context, client gerrit.GerritClient, infra *inventory.Infrastructure) (url string, err error) {
-	is, err := inventory.WriteInfrastructureToString(infra)
-	if err != nil {
-		return "", errors.Annotate(err, "commit infra inventory changes").Err()
-	}
-
-	cu, err := commitInfraInventoryStr(ctx, client, is)
-	if err != nil {
-		return "", errors.Annotate(err, "commit infra inventory changes").Err()
-	}
-	return cu, nil
+	return "", errors.New("not implemented")
 }
 
-func commitInfraInventoryStr(ctx context.Context, client gerrit.GerritClient, infra string) (url string, err error) {
-	inventoryConfig := config.Get(ctx).Inventory
-	path := inventoryConfig.InfrastructureDataPath
-	return commitStringToFile(ctx, client, infra, path)
-}
-
-func commitStringToFile(ctx context.Context, client gerrit.GerritClient, contents string, path string) (url string, err error) {
-	inventoryConfig := config.Get(ctx).Inventory
-
+// commitInventoryFiles commits files to the inventory repo.
+//
+// fileContents maps file paths in the repo to the new contents at those paths.
+func commitInventoryFiles(ctx context.Context, client gerrit.GerritClient, project string, branch string, fileContents map[string]string) (int, error) {
 	var changeInfo *gerrit.ChangeInfo
 	defer func() {
 		if changeInfo != nil {
@@ -76,28 +42,30 @@ func commitStringToFile(ctx context.Context, client gerrit.GerritClient, content
 		}
 	}()
 
-	changeInfo, err = client.CreateChange(ctx, &gerrit.CreateChangeRequest{
-		Project: inventoryConfig.Project,
-		Ref:     inventoryConfig.Branch,
+	changeInfo, err := client.CreateChange(ctx, &gerrit.CreateChangeRequest{
+		Project: project,
+		Ref:     branch,
 		Subject: changeSubject(ctx),
 	})
 	if err != nil {
-		return "", err
+		return -1, err
 	}
 
-	if _, err = client.ChangeEditFileContent(ctx, &gerrit.ChangeEditFileContentRequest{
-		Number:   changeInfo.Number,
-		Project:  changeInfo.Project,
-		FilePath: path,
-		Content:  []byte(contents),
-	}); err != nil {
-		return "", err
+	for path, contents := range fileContents {
+		if _, err = client.ChangeEditFileContent(ctx, &gerrit.ChangeEditFileContentRequest{
+			Number:   changeInfo.Number,
+			Project:  changeInfo.Project,
+			FilePath: path,
+			Content:  []byte(contents),
+		}); err != nil {
+			return -1, err
+		}
 	}
 	if _, err = client.ChangeEditPublish(ctx, &gerrit.ChangeEditPublishRequest{
 		Number:  changeInfo.Number,
 		Project: changeInfo.Project,
 	}); err != nil {
-		return "", err
+		return -1, err
 	}
 
 	ci, err := client.GetChange(ctx, &gerrit.GetChangeRequest{
@@ -105,7 +73,7 @@ func commitStringToFile(ctx context.Context, client gerrit.GerritClient, content
 		Options: []gerrit.QueryOption{gerrit.QueryOption_CURRENT_REVISION},
 	})
 	if err != nil {
-		return "", err
+		return -1, err
 	}
 
 	if _, err = client.SetReview(ctx, &gerrit.SetReviewRequest{
@@ -117,32 +85,28 @@ func commitStringToFile(ctx context.Context, client gerrit.GerritClient, content
 			"Verified":    1,
 		},
 	}); err != nil {
-		return "", err
+		return -1, err
 	}
 
 	if _, err := client.SubmitChange(ctx, &gerrit.SubmitChangeRequest{
 		Number:  changeInfo.Number,
 		Project: changeInfo.Project,
 	}); err != nil {
-		return "", err
+		return -1, err
 	}
 
-	cu, err := changeURL(inventoryConfig.GerritHost, changeInfo)
-	if err != nil {
-		return "", err
-	}
-
+	cn := int(changeInfo.Number)
 	// Successful: do not abandon change beyond this point.
 	changeInfo = nil
-	return cu, nil
+	return cn, nil
 }
 
-func changeURL(host string, ci *gerrit.ChangeInfo) (string, error) {
-	p, err := url.PathUnescape(ci.Project)
+func changeURL(host string, project string, changeNumber int) (string, error) {
+	p, err := url.PathUnescape(project)
 	if err != nil {
 		return "", err
 	}
-	return fmt.Sprintf("https://%s/c/%s/+/%d", host, p, ci.Number), nil
+	return fmt.Sprintf("https://%s/c/%s/+/%d", host, p, changeNumber), nil
 }
 
 func changeSubject(ctx context.Context) string {
