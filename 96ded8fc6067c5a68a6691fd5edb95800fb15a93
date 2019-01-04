@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b114dff_510c3440",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-04T19:48:55Z",
+      "side": 1,
+      "message": "I know this isn\u0027t from this CL, but you can handle this separately at your leisure.  This cam be simplified as\n\n if !removeDutFromServer(server, removal.DutId) {\n   continue\n }\n\nor \n\n if removed :\u003d removeDutFromServer(server, removal.DutId); !removed {\n   continue\n }",
+      "revId": "96ded8fc6067c5a68a6691fd5edb95800fb15a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
