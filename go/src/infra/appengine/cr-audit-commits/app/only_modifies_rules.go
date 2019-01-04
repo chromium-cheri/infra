@@ -65,6 +65,26 @@ func OnlyModifiesDirRule(ctx context.Context, ap *AuditParams, rc *RelevantCommi
 	})
 }
 
+// OnlyModifiesFilesAndDirsRule is a shared implementation for RuleFuncs which
+// verify that only the given files and directories are modified by the audited
+// CL.
+func OnlyModifiesFilesAndDirsRule(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients, ruleName string, files, dirs []string) *RuleResult {
+	paths := make([]*Path, 0, len(files)+len(dirs))
+	for _, f := range files {
+		paths = append(paths, &Path{
+			Name: f,
+			Type: TYPE_FILE,
+		})
+	}
+	for _, d := range dirs {
+		paths = append(paths, &Path{
+			Name: d,
+			Type: TYPE_DIR,
+		})
+	}
+	return OnlyModifiesPathsRule(ctx, ap, rc, cs, ruleName, paths)
+}
+
 // Path is a struct describing a file or directory within the git repo.
 type Path struct {
 	Name string
