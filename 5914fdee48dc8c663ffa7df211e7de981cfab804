@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95d6e6dc_b249c032",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-04T00:34:28Z",
+      "side": 1,
+      "message": "isn\u0027t this supposed to choose a server if this is blank?",
+      "revId": "5914fdee48dc8c663ffa7df211e7de981cfab804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8df81b9_f691b15e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-04T00:34:28Z",
+      "side": 1,
+      "message": "You can use server.GetHostname() instead of this construction",
+      "revId": "5914fdee48dc8c663ffa7df211e7de981cfab804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc2b44dd_4c9227b9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-04T00:34:28Z",
+      "side": 1,
+      "message": "nit: you are using long variable names throughout, you may as well just use gerritClient here.",
+      "range": {
+        "startLine": 401,
+        "startChar": 1,
+        "endLine": 401,
+        "endChar": 8
+      },
+      "revId": "5914fdee48dc8c663ffa7df211e7de981cfab804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f7e3af8_878944e4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-04T00:34:28Z",
+      "side": 1,
+      "message": "reuse findNamedServer?",
+      "range": {
+        "startLine": 413,
+        "startChar": 5,
+        "endLine": 413,
+        "endChar": 15
+      },
+      "revId": "5914fdee48dc8c663ffa7df211e7de981cfab804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
