@@ -28,20 +28,20 @@ import (
 	"golang.org/x/net/context"
 )
 
-func commitInventory(ctx context.Context, client gerrit.GerritClient, lab *inventory.Lab) (string, error) {
+func commitInventory(ctx context.Context, client gerrit.GerritClient, baseCommit string, lab *inventory.Lab) (string, error) {
 	ls, err := inventory.WriteLabToString(lab)
 	if err != nil {
 		return "", errors.Annotate(err, "commit inventory changes").Err()
 	}
 
-	cu, err := commitInventoryStr(ctx, client, ls)
+	cu, err := commitInventoryStr(ctx, client, baseCommit, ls)
 	if err != nil {
 		return "", errors.Annotate(err, "commit inventory changes").Err()
 	}
 	return cu, nil
 }
 
-func commitInventoryStr(ctx context.Context, client gerrit.GerritClient, lab string) (string, error) {
+func commitInventoryStr(ctx context.Context, client gerrit.GerritClient, baseCommit string, lab string) (string, error) {
 	var changeInfo *gerrit.ChangeInfo
 	defer func() {
 		if changeInfo != nil {
@@ -52,9 +52,10 @@ func commitInventoryStr(ctx context.Context, client gerrit.GerritClient, lab str
 	inventoryConfig := config.Get(ctx).Inventory
 
 	changeInfo, err := client.CreateChange(ctx, &gerrit.CreateChangeRequest{
-		Project: inventoryConfig.Project,
-		Ref:     inventoryConfig.Branch,
-		Subject: changeSubject(ctx),
+		Project:    inventoryConfig.Project,
+		Ref:        inventoryConfig.Branch,
+		Subject:    changeSubject(ctx),
+		BaseCommit: baseCommit,
 	})
 	if err != nil {
 		return "", err

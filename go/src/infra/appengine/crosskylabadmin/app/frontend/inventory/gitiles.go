@@ -18,6 +18,7 @@ import (
 	"archive/tar"
 	"bytes"
 	"compress/gzip"
+	"fmt"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/libs/skylab/inventory"
 	"io"
@@ -29,9 +30,26 @@ import (
 	"golang.org/x/net/context"
 )
 
-// fetchLabInventory fetches and parses the inventory data from gitiles.
-func fetchLabInventory(ctx context.Context, gc gitiles.GitilesClient) (*inventory.Lab, error) {
-	lData, err := fetchLabInventoryData(ctx, gc)
+// fetchLatestSHA1 fetches the SHA1 for latest inventory commit.
+func fetchLatestSHA1(ctx context.Context, gc gitiles.GitilesClient) (string, error) {
+	ic := config.Get(ctx).Inventory
+	resp, err := gc.Log(ctx, &gitiles.LogRequest{
+		Project:    ic.Project,
+		Committish: fmt.Sprintf("refs/heads/%s", ic.Branch),
+		PageSize:   1,
+	})
+	if err != nil {
+		return "", errors.Annotate(err, "fetch sha1 for %s branch of %s", ic.Branch, ic.Project).Err()
+	}
+	if len(resp.Log) == 0 {
+		return "", fmt.Errorf("fetch sha1 for %s branch of %s: empty git-log", ic.Branch, ic.Project)
+	}
+	return resp.Log[0].GetId(), nil
+}
+
+// fetchLabInventory fetches and parses the inventory data from gitiles at give ref.
+func fetchLabInventory(ctx context.Context, gc gitiles.GitilesClient, ref string) (*inventory.Lab, error) {
+	lData, err := fetchLabInventoryData(ctx, gc, ref)
 	if err != nil {
 		return nil, err
 	}
@@ -42,11 +60,11 @@ func fetchLabInventory(ctx context.Context, gc gitiles.GitilesClient) (*inventor
 	return &lab, nil
 }
 
-func fetchLabInventoryData(ctx context.Context, gc gitiles.GitilesClient) (string, error) {
+func fetchLabInventoryData(ctx context.Context, gc gitiles.GitilesClient, ref string) (string, error) {
 	ic := config.Get(ctx).Inventory
 	req := &gitiles.ArchiveRequest{
 		Project: ic.Project,
-		Ref:     ic.Branch,
+		Ref:     ref,
 		Format:  gitiles.ArchiveRequest_GZIP,
 	}
 	a, err := gc.Archive(ctx, req)
