@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "22046ae3_faf082da",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-04T02:04:23Z",
+      "side": 1,
+      "message": "nit: baseCommitSha ? it\u0027s not blindingly obvious from context what baseCommit specifies.",
+      "revId": "a1ef5cecbb61ecd4d35b427bc5fe099e93adc528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9cfe8ec_ae8026ac",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-04T02:04:23Z",
+      "side": 1,
+      "message": "typo: given",
+      "revId": "a1ef5cecbb61ecd4d35b427bc5fe099e93adc528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8785b3a_985a4850",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-04T02:04:23Z",
+      "side": 1,
+      "message": "why are we receiving ref as an argument in this case, but pulling it off of ic.Branch in fetchLatestSHA1?",
+      "revId": "a1ef5cecbb61ecd4d35b427bc5fe099e93adc528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
