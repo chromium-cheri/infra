@@ -36,9 +36,9 @@ import (
 type GitStore struct {
 	*inventory.Lab
 
-	gerritC  gerrit.GerritClient
-	gitilesC gitiles.GitilesClient
-	valid    bool
+	gerritC    gerrit.GerritClient
+	gitilesC   gitiles.GitilesClient
+	latestSHA1 string
 }
 
 // NewGitStore returns a new GitStore.
@@ -48,20 +48,19 @@ func NewGitStore(gerritC gerrit.GerritClient, gitilesC gitiles.GitilesClient) *G
 	return &GitStore{
 		gerritC:  gerritC,
 		gitilesC: gitilesC,
-		valid:    false,
 	}
 }
 
 // Commit commits the current inventory data in the store to git.
 func (g *GitStore) Commit(ctx context.Context) (string, error) {
-	if !g.valid {
+	if g.latestSHA1 == "" {
 		return "", errors.New("can not commit invalid store")
 	}
-	u, err := commitLabInventory(ctx, g.gerritC, g.Lab)
+	u, err := commitLabInventory(ctx, g.gerritC, g.latestSHA1, g.Lab)
 	if err == nil {
 		// Successful commit implies our refreshed data is not longer current, so
 		// the store cache is invalid.
-		g.valid = false
+		g.latestSHA1 = ""
 		g.Lab = nil
 	}
 	return u, err
@@ -69,11 +68,16 @@ func (g *GitStore) Commit(ctx context.Context) (string, error) {
 
 // Refresh populates inventory data in the store from git.
 func (g *GitStore) Refresh(ctx context.Context) error {
-	l, err := fetchLabInventory(ctx, g.gitilesC)
+	m, err := fetchLatestSHA1(ctx, g.gitilesC)
+	if err != nil {
+		return errors.Annotate(err, "gitstore refresh").Err()
+	}
+	g.latestSHA1 = m
+
+	l, err := fetchLabInventory(ctx, g.gitilesC, g.latestSHA1)
 	if err != nil {
 		return errors.Annotate(err, "gitstore refresh").Err()
 	}
 	g.Lab = l
-	g.valid = true
 	return nil
 }

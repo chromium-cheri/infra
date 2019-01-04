@@ -28,23 +28,17 @@ import (
 	"golang.org/x/net/context"
 )
 
-func commitLabInventory(ctx context.Context, client gerrit.GerritClient, lab *inventory.Lab) (url string, err error) {
+func commitLabInventory(ctx context.Context, client gerrit.GerritClient, baseCommitSha string, lab *inventory.Lab) (string, error) {
 	ls, err := inventory.WriteLabToString(lab)
 	if err != nil {
 		return "", errors.Annotate(err, "commit lab inventory changes").Err()
 	}
 
-	cu, err := commitLabInventoryStr(ctx, client, ls)
+	cu, err := commitLabInventoryStr(ctx, client, baseCommitSha, ls)
 	if err != nil {
 		return "", errors.Annotate(err, "commit lab inventory changes").Err()
 	}
 	return cu, nil
-}
-
-func commitLabInventoryStr(ctx context.Context, client gerrit.GerritClient, lab string) (url string, err error) {
-	inventoryConfig := config.Get(ctx).Inventory
-	path := inventoryConfig.LabDataPath
-	return commitStringToFile(ctx, client, lab, path)
 }
 
 func commitInfraInventory(ctx context.Context, client gerrit.GerritClient, infra *inventory.Infrastructure) (url string, err error) {
@@ -63,12 +57,17 @@ func commitInfraInventory(ctx context.Context, client gerrit.GerritClient, infra
 func commitInfraInventoryStr(ctx context.Context, client gerrit.GerritClient, infra string) (url string, err error) {
 	inventoryConfig := config.Get(ctx).Inventory
 	path := inventoryConfig.InfrastructureDataPath
-	return commitStringToFile(ctx, client, infra, path)
+	// TODO(pprabhu) FIXME
+	return commitStringToFile(ctx, client, "", infra, path)
 }
 
-func commitStringToFile(ctx context.Context, client gerrit.GerritClient, contents string, path string) (url string, err error) {
+func commitLabInventoryStr(ctx context.Context, client gerrit.GerritClient, baseCommitSha string, lab string) (string, error) {
 	inventoryConfig := config.Get(ctx).Inventory
+	path := inventoryConfig.LabDataPath
+	return commitStringToFile(ctx, client, baseCommitSha, lab, path)
+}
 
+func commitStringToFile(ctx context.Context, client gerrit.GerritClient, baseCommitSha string, contents string, path string) (url string, err error) {
 	var changeInfo *gerrit.ChangeInfo
 	defer func() {
 		if changeInfo != nil {
@@ -76,10 +75,12 @@ func commitStringToFile(ctx context.Context, client gerrit.GerritClient, content
 		}
 	}()
 
+	inventoryConfig := config.Get(ctx).Inventory
 	changeInfo, err = client.CreateChange(ctx, &gerrit.CreateChangeRequest{
-		Project: inventoryConfig.Project,
-		Ref:     inventoryConfig.Branch,
-		Subject: changeSubject(ctx),
+		Project:    inventoryConfig.Project,
+		Ref:        inventoryConfig.Branch,
+		Subject:    changeSubject(ctx),
+		BaseCommit: baseCommitSha,
 	})
 	if err != nil {
 		return "", err
