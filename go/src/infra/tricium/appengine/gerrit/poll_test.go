@@ -196,6 +196,29 @@ func TestPollProjectBasicBehavior(t *testing.T) {
 			projects["infra"].Repos[1].GetGerritProject(),
 		}
 
+		flaggedRevisions := map[string]gr.RevisionInfo{
+			"curRev": {
+				Files:             map[string]*gr.FileInfo{"README.md": {}},
+				MessageWithFooter: "Hello\nThis is a revision message\nWith some footers\nNOTRICIUM:true\nAnother=value",
+			},
+			"oldRev": {
+				Files: map[string]*gr.FileInfo{"another.go": {}},
+			},
+			"olderRev": {
+				Files: map[string]*gr.FileInfo{"another1.go": {}},
+			},
+		}
+
+		unflaggedRevisions := map[string]gr.RevisionInfo{
+			"curRev": {
+				Files:             map[string]*gr.FileInfo{"README.md": {}},
+				MessageWithFooter: "Hello\nThis is a revision message\nWith some footers\nSomething=value",
+			},
+			"olderRev": {
+				Files: map[string]*gr.FileInfo{"another1.go": {}},
+			},
+		}
+
 		Convey("First poll, no changes", func() {
 			api := &mockPollRestAPI{}
 			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
@@ -444,6 +467,70 @@ func TestPollProjectBasicBehavior(t *testing.T) {
 						}), ShouldBeNil)
 					}
 				}
+			})
+		})
+
+		Convey("Poll when all changes have NOTRICIUM description flag", func() {
+			api := &mockPollRestAPI{}
+			lastChangeTs := clock.Now(ctx)
+
+			for _, gd := range gerritProjects {
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       flaggedRevisions,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+			}
+
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			Convey("Removes all flagged changes", func() {
+				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
+			})
+		})
+
+		Convey("Poll when changes not all changes have NOTRICIUM description flag", func() {
+			api := &mockPollRestAPI{}
+			lastChangeTs := clock.Now(ctx)
+			// Add an un-flagged change and a flagged change in each.
+			for _, gd := range gerritProjects {
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       unflaggedRevisions,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       flaggedRevisions,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+			}
+
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			Convey("Keeps all un-flagged changes", func() {
+				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, len(gerritProjects))
 			})
 		})
 	})
