@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c43e2021_a38fe540",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-04T18:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22046ae3_faf082da",
+      "revId": "a1ef5cecbb61ecd4d35b427bc5fe099e93adc528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9cfe8ec_ae8026ac",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "e4b520a3_f586b5df",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-04T18:59:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9cfe8ec_ae8026ac",
+      "revId": "a1ef5cecbb61ecd4d35b427bc5fe099e93adc528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8785b3a_985a4850",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "a1ef5cecbb61ecd4d35b427bc5fe099e93adc528",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0653a2cb_5650c3f6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/gitiles.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-04T18:59:13Z",
+      "side": 1,
+      "message": "Good point, project/branch should be injected as explicit arguments in gitiles.go and gerrit.go\n\nFollow up CL incoming.",
+      "parentUuid": "a8785b3a_985a4850",
+      "revId": "a1ef5cecbb61ecd4d35b427bc5fe099e93adc528",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
