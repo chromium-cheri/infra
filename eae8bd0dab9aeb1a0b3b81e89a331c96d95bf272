@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a5e9a4d_a059cc8f",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-04T19:54:48Z",
+      "side": 1,
+      "message": "Although it\u0027s common practice to use very short variable names in Go, I personally feel it\u0027s more readable to avoid abbreviations, especially when the full word is not much longer and is a regular English word -- so in this case, I\u0027d use `changes`, and below either `change` or `c`, and either `filteredChanges` or `filtered`. (This is personal preference, so optional).",
+      "range": {
+        "startLine": 267,
+        "startChar": 28,
+        "endLine": 267,
+        "endChar": 32
+      },
+      "revId": "eae8bd0dab9aeb1a0b3b81e89a331c96d95bf272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708a814b_c6a7a167",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-04T19:54:48Z",
+      "side": 1,
+      "message": "I think for other similar flags, things like \"True\" and maybe \"yes\" may be accepted. Although the only docs I found just say to use \"true\" (https://dev.chromium.org/developers/testing/commit-queue).\n\nSo, perhaps optionally convert value to lowercase with strings.ToLower. But committing like this is also OK.",
+      "range": {
+        "startLine": 271,
+        "startChar": 37,
+        "endLine": 271,
+        "endChar": 52
+      },
+      "revId": "eae8bd0dab9aeb1a0b3b81e89a331c96d95bf272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efffbf44_9762d5cc",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-04T19:54:48Z",
+      "side": 1,
+      "message": "Note, for Gerrit footers it\u0027s usually \"Flag: Value\", but I think this function handles that by trimming space.",
+      "range": {
+        "startLine": 490,
+        "startChar": 35,
+        "endLine": 490,
+        "endChar": 45
+      },
+      "revId": "eae8bd0dab9aeb1a0b3b81e89a331c96d95bf272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f902859c_ef878420",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-04T19:54:48Z",
+      "side": 1,
+      "message": "Optionally maybe test some other variations.",
+      "range": {
+        "startLine": 202,
+        "startChar": 78,
+        "endLine": 202,
+        "endChar": 92
+      },
+      "revId": "eae8bd0dab9aeb1a0b3b81e89a331c96d95bf272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
