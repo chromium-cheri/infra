@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "939e7bea_41d7b053",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-issue-table.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-01-04T18:20:59Z",
+      "side": 1,
+      "message": "Is there a way to lock the x position of elements being dragged so they can only be dragged up and down and not side to side? Not sure if this is possible but would be nice.",
+      "range": {
+        "startLine": 43,
+        "startChar": 6,
+        "endLine": 43,
+        "endChar": 16
+      },
+      "revId": "77968a97bed95bc6236f99c6adf206938d0f4098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f0436a7_007815e3",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-issue-table.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-01-04T18:20:59Z",
+      "side": 1,
+      "message": "\u003cbr /\u003e\u0027s shouldn\u0027t be necessary after block-level elements, would it make more sense to replace this with margin?",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "77968a97bed95bc6236f99c6adf206938d0f4098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eadc079_212a8228",
+        "filename": "appengine/monorail/elements/flt/mr-metadata/mr-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-01-04T18:20:59Z",
+      "side": 1,
+      "message": "🌳 (there was no log emoji)",
+      "revId": "77968a97bed95bc6236f99c6adf206938d0f4098",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
