@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "499d9b84_2d9d5582",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-05T01:33:34Z",
+      "side": 1,
+      "message": "It is for reader of this code to understand where this assumption is supported.\n\nThanks for the bug!",
+      "parentUuid": "b45ec53a_030eea3e",
+      "range": {
+        "startLine": 18,
+        "startChar": 13,
+        "endLine": 18,
+        "endChar": 21
+      },
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2000d509_286f8f89",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "31dbd5319f0033087012e01f569134e36cdca050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "627629bd_ca07ce96",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-05T01:33:34Z",
+      "side": 1,
+      "message": "Thanks for the feedback and suggestions!\n\nTo be concise, I added \"Note that failed tests in (without patch) are ignored, but failed tests in (retry with patch) will fail the build\" here, and added \"and optionally (retry with patch)\" to the 1st assumption.\n\nFor the statements here, I\u0027d focus on whether the tests are marked as failures or not in the test step, regardless of how the results are interpreted for the build. The later is already handled by the criteria below.",
+      "parentUuid": "2000d509_286f8f89",
+      "range": {
+        "startLine": 20,
+        "startChar": 40,
+        "endLine": 20,
+        "endChar": 47
+      },
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "93bc29e5_452428d6",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-05T01:33:34Z",
+      "side": 1,
+      "message": "I like this concise wording, but the first one is not accurate: a flaky build could be a failed build that happened after a successful build (it is not for failed builds to happen before a successful build).\n\nI reworded according to your feedback. I think it is clear now :)",
+      "parentUuid": "761a3ff3_562ec34c",
+      "range": {
+        "startLine": 29,
+        "startChar": 73,
+        "endLine": 29,
+        "endChar": 77
+      },
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a972e6c_5f6d37fa",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "de060e97_0fd65f3c",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-05T01:33:34Z",
+      "side": 1,
+      "message": "It is not supported as mentioned in the Caveat below.",
+      "parentUuid": "9a972e6c_5f6d37fa",
+      "range": {
+        "startLine": 40,
+        "startChar": 53,
+        "endLine": 40,
+        "endChar": 60
+      },
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a888cab5_36389a33",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 3
@@ -108,6 +204,24 @@
       "revId": "31dbd5319f0033087012e01f569134e36cdca050",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d27bc7_ce37d783",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-05T01:33:34Z",
+      "side": 1,
+      "message": "Good catch! I changed the query a few times and forgot to add the filtering back!",
+      "parentUuid": "a888cab5_36389a33",
+      "revId": "31dbd5319f0033087012e01f569134e36cdca050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
