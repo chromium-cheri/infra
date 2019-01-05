@@ -196,6 +196,30 @@ func TestPollProjectBasicBehavior(t *testing.T) {
 			projects["infra"].Repos[1].GetGerritProject(),
 		}
 
+		flaggedRevisions := revisionGenerator(
+			"Hello\nThis is a revision message\nWith some footers\nNOTRICIUM:true\nAnother=value",
+		)
+
+		capitalizedFlaggedRevisions := revisionGenerator(
+			"NOTRICIUM:TRUE",
+		)
+
+		yesFlaggedRevisions := revisionGenerator(
+			"NOTRICIUM:yes",
+		)
+
+		falseFlaggedRevisions := revisionGenerator(
+			"NOTRICIUM:no",
+		)
+
+		camelCaseFlagRevision := revisionGenerator(
+			"noTricium:yes",
+		)
+
+		unflaggedRevisions := revisionGenerator(
+			"Hello\nThis is a revision message\nWith some footers\nSomething=value",
+		)
+
 		Convey("First poll, no changes", func() {
 			api := &mockPollRestAPI{}
 			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
@@ -446,6 +470,209 @@ func TestPollProjectBasicBehavior(t *testing.T) {
 				}
 			})
 		})
+
+		Convey("Poll when changes have NOTRICIUM:true description flag", func() {
+			api := &mockPollRestAPI{}
+			lastChangeTs := clock.Now(ctx)
+
+			for _, gd := range gerritProjects {
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       flaggedRevisions,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+			}
+
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			Convey("Removes all flagged changes", func() {
+				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
+			})
+		})
+
+		Convey("Poll when changes have noTricium:true description flag", func() {
+			api := &mockPollRestAPI{}
+			lastChangeTs := clock.Now(ctx)
+
+			for _, gd := range gerritProjects {
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       camelCaseFlagRevision,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+			}
+
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			Convey("Removes all flagged changes", func() {
+				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
+			})
+		})
+
+		Convey("Poll when changes have NOTRICIUM:TRUE description flag", func() {
+			api := &mockPollRestAPI{}
+			lastChangeTs := clock.Now(ctx)
+
+			for _, gd := range gerritProjects {
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       capitalizedFlaggedRevisions,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+			}
+
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			Convey("Removes all flagged changes", func() {
+				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
+			})
+		})
+
+		Convey("Poll when changes have NOTRICIUM:yes description flag", func() {
+			api := &mockPollRestAPI{}
+			lastChangeTs := clock.Now(ctx)
+
+			for _, gd := range gerritProjects {
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       yesFlaggedRevisions,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+			}
+
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			Convey("Removes all flagged changes", func() {
+				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
+			})
+		})
+
+		Convey("Poll when changes have NOTRICIUM:false description flag", func() {
+			api := &mockPollRestAPI{}
+			lastChangeTs := clock.Now(ctx)
+
+			for _, gd := range gerritProjects {
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       falseFlaggedRevisions,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+			}
+
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			Convey("Doesn't remove false flagged changes", func() {
+				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, len(gerritProjects))
+			})
+		})
+
+		Convey("Poll when changes not all changes have NOTRICIUM description flag", func() {
+			api := &mockPollRestAPI{}
+			lastChangeTs := clock.Now(ctx)
+			// Add an un-flagged change and a flagged change in each.
+			for _, gd := range gerritProjects {
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       unflaggedRevisions,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+
+				api.addChanges(gd.Host, gd.Project, []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Revisions:       flaggedRevisions,
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				})
+			}
+
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			Convey("Keeps all un-flagged changes", func() {
+				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, len(gerritProjects))
+			})
+		})
+
+		Convey("Poll with single project with alternating NOTRICIUM:true and NOTRICIUM:false changes", func() {
+			api := &mockPollRestAPI{}
+			numChanges := 10
+			lastChangeTs := clock.Now(ctx)
+			gd := gerritProjects[0]
+
+			for i := 0; i < numChanges; i++ {
+				changeTemplate := []gr.ChangeInfo{
+					{
+						ID:              "project~branch~Ideadc0de",
+						Project:         gd.Project,
+						Status:          "NEW",
+						CurrentRevision: "curRev",
+						Updated:         gr.TimeStamp(lastChangeTs),
+						Owner:           &gr.AccountInfo{Email: "user@example.com"},
+					},
+				}
+
+				if i%2 == 0 {
+					changeTemplate[0].Revisions = flaggedRevisions
+				} else {
+					changeTemplate[0].Revisions = unflaggedRevisions
+				}
+
+				api.addChanges(gd.Host, gd.Project, changeTemplate)
+			}
+
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			tc.Add(time.Second)
+			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
+			Convey("Keeps all un-flagged changes", func() {
+				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, numChanges/2)
+			})
+		})
 	})
 }
 
@@ -605,4 +832,18 @@ func TestStatusCode(t *testing.T) {
 	Convey("Unknown status means modified", t, func() {
 		So(statusFromCode(ctx, "X"), ShouldEqual, tricium.Data_MODIFIED)
 	})
+}
+
+// revisionGenerator is a helper function that generates a map of revisionID string to RevisionInfo
+// It takes messageWithFooter as input and adds that to the first revision.
+func revisionGenerator(messageWithFooter string) map[string]gr.RevisionInfo {
+	return map[string]gr.RevisionInfo{
+		"curRev": {
+			Files:             map[string]*gr.FileInfo{"README.md": {}},
+			MessageWithFooter: messageWithFooter,
+		},
+		"olderRev": {
+			Files: map[string]*gr.FileInfo{"another1.go": {}},
+		},
+	}
 }
