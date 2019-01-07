@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5de3b1b3_0f35ef93",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-07T23:19:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38822e96_ce2fcdfb",
+      "range": {
+        "startLine": 165,
+        "startChar": 8,
+        "endLine": 165,
+        "endChar": 27
+      },
+      "revId": "87c6dddf2223426a47b442a0a6df39ad49e7f4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7b0ec964_8a05a13f",
         "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
         "patchSetId": 4
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-07T20:00:46Z",
       "side": 1,
       "message": "note that \u0027filepath\u0027 is os specific, but IIUC, git always outputs in posix-style path formats, so using \u0027path\u0027 might be more correct here.",
+      "range": {
+        "startLine": 169,
+        "startChar": 8,
+        "endLine": 169,
+        "endChar": 16
+      },
+      "revId": "87c6dddf2223426a47b442a0a6df39ad49e7f4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bd74d1c_023171f1",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-07T23:19:51Z",
+      "side": 1,
+      "message": "The docs are a little unclear; none of the man pages for checkout/ls-tree/check-attr mention \"posix\" or explicitly say that the path separator is always \"/\", although the docs about \"pathspec\" seem to suggest that forward slashes are always used (https://git-scm.com/docs/gitglossary).\n\nEither way, the path strings used are originally from Gerrit, which always returns posix-style paths, so, using \"path\" should always be safe?",
+      "parentUuid": "7b0ec964_8a05a13f",
       "range": {
         "startLine": 169,
         "startChar": 8,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c686d6b6_d27b6d80",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-07T23:19:51Z",
+      "side": 1,
+      "message": "As discussed offline, I think this sounds alright.\n\nPros:\n - avoid double-negatives (-skip-tricium)\n - shorter name (tricium vs skip-tricium)",
+      "parentUuid": "6d4b639e_5a8ae74a",
+      "range": {
+        "startLine": 184,
+        "startChar": 47,
+        "endLine": 184,
+        "endChar": 59
+      },
+      "revId": "87c6dddf2223426a47b442a0a6df39ad49e7f4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4ec64384_61fb3a92",
         "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
         "patchSetId": 4
@@ -82,6 +154,30 @@
       "writtenOn": "2019-01-07T20:00:46Z",
       "side": 1,
       "message": "is there some documentation you can update for tricium with how to use this new gitattributes feature?",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 203,
+        "endChar": 59
+      },
+      "revId": "87c6dddf2223426a47b442a0a6df39ad49e7f4e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ba4c3ac_5fa7e212",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-07T23:19:51Z",
+      "side": 1,
+      "message": "Yep! Not sure whether to use existing go-link, or give full current path in the repo, or make a public (e.g. bit.ly) shortlink; any thoughts about which is best?",
+      "parentUuid": "4ec64384_61fb3a92",
       "range": {
         "startLine": 203,
         "startChar": 5,
