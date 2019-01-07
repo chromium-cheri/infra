@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc6a5bc9_37449c57",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T06:34:57Z",
+      "side": 1,
+      "message": "We should only include the hidden-flake type right?",
+      "range": {
+        "startLine": 409,
+        "startChar": 23,
+        "endLine": 409,
+        "endChar": 38
+      },
+      "revId": "a0db596675296e8d31bdaa30297bf4d0db40b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0360b6_7b1574ed",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T06:34:57Z",
+      "side": 1,
+      "message": "Since the two functions are so similar, can this one merge into the function above by making it return None as the timestamp if we don\u0027t need to run the query again?",
+      "range": {
+        "startLine": 420,
+        "startChar": 4,
+        "endLine": 420,
+        "endChar": 32
+      },
+      "revId": "a0db596675296e8d31bdaa30297bf4d0db40b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d433005_10168519",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T06:34:57Z",
+      "side": 1,
+      "message": "you may merge the two queries by setting the parameters\u003dNone here",
+      "range": {
+        "startLine": 460,
+        "startChar": 43,
+        "endLine": 460,
+        "endChar": 48
+      },
+      "revId": "a0db596675296e8d31bdaa30297bf4d0db40b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b6820fc_18c0eae5",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.hidden_flakes.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T06:34:57Z",
+      "side": 1,
+      "message": "We might want to use a different filtering here: a CQ attempt starts, then builds are triggered, but builds take 30 minutes to 2 hours to complete. If we query for data from 2 hours ago until now, the builds of recent CQ attempts (those started 30 minutes ago) might not have completed yet.\n\nI would suggest following filter -- query CQ attempts started between 4 hours ago and 2 hours ago, assuming hidden_flake_start_time\u003dutc.now() - 2 hours.\n\nca.attempt_start_usec \u003e\u003d UNIX_MICROS(TIMESTAMP_SUB(TIMESTAMP(@hidden_flake_start_time), INTERVAL 2 hour))",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 66
+      },
+      "revId": "a0db596675296e8d31bdaa30297bf4d0db40b1d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
