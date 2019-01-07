@@ -93,6 +93,30 @@
       "revId": "761bac7b9170bb1c725ca6642585c5c8e3b3989f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c17e861_ff9424ad",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjaproto/ninjalog.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-01-07T04:43:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4ef4014_c1761d25",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "761bac7b9170bb1c725ca6642585c5c8e3b3989f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
