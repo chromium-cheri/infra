@@ -81,6 +81,30 @@
       "revId": "3a89397d5968736f648610e2046f9e99509908ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "29d8139d_247e6c34",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T20:56:22Z",
+      "side": 1,
+      "message": "Reading the code only, I can\u0027t not tell that. I\u0027d suggest adding a short comment to explain this.",
+      "parentUuid": "401490d6_3ece670d",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "3a89397d5968736f648610e2046f9e99509908ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
