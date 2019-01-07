@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1939d666_6f7103d9",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T19:28:51Z",
+      "side": 1,
+      "message": "mind reminding me why this will fix it?",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "3a89397d5968736f648610e2046f9e99509908ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
