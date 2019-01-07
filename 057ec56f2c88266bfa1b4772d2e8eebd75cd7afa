@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecdbb4e3_09ca5fba",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "inline into the caller instead?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc62473a_8ba37290",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "add docstring for this since it is not obvious enough.",
+      "range": {
+        "startLine": 62,
+        "startChar": 47,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a047f43_ddf0327e",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "can we fix it instead?",
+      "range": {
+        "startLine": 96,
+        "startChar": 41,
+        "endLine": 96,
+        "endChar": 74
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b668664_30f94fcf",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "what\u0027s this? Can we explain the child-parent relationship here?",
+      "range": {
+        "startLine": 174,
+        "startChar": 15,
+        "endLine": 174,
+        "endChar": 25
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "592ea4fe_72d1459e",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "is this for the `counters` above? If so, move to before it?",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abd26c78_eaba601f",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "not align\n\nDo we need a container dict like?\n\n\u0027_components\u0027: {\n  \u0027component1\u0027: ...,\n  \u0027component2\u0027: ...,\n}\n\n\nI think it is better to have classes to represent this data structure instead for readability.",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e4519b5_ca95f89d",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "not aligned?",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad17e03b_2cb9bfb1",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "How do we convey this to the users on the UI? If not conveyed, should we remove the code here?\n\non the other hand, is this what users would anticipate?",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b01aa7d8_4d0b29d4",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "If a flake occurrence has no component attached, should we default it to \"UNKNOWN\"?",
+      "range": {
+        "startLine": 216,
+        "startChar": 9,
+        "endLine": 216,
+        "endChar": 22
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f93bbe0c_ed6bdebb",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-07T05:17:46Z",
+      "side": 1,
+      "message": "this seems too hacky to me.\n\nCan we have a structure like p_counters[\u0027components\u0027][\u0027component1\u0027]?",
+      "range": {
+        "startLine": 243,
+        "startChar": 6,
+        "endLine": 243,
+        "endChar": 34
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
