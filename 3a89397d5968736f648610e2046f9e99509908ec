@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba51a0e6_639c6086",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-07T20:25:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de813f18_24595ae0",
+      "revId": "3a89397d5968736f648610e2046f9e99509908ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1939d666_6f7103d9",
         "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "3a89397d5968736f648610e2046f9e99509908ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "401490d6_3ece670d",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-07T20:25:05Z",
+      "side": 1,
+      "message": "this tag indicates that the report is generated on Monday. Using this tag can guarantee we will display only one report from each week",
+      "parentUuid": "1939d666_6f7103d9",
+      "range": {
+        "startLine": 39,
+        "startChar": 10,
+        "endLine": 39,
+        "endChar": 18
+      },
+      "revId": "3a89397d5968736f648610e2046f9e99509908ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
