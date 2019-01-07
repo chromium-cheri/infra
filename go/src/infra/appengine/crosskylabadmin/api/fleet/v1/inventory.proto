@@ -4,6 +4,8 @@
 
 syntax = "proto3";
 
+import "infra/appengine/crosskylabadmin/api/fleet/v1/common.proto";
+
 package crosskylabadmin.fleet;
 
 option go_package = "fleet";
@@ -36,7 +38,7 @@ service Inventory {
   // AssignDutsToDrones assigns the given duts to drones.
   rpc AssignDutsToDrones(AssignDutsToDronesRequest) returns (AssignDutsToDronesResponse);
 
-  // TODO(akeshet): Add a ListDrones rpc.
+  rpc ListServers(ListServersRequest) returns (ListServersResponse);
 }
 
 message EnsurePoolHealthyRequest {
@@ -243,4 +245,19 @@ message AssignDutsToDronesResponse {
   // It is intended to be the gerrit CL corresponding to the change, or the
   // gitiles path for a committed changelist for the change.
   string url = 2;
+}
+
+message ListServersRequest {
+  ServerRole role = 1;
+}
+
+message ListServersResponse{
+
+  // TODO(akeshet): Flesh this out, bring it to parity with inventory proto definitions (for the features
+  // that we want to export), and move it out of this submessage type.
+  message Item {
+    string hostname = 1;
+  }
+
+  repeated Item servers = 1;
 }
