@@ -69,6 +69,10 @@ func (gc *GerritClient) CreateChange(ctx context.Context, in *gerrit.CreateChang
 		},
 	}
 	c.GerritChangeEdit.Files = make(map[string]string)
+	// This is a hack around the limitation that ChangeInfo does not supply any information about a gerrit
+	// change's subject line, and yet we may want to have tests that assert that commits were created
+	// with proper subjects. Therefore, we store the subject line in a dummy file entry.
+	c.GerritChangeEdit.Files["__subject__"] = in.Subject
 	gc.nextNumber++
 	gc.Changes = append(gc.Changes, c)
 
