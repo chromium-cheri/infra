@@ -12,12 +12,12 @@
         }
     </style>
     <paper-dialog id="dialog" opened=[[opened]]>
-        <google-chart
-          id="selection-chart"
-          type="column"
-          options='{{_generateChartOptions(weights)}}'
-          data = '{{_getChartDataFromFlake(flake, weights)}}'>
-        </google-chart>
+      <google-chart
+        id="selection-chart"
+        type="column"
+        options='{{_generateChartOptions(weights)}}'
+        data = '{{_getChartDataFromFlake(flake, weights)}}'>
+      </google-chart>
       <div class="buttons">
         <paper-button dialog-dismiss>Close</paper-button>
       </div>
