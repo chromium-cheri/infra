@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b303535f_d7f15ac3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T18:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abbefb3f_c362b88e",
+      "range": {
+        "startLine": 542,
+        "startChar": 8,
+        "endLine": 542,
+        "endChar": 35
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32d9961b_fd9f711c",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
         "patchSetId": 1
@@ -186,6 +210,30 @@
       "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9b9b487_e05c9fc3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T18:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32d9961b_fd9f711c",
+      "range": {
+        "startLine": 552,
+        "startChar": 35,
+        "endLine": 552,
+        "endChar": 40
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -212,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "0a1635e2_3c5bc8de",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T18:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa23c76_3c4e61de",
+      "range": {
+        "startLine": 556,
+        "startChar": 11,
+        "endLine": 556,
+        "endChar": 59
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "461e5d1b_f3528e4a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
         "patchSetId": 1
@@ -232,6 +304,30 @@
       "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28cd7d13_d6c3e510",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T18:36:00Z",
+      "side": 1,
+      "message": "NACK, I like the \"keep tests explicit\" approach with as few helpers as possible.\n\nIf this happens a 3rd time, then I think it\u0027s a candidate for a helper.",
+      "parentUuid": "461e5d1b_f3528e4a",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 4
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -258,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "436c2990_f8bda579",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T18:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05654439_f9096498",
+      "range": {
+        "startLine": 609,
+        "startChar": 9,
+        "endLine": 609,
+        "endChar": 38
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "106e55f0_23bc5246",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
         "patchSetId": 1
@@ -281,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "45c9f483_0c25429b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T18:36:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "106e55f0_23bc5246",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 693,
+        "endChar": 4
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "836976b7_3b8deceb",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
         "patchSetId": 1
@@ -301,6 +445,30 @@
       "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f48d7c06_6ae544e5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T18:36:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "836976b7_3b8deceb",
+      "range": {
+        "startLine": 747,
+        "startChar": 38,
+        "endLine": 747,
+        "endChar": 56
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
