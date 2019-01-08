@@ -99,6 +99,7 @@ func (is *ServerImpl) ResizePool(ctx context.Context, req *fleet.ResizePoolReque
 	if err != nil {
 		return nil, err
 	}
+
 	u, err := is.commitLabChanges(ctx, store, changes)
 	if err != nil {
 		return nil, err
