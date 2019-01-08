@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d718c46e_da2b08e2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/internal/fakes/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:19:06Z",
+      "side": 1,
+      "message": "Why a dummy file entry? That will confuse anyone trying to iterate over files.\nAlso, subject belongs to a GerritChange, not a GerritChangeEdit\n\nSo, Just add a Subject field in the GerritChange defined above and populate that. (It already has an IsSubmitted field which stores similar metadata)",
+      "range": {
+        "startLine": 74,
+        "startChar": 26,
+        "endLine": 74,
+        "endChar": 85
+      },
+      "revId": "997fe9f45c7d0330ae63836ff114e43aae05f25f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
