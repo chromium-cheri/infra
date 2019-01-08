@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a346336_8b9de84d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-08T01:27:57Z",
+      "side": 1,
+      "message": "How to call this method if someone want to add a DUT to any drone? i.e. is it possible that serverToAssign is empty?",
+      "range": {
+        "startLine": 398,
+        "startChar": 2,
+        "endLine": 398,
+        "endChar": 16
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
