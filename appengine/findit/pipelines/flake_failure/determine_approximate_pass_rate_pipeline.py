@@ -3,22 +3,43 @@
 # found in the LICENSE file.
 
 import logging
+
+from common.findit_http_client import FinditHttpClient
 from dto.flake_swarming_task_output import FlakeSwarmingTaskOutput
 from dto.flakiness import Flakiness
+from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.pipelines import GeneratorPipeline
 from gae_libs.pipelines import pipeline
 from gae_libs.pipelines import SynchronousPipeline
 from libs.list_of_basestring import ListOfBasestring
 from libs.structured_object import StructuredObject
+from model.flake.analysis.data_point import DataPoint
 from pipelines.flake_failure.get_isolate_sha_pipeline import (
     GetIsolateShaOutput)
 from pipelines.flake_failure.run_flake_swarming_task_pipeline import (
     RunFlakeSwarmingTaskInput)
 from pipelines.flake_failure.run_flake_swarming_task_pipeline import (
     RunFlakeSwarmingTaskPipeline)
+from services import constants
+from services.flake_failure import data_point_util
 from services.flake_failure import flakiness_util
 from services.flake_failure import pass_rate_util
 from services.flake_failure import run_swarming_util
+
+
+class _ConvertDataPointToFlakinessInput(StructuredObject):
+  # The data point to be converted to Flakiness.
+  data_point = DataPoint
+
+
+class _ConvertDataPointToFlakinessPipeline(SynchronousPipeline):
+  """Converts a DataPoint instance to a Flakiness instance and returns it."""
+  input_type = _ConvertDataPointToFlakinessInput
+  output_type = Flakiness
+
+  def RunImpl(self, parameters):
+    """Converts a DataPoint instance to a Flakiness instance and returns it."""
+    return data_point_util.ConvertDataPointToFlakiness(parameters.data_point)
 
 
 class AggregateFlakinessInput(StructuredObject):
@@ -30,14 +51,43 @@ class AggregateFlakinessInput(StructuredObject):
 
 
 class AggregateFlakinessPipeline(SynchronousPipeline):
-  """Aggregates new swarming task results into Flakiness."""
+  """Aggregates new swarming task results into Flakiness.
+
+    Creates and saves a DataPoint to the data store if appropriate.
+  """
   input_type = AggregateFlakinessInput
   output_type = Flakiness
 
   def RunImpl(self, parameters):
-    """Aggregates new swarming task results into Flakines."""
-    return flakiness_util.UpdateFlakiness(
-        parameters.flakiness_thus_far, parameters.incoming_swarming_task_output)
+    """Aggregates new swarming task results into Flakiness.
+    
+      Creates and saves a DataPoint to the data store if appropriate.
+    """
+    flakiness_thus_far = parameters.flakiness_thus_far
+    assert flakiness_thus_far, 'Flakiness revision missing unexpectedly!'
+
+    incoming_swarming_task_output = parameters.incoming_swarming_task_output
+
+    if not incoming_swarming_task_output:
+      # No more new incoing data.
+
+      # Set timestamp for display and query purposes.
+      git_repo = CachedGitilesRepository(FinditHttpClient(),
+                                         constants.CHROMIUM_GIT_REPOSITORY_URL)
+      change_log = git_repo.GetChangeLog(flakiness_thus_far.revision)
+      flakiness_thus_far.commit_timestamp = change_log.committer.time
+
+      if not flakiness_thus_far.error:
+        # Only write to the data store for data points that were generated fully
+        # successfully.
+        data_point_util.ConvertFlakinesstoDataPointAndSave(flakiness)
+
+      return flakiness_thus_far
+
+    # Aggregate flakiness but do not save to the datastore yet, as there are
+    # still more iterations expected to be run.
+    return flakiness_util.UpdateFlakiness(flakiness_thus_far,
+                                          incoming_swarming_task_output)
 
 
 class DetermineApproximatePassRateInput(StructuredObject):
@@ -86,11 +136,25 @@ class DetermineApproximatePassRatePipeline(GeneratorPipeline):
     step_name = parameters.step_name
     test_name = parameters.test_name
     commit_position = parameters.commit_position
+    revision = parameters.revision
     get_isolate_sha_output = parameters.get_isolate_sha_output
     build_url = get_isolate_sha_output.build_url
     try_job_url = get_isolate_sha_output.try_job_url
     flakiness_thus_far = parameters.flakiness_thus_far
     previous_swarming_task_output = parameters.previous_swarming_task_output
+
+    # Check if there is an existing data point from a previous run.
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
+    data_point = DataPoint.Get(gitiles_project, bucket, builder_name, step_name,
+                               test_name, revision)
+
+    # TODO(crbug.com/918748): Allow for forced rerun.
+    if data_point:
+      yield ConvertDataPointToFlakinessPipeline(
+          self.CreateInputObjectInstance(
+              _ConvertDataPointToFlakinessInput, data_point=data_point))
+      return
 
     # Extract pass rate and iterations already-completed up to this point.
     if previous_swarming_task_output:
@@ -112,15 +176,22 @@ class DetermineApproximatePassRatePipeline(GeneratorPipeline):
 
       # Create a fresh Flakiness instance to aggregate swarming rerun data.
       flakiness_thus_far = Flakiness(
+          gitiles_project=gitiles_project,
+          bucket=bucket,
+          legacy_master_name=master_name,
+          builder_name=builder_name,
           build_number=get_isolate_sha_output.build_number,
+          step_name=step_name,
+          test_name=test_name,
           build_url=build_url,
           commit_position=commit_position,
+          commit_timestamp=None,
           total_test_run_seconds=0,
           error=None,
           failed_swarming_task_attempts=0,
           iterations=0,
           pass_rate=None,
-          revision=parameters.revision,
+          revision=revision,
           task_ids=ListOfBasestring.FromSerializable([]),
           try_job_url=try_job_url)
 
@@ -211,7 +282,7 @@ class DetermineApproximatePassRatePipeline(GeneratorPipeline):
               master_name=parameters.master_name,
               previous_swarming_task_output=swarming_task_output,
               reference_build_number=parameters.reference_build_number,
-              revision=parameters.revision,
+              revision=revision,
               step_name=parameters.step_name,
               test_name=parameters.test_name))
 

@@ -2,6 +2,8 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from datetime import datetime
+
 from dto.flakiness import Flakiness
 from libs.list_of_basestring import ListOfBasestring
 from model.flake.analysis.data_point import DataPoint
@@ -12,8 +14,15 @@ from waterfall.test import wf_testcase
 class DataPointUtilTest(wf_testcase.WaterfallTestCase):
 
   def testConvertFlakinessToDataPoint(self):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
+    legacy_master_name = 'm'
+    builder_name = 'b'
+    step_name = 's'
+    test_name = 't'
     build_url = 'url'
     commit_position = 1000
+    commit_timestamp = datetime(2019, 1, 2)
     total_test_run_seconds = 60
     failed_swarming_task_attempts = 0
     iterations = 10
@@ -23,9 +32,16 @@ class DataPointUtilTest(wf_testcase.WaterfallTestCase):
     task_id = 'task_id'
 
     flakiness = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=legacy_master_name,
+        builder_name=builder_name,
+        step_name=step_name,
+        test_name=test_name,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=commit_timestamp,
         total_test_run_seconds=total_test_run_seconds,
         error=None,
         failed_swarming_task_attempts=failed_swarming_task_attempts,
@@ -36,8 +52,15 @@ class DataPointUtilTest(wf_testcase.WaterfallTestCase):
         task_ids=ListOfBasestring.FromSerializable([task_id]))
 
     expected_data_point = DataPoint.Create(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=legacy_master_name,
+        builder_name=builder_name,
+        step_name=step_name,
+        test_name=test_name,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=commit_timestamp,
         elapsed_seconds=total_test_run_seconds,
         failed_swarming_task_attempts=failed_swarming_task_attempts,
         iterations=iterations,
@@ -48,6 +71,50 @@ class DataPointUtilTest(wf_testcase.WaterfallTestCase):
 
     data_point = data_point_util.ConvertFlakinessToDataPoint(flakiness)
     self.assertEqual(expected_data_point, data_point)
+
+  def testConvertFlakinessToDataPointAndSave(self):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
+    legacy_master_name = 'm'
+    builder_name = 'b'
+    step_name = 's'
+    test_name = 't'
+    build_url = 'url'
+    commit_position = 1000
+    commit_timestamp = datetime(2019, 1, 2)
+    total_test_run_seconds = 60
+    failed_swarming_task_attempts = 0
+    iterations = 10
+    pass_rate = 0.3
+    revision = 'r1000'
+    try_job_url = None
+    task_id = 'task_id'
+
+    flakiness = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=legacy_master_name,
+        builder_name=builder_name,
+        step_name=step_name,
+        test_name=test_name,
+        build_number=None,
+        build_url=build_url,
+        commit_position=commit_position,
+        commit_timestamp=commit_timestamp,
+        total_test_run_seconds=total_test_run_seconds,
+        error=None,
+        failed_swarming_task_attempts=failed_swarming_task_attempts,
+        iterations=iterations,
+        pass_rate=pass_rate,
+        revision=revision,
+        try_job_url=try_job_url,
+        task_ids=ListOfBasestring.FromSerializable([task_id]))
+
+    data_point = data_point_util.ConvertFlakinessToDataPointAndSave(flakiness)
+    self.assertEqual(
+        data_point,
+        DataPoint.Get(gitiles_project, bucket, builder_name, step_name,
+                      test_name, revision))
 
   def testHasSeriesOfFullyStablePointsPrecedingCommitPosition(self):
     self.assertFalse(  # Not enough data points.

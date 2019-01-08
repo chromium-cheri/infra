@@ -9,7 +9,10 @@ from dto.flake_swarming_task_output import FlakeSwarmingTaskOutput
 from dto.flakiness import Flakiness
 from dto.swarming_task_error import SwarmingTaskError
 from gae_libs import pipelines
+from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.pipeline_wrapper import pipeline_handlers
+from libs.gitiles.change_log import ChangeLog
+from libs.gitiles.change_log import Contributor
 from libs.list_of_basestring import ListOfBasestring
 from pipelines.flake_failure.determine_approximate_pass_rate_pipeline import (
     AggregateFlakinessInput)
@@ -37,6 +40,8 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
   def testDetermineApproximatePassRateFirstRun(self):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
     master_name = 'm'
     builder_name = 'b'
     reference_build_number = 123
@@ -92,9 +97,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         task_id=task_id)
 
     initial_flakiness = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=None,
+        step_name=step_name,
+        test_name=test_name,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=0,
         error=None,
         failed_swarming_task_attempts=0,
@@ -109,9 +121,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         incoming_swarming_task_output=flake_swarming_task_output)
 
     expected_flakiness_output = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
+        step_name=step_name,
+        test_name=test_name,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=3600,
         error=None,
         failed_swarming_task_attempts=0,
@@ -151,6 +170,8 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
       flakiness_util, 'MaximumSwarmingTaskRetriesReached', return_value=True)
   def testDetermineApproximatePassRateMaximumRetriesPerSwarmingTaskReached(
       self, _):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
     master_name = 'm'
     builder_name = 'b'
     reference_build_number = 123
@@ -176,9 +197,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         try_job_url=try_job_url)
 
     flakiness_thus_far = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=None,
+        step_name=step_name,
+        test_name=test_name,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=3600,
         error=None,
         failed_swarming_task_attempts=0,
@@ -189,9 +217,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         task_ids=ListOfBasestring.FromSerializable(['task_id_1']))
 
     expected_flakiness_thus_far = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=None,
+        step_name=step_name,
+        test_name=test_name,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=3600,
         error=swarming_task_error,
         failed_swarming_task_attempts=0,
@@ -209,6 +244,30 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         started_time=started_time,
         task_id=task_id)
 
+    resulting_flakiness = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
+        build_number=None,
+        step_name=step_name,
+        test_name=test_name,
+        build_url=build_url,
+        commit_position=commit_position,
+        commit_timestamp=datetime(2019, 1, 2),
+        total_test_run_seconds=3600,
+        error=swarming_task_error,
+        failed_swarming_task_attempts=0,
+        iterations=iterations,
+        pass_rate=incoming_pass_rate,
+        revision=revision,
+        try_job_url=try_job_url,
+        task_ids=ListOfBasestring.FromSerializable(['task_id_1']))
+
+    expected_aggregate_flakiness_input = AggregateFlakinessInput(
+        flakiness_thus_far=expected_flakiness_thus_far,
+        incoming_swarming_task_output=None)
+
     determine_approximate_pass_rate_input = DetermineApproximatePassRateInput(
         builder_name=builder_name,
         commit_position=commit_position,
@@ -221,18 +280,24 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         step_name=step_name,
         test_name=test_name)
 
+    self.MockSynchronousPipeline(AggregateFlakinessPipeline,
+                                 expected_aggregate_flakiness_input,
+                                 resulting_flakiness)
+
     pipeline_job = DetermineApproximatePassRatePipeline(
         determine_approximate_pass_rate_input)
     pipeline_job.start()
     self.execute_queued_tasks()
 
     pipeline_job = pipelines.pipeline.Pipeline.from_id(pipeline_job.pipeline_id)
-    self.assertEqual(expected_flakiness_thus_far.ToSerializable(),
+    self.assertEqual(resulting_flakiness.ToSerializable(),
                      pipeline_job.outputs.default.value)
 
   @mock.patch.object(
       flakiness_util, 'MaximumIterationsReached', return_value=True)
   def testDetermineApproximatePassRateMaximumIterationsReached(self, _):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
     master_name = 'm'
     builder_name = 'b'
     reference_build_number = 123
@@ -257,9 +322,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         try_job_url=try_job_url)
 
     flakiness_thus_far = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=None,
+        step_name=step_name,
+        test_name=test_name,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=3600,
         error=None,
         failed_swarming_task_attempts=0,
@@ -289,15 +361,49 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         step_name=step_name,
         test_name=test_name)
 
+    expected_aggregate_flakiness_input = AggregateFlakinessInput(
+        flakiness_thus_far=flakiness_thus_far,
+        incoming_swarming_task_output=None)
+
+    expected_resulting_flakiness = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
+        build_number=None,
+        step_name=step_name,
+        test_name=test_name,
+        build_url=build_url,
+        commit_position=commit_position,
+        commit_timestamp=datetime(2019, 1, 2),
+        total_test_run_seconds=3600,
+        error=None,
+        failed_swarming_task_attempts=0,
+        iterations=iterations,
+        pass_rate=incoming_pass_rate,
+        revision=revision,
+        try_job_url=try_job_url,
+        task_ids=ListOfBasestring.FromSerializable(['task_id_1']))
+
+    self.MockSynchronousPipeline(AggregateFlakinessPipeline,
+                                 expected_aggregate_flakiness_input,
+                                 expected_resulting_flakiness)
+
     pipeline_job = DetermineApproximatePassRatePipeline(
         determine_approximate_pass_rate_input)
     pipeline_job.start()
     self.execute_queued_tasks()
 
+    pipeline_job = pipelines.pipeline.Pipeline.from_id(pipeline_job.pipeline_id)
+    self.assertEqual(expected_resulting_flakiness.ToSerializable(),
+                     pipeline_job.outputs.default.value)
+
   @mock.patch.object(
       flakiness_util, 'MaximumIterationsReached', return_value=False)
   @mock.patch.object(pass_rate_util, 'TestDoesNotExist', return_value=True)
   def testDetermineApproximatePassRateTestDoesNotExist(self, *_):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
     master_name = 'm'
     builder_name = 'b'
     reference_build_number = 123
@@ -316,9 +422,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
     try_job_url = None
 
     flakiness_thus_far = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=None,
+        step_name=step_name,
+        test_name=test_name,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=3600,
         error=None,
         failed_swarming_task_attempts=0,
@@ -354,13 +467,41 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         step_name=step_name,
         test_name=test_name)
 
+    expected_resulting_flakiness = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
+        build_number=None,
+        step_name=step_name,
+        test_name=test_name,
+        build_url=build_url,
+        commit_position=commit_position,
+        commit_timestamp=datetime(2019, 1, 2),
+        total_test_run_seconds=3600,
+        error=None,
+        failed_swarming_task_attempts=0,
+        iterations=iterations,
+        pass_rate=incoming_pass_rate,
+        revision=revision,
+        try_job_url=try_job_url,
+        task_ids=ListOfBasestring.FromSerializable(['task_id_1']))
+
+    expected_aggregate_flakiness_input = AggregateFlakinessInput(
+        flakiness_thus_far=flakiness_thus_far,
+        incoming_swarming_task_output=None)
+
+    self.MockSynchronousPipeline(AggregateFlakinessPipeline,
+                                 expected_aggregate_flakiness_input,
+                                 expected_resulting_flakiness)
+
     pipeline_job = DetermineApproximatePassRatePipeline(
         determine_approximate_pass_rate_input)
     pipeline_job.start()
     self.execute_queued_tasks()
 
     pipeline_job = pipelines.pipeline.Pipeline.from_id(pipeline_job.pipeline_id)
-    self.assertEqual(flakiness_thus_far.ToSerializable(),
+    self.assertEqual(expected_resulting_flakiness.ToSerializable(),
                      pipeline_job.outputs.default.value)
 
   @mock.patch.object(
@@ -369,6 +510,8 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
   @mock.patch.object(
       pass_rate_util, 'HasSufficientInformation', return_value=True)
   def testDetermineApproximatePassRateConverged(self, *_):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
     master_name = 'm'
     builder_name = 'b'
     reference_build_number = 123
@@ -400,9 +543,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         task_id='task_id')
 
     flakiness_thus_far = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=None,
         build_url=build_url,
+        step_name=step_name,
+        test_name=test_name,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=3600,
         error=None,
         failed_swarming_task_attempts=0,
@@ -424,6 +574,33 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         step_name=step_name,
         test_name=test_name)
 
+    expected_aggregate_flakiness_input = AggregateFlakinessInput(
+        flakiness_thus_far=flakiness_thus_far,
+        incoming_swarming_task_output=None)
+
+    expected_aggregate_flakiness_output = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
+        build_number=None,
+        step_name=step_name,
+        test_name=test_name,
+        build_url=build_url,
+        commit_position=commit_position,
+        commit_timestamp=datetime(2019, 1, 2),
+        total_test_run_seconds=3600,
+        error=None,
+        failed_swarming_task_attempts=0,
+        iterations=45,
+        pass_rate=0.5,
+        revision=revision,
+        try_job_url=try_job_url,
+        task_ids=ListOfBasestring.FromSerializable(['task_id_1']))
+
+    self.MockSynchronousPipeline(AggregateFlakinessPipeline,
+                                 expected_aggregate_flakiness_input,
+                                 expected_aggregate_flakiness_output)
     pipeline_job = DetermineApproximatePassRatePipeline(
         determine_approximate_pass_rate_input)
     pipeline_job.start()
@@ -435,6 +612,8 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
   @mock.patch.object(
       pass_rate_util, 'HasSufficientInformation', return_value=False)
   def testDetermineApproximatePassRateNotYetConverged(self, *_):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
     master_name = 'm'
     builder_name = 'b'
     reference_build_number = 123
@@ -460,9 +639,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         try_job_url=try_job_url)
 
     flakiness_thus_far = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=None,
+        step_name=step_name,
+        test_name=test_name,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=timeout_seconds,
         error=None,
         failed_swarming_task_attempts=0,
@@ -485,9 +671,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         incoming_swarming_task_output=incoming_flake_swarming_task_output)
 
     expected_aggregate_flakiness_output = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=None,
+        step_name=step_name,
+        test_name=test_name,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=datetime(2019, 1, 2),
         total_test_run_seconds=timeout_seconds,
         error=None,
         failed_swarming_task_attempts=0,
@@ -547,6 +740,8 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
     self.execute_queued_tasks()
 
   def testDetermineApproximatePassRatePipelineWrapper(self):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
     master_name = 'm'
     builder_name = 'b'
     reference_build_number = 123
@@ -566,9 +761,16 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         try_job_url=try_job_url)
 
     flakiness_thus_far = Flakiness(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=None,
+        step_name=step_name,
+        test_name=test_name,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=60,
         error=None,
         failed_swarming_task_attempts=0,
@@ -597,3 +799,54 @@ class DetermineApproximatePassRatePipelineTest(WaterfallTestCase):
         determine_approximate_pass_rate_input)
     pipeline_job.start()
     self.execute_queued_tasks()
+
+  @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
+  @mock.patch.object(flakiness_util, 'UpdateFlakiness')
+  def testAggregateFlakinessPipelineNoNewIncomingFlakiness(
+      self, mock_update, mock_change_log):
+    revision = 'r1000'
+    expected_time = datetime(2019, 1, 2, 0, 0, 0)
+    committer = Contributor(name='name', email='email', time=expected_time)
+    change_log = ChangeLog(None, committer, revision, None, None, None, None,
+                           None)
+    mock_change_log.return_value = change_log
+
+    flakiness_thus_far = Flakiness(
+        gitiles_project='chromium/src',
+        bucket='ci',
+        legacy_master_name='m',
+        builder_name='b',
+        build_number=None,
+        step_name='s',
+        test_name='t',
+        build_url='url',
+        commit_position=1000,
+        commit_timestamp=None,
+        total_test_run_seconds=60,
+        error=None,
+        failed_swarming_task_attempts=0,
+        iterations=10,
+        pass_rate=0.5,
+        revision=revision,
+        try_job_url='url',
+        task_ids=ListOfBasestring.FromSerializable(['task_id_1']))
+
+    flake_swarming_task_output = FlakeSwarmingTaskOutput(
+        error=None,
+        pass_count=5,
+        iterations=10,
+        completed_time=None,
+        started_time=None,
+        task_id='task_id_1')
+
+    aggregate_flakiness_pipeline_input = AggregateFlakinessInput(
+        flakiness_thus_far=flakiness_thus_far,
+        incoming_swarming_task_output=flake_swarming_task_output)
+
+    pipeline_job = AggregateFlakinessPipeline(
+        aggregate_flakiness_pipeline_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+    mock_update.assert_called_once_with(flakiness_thus_far,
+                                        flake_swarming_task_output)

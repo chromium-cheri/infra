@@ -6,10 +6,7 @@ from datetime import datetime
 import mock
 
 from dto.flakiness import Flakiness
-from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from gae_libs.pipeline_wrapper import pipeline_handlers
-from libs.gitiles.change_log import ChangeLog
-from libs.gitiles.change_log import Contributor
 from libs.list_of_basestring import ListOfBasestring
 from model.flake.analysis.data_point import DataPoint
 from model.flake.analysis.master_flake_analysis import MasterFlakeAnalysis
@@ -25,24 +22,33 @@ from waterfall.test.wf_testcase import WaterfallTestCase
 class UpdateFlakeAnalysisDataPointsPipelineTest(WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
-  @mock.patch.object(CachedGitilesRepository, 'GetChangeLog')
-  def testUpdateFlakeAnalysisDataPointsPipeline(self, mocked_change_log):
-    analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
-    analysis.Save()
-
+  def testUpdateFlakeAnalysisDataPointsPipeline(self):
+    gitiles_project = 'chromium/src'
+    bucket = 'ci'
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+    step_name = 's'
+    test_name = 't'
     commit_position = 1000
     pass_rate = 0.5
     revision = 'r1000'
-    expected_time = datetime(2018, 9, 18, 0, 0, 0)
-    committer = Contributor(name='name', email='email', time=expected_time)
-    change_log = ChangeLog(None, committer, revision, None, None, None, None,
-                           None)
-    mocked_change_log.return_value = change_log
+
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.Save()
 
     flakiness = Flakiness(
-        build_number=123,
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
+        build_number=build_number,
+        step_name=step_name,
+        test_name=test_name,
         build_url='url',
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=100,
         error=None,
         failed_swarming_task_attempts=0,
@@ -53,9 +59,16 @@ class UpdateFlakeAnalysisDataPointsPipelineTest(WaterfallTestCase):
         task_ids=ListOfBasestring.FromSerializable(['task_id']))
 
     expected_data_point = DataPoint.Create(
+        gitiles_project=gitiles_project,
+        bucket=bucket,
+        legacy_master_name=master_name,
+        builder_name=builder_name,
         build_number=123,
+        step_name=step_name,
+        test_name=test_name,
         build_url='url',
         commit_position=commit_position,
+        commit_timestamp=None,
         elapsed_seconds=100,
         error=None,
         failed_swarming_task_attempts=0,
@@ -63,8 +76,7 @@ class UpdateFlakeAnalysisDataPointsPipelineTest(WaterfallTestCase):
         pass_rate=pass_rate,
         git_hash=revision,
         try_job_url=None,
-        task_ids=['task_id'],
-        commit_timestamp=expected_time)
+        task_ids=['task_id'])
 
     update_data_points_input = UpdateFlakeAnalysisDataPointsInput(
         analysis_urlsafe_key=analysis.key.urlsafe(), flakiness=flakiness)
@@ -86,9 +98,16 @@ class UpdateFlakeAnalysisDataPointsPipelineTest(WaterfallTestCase):
     analysis.Save()
 
     flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
         build_number=None,
+        step_name=None,
+        test_name=None,
         build_url='url',
         commit_position=1000,
+        commit_timestamp=None,
         total_test_run_seconds=100,
         error=None,
         failed_swarming_task_attempts=3,
