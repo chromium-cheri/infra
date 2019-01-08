@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "047d8d8b_6d019410",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "You don\u0027t need to filter by env in findNamedServer or findDutServer (and also don\u0027t need findDutOnAnyServer).\n\nWe only ever expect a single assignment of a DUT to a server, across environments. In fact your implementations here depend on this because they return the first entry found.\nSo, keep these functions unchanged (i.e., return the first without environment filter) and validate that the environment is correct at the callsite, after obtaining the *inventory.Server\n\ni.e.\n\n  server \u003d findDutServer(servers, dutID)\n  if server \u003d\u003d nil {\n    // no dut-server assignment found.\n  }\n  if server.GetEnvironment().String() !\u003d env {\n    // incorrect environment setting found\n  }\n  // good case ...\n\nWriting it this way also keeps findNameServer and findDutServer simpler. This CL makes them do too much.",
+      "range": {
+        "startLine": 330,
+        "startChar": 5,
+        "endLine": 330,
+        "endChar": 18
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c52cceee_9252a47f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "Possibly for a follow up CL: Why do you need a two valued return here? \u003cnil\u003e can serve as not-found.",
+      "range": {
+        "startLine": 337,
+        "startChar": 4,
+        "endLine": 337,
+        "endChar": 23
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5a346336_8b9de84d",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 1
@@ -18,6 +64,191 @@
         "startChar": 2,
         "endLine": 398,
         "endChar": 16
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c616563e_070f2c7c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "There is an in-flight CL to list known drones. Clients must decide which drone to assign DUT to. crosskylabadmin has no way of picking the \"right\" one, so doesn\u0027t offer an API to assign arbitrarily.",
+      "parentUuid": "5a346336_8b9de84d",
+      "range": {
+        "startLine": 398,
+        "startChar": 2,
+        "endLine": 398,
+        "endChar": 16
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "abbefb3f_c362b88e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "This is now a lie.",
+      "range": {
+        "startLine": 542,
+        "startChar": 8,
+        "endLine": 542,
+        "endChar": 35
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32d9961b_fd9f711c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "It\u0027s better to explicitly set environment here. See comment below at line 747.",
+      "range": {
+        "startLine": 552,
+        "startChar": 35,
+        "endLine": 552,
+        "endChar": 40
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa23c76_3c4e61de",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "Need to reword, there are two DUTs now.",
+      "range": {
+        "startLine": 556,
+        "startChar": 11,
+        "endLine": 556,
+        "endChar": 59
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "461e5d1b_f3528e4a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "Please extract to a helper function",
+      "range": {
+        "startLine": 576,
+        "startChar": 0,
+        "endLine": 582,
+        "endChar": 4
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05654439_f9096498",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "This is now a lie.",
+      "range": {
+        "startLine": 609,
+        "startChar": 9,
+        "endLine": 609,
+        "endChar": 38
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "106e55f0_23bc5246",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "Use the helper function requested above.",
+      "range": {
+        "startLine": 687,
+        "startChar": 0,
+        "endLine": 693,
+        "endChar": 4
+      },
+      "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836976b7_3b8deceb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:13:29Z",
+      "side": 1,
+      "message": "This flag hurts readability. In the test code, I see just see true/false at the call-site, which doesn\u0027t tell me much about what the call will do.\n\nAlso, the knowledge about what constitutes \"correct environment\" is now split between the test code, and this helper function.\nI think it\u0027d be clearer if you simply pass in the environment you want.",
+      "range": {
+        "startLine": 747,
+        "startChar": 38,
+        "endLine": 747,
+        "endChar": 56
       },
       "revId": "bf3a52d543b90e202d8cb382840032e3c8d9401b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
