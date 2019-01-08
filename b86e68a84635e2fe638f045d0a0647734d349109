@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32b5d368_5238300e",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-01-08T21:25:49Z",
+      "side": 1,
+      "message": "Would it be worth the performance gain to vulcanize these icons instead of hotlinking them?\nYou could also bundle only the necessary icons.",
+      "revId": "b86e68a84635e2fe638f045d0a0647734d349109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
