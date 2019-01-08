@@ -273,15 +273,17 @@ func (is *ServerImpl) RemoveDutsFromDrones(ctx context.Context, req *fleet.Remov
 		Removed: make([]*fleet.RemoveDutsFromDronesResponse_Item, 0, len(req.Removals)),
 	}
 
+	env := config.Get(ctx).Inventory.Environment
+
 	for _, removal := range req.Removals {
 		serverToRemove := removal.DroneHostname
 
 		var ok bool
 		var server *inventory.Server
 		if serverToRemove == "" {
-			server, ok = findDutServer(store.Infrastructure.GetServers(), removal.DutId)
+			server, ok = findDutServer(store.Infrastructure.GetServers(), env, removal.DutId)
 		} else {
-			server, ok = findNamedServer(store.Infrastructure.GetServers(), removal.DutId)
+			server, ok = findNamedServer(store.Infrastructure.GetServers(), env, removal.DutId)
 		}
 		if !ok {
 			continue
@@ -306,11 +308,14 @@ func (is *ServerImpl) RemoveDutsFromDrones(ctx context.Context, req *fleet.Remov
 	return resp, nil
 }
 
-// findNamedServer finds the server with the given hostname, if it exists.
+// findNamedServer finds the server with the given hostname, if it exists in given environment.
 //
 // Servers should each have unique hostnames; this function only returns the first matching occurrence.
-func findNamedServer(servers []*inventory.Server, hostname string) (server *inventory.Server, ok bool) {
+func findNamedServer(servers []*inventory.Server, env string, hostname string) (server *inventory.Server, ok bool) {
 	for _, server := range servers {
+		if server.GetEnvironment().String() != env {
+			continue
+		}
 		if hostname == server.GetHostname() {
 			return server, true
 		}
@@ -318,11 +323,29 @@ func findNamedServer(servers []*inventory.Server, hostname string) (server *inve
 	return nil, false
 }
 
-// findDutServer finds the server that the given Dut is on, if it exists.
+// findDutServer finds the server that the given Dut is on, if it exists in given environment.
 //
 // Duts should only be assigned to a single server; this function only returns the first server
 // occurrence.
-func findDutServer(servers []*inventory.Server, dutID string) (server *inventory.Server, ok bool) {
+func findDutServer(servers []*inventory.Server, env string, dutID string) (server *inventory.Server, ok bool) {
+	for _, server := range servers {
+		if server.GetEnvironment().String() != env {
+			continue
+		}
+		for _, dut := range server.DutUids {
+			if dut == dutID {
+				return server, true
+			}
+		}
+	}
+	return nil, false
+}
+
+// findDutOnAnyServer finds the server that the given Dut is on, regardless of environment.
+//
+// Duts should only be assigned to a single server; this function only returns the first server
+// occurrence.
+func findDutOnAnyServer(servers []*inventory.Server, dutID string) (server *inventory.Server, ok bool) {
 	for _, server := range servers {
 		for _, dut := range server.DutUids {
 			if dut == dutID {
@@ -368,15 +391,17 @@ func (is *ServerImpl) AssignDutsToDrones(ctx context.Context, req *fleet.AssignD
 		Assigned: make([]*fleet.AssignDutsToDronesResponse_Item, 0, len(req.Assignments)),
 	}
 
+	env := config.Get(ctx).Inventory.Environment
+
 	for _, assignment := range req.Assignments {
 		dutToAssign := assignment.DutId
 		serverToAssign := assignment.DroneHostname
-		if server, ok := findDutServer(store.Infrastructure.GetServers(), dutToAssign); ok {
+		if server, ok := findDutOnAnyServer(store.Infrastructure.GetServers(), dutToAssign); ok {
 			return nil, status.Error(codes.InvalidArgument,
-				fmt.Sprintf("dut %s is already assigned to drone %s", dutToAssign, server.GetHostname()))
+				fmt.Sprintf("dut %s is already assigned to drone %s in environment %s", dutToAssign, server.GetHostname(), server.GetEnvironment()))
 		}
 
-		server, ok := findNamedServer(store.Infrastructure.GetServers(), serverToAssign)
+		server, ok := findNamedServer(store.Infrastructure.GetServers(), env, serverToAssign)
 		if !ok {
 			return nil, status.Error(codes.NotFound,
 				fmt.Sprintf("drone %s does not exist", serverToAssign))
