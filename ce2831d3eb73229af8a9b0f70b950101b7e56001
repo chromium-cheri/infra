@@ -22,6 +22,30 @@
       "revId": "ce2831d3eb73229af8a9b0f70b950101b7e56001",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27524a1e_64eeada1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T23:54:00Z",
+      "side": 0,
+      "message": "Done.\n\nI\u0027m not sure ListInfrastructureServers is clearer than ListServers; there\u0027s as far as I know only 1 meaning of Servers within this inventory service.",
+      "parentUuid": "e0b6a5a8_ae6b83f1",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "ce2831d3eb73229af8a9b0f70b950101b7e56001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "764a3332_03220e35",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T23:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b740fb3_155dd9b2",
+      "range": {
+        "startLine": 248,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 29
+      },
+      "revId": "2c77f69ad9c5ffad317da2322bacb3a0c44df4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7344eff3_4edd963d",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7c05eb7e_35b1dc66",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T23:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7344eff3_4edd963d",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 70
+      },
+      "revId": "2c77f69ad9c5ffad317da2322bacb3a0c44df4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2cf27ac5_e8963978",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "2c77f69ad9c5ffad317da2322bacb3a0c44df4ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cab212e_d2f519d3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-08T23:54:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cf27ac5_e8963978",
+      "range": {
+        "startLine": 254,
+        "startChar": 10,
+        "endLine": 254,
+        "endChar": 14
+      },
+      "revId": "2c77f69ad9c5ffad317da2322bacb3a0c44df4ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
