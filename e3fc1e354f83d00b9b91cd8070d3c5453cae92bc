@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d4ad38_4d3aa2cd",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T21:50:28Z",
+      "side": 1,
+      "message": "nit: s/of/in for consistency",
+      "range": {
+        "startLine": 542,
+        "startChar": 43,
+        "endLine": 542,
+        "endChar": 45
+      },
+      "revId": "e3fc1e354f83d00b9b91cd8070d3c5453cae92bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
