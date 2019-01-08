@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0b6a5a8_ae6b83f1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-08T17:29:40Z",
+      "side": 0,
+      "message": "I disagree. There should be only ListServers, possibly filtering down by server_type\n\nAlso, naming needs more clarity. Inventory service now deals with both DUT and infrastructure servers, so ListInfrastructureServers?",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "ce2831d3eb73229af8a9b0f70b950101b7e56001",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
