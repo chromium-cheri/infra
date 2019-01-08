@@ -3,6 +3,8 @@
 # found in the LICENSE file.
 """Functions to assist in operations on DataPoint objects."""
 
+from dto.flakiness import Flakiness
+from libs.list_of_basestring import ListOfBasestring
 from model.flake.analysis.data_point import DataPoint
 from services.flake_failure import pass_rate_util
 
@@ -10,9 +12,16 @@ from services.flake_failure import pass_rate_util
 def ConvertFlakinessToDataPoint(flakiness):
   """Converts Flakiness to DataPoint."""
   return DataPoint.Create(
+      gitiles_project=flakiness.gitiles_project,
+      bucket=flakiness.bucket,
+      legacy_master_name=flakiness.legacy_master_name,
+      builder_name=flakiness.builder_name,
       build_number=flakiness.build_number,
+      step_name=flakiness.step_name,
+      test_name=flakiness.test_name,
       build_url=flakiness.build_url,
       commit_position=flakiness.commit_position,
+      commit_timestamp=flakiness.commit_timestamp,
       elapsed_seconds=flakiness.total_test_run_seconds,
       error=flakiness.error,
       failed_swarming_task_attempts=flakiness.failed_swarming_task_attempts,
@@ -21,6 +30,50 @@ def ConvertFlakinessToDataPoint(flakiness):
       pass_rate=flakiness.pass_rate,
       task_ids=flakiness.task_ids.ToSerializable(),
       try_job_url=flakiness.try_job_url)
+
+
+def ConvertFlakinessToDataPointAndSave(flakiness):
+  return DataPoint.CreateAndSave(
+      flakiness.gitiles_project,
+      flakiness.bucket,
+      flakiness.builder_name,
+      flakiness.step_name,
+      flakiness.test_name,
+      flakiness.revision,
+      legacy_master_name=flakiness.legacy_master_name,
+      build_number=flakiness.build_number,
+      build_url=flakiness.build_url,
+      pass_rate=flakiness.pass_rate,
+      task_ids=ListOfBasestring.ToSerializable(flakiness.task_ids),
+      commit_position=flakiness.commit_position,
+      try_job_url=flakiness.try_job_url,
+      iterations=flakiness.iterations,
+      elapsed_seconds=flakiness.total_test_run_seconds,
+      error=flakiness.error,
+      commit_timestamp=flakiness.commit_timestamp,
+      failed_swarming_task_attempts=flakiness.failed_swarming_task_attempts)
+
+
+def ConvertDataPointToFlakiness(data_point):
+  return Flakiness(
+      gitiles_project=data_point.gitiles_project,
+      bucket=data_point.bucket,
+      legacy_master_name=data_point.legacy_master_name,
+      builder_name=data_point.builder_name,
+      build_number=data_point.build_number,
+      step_name=data_point.step_name,
+      test_name=data_point.test_name,
+      build_url=data_point.build_url,
+      commit_position=data_point.commit_position,
+      commit_timestamp=data_point.commit_timestamp,
+      total_test_run_seconds=data_point.elapsed_seconds,
+      error=data_point.error,
+      failed_swarming_task_attempts=data_point.failed_swarming_task_attempts,
+      revision=data_point.git_hash,
+      iterations=data_point.iterations,
+      pass_rate=data_point.pass_rate,
+      task_ids=ListOfBasestring.FromSerializable(data_point.task_ids),
+      try_job_url=data_point.try_job_url)
 
 
 def HasSeriesOfFullyStablePointsPrecedingCommitPosition(
