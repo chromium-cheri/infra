@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ded2a38_9cc6588e",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-08T00:06:37Z",
+      "side": 1,
+      "message": "Nit: Optionally could be isTruthy",
+      "range": {
+        "startLine": 274,
+        "startChar": 2,
+        "endLine": 274,
+        "endChar": 9
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907f0a79_c0ba6a77",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-08T00:06:37Z",
+      "side": 1,
+      "message": "Nit: Could optionally put these each on one line, since they\u0027re not very long.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 3
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e81ead8a_cb9cca27",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 837,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-08T00:06:37Z",
+      "side": 1,
+      "message": "Nit: Period at the end of the line",
+      "range": {
+        "startLine": 837,
+        "startChar": 87,
+        "endLine": 837,
+        "endChar": 99
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
