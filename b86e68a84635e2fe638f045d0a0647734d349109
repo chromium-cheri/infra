@@ -52,6 +52,24 @@
       "revId": "b86e68a84635e2fe638f045d0a0647734d349109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b53eb40_5b58f7c4",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-08T21:47:27Z",
+      "side": 1,
+      "message": "Cool, that\u0027s pretty neat. Thanks for sharing! I\u0027ll leave this be for now and keep that in mind for the future as a possibility if loading icons end up being a performance problem.",
+      "parentUuid": "2dbd745e_86d96006",
+      "revId": "b86e68a84635e2fe638f045d0a0647734d349109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
