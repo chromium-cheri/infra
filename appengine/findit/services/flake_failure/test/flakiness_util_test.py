@@ -38,11 +38,18 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
     flakiness = Flakiness(iterations=150)
     self.assertTrue(flakiness_util.MaximumIterationsReached(flakiness))
 
-  def testUpdateFlakiness(self):
+  def testUpdateFlakinessNoNewFlakiness(self):
     flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url='url',
         commit_position=1000,
+        commit_timestamp=None,
         total_test_run_seconds=0,
         error=None,
         failed_swarming_task_attempts=0,
@@ -79,9 +86,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_id=task_id)
 
     flakiness_to_update = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=0,
         error=None,
         failed_swarming_task_attempts=0,
@@ -92,9 +106,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_ids=ListOfBasestring.FromSerializable([]))
 
     expected_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=0,
         error=None,
         failed_swarming_task_attempts=1,
@@ -130,9 +151,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_id=task_id)
 
     initial_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=None,
         error=None,
         failed_swarming_task_attempts=0,
@@ -143,9 +171,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_ids=ListOfBasestring.FromSerializable([]))
 
     expected_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=60,
         error=None,
         failed_swarming_task_attempts=0,
@@ -181,9 +216,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_id=task_id)
 
     initial_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=None,
         error=None,
         failed_swarming_task_attempts=0,
@@ -194,9 +236,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_ids=ListOfBasestring.FromSerializable([]))
 
     expected_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=60,
         error=None,
         failed_swarming_task_attempts=0,
@@ -237,9 +286,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_id=task_id_2)
 
     initial_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=60,
         error=None,
         failed_swarming_task_attempts=0,
@@ -250,9 +306,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_ids=ListOfBasestring.FromSerializable([task_id_1]))
 
     expected_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=60,  # No change due to unrecoverable error.
         error=None,  # Only set error if no more retries.
         failed_swarming_task_attempts=1,
@@ -291,9 +354,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
 
     # Simulate first run failing.
     initial_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=60,
         error=None,
         failed_swarming_task_attempts=1,
@@ -304,9 +374,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_ids=ListOfBasestring.FromSerializable([task_id_1]))
 
     expected_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=120,  # No change due to unrecoverable error.
         error=None,
         failed_swarming_task_attempts=1,
@@ -345,9 +422,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_id=task_id_2)
 
     initial_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=60,
         error=None,
         failed_swarming_task_attempts=0,
@@ -358,9 +442,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         task_ids=ListOfBasestring.FromSerializable([task_id_1]))
 
     expected_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=120,
         error=None,  # Only set error if no more retries.
         failed_swarming_task_attempts=0,  # Task was salvaged.
@@ -389,9 +480,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
     try_job_url = 'url'
 
     initial_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=1800,
         error=None,
         failed_swarming_task_attempts=failed_swarming_task_attempts,
@@ -413,9 +511,16 @@ class FlakinessUtilTest(wf_testcase.WaterfallTestCase):
         initial_flakiness, swarming_task_output)
 
     expected_flakiness = Flakiness(
+        gitiles_project=None,
+        bucket=None,
+        legacy_master_name=None,
+        builder_name=None,
+        step_name=None,
+        test_name=None,
         build_number=None,
         build_url=build_url,
         commit_position=commit_position,
+        commit_timestamp=None,
         total_test_run_seconds=5400,
         error=None,
         failed_swarming_task_attempts=failed_swarming_task_attempts,

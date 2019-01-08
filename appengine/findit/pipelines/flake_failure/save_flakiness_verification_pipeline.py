@@ -31,11 +31,7 @@ class SaveFlakinessVerificationPipeline(GeneratorPipeline):
     analysis = ndb.Key(urlsafe=parameters.analysis_urlsafe_key).get()
     assert analysis, 'Analysis unexpectedly missing!'
 
-    git_repo = CachedGitilesRepository(FinditHttpClient(),
-                                       constants.CHROMIUM_GIT_REPOSITORY_URL)
-    change_log = git_repo.GetChangeLog(parameters.flakiness.revision)
     flakiness = parameters.flakiness
     data_point = data_point_util.ConvertFlakinessToDataPoint(flakiness)
-    data_point.commit_timestamp = change_log.committer.time
     analysis.flakiness_verification_data_points.append(data_point)
     analysis.put()

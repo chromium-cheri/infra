@@ -71,7 +71,13 @@ class DataPoint(ndb.Model):
   failed_swarming_task_attempts = ndb.IntegerProperty(indexed=False, default=0)
 
   @staticmethod
-  def Create(build_number=None,
+  def Create(gitiles_project=None,
+             bucket=None,
+             legacy_master_name=None,
+             builder_name=None,
+             step_name=None,
+             test_name=None,
+             build_number=None,
              build_url=None,
              pass_rate=None,
              task_ids=None,
@@ -84,12 +90,19 @@ class DataPoint(ndb.Model):
              commit_timestamp=None,
              failed_swarming_task_attempts=0):
     data_point = DataPoint()
+    data_point.gitiles_project = gitiles_project
+    data_point.bucket = bucket
+    data_point.legacy_master_name = legacy_master_name
+    data_point.builder_name = builder_name
+    data_point.step_name = step_name
+    data_point.test_name = test_name
     data_point.build_url = build_url
     data_point.build_number = build_number
     data_point.pass_rate = pass_rate
     task_ids = task_ids or []
     data_point.task_ids = task_ids
     data_point.commit_position = commit_position
+    data_point.commit_timestamp = commit_timestamp
     data_point.git_hash = git_hash
     data_point.try_job_url = try_job_url
     data_point.iterations = iterations
