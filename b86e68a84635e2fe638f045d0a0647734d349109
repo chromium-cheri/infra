@@ -16,6 +16,24 @@
       "revId": "b86e68a84635e2fe638f045d0a0647734d349109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ad2bdb6_58e6facd",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-08T21:30:55Z",
+      "side": 1,
+      "message": "I think in this case since Monorail loads the complete icon font globally on all its pages anyways, it wouldn\u0027t really have a big performance gain. \n\nI know Perf Dashboard bundles only a set of icons - how do you do that? Do you still gain the benefits of caching icons if you do that? ie: IIUC one benefit of using a CDN is that, at least in theory, the icons should be cached across all sites that use the CDN link. I haven\u0027t tested this assumption thoroughly myself though, so I don\u0027t know if it works that way in practice.",
+      "parentUuid": "32b5d368_5238300e",
+      "revId": "b86e68a84635e2fe638f045d0a0647734d349109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
