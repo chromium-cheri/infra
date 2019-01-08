@@ -231,3 +231,15 @@ func (is *ServerImpl) AssignDutsToDrones(ctx context.Context, req *fleet.AssignD
 	resp.Url, err = store.Commit(ctx)
 	return resp, nil
 }
+
+func mapModelsToDUTs(duts []*inventory.DeviceUnderTest, env string) map[string][]*inventory.DeviceUnderTest {
+	dms := make(map[string][]*inventory.DeviceUnderTest)
+	for _, d := range duts {
+		if d.GetCommon().GetEnvironment().String() != env {
+			continue
+		}
+		m := d.GetCommon().GetLabels().GetModel()
+		dms[m] = append(dms[m], d)
+	}
+	return dms
+}
