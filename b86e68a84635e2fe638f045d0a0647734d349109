@@ -34,6 +34,24 @@
       "revId": "b86e68a84635e2fe638f045d0a0647734d349109",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2dbd745e_86d96006",
+        "filename": "appengine/monorail/elements/flt/mr-approval-card/mr-approval-card.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-01-08T21:44:23Z",
+      "side": 1,
+      "message": "I copied the necessary icons to my own file.\nhttps://chromium.googlesource.com/catapult/+/v2spa/dashboard/dashboard/spa/cp-icons.html\nThey\u0027re 200B each on average. I only need 15 of them, plus a slightly more complex cat svg that is much faster than hotlinking lorempixel.\nI think it helps a bit, but probably not too significantly. I don\u0027t have any hard numbers on hand.",
+      "parentUuid": "7ad2bdb6_58e6facd",
+      "revId": "b86e68a84635e2fe638f045d0a0647734d349109",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
