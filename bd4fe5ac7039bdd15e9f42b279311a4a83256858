@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3306a621_f2479b5b",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-01-08T23:27:40Z",
+      "side": 1,
+      "message": "why not keep 1?\n\notherwise, use \"reserved: 1;\" for future proofing.",
+      "revId": "bd4fe5ac7039bdd15e9f42b279311a4a83256858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
