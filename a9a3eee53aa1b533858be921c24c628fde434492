@@ -2,6 +2,138 @@
   "comments": [
     {
       "key": {
+        "uuid": "0d92db37_0e460cf6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-09T00:41:33Z",
+      "side": 1,
+      "message": "this is non-descriptive, particularly in repo with more than just tricium code. Consider this title instead:\n\n[tricium] disable tricium on CLs with \"NOTRICIUM: true\" in description",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a6bd18f_58b1ef72",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-09T00:41:33Z",
+      "side": 1,
+      "message": "Request description footers when querying Gerrit.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 31
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4f8ec0b_01727977",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-09T00:41:33Z",
+      "side": 1,
+      "message": "FYI: historically Chromium (inherited from internal Google) supported so called tags, like this:\n\ndescription \u003d `\n  blah this is title\n\n  TAG\u003d[optional value]\n  ALSO_TAG_WITH_NO_VALUE\u003d\n   \n  may have more blah blah\n`\n\nIt is customary to use underscores instead of spaces, or no spaces at all, so NOTRICIUM is OK here (like NOTRY used by CQ).\n\nWhen we moved off Rietveld to Gerrit, we started supporting Gerrit footers, which must be in last paragraph (unlike TAGs):\n\ndescription \u003d `\n  blah this is title\n\n  This-Is: not a gerrit footer, because not last paragraph.\n\n  This: is footer\n  Because: last paragrah,\n  even though it contains non-footer lines,\n  But: above line is ignored when parsing for footer key-values.\n`\n\nI think Given that Tricium is only targeting Gerrit (for now), support just Gerrit style footers, since it\u0027s easier to get them.\nHowever, \"No-X: true\" is hard to read. So, perhaps support instead:\n  \"Tricium: disable|no|none|skip\"\n?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 68
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "584c6471_130ba20e",
+        "filename": "go/src/infra/tricium/appengine/gerrit/gerrit.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-09T00:41:33Z",
+      "side": 1,
+      "message": "Use COMMIT_MESSAGE and access it as change.Revisions[change.CurrentRevision].Commit.Message\n\nCOMMIT_FOOTERS is confusing actually, and more expensive: it returns how footers will look like if CL is submitted, so a) it requires more work for Gerrit b) may contain different footers.",
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0108f37_aafe3baa",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-09T00:41:33Z",
+      "side": 1,
+      "message": "nit: this file appears to have limited text comments to ~80 chars (yeah, assuming ts\u003d2)",
+      "range": {
+        "startLine": 266,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 104
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acf32052_9418ed69",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-09T00:41:33Z",
+      "side": 1,
+      "message": "common Go trick: you can re-use existing slice and needless memory allocs:\n  filtered \u003d \u0026changes[:0]\n(basically, get another empty slice pointing at the start of memory pointed by `changes` slice)",
+      "range": {
+        "startLine": 268,
+        "startChar": 1,
+        "endLine": 268,
+        "endChar": 29
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ded2a38_9cc6588e",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 9
@@ -25,6 +157,29 @@
     },
     {
       "key": {
+        "uuid": "af707061_8a73dc66",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-09T00:41:33Z",
+      "side": 1,
+      "message": "nit: map[string]string{}\nuse make() when you intend to specify intended size of it.",
+      "range": {
+        "startLine": 504,
+        "startChar": 10,
+        "endLine": 504,
+        "endChar": 33
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "907f0a79_c0ba6a77",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
         "patchSetId": 9
@@ -41,6 +196,29 @@
         "startChar": 0,
         "endLine": 217,
         "endChar": 3
+      },
+      "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff173568_69717b2f",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-09T00:41:33Z",
+      "side": 1,
+      "message": "this copy-pasta is obscuring what\u0027s actually being tested.",
+      "range": {
+        "startLine": 477,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 0
       },
       "revId": "a9a3eee53aa1b533858be921c24c628fde434492",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
