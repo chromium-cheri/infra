@@ -119,6 +119,14 @@ input[type=button], input[type=reset], input[type=submit], .buttonify {
     text-decoration: none;
 }
 
+.button_set {
+    float: right;
+    font-size: 95%;
+    display: flex;
+    margin-left: 2em;
+    margin-bottom: 5px; /* Offsets padding lost by flex+float. */
+}
+
 .buttonify {
     color: #000 !important;
 }
