@@ -70,6 +70,30 @@
       "revId": "2419d2624ddd0606a7948f1c0917f7f8eafce046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53fbcd67_b4fbc374",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-09T23:39:59Z",
+      "side": 0,
+      "message": "Right, for some reason I read it as negation. Why was it OK to have same expiration time for repeated \u0027caches\u0027?..",
+      "parentUuid": "97411714_db3fe6cd",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "2419d2624ddd0606a7948f1c0917f7f8eafce046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
