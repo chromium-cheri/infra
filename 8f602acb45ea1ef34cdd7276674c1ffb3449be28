@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10069b0f_9b2a0877",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-09T00:05:48Z",
+      "side": 1,
+      "message": "Thought:\n\nI\u0027d like to rename these to human readable names, e.g.\n\nCrashServer\nDevserver\n...\n...\nDrone\n\n\nRationale: I want the skylab CLI to have roles that are easy to specify at the command line. If I violate style a little bit with the naming here, then I can reuse the generated Strings representations directly instead of multi-sourcing. WDYT?",
+      "revId": "8f602acb45ea1ef34cdd7276674c1ffb3449be28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
