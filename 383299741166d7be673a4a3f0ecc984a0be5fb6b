@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "500a6a35_03a5dd7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-09T18:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "508ea544_d86bc813",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 6
+      },
+      "revId": "383299741166d7be673a4a3f0ecc984a0be5fb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0786fa46_f12ab8e3",
         "filename": "appengine/monorail/api/test/users_servicer_test.py",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "383299741166d7be673a4a3f0ecc984a0be5fb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c385ea_cf4d3b05",
+        "filename": "appengine/monorail/api/test/users_servicer_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-09T18:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0786fa46_f12ab8e3",
+      "range": {
+        "startLine": 214,
+        "startChar": 38,
+        "endLine": 214,
+        "endChar": 57
+      },
+      "revId": "383299741166d7be673a4a3f0ecc984a0be5fb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d72e7baa_f733363e",
+        "filename": "appengine/monorail/api/test/users_servicer_test.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-09T18:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9d6e045_f0b3bd5a",
+      "range": {
+        "startLine": 240,
+        "startChar": 38,
+        "endLine": 240,
+        "endChar": 57
+      },
+      "revId": "383299741166d7be673a4a3f0ecc984a0be5fb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "665b75f4_9dccab6f",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "383299741166d7be673a4a3f0ecc984a0be5fb6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a791dc67_93a60d13",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 1382,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-09T18:33:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "665b75f4_9dccab6f",
+      "range": {
+        "startLine": 1382,
+        "startChar": 29,
+        "endLine": 1382,
+        "endChar": 45
+      },
+      "revId": "383299741166d7be673a4a3f0ecc984a0be5fb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "b47e20ae_a9bbea96",
+        "filename": "appengine/monorail/services/user_svc.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-09T18:33:00Z",
+      "side": 1,
+      "message": "Insert() is actually not defined in sql.py, the only insert methods are InsertRow() and InsertRows().  This was wrong in an earlier CL and the unit test was wrong too.",
+      "parentUuid": "3a6274e7_b78252ec",
+      "range": {
+        "startLine": 567,
+        "startChar": 33,
+        "endLine": 567,
+        "endChar": 42
+      },
+      "revId": "383299741166d7be673a4a3f0ecc984a0be5fb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57d14b17_cf0f9b38",
         "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
         "patchSetId": 9
@@ -128,6 +248,30 @@
       "writtenOn": "2019-01-09T00:43:57Z",
       "side": 1,
       "message": "What about declining to?",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 30
+      },
+      "revId": "383299741166d7be673a4a3f0ecc984a0be5fb6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acdbf293_27a7b979",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-09T18:33:00Z",
+      "side": 1,
+      "message": "Good point.  I added a TODO for that.",
+      "parentUuid": "57d14b17_cf0f9b38",
       "range": {
         "startLine": 73,
         "startChar": 5,
