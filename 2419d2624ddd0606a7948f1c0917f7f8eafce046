@@ -22,6 +22,30 @@
       "revId": "2419d2624ddd0606a7948f1c0917f7f8eafce046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "484a94ed_8d663385",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-09T23:25:49Z",
+      "side": 0,
+      "message": "this hunk removes an unnecessary check. key cannot be \u0027caches\u0027 because valid_key would be False, because L106. That\u0027s all this hunk does.",
+      "parentUuid": "8b61c2df_b6735af1",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "2419d2624ddd0606a7948f1c0917f7f8eafce046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
