@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cf7d3a25_872175ee",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-09T00:40:20Z",
+      "side": 1,
+      "message": "Seems reasonable. Note, cpplint appears to take --root but not -root.",
+      "parentUuid": "6ccaaacc_10df925f",
+      "revId": "0d2b348f084d5993286ed7773a8b781d31d2ad6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "87decf34_41c82b50",
         "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "0d2b348f084d5993286ed7773a8b781d31d2ad6e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2441ee_468ce423",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-09T00:40:20Z",
+      "side": 1,
+      "message": "cpplint.py seems to process `--filter -whitespace` as expected, and doesn\u0027t interpret -whitespace as another flag, so separating the args is OK here too.",
+      "parentUuid": "87decf34_41c82b50",
+      "revId": "0d2b348f084d5993286ed7773a8b781d31d2ad6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
