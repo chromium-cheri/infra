@@ -283,7 +283,7 @@ func ninjalogUpload(w http.ResponseWriter, req *http.Request) {
 	}
 	client := &http.Client{
 		Transport: &oauth2.Transport{
-			Source: google.AppEngineTokenSource(ctx, "https://www.googleapis.com/auth/devstorage.read_only"),
+			Source: google.AppEngineTokenSource(ctx, "https://www.googleapis.com/auth/devstorage.read_write"),
 			Base: &urlfetch.Transport{
 				Context: ctx,
 			},
