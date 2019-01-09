@@ -16,6 +16,24 @@
       "revId": "bd4fe5ac7039bdd15e9f42b279311a4a83256858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28cf1f0c_a2fe1aea",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-09T00:39:42Z",
+      "side": 1,
+      "message": "The only reason was because I thought it was expected that the numbers should always go in order; if not, 1 is fine. Switched to 1.",
+      "parentUuid": "3306a621_f2479b5b",
+      "revId": "bd4fe5ac7039bdd15e9f42b279311a4a83256858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
