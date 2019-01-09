@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5caab207_a8e5a5c7",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-09T23:38:06Z",
+      "side": 1,
+      "message": "Add a name space for it like \"chromium/src\" for now.",
+      "range": {
+        "startLine": 410,
+        "startChar": 11,
+        "endLine": 410,
+        "endChar": 14
+      },
+      "revId": "35c6bfed7febce4e5de27c49da97030f5de30d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ec717c2_5339a4a8",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-09T23:38:06Z",
+      "side": 1,
+      "message": "same here to use a namespace.",
+      "range": {
+        "startLine": 416,
+        "startChar": 18,
+        "endLine": 416,
+        "endChar": 21
+      },
+      "revId": "35c6bfed7febce4e5de27c49da97030f5de30d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b9f8f06_620dae07",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-09T23:38:06Z",
+      "side": 1,
+      "message": "move to end of this function\n\nIf we query the data but fail to save, we should not move forward.",
+      "range": {
+        "startLine": 473,
+        "startChar": 0,
+        "endLine": 475,
+        "endChar": 59
+      },
+      "revId": "35c6bfed7febce4e5de27c49da97030f5de30d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3fd1ec_a389b4e6",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.hidden_flakes.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-09T23:38:06Z",
+      "side": 1,
+      "message": "\u003e\u003d -4.2 hours and \u003c -2 hours",
+      "range": {
+        "startLine": 54,
+        "startChar": 4,
+        "endLine": 54,
+        "endChar": 66
+      },
+      "revId": "35c6bfed7febce4e5de27c49da97030f5de30d62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
