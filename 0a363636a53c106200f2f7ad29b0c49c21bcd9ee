@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d2857cb_3058043f",
+        "filename": "go/src/infra/cmd/skylab/internal/flagx/choice.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-09T22:45:14Z",
+      "side": 1,
+      "message": "Preferable to use field names so adding/rearranging fields don\u0027t break this.",
+      "range": {
+        "startLine": 22,
+        "startChar": 14,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "0a363636a53c106200f2f7ad29b0c49c21bcd9ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
