@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "075e5324_ab7e5a45",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-09T16:54:59Z",
+      "side": 1,
+      "message": "I see no reason to keep the filed numbers in-sync. We want these two to be decoupled from each other so they can evolve independently, so lets be forceful about it.\n\nI wouldn\u0027t even list all the roles that are skipped. Merely update the very useful docstring above with some examples \"Autotest specific roles like ROLE_SHARD, ROLE_SCHEDULER etc are not included\"",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "182d6591d26ac7ac823604cd6f01efe6df2a9777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "216cb2fd_1839f86c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-09T16:54:59Z",
+      "side": 1,
+      "message": "What is the response for an empty ListServersRequest? I assume it returns all servers (i.e. all the fields in the ListServerRequest are conjuncted to create the filter?) Please document this.\n\nAlso, I suggest pushing the filter field down into a message called filter. Imagine you want to add pagination to this method later. Then, ListServersRequest would need to contain an opaque next_page_token, but you don\u0027t want this mixing with the filter fields. So\n\n  message ListServersRequest {\n    // All fields of the filter must be satisfied for a server to be selected.\n    // A request with no filter returns all servers in the environment.\n    message Filter {\n      ServerRole role \u003d 1;\n    }\n    Filter filter \u003d 1;\n  }",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 1
+      },
+      "revId": "182d6591d26ac7ac823604cd6f01efe6df2a9777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
