@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c5671da5_557e6c65",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-09T23:04:12Z",
+      "side": 1,
+      "message": "The other option, and one I\u0027ve followed for dut pools is to not define an enum in this proto at all.\nAccept / return a string and translate to inventory proto enum by name.\n\nThis is implicitly exposing the inventory enum definition, but leaves us room to interpret the string differently or add compatibility code if we want.\n\nI\u0027m curious to know what ayatane@ feels is the right way to reconcile this API with the backing at-rest inventory proto definition.",
+      "parentUuid": "f5018a57_d5fd7d6f",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "182d6591d26ac7ac823604cd6f01efe6df2a9777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "216cb2fd_1839f86c",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
         "patchSetId": 7
