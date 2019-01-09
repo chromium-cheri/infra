@@ -21,9 +21,11 @@ import (
 	"infra/appengine/crosskylabadmin/app/frontend/inventory/internal/dutpool"
 	"infra/appengine/crosskylabadmin/app/frontend/inventory/internal/store"
 	"infra/libs/skylab/inventory"
+	"sync"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
@@ -71,6 +73,74 @@ func (is *ServerImpl) EnsurePoolHealthy(ctx context.Context, req *fleet.EnsurePo
 		ret.Url = u
 	}
 	return ret, nil
+}
+
+// EnsurePoolHealthyForAllModels ensures that a target pool has healthy DUTs
+// for each known model.
+//
+// EnsurePoolHealthyForAllModels is not exported as an API method. It is
+// intended to be used internally by the cron handlers of this app. External
+// clients should filter down to DUTs as required and use EnsurePoolHealthy
+// method.
+func (is *ServerImpl) EnsurePoolHealthyForAllModels(ctx context.Context, req *fleet.EnsurePoolHealthyForAllModelsRequest) (resp *fleet.EnsurePoolHealthyForAllModelsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	inventoryConfig := config.Get(ctx).Inventory
+
+	if err := req.Validate(); err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+	}
+
+	store, err := is.newStore(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	if err := store.Refresh(ctx); err != nil {
+		return nil, err
+	}
+
+	mds := mapModelsToDUTs(store.Lab.Duts, inventoryConfig.Environment)
+	ts := is.TrackerFactory()
+
+	resp = &fleet.EnsurePoolHealthyForAllModelsResponse{
+		ModelResult: make(map[string]*fleet.EnsurePoolHealthyResponse),
+	}
+	// Protects access to resp
+	mResp := &sync.Mutex{}
+	err = parallel.WorkPool(10, func(workC chan<- func() error) {
+		for m, ds := range mds {
+			// In-scope variables for goroutine closure.
+			im := m
+			ids := ds
+			workC <- func() error {
+				iResp, err := ensurePoolHealthyFor(ctx, ts, ids, req.TargetPool, req.SparePool, req.MaxUnhealthyDuts)
+				if err != nil {
+					return err
+				}
+
+				mResp.Lock()
+				defer mResp.Unlock()
+				resp.ModelResult[im] = iResp
+				return nil
+			}
+		}
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	changes := collectChanges(resp.ModelResult)
+	u, err := is.commitLabChanges(ctx, store, changes)
+	if err != nil {
+		return nil, err
+	}
+	for _, res := range resp.ModelResult {
+		res.Url = u
+	}
+	return resp, nil
 }
 
 // ResizePool implements the method from fleet.InventoryServer interface.
@@ -155,6 +225,16 @@ func ensurePoolHealthyFor(ctx context.Context, ts fleet.TrackerServer, duts []*i
 		},
 		Changes: changes,
 	}, nil
+}
+
+func collectChanges(mrs map[string]*fleet.EnsurePoolHealthyResponse) []*fleet.PoolChange {
+	// No way of knowning how many total changs are necessary without walking all
+	// the changes.
+	ret := make([]*fleet.PoolChange, 0)
+	for _, res := range mrs {
+		ret = append(ret, res.Changes...)
+	}
+	return ret
 }
 
 func applyChanges(lab *inventory.Lab, changes []*fleet.PoolChange) error {
