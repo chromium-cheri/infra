@@ -346,7 +346,10 @@ func TotalTime(steps []Step) (startupTime, endTime, cpuTime time.Duration) {
 // steps in every []Step will not have time overlap.
 // steps will be sorted by start time.
 func Flow(steps []Step) [][]Step {
-	sort.Sort(Steps(steps))
+	sort.Slice(steps, func(i, j int) bool {
+		return steps[i].End > steps[j].End
+	})
+
 	var threads [][]Step
 
 	for _, s := range steps {
@@ -355,7 +358,7 @@ func Flow(steps []Step) [][]Step {
 			if len(th) == 0 {
 				panic(fmt.Errorf("thread %d has no entry", i))
 			}
-			if th[len(th)-1].End <= s.Start {
+			if th[len(th)-1].Start >= s.End {
 				tid = i
 				break
 			}
@@ -366,6 +369,11 @@ func Flow(steps []Step) [][]Step {
 		}
 		threads[tid] = append(threads[tid], s)
 	}
+
+	for _, thread := range threads {
+		Steps(thread).Reverse()
+	}
+
 	return threads
 }
 
