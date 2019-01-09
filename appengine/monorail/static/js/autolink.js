@@ -73,7 +73,10 @@
       {
         lookup: null,
         extractRefs: (match, _currentProjectName) => { return [match[0]]; },
-        refRegs: [SHORT_LINK_RE, NUMERIC_SHORT_LINK_RE, IMPLIED_LINK_RE, IS_LINK_RE],
+        // These Regexes are evaluated in the order listed. It's important
+        // to make sure the implied link Regex runs after the link Regex here,
+        // for example, to prevent crbug.com/monorail/4557
+        refRegs: [SHORT_LINK_RE, NUMERIC_SHORT_LINK_RE, IS_LINK_RE, IMPLIED_LINK_RE],
         replacer: ReplaceLinkRef,
       }
   );
@@ -262,7 +265,6 @@
 
   function getReferencedArtifacts(comments, currentProjectName) {
     return new Promise((resolve, reject) => {
-      let artifactsByComponents = new Map();
       let fetchPromises = [];
       Components.forEach(({lookup, extractRefs, refRegs, replacer}, componentName) => {
         if (lookup !== null) {
