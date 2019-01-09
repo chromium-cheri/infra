@@ -249,7 +249,7 @@ message AssignDutsToDronesResponse {
 }
 
 message ListServersRequest {
-  ServerRole role = 1;
+  Server.Role role = 1;
 }
 
 message ListServersResponse{
