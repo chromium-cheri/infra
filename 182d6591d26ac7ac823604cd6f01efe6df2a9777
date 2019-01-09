@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5018a57_d5fd7d6f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-09T18:23:04Z",
+      "side": 1,
+      "message": "We can\u0027t really evolve them independently unless and until we either:\n - stop using the the inventory schema as the backing store for this API (unlikely to happen)\n - add role-translation logic that maps between API\u0027s sense of \"role\" and schema\u0027s sense (especially if, by \"evolve independently\", you mean we might not want a 1-1 mapping; but I hope that\u0027s not what you mean)\n\nIn the meantime, having the enum values be in sync makes it way simpler to translate between the two enums.",
+      "parentUuid": "075e5324_ab7e5a45",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "182d6591d26ac7ac823604cd6f01efe6df2a9777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "216cb2fd_1839f86c",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
         "patchSetId": 7
