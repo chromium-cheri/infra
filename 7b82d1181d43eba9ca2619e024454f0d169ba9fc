@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7471390a_a3d621c7",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-09T08:15:08Z",
+      "side": 1,
+      "message": "I think most builds are completed within an hour with some outliers 2+.\n\nI would name it \"ROUGH_MAX_BUILD_CYCLE_HOURS",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 25
+      },
+      "revId": "7b82d1181d43eba9ca2619e024454f0d169ba9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0fe5408_4c364229",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-09T08:15:08Z",
+      "side": 1,
+      "message": "What if the last detected occurrence is always 6 hours ago because there is no new hidden flakes?\n\nIt might not be a bad idea to set the last_query_timestamp in memcache, and use it if it is not evicted; otherwise, default to the last detected time as here.",
+      "range": {
+        "startLine": 421,
+        "startChar": 2,
+        "endLine": 421,
+        "endChar": 22
+      },
+      "revId": "7b82d1181d43eba9ca2619e024454f0d169ba9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8e55fd_93921647",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-09T08:15:08Z",
+      "side": 1,
+      "message": "move to before it is used at #446",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 435,
+        "endChar": 20
+      },
+      "revId": "7b82d1181d43eba9ca2619e024454f0d169ba9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
