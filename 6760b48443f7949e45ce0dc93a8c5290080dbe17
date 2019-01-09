@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7255518b_3528bd57",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-01-09T01:42:47Z",
+      "side": 1,
+      "message": "Given that the order is important, we should make that clear to future readers beyond just tests. I\u0027d add a comment here saying both that order important and why/how, what\u0027s the logic behind this ordering.",
+      "range": {
+        "startLine": 76,
+        "startChar": 68,
+        "endLine": 76,
+        "endChar": 83
+      },
+      "revId": "6760b48443f7949e45ce0dc93a8c5290080dbe17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
