@@ -46,6 +46,30 @@
       "revId": "2419d2624ddd0606a7948f1c0917f7f8eafce046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97411714_db3fe6cd",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-09T23:27:23Z",
+      "side": 0,
+      "message": "\u003e It was allowed to have e.g \u003ckey\u003e: [(\u0027val1\u0027, 60), (\u0027val2\u0027, 60)], but only if \u003ckey\u003e is NOT \u0027caches\u0027? (why?...)\n\nthis does not match the code. The code means\n\n  if key is not \u0027caches\u0027, enable the check that (key, expiration) tuples are unique",
+      "parentUuid": "484a94ed_8d663385",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "2419d2624ddd0606a7948f1c0917f7f8eafce046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
