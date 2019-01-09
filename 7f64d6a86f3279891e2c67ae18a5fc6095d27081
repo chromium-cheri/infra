@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4118e2b5_ce1e3b2f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/list-servers.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-09T22:57:57Z",
+      "side": 1,
+      "message": "Why? Why not just sort by name? This will simplify your implementation and result in a more natural sort order for the user. Users don\u0027t know / care about the order in which these roles appear in the fleet.Server... enum. But they know what order english alphabet flows ;)",
+      "range": {
+        "startLine": 49,
+        "startChar": 32,
+        "endLine": 49,
+        "endChar": 46
+      },
+      "revId": "7f64d6a86f3279891e2c67ae18a5fc6095d27081",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
