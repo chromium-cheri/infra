@@ -281,15 +281,8 @@ func ninjalogUpload(w http.ResponseWriter, req *http.Request) {
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
-	client := &http.Client{
-		Transport: &oauth2.Transport{
-			Source: google.AppEngineTokenSource(ctx, "https://www.googleapis.com/auth/devstorage.read_only"),
-			Base: &urlfetch.Transport{
-				Context: ctx,
-			},
-		},
-	}
-	logPath, err := logstore.Upload(client, "ninja_log", data.Bytes())
+
+	logPath, err := logstore.Upload(ctx, "ninja_log", data.Bytes())
 	if err != nil {
 		log.Errorf(ctx, "upload error: %v", err)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
