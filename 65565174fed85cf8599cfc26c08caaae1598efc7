@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25b4bdd9_acc6225a",
+        "filename": "appengine/findit/pipelines/flake_failure/save_flakiness_verification_pipeline.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-09T06:19:55Z",
+      "side": 0,
+      "message": "So we directly save data_point to datastore but also save copies in analysis?",
+      "range": {
+        "startLine": 40,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "65565174fed85cf8599cfc26c08caaae1598efc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
