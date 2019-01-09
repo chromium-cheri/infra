@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffb70b1a_17bdd692",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-09T08:21:22Z",
+      "side": 1,
+      "message": "Maybe not a bad idea to show the calculation below the weight in the diagram like below:\n\n2865 \u003d 28 * 100 + 6 * 10 + 5 * 1",
+      "range": {
+        "startLine": 15,
+        "startChar": 6,
+        "endLine": 15,
+        "endChar": 19
+      },
+      "revId": "7f2ed19e2ac9186f5b9a82d154b3d484c2981ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "364ac19b_7ff35cd0",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-score-chart.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-09T08:21:22Z",
+      "side": 1,
+      "message": "weight",
+      "range": {
+        "startLine": 81,
+        "startChar": 43,
+        "endLine": 81,
+        "endChar": 44
+      },
+      "revId": "7f2ed19e2ac9186f5b9a82d154b3d484c2981ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
