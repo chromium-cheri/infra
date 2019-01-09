@@ -73,7 +73,7 @@
       {
         lookup: null,
         extractRefs: (match, _currentProjectName) => { return [match[0]]; },
-        refRegs: [SHORT_LINK_RE, NUMERIC_SHORT_LINK_RE, IMPLIED_LINK_RE, IS_LINK_RE],
+        refRegs: [SHORT_LINK_RE, NUMERIC_SHORT_LINK_RE, IS_LINK_RE, IMPLIED_LINK_RE],
         replacer: ReplaceLinkRef,
       }
   );
@@ -262,7 +262,6 @@
 
   function getReferencedArtifacts(comments, currentProjectName) {
     return new Promise((resolve, reject) => {
-      let artifactsByComponents = new Map();
       let fetchPromises = [];
       Components.forEach(({lookup, extractRefs, refRegs, replacer}, componentName) => {
         if (lookup !== null) {
