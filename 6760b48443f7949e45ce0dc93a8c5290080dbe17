@@ -22,6 +22,30 @@
       "revId": "6760b48443f7949e45ce0dc93a8c5290080dbe17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96cd66f8_81be05d8",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-09T19:38:03Z",
+      "side": 1,
+      "message": "Good point. Added a comment here.",
+      "parentUuid": "7255518b_3528bd57",
+      "range": {
+        "startLine": 76,
+        "startChar": 68,
+        "endLine": 76,
+        "endChar": 83
+      },
+      "revId": "6760b48443f7949e45ce0dc93a8c5290080dbe17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
