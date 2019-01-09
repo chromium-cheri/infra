@@ -34,6 +34,24 @@
       "revId": "8f602acb45ea1ef34cdd7276674c1ffb3449be28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32655fe3_115098a1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-09T23:00:31Z",
+      "side": 1,
+      "message": "hmm... the CLI already uses enum names like DUT_POOL_SUITES\n\nBest just keep to CAPITAL_SNAKE_CASE for them all rather than mix the two?",
+      "parentUuid": "195ff9c8_fc04f854",
+      "revId": "8f602acb45ea1ef34cdd7276674c1ffb3449be28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
