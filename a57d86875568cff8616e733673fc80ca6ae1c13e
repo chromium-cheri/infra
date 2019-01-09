@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a264910_755781bf",
+        "filename": "appengine/monorail/static/js/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-01-09T21:59:00Z",
+      "side": 1,
+      "message": "Not for this CL, but someday we should totally just move to named groups to avoid this indexing problem.",
+      "revId": "a57d86875568cff8616e733673fc80ca6ae1c13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
