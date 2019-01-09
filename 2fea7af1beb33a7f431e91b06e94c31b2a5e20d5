@@ -22,6 +22,30 @@
       "revId": "2fea7af1beb33a7f431e91b06e94c31b2a5e20d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "914157cd_4448f8cd",
+        "filename": "go/src/infra/tools/kitchen/third_party/recipe_engine/arguments.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-01-09T07:49:19Z",
+      "side": 1,
+      "message": "Yes, this whole thing will go away with build.proto I think",
+      "parentUuid": "faf72339_29ab3d20",
+      "range": {
+        "startLine": 31,
+        "startChar": 29,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "2fea7af1beb33a7f431e91b06e94c31b2a5e20d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
