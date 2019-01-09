@@ -1,7 +1,20 @@
-<p><small>
-  Supported query parameters:<br />
-  cc, component, hotlist_id, label, owner, reporter, status
-</small></p>
+<div style="float: left;">
+  <h2>Charts <sup style="color: #aaa; font-size: 0.6em; font-weight: normal;">(beta)</sup></h2>
+
+  <p>
+    Supported query parameters:<br />
+    <span style="font-family: monospace;">
+      cc, component, hotlist_id, label,<br />
+      owner, reporter, status
+    </span>
+  </p>
+
+  <p>
+    <a href="https://bugs.chromium.org/p/monorail/issues/entry?owner=jeffcarp@chromium.org&labels=Feature-Charts">
+      Please file feedback here.
+    </a>
+  </p>
+</div>
 
 <mr-chart project-name="[projectname]"></mr-chart>
 
