@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c6d0a109_7acba07b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-09T16:59:07Z",
+      "side": 1,
+      "message": "I have some trouble understanding this. I remember we could/may generate and store multiple reports per week, though we only show one of them as of now, if this is still true, wouldn\u0027t multiple reports map to the same key?",
+      "range": {
+        "startLine": 9,
+        "startChar": 61,
+        "endLine": 9,
+        "endChar": 94
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecdbb4e3_09ca5fba",
         "filename": "appengine/findit/model/flake/reporting/report.py",
         "patchSetId": 4
@@ -64,6 +87,29 @@
         "startChar": 41,
         "endLine": 96,
         "endChar": 74
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553fa916_3dcdd4ff",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-09T16:59:07Z",
+      "side": 1,
+      "message": "Comment is not true anymore.",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 53
       },
       "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
