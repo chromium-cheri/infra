@@ -22,6 +22,30 @@
       "revId": "6f9ee643e70bbd9943e2984db1e2b0722a541bd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f3f3cfa_307c84ec",
+        "filename": "infra/services/bugdroid/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-10T02:14:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39d56132_17b6dad7",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 37
+      },
+      "revId": "6f9ee643e70bbd9943e2984db1e2b0722a541bd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
