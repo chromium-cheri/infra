@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "27b87aaf_9fd6b20c",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-10T21:30:45Z",
+      "side": 1,
+      "message": "\"non-Enum-type\" but Enum\u0027s are included in this list and filded out on line 66.",
+      "revId": "d105ed3b203a2b6060737f2ed2c2253860484448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8c02f1b2_3a598b0e",
         "filename": "appengine/monorail/framework/sorting.py",
         "patchSetId": 4
