@@ -46,6 +46,30 @@
       "revId": "6428caf26bb58343c462876228d097a4a3a707dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae78e3e1_d32db1e3",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-01-10T21:47:24Z",
+      "side": 1,
+      "message": "You\u0027re right, my bad. I mis-read the original regex and thought there was a reason we could not make the entire re case-insensitive.\n\nI\u0027ve updated both FIELD_NAME_RE and fieldNameRE.",
+      "parentUuid": "5817e42f_6512955e",
+      "range": {
+        "startLine": 243,
+        "startChar": 72,
+        "endLine": 243,
+        "endChar": 84
+      },
+      "revId": "6428caf26bb58343c462876228d097a4a3a707dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
