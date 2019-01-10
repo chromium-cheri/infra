@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4484b73_f57f2946",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-10T23:17:16Z",
+      "side": 1,
+      "message": "nit: is this acl_set specific to a particular builder? if so, would it be simpler to inline this acl_set, i.e. put directly in the bucket? not important",
+      "range": {
+        "startLine": 41,
+        "startChar": 62,
+        "endLine": 41,
+        "endChar": 75
+      },
+      "revId": "de2934ae3662b688431d15a1b70fa10b3bce9b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
