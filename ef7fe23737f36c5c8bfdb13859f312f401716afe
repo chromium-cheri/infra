@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4961225e_6736a664",
+        "filename": "go/src/infra/appengine/chromium_build_stats/logstore/upload.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-01-10T04:29:59Z",
+      "side": 1,
+      "message": "safe to close twice?\nhttps://golang.org/pkg/io/#Closer\n\u003e The behavior of Close after the first call is undefined. Specific implementations may document their own behavior.",
+      "revId": "ef7fe23737f36c5c8bfdb13859f312f401716afe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
