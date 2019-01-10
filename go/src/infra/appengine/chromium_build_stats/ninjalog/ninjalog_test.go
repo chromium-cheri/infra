@@ -378,16 +378,24 @@ func TestFlow(t *testing.T) {
 		},
 		{
 			{
-				Start:   78 * time.Millisecond,
-				End:     286 * time.Millisecond,
-				Out:     "gen/angle/commit_id.py",
-				CmdHash: "4ede38e2c1617d8c",
+				Start:   141 * time.Millisecond,
+				End:     287 * time.Millisecond,
+				Out:     "PepperFlash/manifest.json",
+				CmdHash: "324f0a0b77c37ef",
 			},
 			{
 				Start:   287 * time.Millisecond,
 				End:     290 * time.Millisecond,
 				Out:     "obj/third_party/angle/src/copy_scripts.actions_rules_copies.stamp",
 				CmdHash: "b211d373de72f455",
+			},
+		},
+		{
+			{
+				Start:   142 * time.Millisecond,
+				End:     288 * time.Millisecond,
+				Out:     "PepperFlash/libpepflashplayer.so",
+				CmdHash: "1e2c2b7845a4d4fe",
 			},
 		},
 		{
@@ -400,32 +408,24 @@ func TestFlow(t *testing.T) {
 		},
 		{
 			{
+				Start:   78 * time.Millisecond,
+				End:     286 * time.Millisecond,
+				Out:     "gen/angle/commit_id.py",
+				CmdHash: "4ede38e2c1617d8c",
+			},
+		},
+		{
+			{
 				Start:   80 * time.Millisecond,
 				End:     284 * time.Millisecond,
 				Out:     "gen/autofill_regex_constants.cc",
 				CmdHash: "fa33c8d7ce1d8791",
 			},
 		},
-		{
-			{
-				Start:   141 * time.Millisecond,
-				End:     287 * time.Millisecond,
-				Out:     "PepperFlash/manifest.json",
-				CmdHash: "324f0a0b77c37ef",
-			},
-		},
-		{
-			{
-				Start:   142 * time.Millisecond,
-				End:     288 * time.Millisecond,
-				Out:     "PepperFlash/libpepflashplayer.so",
-				CmdHash: "1e2c2b7845a4d4fe",
-			},
-		},
 	}
 
 	if !reflect.DeepEqual(flow, want) {
-		t.Errorf("Flow()=%v; want=%v", flow, want)
+		t.Errorf("Flow()=\n%#v\n want=\n%#v", flow, want)
 	}
 }
 
