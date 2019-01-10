@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2adc625e_8d11ea99",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-01-10T07:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7786b16d_e16ee5f9",
+      "revId": "830b7dae988dcc2b4fe654b1b27da68b5a82f66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "46b5c92f_7d808efc",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 3
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "a010f526_79706378",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-01-10T07:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b5c92f_7d808efc",
+      "revId": "830b7dae988dcc2b4fe654b1b27da68b5a82f66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f45bff8c_2f23093e",
         "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
         "patchSetId": 3
@@ -50,6 +86,24 @@
       "revId": "830b7dae988dcc2b4fe654b1b27da68b5a82f66d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a624dfa6_0c45898d",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-01-10T07:52:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f45bff8c_2f23093e",
+      "revId": "830b7dae988dcc2b4fe654b1b27da68b5a82f66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
