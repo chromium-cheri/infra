@@ -1,0 +1,48 @@
+:root {
+  --primary-header-bg: white;
+  --secondary-header-bg: #f2f2f2;
+  --page-bg: white;
+  --sidebar-bg: #eee;
+  --footer-bg: white;
+
+  --normal-border: 1px solid hsl(0, 0%, 88%);
+
+  --primary-button-bg: #1a73e8;
+  --primary-button-color: #fff;
+  --button-bg: #ddd;
+  --button-color: #000;
+
+  --error-bubble-bg: #fff1a8;
+  --notice-bubble-bg: #f9edbe;
+  --help-bubble-bg: #eee;
+  --field-error-color: #a00;
+}
+
+/* Second rule allows reference to the variables defined above. */
+:root {
+  --card-heading-bg: var(--secondary-header-bg);
+  --card-details-bg: #e6e6e6;
+  --card-border: var(--normal-border);
+  --card-content-bg: white;
+
+  --table-header-bg: #eee;
+  --table-row-bg: white;
+  --table-divider: var(--normal-border);
+}
+
+
+:root {
+  --monorail-metadata-open-bg: #eef8ee;
+  --monorail-metadata-closed-bg: #eee;
+}
+
+body {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Roboto', 'Noto', sans-serif;
+  line-height: 1.6;
+  font-size: 15px;
+  min-width: 300px;
+  background: var(--page-bg);
+}

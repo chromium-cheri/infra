@@ -4,9 +4,10 @@
   "description": "polymer monorail skeleton",
   "directories": {},
   "devDependencies": {
-    "bower": "^1.8.4",
     "@chopsui/wct-runner": "0.0.1",
-    "crisper": "~2.0.2",
+    "bower": "^1.8.4",
+    "crisper": "^2.1.1",
+    "deep-extend": "^0.6.0",
     "eslint": "^4.19.1",
     "eslint-config-google": "^0.9.1",
     "vulcanize": "^1.14.12"
