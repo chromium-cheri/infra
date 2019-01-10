@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7786b16d_e16ee5f9",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/ninja_log.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-01-10T04:23:48Z",
+      "side": 1,
+      "message": "not related with this change?",
+      "revId": "830b7dae988dcc2b4fe654b1b27da68b5a82f66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46b5c92f_7d808efc",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-01-10T04:23:48Z",
+      "side": 1,
+      "message": "fix this comment?",
+      "revId": "830b7dae988dcc2b4fe654b1b27da68b5a82f66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f45bff8c_2f23093e",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-01-10T04:23:48Z",
+      "side": 1,
+      "message": "if steps[i].End \u003d\u003d steps[j].End ?",
+      "revId": "830b7dae988dcc2b4fe654b1b27da68b5a82f66d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
