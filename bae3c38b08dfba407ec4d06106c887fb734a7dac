@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc6b8f1a_4d638d2a",
+        "filename": "appengine/monorail/static/css/chopsui-normal.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-10T01:28:37Z",
+      "side": 1,
+      "message": "Nice, I\u0027m really glad to see these styles start to get organized into CSS variables. Some initial general thoughts on CSS variable organization for now (feel free to act on these comments in this CL or save them for later): \n\n- Since CSS variables are global, I think it might be a good idea to namespace Monorail and ChopsUI specific ones. We could potentially use chops-* for general chopsui variables, and monorail- for Monorail specific ones. I think name collisions seem unlikely overall, but I think there\u0027s limited downside to naming our variables to minimize the possibility. Eventually we can consider upstreaming some chops-* defaults to some sort of shared ChopsUI stylesheet, maybe. \n- One pattern that I think some people use for CSS variables is to put color definitions (ie: light green) in one layer of variables then have another layer of variables for specific use cases (ie: header color) take in those color variables as values. That convention allows naming re-used colors (preventing typos, making them easy to tweak, making it easier to see which colors are custom vs. shared) while still allowing separate elements with the same colors to be set independently. \n- Related to above: Eventually when we create a shared palette, we\u0027ll probably want to have named color variables for all variables in that shared palette. I like Lyft design\u0027s article on how they approached color for advice on a naming scheme for colors: https://design.lyft.com/re-approaching-color-9e604ba22c88 (See the \"Naming Colors\" section)\n\nI don\u0027t think it\u0027s a super big deal to get things perfect from the start though. One nice thing about CSS variables is that they should be greppable enough that we can mass edit/replace/rename them easily in the future if we need.",
+      "revId": "bae3c38b08dfba407ec4d06106c887fb734a7dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
