@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba686cb0_95082fe0",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-01-10T22:43:15Z",
+      "side": 1,
+      "message": "updated description",
+      "parentUuid": "27b87aaf_9fd6b20c",
+      "revId": "d105ed3b203a2b6060737f2ed2c2253860484448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c02f1b2_3a598b0e",
         "filename": "appengine/monorail/framework/sorting.py",
         "patchSetId": 4
