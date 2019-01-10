@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4db352ae_237305b0",
+        "filename": "appengine/monorail/static/js/monitoring/ts-mon_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-10T23:05:32Z",
+      "side": 1,
+      "message": "Should you restore it again?\nAlso, if this is false, does it go through a different code path? Or is it just that a different value is reported?",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "7e4ccec80a585577f284bd8e6d345c278307a2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
