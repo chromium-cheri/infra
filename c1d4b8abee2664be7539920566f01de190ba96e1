@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2929b2a4_6020c55c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-10T04:11:00Z",
+      "side": 1,
+      "message": "In the current impl, if the cached timestamp is evicted from memcache for some reason, there could be a gap since last hidden_flake_query_end_time or an overlap there too.",
+      "range": {
+        "startLine": 449,
+        "startChar": 9,
+        "endLine": 449,
+        "endChar": 24
+      },
+      "revId": "c1d4b8abee2664be7539920566f01de190ba96e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c5efda9_b1ae43f0",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-10T04:11:00Z",
+      "side": 1,
+      "message": "note that if there is a failure in the query/data storage due to unexpected errors, there can be a gap since last hidden_flake_query_end_time.\n\nBetter to file a bug for record.",
+      "range": {
+        "startLine": 452,
+        "startChar": 11,
+        "endLine": 452,
+        "endChar": 40
+      },
+      "revId": "c1d4b8abee2664be7539920566f01de190ba96e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
