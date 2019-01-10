@@ -13,7 +13,7 @@ pre.prettyprint {
 }
 
 .role_label {
-  background-color: #8ae;
+  background-color: #888;
   border-radius: 3px;
   color: white;
   display: inline-block;
@@ -21,13 +21,21 @@ pre.prettyprint {
   font-size: 75%;
   font-weight: bold;
   line-height: 14px;
+  margin-left: 1em;
 }
 
 .issuedescription pre, .issuecomment pre {
+    margin-top: 0;
     white-space: pre-wrap;
     white-space: -moz-pre-wrap;
     white-space: -pre-wrap;
     white-space: -o-pre-wrap;
+    font-family: 'Roboto', 'Noto', sans-serif;
+}
+
+.issuecomment pre {
+    border: var(--card-border);
+    border-top: 0;
 }
 
 .issuedescription pre a, .issuecomment pre a {
@@ -63,7 +71,13 @@ pre.prettyprint {
 .expand .ifCollapse { display: none }
 .inplace input { width: 100%; }
 .inplace td { border: 0; }
-td.issueheader { background: #e5ecf9; }
+td.issueheader {
+  background: var(--monorail-metadata-open-bg);
+}
+
+.closed_colors td.issueheader {
+  background: var(--monorail-metadata-closed-bg);
+}
 
 #flipper-box {
     float: right;
@@ -75,10 +89,6 @@ td.issueheader { background: #e5ecf9; }
 #flipper-box div {
     text-align: center;
     padding: 3px;
-}
-
-.closed_colors td.issueheader, .closed_colors td.issueheader a {
-    background: #888; color: #fff;
 }
 
 #spam_banner {
@@ -96,17 +106,19 @@ td.issueheader { background: #e5ecf9; }
 
 .issuepage { margin-top: 0; }
 .issuepage td { padding: 2px; }
-.issuecomment { margin-top: 1em;}
-
-.issuecommentheader {
-    background: #e5ecf9;
-    padding: 3px;
+.issuecomment {
+  margin-top: 1em;
+  max-width: 80em;
 }
 
-.closed_colors .issuecommentheader { background: #eee;}
+.issuecommentheader {
+    margin-top: 1em;
+    background: var(--card-heading-bg);
+    padding: 3px;
+    border: var(--card-border);
+}
 
 .issuedescription pre, .issuecomment pre {
-    max-width: 80em;
     padding: 0 0 3px .7em;
 }
 
@@ -114,10 +126,6 @@ td.issueheader { background: #e5ecf9; }
     font-size: 110%;
     font-weight: bolder;
     padding: 3px 0 3px 0;
-}
-
-.issue_text {
-  font-family: monospace;
 }
 
 .issue_text:focus {
@@ -164,21 +172,20 @@ td.issueheader { background: #e5ecf9; }
     min-width: 14em;
 }
 
-.issuemetaheader a.material-icons {
+.issueheader a.material-icons {
     padding: 0 5px;
     text-decoration: none;
     color: grey;
-    position: absolute;
-    top: calc(50% - 12px);
+    float: right;
 }
 
 #issuemeta {
-    background: #eef8ee;
+    background: var(--monorail-metadata-open-bg);
     border-right: 3px solid #fff;
 }
 
 .closed_colors #issuemeta {
-    background: #eee;
+    background: var(--monorail-metadata-closed-bg);
 }
 
 #issuemeta table td, #issuemeta table th {
@@ -219,14 +226,14 @@ td.issueheader { background: #e5ecf9; }
 }
 
 .updates {
-    margin: 0 7px 5px 7px;
-    background: #f2f6ff;
+    width: 100%;
+    margin: 0;
+    background: var(--card-body-bg);
     font-size: 90%;
     padding: 5px;
-    border-radius: 0 0 10px 10px;
+    border: var(--card-border);
+    border-top: 0;
 }
-
-.closed_colors .updates { background: #f4f4f4;}
 
 .fakelink {
     color: #0000cc;
@@ -374,7 +381,6 @@ td.rowwidgets { padding: 2px 2px 0 7px; }
 }
 
 .issuecomment { padding-top: 1px; }
-.updates { margin-bottom: 2px; }
 #hc_controls { float: right; }
 #hc_controls a.paginate { margin-left: 1px; }
 #hc_controls a.close { margin-left: 3px; }
@@ -507,12 +513,8 @@ td.rowwidgets { padding: 2px 2px 0 7px; }
 
 .drag_container th {
   color: #00c;
-  background: #e3e9ff;
+  background: var(--table-header-bg);
   text-align: left;
-}
-
-.drag_item:hover[draggable=true] {
-  background: #f0f0f0 !important;
 }
 
 .drag_item.top td {

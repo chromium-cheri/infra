@@ -26,7 +26,7 @@
   <td class="vt" style="width:12em; padding:0" rowspan="2" id="issuemeta">
    <div id="meta-float">
 
-   <div class="h3 issuemetaheader">
+   <div class="issuemetaheader">
      [define user_can_star]false[end]
      [if-any page_perms.SetStar]
       [if-any read_only][else]
@@ -38,18 +38,9 @@
        </a>
       [end]
      [end]
-     <h1 class="not_styled_as_heading">
-       Issue [issue.local_id]
-       <a href="[issue.crbug_url]" class="material-icons" title="crbug link">link</a>
-     </h1>
-
-   </div> [# end issuemetaheader]
-
-   <div class="issuemetaheader">
     Starred by [issue.star_count]
     [is issue.star_count "1"] user [else] users [end]
-   </div>
-
+   </div> [# end issuemetaheader]
 
    [if-any noisy]
     <br>
@@ -103,7 +94,11 @@
    </div>
 
    <div>
-    <h1 class="not_styled_as_heading"><span class="h3" style="padding:4px">[issue.summary]</span></h1>
+    <a href="[issue.crbug_url]" class="material-icons" title="crbug link">link</a>
+    <h1 class="not_styled_as_heading"><span class="h3" style="padding:4px">
+      Issue [issue.local_id]:
+      [issue.summary]
+    </span></h1>
     <div style="padding:4px">
       [if-any first_description.creator_role]<span class="role_label">Project Member</span>[end]
       Reported by

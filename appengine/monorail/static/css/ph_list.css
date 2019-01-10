@@ -43,8 +43,8 @@ div.gridtile {
     background: white;
 }
 
-tr.grid {
-    border: 1px solid #bbb;
+tr.grid td {
+    border-right: var(--table-divider);
 }
 
 .results .grid th {
