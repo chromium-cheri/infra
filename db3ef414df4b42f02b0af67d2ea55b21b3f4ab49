@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bba644d_2616bdf8",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-10T02:38:10Z",
+      "side": 1,
+      "message": "Maybe add a comment explaining why we use index instead of sequence num?",
+      "range": {
+        "startLine": 78,
+        "startChar": 10,
+        "endLine": 78,
+        "endChar": 17
+      },
+      "revId": "db3ef414df4b42f02b0af67d2ea55b21b3f4ab49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f740b78_35ed2e33",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-10T02:38:10Z",
+      "side": 1,
+      "message": "Ack.\nI don\u0027t think this belongs as a comment in the code, though.",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 70
+      },
+      "revId": "db3ef414df4b42f02b0af67d2ea55b21b3f4ab49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
