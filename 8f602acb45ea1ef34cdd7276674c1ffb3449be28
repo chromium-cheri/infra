@@ -52,6 +52,24 @@
       "revId": "8f602acb45ea1ef34cdd7276674c1ffb3449be28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90ae84b_fb944d14",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-10T19:15:07Z",
+      "side": 1,
+      "message": "That\u0027s unfortunate, though for instance `skylab resize-pool` just uses a freeform string for pool rather than a multiple choice argument. We could enhance it to accept either human-friendly or backing-proto versions of those strings.",
+      "parentUuid": "32655fe3_115098a1",
+      "revId": "8f602acb45ea1ef34cdd7276674c1ffb3449be28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
