@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21491d58_48c12b0c",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-01-10T04:34:05Z",
+      "side": 1,
+      "message": "remove?\n\nno buffer needed?",
+      "revId": "5df0c96906b369ca015175678a2a957ab549a564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d429bbfd_255c408a",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/file.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1001939
+      },
+      "writtenOn": "2019-01-10T04:34:05Z",
+      "side": 1,
+      "message": "no need to set reply header?",
+      "revId": "5df0c96906b369ca015175678a2a957ab549a564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
