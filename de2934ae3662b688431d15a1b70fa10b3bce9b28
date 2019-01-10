@@ -22,6 +22,30 @@
       "revId": "de2934ae3662b688431d15a1b70fa10b3bce9b28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e6fb6f_d5e7610e",
+        "filename": "infra/config/global/cr-buildbucket.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-01-10T23:27:35Z",
+      "side": 1,
+      "message": "Ah, didn\u0027t realize you could inline. Done.",
+      "parentUuid": "c4484b73_f57f2946",
+      "range": {
+        "startLine": 41,
+        "startChar": 62,
+        "endLine": 41,
+        "endChar": 75
+      },
+      "revId": "de2934ae3662b688431d15a1b70fa10b3bce9b28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
