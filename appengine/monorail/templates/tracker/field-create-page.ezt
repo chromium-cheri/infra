@@ -240,7 +240,7 @@ runOnLoad(function() {
       submit.disabled = 'disabled';
       if (name == '') {
         feedback.textContent = 'Please choose a field name';
-      } else if (!fieldNameRE.test(name)) {
+      } else if (!fieldNameRE.test(name) || name.toLowerCase().endsWith('-approver')) {
         feedback.textContent = 'Invalid field name';
       } else if (name.length > 30) {
         feedback.textContent = 'Field name is too long';
