@@ -94,6 +94,30 @@
       "revId": "2419d2624ddd0606a7948f1c0917f7f8eafce046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7090b44_63986748",
+        "filename": "appengine/cr-buildbucket/swarming/swarmingcfg.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-10T00:10:10Z",
+      "side": 0,
+      "message": "directly because I was specifically asked to implement this logic\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1268921/9#message-352fa0b69373cdc94201bcc2db782ed25f6c3b9f\n\nthe rationale behind this is one usually intends to target only one value of a dimension at a time/expiration, but caches is an exception because it is ok to ask for multiple caches at a time",
+      "parentUuid": "53fbcd67_b4fbc374",
+      "range": {
+        "startLine": 120,
+        "startChar": 8,
+        "endLine": 120,
+        "endChar": 27
+      },
+      "revId": "2419d2624ddd0606a7948f1c0917f7f8eafce046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
