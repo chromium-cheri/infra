@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3393540c_1c874a04",
+        "filename": "appengine/monorail/static/js/monitoring/ts-mon_test.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-01-10T22:46:28Z",
+      "side": 1,
+      "message": "I\u0027m going to update the mock to return false here so at least the opposite code path gets tested once.",
+      "range": {
+        "startLine": 164,
+        "startChar": 29,
+        "endLine": 164,
+        "endChar": 33
+      },
+      "revId": "6f80f2991df78abc84448a8d0b01a2fe5c5e6d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
