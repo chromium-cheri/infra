@@ -93,6 +93,30 @@
       "revId": "182d6591d26ac7ac823604cd6f01efe6df2a9777",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b2b6ccd_6f47ca09",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-10T19:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "216cb2fd_1839f86c",
+      "range": {
+        "startLine": 251,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 1
+      },
+      "revId": "182d6591d26ac7ac823604cd6f01efe6df2a9777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
