@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d4840da2_3c5ba108",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/compiler_proxy_log.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-01-10T06:10:16Z",
+      "side": 1,
+      "message": "Let me follow example.\nhttps://godoc.org/cloud.google.com/go/storage#hdr-Objects\n\nIf this does not work, I\u0027ll revive buffer.",
+      "parentUuid": "21491d58_48c12b0c",
+      "revId": "5df0c96906b369ca015175678a2a957ab549a564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d429bbfd_255c408a",
         "filename": "go/src/infra/appengine/chromium_build_stats/app/file.go",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-10T04:34:05Z",
       "side": 1,
       "message": "no need to set reply header?",
+      "revId": "5df0c96906b369ca015175678a2a957ab549a564",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7b9197d_d483c7f6",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/file.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-01-10T06:10:16Z",
+      "side": 1,
+      "message": "Seems working without header setting.\nhttps://19897-b0f13f6-tainted-tikuta-fetch-lib-dot-chromium-build-stats.appspot.com/ninja_log/2019/01/10/win10-ssd-b329b685-us-east1-d-vx65/ninja_log.win10-ssd-b329b685-us-east1-d-vx65.chrome-bot.20190109-212216.8064.gz/lastbuild",
+      "parentUuid": "d429bbfd_255c408a",
       "revId": "5df0c96906b369ca015175678a2a957ab549a564",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
