@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9053d66_7be4e9c1",
+        "filename": "appengine/monorail/templates/tracker/issue-chart-body.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-10T21:16:44Z",
+      "side": 1,
+      "message": "I\u0027d suggest that you drop the \"Charts\" headline since we don\u0027t use headings like that on any other issue pages.  The help text can be presented in \u003cdiv class\u003d\"help\"\u003e to make it look like our other help bubbles.",
+      "revId": "58615821276691d2ec2e9559a6824a58916b5a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
