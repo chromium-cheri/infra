@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26d9b634_b4b78e61",
+        "filename": "appengine/monorail/framework/sorting.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-01-10T05:56:56Z",
+      "side": 0,
+      "message": "In case col_name \u003d \u0027FieldName-approver\u0027, the calculation of fd_list should be moved to _IndexorLexicalList",
+      "range": {
+        "startLine": 280,
+        "startChar": 2,
+        "endLine": 280,
+        "endChar": 10
+      },
+      "revId": "6ccbe94e2fe76ddca1097ab0e67db5aef4ee8dd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
