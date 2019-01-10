@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d687a5c1_ce2c15ee",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-10T19:10:44Z",
+      "side": 1,
+      "message": "Optional possible rephrase:\n\n ... contains the flag that indicates Tricium should be skipped.",
+      "revId": "f0b21da5783f81ba68070f49e4bf315846c31073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f96d91a7_0b338ecd",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-10T19:10:44Z",
+      "side": 1,
+      "message": "Another possible value could be \"false\".",
+      "range": {
+        "startLine": 270,
+        "startChar": 19,
+        "endLine": 270,
+        "endChar": 60
+      },
+      "revId": "f0b21da5783f81ba68070f49e4bf315846c31073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210ac31e_7f75057b",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-10T19:10:44Z",
+      "side": 1,
+      "message": "(With both flag and value converted to lower-case.)",
+      "range": {
+        "startLine": 507,
+        "startChar": 44,
+        "endLine": 507,
+        "endChar": 50
+      },
+      "revId": "f0b21da5783f81ba68070f49e4bf315846c31073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
