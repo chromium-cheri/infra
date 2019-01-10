@@ -1,0 +1,55 @@
+@import "./variables.scss";
+@import "@material/select/mdc-select";
+
+html, body {
+  height: 100%;
+}
+
+body {
+  font-family: 'Roboto';
+  margin: 0;
+  padding-top: 0.1px; // Prevent header h1 margin from pushing body down
+}
+
+/* Material divergences */
+.mdc-button {
+  border: 1px solid red;
+}
+
+.mdc-button.chops-button {
+  height: 32px;
+  text-transform: none;
+}
+
+.mdc-button--dense.chops-button {
+  height: 24px;
+}
+
+.chops-card {
+  width: 350px;
+  margin: auto;
+}
+
+.chops-card__primary {
+  background: #fff;
+}
+
+.chops-card__secondary {
+  padding: 1rem;
+}
+
+.chops-card__title {
+  margin: 1em;
+}
+
+.mdc-select.chops-project-select {
+  @include mdc-select-container-fill-color(#fff);
+  height: 100%;
+  margin: 1em;
+}
+
+body .mdc-select__native-control, .mdc-select__selected-text {
+  padding: 0;
+  border: none;
+  font-size: small;
+}

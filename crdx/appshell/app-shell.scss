@@ -1,0 +1,71 @@
+
+@import "./common";
+@import "@material/button/mdc-button";
+@import "@material/card/mdc-card";
+@import "@material/drawer/mdc-drawer";
+@import "@material/top-app-bar/mdc-top-app-bar";
+
+@import "@material/list/mdc-list";
+@import "@material/menu-surface/mdc-menu-surface";
+@import "@material/menu/mdc-menu";
+@import "@material/select/mdc-select";
+@import "@material/textfield/mdc-text-field";
+
+@import "@material/typography/mdc-typography";
+
+
+/*
+--mdc-theme-primary	The theme primary color
+--mdc-theme-secondary	The theme secondary color
+--mdc-theme-background	The theme background color
+--mdc-theme-surface	The theme surface color
+--mdc-theme-on-primary	Text color on top of a primary background
+--mdc-theme-on-secondary	Text color on top of a secondary background
+*/
+
+/*
+* {
+--mdc-theme-primary: #ffffff;
+--mdc-theme-secondary: #bbbbbb;
+--mdc-theme-background: #aa0000;
+--mdc-theme-on-primary: #000000;
+--mdc-theme-on-secondary: #3a3a3a;
+--mdc-theme-on-surface: #000000;
+}
+
+.mdc-top-app-bar {
+  color: #000;
+}
+
+
+*/
+
+.mdc-list-item.mdc-list-item--activated .mdc-list-item__text {
+  color: #000;
+}
+
+.mdc-list-item.mdc-list-item--activated .material-icons.mdc-list-item__graphic {
+  color: rgb(0, 0, 0);
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  font-family: Roboto;
+}
+
+.mdc-drawer-app-content {
+  flex: auto;
+  overflow: auto;
+}
+
+.main-content {
+  overflow: auto;
+  height: 100%;
+}
+
+.app-bar {
+  position: absolute;
+  border-bottom: 1px solid #ddd;
+  height: 51px;
+}

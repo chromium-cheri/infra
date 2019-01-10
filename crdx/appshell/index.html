@@ -1,0 +1,104 @@
+
+<head>
+  <base href="/">
+  <link rel="shortcut icon" href="https://material.io/favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.0/normalize.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700">
+
+  <link rel="stylesheet" href="bundle-app-shell.css">
+</head>
+<style>
+
+body {
+  display: flex;
+  height: 100vh;
+}
+
+.mdc-drawer-app-content {
+  flex: auto;
+  overflow: auto;
+  position: relative;
+}
+
+.main-content {
+  overflow: auto;
+  height: 100%;
+}
+
+.app-bar {
+  position: absolute;
+}
+
+.mdc-top-app-bar {
+  z-index: 7;
+}
+</style>
+<body>
+ 
+    <div class="mdc-drawer-app-content">
+      <header class="mdc-top-app-bar app-bar mdc-top-app-bar--dense" id="app-bar">
+        <div class="mdc-top-app-bar__row">
+          <section class="mdc-top-app-bar__section mdc-top-app-bar__section--align-start">
+            <span class="demo-menu material-icons mdc-top-app-bar__navigation-icon">menu</span>
+            <span class="mdc-top-app-bar__title">ChOps App</span>
+              <div class="mdc-select chops-project-select">
+                  <select class="mdc-select__native-control">
+                    <option value="grains">
+                     Project A 
+                    </option>
+                    <option value="vegetables">
+                      Project B
+                    </option>
+                    <option value="fruit">
+                      Project C
+                    </option>
+                  </select>
+                  <label class="mdc-floating-label"><!-- Pick a Food Group --></label>
+                  <div class="mdc-line-ripple"></div>
+                </div>
+          </section>
+
+          <!-- TODO: use flexbox or something to make this stretch to fill up the center. -->
+          <section class="mdc-top-app-bar__section">
+            <div class="mdc-text-field mdc-text-field--dense mdc-text-field--with-leading-icon">
+                <i class="material-icons mdc-text-field__icon" tabindex="0" role="button">search</i>
+                <input type="text" id="my-input" class="mdc-text-field__input">
+                <label for="my-input" class="mdc-floating-label"><!-- Search --></label>
+            </div>
+          </section>
+
+          <section class="mdc-top-app-bar__section mdc-top-app-bar__section--align-end" role="toolbar">
+              <a href="#" class="material-icons mdc-top-app-bar__action-item" aria-label="Other ChOps apps" alt="Apps">apps</a>
+              <a href="#" class="material-icons mdc-top-app-bar__action-item" aria-label="Sign in" alt="Sign in">account_circle</a>
+          </section>
+
+        </dv>
+      </header>
+
+      <aside class="mdc-drawer mdc-drawer--dismissible mdc-top-app-bar--fixed-adjust">
+        <div class="mdc-drawer__content">
+          <div class="mdc-list">
+            <a class="mdc-list-item mdc-list-item--activated" href="/" aria-selected="true">
+              <i class="material-icons mdc-list-item__graphic" aria-hidden="true">home</i>
+              <span class="mdc-list-item__text">Home</span>
+            </a>
+            <a class="mdc-list-item" href="/help">
+              <i class="material-icons mdc-list-item__graphic" aria-hidden="true">help</i>
+              <span class="mdc-list-item__text">Help</span>
+            </a>
+            <a class="mdc-list-item" href="/bugs">
+              <i class="material-icons mdc-list-item__graphic" aria-hidden="true">bug</i>
+              <span class="mdc-list-item__text">Bugs</span>
+            </a>
+          </div>
+        </div>
+      </aside>
+      <div class="mdc-drawer-app-content mdc-top-app-bar--fixed-adjust">
+      <main class="main-content" id="main-content">
+          <app-shell></app-shell>
+      </main>
+      </div>
+    </div>
+  <script src="bundle-app-shell.js"></script>
+</body>
