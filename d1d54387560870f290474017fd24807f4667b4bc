@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "45079fda_64c88fd9",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-11T20:47:46Z",
+      "side": 1,
+      "message": "Thanks! Already merged this CL unfortunately, but can edit this in a later change.",
+      "parentUuid": "0b3206ac_ac1615ea",
+      "revId": "d1d54387560870f290474017fd24807f4667b4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d091220b_bf4d069e",
         "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-11T19:56:38Z",
       "side": 1,
       "message": "I know nothing about ezt templates and a quick Google search didn\u0027t show a good tutorial, so I\u0027m going to randomly ask... given how simple this method is... does the syntax allow just executing the expression? e.g., can you do something like [[ index + 1 ]] ?",
+      "revId": "d1d54387560870f290474017fd24807f4667b4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eea72a47_9273bbbd",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-11T20:47:46Z",
+      "side": 1,
+      "message": "This is Polymer 2.0\u0027s templating system. Unfortunately the syntax doesn\u0027t allow expressions like [[ index + 1 ]]. This is probably one of my single biggest gripes with Polymer 2.0. In LitElement, I look forward to moving to directly using JavaScript code for templating (lit-html\u0027s templating style feels kind of similar to JSX but with strings instead) to avoid this sort of thing.",
+      "parentUuid": "d091220b_bf4d069e",
       "revId": "d1d54387560870f290474017fd24807f4667b4bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
