@@ -40,13 +40,8 @@ def _QueryTopComponents(total_report_key):
     components = component_report_query.order(-rank_property).fetch(
         _DEFAULT_TOP_COMPONENT_NUM)
     query_result = {
-        'rank_by':
-            rank_by,
-        'components': [
-            component.ToSerializable()
-            for component in components
-            if component.GetComponent() != DEFAULT_COMPONENT
-        ]
+        'rank_by': rank_by,
+        'components': [component.ToSerializable() for component in components]
     }
 
     top_components.append(query_result)
