@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "145ca406_6ad3893d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "Wording was wrong. fixed.",
+      "parentUuid": "c6d0a109_7acba07b",
+      "range": {
+        "startLine": 9,
+        "startChar": 61,
+        "endLine": 9,
+        "endChar": 94
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ecdbb4e3_09ca5fba",
         "filename": "appengine/findit/model/flake/reporting/report.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0f17c1_b085f26a",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecdbb4e3_09ca5fba",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 33
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9858a741_f672c999",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc62473a_8ba37290",
+      "range": {
+        "startLine": 62,
+        "startChar": 47,
+        "endLine": 62,
+        "endChar": 62
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a047f43_ddf0327e",
         "filename": "appengine/findit/model/flake/reporting/report.py",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f29c6625_f534f518",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "This\u0027s no need now.",
+      "parentUuid": "2a047f43_ddf0327e",
+      "range": {
+        "startLine": 96,
+        "startChar": 41,
+        "endLine": 96,
+        "endChar": 74
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "987d465b_76549773",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "553fa916_3dcdd4ff",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 53
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b668664_30f94fcf",
         "filename": "appengine/findit/model/flake/reporting/report.py",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae7a560_7e0376b2",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "param name changed. We have a long docstring at the beginning of the module for this.",
+      "parentUuid": "9b668664_30f94fcf",
+      "range": {
+        "startLine": 174,
+        "startChar": 15,
+        "endLine": 174,
+        "endChar": 25
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "f872f4f3_1b19239f",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "592ea4fe_72d1459e",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 51
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "abd26c78_eaba601f",
         "filename": "appengine/findit/services/flake_reporting/component.py",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2503163_c0558ee6",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "Align fixed.\n\nTODO Added",
+      "parentUuid": "abd26c78_eaba601f",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 10
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "7e2da700_446fdc62",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e4519b5_ca95f89d",
+      "range": {
+        "startLine": 63,
+        "startChar": 10,
+        "endLine": 63,
+        "endChar": 12
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad17e03b_2cb9bfb1",
         "filename": "appengine/findit/services/flake_reporting/component.py",
         "patchSetId": 4
@@ -229,6 +445,30 @@
       "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fba91d9_483d3a7f",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "This is the same strategy we are using in FD as well, if not dedup, numbers will not match.",
+      "parentUuid": "ad17e03b_2cb9bfb1",
+      "range": {
+        "startLine": 176,
+        "startChar": 6,
+        "endLine": 176,
+        "endChar": 28
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "37dc13f2_70753513",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "occurrences don\u0027t attach to component, rather it\u0027s parent flake. And I\u0027m already using UNKNOWN as the default component if the flake is missing.",
+      "parentUuid": "b01aa7d8_4d0b29d4",
+      "range": {
+        "startLine": 216,
+        "startChar": 9,
+        "endLine": 216,
+        "endChar": 22
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f93bbe0c_ed6bdebb",
         "filename": "appengine/findit/services/flake_reporting/component.py",
         "patchSetId": 4
@@ -275,6 +539,30 @@
       "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799c6112_cb580803",
+        "filename": "appengine/findit/services/flake_reporting/component.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-11T07:34:16Z",
+      "side": 1,
+      "message": "Will fix in a follow-up CL using classes instead of a big dict.",
+      "parentUuid": "f93bbe0c_ed6bdebb",
+      "range": {
+        "startLine": 243,
+        "startChar": 6,
+        "endLine": 243,
+        "endChar": 34
+      },
+      "revId": "057ec56f2c88266bfa1b4772d2e8eebd75cd7afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
