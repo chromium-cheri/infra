@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9014fee_27743a7c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/assign-duts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-11T23:47:03Z",
+      "side": 1,
+      "message": "[-drone DRONE] \n\nOtherwise this indicates that the flag doesn\u0027t take an argument in common manpage synopsis format.",
+      "range": {
+        "startLine": 23,
+        "startChar": 25,
+        "endLine": 23,
+        "endChar": 34
+      },
+      "revId": "a6bbee0f11860305d14ba233fbabb371645e6b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ceb90e_15688a7d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/assign-duts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-11T23:47:03Z",
+      "side": 1,
+      "message": "Indicate that this is required (flags/options are assumed to be optional by default)",
+      "range": {
+        "startLine": 30,
+        "startChar": 61,
+        "endLine": 30,
+        "endChar": 68
+      },
+      "revId": "a6bbee0f11860305d14ba233fbabb371645e6b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed951d5_96596349",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/assign-duts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-11T23:47:03Z",
+      "side": 1,
+      "message": "Forgot to remove?",
+      "revId": "a6bbee0f11860305d14ba233fbabb371645e6b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e423cc_6c5bccb7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-11T23:47:03Z",
+      "side": 1,
+      "message": "Same comment about flag with arg",
+      "range": {
+        "startLine": 23,
+        "startChar": 27,
+        "endLine": 23,
+        "endChar": 32
+      },
+      "revId": "a6bbee0f11860305d14ba233fbabb371645e6b61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

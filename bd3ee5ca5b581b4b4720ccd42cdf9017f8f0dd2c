@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "59875dd9_65568359",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/assign.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-11T23:47:03Z",
+      "side": 1,
+      "message": "Ack, kind of?  Have we committed to not implementing auto-assign?  I seem to remember a dangling \"not implemented\" in the proto comment.  If we don\u0027t plan on implementing yet, we should remove all mention of that feature until we actually implement that feature.",
+      "parentUuid": "1acace77_ce3d8e42",
+      "range": {
+        "startLine": 32,
+        "startChar": 45,
+        "endLine": 32,
+        "endChar": 50
+      },
+      "revId": "bd3ee5ca5b581b4b4720ccd42cdf9017f8f0dd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5abbd305_e9a32ae4",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/assign.go",
         "patchSetId": 3
@@ -595,6 +619,24 @@
       "side": 1,
       "message": "Disagree; similar operations should be close together. In this case Assign and Remove are a pair.\n\nIn fact, I was going to send a follow-up CL adding subcommand.Section() headings to this list to organize the subcommands by theme.",
       "parentUuid": "4317d5a7_25941088",
+      "revId": "bd3ee5ca5b581b4b4720ccd42cdf9017f8f0dd2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "950b05ea_8ff11d54",
+        "filename": "go/src/infra/cmd/skylab/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-11T23:47:03Z",
+      "side": 1,
+      "message": "I think we are in agreement.  Feel free to organize commands into sections, but within a section the commands should be in alpha order.\n\nI was actually going to let you land this in alpha order then I was going add sections afterward.\n\nFeel free if you\u0027re committing to organize it later.  I slightly prefer landing it sorted so the code isn\u0027t in an awkward intermediate state.",
+      "parentUuid": "8d29686b_43f9a3a2",
       "revId": "bd3ee5ca5b581b4b4720ccd42cdf9017f8f0dd2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
