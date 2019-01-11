@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
@@ -48,15 +47,12 @@ func (c *repairRun) Run(a subcommands.Application, args []string, env subcommand
 
 func (c *repairRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
-	cl, err := httpClient(ctx, &c.authFlags)
+	s, err := getSwarmingService(ctx, c.authFlags, c.envFlags)
 	if err != nil {
-		return errors.Annotate(err, "failed to get auth options").Err()
+		return err
 	}
+
 	e := c.envFlags.Env()
-	s, err := newSwarmingService(e.SwarmingService, cl)
-	if err != nil {
-		return errors.Annotate(err, "failed to create Swarming client").Err()
-	}
 	for _, host := range args {
 		id, err := createRepairTask(ctx, s, e, host)
 		if err != nil {
@@ -103,10 +99,4 @@ func createRepairTask(ctx context.Context, s *swarming.Service, e site.Environme
 		return "", errors.Annotate(err, "failed to create task").Err()
 	}
 	return resp.TaskId, nil
-}
-
-func generateLogLocation(e site.Environment) string {
-	u := uuid.New()
-	return fmt.Sprintf("logdog://%s/%s/skylab/%s/+/annotations",
-		e.LogDogHost, e.LUCIProject, u.String())
 }
