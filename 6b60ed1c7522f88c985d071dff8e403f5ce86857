@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5601a48_e36685d5",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-11T20:16:35Z",
+      "side": 1,
+      "message": "Why it\u0027s generated_time for total reports while report_time for ComponentReports?",
+      "range": {
+        "startLine": 49,
+        "startChar": 43,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "6b60ed1c7522f88c985d071dff8e403f5ce86857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4001febb_77b8fd3e",
+        "filename": "appengine/findit/handlers/flake/reporting/component_report.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-11T20:16:35Z",
+      "side": 1,
+      "message": "Please see my other comment, I suggest leaving it out for now.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 72
+      },
+      "revId": "6b60ed1c7522f88c985d071dff8e403f5ce86857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e387fa17_3f00127a",
+        "filename": "appengine/findit/libs/test/time_util_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-11T20:16:35Z",
+      "side": 1,
+      "message": "Add a test for MidNight?",
+      "revId": "6b60ed1c7522f88c985d071dff8e403f5ce86857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0afe470b_7ac7f77b",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-11T20:16:35Z",
+      "side": 1,
+      "message": "Please add some comments.",
+      "range": {
+        "startLine": 133,
+        "startChar": 4,
+        "endLine": 133,
+        "endChar": 15
+      },
+      "revId": "6b60ed1c7522f88c985d071dff8e403f5ce86857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bba22be_aa4a54e9",
+        "filename": "appengine/findit/templates/flake/report/flake_report.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-11T20:16:35Z",
+      "side": 1,
+      "message": "If it\u0027s hidden, let\u0027s add it later when we actually support multiple-projects to avoid dead code, wdyt?",
+      "revId": "6b60ed1c7522f88c985d071dff8e403f5ce86857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
