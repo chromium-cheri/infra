@@ -7,6 +7,7 @@
 
 import unittest
 
+from framework import sql
 from proto import tracker_pb2
 from search import ast2sort
 from search import query2ast
@@ -163,24 +164,50 @@ class AST2SortTest(unittest.TestCase):
   def testProcessCustomAndLabelSD(self):
     pass  # TODO(jrobbins): fill in this test case
 
-  def testApprovalStatusSortClauses(self):
+  def testApprovalFieldSortClauses_Status(self):
     approval_fd_list = [
         tracker_pb2.FieldDef(field_id=2, project_id=789,
                              field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE),
         tracker_pb2.FieldDef(field_id=4, project_id=788,
                              field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE)
     ]
-    left_joins, order_by = ast2sort._ApprovalStatusSortClauses(
-        approval_fd_list, self.fmt)
+    left_joins, order_by = ast2sort._ApprovalFieldSortClauses(
+        approval_fd_list, '-status', 'cowApproval', 'DESC')
 
     self.assertEqual(
-        [('Issue2ApprovalValue AS {alias} ON Issue.id = {alias}.issue_id '
-          'AND {alias}.approval_id IN ({approval_id_ph})', [2, 4])],
+        [('Issue2ApprovalValue AS cowApproval-status '
+          'ON Issue.id = cowApproval-status.issue_id '
+          'AND cowApproval-status.approval_id IN (%s,%s)', [2, 4])],
+        left_joins)
+
+    ph = sql.PlaceHolders(ast2sort.APPROVAL_STATUS_SORT_ORDER)
+    self.assertEqual(
+        [('FIELD(cowApproval-status.status, {ph}) ASC'.format(ph=ph),
+          ast2sort.APPROVAL_STATUS_SORT_ORDER)],
+        order_by)
+
+  def testApprovalFieldSortClauses_Approver(self):
+    approval_fd_list = [
+        tracker_pb2.FieldDef(field_id=2, project_id=789,
+                             field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE),
+        tracker_pb2.FieldDef(field_id=4, project_id=788,
+                             field_type=tracker_pb2.FieldTypes.APPROVAL_TYPE)
+    ]
+    left_joins, order_by = ast2sort._ApprovalFieldSortClauses(
+        approval_fd_list, '-approver', 'cowApproval', 'ASC')
+
+    self.assertEqual(
+        [('Issue2ApprovalValue AS cowApproval-approver '
+          'ON Issue.id = cowApproval-approver.issue_id '
+          'AND cowApproval-approver.approval_id IN (%s,%s)', [2, 4]),
+         ('User AS cowApproval-approver_user '
+          'ON cowApproval-approver.user_id = cowApproval-approver_user.user_id',
+          [])],
         left_joins)
 
     self.assertEqual(
-        [('FIELD({alias}.status, {approval_status_ph}) {rev_sort_dir}',
-          ast2sort.APPROVAL_STATUS_SORT_ORDER)],
+        [('ISNULL(cowApproval-approver_user.email) ASC', []),
+         ('cowApproval-approver_user.email ASC', [])],
         order_by)
 
   def testLabelSortClauses_NoSuchLabels(self):
