@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0fb3dc39_02615de8",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-11T21:52:34Z",
+      "side": 1,
+      "message": "It seems that we don\u0027t use the generated_time any where, maybe remove it?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "1fd90fc110e21f51514172211335a1d7f32e9090",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
