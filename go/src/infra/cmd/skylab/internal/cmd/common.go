@@ -13,6 +13,7 @@ import (
 	"log"
 	"net/http"
 
+	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -122,4 +123,23 @@ type usageError struct {
 func (e *usageError) ReportUserError(w io.Writer) {
 	fmt.Fprintf(w, "%s\n", e.error)
 	e.flags.Usage()
+}
+
+func getSwarmingService(ctx context.Context, authFlags authcli.Flags, env envFlags) (*swarming.Service, error) {
+	cl, err := httpClient(ctx, &authFlags)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get auth options").Err()
+	}
+	e := env.Env()
+	s, err := newSwarmingService(e.SwarmingService, cl)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to create Swarming client").Err()
+	}
+	return s, nil
+}
+
+func generateLogLocation(e site.Environment) string {
+	u := uuid.New()
+	return fmt.Sprintf("logdog://%s/%s/skylab/%s/+/annotations",
+		e.LogDogHost, e.LUCIProject, u.String())
 }
