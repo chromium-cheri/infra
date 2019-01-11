@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dd6ee48e_ec4abca5",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2019-01-11T13:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d687a5c1_ce2c15ee",
+      "revId": "f0b21da5783f81ba68070f49e4bf315846c31073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f96d91a7_0b338ecd",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 11
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8d77cd26_2207b835",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2019-01-11T13:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f96d91a7_0b338ecd",
+      "range": {
+        "startLine": 270,
+        "startChar": 19,
+        "endLine": 270,
+        "endChar": 60
+      },
+      "revId": "f0b21da5783f81ba68070f49e4bf315846c31073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "210ac31e_7f75057b",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 11
@@ -62,6 +104,30 @@
       "revId": "f0b21da5783f81ba68070f49e4bf315846c31073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7725fd5d_658b0065",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2019-01-11T13:05:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210ac31e_7f75057b",
+      "range": {
+        "startLine": 507,
+        "startChar": 44,
+        "endLine": 507,
+        "endChar": 50
+      },
+      "revId": "f0b21da5783f81ba68070f49e4bf315846c31073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
