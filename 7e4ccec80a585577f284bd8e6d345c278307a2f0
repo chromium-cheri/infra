@@ -22,6 +22,30 @@
       "revId": "7e4ccec80a585577f284bd8e6d345c278307a2f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d13b3fb_078ae4ec",
+        "filename": "appengine/monorail/static/js/monitoring/ts-mon_test.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-01-11T00:41:07Z",
+      "side": 1,
+      "message": "It gets restored in the teardown function above.\n\nI shouldn\u0027t have said code path - just a different value, correct. I wanted to make sure that this test wouldn\u0027t pass if you replaced the isPageVisible method to always return true.",
+      "parentUuid": "4db352ae_237305b0",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 16
+      },
+      "revId": "7e4ccec80a585577f284bd8e6d345c278307a2f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
