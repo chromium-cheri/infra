@@ -16,6 +16,24 @@
       "revId": "bae3c38b08dfba407ec4d06106c887fb734a7dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9046f32a_684339e2",
+        "filename": "appengine/monorail/static/css/chopsui-normal.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-11T23:20:18Z",
+      "side": 1,
+      "message": "OK, I think I addressed this part.  I now have an explicit color palette and CSS var name prefixes.",
+      "parentUuid": "fc6b8f1a_4d638d2a",
+      "revId": "bae3c38b08dfba407ec4d06106c887fb734a7dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
