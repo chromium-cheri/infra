@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f0c5493a_1dd9cc49",
+        "filename": "appengine/monorail/templates/tracker/field-create-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-01-11T03:15:26Z",
+      "side": 1,
+      "message": "just made this case-insensitive.\nIf reserved prefixes are checked on the backend only I assume we can do the same for suffixes.",
+      "range": {
+        "startLine": 233,
+        "startChar": 47,
+        "endLine": 233,
+        "endChar": 52
+      },
+      "revId": "874186360fdad1b103dc22d570792eb7da49879a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cff5743_c758492c",
+        "filename": "appengine/monorail/tracker/tracker_constants.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-01-11T03:15:26Z",
+      "side": 1,
+      "message": "I want to reserve this now, because ideally these should have columns one day too.\n\nI\u0027m using -setter and -on because that\u0027s the syntax for querying these fields and I wanted to keep things consistent.\n\u0027-on\u0027 might be too common to reserve, but users can name field \u0027changedOn\u0027 instead of \u0027changed-on\u0027 so I feel like this should be fine?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 34
+      },
+      "revId": "874186360fdad1b103dc22d570792eb7da49879a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
