@@ -34,6 +34,24 @@
       "revId": "bae3c38b08dfba407ec4d06106c887fb734a7dac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cf7f022_72cb6292",
+        "filename": "appengine/monorail/static/css/chopsui-normal.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-11T23:29:12Z",
+      "side": 1,
+      "message": "LGTM, thanks for using a subset of the Material Design colors.",
+      "parentUuid": "9046f32a_684339e2",
+      "revId": "bae3c38b08dfba407ec4d06106c887fb734a7dac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
