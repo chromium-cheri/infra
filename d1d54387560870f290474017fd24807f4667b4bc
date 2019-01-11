@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "12f8cb8a_eda2006f",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-01-11T20:51:50Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "45079fda_64c88fd9",
+      "revId": "d1d54387560870f290474017fd24807f4667b4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d091220b_bf4d069e",
         "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
         "patchSetId": 3
@@ -69,6 +87,24 @@
       "revId": "d1d54387560870f290474017fd24807f4667b4bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66c81922_2da1cb01",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-01-11T20:51:50Z",
+      "side": 1,
+      "message": "Thanks for explaining. I also look forward to even better templating :)",
+      "parentUuid": "eea72a47_9273bbbd",
+      "revId": "d1d54387560870f290474017fd24807f4667b4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
