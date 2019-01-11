@@ -40,6 +40,7 @@ func getApplication() *cli.Application {
 			cmd.Repair,
 			cmd.ResizePool,
 			cmd.Update,
+			cmd.CreateTest,
 		},
 	}
 }
