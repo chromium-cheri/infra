@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b3206ac_ac1615ea",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-01-11T19:56:38Z",
+      "side": 1,
+      "message": "Could be useful to explain why it\u0027s confusing in this comment. Something like \"... which is confusing to users since comment data is also used for approvals and other information not shown in the comment list\"",
+      "revId": "d1d54387560870f290474017fd24807f4667b4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d091220b_bf4d069e",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-01-11T19:56:38Z",
+      "side": 1,
+      "message": "I know nothing about ezt templates and a quick Google search didn\u0027t show a good tutorial, so I\u0027m going to randomly ask... given how simple this method is... does the syntax allow just executing the expression? e.g., can you do something like [[ index + 1 ]] ?",
+      "revId": "d1d54387560870f290474017fd24807f4667b4bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
