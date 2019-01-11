@@ -176,7 +176,7 @@ func (state *State) AssignTasks(ctx context.Context, s Scheduler, t time.Time, w
 			// using the determination used within the Scheduler, because we have the
 			// newest info about worker dimensions here.
 			r, _ := s.GetRequest(RequestID(q.TaskToAssign))
-			provisionRequired := !w.ProvisionableLabels.HasAll(r.Labels...)
+			provisionRequired := !w.ProvisionableLabels.HasAll(r.ProvisionableLabels...)
 
 			assignments = append(assignments, Assignment{
 				RequestID:         RequestID(q.TaskToAssign),
