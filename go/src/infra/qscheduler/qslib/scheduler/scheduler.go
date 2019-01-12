@@ -28,6 +28,7 @@ import (
 	"context"
 	"fmt"
 	"math"
+	"sort"
 	"time"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -258,35 +259,34 @@ func (s *Scheduler) RunOnce(ctx context.Context) ([]*Assignment, error) {
 	s.ensureMaps()
 	state := s.state
 	config := s.config
-	requests := s.prioritizeRequests()
+	pass := s.newPass()
 	var output []*Assignment
 
 	// Proceed through multiple passes of the scheduling algorithm, from highest
 	// to lowest priority requests (high priority = low p).
-	for p := int(0); p < NumPriorities; p++ {
-		// TODO(akeshet): There are a number of ways to optimize this loop eventually.
-		// For instance:
-		// - Bail out if there are no more idle workers and no more
-		//   running jobs beyond a given
-		jobsAtP := requests.forPriority(p)
+	for p := 0; p < NumPriorities; p++ {
 		// Step 1: Match any requests to idle workers that have matching
 		// provisionable labels.
-		output = append(output, matchIdleBotsWithLabels(state, jobsAtP)...)
+		output = append(output, matchIdleBotsWithLabels(state, pass, p, provisionAwareMatch)...)
 		// Step 2: Match request to any remaining idle workers, regardless of
 		// provisionable labels.
-		output = append(output, matchIdleBots(state, jobsAtP)...)
+		output = append(output, matchIdleBotsWithLabels(state, pass, p, basicMatch)...)
 		// Step 3: Demote (out of this level) or promote (into this level) any
 		// already running tasks that qualify.
 		reprioritizeRunningTasks(state, config, p)
 		// Step 4: Preempt any lower priority running tasks.
-		output = append(output, preemptRunningTasks(state, jobsAtP, p)...)
+		output = append(output, preemptRunningTasks(state, pass, p)...)
+		// Step 5: Give any requests that were throttled in this pass a chance to be scheduled
+		// during the final FreeBucket pass.
+		moveThrottledRequests(pass, p)
 	}
 
 	// A final pass matches free jobs (in the FreeBucket) to any remaining
 	// idle workers. The reprioritize and preempt stages do not apply here.
-	freeJobs := requests.forPriority(FreeBucket)
-	output = append(output, matchIdleBotsWithLabels(state, freeJobs)...)
-	output = append(output, matchIdleBots(state, freeJobs)...)
+	// TODO(akeshet): Consider a final sorting step here, so that FIFO ordering is respected among
+	// FreeBucket jobs, including those that were moved the the throttled list during the pass above.
+	output = append(output, matchIdleBotsWithLabels(state, pass, FreeBucket, provisionAwareMatch)...)
+	output = append(output, matchIdleBotsWithLabels(state, pass, FreeBucket, basicMatch)...)
 
 	return output, nil
 }
@@ -299,75 +299,144 @@ func (s *Scheduler) GetRequest(rid RequestID) (req *TaskRequest, ok bool) {
 	return nil, false
 }
 
-// matchIdleBotsWithLabels matches requests with idle workers that already
-// share all of that request's provisionable labels.
-func matchIdleBotsWithLabels(s *state, requestsAtP orderedRequests) []*Assignment {
-	var output []*Assignment
-	for i, request := range requestsAtP {
-		if request.Scheduled {
-			// This should not be possible, because matching by label is the first
-			// pass at a given priority label, so no requests should be already scheduled.
-			// Nevertheless, handle it.
-			continue
+type matchLevel struct {
+	canMatch bool
+
+	// quality is a heuristic for the quality or specificility of a match,
+	// used to break tie between multiple requests that can match a worker.
+	//
+	// A lower number is a better quality.
+	quality int
+}
+
+type matchAndRequest struct {
+	m              matchLevel
+	p              *prioritizedRequest
+	candidateIndex int
+}
+
+// schedulerPass stores values that are used within a single run of the
+// RunOnce scheduling algorithm.
+type schedulerPass struct {
+	idleWorkers map[WorkerID]*worker
+
+	orderedRequests [NumPriorities + 1][]*prioritizedRequest
+
+	jobsPerAccount map[AccountID]int
+}
+
+func (s *Scheduler) newPass() *schedulerPass {
+	// Note: We are using len(s.state.workers) as a capacity hint for this map. In reality,
+	// that is the upper bound, and in normal workload (in which fleet is highly utilized) most
+	// scheduler passes will have only a few idle workers.
+	idle := make(map[WorkerID]*worker, len(s.state.workers))
+	perAccount := make(map[AccountID]int)
+	for aid, ac := range s.config.AccountConfigs {
+		if ac.MaxFanout == 0 {
+			perAccount[AccountID(aid)] = math.MaxInt32
+		} else {
+			perAccount[AccountID(aid)] = int(ac.MaxFanout)
 		}
-		for wid, worker := range s.workers {
-			if worker.isIdle() && worker.labels.Contains(request.Request.provisionableLabels) {
-				m := &Assignment{
-					Type:      AssignmentIdleWorker,
-					WorkerID:  wid,
-					RequestID: request.RequestID,
-					Priority:  request.Priority,
-					Time:      s.lastUpdateTime,
-				}
-				output = append(output, m)
-				s.applyAssignment(m)
-				requestsAtP[i] = prioritizedRequest{Scheduled: true}
-				break
+	}
+
+	for wid, w := range s.state.workers {
+		if w.isIdle() {
+			idle[wid] = w
+		} else {
+			aid := w.runningTask.request.accountID
+			if aid != "" {
+				perAccount[aid]--
 			}
 		}
 	}
-	return output
+
+	return &schedulerPass{idle, s.prioritizeRequests(perAccount), perAccount}
 }
 
-// matchIdleBots matches requests with any idle workers.
-func matchIdleBots(state *state, requestsAtP []prioritizedRequest) []*Assignment {
-	var output []*Assignment
-
-	// TODO(akeshet): Use maybeIdle to communicate back to caller that there is no need
-	// to call matchIdleBots again, or to attempt FreeBucket scheduling.
-	// Even though maybeIdle is unused, the logic to compute it is non-trivial
-	// so leaving it in place and suppressing unused variable message.
-	maybeIdle := false
-	var _ = maybeIdle // Drop this once maybeIdle is used.
-
-	idleWorkersIds := make([]WorkerID, 0, len(state.workers))
-	for wid, worker := range state.workers {
-		if worker.isIdle() {
-			idleWorkersIds = append(idleWorkersIds, wid)
-			maybeIdle = true
-		}
+func provisionAwareMatch(w *worker, r *request) matchLevel {
+	base := basicMatch(w, r)
+	if !base.canMatch {
+		return base
 	}
+	if !w.labels.Contains(r.provisionableLabels) {
+		return matchLevel{false, 0}
+	}
+	// TODO(akeshet): If we start supporting jobs with multiple provisionable labels, then
+	// we may want to treat all provisionable labels matched as a single matched dimension
+	// for the purposes of computing match quality.
+	return base
+}
 
-	for r, w := 0, 0; r < len(requestsAtP) && w < len(idleWorkersIds); r++ {
-		request := requestsAtP[r]
-		wid := idleWorkersIds[w]
-		if request.Scheduled {
-			// Skip this entry, it is already scheduled.
-			continue
+func basicMatch(w *worker, r *request) matchLevel {
+	if w.labels.Contains(r.baseLabels) {
+		quality := w.labels.Difference(r.baseLabels).Len()
+		return matchLevel{true, quality}
+	}
+	return matchLevel{false, 0}
+}
+
+type matcher func(*worker, *request) matchLevel
+
+// computerWorkerMatch computes the match level for all given requests against a single worker,
+// and returns these matches sorted by match quality.
+func computeWorkerMatch(w *worker, requests []*prioritizedRequest, mf matcher) []*matchAndRequest {
+	matches := make([]*matchAndRequest, len(requests))
+	for i, c := range requests {
+		matches[i] = &matchAndRequest{mf(w, c.Request), c, i}
+	}
+	sort.SliceStable(matches, func(i, j int) bool {
+		if !matches[i].m.canMatch {
+			return false
 		}
-		m := &Assignment{
-			Type:      AssignmentIdleWorker,
-			WorkerID:  wid,
-			RequestID: request.RequestID,
-			Priority:  request.Priority,
-			Time:      state.lastUpdateTime,
+		if !matches[j].m.canMatch {
+			return true
 		}
-		output = append(output, m)
-		state.applyAssignment(m)
-		requestsAtP[r] = prioritizedRequest{Scheduled: true}
-		w++
-		if w == len(idleWorkersIds) {
-			maybeIdle = false
+		return matches[i].m.quality < matches[j].m.quality
+	})
+	return matches
+}
+
+// matchIdleBotsWithLabels matches requests with idle workers that already
+// share all of that request's provisionable labels.
+func matchIdleBotsWithLabels(s *state, pass *schedulerPass, priority int,
+	mf matcher) []*Assignment {
+	var output []*Assignment
+	for wid, w := range pass.idleWorkers {
+		// Try to match.
+		candidates := pass.orderedRequests[priority]
+		matches := computeWorkerMatch(w, candidates, mf)
+		var selected *matchAndRequest
+		// select first non-throttled match
+		for _, m := range matches {
+			if m.m.canMatch {
+				// Enforce fanout (except for Freebucket).
+				if priority == FreeBucket || pass.jobsPerAccount[m.p.Request.accountID] > 0 {
+					selected = m
+					break
+				}
+			}
+		}
+
+		if selected != nil {
+			m := &Assignment{
+				Type:      AssignmentIdleWorker,
+				WorkerID:  wid,
+				RequestID: selected.p.RequestID,
+				Priority:  priority,
+				Time:      s.lastUpdateTime,
+			}
+			delete(pass.idleWorkers, wid)
+			// splice out swap out the matched request
+			// TODO(akeshet): Use a linked list instead of a slice to store
+			// pass.orderedRequests, thus allowing this splice operation to be
+			// O(1). As it stands this is potentially O(NumRequests)
+			pass.orderedRequests[priority] = append(
+				pass.orderedRequests[priority][:selected.candidateIndex],
+				pass.orderedRequests[priority][selected.candidateIndex+1:]...,
+			)
+			pass.jobsPerAccount[selected.p.Request.accountID]--
+			s.applyAssignment(m)
+			output = append(output, m)
 		}
 	}
 	return output
@@ -472,7 +541,7 @@ func workersBelow(ws map[WorkerID]*worker, priority int, accountID AccountID) []
 // preemptRunningTasks interrupts lower priority already-running tasks, and
 // replaces them with higher priority tasks. When doing so, it also reimburses
 // the account that had been charged for the task.
-func preemptRunningTasks(state *state, jobsAtP []prioritizedRequest, priority int) []*Assignment {
+func preemptRunningTasks(state *state, pass *schedulerPass, priority int) []*Assignment {
 	var output []*Assignment
 	candidates := make([]workerWithID, 0, len(state.workers))
 	// Accounts that are already running a lower priority job are not
@@ -490,35 +559,73 @@ func preemptRunningTasks(state *state, jobsAtP []prioritizedRequest, priority in
 
 	sortAscendingCost(candidates)
 
-	for rI, cI := 0, 0; rI < len(jobsAtP) && cI < len(candidates); rI++ {
-		request := jobsAtP[rI]
-		candidate := candidates[cI]
-		if request.Scheduled {
-			continue
+	for _, w := range candidates {
+		candidateRequests := pass.orderedRequests[priority]
+		if len(candidateRequests) == 0 {
+			break
 		}
-		requestAccountID := request.Request.accountID
-		if _, ok := bannedAccounts[requestAccountID]; ok {
-			continue
+
+		worker := w.worker
+		matches := computeWorkerMatch(worker, candidateRequests, basicMatch)
+
+		// Select first matching request from an account that is:
+		// - non-throttled
+		// - non-banned
+		// - has sufficient balance to refund cost of preempted job
+		var selected *matchAndRequest
+		for _, m := range matches {
+			r := m.p.Request
+			if m.m.canMatch && !bannedAccounts[r.accountID] && pass.jobsPerAccount[r.accountID] > 0 &&
+				worker.runningTask.cost.Less(state.balances[r.accountID]) {
+				selected = m
+				break
+			}
 		}
-		cost := candidate.worker.runningTask.cost
-		requestAccountBalance, ok := state.balances[requestAccountID]
-		if !ok || less(requestAccountBalance, cost) {
-			continue
+
+		if selected != nil {
+			mut := &Assignment{
+				Type:        AssignmentPreemptWorker,
+				Priority:    priority,
+				RequestID:   selected.p.RequestID,
+				TaskToAbort: worker.runningTask.requestID,
+				WorkerID:    w.id,
+				Time:        state.lastUpdateTime,
+			}
+			output = append(output, mut)
+			state.applyAssignment(mut)
+			delete(pass.idleWorkers, w.id)
+			// splice out swap out the matched request
+			// TODO(akeshet): Use a linked list instead of a slice to store
+			// pass.orderedRequests, thus allowing this splice operation to be
+			// O(1). As it stands this is potentially O(NumRequests)
+			pass.orderedRequests[priority] = append(
+				pass.orderedRequests[priority][:selected.candidateIndex],
+				pass.orderedRequests[priority][selected.candidateIndex+1:]...,
+			)
+			pass.jobsPerAccount[selected.p.Request.accountID]--
 		}
-		mut := &Assignment{
-			Type:        AssignmentPreemptWorker,
-			Priority:    priority,
-			RequestID:   request.RequestID,
-			TaskToAbort: candidate.worker.runningTask.requestID,
-			WorkerID:    candidate.id,
-			Time:        state.lastUpdateTime,
-		}
-		output = append(output, mut)
-		state.applyAssignment(mut)
-		request.Scheduled = true
-		cI++
 	}
 	return output
+}
+
+func moveThrottledRequests(pass *schedulerPass, priority int) {
+	i := 0
+	for i < len(pass.orderedRequests[priority]) {
+		current := pass.orderedRequests[priority][i]
+		if pass.jobsPerAccount[current.Request.accountID] <= 0 {
+			pass.orderedRequests[FreeBucket] = append(pass.orderedRequests[FreeBucket], current)
+			// splice out the throttled item from current priority level.
+			// TODO(akeshet): Use a linked list instead of a slice to store
+			// pass.orderedRequests, thus allowing this splice operation to be
+			// O(1). As it stands this is potentially O(NumRequests)
+			pass.orderedRequests[priority] = append(
+				pass.orderedRequests[priority][:i],
+				pass.orderedRequests[priority][i+1:]...,
+			)
+		} else {
+			i++
+		}
+	}
 }
 
 // ensureMaps ensures that all maps in scheduler or its child structs are
