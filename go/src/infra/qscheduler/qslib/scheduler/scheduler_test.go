@@ -12,6 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+// TODO(akeshet): Move this file to package scheduler_test, to ensure that it only
+// tests the exported interface of this package rather than internal implementation.
+
 package scheduler
 
 import (
@@ -52,29 +55,62 @@ func TestMatchWithIdleWorkers(t *testing.T) {
 	})
 }
 
-// TestMatchProvisionableLabel tests that scheduler correctly matches provisionable
-// label, even when a worker has more provisionable labels than tasks.
-func TestMatchProvisionableLabel(t *testing.T) {
-	Convey("Given 500 tasks with label 'a' and 1 task with label 'b'", t, func() {
+// TestMatchAccountless tests that requests without a valid account are matched at the lowest
+// possible priority.
+func TestMatchAccountless(t *testing.T) {
+	Convey("Given a state with an idle worker", t, func() {
 		ctx := context.Background()
 		tm := time.Unix(0, 0)
 		s := New(tm)
+		wid := WorkerID("worker")
+		err := s.MarkIdle(ctx, wid, nil, tm)
+		So(err, ShouldBeNil)
+
+		Convey("and a request with no account", func() {
+			rid := RequestID("req")
+			err := s.AddRequest(ctx, rid, NewRequest("", nil, nil, tm), tm)
+			So(err, ShouldBeNil)
+			Convey("when scheduling is run", func() {
+				muts, err := s.RunOnce(ctx)
+				Convey("then the request is matched at lowest priority.", func() {
+					So(err, ShouldBeNil)
+					So(muts, ShouldHaveLength, 1)
+					So(muts[0].Priority, ShouldEqual, FreeBucket)
+					So(muts[0].RequestID, ShouldEqual, rid)
+					So(muts[0].WorkerID, ShouldEqual, wid)
+				})
+			})
+		})
+	})
+}
+
+// TestMatchProvisionableLabel tests that scheduler correctly matches provisionable
+// label, even when a worker has more provisionable labels than tasks.
+func TestMatchProvisionableLabel(t *testing.T) {
+	Convey("Given 500 tasks with provisionable label 'a' and 1 task with provisionable label 'b'", t, func() {
+		ctx := context.Background()
+		tm := time.Unix(0, 0)
+		aid := AccountID("account1")
+		reqB := RequestID("reqb")
+		s := New(tm)
+		s.AddAccount(ctx, aid, NewAccountConfig(1, 1, nil), []float64{1})
 		for i := 0; i < 500; i++ {
 			id := RequestID(fmt.Sprintf("t%d", i))
-			s.AddRequest(ctx, id, NewRequest("", []string{"a"}, nil, tm), tm)
+			s.AddRequest(ctx, id, NewRequest(aid, []string{"a"}, nil, tm), tm)
 		}
-		s.AddRequest(ctx, "tb", NewRequest("", []string{"b"}, nil, tm), tm)
+		s.AddRequest(ctx, reqB, NewRequest(aid, []string{"b"}, nil, tm), tm)
 
 		Convey("and an idle worker with labels 'b' and 'c'", func() {
-			s.MarkIdle(ctx, "wb", stringset.NewFromSlice("b", "c"), tm)
+			wid := WorkerID("workerID")
+			s.MarkIdle(ctx, wid, stringset.NewFromSlice("b", "c"), tm)
 
 			Convey("when scheduling jobs", func() {
 				muts, _ := s.RunOnce(ctx)
 
 				Convey("then worker is matched to the task with label 'b'.", func() {
 					So(muts, ShouldHaveLength, 1)
-					So(muts[0].RequestID, ShouldEqual, "tb")
-					So(muts[0].WorkerID, ShouldEqual, "wb")
+					So(muts[0].RequestID, ShouldEqual, reqB)
+					So(muts[0].WorkerID, ShouldEqual, wid)
 				})
 			})
 		})
@@ -294,4 +330,12 @@ func TestAddRequest(t *testing.T) {
 	if _, ok := s.state.queuedRequests["r1"]; !ok {
 		t.Errorf("AddRequest did not enqueue request.")
 	}
+}
+
+// addRunningRequest is a test helper to add a new request to a scheduler and
+// immediately start it running on a new worker.
+func addRunningRequest(ctx context.Context, s *Scheduler, rid RequestID, wid WorkerID, aid AccountID, pri int, tm time.Time) {
+	s.AddRequest(ctx, rid, NewRequest(aid, []string{}, nil, tm), tm)
+	s.MarkIdle(ctx, wid, stringset.New(0), tm)
+	s.state.applyAssignment(&Assignment{Priority: pri, RequestID: rid, WorkerID: wid, Type: AssignmentIdleWorker})
 }
