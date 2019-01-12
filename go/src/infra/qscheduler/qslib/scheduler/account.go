@@ -14,9 +14,14 @@
 
 package scheduler
 
+// Priority is the priority level of a task; 0 is the highest, FreeBucket is the lowest.
+type Priority int
+
 const (
 	// FreeBucket is the free priority bucket, where jobs may run even if they have
 	// no quota account or have an empty quota account.
+	//
+	// TODO(akeshet): Use type Priority instead.
 	FreeBucket int = NumPriorities
 
 	// PromoteThreshold is the account balance at which the scheduler will consider
