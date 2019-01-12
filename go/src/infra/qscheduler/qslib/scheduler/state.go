@@ -132,6 +132,7 @@ func (s *state) addRequest(ctx context.Context, requestID RequestID, r *TaskRequ
 			confirmedTime:       tutils.Timestamp(r.ConfirmedTime),
 			enqueueTime:         tutils.Timestamp(r.EnqueueTime),
 			provisionableLabels: stringset.NewFromSlice(r.ProvisionableLabels...),
+			baseLabels:          stringset.NewFromSlice(r.BaseLabels...),
 		}
 		rr.confirm(t)
 		s.queuedRequests[requestID] = rr
