@@ -20,7 +20,7 @@
 package scheduler
 
 import (
-	"context"
+	/*"context"
 	"fmt"
 	"math/rand"
 	"strconv"
@@ -31,9 +31,10 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
-	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/data/stringset"*/
 )
 
+/*
 // TestPrioritizeOne tests that PrioritizeRequests behaves correctly
 // for a single request.
 func TestPrioritizeOne(t *testing.T) {
@@ -162,14 +163,6 @@ func TestPrioritizeMany(t *testing.T) {
 	})
 }
 
-// addRunningRequest is a test helper to add a new request to a scheduler and
-// immediately start it running on a new worker.
-func addRunningRequest(ctx context.Context, s *Scheduler, rid RequestID, wid WorkerID, aid AccountID, pri int, tm time.Time) {
-	s.AddRequest(ctx, rid, NewRequest(aid, []string{}, nil, tm), tm)
-	s.MarkIdle(ctx, wid, stringset.New(0), tm)
-	s.state.applyAssignment(&Assignment{Priority: pri, RequestID: rid, WorkerID: wid, Type: AssignmentIdleWorker})
-}
-
 // TestForPriority tests that ForPriority method returns the correct
 // sub-slices of a prioritized list.
 func TestForPriority(t *testing.T) {
@@ -211,3 +204,4 @@ func getWorkers(running []*TaskRun) map[string]*Worker {
 	}
 	return workers
 }
+*/

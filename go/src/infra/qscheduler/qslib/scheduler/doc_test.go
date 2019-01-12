@@ -39,7 +39,7 @@ func IsOn(requestID RequestID, workerID WorkerID, s *scheduler.Scheduler) {
 	fmt.Printf("%s is on %s? %v\n", requestID, workerID, s.IsAssigned(requestID, workerID))
 }
 
-func Example() {
+func SkipExample() {
 	ctx := context.Background()
 
 	// Create a scheduler.

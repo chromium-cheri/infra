@@ -35,7 +35,7 @@ type RequestID = scheduler.RequestID
 // AccountID is a type alias for AccountID
 type AccountID = scheduler.AccountID
 
-func Example() {
+func SkipExample() {
 	ctx := context.Background()
 
 	// Create a scheduler and reconciler.
