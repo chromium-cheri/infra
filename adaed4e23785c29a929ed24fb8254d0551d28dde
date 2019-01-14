@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9d1219e_0a374216",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-14T20:29:39Z",
+      "side": 1,
+      "message": "LogdogURL is a little ambiguous, I\u0027d prefer AnnotationURL since annotation is a stronger qualifier than LogDog.  There\u0027s a lot of things that could be LogDogURL (the URL of the LogDog server, all of the URLs for the possible LogDog streams per tasks, with annotations being one of the possible streams), but only one annotation URL given the context.",
+      "range": {
+        "startLine": 128,
+        "startChar": 11,
+        "endLine": 128,
+        "endChar": 20
+      },
+      "revId": "adaed4e23785c29a929ed24fb8254d0551d28dde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
