@@ -47,6 +47,7 @@ class ReportRow(ndb.Model):
 
   # Time of the first day of the week for the weekly report.
   report_time = ndb.DateTimeProperty()
+  generated_time = ndb.DateTimeProperty()
 
   # Tags of a report row to ease queries.
   tags = ndb.StringProperty(repeated=True)
