@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "09900d46_261005b6",
+        "filename": "appengine/monorail/static/css/ph_core.css",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-14T18:21:22Z",
+      "side": 1,
+      "message": "No action required right now, but we should eventually swap out this selector for something inspired by Material Deisgn style choice chips or something similar: https://material.io/design/components/chips.html#choice-chips",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 13
+      },
+      "revId": "58615821276691d2ec2e9559a6824a58916b5a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b9053d66_7be4e9c1",
         "filename": "appengine/monorail/templates/tracker/issue-chart-body.ezt",
         "patchSetId": 2
@@ -16,6 +39,23 @@
       "revId": "58615821276691d2ec2e9559a6824a58916b5a42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bb954f8_363a4359",
+        "filename": "appengine/monorail/templates/tracker/issue-chart-controls-top.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-14T18:21:22Z",
+      "side": 1,
+      "message": "This is quite hard to read. :( IIUC in this case, we can\u0027t really format this with whitespace because it\u0027d break the URL. Perhaps we can save this piece of code as an example in the future for our analysis of the maintainability of EZT vs. Web Components.",
+      "revId": "58615821276691d2ec2e9559a6824a58916b5a42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
