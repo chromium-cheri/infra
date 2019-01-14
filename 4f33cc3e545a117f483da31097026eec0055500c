@@ -2,6 +2,201 @@
   "comments": [
     {
       "key": {
+        "uuid": "426a847f_17ccb981",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "Instead of adding a getSwarmingService as well as a newSwarmingService (which is confusing (and unnecessary?)), just update newSwarmingService to take the arguments you want, and update all callers. Please do this in a CL lower in the stack so that the refactor CL is clean.",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 23
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ded94a59_c9204f2f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "Whose log? This name will not make it clear at the callsite what this function does.\nPerhaps newLogDogStream() or newSkylabLogsStream() ?\n\ncommon.go functions are intended to be reused from multiple sub-command implementations by design. Please help future CL authors by adding docstrings.",
+      "range": {
+        "startLine": 141,
+        "startChar": 5,
+        "endLine": 141,
+        "endChar": 24
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0014f7da_310236a3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "(1) incomplete comment.\n\n(2) let\u0027s handle this TODO right in this CL.\nThere are three domains to chose from\n  (a) autotest labels\n  (b) swarming dimensions\n  (c) inventory data schema\nWe don\u0027t want to use (c) here because inventory schema has more semantic information required for inventory management but not useful for task scheduling.\nBetween (a) and (b), I prefer (b) because \n  - users will see tasks labeled with swarming dimensions. It\u0027s confusing to use a different language to create \"similar\" tasks.\n  - it avoids the need to translate from (a) to (b) in this tool.\n  - it avoids autotest-isms on the scheduling side of the infra.\n\nSo, I\u0027d pick (b) here, with absolutely no magic. So, the dimensions to request will look like `label-pool:DUT_POOL_CQ` and so on.\n\nI wouldn\u0027t be averse to providing flags for the most common dimensions, like -pool -model -board -reference-design",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f89d4d_8bea4f5c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "Please include information about:\n\n- one of board/model is required.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 132
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d12cda67_a2dca8d8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "I\u0027d like to avoid adding this.\n\nIf this is for development of the tool itself, see the usage of `go build -tags\u003d\u0027dev\u0027` in other subcommands.\nIf this is for power users of the tool, let\u0027s not add it until we find such power users (I can\u0027t think of anyone needing this who can\u0027t simply generate the right magic incantation using swarming.py)",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 114
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba8b1e3d_2846147b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "Ack. Users of this tool don\u0027t know or care about provisionable vs static labels.",
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70afa8f4_8a02175d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "I\u0027d prefer proto format because other sub-commands already use it, and because there is nothing sacrosanct about \u0027bvt\u0027 other than the fact that we\u0027ve been using it for years.\n\nOnce task is created, swarming will show the dimensions as DUT_POOL_BVT, so it\u0027s better if the user originally created the task with DUT_POOL_BVT. Otherwise they have to know to use \u0027bvt\u0027 with the tool and then also know that it maps to DUT_POOL_BVT in the task.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86e4e232_d5b17a42",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "Add: Required.",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 44,
+        "endChar": 70
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40edd5ee_79b14188",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "Please use UserErrorReporter to print out a usage message whenever the error is due to incorrect command line arguments.",
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "76376922_a6320959",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -18,6 +213,75 @@
         "startChar": 53,
         "endLine": 96,
         "endChar": 55
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55492ee5_5e72a34a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "What if userDimensions includes \"label-board\", \"label-model\" etc?",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 51
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb9bcbd_de25d279",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "Yes please, let\u0027s do it before landing this CL. We want to at least clearly demarcate tasks created via this tool using a unique tag.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0209454_f9a2a46c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-14T17:31:30Z",
+      "side": 1,
+      "message": "Just add this parameter once you actually have a non-trivial value for it.\n(Ignore comment if you intend to add a way to get keyvals to this CL)",
+      "range": {
+        "startLine": 139,
+        "startChar": 49,
+        "endLine": 139,
+        "endChar": 68
       },
       "revId": "4f33cc3e545a117f483da31097026eec0055500c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
