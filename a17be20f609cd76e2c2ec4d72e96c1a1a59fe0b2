@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1dc25cf_4c8eb3f4",
+        "filename": "go/src/infra/cmd/skylab/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-14T20:25:26Z",
+      "side": 1,
+      "message": "The way the sections are broken up don\u0027t make the most sense to me.\n\nInventory queries:\nDiagnose\nInventory\n\nInventory operations:\nAssignDuts\nRemoveDuts\n\nPool operations:\nEnsurePoolHealthy\nResizePool\n\nTasks:\nRepair\n(Create Test)\n(Create Suite)\n\nWDYT?",
+      "range": {
+        "startLine": 37,
+        "startChar": 24,
+        "endLine": 37,
+        "endChar": 35
+      },
+      "revId": "a17be20f609cd76e2c2ec4d72e96c1a1a59fe0b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
