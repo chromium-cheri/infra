@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "5c3bd62e_407e836d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-14T19:09:38Z",
+      "side": 1,
+      "message": "I need this ability right away, to launch jobs that don\u0027t have a model or board (or possibly pool specified).",
+      "parentUuid": "d12cda67_a2dca8d8",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 114
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba8b1e3d_2846147b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -134,6 +158,24 @@
     },
     {
       "key": {
+        "uuid": "a5f00c56_8942052f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-14T19:09:38Z",
+      "side": 1,
+      "message": "Ack to an -image flag; if so, should these be supplied in the form\n - provisionable-cros-version:reef-paladin/R3.14\n - cros-version:reef-paladin/3.14\n - reef-paladin/3.14\n?\n\nI\u0027m tempted to say the latter, and that the prefixes are an implementation detail we don\u0027t want to expose. But that does mean that the tool becomes specific to ChromeOS images with a specific board. When we come back to implement board-agnostic jobs, we\u0027ll need to add a new argument here such as \"-version\".",
+      "parentUuid": "ba8b1e3d_2846147b",
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70afa8f4_8a02175d",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -145,6 +187,30 @@
       "writtenOn": "2019-01-14T17:31:30Z",
       "side": 1,
       "message": "I\u0027d prefer proto format because other sub-commands already use it, and because there is nothing sacrosanct about \u0027bvt\u0027 other than the fact that we\u0027ve been using it for years.\n\nOnce task is created, swarming will show the dimensions as DUT_POOL_BVT, so it\u0027s better if the user originally created the task with DUT_POOL_BVT. Otherwise they have to know to use \u0027bvt\u0027 with the tool and then also know that it maps to DUT_POOL_BVT in the task.",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61a6690f_2cdd4eb0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-14T19:09:38Z",
+      "side": 1,
+      "message": "sgtm I guess, though it makes me a little sad.\n\nEventually, once the majority of tasks end up in the DUT_POOL_QUOTA_METERED pool, can we add friendlier pool-specific flags?",
+      "parentUuid": "70afa8f4_8a02175d",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -243,6 +309,30 @@
     },
     {
       "key": {
+        "uuid": "c5c18635_3510c96b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-14T19:09:38Z",
+      "side": 1,
+      "message": "Then we pass those through, in my opinion. The tool shouldn\u0027t shackle powerusers if they know what they are doing. If it results in a impossible swarming task then so be it.",
+      "parentUuid": "55492ee5_5e72a34a",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 51
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ceb9bcbd_de25d279",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -254,6 +344,30 @@
       "writtenOn": "2019-01-14T17:31:30Z",
       "side": 1,
       "message": "Yes please, let\u0027s do it before landing this CL. We want to at least clearly demarcate tasks created via this tool using a unique tag.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb1bc28b_ebe811bc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-14T19:09:38Z",
+      "side": 1,
+      "message": "Oh, you want all tasks from `skylab create-test` to include a tag like \"skylab-tool:create-test\" tag? Ok.",
+      "parentUuid": "ceb9bcbd_de25d279",
       "range": {
         "startLine": 118,
         "startChar": 0,
