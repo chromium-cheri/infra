@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "5898dbae_a0d8a81a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-14T19:21:18Z",
+      "side": 1,
+      "message": "I think keeping this consistent with the inventory schema is fine.\n\nPros:\n\n- Easier to implement\n- Easier to maintain\n- Less mental overhead, no need to think about two different ways of representing server role\n\nCons:\n\n- This couples the admin API with the inventory schema.  Except not really, the two can diverge in the future IF it makes sense.  One way to look at it is that the two schemas are the same by coincidence at this moment in time.\n\n-1 to arbitrary strings",
+      "parentUuid": "c5671da5_557e6c65",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 22
+      },
+      "revId": "182d6591d26ac7ac823604cd6f01efe6df2a9777",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "216cb2fd_1839f86c",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
         "patchSetId": 7

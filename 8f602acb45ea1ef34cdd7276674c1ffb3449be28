@@ -70,6 +70,24 @@
       "revId": "8f602acb45ea1ef34cdd7276674c1ffb3449be28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d6daea_da8ce930",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/common.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-14T19:21:18Z",
+      "side": 1,
+      "message": "I think humanizing should be done by the client.  For the API unambiguity, consistency, backward compatibility are more important.\n\nThe client will probably already want to reformat various arguments for convenience and return values for display, so it\u0027s natural to also make the client translate the role.\n\nLet\u0027s follow https://developers.google.com/protocol-buffers/docs/style\n\n(I see we already have CAP_CASE and GoCase here for enums, yuck.)",
+      "parentUuid": "b90ae84b_fb944d14",
+      "revId": "8f602acb45ea1ef34cdd7276674c1ffb3449be28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
