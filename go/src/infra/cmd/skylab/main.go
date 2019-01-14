@@ -29,19 +29,20 @@ func getApplication() *cli.Application {
 		},
 		Commands: []*subcommands.Command{
 			subcommands.CmdHelp,
+			cmd.Update,
+			subcommands.Section("Auth"),
 			authcli.SubcommandInfo(site.DefaultAuthOptions, "whoami", false),
 			authcli.SubcommandLogin(site.DefaultAuthOptions, "login", false),
 			authcli.SubcommandLogout(site.DefaultAuthOptions, "logout", false),
-
-			// Main commands.
+			subcommands.Section("Pool Health Operations"),
 			cmd.Diagnose,
 			cmd.EnsurePoolHealthy,
 			cmd.Inventory,
 			cmd.Repair,
 			cmd.ResizePool,
+			subcommands.Section("Drone Operations"),
 			cmd.AssignDuts,
 			cmd.RemoveDuts,
-			cmd.Update,
 		},
 	}
 }
