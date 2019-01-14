@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c182eff0_e0117e20",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-14T17:40:05Z",
+      "side": 1,
+      "message": "Wrong order?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "75e5ef3f0321741b97c5a271c262489e0e663a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "947fd841_7132bd35",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-14T17:40:05Z",
+      "side": 1,
+      "message": "Move it to be below CoverageData?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 52
+      },
+      "revId": "75e5ef3f0321741b97c5a271c262489e0e663a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37ec9209_f53aa732",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-14T17:40:05Z",
+      "side": 1,
+      "message": "What\u0027s the reason for sorting like this?",
+      "range": {
+        "startLine": 132,
+        "startChar": 45,
+        "endLine": 132,
+        "endChar": 62
+      },
+      "revId": "75e5ef3f0321741b97c5a271c262489e0e663a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63c6b3e8_10954136",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-14T17:40:05Z",
+      "side": 1,
+      "message": "I think it\u0027s safer to either assert that path doesn\u0027t start with \u0027//\u0027 or guard this line under a if statement.",
+      "range": {
+        "startLine": 142,
+        "startChar": 4,
+        "endLine": 142,
+        "endChar": 22
+      },
+      "revId": "75e5ef3f0321741b97c5a271c262489e0e663a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9806f530_7e31d9d0",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-14T17:40:05Z",
+      "side": 1,
+      "message": "Please properly document the format of the |result|",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 10
+      },
+      "revId": "75e5ef3f0321741b97c5a271c262489e0e663a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79646fe6_a42c4f90",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-14T17:40:05Z",
+      "side": 1,
+      "message": "Please file a bug.",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 10
+      },
+      "revId": "75e5ef3f0321741b97c5a271c262489e0e663a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abb019d8_ca4304e6",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-14T17:40:05Z",
+      "side": 1,
+      "message": "Let\u0027s change this to warn or error as it\u0027s not supposed to happen.",
+      "range": {
+        "startLine": 302,
+        "startChar": 14,
+        "endLine": 302,
+        "endChar": 18
+      },
+      "revId": "75e5ef3f0321741b97c5a271c262489e0e663a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbec5b76_83ed4563",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-14T17:40:05Z",
+      "side": 1,
+      "message": "Source absolute.",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 16
+      },
+      "revId": "75e5ef3f0321741b97c5a271c262489e0e663a00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

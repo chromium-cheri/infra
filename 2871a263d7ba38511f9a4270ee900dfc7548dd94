@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b515ce2_453f45a7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-14T17:40:05Z",
+      "side": 0,
+      "message": "FYI, this part was causing the per-cl processings to fail.",
+      "range": {
+        "startLine": 257,
+        "startChar": 36,
+        "endLine": 257,
+        "endChar": 68
+      },
+      "revId": "2871a263d7ba38511f9a4270ee900dfc7548dd94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
