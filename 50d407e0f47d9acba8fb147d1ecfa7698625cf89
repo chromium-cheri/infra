@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88665be7_39e862a9",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-14T20:18:44Z",
+      "side": 1,
+      "message": "Modifying the return value of a Get method in place is surprising.  I think it\u0027s better to just use the field like the above sorts.",
+      "range": {
+        "startLine": 248,
+        "startChar": 25,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "50d407e0f47d9acba8fb147d1ecfa7698625cf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
