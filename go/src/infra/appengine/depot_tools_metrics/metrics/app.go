@@ -83,9 +83,9 @@ func uploadHandler(w http.ResponseWriter, r *http.Request) {
 	ctx := appengine.NewContext(r)
 
 	metrics, err := extractMetrics(r.Body)
+	log.Errorf(ctx, "Reported metrics: %v", metrics)
 	if err != nil {
 		log.Errorf(ctx, "Could not extract metrics: %v", err)
-		log.Errorf(ctx, "Reported metrics: %v", metrics)
 		http.Error(w, err.Error(), http.StatusInternalServerError)
 		return
 	}
@@ -107,6 +107,7 @@ func extractMetrics(content io.Reader) (Metrics, error) {
 	if err != nil {
 		return metrics, err
 	}
+	updateLegacyMetrics(metrics)
 	schema, err := ioutil.ReadFile("metrics_schema.json")
 	if err != nil {
 		return metrics, err
@@ -125,6 +126,19 @@ func extractMetrics(content io.Reader) (Metrics, error) {
 		return metrics, errors.New(errs)
 	}
 	return metrics, nil
+}
+
+// updateLegacyMetrics updates reports made by old checkouts to conform to the
+// new one.
+func updateLegacyMetrics(metrics Metrics) {
+	if timestamp, ok := metrics["timestamp"].(float64); ok {
+		metrics["timestamp_s"] = int64(timestamp) << 19
+		delete(metrics, "timestamp")
+	}
+	if depotToolsAge, ok := metrics["depot_tools_age"].(float64); ok {
+		metrics["depot_tools_age_s"] = int64(depotToolsAge) << 19
+		delete(metrics, "depot_tools_age")
+	}
 }
 
 // putMetrics extracts the Metrics from the request and streams them into the

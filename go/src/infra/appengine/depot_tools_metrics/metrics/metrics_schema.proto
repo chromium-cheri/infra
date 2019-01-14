@@ -32,4 +32,6 @@ message MetricsSchema {
   repeated HttpRequest http_requests = 11;
   optional string git_version = 12;
   repeated SubCommandExecution sub_commands = 13;
+  optional int64 depot_tools_age_s = 14;
+  optional int64 timestamp_s = 16;
 }
