@@ -484,7 +484,7 @@
       "put",
       "-host",
       "some-buildbucket-server",
-      "{\"bucket\": \"luci.chromium.ci\", \"experimental\": false, \"parameters_json\": \"{\\\"builder_name\\\": \\\"cros-dut-flash-scheduler\\\", \\\"properties\\\": {\\\"bb_host\\\": \\\"some-buildbucket-server\\\", \\\"device_type\\\": \\\"some-device-type\\\", \\\"swarming_pool\\\": \\\"some-swarming-pool\\\", \\\"swarming_server\\\": \\\"some-swarming-server\\\"}}\", \"tags\": [\"builder:cros-dut-flash-scheduler\", \"user_agent:recipe\"]}"
+      "{\"bucket\": \"luci.infra.cron\", \"experimental\": false, \"parameters_json\": \"{\\\"builder_name\\\": \\\"cros-flash-scheduler-kevin\\\", \\\"properties\\\": {\\\"bb_host\\\": \\\"some-buildbucket-server\\\", \\\"device_type\\\": \\\"some-device-type\\\", \\\"swarming_pool\\\": \\\"some-swarming-pool\\\", \\\"swarming_server\\\": \\\"some-swarming-server\\\"}}\", \"tags\": [\"builder:cros-flash-scheduler-kevin\", \"user_agent:recipe\"]}"
     ],
     "infra_step": true,
     "name": "retrigger myself",

@@ -353,9 +353,9 @@ def RunSteps(api, swarming_server, swarming_pool, device_type, bb_host,
   # flashing the remaining bots. Use this chained triggering instead of a
   # single loop to make the guts of this recipe a bit simpler.
   build_req = {
-    'bucket': 'luci.chromium.ci',
+    'bucket': 'luci.infra.cron',
     'parameters': {
-      'builder_name': 'cros-dut-flash-scheduler',
+      'builder_name': 'cros-flash-scheduler-kevin',
       'properties': {
         'swarming_server': swarming_server,
         'swarming_pool': swarming_pool,
