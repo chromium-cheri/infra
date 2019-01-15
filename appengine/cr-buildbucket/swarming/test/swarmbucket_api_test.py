@@ -12,6 +12,7 @@ from testing_utils import testing
 from swarming import swarmbucket_api
 from test import config_test
 from test.test_util import future
+from test import test_util
 import api_common
 import config
 import model
