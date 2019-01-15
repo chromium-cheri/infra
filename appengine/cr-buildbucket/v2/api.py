@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import contextlib
 import json
 import functools
 import logging
@@ -26,7 +27,9 @@ from v2 import tokens
 from v2 import validation
 from v2 import default_field_masks
 import buildtags
+import creation
 import config
+import errors
 import model
 import search
 import service
@@ -55,6 +58,14 @@ not_found = lambda *args: StatusError(prpc.StatusCode.NOT_FOUND, *args)
 invalid_argument = (
     lambda *args: StatusError(prpc.StatusCode.INVALID_ARGUMENT, *args)
 )
+
+
+def current_identity_cannot(action_format, *args):
+  action = action_format % args
+  msg = '%s cannot %s' % (auth.get_current_identity().to_bytes(), action)
+  logging.warning(msg)
+  return StatusError(prpc.StatusCode.PERMISSION_DENIED, '%s', msg)
+
 
 METHODS_BY_NAME = {
     m.name: m
@@ -304,13 +315,90 @@ def update_build_async(req, ctx, _mask):
   raise ndb.Return(build_pb2.Build())
 
 
+@rpc_impl_async('ScheduleBuild')
+@ndb.tasklet
+def schedule_build_async(req, _ctx, mask):
+  """Schedules one build."""
+  validation.validate_schedule_build_request(req)
+
+  bucket_id = config.format_bucket_id(req.builder.project, req.builder.bucket)
+  if not (yield user.can_add_build_async(bucket_id)):
+    raise current_identity_cannot('schedule builds to bucket %s', bucket_id)
+
+  build_req = creation.BuildRequest(schedule_build_request=req)
+  build_v1 = yield creation.add_async(build_req)
+  raise ndb.Return((yield builds_to_v2_async([build_v1], mask))[0])
+
+
+def schedule_build_multi(requests):
+  """Schedules multiple builds.
+
+  Args:
+    requests: list of rpb_pb2.ScheduleBuildRequest.
+
+  Returns:
+    A list of rpb_pb2.rpc_pb2.BatchResponse.Response, in the same order.
+  """
+  responses = [None] * len(requests)
+
+  # Validate requests.
+  bucket_ids = set()
+  valid_requests = []  # indexes of requests
+  for i, req in enumerate(requests):
+    try:
+      validation.validate_schedule_build_request(req)
+      valid_requests.append(i)
+      bid = config.format_bucket_id(req.builder.project, req.builder.bucket)
+      bucket_ids.add(bid)
+    except validation.Error as ex:
+      responses[i] = batch_err_res(
+          prpc.StatusCode.INVALID_ARGUMENT.value, ex.message
+      )
+
+  # Check permissions.
+  can_add = dict(utils.async_apply(bucket_ids, user.can_add_build_async))
+  identity_str = auth.get_current_identity().to_bytes()
+  to_schedule = []  # indexes of requests
+  for i in valid_requests:
+    req = requests[i]
+    bid = config.format_bucket_id(req.builder.project, req.builder.bucket)
+    if can_add[bid]:
+      to_schedule.append(i)
+    else:
+      responses[i] = batch_err_res(
+          prpc.StatusCode.PERMISSION_DENIED.value,
+          ('%s cannot schedule builds in bucket %s' % (identity_str, bid))
+      )
+
+  # Schedule builds.
+  if to_schedule:  # pragma: no branch
+    build_requests = [
+        creation.BuildRequest(schedule_build_request=requests[i])
+        for i in to_schedule
+    ]
+    results = creation.add_many_async(build_requests).get_result()
+    for i, (build, ex) in zip(to_schedule, results):
+      if ex:
+        assert isinstance(ex, errors.InvalidInputError)
+        responses[i] = batch_err_res(
+            prpc.StatusCode.INVALID_ARGUMENT.value, ex.message
+        )
+      else:
+        responses[i] = rpc_pb2.BatchResponse.Response(
+            schedule_build=v2.build_to_v2(build)
+        )
+
+  assert all(responses), responses
+  return responses
+
+
 # Maps an rpc_pb2.BatchRequest.Request field name to an async function
 #   (req, ctx) => ndb.Future of res.
 BATCH_REQUEST_TYPE_TO_RPC_IMPL = {
     'get_build': get_build_async,
     'search_builds': search_builds_async,
 }
-assert set(BATCH_REQUEST_TYPE_TO_RPC_IMPL) == set(
+assert set(BATCH_REQUEST_TYPE_TO_RPC_IMPL) | {'schedule_build'} == set(
     rpc_pb2.BatchRequest.Request.DESCRIPTOR.fields_by_name
 )
 
@@ -332,29 +420,58 @@ class BuildsApi(object):
   def UpdateBuild(self, req, ctx):
     return update_build_async(req, ctx).get_result()
 
+  def ScheduleBuild(self, req, ctx):
+    return schedule_build_async(req, ctx).get_result()
+
   def Batch(self, req, ctx):
+    # List of rpc_pb2.BatchResponse.Response.
+    responses = [None] * len(req.requests)
+
+    # First, execute ScheduleBuild requests.
+    schedule_requests = []  # indexes of req.requests
+    in_parallel = []  # indexes of req.requests
+    for i, sub_req in enumerate(req.requests):
+      if sub_req.WhichOneof('request') == 'schedule_build':
+        schedule_requests.append(i)
+      else:
+        in_parallel.append(i)
+    if schedule_requests:
+      schedule_responses = schedule_build_multi([
+          req.requests[i].schedule_build for i in schedule_requests
+      ])
+      for i, sub_res in zip(schedule_requests, schedule_responses):
+        responses[i] = sub_res
+
+    # Then, execute the rest in parallel.
 
     @ndb.tasklet
-    def serve_subrequest_async(sub_req):
+    def serve_subrequest_async(req_index):
+      sub_res = None
+      sub_req = req.requests[req_index]
       request_type = sub_req.WhichOneof('request')
-      sub_res = rpc_pb2.BatchResponse.Response()
+      assert request_type != 'schedule_build'
       if not request_type:
-        sub_res.error.code = prpc.StatusCode.INVALID_ARGUMENT.value
-        sub_res.error.message = 'request is not specified'
-        raise ndb.Return(sub_res)
-      rpc_impl = BATCH_REQUEST_TYPE_TO_RPC_IMPL[request_type]
-      sub_ctx = ctx.clone()
-      rpc_res = yield rpc_impl(getattr(sub_req, request_type), sub_ctx)
-      if sub_ctx.code != prpc.StatusCode.OK:
-        sub_res.error.code = sub_ctx.code.value
-        sub_res.error.message = sub_ctx.details
+        sub_res = batch_err_res(
+            prpc.StatusCode.INVALID_ARGUMENT.value, 'request is not specified'
+        )
       else:
-        getattr(sub_res, request_type).MergeFrom(rpc_res)
-      raise ndb.Return(sub_res)
+        rpc_impl = BATCH_REQUEST_TYPE_TO_RPC_IMPL[request_type]
+        sub_ctx = ctx.clone()
+        rpc_res = yield rpc_impl(getattr(sub_req, request_type), sub_ctx)
+        if sub_ctx.code != prpc.StatusCode.OK:
+          sub_res = batch_err_res(sub_ctx.code.value, sub_ctx.details)
+        else:
+          sub_res = rpc_pb2.BatchResponse.Response(**{
+              request_type: rpc_res,
+          })
+      responses[req_index] = sub_res
 
-    return rpc_pb2.BatchResponse(
-        responses=[
-            r
-            for _, r in utils.async_apply(req.requests, serve_subrequest_async)
-        ],
-    )
+    for f in [serve_subrequest_async(i) for i in in_parallel]:
+      f.check_success()
+
+    assert all(responses), responses
+    return rpc_pb2.BatchResponse(responses=responses)
+
+
+def batch_err_res(code, message):
+  return rpc_pb2.BatchResponse.Response(error=dict(code=code, message=message))
