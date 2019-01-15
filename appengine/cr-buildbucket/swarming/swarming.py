@@ -284,6 +284,8 @@ def _prepare_builder_config(builder_cfg, swarming_param):
   # Apply overrides in the swarming parameter.
   override_builder_cfg_data = swarming_param.get('override_builder_cfg', {})
   if override_builder_cfg_data:
+    unexpected_keys = set(override_builder_cfg_data.iterkeys()) - {'dimensions'}
+    logging.info('unexpected override_builder_cfg keys: %s', unexpected_keys)
     override_builder_cfg = project_config_pb2.Builder()
     protoutil.merge_dict(override_builder_cfg_data, override_builder_cfg)
     ctx = validation.Context.raise_on_error(
