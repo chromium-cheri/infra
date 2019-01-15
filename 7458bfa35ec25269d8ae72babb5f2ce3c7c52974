@@ -91,6 +91,241 @@
       "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ee6542d_a4fbab3d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "s/logdogURL/annotationURL/",
+      "range": {
+        "startLine": 151,
+        "startChar": 49,
+        "endLine": 151,
+        "endChar": 58
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9156097_730c1591",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "Delete keyvalsJSON from everywhere, since it\u0027s not provided yet.\n\nWe can easily add it in when it\u0027s needed.",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1af5614_bfba780c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "nit: label vs dimension on line 160\n\nCall it provisionable dimension?",
+      "range": {
+        "startLine": 167,
+        "startChar": 37,
+        "endLine": 167,
+        "endChar": 56
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73190a9c_34580569",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "calling len(dimensions) multiple times.\n\nI\u0027d just create two separate lists and then splice them via append(list1, list2...)",
+      "range": {
+        "startLine": 169,
+        "startChar": 11,
+        "endLine": 169,
+        "endChar": 26
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b59b28_03f4a0d0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "I think this needs to be exposed as a CLI argument as well, with a sensible default (30 seconds seems fine)",
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66a84175_bee871f7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "That\u0027s a huge default (1.5 hour?). I\u0027d set the default to 20 minutes tops.",
+      "range": {
+        "startLine": 180,
+        "startChar": 25,
+        "endLine": 180,
+        "endChar": 29
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fb96f49_b6fc9598",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "You wouldn\u0027t need this if you had two separate lists to being with as suggested above.",
+      "range": {
+        "startLine": 190,
+        "startChar": 1,
+        "endLine": 190,
+        "endChar": 35
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44d3904_4dc07991",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "There are some constants and some arguments being forwarded directly form the cli args (once timeout/expiration are cli arguments). Please extract into a function since you do this twice.",
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad36c4e_1ff5dd8e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "Premature optimization, imho.",
+      "range": {
+        "startLine": 209,
+        "startChar": 1,
+        "endLine": 209,
+        "endChar": 71
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31d6be34_5fb9708f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "Then why is it called add*? How about:\n\n  withProvisionArg returns a skylab_swarming_worker command that includes the provided provisionable labels.",
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4a7287a_f6fa56df",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:52:49Z",
+      "side": 1,
+      "message": "len(cmd) + 2 *len(provisionableLabels)",
+      "range": {
+        "startLine": 227,
+        "startChar": 29,
+        "endLine": 227,
+        "endChar": 39
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
