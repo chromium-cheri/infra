@@ -174,12 +174,13 @@ def CreateIssueWithIssueGenerator(issue_generator):
   return issue_id
 
 
-def UpdateIssueWithIssueGenerator(issue_id, issue_generator):
+def UpdateIssueWithIssueGenerator(issue_id, issue_generator, comment_type=None):
   """Updates an existing issue with a given issue generator.
 
   Args:
     issue_id: Id of the issue to be updated.
     issue_generator: A FlakyTestIssueGenerator object.
+    comment_type: Type of the comment.
   """
   issue = GetMergedDestinationIssueForId(issue_id,
                                          issue_generator.GetMonorailProject())
@@ -204,6 +205,6 @@ def UpdateIssueWithIssueGenerator(issue_id, issue_generator):
     # Assign a potential owner if one is not already set.
     issue.owner = issue_generator.GetAutoAssignOwner()
 
-  UpdateBug(issue, issue_generator.GetComment(),
+  UpdateBug(issue, issue_generator.GetComment(comment_type),
             issue_generator.GetMonorailProject())
   issue_generator.OnIssueUpdated()

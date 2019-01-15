@@ -778,6 +778,11 @@ def _CreateIssueForFlakeGroup(flake_group):
       flake_group.test_suite_name)
   for flake in flake_group.flakes:
     _AssignIssueToFlake(issue_id, flake)
+
+  monorail_util.UpdateIssueWithIssueGenerator(
+      issue_id,
+      issue_generator,
+      comment_type='first_comment_for_flake_group_bug')
   return issue_id
 
 

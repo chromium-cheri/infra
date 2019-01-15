@@ -43,7 +43,7 @@ class TestIssueGenerator(issue_generator.FlakyTestIssueGenerator):
 
     return 'description without previous tracking bug id.'
 
-  def GetComment(self):
+  def GetComment(self, _):
     previous_tracking_bug_id = self.GetPreviousTrackingBugId()
     if previous_tracking_bug_id:
       return ('comment with previous tracking bug id: %s.' %

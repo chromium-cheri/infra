@@ -278,7 +278,7 @@ class BaseFlakeIssueGenerator(object):
     return
 
   @abc.abstractmethod
-  def GetComment(self):
+  def GetComment(self, comment_type):
     """Gets a comment to post an update to the issue.
 
     Returns:
@@ -480,7 +480,7 @@ class FlakeAnalysisIssueGenerator(FlakyTestIssueGenerator):
   def GetDescription(self):
     return _GenerateMessageText(self._analysis)
 
-  def GetComment(self):
+  def GetComment(self, comment_type):
     return _GenerateMessageText(self._analysis)
 
   def ShouldRestoreChromiumSheriffLabel(self):
@@ -536,7 +536,7 @@ class FlakeDetectionIssueGenerator(FlakyTestIssueGenerator):
 
     return description
 
-  def GetComment(self):
+  def GetComment(self, comment_type):
     previous_tracking_bug_id = self.GetPreviousTrackingBugId()
     previous_tracking_bug_text = _FLAKE_DETECTION_PREVIOUS_TRACKING_BUG.format(
         previous_tracking_bug_id) if previous_tracking_bug_id else ''
@@ -658,13 +658,14 @@ class FlakeDetectionGroupIssueGenerator(BaseFlakeIssueGenerator):
     """
     assert self._flake_issue, (
         'FlakeIssue required to generate a comment on a group bug.')
-    url_template = (
-        'https://findit-for-me%s.appspot.com/ranked-flakes?bug_id=%d')
-    if self._flake_issue.monorail_project != 'chromium':
-      url_template = '{}&monorail_project={}'.format(
-          url_template, self._flake_issue.monorail_project)
     suffix = '-staging' if IsStaging() else ''
-    return url_template % (suffix, self._flake_issue.issue_id)
+    base_url = (
+        'https://findit-for-me{}.appspot.com/ranked-flakes?bug_id={}'.format(
+            suffix, self._flake_issue.issue_id))
+    if self._flake_issue.monorail_project != 'chromium':
+      base_url = '{}&monorail_project={}'.format(
+          base_url, self._flake_issue.monorail_project)
+    return base_url
 
   def _GetIssueSummaryForWrongResultLink(self):
     if self._normalized_step_name and self._test_suite_name:
@@ -703,7 +704,7 @@ class FlakeDetectionGroupIssueGenerator(BaseFlakeIssueGenerator):
         flake_list=self._GenerateFlakeList(),
         previous_tracking_bug_text=previous_tracking_bug_text)
 
-  def GetFirstCommentWhenBugJustCreated(self):
+  def _GetFirstCommentWhenBugJustCreated(self):
     """Generates the first comment we'll post to the newly created bug.
 
     In order to provide a url to grouped flakes, an issue id is needed to query
@@ -713,7 +714,9 @@ class FlakeDetectionGroupIssueGenerator(BaseFlakeIssueGenerator):
     return _FLAKE_DETECTION_GROUP_BUG_LINK_COMMENT.format(
         flakes_url=self._GetLinkForFlakes(), footer=self._GetFooter())
 
-  def GetComment(self):
+  def GetComment(self, comment_type):
+    if comment_type == 'first_comment_for_flake_group_bug':
+      return self._GetFirstCommentWhenBugJustCreated()
     previous_tracking_bug_id = self.GetPreviousTrackingBugId()
     previous_tracking_bug_text = _FLAKE_DETECTION_PREVIOUS_TRACKING_BUG.format(
         previous_tracking_bug_id) if previous_tracking_bug_id else ''

@@ -152,7 +152,7 @@ class IssueGeneratorTest(WaterfallTestCase):
     self.assertEqual(expected_description,
                      self._GetIssueGenertor().GetDescription())
 
-  def testGetFirstCommentWhenBugJustCreated(self):
+  def test_GetFirstCommentWhenBugJustCreated(self):
     issue_generator_new = self._GetIssueGenertor()
     flake_issue = FlakeIssue.Create('chromium', 12345)
     flake_issue.put()
@@ -168,7 +168,7 @@ class IssueGeneratorTest(WaterfallTestCase):
     expected_description = _EXPECTED_GROUP_FIRST_COMMENT.format(
         flake_issue.issue_id, wrong_result_link)
     self.assertEqual(expected_description,
-                     issue_generator_new.GetFirstCommentWhenBugJustCreated())
+                     issue_generator_new._GetFirstCommentWhenBugJustCreated())
 
   def testGetComment(self):
     issue_generator_old = self._GetIssueGenertor(new_issue=False)
@@ -185,7 +185,7 @@ class IssueGeneratorTest(WaterfallTestCase):
         ' the Sheriff Bug Queue if it hasn\'t already.')
     expected_description = _EXPECTED_GROUP_COMMENT.format(
         bug_id, sheriff_queue_message, wrong_result_link)
-    self.assertEqual(expected_description, issue_generator_old.GetComment())
+    self.assertEqual(expected_description, issue_generator_old.GetComment(None))
 
   def testGetFlakyTestCustomizedFieldGroup(self):
     field = self._GetIssueGenertor().GetFlakyTestCustomizedField()
