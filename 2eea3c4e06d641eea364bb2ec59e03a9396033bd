@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b6e6f775_a4403725",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-15T20:34:15Z",
+      "side": 1,
+      "message": "We need the code above for the per-CL coverage.\nFor full-repo coverage, we can hardcode it as a workaround here.\n\nYou may use build.builder.bucket \u003d\u003d \u0027try\u0027 to check for per-CL coverage like below.",
+      "range": {
+        "startLine": 315,
+        "startChar": 15,
+        "endLine": 316,
+        "endChar": 48
+      },
+      "revId": "2eea3c4e06d641eea364bb2ec59e03a9396033bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
