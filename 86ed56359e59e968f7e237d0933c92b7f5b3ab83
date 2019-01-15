@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f4e40e5_bd1f9ddc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:02:06Z",
+      "side": 1,
+      "message": "I\u0027m bought into Allen\u0027s recommendation for and reasoning behind error annotations.\n\ntl;dr All error annotations in a function should be identical, and refer the function itself supplying additional context if possible about the function parameters, but *not* about the error that happened.\n\n(trying to dig out his blurb about this to reference...)",
+      "revId": "86ed56359e59e968f7e237d0933c92b7f5b3ab83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
