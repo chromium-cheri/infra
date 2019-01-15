@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5dbd1e5_db4754f6",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-15T00:35:40Z",
+      "side": 1,
+      "message": "worth collecting all such buckets and then reporting them at once as a list?",
+      "range": {
+        "startLine": 291,
+        "startChar": 63,
+        "endLine": 291,
+        "endChar": 65
+      },
+      "revId": "78fcc717b52727a311473e7f240acd4b3eb0f3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7bb8d1_b5d7c41d",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-15T00:35:40Z",
+      "side": 1,
+      "message": ":(",
+      "revId": "78fcc717b52727a311473e7f240acd4b3eb0f3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
