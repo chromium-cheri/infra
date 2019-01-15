@@ -31,7 +31,8 @@ USERGROUPPROJECTS_TABLE_NAME = 'Group2Project'
 
 USERGROUP_COLS = ['user_id', 'group_id', 'role']
 USERGROUPSETTINGS_COLS = ['group_id', 'who_can_view_members',
-                          'external_group_type', 'last_sync_time']
+                          'external_group_type', 'last_sync_time',
+                          'notify_members', 'notify_group']
 USERGROUPPROJECTS_COLS = ['group_id', 'project_id']
 
 GROUP_TYPE_ENUM = (
@@ -406,8 +407,7 @@ class UserGroupService(object):
   def GetAllUserGroupsInfo(self, cnxn):
     """Fetch (addr, member_count, usergroup_settings) for all user groups."""
     group_rows = self.usergroupsettings_tbl.Select(
-        cnxn, cols=['group_id', 'email', 'who_can_view_members',
-                    'external_group_type', 'last_sync_time'],
+        cnxn, cols=['email'] + USERGROUPSETTINGS_COLS,
         left_joins=[('User ON UserGroupSettings.group_id = User.user_id', [])])
     count_rows = self.usergroup_tbl.Select(
         cnxn, cols=['group_id', 'COUNT(*)'],
@@ -419,10 +419,11 @@ class UserGroupService(object):
     user_group_info_tuples = [
         (email, count_dict.get(group_id, 0),
          usergroup_pb2.MakeSettings(visiblity, group_type, last_sync_time,
-                                    friends_dict.get(group_id, [])),
+                                    friends_dict.get(group_id, []),
+                                    bool(notify_members), bool(notify_group)),
          group_id)
-        for (group_id, email, visiblity, group_type, last_sync_time)
-        in group_rows]
+        for (email, group_id, visiblity, group_type, last_sync_time,
+             notify_members, notify_group) in group_rows]
     return user_group_info_tuples
 
   def GetAllGroupSettings(self, cnxn, group_ids):
@@ -433,8 +434,11 @@ class UserGroupService(object):
     friends_dict = self.GetAllGroupFriendProjects(cnxn, group_ids)
     settings_dict = {
         group_id: usergroup_pb2.MakeSettings(
-            vis, group_type, last_sync_time, friends_dict.get(group_id, []))
-        for group_id, vis, group_type, last_sync_time in rows}
+            vis, group_type, last_sync_time, friends_dict.get(group_id, []),
+            notify_members=bool(notify_members),
+            notify_group=bool(notify_group))
+        for (group_id, vis, group_type, last_sync_time,
+             notify_members, notify_group) in rows}
     return settings_dict
 
   def GetGroupSettings(self, cnxn, group_id):
@@ -462,6 +466,8 @@ class UserGroupService(object):
         cnxn, group_id=group_id, who_can_view_members=who_can_view_members,
         external_group_type=ext_group_type,
         last_sync_time=group_settings.last_sync_time,
+        notify_members=group_settings.notify_members,
+        notify_group=group_settings.notify_group,
         replace=True)
     self.usergroupprojects_tbl.Delete(
         cnxn, group_id=group_id)
