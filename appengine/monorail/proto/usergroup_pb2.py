@@ -32,6 +32,9 @@ class UserGroupSettings(messages.Message):
       3, default=0, variant=messages.Variant.INT32)
   friend_projects = messages.IntegerField(
       4, repeated=True, variant=messages.Variant.INT32)
+  notify_members = messages.BooleanField(5, default=True)
+  notify_group = messages.BooleanField(6, default=False)
+
 # TODO(jrobbins): add settings to control who can join, etc.
 
 
