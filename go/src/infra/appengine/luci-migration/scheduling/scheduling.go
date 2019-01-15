@@ -151,6 +151,11 @@ func (h *Scheduler) BuildCompleted(c context.Context, build *Build) error {
 // is for a builder that we track. Honors builder's experiment percentage and
 // build creation rate limit.
 func (h *Scheduler) buildbotBuildCompleted(c context.Context, build *Build) error {
+	if build.Change == nil {
+		// Not a useful try build.
+		return nil
+	}
+
 	// Is it a builder that we care about?
 	builder := &storage.Builder{ID: storage.BuilderID{
 		Master:  strings.TrimPrefix(build.Bucket, "master."),
