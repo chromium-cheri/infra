@@ -24,7 +24,9 @@ func TestPylintParsingFunctions(t *testing.T) {
 			So(s, ShouldNotBeNil)
 
 			results := &tricium.Data_Results{}
-			scanPylintOutput(s, results, make(chan bool))
+			done := make(chan bool)
+			go scanPylintOutput(s, results, done)
+			<-done
 			So(results.Comments, ShouldBeEmpty)
 		})
 
@@ -102,7 +104,9 @@ func TestPylintParsingFunctions(t *testing.T) {
 			}
 
 			results := &tricium.Data_Results{}
-			scanPylintOutput(bufio.NewScanner(strings.NewReader(output)), results, make(chan bool))
+			done := make(chan bool)
+			go scanPylintOutput(bufio.NewScanner(strings.NewReader(output)), results, done)
+			<-done
 			So(results, ShouldResemble, expected)
 		})
 	})

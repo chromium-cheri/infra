@@ -157,6 +157,7 @@ func scanPylintOutput(scanner *bufio.Scanner, results *tricium.Data_Results, don
 	if err := scanner.Err(); err != nil {
 		log.Fatalf("Failed to read file: %v", err)
 	}
+	done <- true
 }
 
 // parsePylintLine parses one line of Pylint output to produce a comment.

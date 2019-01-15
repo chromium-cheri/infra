@@ -136,6 +136,7 @@ func scanCpplintOutput(scanner *bufio.Scanner, results *tricium.Data_Results, do
 	if err := scanner.Err(); err != nil {
 		log.Fatalf("Failed to read file: %v", err)
 	}
+	done <- true
 }
 
 // Parses one line of cpplint output to produce a comment.
