@@ -302,10 +302,19 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
                                       'linux-coverage-rel')):
       return
 
+    # TODO(crbug.com/922104): There is an issue that when there are too many
+    # test targets (350+ fuzzers), build output properties would exceed maximum
+    # size and become empty in the response. Works it around temporarily by hard
+    # coding the gs_bucket and gs_path, remove the hack after the bug is fixed.
+    #
     # Convert the Struct to standard dict, to use .get, .iteritems etc.
-    properties = dict(build.output.properties.items())
-    gs_bucket = properties.get('coverage_gs_bucket')
-    gs_path = properties.get('coverage_metadata_gs_path')
+    # properties = dict(build.output.properties.items())
+    # gs_bucket = properties.get('coverage_gs_bucket')
+    # gs_path = properties.get('coverage_metadata_gs_path')
+    gs_bucket = 'code-coverage-data'
+    gs_path = ('postsubmit/chromium.googlesource.com/chromium/src/%s/coverage/'
+               'linux-code-coverage/%s/metadata') % (
+                   build.input.gitiles_commit.id, build_id)
 
     # Ensure that the coverage data is ready.
     if not gs_bucket or not gs_path:
