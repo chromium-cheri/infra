@@ -56,11 +56,15 @@ To run tests:
 ```sh
 # For go:
 cd som
-go test
+goconvey
 
 # For JS:
 cd frontend
-xvfb-run -a wct
+make wct
+
+# For debugging JS, with a persistent browser instance you can reload:
+cd frontend
+make wct_debug
 ```
 
 To view test coverage report after running tests:
