@@ -147,6 +147,9 @@ func (ac *AuthContext) Launch(ctx context.Context, tempDir string) (err error) {
 	// Construct authentication with default set of scopes to be used through out
 	// Kitchen.
 	authOpts := infraenv.DefaultAuthOptions()
+	if ac.EnableFirebaseAuth {
+		OAuthScopes = append(OAuthScopes, "https://www.googleapis.com/auth/firebase")
+	}
 	authOpts.Scopes = OAuthScopes
 	ac.authenticator = auth.NewAuthenticator(ac.ctx, auth.SilentLogin, authOpts)
 
