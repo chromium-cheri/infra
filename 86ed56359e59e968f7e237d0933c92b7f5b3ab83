@@ -33,6 +33,24 @@
       "revId": "86ed56359e59e968f7e237d0933c92b7f5b3ab83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81dd4d04_b9c2c842",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:06:46Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/1329955/3/go/src/infra/libs/skylab/inventory/inventory.go#79",
+      "parentUuid": "0f4e40e5_bd1f9ddc",
+      "revId": "86ed56359e59e968f7e237d0933c92b7f5b3ab83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
