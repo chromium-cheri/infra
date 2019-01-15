@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1edc7b2f_034f7601",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:41:50Z",
+      "side": 1,
+      "message": "nit: s/appropriately/appropriate",
+      "range": {
+        "startLine": 16,
+        "startChar": 52,
+        "endLine": 16,
+        "endChar": 65
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55effa7e_ddd0e8cc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:41:50Z",
+      "side": 1,
+      "message": "nit: I\u0027d just use DIMENSION:VALUE for the metavar. SARMING_DIMENSION_KEY is too verbose. LongDesc can contain details about what DIMENSION is.",
+      "range": {
+        "startLine": 26,
+        "startChar": 105,
+        "endLine": 26,
+        "endChar": 133
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065f0d95_ae20df9a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:41:50Z",
+      "side": 1,
+      "message": "Once again, please show me a real use-case for this (beyond you wanting to use it. I mean show me who is already creating tasks in Autotest that require more than the -image flag).\n\nClient tools should be as simple as possible. Think of the cbuildbot flag creep.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 189
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44244b00_7c13c7f7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:41:50Z",
+      "side": 1,
+      "message": "nit: Drop TODO that doesn\u0027t have any bug / timeline attached.\nHere, and elsewhere.\n\nFeel free to keep your own personal tech debt list (I do). When I\u0027m reading this module, I feel like \n  # TODO(ldap) something that\u0027s not yet done\nisn\u0027t really helpful and breaks the flow.\n\nOTOH, a comment telling me about a gotcha in the code I should be careful about (for which you mentally have a TODO for yourself) is useful.\n\nFor example, \n  // TODO(pprabhu) optimize this so it isn\u0027t so slow for long argument list.\nis not useful, but\n  // This loops through a list in a nested loop, so is O(N^2) in the length of the argument.\n  // But we expect the argument length to be small because XX, so it should be mostly OK.\nis useful. And writing the TODO in this way makes sure that I don\u0027t leave behind the superfluous TODOs I\u0027m complaining about here. For instance, there is no way to write \n  // TODO(akeshet): Add command line argument for specifying additional tags.\nin the way I recommended that isn\u0027t redundant. The best you can say is:\n  // No tags are added to the task yet.\nbut that is obvious from the code.",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 76
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

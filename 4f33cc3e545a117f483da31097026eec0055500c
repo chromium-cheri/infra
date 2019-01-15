@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "4933e25f_03ef36d4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:41:50Z",
+      "side": 1,
+      "message": "Err... why do you need such tasks? I still want to know what the real use-case is (i.e, an example of where people are already creating such tasks in Autotest). `skylab` is a client facing tool. We want it to be simple and do just what the clients need.\n\nEither: clients always create tasks with a model/board and pool specified: in that case those flags are required.\nOr: clients may create tasks that don\u0027t need a model/board and/or pool: in that case those flags are optional.\n\nI think it\u0027s the former -- clients don\u0027t ever want to create tasks that span pools and model/board.",
+      "parentUuid": "5c3bd62e_407e836d",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 114
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ba8b1e3d_2846147b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -337,6 +361,30 @@
     },
     {
       "key": {
+        "uuid": "3fc0229f_89f0ee13",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:41:50Z",
+      "side": 1,
+      "message": "Ack.\nDrop comment?\n\nIn my experience, TODOs with no bugs / timelines attached tend to not be useful.",
+      "parentUuid": "61a6690f_2cdd4eb0",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 28
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "86e4e232_d5b17a42",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -384,6 +432,30 @@
     },
     {
       "key": {
+        "uuid": "a8ea2529_02b12f5c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:41:50Z",
+      "side": 1,
+      "message": "Done?",
+      "parentUuid": "ba018dac_30056385",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 44,
+        "endChar": 70
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40edd5ee_79b14188",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -413,6 +485,24 @@
       "side": 1,
       "message": "Hmm. Although I see that ReportUserError exists, I don\u0027t see any callers to it within this tool. And at this point int the call stack, all we have is the error object. Unless we start subclassing it for user vs. operational errors, or move the error printing down to innerRun, don\u0027t see how to accomplish this. The former seems like overkill, the latter seems like violation of separation of concerns.",
       "parentUuid": "40edd5ee_79b14188",
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad47b84c_0f0f3eec",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:41:50Z",
+      "side": 1,
+      "message": "Please see ensure-pool-healthy for an example. It\u0027s meant to handle errors where you want to print usage message.\n\nInstead of just saying \"supply a -image\", you say \"-image missing\" followed by the full usage description. This is quite common behaviour for cli.",
+      "parentUuid": "99a577fe_1fe017af",
       "revId": "4f33cc3e545a117f483da31097026eec0055500c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -525,6 +615,30 @@
       "side": 1,
       "message": "Ack",
       "parentUuid": "c5c18635_3510c96b",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 51
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e6132be_4dc73930",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:41:50Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "44b8c3b2_11a609f6",
       "range": {
         "startLine": 108,
         "startChar": 0,
