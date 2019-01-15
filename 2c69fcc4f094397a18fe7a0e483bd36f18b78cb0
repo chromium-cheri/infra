@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4109915e_b2b027d3",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T00:22:17Z",
+      "side": 1,
+      "message": "shapiroc@:\n\nNote, this implementation means that if we want a model-specific test to be able to outcompete a model-agnostic one, it would need to specify both board: and model: labels.\n\nPlease advise if this is workable for the CI or testplan API. If not, can possibly add a more sophisticated heuristic (for instance, compute the \"inferred labels\" for a given request by examining the fleet, then including those \"inferred labels\" toward the quality count here).",
+      "revId": "2c69fcc4f094397a18fe7a0e483bd36f18b78cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
