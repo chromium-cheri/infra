@@ -119,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f6fc8853_5a72f034",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T01:32:58Z",
+      "side": 1,
+      "message": "ACK, let\u0027s make these swarming dimensions.",
+      "parentUuid": "0014f7da_310236a3",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7f89d4d_8bea4f5c",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -139,6 +163,30 @@
       "revId": "4f33cc3e545a117f483da31097026eec0055500c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ebd2fd_6276c73f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T01:32:58Z",
+      "side": 1,
+      "message": "Done, below.",
+      "parentUuid": "f7f89d4d_8bea4f5c",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 132
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -224,6 +272,24 @@
     },
     {
       "key": {
+        "uuid": "dadeb368_22931eeb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T01:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5f00c56_8942052f",
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70afa8f4_8a02175d",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -294,6 +360,30 @@
     },
     {
       "key": {
+        "uuid": "ba018dac_30056385",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T01:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86e4e232_d5b17a42",
+      "range": {
+        "startLine": 44,
+        "startChar": 42,
+        "endLine": 44,
+        "endChar": 70
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "40edd5ee_79b14188",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -305,6 +395,24 @@
       "writtenOn": "2019-01-14T17:31:30Z",
       "side": 1,
       "message": "Please use UserErrorReporter to print out a usage message whenever the error is due to incorrect command line arguments.",
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99a577fe_1fe017af",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T01:32:58Z",
+      "side": 1,
+      "message": "Hmm. Although I see that ReportUserError exists, I don\u0027t see any callers to it within this tool. And at this point int the call stack, all we have is the error object. Unless we start subclassing it for user vs. operational errors, or move the error printing down to innerRun, don\u0027t see how to accomplish this. The former seems like overkill, the latter seems like violation of separation of concerns.",
+      "parentUuid": "40edd5ee_79b14188",
       "revId": "4f33cc3e545a117f483da31097026eec0055500c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -405,6 +513,30 @@
     },
     {
       "key": {
+        "uuid": "44b8c3b2_11a609f6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T01:32:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c5c18635_3510c96b",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 51
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ceb9bcbd_de25d279",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -452,6 +584,30 @@
     },
     {
       "key": {
+        "uuid": "604e7cec_44e6e216",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T01:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb1bc28b_ebe811bc",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 41
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0209454_f9a2a46c",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 7
@@ -472,6 +628,30 @@
       "revId": "4f33cc3e545a117f483da31097026eec0055500c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69bb9992_7d6b5aff",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T01:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0209454_f9a2a46c",
+      "range": {
+        "startLine": 139,
+        "startChar": 49,
+        "endLine": 139,
+        "endChar": 68
+      },
+      "revId": "4f33cc3e545a117f483da31097026eec0055500c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
