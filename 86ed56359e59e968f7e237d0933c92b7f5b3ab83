@@ -16,6 +16,23 @@
       "revId": "86ed56359e59e968f7e237d0933c92b7f5b3ab83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ae11581_eb431f2c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-15T20:03:36Z",
+      "side": 1,
+      "message": "Specifically, line 79 and 87 should be:\n\n return nil, errors.Annotate(err, \"create swarming client\").Err()",
+      "revId": "86ed56359e59e968f7e237d0933c92b7f5b3ab83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
