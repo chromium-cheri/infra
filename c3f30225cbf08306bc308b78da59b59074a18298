@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db67e86f_28523577",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-15T23:30:14Z",
+      "side": 1,
+      "message": "can you remind me why this is async? What happens if add_async succeeds, but builds_to_v2_async fails?",
+      "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9faefacc_048c12df",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-15T23:30:14Z",
+      "side": 1,
+      "message": "c",
+      "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db96c59c_d7fc504d",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-15T23:30:14Z",
+      "side": 1,
+      "message": "rpc_pb2.",
+      "range": {
+        "startLine": 339,
+        "startChar": 14,
+        "endLine": 339,
+        "endChar": 30
+      },
+      "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02302cc_ce7a5b3f",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-15T23:30:14Z",
+      "side": 1,
+      "message": "Can we somehow avoid such integer pointers and instead use real objects? v1 scheduler code is absolute mess largely because all access goes indirectly through a bunch of arrays with indices.\n\nFor example, can we introduce:\n\nclass BatchElement(object):   # not sure about the name\n  request \u003d \u003cfrom RPC\u003e\n  index \u003d \u003cfrom RPC\u003e  # not sure it is even needed\n  response \u003d \u003cinitially None\u003e\n\nAnd then just manipulate these objects? So \u0027valid\u0027 becomes a list of BatchElement instead of a list of indices, e.g.\n\nelements \u003d [BatchElement(...) for r in requests]\n\nvalid \u003d []\nfor e in elements:\n  try:\n     ...\n     valid.append(e)\n  except:\n     e.failed(prpc.StatusCode.INVALID_ARGUMENT.value, ex.message)\n\n...\n\nresponses \u003d [e.to_batch_response() for e in elements]",
+      "range": {
+        "startLine": 347,
+        "startChar": 6,
+        "endLine": 347,
+        "endChar": 7
+      },
+      "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
