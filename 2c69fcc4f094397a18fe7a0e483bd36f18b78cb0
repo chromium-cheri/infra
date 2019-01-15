@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "03b0d5b9_e66e2845",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-15T22:04:01Z",
+      "side": 1,
+      "message": "why not directly use remainingBeforeThrottle[req.accountID] \u003c\u003d 0?",
+      "range": {
+        "startLine": 56,
+        "startChar": 5,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "2c69fcc4f094397a18fe7a0e483bd36f18b78cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4109915e_b2b027d3",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 8
@@ -67,6 +90,98 @@
       "side": 1,
       "message": "i\u0027m not the best person to review the details of this cl\n\ncan we have this discussion in a readme or something that explains the actual semantics and tradeoffs ... or in a bug for now",
       "parentUuid": "72d0ebd1_60fdc9ed",
+      "revId": "2c69fcc4f094397a18fe7a0e483bd36f18b78cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db5babdb_5dc8671b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-15T22:04:01Z",
+      "side": 1,
+      "message": "swap out?",
+      "range": {
+        "startLine": 452,
+        "startChar": 17,
+        "endLine": 452,
+        "endChar": 26
+      },
+      "revId": "2c69fcc4f094397a18fe7a0e483bd36f18b78cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3115db8a_25955d7a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-15T22:04:01Z",
+      "side": 1,
+      "message": "Agree, this is a little weird... looks like the index in matchListItem is only used for this splice operation.",
+      "range": {
+        "startLine": 453,
+        "startChar": 27,
+        "endLine": 453,
+        "endChar": 38
+      },
+      "revId": "2c69fcc4f094397a18fe7a0e483bd36f18b78cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c58c03b_d42b25ec",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-15T22:04:01Z",
+      "side": 1,
+      "message": "It could be a function as it\u0027s repeated in matchIdleBots().",
+      "range": {
+        "startLine": 617,
+        "startChar": 3,
+        "endLine": 628,
+        "endChar": 63
+      },
+      "revId": "2c69fcc4f094397a18fe7a0e483bd36f18b78cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29643dfd_44ceb0d5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 652,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-15T22:04:01Z",
+      "side": 1,
+      "message": "ah it\u0027s so tricky here. I just realized that i++ is in \"else\" is because requestsPerPriority is dynamically changing.",
+      "range": {
+        "startLine": 652,
+        "startChar": 3,
+        "endLine": 652,
+        "endChar": 6
+      },
       "revId": "2c69fcc4f094397a18fe7a0e483bd36f18b78cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
