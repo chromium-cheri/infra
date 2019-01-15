@@ -34,6 +34,24 @@
       "revId": "2c69fcc4f094397a18fe7a0e483bd36f18b78cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72d0ebd1_60fdc9ed",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-15T18:35:21Z",
+      "side": 1,
+      "message": "Hmm. We don\u0027t want \"release always loses to CQ\". We want them to compete based on quota.\n\nSounds to me like we\u0027ll need an \"inferred labels\" feature. We could either estimate the inferred levels for a task by looking at the current fleet of bots, or rely on info from DLM database; but I\u0027m not yet aware of an export mechanism from the latter that knows about device labels in the lab.",
+      "parentUuid": "4cdb021e_1544b8e2",
+      "revId": "2c69fcc4f094397a18fe7a0e483bd36f18b78cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
