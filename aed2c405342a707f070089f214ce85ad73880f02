@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71a96ec8_a248e6dd",
+        "filename": "go/src/infra/tools/kitchen/auth.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-15T01:45:02Z",
+      "side": 1,
+      "message": "actually this is buggy, it mutates the global variable that was supposed to be constant\n\nA safer approach would be to copy the slice completely before changing it:\n\n  authOpts.Scopes \u003d append([]string(nil), OAuthScopes...)\n  if ac.EnableFilebaseAuth {\n    authOpts.Scopes \u003d append(authOpts.Scopes, \"...\")\n  }",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 79
+      },
+      "revId": "aed2c405342a707f070089f214ce85ad73880f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
