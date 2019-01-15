@@ -322,7 +322,7 @@ type matchListItem struct {
 
 	// index is the index into the original slice of requests that this
 	// item corresponds to.
-	index int
+	index *prioritizedRequestNode
 }
 
 // schedulerPass stores values that are used within a single run of the RunOnce scheduling algorithm.
@@ -331,11 +331,11 @@ type schedulerPass struct {
 	// idleWorkers is a collection of currently idle workers.
 	idleWorkers map[WorkerID]*worker
 
-	// requestsPerPriority is a per-priority slice of queued requests, sorted by FIFO order within
+	// requestsPerPriority is a per-priority linked list of queued requests, sorted by FIFO order within
 	// each priorty level. It takes into account throttling of any requests whose account was
 	// already at the fanout limit when the pass was started, but not newly throttled accounts
 	// as a result of newly assigned requests/workers.
-	requestsPerPriority [NumPriorities + 1][]*requestWithID
+	requestsPerPriority [NumPriorities + 1]*prioritizedRequestLinkedList
 
 	// remainingBeforeThrottle is the number of additional requests that each account may run before reaching
 	// its fanout limit and becoming throttled (at which point its other requests are demoted to FreeBucket).
@@ -404,10 +404,14 @@ func provisionAwareMatch(w *worker, r *request) matchLevel {
 
 // computeWorkerMatch computes the match level for all given requests against a single worker,
 // and returns these matches sorted by matchability and match quality.
-func computeWorkerMatch(w *worker, requests []*requestWithID, mf matcher) []*matchListItem {
-	matches := make([]*matchListItem, len(requests))
-	for i, c := range requests {
-		matches[i] = &matchListItem{mf(w, c.Request), c, i}
+func computeWorkerMatch(w *worker, requests *prioritizedRequestLinkedList, mf matcher) []*matchListItem {
+	matches := make([]*matchListItem, 0, requests.lengthEstimate)
+	current := requests.head
+	i := 0
+	for current != nil {
+		matches = append(matches, &matchListItem{m: mf(w, current.value.Request), p: current.value, index: current})
+		current = current.next
+		i++
 	}
 	sort.SliceStable(matches, func(i, j int) bool {
 		if !matches[i].m.canMatch {
@@ -449,14 +453,8 @@ func matchIdleBots(s *state, pass *schedulerPass, priority int, mf matcher) []*A
 				Time:      s.lastUpdateTime,
 			}
 			delete(pass.idleWorkers, wid)
-			// splice out swap out the matched request
-			// TODO(akeshet): Use a linked list instead of a slice to store
-			// pass.orderedRequests, thus allowing this splice operation to be
-			// O(1). As it stands this is potentially O(NumRequests)
-			pass.requestsPerPriority[priority] = append(
-				pass.requestsPerPriority[priority][:selected.index],
-				pass.requestsPerPriority[priority][selected.index+1:]...,
-			)
+			// Remove selected item from linked list.
+			pass.requestsPerPriority[priority].Remove(selected.index)
 			pass.remainingBeforeThrottle[selected.p.Request.accountID]--
 			s.applyAssignment(m)
 			output = append(output, m)
@@ -584,10 +582,6 @@ func preemptRunningTasks(state *state, pass *schedulerPass, priority int) []*Ass
 
 	for _, w := range candidates {
 		candidateRequests := pass.requestsPerPriority[priority]
-		if len(candidateRequests) == 0 {
-			break
-		}
-
 		worker := w.worker
 		matches := computeWorkerMatch(worker, candidateRequests, basicMatch)
 
@@ -617,14 +611,7 @@ func preemptRunningTasks(state *state, pass *schedulerPass, priority int) []*Ass
 			output = append(output, mut)
 			state.applyAssignment(mut)
 			delete(pass.idleWorkers, w.id)
-			// splice out swap out the matched request
-			// TODO(akeshet): Use a linked list instead of a slice to store
-			// pass.orderedRequests, thus allowing this splice operation to be
-			// O(1). As it stands this is potentially O(NumRequests)
-			pass.requestsPerPriority[priority] = append(
-				pass.requestsPerPriority[priority][:selected.index],
-				pass.requestsPerPriority[priority][selected.index+1:]...,
-			)
+			pass.requestsPerPriority[priority].Remove(selected.index)
 			pass.remainingBeforeThrottle[selected.p.Request.accountID]--
 		}
 	}
@@ -635,22 +622,13 @@ func preemptRunningTasks(state *state, pass *schedulerPass, priority int) []*Ass
 // in the scheduler pass, to give them a second chance to be scheduled if there are any idle workers left
 // once the FreeBucket pass is reached.
 func moveThrottledRequests(pass *schedulerPass, priority int) {
-	i := 0
-	for i < len(pass.requestsPerPriority[priority]) {
-		current := pass.requestsPerPriority[priority][i]
-		if pass.remainingBeforeThrottle[current.Request.accountID] <= 0 {
-			pass.requestsPerPriority[FreeBucket] = append(pass.requestsPerPriority[FreeBucket], current)
-			// splice out the throttled item from current priority level.
-			// TODO(akeshet): Use a linked list instead of a slice to store
-			// pass.orderedRequests, thus allowing this splice operation to be
-			// O(1). As it stands this is potentially O(NumRequests)
-			pass.requestsPerPriority[priority] = append(
-				pass.requestsPerPriority[priority][:i],
-				pass.requestsPerPriority[priority][i+1:]...,
-			)
-		} else {
-			i++
+	current := pass.requestsPerPriority[priority].head
+	for current != nil {
+		if pass.remainingBeforeThrottle[current.value.Request.accountID] <= 0 {
+			pass.requestsPerPriority[FreeBucket].Prepend(current.value)
+			pass.requestsPerPriority[priority].Remove(current)
 		}
+		current = current.next
 	}
 }
 
