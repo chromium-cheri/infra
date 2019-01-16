@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad6aa23b_53906cea",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T18:42:30Z",
+      "side": 0,
+      "message": "There must have been a reason for this comment, but I believe that without using a goroutine it will halt until parsing output is finished, and so there shouldn\u0027t be race conditions or nondeterminism. (Also, this comment is slightly misleading because we don\u0027t read from stderr).",
+      "revId": "3f776d393633a5e64f9db3d7ba4b47e477f01b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
