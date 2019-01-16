@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fbc46093_fbaecdd0",
+        "filename": "go/src/infra/cmd/skylab/internal/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-16T19:39:24Z",
+      "side": 1,
+      "message": "Yes, ack",
+      "parentUuid": "ea5f73e5_61e2f8d7",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "616d01af08d2c02ed29b6a80461e37213f918f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcd5a42b_bea0c0e9",
         "filename": "go/src/infra/cmd/skylab/internal/cipd/cipd.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "579adcd6_3ea3db60",
+        "filename": "go/src/infra/cmd/skylab/internal/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-16T19:39:24Z",
+      "side": 1,
+      "message": "Ack. Undecided on whether to remove it, so will keep for now.  The reason I added this is because the interface is a little awkward; it\u0027s basically only useful for test mocking and maybe passing extra flags to cipd, but not really useful for providing alternate implementations due to the JSON format, so I documented to expected use cases here.",
+      "parentUuid": "fcd5a42b_bea0c0e9",
+      "range": {
+        "startLine": 53,
+        "startChar": 46,
+        "endLine": 55,
+        "endChar": 10
+      },
+      "revId": "616d01af08d2c02ed29b6a80461e37213f918f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30068a09_0a98462f",
         "filename": "go/src/infra/cmd/skylab/internal/cipd/cipd.go",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "616d01af08d2c02ed29b6a80461e37213f918f71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb41a78_d8239c21",
+        "filename": "go/src/infra/cmd/skylab/internal/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-16T19:39:24Z",
+      "side": 1,
+      "message": "Ack, I think it\u0027s easier to use an example so I\u0027ll add one.",
+      "parentUuid": "30068a09_0a98462f",
+      "revId": "616d01af08d2c02ed29b6a80461e37213f918f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
