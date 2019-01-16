@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74a962dc_f9855efc",
+        "filename": "go/src/infra/appengine/chromium_build_stats/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2019-01-16T02:08:59Z",
+      "side": 1,
+      "message": "(optional)\n\nIsn\u0027t it better to have a link to BigQuery page so that we can easily run a query?\nHowever, since this document is public, you might want to hide it.\nIt\u0027s up to you.",
+      "revId": "c77c2b5736a68073b0c2966d7612d4326b345e38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
