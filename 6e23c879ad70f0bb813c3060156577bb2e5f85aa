@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73e58bbf_15aeddfa",
+        "filename": "appengine/monorail/static/js/elements/mr-flipper.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-01-16T00:55:09Z",
+      "side": 1,
+      "message": "Nit: this looks like it should be indented one over \u003c\u003c",
+      "revId": "6e23c879ad70f0bb813c3060156577bb2e5f85aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "feae98bd_c935169e",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1268,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-01-16T00:55:09Z",
+      "side": 1,
+      "message": "It seems like this shares some logic with HandleRequest below - would it be easy to factor the shared parts out into a helper method?",
+      "range": {
+        "startLine": 1254,
+        "startChar": 0,
+        "endLine": 1268,
+        "endChar": 70
+      },
+      "revId": "6e23c879ad70f0bb813c3060156577bb2e5f85aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
