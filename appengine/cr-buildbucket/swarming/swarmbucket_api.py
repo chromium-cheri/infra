@@ -188,7 +188,7 @@ class SwarmbucketApi(remote.Service):
       identity = auth.get_current_identity()
       build = build_request.create_build(1, identity, utils.utcnow())
       task_def = swarming.prepare_task_def_async(
-          build, build_number=0, fake_build=True
+          build, fake_build=True
       ).get_result()
       task_def_json = json.dumps(task_def)
 
