@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1541173_4faafcbd",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-16T02:00:37Z",
+      "side": 1,
+      "message": "... git hash (up to the revision in the checkout)",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "d06fe54a39b6cb7c13b63a4adac36a7f8ed94180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5d43d35_e64f4117",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-16T02:00:37Z",
+      "side": 1,
+      "message": "It shouldn\u0027t be empty. As long as the file exists in a checkout, it should be at a revision of a repo (root or dependency repo).",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "d06fe54a39b6cb7c13b63a4adac36a7f8ed94180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaaa9f1d_b96c2908",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-16T02:00:37Z",
+      "side": 1,
+      "message": "lgtm % compiling it into the python code",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 35
+      },
+      "revId": "d06fe54a39b6cb7c13b63a4adac36a7f8ed94180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
