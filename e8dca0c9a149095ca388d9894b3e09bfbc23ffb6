@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "262b34c7_1b51f5fe",
+        "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T23:00:59Z",
+      "side": 1,
+      "message": "Now removed.",
+      "parentUuid": "945e1a56_62acac48",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 37
+      },
+      "revId": "e8dca0c9a149095ca388d9894b3e09bfbc23ffb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66c3dd4d_9d8bd645",
         "filename": "go/src/infra/tricium/functions/pylint/pylint_parser.go",
         "patchSetId": 4
