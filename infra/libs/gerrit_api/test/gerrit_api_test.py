@@ -11,7 +11,7 @@ import requests
 import tempfile
 import time
 import unittest
-import urllib3
+from requests.packages import urllib3
 
 from infra.libs import gerrit_api
 
