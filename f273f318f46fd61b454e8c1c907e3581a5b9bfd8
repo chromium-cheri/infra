@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "763a0f2c_089243b3",
+        "filename": "packages/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T18:57:09Z",
+      "side": 1,
+      "message": "I\u0027m curious about why this is - what goes wrong when a version number change is reverted?",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 63
+      },
+      "revId": "f273f318f46fd61b454e8c1c907e3581a5b9bfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36df150_b399ea55",
+        "filename": "packages/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T18:57:09Z",
+      "side": 1,
+      "message": "the hash",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "f273f318f46fd61b454e8c1c907e3581a5b9bfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f596104b_f01ce13d",
         "filename": "packages/README.md",
         "patchSetId": 1
@@ -41,6 +87,52 @@
         "startChar": 24,
         "endLine": 16,
         "endChar": 40
+      },
+      "revId": "f273f318f46fd61b454e8c1c907e3581a5b9bfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13041e25_f8f90ff0",
+        "filename": "packages/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T18:57:09Z",
+      "side": 1,
+      "message": "Like, except for the possibility of a hash collision, it will be different, right?",
+      "range": {
+        "startLine": 16,
+        "startChar": 24,
+        "endLine": 16,
+        "endChar": 40
+      },
+      "revId": "f273f318f46fd61b454e8c1c907e3581a5b9bfd8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f45e37c6_2b2a657a",
+        "filename": "packages/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T18:57:09Z",
+      "side": 1,
+      "message": "on the",
+      "range": {
+        "startLine": 22,
+        "startChar": 29,
+        "endLine": 22,
+        "endChar": 33
       },
       "revId": "f273f318f46fd61b454e8c1c907e3581a5b9bfd8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
