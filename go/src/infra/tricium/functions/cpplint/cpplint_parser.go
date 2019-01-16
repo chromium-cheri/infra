@@ -81,8 +81,13 @@ func main() {
 	scanner := bufio.NewScanner(stderrReader)
 	output := &tricium.Data_Results{}
 
-	done := make(chan bool)
-	go scanCpplintOutput(scanner, output, done)
+	// It's theoretically possible that the subprocess may take some time to
+	// complete. In order to process the output from cpplint concurrently with
+	// the command, we can process the output in a separate goroutine.
+	//done := make(chan bool)
+	//go func() {
+	//	done <- true
+	//}()
 
 	err = cmd.Start()
 	if err != nil {
@@ -90,7 +95,8 @@ func main() {
 		os.Exit(1)
 	}
 
-	<-done
+	scanCpplintOutput(scanner, output)
+	//<-done
 	cmd.Wait()
 
 	// Write Tricium RESULTS data.
@@ -119,8 +125,8 @@ func filterArg(filterFlag string) string {
 	return strings.Join(filters, ",")
 }
 
-//  Reads cpplint's output line by line and populates results.
-func scanCpplintOutput(scanner *bufio.Scanner, results *tricium.Data_Results, done chan bool) {
+// Reads the output of cpplint line by line and populates the results.
+func scanCpplintOutput(scanner *bufio.Scanner, results *tricium.Data_Results) {
 	// Read line by line, adding comments to the output.
 	for scanner.Scan() {
 		line := scanner.Text()
