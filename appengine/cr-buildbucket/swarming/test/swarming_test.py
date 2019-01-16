@@ -422,7 +422,7 @@ class SwarmingTest(BaseTest):
     task_def = swarming.prepare_task_def_async(build).get_result()
 
     self.assertEqual(
-        build.recipe.cipd_package,
+        build.proto.infra.recipe.cipd_package,
         'infra/recipe_bundles/chromium.googlesource.com/chromium/tools/build'
     )
     self.assertIn(
@@ -891,15 +891,20 @@ class SwarmingTest(BaseTest):
     )
     self.assertEqual(build.url, 'https://milo.example.com/b/1')
 
-    self.assertEqual(build.service_account, 'robot@example.com')
-
-    self.assertEqual(build.logdog_hostname, 'luci-logdog-dev.appspot.com')
-    self.assertEqual(build.logdog_project, 'chromium')
     self.assertEqual(
-        build.logdog_prefix, 'buildbucket/cr-buildbucket.appspot.com/1'
+        build.proto.infra.swarming.task_service_account, 'robot@example.com'
+    )
+
+    self.assertEqual(
+        build.proto.infra.logdog.hostname, 'luci-logdog-dev.appspot.com'
+    )
+    self.assertEqual(build.proto.infra.logdog.project, 'chromium')
+    self.assertEqual(
+        build.proto.infra.logdog.prefix,
+        'buildbucket/cr-buildbucket.appspot.com/1'
     )
     self.assertEqual(build.input_properties['predefined-property'], 'x')
-    self.assertEqual(build.recipe.name, 'recipe')
+    self.assertEqual(build.proto.infra.recipe.name, 'recipe')
 
     # Test delegation token params.
     self.assertEqual(
@@ -1361,7 +1366,7 @@ class SwarmingTest(BaseTest):
     )
     swarming.create_task_async(build).get_result()
 
-    self.assertFalse(build.canary)
+    self.assertFalse(build.proto.infra.buildbucket.canary)
     should_use_canary_template.assert_called_with(54)
 
   def test_create_task_async_override_cfg(self):
@@ -2476,6 +2481,7 @@ def mkBuild(**kwargs):
       canary_preference=model.CanaryPreference.PROD,
       parameters={},
       input_properties=struct_pb2.Struct(),
+      proto=build_pb2.Build(),
   )
   args.update(kwargs)
   return model.Build(**args)

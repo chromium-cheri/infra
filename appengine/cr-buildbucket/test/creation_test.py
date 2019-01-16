@@ -11,6 +11,7 @@ from google.appengine.ext import ndb
 from testing_utils import testing
 import mock
 
+from proto import build_pb2
 from proto import common_pb2
 from proto import rpc_pb2
 from proto.config import service_config_pb2
@@ -112,23 +113,31 @@ class CreationTest(testing.AppengineTestCase):
     return creation.add_async(br).get_result()
 
   def test_add(self):
-    build = self.add(
-        dict(builder=dict(
-            project='chromium',
-            bucket='try',
-            builder='linux',
-        ))
+    builder_id = build_pb2.BuilderID(
+        project='chromium',
+        bucket='try',
+        builder='linux',
     )
+    build = self.add(dict(builder=builder_id))
     self.assertIsNotNone(build.key)
     self.assertIsNotNone(build.key.id())
+
     build = build.key.get()
+    self.assertEqual(build.proto.builder, builder_id)
+    self.assertEqual(
+        build.proto.created_by,
+        auth.get_current_identity().to_bytes()
+    )
+
     self.assertEqual(build.bucket_id, 'chromium/try')
     self.assertEqual(build.parameters[model.BUILDER_PARAMETER], 'linux')
     self.assertEqual(build.created_by, auth.get_current_identity())
 
   def test_add_with_properties(self):
     props = {'foo': 'bar', 'qux': 1}
-    build = self.add(dict(properties=bbutil.dict_to_struct(props)))
+    prop_struct = bbutil.dict_to_struct(props)
+    build = self.add(dict(properties=prop_struct))
+    self.assertEqual(build.proto.input.properties, prop_struct)
     self.assertEqual(test_util.msg_to_dict(build.input_properties), props)
     self.assertEqual(build.parameters.get(model.PROPERTIES_PARAMETER), props)
 
@@ -154,7 +163,12 @@ class CreationTest(testing.AppengineTestCase):
     )
 
     build = self.add(dict(gitiles_commit=gitiles_commit))
+    self.assertEqual(build.proto.input.gitiles_commit, gitiles_commit)
     self.assertEqual(build.input_gitiles_commit, gitiles_commit)
+
+  def test_add_with_priority(self):
+    build = self.add(dict(priority=42))
+    self.assertEqual(build.proto.infra.swarming.priority, 42)
 
   def test_add_update_builders(self):
     recently = self.now - datetime.timedelta(minutes=1)

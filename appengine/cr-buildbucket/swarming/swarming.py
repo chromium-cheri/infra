@@ -464,7 +464,10 @@ def _create_task_def_async(
   if not task_template:
     raise TemplateNotFound('task template is not configured')
 
+  build.proto.infra.buildbucket.canary = build.canary
+
   build.swarming_hostname = swarming_cfg.hostname
+  build.proto.infra.swarming.hostname = swarming_cfg.hostname
   if not build.swarming_hostname:  # pragma: no cover
     raise Error('swarming hostname is not configured')
   h = hashlib.sha256('%s/%s' % (build.bucket_id, builder_cfg.name)).hexdigest()
@@ -531,7 +534,7 @@ def _setup_recipes(build, builder_cfg, build_number, params):
   Returns:
     extra_swarming_tags, extra_cipd_packages, extra_task_template_params
   """
-  build.recipe = build.recipe or build_pb2.BuildInfra.Recipe()
+  build.recipe = build.proto.infra.recipe
   build.recipe.cipd_package = builder_cfg.recipe.cipd_package
   build.recipe.name = builder_cfg.recipe.name
 
@@ -902,6 +905,7 @@ def _prepare_task_def_async(
     is_prod = yield _is_migrating_builder_prod_async(builder_cfg, build)
     if is_prod is not None:
       build.experimental = not is_prod
+  build.proto.input.experimental = build.experimental
 
   task_def = yield _create_task_def_async(
       bucket_cfg.swarming, builder_cfg, build, build_number, fake_build
@@ -950,6 +954,7 @@ def create_task_async(build, build_number=None):
   logging.info('Created a swarming task %s', task_id)
 
   build.swarming_task_id = task_id
+  build.proto.infra.swarming.task_id = task_id
 
   build.tags.extend([
       'swarming_hostname:%s' % build.swarming_hostname,
@@ -963,13 +968,17 @@ def create_task_async(build, build_number=None):
       build.logdog_hostname = host
       build.logdog_project = project
       build.logdog_prefix = prefix
+      build.proto.infra.logdog.hostname = host
+      build.proto.infra.logdog.project = project
+      build.proto.infra.logdog.prefix = prefix
     build.tags.append(buildtags.unparse(buildtags.SWARMING_TAG_KEY, t))
   task_slices = task_req.get('task_slices') or [{}]
   for d in task_slices[0].get('properties', {}).get('dimensions', []):
     dt = buildtags.unparse(d['key'], d['value'])
     build.tags.append(buildtags.unparse(buildtags.SWARMING_DIMENSION_KEY, dt))
 
-  build.service_account = task_req.get('service_account')
+  build.service_account = task_req.get('service_account', '')
+  build.proto.infra.swarming.task_service_account = build.service_account
 
   # Mark the build as leased.
   exp = sum(int(t['expiration_secs']) for t in task_def['task_slices'])
