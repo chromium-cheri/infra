@@ -46,6 +46,30 @@
       "revId": "d1cd7b42d265e6ac2ae941aa4e9b1b01aa7d5730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0933885e_8269df60",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-16T17:49:50Z",
+      "side": 1,
+      "message": "Ah, sorry, I missed the other change \"most recently\" below.\nI think we are good here.",
+      "parentUuid": "bce687c2_f378b8ec",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 17
+      },
+      "revId": "d1cd7b42d265e6ac2ae941aa4e9b1b01aa7d5730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
