@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8853aec8_accb5e98",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-16T17:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1541173_4faafcbd",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 29
+      },
+      "revId": "d06fe54a39b6cb7c13b63a4adac36a7f8ed94180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5d43d35_e64f4117",
         "filename": "appengine/findit/model/proto/code_coverage.proto",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1f8eb9f6_90d1388c",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-16T17:18:22Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "f5d43d35_e64f4117",
+      "range": {
+        "startLine": 110,
+        "startChar": 5,
+        "endLine": 110,
+        "endChar": 66
+      },
+      "revId": "d06fe54a39b6cb7c13b63a4adac36a7f8ed94180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aaaa9f1d_b96c2908",
         "filename": "appengine/findit/model/proto/code_coverage.proto",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "d06fe54a39b6cb7c13b63a4adac36a7f8ed94180",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22877422_99aad8df",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-16T17:18:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaaa9f1d_b96c2908",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 35
+      },
+      "revId": "d06fe54a39b6cb7c13b63a4adac36a7f8ed94180",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
