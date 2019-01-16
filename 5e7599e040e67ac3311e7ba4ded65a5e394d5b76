@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad9f3c4f_3e4bd8b7",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-16T21:31:36Z",
+      "side": 1,
+      "message": "not any more",
+      "range": {
+        "startLine": 363,
+        "startChar": 20,
+        "endLine": 363,
+        "endChar": 41
+      },
+      "revId": "5e7599e040e67ac3311e7ba4ded65a5e394d5b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085bdc5d_2d2976f9",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-16T21:31:36Z",
+      "side": 1,
+      "message": "nit: return early to reduce nesting\n\nif not to_schedule:\n  return",
+      "range": {
+        "startLine": 375,
+        "startChar": 2,
+        "endLine": 375,
+        "endChar": 17
+      },
+      "revId": "5e7599e040e67ac3311e7ba4ded65a5e394d5b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a4e08ec_d32e8a3b",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-16T21:31:36Z",
+      "side": 1,
+      "message": "I think it would be cleaner to have this check in \"for rr in batch\" loop, since it already examines request_type. Just another elif branch.",
+      "range": {
+        "startLine": 444,
+        "startChar": 6,
+        "endLine": 449,
+        "endChar": 14
+      },
+      "revId": "5e7599e040e67ac3311e7ba4ded65a5e394d5b76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
