@@ -2476,6 +2476,7 @@ def mkBuild(**kwargs):
       canary_preference=model.CanaryPreference.PROD,
       parameters={},
       input_properties=struct_pb2.Struct(),
+      proto=build_pb2.Build(),
   )
   args.update(kwargs)
   return model.Build(**args)
