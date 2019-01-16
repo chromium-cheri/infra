@@ -284,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "c65bc3f4_4eec1231",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-16T17:11:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "36008b1b_5d903d76",
+      "range": {
+        "startLine": 154,
+        "startChar": 1,
+        "endLine": 154,
+        "endChar": 18
+      },
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1af5614_bfba780c",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 10
@@ -407,6 +431,24 @@
       "side": 1,
       "message": "I believe this is an implementation detail of provisioning, I don\u0027t think  most users need to know. We don\u0027t expose it today afaik.",
       "parentUuid": "78b59b28_03f4a0d0",
+      "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "226e5e7c_650f3592",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-16T17:11:10Z",
+      "side": 1,
+      "message": "Ah, this is only the task slice expiration. I misunderstood this as being the overall task expiration.\nWe do want to expose that, right?\n\nThere are two timeouts involved with a task: \n- task_expiration: how long to wait for a bot.\n- execution_timeout: how long to let the task run once it beings.\n\nThere is no way to say \"if the task hasn\u0027t finished by X seconds abort it, irrespective of when it started\".\n\nI am not sure what we want to expose to the user. My take was that we definitely want to expose execution_timeout. Not so sure about task_expiration.\n\nThis comment shouldn\u0027t block this CL. Can do follow up CLs to add CLI arguments.",
+      "parentUuid": "02fd742f_d8d7a502",
       "revId": "7458bfa35ec25269d8ae72babb5f2ce3c7c52974",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
