@@ -32,9 +32,9 @@
      [if-any read_only][else]
        [if-any offer_membership_editing]
         <input type="button" value="Add members" style="font-size:80%"
-               id="add_members_button">
+               id="add_members_button" class="primary">
         <input type="submit" value="Remove members" style="font-size:80%"
-               id="removebtn" name="removebtn" disabled="disabled">
+               id="removebtn" class="secondary" name="removebtn" disabled="disabled">
         [# TOOD(jrobbins): extra confirmation when removing yourself as owner.]
         [if-any is_hotlist]
           <a id="transfer-ownership" class="buttonify" style="font-size:80%">Transfer ownership</a>
