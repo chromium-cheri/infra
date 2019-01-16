@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7715b4b8_722dfd7c",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-16T22:20:51Z",
+      "side": 1,
+      "message": "This was just for debugging. Moved back.",
+      "parentUuid": "b7037928_06e51835",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 1
+      },
+      "revId": "5fe4f5446798915d13d2872ce669b14b34bfbafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "445eb300_a8a2eb1b",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/metrics_schema.json",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "07acf4cf_3f4b525b",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/metrics_schema.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-16T22:20:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "445eb300_a8a2eb1b",
+      "revId": "5fe4f5446798915d13d2872ce669b14b34bfbafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "232a3934_f5008759",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/metrics_schema.proto",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2019-01-15T00:14:01Z",
       "side": 1,
       "message": "Should we add comments to explain the deprecation of depot_tools_age in favor of the _s naming? Also while I\u0027m all for clear naming... having two fields in the proto is it\u0027s own source of confusion. Do you think it\u0027s worth renaming here? Can we rename it in the BigQuery tables without renaming it in the proto?",
+      "revId": "5fe4f5446798915d13d2872ce669b14b34bfbafe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08124de1_b2913444",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/metrics_schema.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-16T22:20:51Z",
+      "side": 1,
+      "message": "I renamed it in the proto, so that only the _s names are specified.\nWDYT?",
+      "parentUuid": "232a3934_f5008759",
       "revId": "5fe4f5446798915d13d2872ce669b14b34bfbafe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
