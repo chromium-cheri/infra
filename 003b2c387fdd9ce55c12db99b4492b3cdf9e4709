@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e976c9fa_b605924f",
+        "filename": "infra/libs/gerrit_api/gerrit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T22:32:53Z",
+      "side": 1,
+      "message": "I think it would make sense to group this with the block above, next to `import requests`.",
+      "parentUuid": "224ad307_1af8813e",
+      "revId": "003b2c387fdd9ce55c12db99b4492b3cdf9e4709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "185538bf_9d5652ff",
+        "filename": "infra/libs/gerrit_api/gerrit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T22:32:53Z",
+      "side": 1,
+      "message": "packages? This is probably an error.",
+      "range": {
+        "startLine": 93,
+        "startChar": 30,
+        "endLine": 93,
+        "endChar": 37
+      },
+      "revId": "003b2c387fdd9ce55c12db99b4492b3cdf9e4709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5602fe_3ec3b84c",
+        "filename": "infra/libs/gerrit_api/gerrit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T22:32:53Z",
+      "side": 1,
+      "message": "Nit: The requests package",
+      "range": {
+        "startLine": 96,
+        "startChar": 8,
+        "endLine": 96,
+        "endChar": 26
+      },
+      "revId": "003b2c387fdd9ce55c12db99b4492b3cdf9e4709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415209ec_8e1c9af9",
+        "filename": "infra/libs/gerrit_api/gerrit_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T22:32:53Z",
+      "side": 1,
+      "message": "Nit: than a",
+      "range": {
+        "startLine": 99,
+        "startChar": 23,
+        "endLine": 99,
+        "endChar": 28
+      },
+      "revId": "003b2c387fdd9ce55c12db99b4492b3cdf9e4709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
