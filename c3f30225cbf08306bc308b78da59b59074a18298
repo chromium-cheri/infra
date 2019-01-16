@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12af9dbf_45818bd7",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-16T00:22:09Z",
+      "side": 1,
+      "message": "because rpc_impl_async requires an async decoratee",
+      "parentUuid": "db67e86f_28523577",
+      "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9faefacc_048c12df",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3c46c76_aa0cf24e",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-16T00:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9faefacc_048c12df",
+      "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "da5c7a55_5b57c674",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-16T00:22:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db96c59c_d7fc504d",
+      "range": {
+        "startLine": 339,
+        "startChar": 14,
+        "endLine": 339,
+        "endChar": 30
+      },
+      "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b02302cc_ce7a5b3f",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 4
@@ -79,6 +139,30 @@
       "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14dc9d13_23076eb7",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 347,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-16T00:22:09Z",
+      "side": 1,
+      "message": "Done, somewhat differently, but without indexes\n\ni think direct assignments to .error.* is not too bad",
+      "parentUuid": "b02302cc_ce7a5b3f",
+      "range": {
+        "startLine": 347,
+        "startChar": 6,
+        "endLine": 347,
+        "endChar": 7
+      },
+      "revId": "c3f30225cbf08306bc308b78da59b59074a18298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
