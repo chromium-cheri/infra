@@ -10,7 +10,10 @@ import re
 import urlparse
 import zlib
 
+import cloudstorage as gcs
+
 from google.appengine.ext import ndb
+from google.appengine.api import taskqueue
 from google.protobuf.field_mask_pb2 import FieldMask
 from google.protobuf import json_format
 
@@ -45,6 +48,9 @@ _ALLOWED_GITILES_HOST = set([
 
 # The regex to extract the build id from the url path.
 _BUILD_ID_REGEX = re.compile(r'.*/build/(\d+)$')
+
+# todo
+_SOURCE_FILE_GS_BUCKET = 'source-files-for-coverage'
 
 
 def _GetValidatedData(gs_url):
@@ -176,6 +182,90 @@ def _RetrieveManifest(repo_url, revision, os_platform):
   return manifest
 
 
+def _ComposeSourceFileGsPath(host, project, file_path, revision):
+  assert file_path.startswith('//'), 'All file path should start with "//".'
+  relative_file_path = file_path[2:]
+  gs_path = '/%s/%s/%s/%s/%s' % (_SOURCE_FILE_GS_BUCKET, host, project,
+                                 relative_file_path, revision)
+  return gs_path
+
+def _IsFileAvailableInGCS(gs_path):
+  try:
+    _ = gcs.stat(gs_path)
+    return True
+  except gcs_errors.NotFoundError as e:
+    return False
+
+def _GetFileContentFromGCS(gs_path):
+  """todo, return None if file not exists."""
+  try:
+    with gcs.open(gs_path) as f:
+      return f.read()
+  except gcs_errors.NotFoundError as e:
+    return None
+
+
+def _GetFileContentFromGit(report, file_path):
+  """Returns the content of the given file for the given report."""
+  assert file_path.startswith('//'), 'All file path should start with "//".'
+
+  dependency = None
+  for dep in report.manifest:
+    if file_path.startswith(dep.path):
+      dependency = dep
+      break
+
+  if not dependency or dependency.server_host not in _ALLOWED_GITILES_HOST:
+    return None
+
+  # Calculate the relative path to the root of the dependency repository itself.
+  path = file_path[len(dependency.path):]
+  repo = CachedGitilesRepository(FinditHttpClient(), dependency.project_url)
+  return repo.GetSource(path, dependency.revision)
+
+
+class FetchSourceFile(BaseHandler):  # pragma: no cover.
+  PERMISSION_LEVEL = Permission.ANYONE
+
+  # change to appself
+
+  def HandleGet(self):
+
+    read_path = '/test-bucket-liaoyuke/file.txt'
+    write_path = '/test-bucket-liaoyuke/new_folder/write_file.txt'
+
+    with gcs.open(read_path) as f_read:
+      self.response.write(f_read.read())
+
+    with gcs.open(write_path) as f_write:
+      f_write.write('interesting')
+
+    return
+    host = self.request.get('host')
+    project = self.request.get('project')
+    revision = self.request.get('revision')
+    path = self.request.get('path')
+
+    assert host, 'host is required'
+    assert project, 'project is required'
+    assert revision, 'revision is required'
+    assert path, 'path is required'
+
+    key = ndb.Key(PostsubmitReport, '%s$%s$%s' % (host, project, revision))
+    report = key.get()
+    assert report, 'report does not exist'
+
+    file_content = _GetFileContentFromGit(report, path)
+    write_retry_params = gcs.RetryParams(backoff_factor=2)
+    gs_path = _ComposeSourceFileGsPath(host, project, path, revision)
+    with gcs.open(
+        gs_path,
+        'w',
+        content_type='text/plain',
+        retry_params=write_retry_params) as gcs_file:
+      gcs_file.write(file_content)
+
+
 class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
   PERMISSION_LEVEL = Permission.APP_SELF
 
@@ -193,7 +283,7 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
     code_revision_index = '%s-%s' % (commit.project, commit.id)
 
     # Save the file-level, directory-level and line-level coverage data.
-    for data_type in ('dirs', 'components', 'files', 'file_shards'):
+    for data_type in ('files', 'file_shards'):
       sub_data = data.get(data_type)
       if not sub_data:
         continue
@@ -240,6 +330,12 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
                 'summaries': group_data['summaries'],
             })
 
+          if actual_data_type == 'files':
+            last_updated_revision = 'ee8488b9b0020e5d192b9fdd5529c15e1b005d4e'
+            self._FetchAndStoreFileIfNecessary(commit.host, commit.project,
+                                               last_updated_revision,
+                                               group_data['path'])
+
           coverage_data = CoverageData.Create(commit.host, code_revision_index,
                                               actual_data_type,
                                               group_data['path'], group_data)
@@ -271,6 +367,25 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
         summary_metrics=data.get('summaries'),
         build_id=build_id).put()
 
+  def _FetchAndStoreFileIfNecessary(self, host, project, last_updated_revision,
+                                    file_path):
+    assert file_path.startswith('//'), 'All file path should start with "//"'
+    gs_path = _ComposeSourceFileGsPath(host, project, file_path,
+                                       last_updated_revision)
+    if _IsFileAvailableInGCS(gs_path):
+      return
+
+    # Fetch the source files from gitile and save it in gcs so that coverage
+    # file view can be quickly rendered.
+    url = (
+        '/coverage/task/fetch-source-file?host=%s&project=%s&revision=%s&path=%s'
+    ) % (host, project, last_updated_revision, file_path)
+    taskqueue.add(
+        method='GET',
+        url=url,
+        target='code-coverage-backend',
+        queue_name='code-coverage-fetch-source-file')
+
   def _ProcessCLPatchData(self, patch, data, build_id):
     # For a CL/patch, we save the entire data in one entity.
     CoverageData.Create(patch.host, '%s-%s' % (patch.change, patch.patchset),
@@ -285,7 +400,7 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
         patchset=patch.patchset,
         build_id=build_id).put()
 
-  def _processCodeCoverageData(self, build_id):
+  def processCodeCoverageData(self, build_id):
     build = GetV2Build(
         build_id,
         fields=FieldMask(paths=['id', 'output.properties', 'input', 'builder']))
@@ -304,8 +419,13 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
 
     # Convert the Struct to standard dict, to use .get, .iteritems etc.
     properties = dict(build.output.properties.items())
-    gs_bucket = properties.get('coverage_gs_bucket')
-    gs_path = properties.get('coverage_metadata_gs_path')
+    #gs_bucket = properties.get('coverage_gs_bucket')
+    #gs_path = properties.get('coverage_metadata_gs_path')
+
+    gs_bucket = 'code-coverage-data'
+    gs_path = ('postsubmit/chromium.googlesource.com/chromium/src/%s/'
+               'coverage/linux-code-coverage/%s/metadata') % (
+                   build.input.gitiles_commit.id, build_id)
 
     # Ensure that the coverage data is ready.
     if not gs_bucket or not gs_path:
@@ -351,25 +471,6 @@ def _IsServePresubmitCoverageDataEnabled():
   # Unless the flag is explicitly set, assuming disabled by default.
   return waterfall_config.GetCodeCoverageSettings().get(
       'serve_presubmit_coverage_data', False)
-
-
-def _GetFileContent(report, file_path):
-  """Returns the content of the given file for the given report."""
-  assert file_path.startswith('//'), 'All file path should start with "//".'
-
-  dependency = None
-  for dep in report.manifest:
-    if file_path.startswith(dep.path):
-      dependency = dep
-      break
-
-  if not dependency or dependency.server_host not in _ALLOWED_GITILES_HOST:
-    return None
-
-  # Calculate the relative path to the root of the dependency repository itself.
-  path = file_path[len(dependency.path):]
-  repo = CachedGitilesRepository(FinditHttpClient(), dependency.project_url)
-  return repo.GetSource(path, dependency.revision)
 
 
 def _GetPathRootAndSeparatorFromDataType(data_type):
@@ -554,7 +655,12 @@ class ServeCodeCoverageData(BaseHandler):
         if data_type == 'files':
           line_to_data = collections.defaultdict(dict)
 
-          file_content = _GetFileContent(report, path)
+          last_updated_revision = metadata['last_updated_revision']
+          gs_path = _ComposeSourceFileGsPath(host, project, path, last_updated_revision)
+          file_content = _GetFileContentFromGCS(gs_path)
+          if not file_content:
+            # Fetching files from Git/Gitiles is slow, only use it as a backup.
+            file_content = _GetFileContentFromGit(report, path)
 
           if not file_content:
             line_to_data[1]['line'] = '!!!!No source code available!!!!'
