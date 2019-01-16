@@ -22,6 +22,30 @@
       "revId": "d1cd7b42d265e6ac2ae941aa4e9b1b01aa7d5730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce687c2_f378b8ec",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-16T17:44:36Z",
+      "side": 1,
+      "message": "np, will send a follow-up CL.",
+      "parentUuid": "a0b5f442_c469d6b3",
+      "range": {
+        "startLine": 108,
+        "startChar": 9,
+        "endLine": 108,
+        "endChar": 17
+      },
+      "revId": "d1cd7b42d265e6ac2ae941aa4e9b1b01aa7d5730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
