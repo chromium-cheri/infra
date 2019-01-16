@@ -11,12 +11,13 @@ import logging
 import random
 
 from google.appengine.ext import ndb
-from google.protobuf import struct_pb2
 
 from components import auth
 from components import net
 from components import utils
 
+from proto import build_pb2
+from proto import common_pb2
 from proto.config import project_config_pb2
 import bbutil
 import buildtags
@@ -27,7 +28,6 @@ import model
 import search
 import sequence
 import swarming
-import user
 
 _BuildRequestBase = collections.namedtuple(
     '_BuildRequestBase', [
@@ -100,16 +100,50 @@ class BuildRequest(_BuildRequestBase):
     bid = self.schedule_build_request.builder
     return config.format_bucket_id(bid.project, bid.bucket)
 
+  def create_build_proto(self, created_by, now):
+    """Converts the request to a build_pb2.Build.
+
+    Assumes self is valid.
+    """
+    sbr = self.schedule_build_request
+
+    build_proto = build_pb2.Build(
+        builder=sbr.builder,
+        tags=sbr.tags,
+        status=common_pb2.SCHEDULED,
+        created_by=created_by.to_bytes(),
+        input=dict(
+            properties=sbr.properties,
+            gerrit_changes=sbr.gerrit_changes,
+        )
+    )
+    build_proto.create_time.FromDatetime(now)
+
+    if sbr.HasField('gitiles_commit'):
+      build_proto.input.gitiles_commit.CopyFrom(sbr.gitiles_commit)
+
+    if sbr.priority:
+      build_proto.infra.swarming.priority = sbr.priority
+
+    return build_proto
+
   def create_build(self, build_id, created_by, now):
     """Converts the request to a build.
 
     Assumes self is valid.
     """
     sbr = self.schedule_build_request
-    tags = sorted(set(buildtags.unparse(t.key, t.value) for t in sbr.tags))
 
+    build_proto = self.create_build_proto(created_by, now)
+    tags = sorted(
+        set(buildtags.unparse(t.key, t.value) for t in build_proto.tags)
+    )
+
+    # TODO(crbug.com/917851): remove property assignments that are reduntant
+    # with build.proto.
     build = model.Build(
         id=build_id,
+        proto=build_proto,
         bucket_id=self.bucket_id,
         initial_tags=tags,
         tags=tags,
@@ -123,12 +157,10 @@ class BuildRequest(_BuildRequestBase):
         canary_preference=model.TRINARY_TO_CANARY_PREFERENCE[sbr.canary],
         experimental=bbutil.TRINARY_TO_BOOLISH[sbr.experimental],
     )
+
     if sbr.builder.builder:  # pragma: no branch
-      # TODO(nodir): move to model.Build.proto.builder.builder
       build.parameters[model.BUILDER_PARAMETER] = sbr.builder.builder
 
-    # TODO(nodir): move to
-    # model.Build.proto.infra.buildbucket.requested_properties
     build.parameters[model.PROPERTIES_PARAMETER] = bbutil.struct_to_dict(
         sbr.properties
     )
@@ -313,6 +345,7 @@ def add_many_async(build_request_list):
     for indexes, seq_name, fut in build_number_futs:
       build_number = yield fut
       for i in sorted(indexes):
+        new_builds[i].proto.number = build_number
         build_numbers[i] = (seq_name, build_number)
         build_number += 1
 
@@ -320,7 +353,7 @@ def add_many_async(build_request_list):
     for i, b in new_builds.iteritems():
       cfg = bucket_cfgs[b.bucket_id]
       if cfg and config.is_swarming_config(cfg):  # pragma: no branch
-        create_futs[i] = swarming.create_task_async(b, build_numbers[i][1])
+        create_futs[i] = swarming.create_task_async(b)
 
     for i, fut in create_futs.iteritems():
       success = False
