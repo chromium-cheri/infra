@@ -16,6 +16,24 @@
       "revId": "4f51264ed3c513b1189bd46ab3bb081d99141559",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8301d5a3_4088fb78",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-16T18:38:34Z",
+      "side": 1,
+      "message": "That would be better and make the tests clearer, definitely.\n\nAlthough, I was looking at this again, and as far as I understand, the reason why we use a separate goroutine here in the first place was because we want to process the output line by line while the subcommand is running.\n\nHowever, I think that without using a separate goroutine, we can call `cmd.Start`, then process lines from stdout with scanner until EOF, then call `cmd.Wait`, and this actually be the same -- lines will still be processed while the command is processed, I think.\n\nIs that right?\n\nI changed the latest copy of this CL to remove use of goroutines altogether.",
+      "parentUuid": "5251cef2_0a984030",
+      "revId": "4f51264ed3c513b1189bd46ab3bb081d99141559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
