@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea5f73e5_61e2f8d7",
+        "filename": "go/src/infra/cmd/skylab/internal/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-16T16:54:28Z",
+      "side": 1,
+      "message": "really? You need the value for the key \"\"?",
+      "range": {
+        "startLine": 46,
+        "startChar": 13,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "616d01af08d2c02ed29b6a80461e37213f918f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fcd5a42b_bea0c0e9",
+        "filename": "go/src/infra/cmd/skylab/internal/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-16T16:54:28Z",
+      "side": 1,
+      "message": "nit: Not sure this comment about what to do with this interface is useful. You can do these things with all interfaces, depending on how the concrete type is instantiated.",
+      "range": {
+        "startLine": 53,
+        "startChar": 46,
+        "endLine": 55,
+        "endChar": 10
+      },
+      "revId": "616d01af08d2c02ed29b6a80461e37213f918f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30068a09_0a98462f",
+        "filename": "go/src/infra/cmd/skylab/internal/cipd/cipd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-16T16:54:28Z",
+      "side": 1,
+      "message": "Consider: might be useful to describe the result format, since anyone who wants to implement a mock / fake needs to know that.",
+      "revId": "616d01af08d2c02ed29b6a80461e37213f918f71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
