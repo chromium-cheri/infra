@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5251cef2_0a984030",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-01-16T15:41:25Z",
+      "side": 1,
+      "message": "A better way to do this is:\n\n  done :\u003d make(chan struct{})\n  go func() {\n    scanCpplintOutput(scanner, output)\n    done\u003c-struct{}\n  }()\n\nthen scanCpplintOutput() doesn\u0027t have to know it\u0027s used in an asynchronous context, and it\u0027s easier to understand and the test cases do not look funky.",
+      "revId": "4f51264ed3c513b1189bd46ab3bb081d99141559",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
