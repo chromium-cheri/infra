@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eba2e081_1dbedce7",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-17T02:09:14Z",
+      "side": 1,
+      "message": "done. I tried to minimize the diff, but if you don\u0027t mind a larger refactoring, here you go.\n\nthis is covered by tests: it does not have `pragma: no cover`",
+      "parentUuid": "09c0388d_e2b1d3e9",
+      "range": {
+        "startLine": 348,
+        "startChar": 7,
+        "endLine": 348,
+        "endChar": 49
+      },
+      "revId": "e28811df007abbf0d51573141ad0d37742d044a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "178e4626_89522e42",
         "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "9e467929_ca3b1e14",
+        "filename": "appengine/cr-buildbucket/swarming/swarmbucket_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-17T02:09:14Z",
+      "side": 1,
+      "message": "yeah. it is not important. this is used only for led tasks",
+      "parentUuid": "178e4626_89522e42",
+      "range": {
+        "startLine": 190,
+        "startChar": 27,
+        "endLine": 190,
+        "endChar": 28
+      },
+      "revId": "e28811df007abbf0d51573141ad0d37742d044a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bfca6a1_0d523f4b",
         "filename": "appengine/cr-buildbucket/swarming/swarming.py",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-17T01:01:59Z",
       "side": 1,
       "message": "These sudden dives into build.proto at semi-random places frighten and confuse me. I hope it will become cleaner once redundant properties are removed from Build entity.",
+      "range": {
+        "startLine": 463,
+        "startChar": 2,
+        "endLine": 463,
+        "endChar": 53
+      },
+      "revId": "e28811df007abbf0d51573141ad0d37742d044a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8426c278_388fa502",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-17T02:09:14Z",
+      "side": 1,
+      "message": "these locations are quite deterministic actually. This is the first time in code where build.canary is fixed. It won\u0027t be changed below. Same applies to all other assignments.\n\nyes, after this refactoring is completed, build.canary will be deleted and changes will be done to proto itself.\n\nit is unrealistic to fit all needed changes in one CL",
+      "parentUuid": "1bfca6a1_0d523f4b",
       "range": {
         "startLine": 463,
         "startChar": 2,
