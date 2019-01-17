@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c993de1f_e5e60f7d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51745582_bb0e54af",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "923f4c8b_387d15b6",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
         "patchSetId": 11
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-17T01:09:03Z",
       "side": 1,
       "message": "(Consider https://godoc.org/sync#Pool or a buffered channel free list to avoid allocs and GC cycles.)\n\nI\u0027d like to see tests for the methods since I find that it\u0027s easy to overlook small details when implementing \"common sense\" DSAs.\n\nI think \"prioritized\" can be dropped.  It makes the name very long and there\u0027s nothing inherent in this data structure that requires the linked list to be sorted or prioritized.\n\n(There\u0027s already a linked list in the stdlib https://golang.org/pkg/container/list/, you could wrap it with more type friendly methods.)",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f18058_f8b7f08e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "renamed\n\nI considered reusing container/list, but I liked the type safety here. Wrapping container/list in a typesafe version would be almost as much code.\n\nThis LL is tested indirectly by other tests (which uncovered bugs in it). If you still prefer after this round of review I can add unit tests specifically for it.",
+      "parentUuid": "923f4c8b_387d15b6",
       "range": {
         "startLine": 27,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bf176a2a_f71259f5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f66a7be5_5631e733",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14eb0629_b2d1a44f",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
         "patchSetId": 11
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "20cee5d7_36798708",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14eb0629_b2d1a44f",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0de28f9_0a67b5db",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
         "patchSetId": 11
@@ -105,6 +201,30 @@
       "writtenOn": "2019-01-17T01:09:03Z",
       "side": 1,
       "message": "These vars don\u0027t seem useful.  You don\u0027t even use them consistently (you have a n.next below)",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e962ac_c13e6af1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "I find them helpful, otherwise I\u0027m forced to write things like n.next.prev \u003d n.prev which I think is harder to read. If you insist I can drop these.\n\nFixed the reference below.",
+      "parentUuid": "c0de28f9_0a67b5db",
       "range": {
         "startLine": 41,
         "startChar": 1,
@@ -157,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "f477c152_d5f9a791",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d84e9fdb_0169ba09",
+      "range": {
+        "startLine": 98,
+        "startChar": 39,
+        "endLine": 98,
+        "endChar": 62
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "720313bc_9643bfac",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
         "patchSetId": 11
@@ -180,6 +324,30 @@
     },
     {
       "key": {
+        "uuid": "5598ff08_b290e746",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "720313bc_9643bfac",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "890c0496_2dad0e5f",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
         "patchSetId": 11
@@ -191,6 +359,30 @@
       "writtenOn": "2019-01-17T01:09:03Z",
       "side": 1,
       "message": "Note: This is a fairly expensive sort, it\u0027s doing multiple pointer dereferences for each comparison, for n log n comparisons on average.",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77badbe2_7ccd2adf",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Yep. Fewer dereferences now that it\u0027s a list of requests directly. It\u0027s going to be a potentially long list too. \n\nIn the present algorithm it is unavoidable though.",
+      "parentUuid": "890c0496_2dad0e5f",
       "range": {
         "startLine": 125,
         "startChar": 10,
@@ -249,6 +441,30 @@
     },
     {
       "key": {
+        "uuid": "034041ad_74b54e05",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb07d4c3_63a54d6e",
+      "range": {
+        "startLine": 302,
+        "startChar": 3,
+        "endLine": 303,
+        "endChar": 67
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c8265f2_ac711767",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -289,6 +505,30 @@
     },
     {
       "key": {
+        "uuid": "bd94e219_8eb49bd0",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68e13f5a_a6a644ad",
+      "range": {
+        "startLine": 308,
+        "startChar": 43,
+        "endLine": 308,
+        "endChar": 59
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4e27c95b_efbdf3ca",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -303,6 +543,24 @@
       "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f17efa_d66a46d1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e27c95b_efbdf3ca",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -330,6 +588,30 @@
     },
     {
       "key": {
+        "uuid": "d3ac818c_c0f7d29f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "856d8b0f_57cc1cc1",
+      "range": {
+        "startLine": 315,
+        "startChar": 17,
+        "endLine": 315,
+        "endChar": 25
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7ac758c5_e821a7dc",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -341,6 +623,30 @@
       "writtenOn": "2019-01-17T01:09:03Z",
       "side": 1,
       "message": "I don\u0027t think m is descriptive enough here.  Potentially you can just make this an anonymous field.  The only reason matchLevel is needed is for matcher func right?  Otherwise logically all of the matchLevel fields would just be directly underneath matchListItem.",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 2
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6d78abd_cf909e20",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "renamed\n\nthe reason this is needed is for sorting; can you clarify what you mean by making it an anonymous field?",
+      "parentUuid": "7ac758c5_e821a7dc",
       "range": {
         "startLine": 318,
         "startChar": 1,
@@ -376,6 +682,30 @@
     },
     {
       "key": {
+        "uuid": "f27cd38a_0ed95c83",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0be41f_4c36ec12",
+      "range": {
+        "startLine": 321,
+        "startChar": 1,
+        "endLine": 321,
+        "endChar": 2
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3af5ed38_91da46d6",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -396,6 +726,30 @@
       "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0c08b3_25d683b5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3af5ed38_91da46d6",
+      "range": {
+        "startLine": 329,
+        "startChar": 2,
+        "endLine": 329,
+        "endChar": 7
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -423,6 +777,30 @@
     },
     {
       "key": {
+        "uuid": "b2cea38f_f457f3ed",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43279e37_c12880a3",
+      "range": {
+        "startLine": 335,
+        "startChar": 9,
+        "endLine": 335,
+        "endChar": 16
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7354837d_270a3c86",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -443,6 +821,30 @@
       "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb1edfa_304bf37e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "renamed to jobsUntilThrottled",
+      "parentUuid": "7354837d_270a3c86",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 24
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -469,6 +871,30 @@
     },
     {
       "key": {
+        "uuid": "751e75c2_cb3a37c7",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da7fd844_b342ce3b",
+      "range": {
+        "startLine": 379,
+        "startChar": 23,
+        "endLine": 379,
+        "endChar": 106
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36e37bc6_180ddbe3",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -492,6 +918,30 @@
     },
     {
       "key": {
+        "uuid": "99bbe6b1_11bc147b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36e37bc6_180ddbe3",
+      "range": {
+        "startLine": 382,
+        "startChar": 3,
+        "endLine": 382,
+        "endChar": 10
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee3c0f48_9b211bdc",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -509,6 +959,24 @@
     },
     {
       "key": {
+        "uuid": "f87db050_a7dcda98",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee3c0f48_9b211bdc",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bf6646d_d1387991",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -520,6 +988,30 @@
       "writtenOn": "2019-01-17T01:09:03Z",
       "side": 1,
       "message": "Why is this a pointer?  If there\u0027s no particular reason, you\u0027re incurring a huge alloc/dealloc cost.\n\nhttps://segment.com/blog/allocation-efficiency-in-high-performance-go-services/\n\nIt has been our experience that developers become proficient and productive in Go without understanding the performance characteristics of values versus pointers. A common hypothesis derived from intuition goes something like this: “copying values is expensive, so instead I’ll use a pointer.” However, in many cases copying a value is much less expensive than the overhead of using a pointer.",
+      "range": {
+        "startLine": 415,
+        "startChar": 89,
+        "endLine": 415,
+        "endChar": 90
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "463e2285_a30974eb",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Can I punt?\n\nYou might be right, but if I change this now then it complicates the code below because I can no longer use type *matchListItem for var selected; I need to rely on the 0-value of matchListItem being equivalent to no match. Maybe that\u0027s ok, need to think about it a bit.\n\n\t\tvar selected *matchListItem\n\t\t// select first non-throttled match\n\t\tfor _, m :\u003d range matches {\n\t\t\tif m.match.canMatch {\n\t\t\t\t// Enforce fanout (except for Freebucket).\n\t\t\t\tif priority \u003d\u003d FreeBucket || pass.jobsUntilThrottled[m.request.accountID] \u003e 0 {\n\t\t\t\t\tselected \u003d m\n\t\t\t\t\tbreak\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\n\t\tif selected !\u003d nil {\n\t\t\tm :\u003d \u0026Assignment{\n\t\t\t\tType:      AssignmentIdleWorker,\n\t\t\t\tWorkerID:  wid,\n\t\t\t\tRequestID: selected.request.ID,\n\t\t\t\tPriority:  priority,\n\t\t\t\tTime:      s.lastUpdateTime,\n\t\t\t}\n\t\t\tpass.assignRequestToWorker(wid, selected.node, priority)\n\t\t\ts.applyAssignment(m)\n\t\t\toutput \u003d append(output, m)\n\t\t}",
+      "parentUuid": "6bf6646d_d1387991",
       "range": {
         "startLine": 415,
         "startChar": 89,
@@ -549,6 +1041,24 @@
     },
     {
       "key": {
+        "uuid": "d1f2fdf7_cfce0d2d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c838a9a2_40e14421",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e9d3898_d879797c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -572,6 +1082,30 @@
     },
     {
       "key": {
+        "uuid": "9ba0e481_7e7202e2",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "I do now that I addressed above comment. Nesting two variables into the for loop line seems worse than this.",
+      "parentUuid": "3e9d3898_d879797c",
+      "range": {
+        "startLine": 420,
+        "startChar": 12,
+        "endLine": 420,
+        "endChar": 18
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9db34801_16636a5a",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -592,6 +1126,30 @@
       "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd20ca99_fd3fdf53",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Can\u0027t do. The current quality heuristic is \"number of labels consumed\". A request with no base labels would have a quality of 0 to all workers but still be matchable to them.",
+      "parentUuid": "9db34801_16636a5a",
+      "range": {
+        "startLine": 425,
+        "startChar": 19,
+        "endLine": 425,
+        "endChar": 27
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -678,6 +1236,30 @@
       "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fa5ce42_b03c2e54",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T02:13:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "703d971e_f9d2bded",
+      "range": {
+        "startLine": 572,
+        "startChar": 22,
+        "endLine": 572,
+        "endChar": 34
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
