@@ -52,6 +52,24 @@
       "revId": "cb62a9fd5a667164221288eac6603d2cc2791ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4b835b9_6fb43fce",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-17T22:45:50Z",
+      "side": 1,
+      "message": "Yep, I meant \"now\" as in \"a little later\" :-P",
+      "parentUuid": "7784721b_5f66f69a",
+      "revId": "cb62a9fd5a667164221288eac6603d2cc2791ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
