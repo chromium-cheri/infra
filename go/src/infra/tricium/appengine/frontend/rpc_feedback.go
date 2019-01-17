@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/golang/protobuf/ptypes/timestamp"
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
@@ -45,25 +46,18 @@ func (r *TriciumServer) Feedback(c context.Context, req *tricium.FeedbackRequest
 
 // parseTimeRange returns the parsed time range and checks for validity.
 //
-// Start and end time can be empty, in which case the intent is to have
+// Start and end time can be nil, in which case the intent is to have
 // an open-ended range. No start or end is meant to mean "all time".
 //
 // The returned error should be tagged for gRPC by the caller.
-func parseTimeRange(c context.Context, start, end string) (time.Time, time.Time, error) {
+func parseTimeRange(c context.Context, start, end *timestamp.Timestamp) (time.Time, time.Time, error) {
 	stime := time.Unix(0, 0).UTC() // Beginning of Unix time.
 	etime := clock.Now(c).UTC()
-	var err error
-	if start != "" {
-		stime, err = time.Parse(time.RFC3339, start)
-		if err != nil {
-			return stime, etime, errors.Annotate(err, "invalid start_time").Err()
-		}
+	if start != nil {
+		stime = time.Unix(start.GetSeconds(), 0).UTC()
 	}
-	if end != "" {
-		etime, err = time.Parse(time.RFC3339, end)
-		if err != nil {
-			return stime, etime, errors.Annotate(err, "invalid end_time").Err()
-		}
+	if end != nil {
+		etime = time.Unix(end.GetSeconds(), 0).UTC()
 	}
 	if etime.Before(stime) {
 		return stime, etime, errors.New("start_time/end_time out of order")
