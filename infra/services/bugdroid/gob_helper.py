@@ -18,6 +18,7 @@ from base64 import b64decode
 from textwrap import dedent
 
 from infra_libs import httplib2_utils
+from infra_libs import luci_auth
 
 
 DEFAULT_LOGGER = logging.getLogger(__name__)
@@ -277,15 +278,23 @@ class RestApiHelper(object):
     urlp = urlparse.urlparse(self._api_url)
     self.http = httplib2_utils.InstrumentedHttp('gob:%s' % urlp.path)
 
-    try:
-      nrc = netrc.netrc()
-    except IOError:
-      logging.exception('Failed to authenticate REST API client')
+    if luci_auth.available():
+      credentials = luci_auth.LUCICredentials()
+      self.http = credentials.authorize(self.http)
+      parsed = ParseAuthenticatedRepo(self._api_url)
+      if parsed:
+        self._api_url = parsed[1].geturl()
+      self.logger.debug('Url is now %s', self._api_url)
     else:
-      if urlp.netloc in nrc.hosts:
-        self.headers['Authorization'] = 'OAuth %s' % nrc.hosts[urlp.netloc][2]
+      try:
+        nrc = netrc.netrc()
+      except IOError:
+        logging.exception('Failed to authenticate REST API client')
       else:
-        logging.warning('No auth token found for host %s!' % urlp.netloc)
+        if urlp.netloc in nrc.hosts:
+          self.headers['Authorization'] = 'OAuth %s' % nrc.hosts[urlp.netloc][2]
+        else:
+          logging.warning('No auth token found for host %s!' % urlp.netloc)
 
 
 class GitilesHelper(RestApiHelper):
