@@ -39,6 +39,24 @@
       "revId": "5c0059b06960a4d365415c0c651c70f7d8b41771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9ef7131_5a5c8c38",
+        "filename": "infra/services/bugdroid/creds_service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-17T22:44:59Z",
+      "side": 1,
+      "message": "Sorry, I don\u0027t know what you mean by \"Manual re-approval intervention\"?\n\nThis seems to work as intended:\nhttps://ci.chromium.org/swarming/task/4276b0d6f8ddea10?server\u003dchrome-swarming.appspot.com",
+      "parentUuid": "22f8a519_e9437a36",
+      "revId": "5c0059b06960a4d365415c0c651c70f7d8b41771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
