@@ -34,6 +34,24 @@
       "revId": "cb62a9fd5a667164221288eac6603d2cc2791ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7784721b_5f66f69a",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-01-17T21:03:36Z",
+      "side": 1,
+      "message": "You meant: Now as in a follow up?",
+      "parentUuid": "8459fa11_61568e9d",
+      "revId": "cb62a9fd5a667164221288eac6603d2cc2791ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
