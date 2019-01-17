@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e906ea40_b0558024",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T20:42:29Z",
+      "side": 1,
+      "message": "Came up with a way that satisfies me to reuse container/list with a typesafe wrapper.",
+      "parentUuid": "54f18058_f8b7f08e",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f66a7be5_5631e733",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
         "patchSetId": 11
@@ -234,6 +258,30 @@
       "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "579cd81e_823e649a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-17T20:42:29Z",
+      "side": 1,
+      "message": "moot",
+      "parentUuid": "04e962ac_c13e6af1",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
