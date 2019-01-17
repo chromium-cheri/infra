@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4977394a_eda4ad64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-01-17T22:31:39Z",
+      "side": 1,
+      "message": "Use",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "5c0059b06960a4d365415c0c651c70f7d8b41771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f8a519_e9437a36",
+        "filename": "infra/services/bugdroid/creds_service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-01-17T22:31:39Z",
+      "side": 1,
+      "message": "Is requesting this additional scope going to break anything or require manual re-approval intervention?",
+      "revId": "5c0059b06960a4d365415c0c651c70f7d8b41771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
