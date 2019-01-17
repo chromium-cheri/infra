@@ -22,6 +22,30 @@
       "revId": "cf9eb7e1fb2c676daa8fd55bcbe8eed986f04f6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcc104f9_62592a9a",
+        "filename": "appengine/cr-buildbucket/fix_builds.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-17T02:10:41Z",
+      "side": 1,
+      "message": "yeah, I had \"null pointer exceptions\" because proto wasn\u0027t set before",
+      "parentUuid": "df7a369a_5d8f5778",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "cf9eb7e1fb2c676daa8fd55bcbe8eed986f04f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
