@@ -1,0 +1,769 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51745582_bb0e54af",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Once again questioning why RequestID isn\u0027t a part of request.  Not requesting a fix in this CL, but I think your initial design choice to only store the ID in the map is constantly working against you.\n\nEdit:  I feel like it\u0027d just be easier if you added RequestID to request, in this CL, to save you from all the attribute lookups/pointer dereferences you need to do.  Or make request an anonymous field here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 5,
+        "endLine": 22,
+        "endChar": 18
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "923f4c8b_387d15b6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "(Consider https://godoc.org/sync#Pool or a buffered channel free list to avoid allocs and GC cycles.)\n\nI\u0027d like to see tests for the methods since I find that it\u0027s easy to overlook small details when implementing \"common sense\" DSAs.\n\nI think \"prioritized\" can be dropped.  It makes the name very long and there\u0027s nothing inherent in this data structure that requires the linked list to be sorted or prioritized.\n\n(There\u0027s already a linked list in the stdlib https://golang.org/pkg/container/list/, you could wrap it with more type friendly methods.)",
+      "range": {
+        "startLine": 27,
+        "startChar": 5,
+        "endLine": 27,
+        "endChar": 33
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f66a7be5_5631e733",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "This field could just be named request, it\u0027s not like you can have any other type of value here.",
+      "range": {
+        "startLine": 33,
+        "startChar": 1,
+        "endLine": 33,
+        "endChar": 6
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14eb0629_b2d1a44f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "variable name is bad, lowercase el looks like uppercase eye or number one in many fonts.",
+      "range": {
+        "startLine": 40,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0de28f9_0a67b5db",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "These vars don\u0027t seem useful.  You don\u0027t even use them consistently (you have a n.next below)",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94c305e3_68666984",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "I don\u0027t think this works.  Go will garbage collect the slice.  (CCed you on an email asking about it)\n\nEdit: Apparently it works.",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d84e9fdb_0169ba09",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Is this just quota?  The parameter name is long and not entirely clear.\n\nEdit: commented more elsewhere.",
+      "range": {
+        "startLine": 98,
+        "startChar": 39,
+        "endLine": 98,
+        "endChar": 62
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "720313bc_9643bfac",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "typo, also the variable doesn\u0027t seem very useful.",
+      "range": {
+        "startLine": 112,
+        "startChar": 3,
+        "endLine": 112,
+        "endChar": 16
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "890c0496_2dad0e5f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Note: This is a fairly expensive sort, it\u0027s doing multiple pointer dereferences for each comparison, for n log n comparisons on average.",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "015232b8_e9b396c0",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "The fact that you are passing state and pass to everything suggests to me that the way this is currently factored isn\u0027t fully simplified.\n\nThe way I think of this code is:\n\n func (s *Scheduler) RunOnce(ctx context.Context) ([]*Assignment, error) {\n     runner :\u003d newSchedulingRunner(s)\n     return runner.Run(ctx)\n }\n\n type schedulingRunner struct {\n     s *Scheduler\n     // Other working fields\n }\n\n func newSchedulingRunner // like newPass\n\n func (r *schedulingRunner) Run() ([]*Assignment, error) {\n     for priorities {\n         // step 1\n         output \u003d append(output, r.matchIdleBots(p, ...)\n         // step 2, 3, ...\n     }\n     return output, err\n }\n\nThe \"responsibility\" for doing a single scheduling run right now is split between Scheduler and schedulerPass, where all of the logic lives in one and most of the data lives in the other.  It makes more sense to me to encapsulate all of that into a schedulingRunner class (name TBD).",
+      "range": {
+        "startLine": 270,
+        "startChar": 26,
+        "endLine": 270,
+        "endChar": 51
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb07d4c3_63a54d6e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Suggested reword\n\nmatchLevel describes whether a request matches a worker and how good of a match it is.",
+      "range": {
+        "startLine": 302,
+        "startChar": 3,
+        "endLine": 303,
+        "endChar": 67
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c8265f2_ac711767",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "It would be better to move these down closer to where they are actually used.",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68e13f5a_a6a644ad",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "or specificility\n\nNot a word, not really needed.  I think the sentence works fine without this phrase.",
+      "range": {
+        "startLine": 308,
+        "startChar": 43,
+        "endLine": 308,
+        "endChar": 59
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e27c95b_efbdf3ca",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "s/tie/ties/",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "856d8b0f_57cc1cc1",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "\u003e \"descibes\" is a possible misspelling of \"describes\".\n\nPlease Fix\n\nsuggested reword\n\nmatchListItem is an item in a quality-sorted list of request to worker matches.",
+      "parentUuid": "6a46d77a_e2b4f326",
+      "range": {
+        "startLine": 315,
+        "startChar": 17,
+        "endLine": 315,
+        "endChar": 25
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ac758c5_e821a7dc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "I don\u0027t think m is descriptive enough here.  Potentially you can just make this an anonymous field.  The only reason matchLevel is needed is for matcher func right?  Otherwise logically all of the matchLevel fields would just be directly underneath matchListItem.",
+      "range": {
+        "startLine": 318,
+        "startChar": 1,
+        "endLine": 318,
+        "endChar": 2
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed0be41f_4c36ec12",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Why is this p?  Better something like request",
+      "range": {
+        "startLine": 321,
+        "startChar": 1,
+        "endLine": 321,
+        "endChar": 2
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3af5ed38_91da46d6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Its",
+      "range": {
+        "startLine": 329,
+        "startChar": 2,
+        "endLine": 329,
+        "endChar": 7
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43279e37_c12880a3",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "\u003e \"priorty\" is a possible misspelling of \"priority\".\n\nPlease Fix",
+      "parentUuid": "03b765b9_2237ad23",
+      "range": {
+        "startLine": 335,
+        "startChar": 9,
+        "endLine": 335,
+        "endChar": 16
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7354837d_270a3c86",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Mentioned in another comment, this variable name is a little unclear.  consider\n\nunthrottledJobsCount\navailableJobsCount\navailableJobSlots\n\nremainingBeforeThrottle is crucially missing the main noun, remaining *what* before throttle.",
+      "range": {
+        "startLine": 342,
+        "startChar": 1,
+        "endLine": 342,
+        "endChar": 24
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da7fd844_b342ce3b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Use field names and separate lines.  I don\u0027t think you\u0027re gaining anything with this long line.",
+      "range": {
+        "startLine": 379,
+        "startChar": 23,
+        "endLine": 379,
+        "endChar": 106
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e37bc6_180ddbe3",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Suggested reword\n\nmatcher is the type for functions that evaluates request to worker matching.",
+      "range": {
+        "startLine": 382,
+        "startChar": 3,
+        "endLine": 382,
+        "endChar": 10
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee3c0f48_9b211bdc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Simplfied?\n\n \tif !w.labels.Contains(r.provisionableLabels) {\n\t\treturn matchLevel{false, 0}\n\t}\n\treturn basicMatch(w, r)",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bf6646d_d1387991",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Why is this a pointer?  If there\u0027s no particular reason, you\u0027re incurring a huge alloc/dealloc cost.\n\nhttps://segment.com/blog/allocation-efficiency-in-high-performance-go-services/\n\nIt has been our experience that developers become proficient and productive in Go without understanding the performance characteristics of values versus pointers. A common hypothesis derived from intuition goes something like this: “copying values is expensive, so instead I’ll use a pointer.” However, in many cases copying a value is much less expensive than the overhead of using a pointer.",
+      "range": {
+        "startLine": 415,
+        "startChar": 89,
+        "endLine": 415,
+        "endChar": 90
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c838a9a2_40e14421",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "for i, cur :\u003d 0, requests.head; cur !\u003d nil; i, cur \u003d i + 1, cur.next {\n\nBut i isn\u0027t even used?",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9d3898_d879797c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "You don\u0027t need the append since you already know the length of requests?",
+      "range": {
+        "startLine": 420,
+        "startChar": 12,
+        "endLine": 420,
+        "endChar": 18
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9db34801_16636a5a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "I feel like everything would be simpler if quality \u003d\u003d 0 means no match and you drop the canMatch field.",
+      "range": {
+        "startLine": 425,
+        "startChar": 19,
+        "endLine": 425,
+        "endChar": 27
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb40ff5d_b0bcadb2",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "What\u0027s the point of this variable?  You can just move the entire block below up here?\n\nAlso, you can reduce indentation levels here with guard clauses\n\n if !canMatch{ continue }\n if !stuff { continue }\n doSelected()\n break",
+      "range": {
+        "startLine": 449,
+        "startChar": 5,
+        "endLine": 449,
+        "endChar": 13
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6b96916_64e253cb",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Can move this down so it\u0027s closer to where it\u0027s used, it doesn\u0027t look like the assignRequestToWorker needs m\n\nAlternatively, can move assignRequestToWorker below the append",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31902254_27b1f83b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "If you use my schedulingRunner suggestion, this becomes\n\n // var r *schedulingRunner\n r.applyAssignment(m)\n\n func (r *schedulingRunner) applyAssignment(m) {\n   // assignRequestToWorker()\n   r.state.applyAssignment(m)\n }",
+      "range": {
+        "startLine": 463,
+        "startChar": 8,
+        "endLine": 463,
+        "endChar": 29
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "703d971e_f9d2bded",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "WorkerID should probably be added to worker, just like with requestID",
+      "range": {
+        "startLine": 572,
+        "startChar": 22,
+        "endLine": 572,
+        "endChar": 34
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe156d98_fe1b55df",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Refactor as guard clauses so it\u0027s not so long",
+      "range": {
+        "startLine": 600,
+        "startChar": 6,
+        "endLine": 601,
+        "endChar": 60
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0da694af_ae176b0c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Same comment as above about this variable",
+      "range": {
+        "startLine": 602,
+        "startChar": 4,
+        "endLine": 602,
+        "endChar": 12
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "155b8d08_6d637f9d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Same comment as above",
+      "range": {
+        "startLine": 616,
+        "startChar": 8,
+        "endLine": 616,
+        "endChar": 29
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38be5fef_2eb3f7ca",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-17T01:09:03Z",
+      "side": 1,
+      "message": "Consider\n\nfor cur :\u003d ...; cur !\u003d nil; cur \u003d cur.next {",
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
