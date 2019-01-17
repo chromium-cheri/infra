@@ -16,6 +16,24 @@
       "revId": "cb62a9fd5a667164221288eac6603d2cc2791ff1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8459fa11_61568e9d",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-17T20:36:10Z",
+      "side": 1,
+      "message": "I believe I could do that now, and now is a good time.",
+      "parentUuid": "991d4628_89f8b4a3",
+      "revId": "cb62a9fd5a667164221288eac6603d2cc2791ff1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
