@@ -18,6 +18,7 @@ from base64 import b64decode
 from textwrap import dedent
 
 from infra_libs import httplib2_utils
+from infra_libs import luci_auth
 
 
 DEFAULT_LOGGER = logging.getLogger(__name__)
@@ -277,15 +278,19 @@ class RestApiHelper(object):
     urlp = urlparse.urlparse(self._api_url)
     self.http = httplib2_utils.InstrumentedHttp('gob:%s' % urlp.path)
 
-    try:
-      nrc = netrc.netrc()
-    except IOError:
-      logging.exception('Failed to authenticate REST API client')
+    if luci_auth.available():
+      credentials = luci_auth.LUCICredentials()
+      self.http = credentials.authorize(self.http)
     else:
-      if urlp.netloc in nrc.hosts:
-        self.headers['Authorization'] = 'OAuth %s' % nrc.hosts[urlp.netloc][2]
+      try:
+        nrc = netrc.netrc()
+      except IOError:
+        logging.exception('Failed to authenticate REST API client')
       else:
-        logging.warning('No auth token found for host %s!' % urlp.netloc)
+        if urlp.netloc in nrc.hosts:
+          self.headers['Authorization'] = 'OAuth %s' % nrc.hosts[urlp.netloc][2]
+        else:
+          logging.warning('No auth token found for host %s!' % urlp.netloc)
 
 
 class GitilesHelper(RestApiHelper):
@@ -481,6 +486,8 @@ class GitilesHelper(RestApiHelper):
     try:
       resp, content = self.http.request(refs_url, headers=self.headers)
       if resp.status >= 400:
+        self.logger.debug(resp)
+        self.logger.debug(content)
         raise httplib2.HttpLib2Error('Invalid response status %d' %
                                      resp.status)
     except httplib2.HttpLib2Error as e:
