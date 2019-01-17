@@ -57,6 +57,24 @@
       "revId": "5c0059b06960a4d365415c0c651c70f7d8b41771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccd546db_74f4f3a4",
+        "filename": "infra/services/bugdroid/creds_service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-01-17T22:51:28Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure if having the bot request credentials with additional scopes would trigger a \"a human has to say that it\u0027s okay for the bot to have these permissions\" step. It used to, but that was a long time ago, and things are better now :)",
+      "parentUuid": "d9ef7131_5a5c8c38",
+      "revId": "5c0059b06960a4d365415c0c651c70f7d8b41771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
