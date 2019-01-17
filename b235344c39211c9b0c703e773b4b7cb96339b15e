@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6901c31c_05a4a920",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-17T20:50:06Z",
+      "side": 1,
+      "message": "I would suggest using the host and project from the dependency repository.\nIf multiple ROOT repositories, and they depend on the same other repos, those other repos can be shared.",
+      "range": {
+        "startLine": 201,
+        "startChar": 54,
+        "endLine": 202,
+        "endChar": 47
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a04e2f3a_0bcf0b4a",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-17T20:50:06Z",
+      "side": 1,
+      "message": "How many retries by default?",
+      "range": {
+        "startLine": 247,
+        "startChar": 48,
+        "endLine": 247,
+        "endChar": 65
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6f3be72_0d7d2b54",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-17T20:50:06Z",
+      "side": 1,
+      "message": "here we know which gitiles host/project/file-path. checking for existence here is better",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 52
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c024466_f080a981",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-17T20:50:06Z",
+      "side": 1,
+      "message": "revision\n\nTo fetch the file, we don\u0027t need to know whether it is the latest one or not",
+      "range": {
+        "startLine": 290,
+        "startChar": 46,
+        "endLine": 290,
+        "endChar": 67
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0926a184_491b693a",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-17T20:50:06Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 715,
+        "startChar": 30,
+        "endLine": 715,
+        "endChar": 50
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88f82ca2_18b99d48",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-17T20:50:06Z",
+      "side": 1,
+      "message": "better to fetch and save?",
+      "range": {
+        "startLine": 732,
+        "startChar": 29,
+        "endLine": 732,
+        "endChar": 55
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a274cf7_9f5f285a",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-17T20:50:06Z",
+      "side": 1,
+      "message": "what\u0027s the qps of a 5-minute window?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
