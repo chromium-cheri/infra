@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4f260dd_f8e65320",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/metrics_schema.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-01-17T00:18:33Z",
+      "side": 1,
+      "message": "Is changing the type of this proto going to be problematic if we process any old protos at any point? I\u0027m not familiar enough with the proto implementation to know.",
+      "revId": "9f7b4f39566b67114b9b7b1a5a840a3aa3471e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
