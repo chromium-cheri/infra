@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e838f9a2_e6b64a63",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-17T02:20:31Z",
+      "side": 1,
+      "message": "this line break is actively harmful :(",
+      "range": {
+        "startLine": 324,
+        "startChar": 7,
+        "endLine": 324,
+        "endChar": 20
+      },
+      "revId": "c592c74740fa069738c15908bafb4c6cd2d54c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92988d0a_1a37b062",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-17T02:20:31Z",
+      "side": 1,
+      "message": "this is unnecessary, they are already sorted",
+      "range": {
+        "startLine": 342,
+        "startChar": 15,
+        "endLine": 342,
+        "endChar": 22
+      },
+      "revId": "c592c74740fa069738c15908bafb4c6cd2d54c06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
