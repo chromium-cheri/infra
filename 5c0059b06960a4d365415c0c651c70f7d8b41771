@@ -75,6 +75,24 @@
       "revId": "5c0059b06960a4d365415c0c651c70f7d8b41771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fccbbd0_eedbcbe3",
+        "filename": "infra/services/bugdroid/creds_service.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-17T22:59:39Z",
+      "side": 1,
+      "message": "Oh, I\u0027m very glad that\u0027s no longer the case :)",
+      "parentUuid": "ccd546db_74f4f3a4",
+      "revId": "5c0059b06960a4d365415c0c651c70f7d8b41771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
