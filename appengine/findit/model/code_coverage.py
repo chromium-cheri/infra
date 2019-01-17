@@ -18,9 +18,6 @@ class DependencyRepository(ndb.Model):
   # The Gitiles project name, e.g. "pdfium.git".
   project = ndb.StringProperty(indexed=False)
 
-  # The commit hash of the revision.
-  revision = ndb.StringProperty(indexed=False)
-
   @property
   def project_url(self):
     return 'https://%s/%s' % (self.server_host, self.project)
