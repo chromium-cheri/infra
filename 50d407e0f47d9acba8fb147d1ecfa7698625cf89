@@ -22,6 +22,30 @@
       "revId": "50d407e0f47d9acba8fb147d1ecfa7698625cf89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c439d426_b3bda0d6",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-17T16:41:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88665be7_39e862a9",
+      "range": {
+        "startLine": 248,
+        "startChar": 25,
+        "endLine": 248,
+        "endChar": 36
+      },
+      "revId": "50d407e0f47d9acba8fb147d1ecfa7698625cf89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
