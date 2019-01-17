@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7cb5006e_0e599c6b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-17T16:07:04Z",
+      "side": 1,
+      "message": "nit: delete",
+      "range": {
+        "startLine": 157,
+        "startChar": 42,
+        "endLine": 157,
+        "endChar": 55
+      },
+      "revId": "faa478fabaefc6f4dc3634ca1f30aaa2cee94ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "724b38f5_a2890a79",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-17T16:07:04Z",
+      "side": 1,
+      "message": "nit: second line of comment adds no value.",
+      "revId": "faa478fabaefc6f4dc3634ca1f30aaa2cee94ac1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
