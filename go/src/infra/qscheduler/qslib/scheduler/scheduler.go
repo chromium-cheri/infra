@@ -143,7 +143,7 @@ func (s *Scheduler) IsAssigned(requestID RequestID, workerID WorkerID) bool {
 	s.ensureMaps()
 	if w, ok := s.state.workers[workerID]; ok {
 		if !w.isIdle() {
-			return w.runningTask.requestID == requestID
+			return w.runningTask.request.ID == requestID
 		}
 	}
 	return false
@@ -294,7 +294,7 @@ func (s *Scheduler) RunOnce(ctx context.Context) ([]*Assignment, error) {
 // GetRequest returns the (waiting or running) request for a given ID.
 func (s *Scheduler) GetRequest(rid RequestID) (req *TaskRequest, ok bool) {
 	if r, ok := s.state.getRequest(rid); ok {
-		return newTaskRequest(r), ok
+		return requestProto(r), ok
 	}
 	return nil, false
 }
@@ -509,7 +509,7 @@ func preemptRunningTasks(state *state, jobsAtP []prioritizedRequest, priority in
 			Type:        AssignmentPreemptWorker,
 			Priority:    priority,
 			RequestID:   request.RequestID,
-			TaskToAbort: candidate.worker.runningTask.requestID,
+			TaskToAbort: candidate.worker.runningTask.request.ID,
 			WorkerID:    candidate.id,
 			Time:        state.lastUpdateTime,
 		}
