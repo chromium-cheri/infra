@@ -10,6 +10,9 @@ import re
 import urlparse
 import zlib
 
+import cloudstorage
+
+from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 from google.protobuf.field_mask_pb2 import FieldMask
 from google.protobuf import json_format
@@ -45,6 +48,9 @@ _ALLOWED_GITILES_HOST = set([
 
 # The regex to extract the build id from the url path.
 _BUILD_ID_REGEX = re.compile(r'.*/build/(\d+)$')
+
+# Cloud storage bucket used to store the source files fetched from gitile.
+_SOURCE_FILE_GS_BUCKET = 'source-files-for-coverage'
 
 
 def _GetValidatedData(gs_url):
@@ -140,7 +146,7 @@ def _RetrieveManifest(repo_url, revision, os_platform):
 
   root_dir = 'src/'
 
-  def AddDependencyToManifest(path, url, revision):
+  def AddDependencyToManifest(path, url):
     if path.startswith(root_dir):
       path = path[len(root_dir):]
     assert not path.startswith('//')
@@ -158,11 +164,11 @@ def _RetrieveManifest(repo_url, revision, os_platform):
         DependencyRepository(
             path=path,
             server_host=result.netloc,
-            project=result.path[1:],  # Strip the leading '/'.
-            revision=revision))
+            project=result.path[1:]  # Strip the leading '/'.
+        ))
 
   # Add the root repository.
-  AddDependencyToManifest('src/', repo_url, revision)
+  AddDependencyToManifest('src/', repo_url)
 
   # Add all the dependent repositories.
   # DEPS fetcher now assumes chromium/src and master branch.
@@ -170,10 +176,138 @@ def _RetrieveManifest(repo_url, revision, os_platform):
       CachedGitilesRepository.Factory(FinditHttpClient()))
   deps = dep_fetcher.GetDependency(revision, os_platform)
   for path, dep in deps.iteritems():
-    AddDependencyToManifest(path, dep.repo_url, dep.revision)
+    AddDependencyToManifest(path, dep.repo_url)
 
   manifest.sort(key=lambda x: len(x.path), reverse=True)
   return manifest
+
+
+def _ComposeSourceFileGsPath(root_repo_host, root_repo_project, file_path,
+                             last_updated_revision):
+  """Composes a cloud storage path for a specifc revision of a source file.
+
+  Args:
+    root_repo_host (str): The url to the Gitiles host of the root repository.
+    root_repo_project (str): Project name of the root repository.
+    file_path (str): Source absolute path to the file.
+    last_updated_revision (str): The gitile revision when the file was most
+                                 recently updated in its own repo.
+
+  Returns:
+    Cloud storage path to the file, in the format /bucket/object. For example,
+    /source-files-for-coverage/chromium/src/base/guid.cc/12345678.
+  """
+  assert file_path.startswith('//'), 'All file path should start with "//".'
+  relative_file_path = file_path[2:]
+  return '/%s/%s/%s/%s/%s' % (_SOURCE_FILE_GS_BUCKET, root_repo_host,
+                              root_repo_project, relative_file_path,
+                              last_updated_revision)
+
+
+def _IsFileAvailableInGs(gs_path):
+  """Returns True if the specified object exists, otherwise False.
+
+  Args:
+    gs_path (str): Path to the file, in the format /bucket/object.
+
+  Returns:
+    True if the object exists, otherwise False.
+  """
+  try:
+    _ = cloudstorage.stat(gs_path)
+    return True
+  except cloudstorage.NotFoundError:
+    return False
+
+
+def _GetFileContentFromGs(gs_path):
+  """Reads the content of a file in cloud storage.
+
+  This method is more expensive than |_IsFileAvailableInGs|, so if the goal is
+  to check if a file exists, |_IsFileAvailableInGs| is preferred.
+
+  Args:
+    gs_path (str): Path to the file, in the format /bucket/object.
+
+  Returns:
+    The content of the file if it exists, otherwise None."""
+  try:
+    with cloudstorage.open(gs_path) as f:
+      return f.read()
+  except cloudstorage.NotFoundError:
+    return None
+
+
+def _WriteFileContentToGs(gs_path, content):
+  """Writes the content of a file to cloud storage.
+
+  Args:
+    gs_path (str): Path to the file, in the format /bucket/object.
+    content (str): Content of the file.
+  """
+  write_retry_params = cloudstorage.RetryParams(backoff_factor=2)
+  with cloudstorage.open(
+      gs_path, 'w', content_type='text/plain',
+      retry_params=write_retry_params) as f:
+    f.write(content)
+
+
+def _GetFileContentFromGitiles(report, file_path, last_updated_revision):
+  """Fetches the content of a specific revision of a file from gitiles.
+
+  Args:
+    report (PostsubmitReport): The report that the file is associated with.
+    file_path (str): Source absolute path to the file.
+    last_updated_revision (str): The gitile revision when the file was most
+                                 recently updated in its own repo.
+
+  Returns:
+    The content of the source file."""
+  assert file_path.startswith('//'), 'All file path should start with "//".'
+
+  dependency = None
+  for dep in report.manifest:
+    if file_path.startswith(dep.path):
+      dependency = dep
+      break
+
+  if not dependency or dependency.server_host not in _ALLOWED_GITILES_HOST:
+    return None
+
+  # Calculate the relative path to the root of the dependency repository itself.
+  path = file_path[len(dependency.path):]
+  repo = CachedGitilesRepository(FinditHttpClient(), dependency.project_url)
+  return repo.GetSource(path, last_updated_revision)
+
+
+class FetchSourceFile(BaseHandler):
+  PERMISSION_LEVEL = Permission.APP_SELF
+
+  def HandleGet(self):
+    root_repo_host = self.request.get('root_repo_host')
+    root_repo_project = self.request.get('root_repo_project')
+    root_repo_revision = self.request.get('root_repo_revision')
+    path = self.request.get('path')
+    last_updated_revision = self.request.get('last_updated_revision')
+
+    assert root_repo_host, 'root_repo_host is required'
+    assert root_repo_project, 'root_repo_project is required'
+    assert root_repo_revision, 'root_repo_revision is required'
+    assert path, 'path is required'
+    assert last_updated_revision, 'last_updated_revision is required'
+
+    key = ndb.Key(
+        PostsubmitReport,
+        '%s$%s$%s' % (root_repo_host, root_repo_project, root_repo_revision))
+    report = key.get()
+    assert report, ('Postsubmit report (%s$%s$%s) does not exist' %
+                    (root_repo_host, root_repo_project, root_repo_revision))
+
+    file_content = _GetFileContentFromGitiles(report, path,
+                                              last_updated_revision)
+    gs_path = _ComposeSourceFileGsPath(root_repo_host, root_repo_project, path,
+                                       last_updated_revision)
+    _WriteFileContentToGs(gs_path, file_content)
 
 
 class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
@@ -193,7 +327,7 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
     code_revision_index = '%s-%s' % (commit.project, commit.id)
 
     # Save the file-level, directory-level and line-level coverage data.
-    for data_type in ('dirs', 'components', 'files', 'file_shards'):
+    for data_type in ('files', 'file_shards'):
       sub_data = data.get(data_type)
       if not sub_data:
         continue
@@ -240,6 +374,11 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
                 'summaries': group_data['summaries'],
             })
 
+          if actual_data_type == 'files':
+            self._FetchAndSaveFileIfNecessary(commit.host, commit.project,
+                                              commit.id, group_data['path'],
+                                              last_updated_revision)
+
           coverage_data = CoverageData.Create(commit.host, code_revision_index,
                                               actual_data_type,
                                               group_data['path'], group_data)
@@ -271,6 +410,38 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
         summary_metrics=data.get('summaries'),
         build_id=build_id).put()
 
+  def _FetchAndSaveFileIfNecessary(self, root_repo_host, root_repo_project,
+                                   root_repo_revision, path,
+                                   last_updated_revision):
+    """Fetches the file from gitiles and store to cloud storage if not exist.
+
+    Args:
+      root_repo_host (str): The url to the Gitiles host of the root repository.
+      root_repo_project (str): Project name of the root repository.
+      root_reop_revision (str): Revision of the root repository.
+      path (str): Source absolute path to the file.
+      last_updated_revision (str): The gitile revision when the file was most
+                                   recently updated in its own repo.
+    """
+    assert path.startswith('//'), 'All file path should start with "//"'
+    gs_path = _ComposeSourceFileGsPath(root_repo_host, root_repo_project, path,
+                                       last_updated_revision)
+    if _IsFileAvailableInGs(gs_path):
+      return
+
+    # Fetch the source files from gitile and save it in gs so that coverage
+    # file view can be quickly rendered.
+    url = ('/coverage/task/fetch-source-file?root_repo_host=%s'
+           '&root_repo_project=%s&root_repo_revision=%s&path=%s'
+           '&last_updated_revision=%s') % (root_repo_host, root_repo_project,
+                                           root_repo_revision, file_path,
+                                           last_updated_revision)
+    taskqueue.add(
+        method='GET',
+        url=url,
+        target='code-coverage-backend',
+        queue_name='code-coverage-fetch-source-file')
+
   def _ProcessCLPatchData(self, patch, data, build_id):
     # For a CL/patch, we save the entire data in one entity.
     CoverageData.Create(patch.host, '%s-%s' % (patch.change, patch.patchset),
@@ -285,7 +456,7 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
         patchset=patch.patchset,
         build_id=build_id).put()
 
-  def _processCodeCoverageData(self, build_id):
+  def processCodeCoverageData(self, build_id):
     build = GetV2Build(
         build_id,
         fields=FieldMask(paths=['id', 'output.properties', 'input', 'builder']))
@@ -363,25 +534,6 @@ def _IsServePresubmitCoverageDataEnabled():
   # Unless the flag is explicitly set, assuming disabled by default.
   return waterfall_config.GetCodeCoverageSettings().get(
       'serve_presubmit_coverage_data', False)
-
-
-def _GetFileContent(report, file_path):
-  """Returns the content of the given file for the given report."""
-  assert file_path.startswith('//'), 'All file path should start with "//".'
-
-  dependency = None
-  for dep in report.manifest:
-    if file_path.startswith(dep.path):
-      dependency = dep
-      break
-
-  if not dependency or dependency.server_host not in _ALLOWED_GITILES_HOST:
-    return None
-
-  # Calculate the relative path to the root of the dependency repository itself.
-  path = file_path[len(dependency.path):]
-  repo = CachedGitilesRepository(FinditHttpClient(), dependency.project_url)
-  return repo.GetSource(path, dependency.revision)
 
 
 def _GetPathRootAndSeparatorFromDataType(data_type):
@@ -566,7 +718,19 @@ class ServeCodeCoverageData(BaseHandler):
         if data_type == 'files':
           line_to_data = collections.defaultdict(dict)
 
-          file_content = _GetFileContent(report, path)
+          last_updated_revision = metadata['last_updated_revision']
+          if last_updated_revision:
+            gs_path = _ComposeSourceFileGsPath(host, project, path,
+                                               last_updated_revision)
+            file_content = _GetFileContentFromGs(gs_path)
+            if not file_content:
+              # Fetching files from Gitiles is slow, only use it as a backup.
+              file_content = _GetFileContentFromGitiles(report, path,
+                                                        last_updated_revision)
+          else:
+            # If last_updated_revision is empty, it means that the file is not
+            # a source file.
+            file_content = None
 
           if not file_content:
             line_to_data[1]['line'] = '!!!!No source code available!!!!'
