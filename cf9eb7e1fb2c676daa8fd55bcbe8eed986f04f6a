@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df7a369a_5d8f5778",
+        "filename": "appengine/cr-buildbucket/fix_builds.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-17T01:08:26Z",
+      "side": 1,
+      "message": "Are you sure this is falsish if the message is absent? I can imagine ProtobufProperty creating new empty proto message on access (and I believe it evaluates to True).",
+      "range": {
+        "startLine": 41,
+        "startChar": 15,
+        "endLine": 41,
+        "endChar": 29
+      },
+      "revId": "cf9eb7e1fb2c676daa8fd55bcbe8eed986f04f6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
