@@ -74,6 +74,7 @@ func createRepairTask(ctx context.Context, s *swarming.Service, e site.Environme
 			fmt.Sprintf("luci_project:%s", e.LUCIProject),
 			"pool:ChromeOSSkylab",
 			"skylab:manual_trigger",
+			"skylab-tool:repair",
 		},
 		TaskSlices: []*swarming.SwarmingRpcsTaskSlice{{
 			ExpirationSecs: 600,
