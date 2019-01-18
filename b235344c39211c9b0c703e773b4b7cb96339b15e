@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b535fa54_392c6fc3",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-18T05:20:14Z",
+      "side": 1,
+      "message": "Good idea! Done.",
+      "parentUuid": "6901c31c_05a4a920",
+      "range": {
+        "startLine": 201,
+        "startChar": 54,
+        "endLine": 202,
+        "endChar": 47
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a04e2f3a_0bcf0b4a",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bed6daa_236b6076",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-18T05:20:14Z",
+      "side": 1,
+      "message": "default is 3.",
+      "parentUuid": "a04e2f3a_0bcf0b4a",
+      "range": {
+        "startLine": 247,
+        "startChar": 48,
+        "endLine": 247,
+        "endChar": 65
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "523e0181_61b2640e",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-18T05:20:14Z",
+      "side": 1,
+      "message": "Have refactored the logic into a separate function, _ComposeSourceFileGsPath can now return the correct path.",
+      "parentUuid": "c6f3be72_0d7d2b54",
+      "range": {
+        "startLine": 278,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 52
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2c024466_f080a981",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78ac9b3_7cee7414",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-18T05:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c024466_f080a981",
+      "range": {
+        "startLine": 290,
+        "startChar": 46,
+        "endLine": 290,
+        "endChar": 67
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "80132370_b0d9023b",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-18T05:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0926a184_491b693a",
+      "range": {
+        "startLine": 715,
+        "startChar": 30,
+        "endLine": 715,
+        "endChar": 50
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88f82ca2_18b99d48",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 9
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "66cac12f_7b262702",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-18T05:20:14Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem necessary, the triggered tasks should fill everything in soon, and if the file is requested multiple times, it\u0027s already in the cache, so performance is not a concern.",
+      "parentUuid": "88f82ca2_18b99d48",
+      "range": {
+        "startLine": 732,
+        "startChar": 29,
+        "endLine": 732,
+        "endChar": 55
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a274cf7_9f5f285a",
         "filename": "appengine/findit/queue.yaml",
         "patchSetId": 9
@@ -151,6 +295,30 @@
       "writtenOn": "2019-01-17T20:50:06Z",
       "side": 1,
       "message": "what\u0027s the qps of a 5-minute window?",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c00d5462_1bd44f96",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-18T05:20:14Z",
+      "side": 1,
+      "message": "Roughly, each request takes about 5 seconds, so during the period of processing coverage data, the qps is 1.\n\nAssuming that there are 2000 changed files between two revisions, in total, it takes (2000 / 5 * 5 / 60 \u003d 30min) to fetch all the files.",
+      "parentUuid": "9a274cf7_9f5f285a",
       "range": {
         "startLine": 68,
         "startChar": 2,
