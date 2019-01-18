@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "69b6078f_12c635ba",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T22:39:45Z",
+      "side": 1,
+      "message": "Not really sure what you mean.  There are a lot of types that are unsafe to pass by value, General practice isn\u0027t to then hide the pointer, you just use the pointer type everywhere.  e.g.\n\nstrings.Builder\nstrings.Reader\nos.File",
+      "parentUuid": "691ac9e1_f9c8ddad",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33dd88b7_875161bd",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
         "patchSetId": 15
