@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50c32ea3_dac9ffe3",
+        "filename": "appengine/findit/services/monorail_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T21:47:57Z",
+      "side": 1,
+      "message": "\u003e Unused FlakeDetectionGroupIssueGenerator imported from services.issue_generator.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "388da2ed_e7c33c90",
+      "revId": "a714016057fee69c38ff9f1c328423763fcaf8ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
