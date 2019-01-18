@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08bda5e3_1cd3886d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T21:50:36Z",
+      "side": 1,
+      "message": "Slightly prefer not hiding pointers behind a type.  It\u0027s not 100% agreed upon, but usually you don\u0027t want to hide pointers.\n\nhttps://www.kernel.org/doc/html/v4.11/process/coding-style.html#typedefs\n\n\"It’s a mistake to use typedef for [...] pointers.\"\n\nFor example, list.List isn\u0027t a pointer even though they could have hid it like\n\n type innerList struct {} // Actual implementation\n type List struct { // Hiding pointer\n    *innerList\n }\n\nThe methods below should also not hide that they take a pointer receiver since it makes it more obvious when a method needs to mutate internal state.\n\n(You don\u0027t need to embed *list.List to call pointer methods, see https://play.golang.org/p/AT1J2oGkum)",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33dd88b7_875161bd",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T21:50:36Z",
+      "side": 1,
+      "message": "Same comment about l name",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a3969cf_9f35cb2d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T21:50:36Z",
+      "side": 1,
+      "message": "I think the Request is redundant.",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66ffd593_3b500529",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T21:50:36Z",
+      "side": 1,
+      "message": "Prefer var output []*Assignment to take advantage of the valid nil value.  I believe that\u0027s the recommended style (can\u0027t find now, I should bookmark these links...)",
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32886bdc_4464b60c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T21:50:36Z",
+      "side": 1,
+      "message": "It\u0027s preferable to use field names for the reader and to make it easier to rearrange fields in the future.\n\n idleWorkers: idleWorkers,\n requestsPerPriority: s.prioritizeRequests(remainingBeforeThrottle),\n\nFor example the Go language backward compatibility promise covers not changing struct field names but does not cover not changing field order.",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 5
+      },
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ddd93aa_4854f057",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T21:50:36Z",
+      "side": 1,
+      "message": "Stray empty line",
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

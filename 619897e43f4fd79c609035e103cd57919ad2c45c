@@ -443,6 +443,30 @@
     },
     {
       "key": {
+        "uuid": "6800b9d0_e949c1e9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T21:50:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "77badbe2_7ccd2adf",
+      "range": {
+        "startLine": 125,
+        "startChar": 10,
+        "endLine": 125,
+        "endChar": 66
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "015232b8_e9b396c0",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -1244,6 +1268,30 @@
     },
     {
       "key": {
+        "uuid": "5786c841_e17ba2ab",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T21:50:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9ba0e481_7e7202e2",
+      "range": {
+        "startLine": 420,
+        "startChar": 12,
+        "endLine": 420,
+        "endChar": 18
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9db34801_16636a5a",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 11
@@ -1279,6 +1327,30 @@
       "side": 1,
       "message": "Can\u0027t do. The current quality heuristic is \"number of labels consumed\". A request with no base labels would have a quality of 0 to all workers but still be matchable to them.",
       "parentUuid": "9db34801_16636a5a",
+      "range": {
+        "startLine": 425,
+        "startChar": 19,
+        "endLine": 425,
+        "endChar": 27
+      },
+      "revId": "619897e43f4fd79c609035e103cd57919ad2c45c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4a5694a5_d9573982",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T21:50:36Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fd20ca99_fd3fdf53",
       "range": {
         "startLine": 425,
         "startChar": 19,
