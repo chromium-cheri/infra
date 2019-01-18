@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "691ac9e1_f9c8ddad",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-18T22:25:58Z",
+      "side": 1,
+      "message": "I disagree in this case. In my first pass at this code, I did indeed have\n\ntype requestList struct {\n   list.List\n}\n\nBut this lead to several bugs, and is dangerous, because passing a list.List around by value is inherently dangerous (behind the scenes list.Element nodes contain a *pointer* back to their containing list, so passing a list by value and then running any methods on it has unpredicable or incorrect results).\n\nI can change the receiver type though on the methods below, sure.",
+      "parentUuid": "08bda5e3_1cd3886d",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 11
+      },
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33dd88b7_875161bd",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5c8f8cb_3bd4c2f7",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-18T22:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33dd88b7_875161bd",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 7
+      },
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "686c8a71_df07a7f5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/prioritize.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-18T22:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a3969cf_9f35cb2d",
+      "range": {
+        "startLine": 39,
+        "startChar": 21,
+        "endLine": 39,
+        "endChar": 36
+      },
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66ffd593_3b500529",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 15
@@ -85,6 +157,24 @@
       "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a7b4cdd_bc12a7bb",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-18T22:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66ffd593_3b500529",
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "5fca787c_6030a2ac",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-18T22:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "32886bdc_4464b60c",
+      "range": {
+        "startLine": 357,
+        "startChar": 2,
+        "endLine": 357,
+        "endChar": 5
+      },
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ddd93aa_4854f057",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 15
@@ -125,6 +239,24 @@
       "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e911a93f_1f9c7c87",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-18T22:25:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ddd93aa_4854f057",
+      "revId": "d680f56e6021d6455cee0d7a781e9c84cfd51a94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
