@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83fc301a_74757455",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T21:51:31Z",
+      "side": 1,
+      "message": "Need to make sure that it is updated once the dir-component mapping info is added. Mind double check? IIRC, we update all test-location-related info every 7 days.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 98
+      },
+      "revId": "cef7f63e9eff3ec32804acdff6ae7756e8994547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d50ef688_1c3f2f97",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T21:51:31Z",
+      "side": 1,
+      "message": "add a \"parent_component::\" tag too",
+      "range": {
+        "startLine": 358,
+        "startChar": 7,
+        "endLine": 358,
+        "endChar": 55
+      },
+      "revId": "cef7f63e9eff3ec32804acdff6ae7756e8994547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7051d86_393d1d69",
+        "filename": "appengine/findit/ui/elements/flake_report/flake_report.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T21:51:31Z",
+      "side": 1,
+      "message": "\"Top N component\", maybe make N a parameter, and default to 10?",
+      "range": {
+        "startLine": 72,
+        "startChar": 44,
+        "endLine": 72,
+        "endChar": 47
+      },
+      "revId": "cef7f63e9eff3ec32804acdff6ae7756e8994547",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
