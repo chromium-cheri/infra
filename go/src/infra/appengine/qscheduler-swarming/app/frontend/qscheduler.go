@@ -66,14 +66,38 @@ func (s *QSchedulerServerImpl) AssignTasks(ctx context.Context, r *swarming.Assi
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	var response *swarming.AssignTasksResponse
+	runner, responsePointer := getAssignTasksRunner(r)
 
-	doAssign := func(ctx context.Context) error {
+	runSingleAssign := func(ctx context.Context) error {
 		sp, err := entities.Load(ctx, r.SchedulerId)
 		if err != nil {
 			return err
 		}
 
+		if err = runner(ctx, sp); err != nil {
+			return err
+		}
+
+		if err := entities.Save(ctx, sp); err != nil {
+			return err
+		}
+
+		return nil
+	}
+
+	if err := datastore.RunInTransaction(ctx, runSingleAssign, nil); err != nil {
+		return nil, err
+	}
+
+	return *responsePointer, nil
+}
+
+// getAssignTasksRunner gets a runner function for a given AssignTasksRequest, and a pointer to where its response will be stored.
+//
+// This runner function is suitable for running inside of a datastore transaction.
+func getAssignTasksRunner(r *swarming.AssignTasksRequest) (func(ctx context.Context, state *entities.QSchedulerState) error, **swarming.AssignTasksResponse) {
+	var response *swarming.AssignTasksResponse
+	return func(ctx context.Context, state *entities.QSchedulerState) error {
 		idles := make([]*reconciler.IdleWorker, len(r.IdleBots))
 		for i, v := range r.IdleBots {
 			idles[i] = &reconciler.IdleWorker{
@@ -84,7 +108,7 @@ func (s *QSchedulerServerImpl) AssignTasks(ctx context.Context, r *swarming.Assi
 			}
 		}
 
-		schedulerAssignments, err := sp.Reconciler.AssignTasks(ctx, sp.Scheduler, tutils.Timestamp(r.Time), idles...)
+		schedulerAssignments, err := state.Reconciler.AssignTasks(ctx, state.Scheduler, tutils.Timestamp(r.Time), idles...)
 		if err != nil {
 			return nil
 		}
@@ -101,18 +125,10 @@ func (s *QSchedulerServerImpl) AssignTasks(ctx context.Context, r *swarming.Assi
 				SliceNumber: slice,
 			}
 		}
-		if err := entities.Save(ctx, sp); err != nil {
-			return err
-		}
+
 		response = &swarming.AssignTasksResponse{Assignments: assignments}
 		return nil
-	}
-
-	if err := datastore.RunInTransaction(ctx, doAssign, nil); err != nil {
-		return nil, err
-	}
-
-	return response, nil
+	}, &response
 }
 
 // GetCancellations implements QSchedulerServer.
