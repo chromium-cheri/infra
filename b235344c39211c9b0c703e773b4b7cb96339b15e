@@ -328,6 +328,30 @@
       "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50ac911_5c2986a1",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T07:05:35Z",
+      "side": 1,
+      "message": "Then Gitiles view quota should not be an issue.",
+      "parentUuid": "c00d5462_1bd44f96",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "b235344c39211c9b0c703e773b4b7cb96339b15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

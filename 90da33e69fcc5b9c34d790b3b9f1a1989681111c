@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9009e25b_e4bf8598",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T07:05:35Z",
+      "side": 0,
+      "message": "I\u0027d suggest keeping the revision in ndb. Keeping more info is fine, since backfilling is painful.",
+      "range": {
+        "startLine": 162,
+        "startChar": 12,
+        "endLine": 162,
+        "endChar": 29
+      },
+      "revId": "90da33e69fcc5b9c34d790b3b9f1a1989681111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

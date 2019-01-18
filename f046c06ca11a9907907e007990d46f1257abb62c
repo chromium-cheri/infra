@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b835e92a_149fac38",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T07:05:35Z",
+      "side": 1,
+      "message": "we need the gitiles hostname here too",
+      "range": {
+        "startLine": 221,
+        "startChar": 31,
+        "endLine": 221,
+        "endChar": 36
+      },
+      "revId": "f046c06ca11a9907907e007990d46f1257abb62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3704df98_c72e95f1",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T07:05:35Z",
+      "side": 1,
+      "message": "since the report is not saved into ndb yet, this will cause some race bug.\n\nWe can add a field PostsubmitReport.visible, and set it to False by default and not show on UI.\nOnly when the data processing is done, we can set it to True and save it to ndb at line #426 above.",
+      "range": {
+        "startLine": 446,
+        "startChar": 15,
+        "endLine": 446,
+        "endChar": 35
+      },
+      "revId": "f046c06ca11a9907907e007990d46f1257abb62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ac7573_ed59fd25",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T07:05:35Z",
+      "side": 1,
+      "message": "Since it causes a write in GS, I\u0027d suggest using POST.",
+      "range": {
+        "startLine": 448,
+        "startChar": 16,
+        "endLine": 448,
+        "endChar": 19
+      },
+      "revId": "f046c06ca11a9907907e007990d46f1257abb62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
