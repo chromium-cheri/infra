@@ -9,6 +9,7 @@ from gae_libs import appengine_util
 from monorail_api import Issue
 from monorail_api import IssueTrackerAPI
 from services import issue_constants
+from services.issue_generator import FlakeDetectionGroupIssueGenerator
 
 
 def GetOpenIssues(query, monorail_project):
@@ -206,4 +207,18 @@ def UpdateIssueWithIssueGenerator(issue_id, issue_generator):
 
   UpdateBug(issue, issue_generator.GetComment(),
             issue_generator.GetMonorailProject())
+  issue_generator.OnIssueUpdated()
+
+
+def PostCommentOnMonorailBug(issue_id, issue_generator, comment):
+  """Posts a comment on monorail bug.
+
+  Args:
+    issue_id: Id of the issue to be updated.
+    issue_generator: A FlakyTestIssueGenerator object.
+    comment: Comment content.
+  """
+  issue = GetMergedDestinationIssueForId(issue_id,
+                                         issue_generator.GetMonorailProject())
+  UpdateBug(issue, comment, issue_generator.GetMonorailProject())
   issue_generator.OnIssueUpdated()
