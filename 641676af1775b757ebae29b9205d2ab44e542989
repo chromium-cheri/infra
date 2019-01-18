@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15655aa9_252fc692",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-18T00:11:45Z",
+      "side": 1,
+      "message": "Nit: In my opinion, this annotation should include the target name.\n\nI like the previously discussed rationale for error annotations, but I don\u0027t think it dictates that annotations must be verbatim identical. I think it dictates that they should only supply context not necessarily known to the function that threw the error.",
+      "revId": "641676af1775b757ebae29b9205d2ab44e542989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5560a0e_1aefe1df",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-18T00:11:45Z",
+      "side": 1,
+      "message": "delete",
+      "revId": "641676af1775b757ebae29b9205d2ab44e542989",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
