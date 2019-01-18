@@ -31,7 +31,7 @@ func TestAssignTasks(t *testing.T) {
 		ctx := gaetesting.TestingContext()
 		poolID := "Pool1"
 		admin := &QSchedulerAdminServerImpl{}
-		sch := &QSchedulerServerImpl{}
+		sch := &UnbatchedQSchedulerServer{}
 		_, err := admin.CreateSchedulerPool(ctx, &qscheduler.CreateSchedulerPoolRequest{
 			PoolId: poolID,
 			Config: &qscheduler.SchedulerPoolConfig{},
