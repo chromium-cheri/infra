@@ -33,6 +33,8 @@ class PostsubmitReport(ndb.Model):
 
   project = ndb.StringProperty(indexed=True)
 
+  branch = ndb.StringProperty(indexed=True)
+
   revision = ndb.StringProperty(indexed=False)
 
   commit_position = ndb.IntegerProperty(indexed=True)

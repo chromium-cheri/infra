@@ -179,7 +179,8 @@ def _RetrieveManifest(repo_url, revision, os_platform):
 class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
   PERMISSION_LEVEL = Permission.APP_SELF
 
-  def _ProcessFullRepositoryData(self, commit, data, full_gs_dir, build_id):
+  def _ProcessFullRepositoryData(self, commit, branch, data, full_gs_dir,
+                                 build_id):
     # Load the commit log first so that we could fail fast before redo all.
     repo_url = 'https://%s/%s' % (commit.host, commit.project)
     change_log = CachedGitilesRepository(FinditHttpClient(),
@@ -260,10 +261,12 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
 
     # Create a repository-level record so that it shows up on UI.
     PostsubmitReport(
-        key=ndb.Key(PostsubmitReport,
-                    '%s$%s$%s' % (commit.host, commit.project, commit.id)),
+        key=ndb.Key(
+            PostsubmitReport,
+            '%s$%s$%s$%s' % (commit.host, commit.project, branch, commit.id)),
         server_host=commit.host,
         project=commit.project,
+        branch=branch,
         revision=commit.id,
         commit_position=change_log.commit_position,
         commit_timestamp=change_log.committer.time,
@@ -336,8 +339,10 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
       self._ProcessCLPatchData(patch, data['files'], build_id)
     else:  # For a commit, we save the data by file and directory.
       assert build.input.gitiles_commit is not None, 'Expect a commit'
-      self._ProcessFullRepositoryData(build.input.gitiles_commit, data,
-                                      full_gs_dir, build_id)
+      self._ProcessFullRepositoryData(
+          build.input.gitiles_commit,
+          dict(build.input.properties.items())['branch'], data, full_gs_dir,
+          build_id)
 
   def HandlePost(self):
     """Loads the data from GS bucket, and dumps them into ndb."""
