@@ -12,6 +12,7 @@ from testing_utils import testing
 
 from test.test_util import future
 from proto import build_pb2
+from proto import common_pb2
 import expiration
 import model
 
@@ -45,7 +46,7 @@ class ExpireBuildTests(testing.AppengineTestCase):
 
     expiration.expire_build_leases()
     build = build.key.get()
-    self.assertEqual(build.status, model.BuildStatus.SCHEDULED)
+    self.assertEqual(build.proto.status, common_pb2.SCHEDULED)
     self.assertIsNone(build.lease_key)
     self.assertIsNone(build.leasee)
 
@@ -61,7 +62,7 @@ class ExpireBuildTests(testing.AppengineTestCase):
     build.put()
     expiration.expire_build_leases()
     build = build.key.get()
-    self.assertEqual(build.status, model.BuildStatus.COMPLETED)
+    self.assertTrue(build.is_complete)
 
   def test_expire_builds(self):
     build_time = utils.utcnow() - datetime.timedelta(days=365)
@@ -74,9 +75,8 @@ class ExpireBuildTests(testing.AppengineTestCase):
 
     expiration.expire_builds()
     build = build.key.get()
-    self.assertEqual(build.status, model.BuildStatus.COMPLETED)
-    self.assertEqual(build.result, model.BuildResult.CANCELED)
-    self.assertEqual(build.cancelation_reason, model.CancelationReason.TIMEOUT)
+    self.assertEqual(build.proto.status, common_pb2.INFRA_FAILURE)
+    self.assertTrue(build.proto.infra_failure_reason.resource_exhaustion)
     self.assertIsNone(build.lease_key)
 
   def test_delete_builds(self):

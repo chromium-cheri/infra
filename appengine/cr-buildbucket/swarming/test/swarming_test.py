@@ -1565,21 +1565,19 @@ class SwarmingTest(BaseTest):
     cases = [
         {
             'task_result': None,
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.FAILURE,
-            'failure_reason': model.FailureReason.INFRA_FAILURE,
+            'status': common_pb2.INFRA_FAILURE,
             'complete_time': utils.utcnow(),
         },
         {
             'task_result': {'state': 'PENDING'},
-            'status': model.BuildStatus.SCHEDULED,
+            'status': common_pb2.SCHEDULED,
         },
         {
             'task_result': {
                 'state': 'RUNNING',
                 'started_ts': '2018-01-29T21:15:02.649750',
             },
-            'status': model.BuildStatus.STARTED,
+            'status': common_pb2.STARTED,
             'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
         },
         {
@@ -1589,8 +1587,7 @@ class SwarmingTest(BaseTest):
                 'completed_ts': '2018-01-30T00:15:18.162860',
             },
             'build_run_result': {},
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.SUCCESS,
+            'status': common_pb2.SUCCESS,
             'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
@@ -1628,9 +1625,7 @@ class SwarmingTest(BaseTest):
                     ),
             },
             'status':
-                model.BuildStatus.COMPLETED,
-            'result':
-                model.BuildResult.SUCCESS,
+                common_pb2.SUCCESS,
             'bot_dimensions': [
                 common_pb2.StringPair(key='id', value='bot1'),
                 common_pb2.StringPair(key='os', value='Trusty'),
@@ -1653,9 +1648,7 @@ class SwarmingTest(BaseTest):
                 'completed_ts': '2018-01-30T00:15:18.162860',
             },
             'build_run_result': {},
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.FAILURE,
-            'failure_reason': model.FailureReason.BUILD_FAILURE,
+            'status': common_pb2.FAILURE,
             'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
@@ -1672,9 +1665,7 @@ class SwarmingTest(BaseTest):
                     'text': 'it is not good',
                 },
             },
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.FAILURE,
-            'failure_reason': model.FailureReason.INFRA_FAILURE,
+            'status': common_pb2.INFRA_FAILURE,
             'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
@@ -1686,9 +1677,7 @@ class SwarmingTest(BaseTest):
                 'completed_ts': '2018-01-30T00:15:18.162860',
             },
             'build_run_result': None,
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.FAILURE,
-            'failure_reason': model.FailureReason.INFRA_FAILURE,
+            'status': common_pb2.INFRA_FAILURE,
             'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
@@ -1700,9 +1689,7 @@ class SwarmingTest(BaseTest):
                 'completed_ts': '2018-01-30T00:15:18.162860',
             },
             'build_run_result_error': swarming._BUILD_RUN_RESULT_CORRUPTED,
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.FAILURE,
-            'failure_reason': model.FailureReason.INFRA_FAILURE,
+            'status': common_pb2.INFRA_FAILURE,
             'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
@@ -1714,9 +1701,7 @@ class SwarmingTest(BaseTest):
                 'started_ts': '2018-01-29T21:15:02.649750',
                 'completed_ts': '2018-01-30T00:15:18.162860',
             },
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.FAILURE,
-            'failure_reason': model.FailureReason.INFRA_FAILURE,
+            'status': common_pb2.INFRA_FAILURE,
             'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
@@ -1726,9 +1711,7 @@ class SwarmingTest(BaseTest):
                 'started_ts': '2018-01-29T21:15:02.649750',
                 'abandoned_ts': '2018-01-30T00:15:18.162860',
             },
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.FAILURE,
-            'failure_reason': model.FailureReason.INFRA_FAILURE,
+            'status': common_pb2.INFRA_FAILURE,
             'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
@@ -1738,9 +1721,7 @@ class SwarmingTest(BaseTest):
                 'started_ts': '2018-01-29T21:15:02.649750',
                 'completed_ts': '2018-01-30T00:15:18.162860',
             },
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.FAILURE,
-            'failure_reason': model.FailureReason.INFRA_FAILURE,
+            'status': common_pb2.INFRA_FAILURE,
             'start_time': datetime.datetime(2018, 1, 29, 21, 15, 2, 649750),
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
@@ -1749,9 +1730,8 @@ class SwarmingTest(BaseTest):
                 'state': 'EXPIRED',
                 'abandoned_ts': '2018-01-30T00:15:18.162860',
             },
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.CANCELED,
-            'cancelation_reason': model.CancelationReason.TIMEOUT,
+            'status': common_pb2.INFRA_FAILURE,
+            'resource_exhaustion': True,
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
         {
@@ -1759,9 +1739,7 @@ class SwarmingTest(BaseTest):
                 'state': 'KILLED',
                 'abandoned_ts': '2018-01-30T00:15:18.162860',
             },
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.CANCELED,
-            'cancelation_reason': model.CancelationReason.CANCELED_EXPLICITLY,
+            'status': common_pb2.CANCELED,
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
         {
@@ -1769,9 +1747,7 @@ class SwarmingTest(BaseTest):
                 'state': 'CANCELED',
                 'abandoned_ts': '2018-01-30T00:15:18.162860',
             },
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.CANCELED,
-            'cancelation_reason': model.CancelationReason.CANCELED_EXPLICITLY,
+            'status': common_pb2.CANCELED,
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
         {
@@ -1779,9 +1755,8 @@ class SwarmingTest(BaseTest):
                 'state': 'NO_RESOURCE',
                 'abandoned_ts': '2018-01-30T00:15:18.162860',
             },
-            'status': model.BuildStatus.COMPLETED,
-            'result': model.BuildResult.CANCELED,
-            'cancelation_reason': model.CancelationReason.TIMEOUT,
+            'status': common_pb2.INFRA_FAILURE,
+            'resource_exhaustion': True,
             'complete_time': datetime.datetime(2018, 1, 30, 0, 15, 18, 162860),
         },
     ]
@@ -1804,10 +1779,11 @@ class SwarmingTest(BaseTest):
       ).get_result()
 
       build = build.key.get()
-      self.assertEqual(build.status, case['status'])
-      self.assertEqual(build.result, case.get('result'))
-      self.assertEqual(build.failure_reason, case.get('failure_reason'))
-      self.assertEqual(build.cancelation_reason, case.get('cancelation_reason'))
+      self.assertEqual(build.proto.status, case['status'])
+      self.assertEqual(
+          build.proto.infra_failure_reason.resource_exhaustion,
+          case.get('resource_exhaustion', False)
+      )
       self.assertEqual(build.start_time, case.get('start_time'))
       self.assertEqual(build.complete_time, case.get('complete_time'))
       self.assertEqual(
@@ -1817,10 +1793,7 @@ class SwarmingTest(BaseTest):
 
       expected_steps = case.get('build_steps') or []
       actual_build_steps = steps_key.get()
-      self.assertTrue(
-          build.status != model.BuildStatus.COMPLETED or
-          actual_build_steps is not None
-      )
+      self.assertTrue(not build.is_complete or actual_build_steps is not None)
       step_container = build_pb2.Build()
       if actual_build_steps:
         step_container = actual_build_steps.step_container
@@ -2154,8 +2127,7 @@ class SubNotifyTest(BaseTest):
     self.handler.post()
 
     build = build.key.get()
-    self.assertEqual(build.status, model.BuildStatus.COMPLETED)
-    self.assertEqual(build.result, model.BuildResult.SUCCESS)
+    self.assertEqual(build.proto.status, common_pb2.SUCCESS)
 
   def test_post_with_different_swarming_hostname(self):
     build = mkBuild(
@@ -2330,6 +2302,7 @@ class CronUpdateTest(BaseTest):
   def setUp(self):
     super(CronUpdateTest, self).setUp()
     self.build = mkBuild(
+        proto=build_pb2.Build(status=common_pb2.STARTED),
         start_time=self.now + datetime.timedelta(seconds=1),
         parameters={
             model.BUILDER_PARAMETER: 'release',
@@ -2337,7 +2310,6 @@ class CronUpdateTest(BaseTest):
         tags=['builder:release'],
         swarming_hostname='chromium-swarm.appsot.com',
         swarming_task_id='deadeef',
-        status=model.BuildStatus.STARTED,
         lease_key=123,
         lease_expiration_date=self.now + datetime.timedelta(minutes=5),
         leasee=auth.Anonymous,
@@ -2361,7 +2333,7 @@ class CronUpdateTest(BaseTest):
     build = self.build
     swarming.CronUpdateBuilds().update_build_async(build).get_result()
     build = build.key.get()
-    self.assertEqual(build.status, model.BuildStatus.STARTED)
+    self.assertEqual(build.proto.status, common_pb2.STARTED)
     self.assertIsNotNone(build.lease_key)
     self.assertIsNone(build.complete_time)
     self.assertIsNotNone(build.result_details)
@@ -2372,8 +2344,7 @@ class CronUpdateTest(BaseTest):
 
     swarming.CronUpdateBuilds().update_build_async(build).get_result()
     build = build.key.get()
-    self.assertEqual(build.status, model.BuildStatus.COMPLETED)
-    self.assertEqual(build.result, model.BuildResult.SUCCESS)
+    self.assertEqual(build.proto.status, common_pb2.SUCCESS)
     self.assertIsNone(build.lease_key)
     self.assertIsNotNone(build.complete_time)
     self.assertIsNotNone(build.result_details)
@@ -2385,9 +2356,7 @@ class CronUpdateTest(BaseTest):
     build = self.build
     swarming.CronUpdateBuilds().update_build_async(build).get_result()
     build = build.key.get()
-    self.assertEqual(build.status, model.BuildStatus.COMPLETED)
-    self.assertEqual(build.result, model.BuildResult.FAILURE)
-    self.assertEqual(build.failure_reason, model.FailureReason.INFRA_FAILURE)
+    self.assertEqual(build.proto.status, common_pb2.INFRA_FAILURE)
     self.assertIsNotNone(build.result_details)
     self.assertIsNone(build.lease_key)
     self.assertIsNotNone(build.complete_time)
@@ -2481,7 +2450,7 @@ def b64json(data):
 def mkBuild(**kwargs):
   args = dict(
       id=1,
-      proto=build_pb2.Build(),
+      proto=build_pb2.Build(status=common_pb2.SCHEDULED),
       bucket_id='chromium/try',
       create_time=utils.utcnow(),
       created_by=auth.Identity('user', 'john@example.com'),

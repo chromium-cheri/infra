@@ -11,6 +11,7 @@ from components import auth
 from components import utils
 from testing_utils import testing
 
+from proto import build_pb2
 from proto import common_pb2
 from proto.config import project_config_pb2
 from test.test_util import future
@@ -51,6 +52,7 @@ class SearchTest(testing.AppengineTestCase):
     self.chromium_try = project_config_pb2.Bucket(name='try')
     self.test_build = model.Build(
         id=model.create_build_ids(self.now, 1)[0],
+        proto=build_pb2.Build(status=common_pb2.SCHEDULED),
         bucket_id='chromium/try',
         create_time=self.now,
         tags=[self.INDEXED_TAG],
@@ -104,6 +106,7 @@ class SearchTest(testing.AppengineTestCase):
 
   def put_build(self, build):
     """Puts a build and updates tag index."""
+    build.proto = build.proto or build_pb2.Build(status=common_pb2.SCHEDULED)
     build.bucket_id = build.bucket_id or self.test_build.bucket_id
     build.put()
 
@@ -221,8 +224,7 @@ class SearchTest(testing.AppengineTestCase):
   def test_filter_by_status(self):
     self.put_build(self.test_build)
     build2 = model.Build(
-        status=model.BuildStatus.COMPLETED,
-        result=model.BuildResult.SUCCESS,
+        proto=build_pb2.Build(status=common_pb2.SUCCESS),
         create_time=utils.utcnow(),
         complete_time=utils.utcnow() + datetime.timedelta(seconds=1),
         canary=False,
@@ -257,8 +259,7 @@ class SearchTest(testing.AppengineTestCase):
   def test_filter_by_status_v2(self):
     self.put_build(self.test_build)
     build2 = model.Build(
-        status=model.BuildStatus.COMPLETED,
-        result=model.BuildResult.SUCCESS,
+        proto=build_pb2.Build(status=common_pb2.SUCCESS),
         create_time=utils.utcnow(),
         complete_time=utils.utcnow() + datetime.timedelta(seconds=1),
         canary=False,

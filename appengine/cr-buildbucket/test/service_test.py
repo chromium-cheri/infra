@@ -13,6 +13,7 @@ from testing_utils import testing
 import mock
 
 from proto import build_pb2
+from proto import common_pb2
 from proto.config import service_config_pb2
 from test import test_util
 from test.test_util import future
@@ -149,13 +150,9 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_cancel(self):
     self.test_build.put()
     build = service.cancel(self.test_build.key.id(), human_reason='nope')
-    self.assertEqual(build.status, model.BuildStatus.COMPLETED)
+    self.assertEqual(build.proto.status, common_pb2.CANCELED)
     self.assertEqual(build.status_changed_time, utils.utcnow())
     self.assertEqual(build.complete_time, utils.utcnow())
-    self.assertEqual(build.result, model.BuildResult.CANCELED)
-    self.assertEqual(
-        build.cancelation_reason, model.CancelationReason.CANCELED_EXPLICITLY
-    )
     self.assertEqual(
         build.cancel_reason_v2,
         build_pb2.CancelReason(
@@ -185,8 +182,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
       service.cancel(self.test_build.key.id())
 
   def test_cancel_completed_build(self):
-    self.test_build.status = model.BuildStatus.COMPLETED
-    self.test_build.result = model.BuildResult.SUCCESS
+    self.test_build.proto.status = common_pb2.SUCCESS
     self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
     with self.assertRaises(errors.BuildIsCompletedError):
@@ -307,8 +303,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
   def test_cannot_lease_completed_build(self):
     build = self.test_build
-    build.status = model.BuildStatus.COMPLETED
-    build.result = model.BuildResult.SUCCESS
+    build.proto.status = common_pb2.SUCCESS
     build.complete_time = utils.utcnow()
     build.put()
     self.assertFalse(self.lease())
@@ -318,7 +313,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_reset(self):
     self.lease()
     build = service.reset(self.test_build.key.id())
-    self.assertEqual(build.status, model.BuildStatus.SCHEDULED)
+    self.assertEqual(build.proto.status, common_pb2.SCHEDULED)
     self.assertEqual(build.status_changed_time, utils.utcnow())
     self.assertIsNone(build.lease_key)
     self.assertIsNone(build.lease_expiration_date)
@@ -333,8 +328,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     service.reset(build_id)
 
   def test_reset_completed_build(self):
-    self.test_build.status = model.BuildStatus.COMPLETED
-    self.test_build.result = model.BuildResult.SUCCESS
+    self.test_build.proto.status = common_pb2.SUCCESS
     self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
 
@@ -374,7 +368,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
   def test_start(self):
     self.lease()
     self.start(url='http://localhost', canary=True)
-    self.assertEqual(self.test_build.status, model.BuildStatus.STARTED)
+    self.assertEqual(self.test_build.proto.status, common_pb2.STARTED)
     self.assertEqual(self.test_build.url, 'http://localhost')
     self.assertEqual(self.test_build.start_time, self.now)
     self.assertTrue(self.test_build.canary)
@@ -395,8 +389,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
       service.start(self.test_build.key.id(), 42, None, False)
 
   def test_start_completed_build(self):
-    self.test_build.status = model.BuildStatus.COMPLETED
-    self.test_build.result = model.BuildResult.SUCCESS
+    self.test_build.proto.status = common_pb2.SUCCESS
     self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
     with self.assertRaises(errors.BuildIsCompletedError):
@@ -461,11 +454,7 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.assertEqual(build.lease_expiration_date, new_expiration_date)
 
   def test_heartbeat_completed(self):
-    self.test_build.status = model.BuildStatus.COMPLETED
-    self.test_build.result = model.BuildResult.CANCELED
-    self.test_build.cancelation_reason = (
-        model.CancelationReason.CANCELED_EXPLICITLY
-    )
+    self.test_build.proto.status = common_pb2.CANCELED
     self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
 
@@ -478,9 +467,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
       )
 
   def test_heartbeat_timed_out(self):
-    self.test_build.status = model.BuildStatus.COMPLETED
-    self.test_build.result = model.BuildResult.CANCELED
-    self.test_build.cancelation_reason = model.CancelationReason.TIMEOUT
+    self.test_build.proto.status = common_pb2.INFRA_FAILURE
+    build.proto.infra_failure_reason.resource_exhaustion = True
     self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
 
@@ -542,9 +530,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.lease()
     self.start()
     self.succeed(result_details={'properties': {'foo': 'bar',}})
-    self.assertEqual(self.test_build.status, model.BuildStatus.COMPLETED)
+    self.assertEqual(self.test_build.proto.status, common_pb2.SUCCESS)
     self.assertEqual(self.test_build.status_changed_time, utils.utcnow())
-    self.assertEqual(self.test_build.result, model.BuildResult.SUCCESS)
     self.assertIsNotNone(self.test_build.complete_time)
 
     out_props = model.BuildOutputProperties.key_for(self.test_build.key).get()
@@ -553,9 +540,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     )
 
   def test_succeed_timed_out_build(self):
-    self.test_build.status = model.BuildStatus.COMPLETED
-    self.test_build.result = model.BuildResult.CANCELED
-    self.test_build.cancelation_reason = model.CancelationReason.TIMEOUT
+    self.test_build.proto.status = common_pb2.INFRA_FAILURE
+    build.proto.infra_failure_reason.resource_exhaustion = True
     self.test_build.complete_time = utils.utcnow()
     self.test_build.put()
     with self.assertRaises(errors.BuildIsCompletedError):
@@ -583,9 +569,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
     self.test_build = service.fail(
         self.test_build.key.id(), self.test_build.lease_key
     )
-    self.assertEqual(self.test_build.status, model.BuildStatus.COMPLETED)
+    self.assertEqual(self.test_build.proto.status, common_pb2.FAILURE)
     self.assertEqual(self.test_build.status_changed_time, utils.utcnow())
-    self.assertEqual(self.test_build.result, model.BuildResult.FAILURE)
     self.assertIsNotNone(self.test_build.complete_time)
 
   def test_fail_with_details(self):

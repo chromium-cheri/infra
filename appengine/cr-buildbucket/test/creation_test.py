@@ -66,6 +66,7 @@ class CreationTest(testing.AppengineTestCase):
 
     self.test_build = model.Build(
         id=model.create_build_ids(self.now, 1)[0],
+        proto=build_pb2.Build(status=common_pb2.SCHEDULED),
         bucket_id='chromium/try',
         create_time=self.now,
         parameters={

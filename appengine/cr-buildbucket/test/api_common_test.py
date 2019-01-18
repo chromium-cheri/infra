@@ -13,6 +13,7 @@ from google.protobuf import struct_pb2
 from test import test_util
 from testing_utils import testing
 
+from proto import common_pb2
 import api_common
 import config
 import model
@@ -85,8 +86,7 @@ class ApiCommonTests(testing.AppengineTestCase):
   def test_build_to_dict_full(self):
     self.test_build.start_time = datetime.datetime(2017, 1, 2)
     self.test_build.complete_time = datetime.datetime(2017, 1, 2)
-    self.test_build.status = model.BuildStatus.COMPLETED
-    self.test_build.result = model.BuildResult.SUCCESS
+    self.test_build.proto.status = common_pb2.SUCCESS
     self.test_build.result_details = {'result': 'nice'}
     self.test_build.service_account = 'robot@example.com'
     expected = {

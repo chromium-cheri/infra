@@ -80,12 +80,11 @@ class BaseTestCase(testing.AppengineTestCase):
   ):
     build_kwargs = dict(
         id=model.create_build_ids(self.now, 1)[0],
+        proto=build_pb2.Build(status=common_pb2.SUCCESS),
         bucket_id=bucket_id,
         parameters={
             model.BUILDER_PARAMETER: builder_name,
         },
-        status=model.BuildStatus.COMPLETED,
-        result=model.BuildResult.SUCCESS,
         created_by=auth.Identity('user', 'johndoe@example.com'),
     )
     build_kwargs['parameters'].update(kwargs.pop('parameters', {}))
@@ -296,7 +295,7 @@ class UpdateBuildTests(BaseTestCase):
   def mock_build(self, build_id):
     build = model.Build(
         id=build_id,
-        status=model.BuildStatus.STARTED,
+        proto=build_pb2.Build(status=common_pb2.STARTED),
         bucket_id='chromium/try',
         created_by=auth.Identity('user', 'foo@google.com'),
         create_time=utils.utcnow(),

@@ -23,6 +23,8 @@ from testing_utils import testing
 import mock
 import gae_ts_mon
 
+from proto import build_pb2
+from proto import common_pb2
 from proto import rpc_pb2
 from test import test_util
 from test.test_util import future, future_exception
@@ -34,7 +36,6 @@ import errors
 import model
 import search
 import service
-import v2
 import user
 
 
@@ -60,6 +61,7 @@ class V1ApiTest(testing.EndpointsTestCase):
     self.future_ts = str(utils.datetime_to_timestamp(self.future_date))
     self.test_build = model.Build(
         id=1,
+        proto=build_pb2.Build(status=common_pb2.SCHEDULED),
         bucket_id='chromium/try',
         create_time=datetime.datetime(2017, 1, 1),
         parameters={
@@ -218,6 +220,7 @@ class V1ApiTest(testing.EndpointsTestCase):
   def test_retry(self, add_async):
     props = {'foo': 'bar'}
     build = model.Build(
+        proto=build_pb2.Build(status=common_pb2.SCHEDULED),
         bucket_id='chromium/try',
         parameters={
             model.BUILDER_PARAMETER: 'linux',
@@ -291,7 +294,10 @@ class V1ApiTest(testing.EndpointsTestCase):
         ),
     )
 
-    build = model.Build(bucket_id='chromium/readonly')
+    build = model.Build(
+        proto=build_pb2.Build(status=common_pb2.SCHEDULED),
+        bucket_id='chromium/readonly'
+    )
     build.put()
     self.call_api('retry', {'id': build.key.id()}, status=403)
 
@@ -303,6 +309,7 @@ class V1ApiTest(testing.EndpointsTestCase):
 
     build2 = model.Build(
         id=2,
+        proto=build_pb2.Build(status=common_pb2.SCHEDULED),
         bucket_id='chromium/ci',
         swarming_hostname=self.test_build.swarming_hostname,
         input_properties=struct_pb2.Struct(),
@@ -619,6 +626,7 @@ class V1ApiTest(testing.EndpointsTestCase):
     self.test_build.lease_expiration_date = self.future_date
     build2 = model.Build(
         id=2,
+        proto=build_pb2.Build(status=common_pb2.SCHEDULED),
         bucket_id='chromium/try',
         lease_expiration_date=self.future_date,
         input_properties=struct_pb2.Struct(),
