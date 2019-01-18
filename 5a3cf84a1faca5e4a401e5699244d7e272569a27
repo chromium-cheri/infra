@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38a9192a_df4cb15d",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-01-18T16:15:07Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 255,
+        "startChar": 30,
+        "endLine": 255,
+        "endChar": 62
+      },
+      "revId": "5a3cf84a1faca5e4a401e5699244d7e272569a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bca7237_18bb190c",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_feedback.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-01-18T16:15:07Z",
+      "side": 1,
+      "message": "What you want is https://godoc.org/github.com/golang/protobuf/ptypes#Timestamp",
+      "revId": "5a3cf84a1faca5e4a401e5699244d7e272569a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
