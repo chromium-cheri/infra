@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36785f70_072cc878",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 785,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-18T01:22:04Z",
+      "side": 1,
+      "message": "Should we have a dedicated function instead of adding a comment type?",
+      "range": {
+        "startLine": 785,
+        "startChar": 6,
+        "endLine": 785,
+        "endChar": 54
+      },
+      "revId": "56d5b01ae0e5cd235b6c719d269811d48e82f6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
