@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55255aef_df58107a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-18T00:08:27Z",
+      "side": 1,
+      "message": "Do we need this commented repeated (with slight variations) for each cron entry?",
+      "revId": "33d3be863a93c98f821d231f0927e9ff099717a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
