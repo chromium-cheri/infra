@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "325f1ca0_f14d8891",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/ensure-pool-healthy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-18T20:35:03Z",
+      "side": 1,
+      "message": "nit: no space between ellipsis and MODEL",
+      "range": {
+        "startLine": 29,
+        "startChar": 85,
+        "endLine": 29,
+        "endChar": 87
+      },
+      "revId": "5d3c17bf194c3b5d754793b684c065f54acf2dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
