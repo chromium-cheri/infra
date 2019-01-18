@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b6a6bb7_4df3f000",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-18T23:04:57Z",
+      "side": 1,
+      "message": "does this composite index exist?",
+      "range": {
+        "startLine": 113,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 27
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77aac26_c2e1ea4e",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-18T23:04:57Z",
+      "side": 1,
+      "message": "does this composite index exist?",
+      "range": {
+        "startLine": 258,
+        "startChar": 18,
+        "endLine": 258,
+        "endChar": 31
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4a54173_14454a5b",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-18T23:04:57Z",
+      "side": 1,
+      "message": "Note that this is indexed only for Build entities that had this property when they were saves last time. Indexes for ComputedProperty does not work retroactively.",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 11
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
