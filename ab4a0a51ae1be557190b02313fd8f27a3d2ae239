@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "c51216c5_b2368316",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-19T00:58:09Z",
+      "side": 1,
+      "message": "see definition of the status_legacy. It has name\u003d\u0027status\u0027. The query sent to datastore did not actually change.",
+      "parentUuid": "9f561e28_4dd581bb",
+      "range": {
+        "startLine": 258,
+        "startChar": 18,
+        "endLine": 258,
+        "endChar": 31
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4a54173_14454a5b",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 4
