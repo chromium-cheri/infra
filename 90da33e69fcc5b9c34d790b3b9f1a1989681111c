@@ -22,6 +22,29 @@
       "revId": "90da33e69fcc5b9c34d790b3b9f1a1989681111c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a78bee96_4850befe",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-19T05:21:41Z",
+      "side": 0,
+      "message": "we must keep it in case Code Search needs this revision instead of the revision of the latest commit which changed a source file. Although it is unlikely, but better to keep it in case.",
+      "range": {
+        "startLine": 22,
+        "startChar": 2,
+        "endLine": 22,
+        "endChar": 10
+      },
+      "revId": "90da33e69fcc5b9c34d790b3b9f1a1989681111c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
