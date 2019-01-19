@@ -15,6 +15,8 @@
 package frontend
 
 import (
+	//"fmt"
+	//"sync"
 	"testing"
 	"time"
 
@@ -22,8 +24,9 @@ import (
 	"go.chromium.org/luci/appengine/gaetesting"
 
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
-	"infra/appengine/qscheduler-swarming/app/state/operations"
+	//"infra/appengine/qscheduler-swarming/app/state/batcher"
 	"infra/qscheduler/qslib/tutils"
+
 	swarming "infra/swarming"
 )
 
@@ -100,7 +103,7 @@ func TestAssignTasks(t *testing.T) {
 }
 
 // TODO(akeshet): Move this to whichever package GetProvisionableLabels ends up in.
-func TestGetProvisionableLabels(t *testing.T) {
+/*func TestGetProvisionableLabels(t *testing.T) {
 	cases := []struct {
 		caseName        string
 		sliceDimensions [][]string
@@ -169,9 +172,9 @@ func TestGetProvisionableLabels(t *testing.T) {
 			})
 		})
 	}
-}
+}*/
 
-func TestGetAccountId(t *testing.T) {
+/*func TestGetAccountId(t *testing.T) {
 	cases := []struct {
 		name            string
 		tags            []string
@@ -217,4 +220,4 @@ func TestGetAccountId(t *testing.T) {
 			})
 		})
 	}
-}
+}*/
