@@ -15,16 +15,12 @@
 package state
 
 import (
-	"context"
 	"time"
 
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
 	"infra/qscheduler/qslib/reconciler"
 	"infra/qscheduler/qslib/scheduler"
 )
-
-// Operation is the type for functions that examine and mutate a state.
-type Operation func(ctx context.Context, state *QScheduler) error
 
 // QScheduler encapsulates the state of a scheduler.
 type QScheduler struct {
