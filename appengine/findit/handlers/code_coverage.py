@@ -29,6 +29,13 @@ from model.code_coverage import PresubmitReport
 from waterfall import waterfall_config
 
 # List of Gerrit projects that the Code Coverage service supports.
+_SUPPORTED_PROJECTS = {
+    'chromium': {
+        'gitiles_host': 'chromium.googlesource.com',
+        'gerrit_host': 'chromium-review.googlesource.com',
+        'project': 'chromium/src',
+    },
+}
 _PROJECTS_WHITELIST = set(['chromium/src'])
 _ALLOWED_GITILES_HOST = set([
     'android.googlesource.com',
@@ -530,7 +537,7 @@ class ServeCodeCoverageData(BaseHandler):
                 -PostsubmitReport.commit_timestamp)
         entities, _, _ = query.fetch_page(100)
         data = [e._to_dict() for e in entities]
-        template = 'coverage/codebase_view.html'
+        template = 'coverage/project_view.html'
         data_type = 'codebase'
       else:
         key = ndb.Key(PostsubmitReport, '%s$%s$%s' % (host, project, revision))
