@@ -15,15 +15,19 @@
 package frontend
 
 import (
+	"sync"
 	"testing"
 	"time"
+	"fmt"
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/appengine/gaetesting"
 
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
+	"infra/appengine/qscheduler-swarming/app/frontend/internal/batcher"
 	"infra/appengine/qscheduler-swarming/app/frontend/internal/operations"
 	"infra/qscheduler/qslib/tutils"
+
 	swarming "infra/swarming"
 )
 
@@ -198,4 +202,124 @@ func TestGetAccountId(t *testing.T) {
 			})
 		})
 	}
+}
+
+func TestBatcherBehavior(t *testing.T) {
+	Convey("Given a testing context with a scheduler pool, and a batcher for that pool", t, func() {
+		ctx := gaetesting.TestingContext()
+		poolID := "Pool1"
+		admin := &QSchedulerAdminServerImpl{}
+		//sch := &UnbatchedQSchedulerServer{}
+		_, err := admin.CreateSchedulerPool(ctx, &qscheduler.CreateSchedulerPoolRequest{
+			PoolId: poolID,
+			Config: &qscheduler.SchedulerPoolConfig{},
+		})
+		So(err, ShouldBeNil)
+
+		b := batcher.NewForTest(poolID)
+
+		Convey("when a request for a different pool is sent to the batcher, then batcher should panic.", func() {
+			f := func() {
+				b.NotifyTasks(ctx, &swarming.NotifyTasksRequest{SchedulerId: "OtherPool"})
+			}
+			So(f, ShouldPanic)
+		})
+
+		Convey("when a notification is sent to the batcher", func() {
+			taskID := "Task1"
+			req := swarming.NotifyTasksRequest{
+				SchedulerId: poolID,
+				Notifications: []*swarming.NotifyTasksItem{
+					{
+						Time: tutils.TimestampProto(time.Now()),
+						Task: &swarming.TaskSpec{
+							Id:    taskID,
+							State: swarming.TaskState_PENDING,
+							Slices: []*swarming.SliceSpec{
+								{},
+							},
+						},
+					},
+				},
+			}
+			wg := sync.WaitGroup{}
+			wg.Add(1)
+			var resp *swarming.NotifyTasksResponse
+			var err error
+			go func() {
+				resp, err = b.NotifyTasks(ctx, &req)
+				wg.Done()
+			}()
+
+			Convey("prior to datastore write, request should be blocked.", func() {
+				So(resp, ShouldBeNil)
+				So(err, ShouldBeNil)
+			})
+
+			Convey("upon datastore write, requests should return, and results should be reflected in scheduler.", func() {
+				b.W()
+				wg.Wait()
+				So(resp, ShouldNotBeNil)
+				So(err, ShouldBeNil)
+				v := &QSchedulerViewServerImpl{}
+				inspection, err := v.InspectPool(ctx, &qscheduler.InspectPoolRequest{PoolId: poolID})
+				So(err, ShouldBeNil)
+				So(inspection.NumWaitingTasks, ShouldEqual, 1)
+			})
+		})
+
+		Convey("when 3 notifications are sent to the batcher", func() {
+			n := 3
+			responses := make([]*swarming.NotifyTasksResponse, n)
+			errors := make([]error, n)
+			w1 := sync.WaitGroup{}
+			w1.Add(1)
+			w1Once := sync.Once{}
+			wAll := sync.WaitGroup{}
+			wAll.Add(n)
+
+			for i := 0; i<n; i++ {
+				taskID := fmt.Sprintf("Task%d", i)
+				req := swarming.NotifyTasksRequest{
+					SchedulerId: poolID,
+					Notifications: []*swarming.NotifyTasksItem{
+						{
+							Time: tutils.TimestampProto(time.Now()),
+							Task: &swarming.TaskSpec{
+								Id:    taskID,
+								State: swarming.TaskState_PENDING,
+								Slices: []*swarming.SliceSpec{
+									{},
+								},
+							},
+						},
+					},
+				}
+				go func(index int) {
+					responses[index], errors[index] = b.NotifyTasks(ctx, &req)
+					w1Once.Do(func(){
+						w1.Done()
+					})
+					wAll.Done()
+				}(i)
+			}
+
+			Convey("upon datastore write, 1 request should return, and results should be reflected in scheduler", func() {
+				b.W()
+				w1.Wait()
+				v := &QSchedulerViewServerImpl{}
+				inspection, err := v.InspectPool(ctx, &qscheduler.InspectPoolRequest{PoolId: poolID})
+				So(err, ShouldBeNil)
+				So(inspection.NumWaitingTasks, ShouldEqual, 1)
+
+				Convey("upon a second datastore write, the remaining requests should return and be reflected in scheduler", func() {
+					b.W()
+					wAll.Wait()
+					inspection, err = v.InspectPool(ctx, &qscheduler.InspectPoolRequest{PoolId: poolID})
+					So(err, ShouldBeNil)
+					So(inspection.NumWaitingTasks, ShouldEqual, 3)
+				})
+			})
+		})
+	})
 }
