@@ -12,7 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-package frontend
+package operations
 
 import (
 	"context"
@@ -25,26 +25,46 @@ import (
 	"github.com/pkg/errors"
 
 	"go.chromium.org/luci/common/data/stringset"
-	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/data/strpair"
+	"go.chromium.org/luci/common/logging"
 
 	"infra/qscheduler/qslib/reconciler"
+	"infra/qscheduler/qslib/scheduler"
 	"infra/qscheduler/qslib/tutils"
 )
 
-// operation is the type for operations that examine and mutate the state of a QScheduler datastore
-// entity.
-type operation func(ctx context.Context, state *entities.QSchedulerState) error
+// AccountIDTagKey is the key used in Task tags to specify which quotascheduler
+// account the task should be charged to.
+const AccountIDTagKey = "qs_account"
 
-// getAssignTasksOperation gets an operation function for a given AssignTasksRequest, and a pointer to where its response
-// will be stored.
-func getAssignTasksOperation(r *swarming.AssignTasksRequest) (operation, **swarming.AssignTasksResponse) {
-	var response *swarming.AssignTasksResponse
-	return func(ctx context.Context, state *entities.QSchedulerState) error {
+// Operation is the type for operations that examine and mutate the state of a QScheduler datastore
+// entity.
+type Operation func(ctx context.Context, state *entities.QSchedulerState) error
+
+// AssignResult holds an eventual result from from an AssignTasks operation, or an error.
+type AssignResult struct {
+	Response *swarming.AssignTasksResponse
+	Error    error
+}
+
+// SetError nulls out any Response and sets the given error.
+func (a *AssignResult) SetError(err error) {
+	a.Response = nil
+	a.Error = err
+}
+
+// AssignTasks returns an operation that will perform the given Assign request,
+// and result object that will get the results after the operation is run.
+func AssignTasks(r *swarming.AssignTasksRequest) (Operation, *AssignResult) {
+	var response AssignResult
+	return func(ctx context.Context, state *entities.QSchedulerState) (err error) {
+		defer func() {
+			response.Error = err
+		}()
 		idles := make([]*reconciler.IdleWorker, len(r.IdleBots))
 		for i, v := range r.IdleBots {
 			idles[i] = &reconciler.IdleWorker{
-				ID: WorkerID(v.BotId),
+				ID: scheduler.WorkerID(v.BotId),
 				// TODO(akeshet): Compute provisionable labels properly. This should actually
 				// be the workers label set minus the scheduler pool's label set.
 				ProvisionableLabels: stringset.NewFromSlice(v.Dimensions...),
@@ -53,7 +73,7 @@ func getAssignTasksOperation(r *swarming.AssignTasksRequest) (operation, **swarm
 
 		schedulerAssignments, err := state.Reconciler.AssignTasks(ctx, state.Scheduler, tutils.Timestamp(r.Time), idles...)
 		if err != nil {
-			return nil
+			return err
 		}
 
 		assignments := make([]*swarming.TaskAssignment, len(schedulerAssignments))
@@ -69,14 +89,32 @@ func getAssignTasksOperation(r *swarming.AssignTasksRequest) (operation, **swarm
 			}
 		}
 
-		response = &swarming.AssignTasksResponse{Assignments: assignments}
+		response.Response = &swarming.AssignTasksResponse{Assignments: assignments}
 		return nil
 	}, &response
 }
 
-func getNotifyTasksOperation(r *swarming.NotifyTasksRequest) (operation, **swarming.NotifyTasksResponse) {
-	var response *swarming.NotifyTasksResponse
-	return func(ctx context.Context, sp *entities.QSchedulerState) error {
+// NotifyResult holds an eventual result from from a NotifyTasks operation, or an error.
+type NotifyResult struct {
+	Response *swarming.NotifyTasksResponse
+	Error    error
+}
+
+// SetError nulls out any Response and sets the given error.
+func (a *NotifyResult) SetError(err error) {
+	a.Response = nil
+	a.Error = err
+}
+
+// NotifyTasks returns an operation that will perform the given Notify request,
+// and result object that will get the results after the operation is run.
+func NotifyTasks(r *swarming.NotifyTasksRequest) (Operation, *NotifyResult) {
+	var response NotifyResult
+	return func(ctx context.Context, sp *entities.QSchedulerState) (err error) {
+		defer func() {
+			response.Error = err
+		}()
+
 		if sp.Config == nil {
 			return errors.Errorf("Scheduler with id %s has nil config.", r.SchedulerId)
 		}
@@ -98,13 +136,13 @@ func getNotifyTasksOperation(r *swarming.NotifyTasksRequest) (operation, **swarm
 			// because the scheduler pays no attention to label or RUNNING or ABSENT
 			// tasks.
 			if t == reconciler.TaskInstant_WAITING {
-				if provisionableLabels, err = getProvisionableLabels(n); err != nil {
+				if provisionableLabels, err = ProvisionableLabels(n); err != nil {
 					logging.Warningf(ctx, err.Error())
 					sp.Reconciler.TaskError(n.Task.Id, err.Error())
 					continue
 				}
 
-				if accountID, err = getAccountID(n); err != nil {
+				if accountID, err = GetAccountID(n); err != nil {
 					logging.Warningf(ctx, err.Error())
 					sp.Reconciler.TaskError(n.Task.Id, err.Error())
 					continue
@@ -131,14 +169,14 @@ func getNotifyTasksOperation(r *swarming.NotifyTasksRequest) (operation, **swarm
 			}
 			logging.Debugf(ctx, "Scheduler with id %s successfully applied task update %+v", r.SchedulerId, update)
 		}
-		response = &swarming.NotifyTasksResponse{}
+		response.Response = &swarming.NotifyTasksResponse{}
 		return nil
 	}, &response
 }
 
-// getProvisionableLabels determines the provisionable labels for a given task,
+// ProvisionableLabels determines the provisionable labels for a given task,
 // based on the dimensions of its slices.
-func getProvisionableLabels(n *swarming.NotifyTasksItem) ([]string, error) {
+func ProvisionableLabels(n *swarming.NotifyTasksItem) ([]string, error) {
 	switch len(n.Task.Slices) {
 	case 1:
 		return []string{}, nil
@@ -160,8 +198,8 @@ func getProvisionableLabels(n *swarming.NotifyTasksItem) ([]string, error) {
 	}
 }
 
-// getAccountID determines the account id for a given task, based on its tags.
-func getAccountID(n *swarming.NotifyTasksItem) (string, error) {
+// GetAccountID determines the account id for a given task, based on its tags.
+func GetAccountID(n *swarming.NotifyTasksItem) (string, error) {
 	m := strpair.ParseMap(n.Task.Tags)
 	accounts := m[AccountIDTagKey]
 	switch len(accounts) {
