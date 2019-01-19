@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c3041d23_8d7984dd",
+        "filename": "appengine/cr-buildbucket/expiration.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-19T00:45:39Z",
+      "side": 1,
+      "message": "it does not need a composite index. the IN will create two parallel queries for two statuses",
+      "parentUuid": "9b6a6bb7_4df3f000",
+      "range": {
+        "startLine": 113,
+        "startChar": 18,
+        "endLine": 113,
+        "endChar": 27
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a77aac26_c2e1ea4e",
         "filename": "appengine/cr-buildbucket/metrics.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8ca2a55b_ac2f4d91",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-19T00:45:39Z",
+      "side": 1,
+      "message": "same here",
+      "parentUuid": "a77aac26_c2e1ea4e",
+      "range": {
+        "startLine": 258,
+        "startChar": 18,
+        "endLine": 258,
+        "endChar": 31
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4a54173_14454a5b",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-01-18T23:04:57Z",
       "side": 1,
       "message": "Note that this is indexed only for Build entities that had this property when they were saves last time. Indexes for ComputedProperty does not work retroactively.",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 11
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26b711b5_d21bfc15",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-19T00:45:39Z",
+      "side": 1,
+      "message": "status_v2 was here before this CL. Maybe I missing your point",
+      "parentUuid": "d4a54173_14454a5b",
       "range": {
         "startLine": 168,
         "startChar": 2,
