@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "9f561e28_4dd581bb",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-19T00:56:41Z",
+      "side": 1,
+      "message": "Are you sure? I think with was previously covered by https://chromium.googlesource.com/infra/infra/+/master/appengine/cr-buildbucket/index.yaml#54",
+      "parentUuid": "8ca2a55b_ac2f4d91",
+      "range": {
+        "startLine": 258,
+        "startChar": 18,
+        "endLine": 258,
+        "endChar": 31
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4a54173_14454a5b",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 4
@@ -164,6 +188,53 @@
       "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e50e3aa0_1e6f777b",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-19T00:56:41Z",
+      "side": 1,
+      "message": "Just in general, reminding that adding a computed property doesn\u0027t make the index appear in old entities, unless the all are \"resaved\" in the datastore.",
+      "parentUuid": "26b711b5_d21bfc15",
+      "range": {
+        "startLine": 168,
+        "startChar": 2,
+        "endLine": 168,
+        "endChar": 11
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4e64df93_ce178db9",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-19T00:56:41Z",
+      "side": 1,
+      "message": "ah, didn\u0027t notice this part",
+      "range": {
+        "startLine": 210,
+        "startChar": 50,
+        "endLine": 210,
+        "endChar": 63
+      },
+      "revId": "ab4a0a51ae1be557190b02313fd8f27a3d2ae239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
