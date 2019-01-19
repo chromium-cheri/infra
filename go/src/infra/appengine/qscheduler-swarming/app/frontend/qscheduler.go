@@ -72,13 +72,13 @@ func (s *UnbatchedQSchedulerServer) AssignTasks(ctx context.Context, r *swarming
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	op, responsePointer := operations.AssignTasks(r)
+	op, result := operations.AssignTasks(r)
 
 	if err := datastore.RunInTransaction(ctx, runSingleOperation(op, r.SchedulerId), nil); err != nil {
 		return nil, err
 	}
 
-	return *responsePointer, nil
+	return result.Response, result.Error
 }
 
 // GetCancellations implements QSchedulerServer.
@@ -106,10 +106,10 @@ func (s *UnbatchedQSchedulerServer) NotifyTasks(ctx context.Context, r *swarming
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	op, responsePointer := operations.NotifyTasks(r)
+	op, result := operations.NotifyTasks(r)
 
 	if err := datastore.RunInTransaction(ctx, runSingleOperation(op, r.SchedulerId), nil); err != nil {
 		return nil, err
 	}
-	return *responsePointer, nil
+	return result.Response, result.Error
 }

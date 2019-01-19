@@ -33,9 +33,6 @@ import (
 	"infra/qscheduler/qslib/tutils"
 )
 
-// WorkerID is a type alias for WorkerID
-type WorkerID = scheduler.WorkerID
-
 // AccountIDTagKey is the key used in Task tags to specify which quotascheduler
 // account the task should be charged to.
 const AccountIDTagKey = "qs_account"
@@ -44,15 +41,30 @@ const AccountIDTagKey = "qs_account"
 // entity.
 type Operation func(ctx context.Context, state *entities.QSchedulerState) error
 
-// AssignTasks gets an operation function for a given AssignTasksRequest, and a pointer to where its response
-// will be stored.
-func AssignTasks(r *swarming.AssignTasksRequest) (Operation, **swarming.AssignTasksResponse) {
-	var response *swarming.AssignTasksResponse
-	return func(ctx context.Context, state *entities.QSchedulerState) error {
+// AssignResult holds an eventual result from from an AssignTasks operation, or an error.
+type AssignResult struct {
+	Response *swarming.AssignTasksResponse
+	Error error
+}
+
+// SetError nulls out any Response and sets the given error.
+func (a *AssignResult) SetError(err error) {
+	a.Response = nil
+	a.Error = err
+}
+
+// AssignTasks returns an operation that will perform the given Assign request,
+// and result object that will get the results after the operation is run.
+func AssignTasks(r *swarming.AssignTasksRequest) (Operation, *AssignResult) {
+	var response AssignResult
+	return func(ctx context.Context, state *entities.QSchedulerState) (err error) {
+		defer func() {
+			response.Error = err
+		}()
 		idles := make([]*reconciler.IdleWorker, len(r.IdleBots))
 		for i, v := range r.IdleBots {
 			idles[i] = &reconciler.IdleWorker{
-				ID: WorkerID(v.BotId),
+				ID: scheduler.WorkerID(v.BotId),
 				// TODO(akeshet): Compute provisionable labels properly. This should actually
 				// be the workers label set minus the scheduler pool's label set.
 				ProvisionableLabels: stringset.NewFromSlice(v.Dimensions...),
@@ -61,7 +73,7 @@ func AssignTasks(r *swarming.AssignTasksRequest) (Operation, **swarming.AssignTa
 
 		schedulerAssignments, err := state.Reconciler.AssignTasks(ctx, state.Scheduler, tutils.Timestamp(r.Time), idles...)
 		if err != nil {
-			return nil
+			return err
 		}
 
 		assignments := make([]*swarming.TaskAssignment, len(schedulerAssignments))
@@ -77,14 +89,32 @@ func AssignTasks(r *swarming.AssignTasksRequest) (Operation, **swarming.AssignTa
 			}
 		}
 
-		response = &swarming.AssignTasksResponse{Assignments: assignments}
+		response.Response = &swarming.AssignTasksResponse{Assignments: assignments}
 		return nil
 	}, &response
 }
 
-func NotifyTasks(r *swarming.NotifyTasksRequest) (Operation, **swarming.NotifyTasksResponse) {
-	var response *swarming.NotifyTasksResponse
-	return func(ctx context.Context, sp *entities.QSchedulerState) error {
+// NotifyResult holds an eventual result from from a NotifyTasks operation, or an error.
+type NotifyResult struct {
+	Response *swarming.NotifyTasksResponse
+	Error error
+}
+
+// SetError nulls out any Response and sets the given error.
+func (a *NotifyResult) SetError(err error) {
+	a.Response = nil
+	a.Error = err
+}
+
+// NotifyTasks returns an operation that will perform the given Notify request,
+// and result object that will get the results after the operation is run.
+func NotifyTasks(r *swarming.NotifyTasksRequest) (Operation, *NotifyResult) {
+	var response NotifyResult
+	return func(ctx context.Context, sp *entities.QSchedulerState) (err error) {
+		defer func() {
+			response.Error = err
+		}()
+
 		if sp.Config == nil {
 			return errors.Errorf("Scheduler with id %s has nil config.", r.SchedulerId)
 		}
@@ -139,7 +169,7 @@ func NotifyTasks(r *swarming.NotifyTasksRequest) (Operation, **swarming.NotifyTa
 			}
 			logging.Debugf(ctx, "Scheduler with id %s successfully applied task update %+v", r.SchedulerId, update)
 		}
-		response = &swarming.NotifyTasksResponse{}
+		response.Response = &swarming.NotifyTasksResponse{}
 		return nil
 	}, &response
 }

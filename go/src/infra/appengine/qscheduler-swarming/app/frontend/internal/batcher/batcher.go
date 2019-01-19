@@ -18,7 +18,8 @@ import (
 	"context"
 	"fmt"
 	"sync"
-	"time"
+
+	"github.com/pkg/errors"
 
 	"infra/appengine/qscheduler-swarming/app/entities"
 	"infra/appengine/qscheduler-swarming/app/frontend/internal/operations"
@@ -26,8 +27,6 @@ import (
 	"go.chromium.org/gae/service/datastore"
 
 	swarming "infra/swarming"
-
-	"infra/qscheduler/qslib/tutils"
 )
 
 // Batcher implements request batching for Notify and Assign tasks for a single
@@ -81,10 +80,11 @@ func (b *Batcher) createNextBatch(ctx context.Context) *batch {
 		defer b.startNextBatch()
 		select {
 		case <-ctx.Done():
-			// kill the batch with an error, the master request for it timed out.
+			// TODO(akeshet): wrap this better.
+			next.AllResultsError(errors.New("context died on master"))
+			next.MasterRequestError(ctx.Err())
 		case <-next.start:
 			next.Execute(ctx, b.testUnblockWrite)
-			// execute the batch
 		}
 	}()
 	return next
@@ -116,7 +116,7 @@ func (b *Batcher) startNextBatch() {
 }
 
 // assign runs the given request in a batch.
-func (b *Batcher) assign(ctx context.Context, r *swarming.AssignTasksRequest) (wait <-chan bool, resp *assignResponseOrError) {
+func (b *Batcher) assign(ctx context.Context, r *swarming.AssignTasksRequest) (<-chan bool, *operations.AssignResult) {
 	b.nextLock.Lock()
 	defer b.nextLock.Unlock()
 
@@ -124,14 +124,15 @@ func (b *Batcher) assign(ctx context.Context, r *swarming.AssignTasksRequest) (w
 		b.nextBatch = b.createNextBatch(ctx)
 	}
 
-	b.nextBatch.assign = append(b.nextBatch.assign, r)
-	resp = &assignResponseOrError{}
-	b.nextBatch.assignResponse = append(b.nextBatch.assignResponse, resp)
-	wait = b.nextBatch.done
+	op, result := operations.AssignTasks(r)
+
+	b.nextBatch.assign = append(b.nextBatch.assign, op)
+	b.nextBatch.assignResponse = append(b.nextBatch.assignResponse, result)
+	wait := b.nextBatch.done
 
 	b.bootstrap()
 
-	return wait, resp
+	return wait, result
 }
 
 // AssignTasks runs the given request within a batch of other concurrent requests.
@@ -139,17 +140,17 @@ func (b *Batcher) AssignTasks(ctx context.Context, r *swarming.AssignTasksReques
 	if r.SchedulerId != b.id {
 		panic(fmt.Sprintf("request scheduler id %s didn't match batcher id %s", r.SchedulerId, b.id))
 	}
-	wait, response := b.assign(ctx, r)
+	wait, result := b.assign(ctx, r)
 	select {
 	case <-ctx.Done():
 		return nil, ctx.Err()
 	case <-wait:
-		return response.resp, response.err
+		return result.Response, result.Error
 	}
 }
 
 // notify runs the given request in a batch.
-func (b *Batcher) notify(ctx context.Context, r *swarming.NotifyTasksRequest) (wait <-chan bool, resp *notifyResponseOrError) {
+func (b *Batcher) notify(ctx context.Context, r *swarming.NotifyTasksRequest) (<-chan bool, *operations.NotifyResult) {
 	b.nextLock.Lock()
 	defer b.nextLock.Unlock()
 
@@ -157,14 +158,14 @@ func (b *Batcher) notify(ctx context.Context, r *swarming.NotifyTasksRequest) (w
 		b.nextBatch = b.createNextBatch(ctx)
 	}
 
-	b.nextBatch.notify = append(b.nextBatch.notify, r)
-	resp = &notifyResponseOrError{}
-	b.nextBatch.notifyResponse = append(b.nextBatch.notifyResponse, resp)
-	wait = b.nextBatch.done
+	op, result := operations.NotifyTasks(r)
+	b.nextBatch.notify = append(b.nextBatch.notify, op)
+	b.nextBatch.notifyResponse = append(b.nextBatch.notifyResponse, result)
+	wait := b.nextBatch.done
 
 	b.bootstrap()
 
-	return wait, resp
+	return wait, result
 }
 
 // NotifyTasks runs the given request within a batch of other concurrent requests.
@@ -197,16 +198,21 @@ type batch struct {
 	start chan bool
 
 	// notify is a slice of all Notify requests in the batch.
-	notify []*swarming.NotifyTasksRequest
+	notify []operations.Operation
 
 	// assign is a slice of all Assign requests in the batch.
-	assign []*swarming.AssignTasksRequest
+	assign []operations.Operation
 
 	// notifyResponse is a slice of Notify responses or errors.
-	notifyResponse []*notifyResponseOrError
+	notifyResponse []errorAble
 
 	// assignResponse is a slice of Assign responses or errors.
-	assignResponse []*assignResponseOrError
+	assignResponse []errorAble
+
+	// masterResponse is the response object corresponding to whichever request
+	// is the "master" of this batch, which is the request whose context the batch
+	// will run in.
+	masterResponse errorAble
 }
 
 func newBatch(id string) *batch {
@@ -217,37 +223,41 @@ func newBatch(id string) *batch {
 	}
 }
 
+type errorAble interface {
+	SetError(error)
+}
+
+// Execute executes the given batch. If any errors or responses are stored
+// on the batch's result objects, rather than returned.
 func (b *batch) Execute(ctx context.Context, testUnblockWrite <-chan bool) {
-	flattenedNotify := &swarming.NotifyTasksRequest{SchedulerId: b.id}
-	for _, n := range b.notify {
-		flattenedNotify.Notifications = append(flattenedNotify.Notifications, n.Notifications...)
-	}
-	flattenedAssign := &swarming.AssignTasksRequest{SchedulerId: b.id}
+	allOperations := append(b.notify, b.assign...)
+	allResults := make([]errorAble, 0, len(allOperations))
+	allResults = append(allResults, b.notifyResponse...)
+	allResults = append(allResults, b.assignResponse...)
 
-	// TODO(akeshet): figure out the right Assign time to use; probably the earliest among all the batched requests
-	// but then we need to possible restrict the time range of allowed requets in a batch.
-	// In the meantime, arbitrarily use current time (but this is probably wrong in the long term...).
-	flattenedAssign.Time = tutils.TimestampProto(time.Now())
-
-	for _, a := range b.assign {
-		flattenedAssign.IdleBots = append(flattenedAssign.IdleBots, a.IdleBots...)
-	}
-
-	flatNotifyOperation, notifyResponsePointer := operations.NotifyTasks(flattenedNotify)
-	flatAssignOperation, assignResponsePointer := operations.AssignTasks(flattenedAssign)
-
-	runner := func(ctx context.Context) error {
+	runner := func(ctx context.Context) (err error) {
 		sp, err := entities.Load(ctx, b.id)
 		if err != nil {
 			return err
 		}
 
-		if err = flatNotifyOperation(ctx, sp); err != nil {
-			return err
-		}
-
-		if err = flatAssignOperation(ctx, sp); err != nil {
-			return err
+		for currentIndex, currentOp := range allOperations {
+			err := currentOp(ctx, sp)
+			if err != nil {
+				// A single-operation error occurred. Store that error
+				// to the responsible operation, and store a transient
+				// error to all other operations.
+				for i, r := range allResults {
+					if i != currentIndex {
+						// TODO: wrap this better.
+						r.SetError(errors.New(err.Error()))
+					} else {
+						r.SetError(err)
+					}
+				}
+				// Terminate the transaction now, with no batch-wide error.
+				return nil
+			}
 		}
 
 		if err := entities.Save(ctx, sp); err != nil {
@@ -257,32 +267,28 @@ func (b *batch) Execute(ctx context.Context, testUnblockWrite <-chan bool) {
 		return nil
 	}
 
-	err := datastore.RunInTransaction(ctx, runner, nil)
+	if err := datastore.RunInTransaction(ctx, runner, nil); err != nil {
+		// A batch-wide error occurred. Store it on all results.
+		b.AllResultsError(err)
+	}
 
 	if testUnblockWrite != nil {
 		<-testUnblockWrite
 	}
+}
 
-	// Fanout results.
-	// Notify responses are currently always empty anyway, so this is simple.
-	for _, resp := range b.notifyResponse {
-		resp.err = err
-		resp.resp = *notifyResponsePointer
+// AllResultsError stores the given error to all of the batch's results.
+func (b *batch) AllResultsError(err error) {
+	for _, r := range b.assignResponse {
+		r.SetError(err)
 	}
-	// For Assign responses, we must give the correct worker responses to the correct requests.
-	botResponses := make(map[string]*swarming.TaskAssignment)
-	assignResponse := *assignResponsePointer
-	for _, a := range assignResponse.Assignments {
-		botResponses[a.BotId] = a
+	for _, r := range b.notifyResponse {
+		r.SetError(err)
 	}
-	for i, resp := range b.assignResponse {
-		req := b.assign[i]
-		resp.err = err
-		resp.resp = &swarming.AssignTasksResponse{}
-		for _, idleBot := range req.IdleBots {
-			if assignment, ok := botResponses[idleBot.BotId]; ok {
-				resp.resp.Assignments = append(resp.resp.Assignments, assignment)
-			}
-		}
-	}
+}
+
+// MasterRequestError stores the given error the result for the master
+// request of this batch (the request whose context the batch executes in).
+func (b *batch) MasterRequestError(err error) {
+	b.masterResponse.SetError(err)
 }
