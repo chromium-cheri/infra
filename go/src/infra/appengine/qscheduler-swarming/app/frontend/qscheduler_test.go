@@ -15,6 +15,9 @@
 package frontend
 
 import (
+	"context"
+	"fmt"
+	"sync"
 	"testing"
 	"time"
 
@@ -22,8 +25,10 @@ import (
 	"go.chromium.org/luci/appengine/gaetesting"
 
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
+	"infra/appengine/qscheduler-swarming/app/frontend/internal/batcher"
 	"infra/appengine/qscheduler-swarming/app/frontend/internal/operations"
 	"infra/qscheduler/qslib/tutils"
+
 	swarming "infra/swarming"
 )
 
@@ -217,4 +222,218 @@ func TestGetAccountId(t *testing.T) {
 			})
 		})
 	}
+}
+
+func TestBatcherErrors(t *testing.T) {
+	Convey("Given a testing context with a scheduler pool, and a batcher for that pool", t, func() {
+		ctx := gaetesting.TestingContext()
+		poolID := "Pool1"
+		admin := &QSchedulerAdminServerImpl{}
+		_, err := admin.CreateSchedulerPool(ctx, &qscheduler.CreateSchedulerPoolRequest{
+			PoolId: poolID,
+			Config: &qscheduler.SchedulerPoolConfig{
+				Labels: []string{"label1"},
+			},
+		})
+		So(err, ShouldBeNil)
+
+		b := batcher.NewForTest(poolID)
+		b.Start()
+		defer b.Close()
+
+		Convey("when a request for a different pool is sent to the batcher, then batcher should panic.", func() {
+			f := func() {
+				b.NotifyTasks(ctx, &swarming.NotifyTasksRequest{SchedulerId: "OtherPool"})
+			}
+			So(f, ShouldPanic)
+		})
+
+		Convey("context-cancellation on the master request of a batch is propagated correctly to the requests in the batch.", func() {
+			// We can reuse req across all requests in this test, as the test
+			// doesn't actually depend on the contents of req besides
+			// the scheduler id.
+			req := swarming.NotifyTasksRequest{SchedulerId: poolID}
+
+			wg := sync.WaitGroup{}
+			wg.Add(2)
+
+			// While the first batch is inflight, ensure that a request becomes
+			// the master request of the next batch.
+			masterContext, cancel := context.WithCancel(ctx)
+			var masterError error
+			go func() {
+				_, masterError = b.NotifyTasks(masterContext, &req)
+				wg.Done()
+			}()
+			b.TBatchWait(1)
+
+			// Ensure that another request ends up in the same batch, as
+			// the child request.
+			var childError error
+			go func() {
+				_, childError = b.NotifyTasks(ctx, &req)
+				wg.Done()
+			}()
+			b.TBatchWait(1)
+
+			// When the context is cancelled and both requests have returned,
+			// the error on the master context should be the bare error;
+			// the error on the child request should indicate it is due to
+			// failure on the master context.
+			cancel()
+			wg.Wait()
+			So(masterError, ShouldNotBeNil)
+			So(masterError.Error(), ShouldContainSubstring, "context canceled")
+			So(masterError.Error(), ShouldNotContainSubstring, "master")
+			So(childError, ShouldNotBeNil)
+			So(childError.Error(), ShouldContainSubstring, "master")
+		})
+
+		Convey("an error in one request in the batch is propagated correctly.", func() {
+			wg := sync.WaitGroup{}
+			wg.Add(2)
+
+			goodRequest := swarming.NotifyTasksRequest{SchedulerId: poolID}
+
+			badRequest := swarming.AssignTasksRequest{
+				SchedulerId: poolID,
+				IdleBots: []*swarming.IdleBot{
+					{
+						BotId: "b1",
+					},
+				},
+			}
+
+			var badResponse *swarming.AssignTasksResponse
+			var badError error
+			go func() {
+				badResponse, badError = b.AssignTasks(ctx, &badRequest)
+				wg.Done()
+			}()
+
+			var goodResponse *swarming.NotifyTasksResponse
+			var goodError error
+			go func() {
+				goodResponse, goodError = b.NotifyTasks(ctx, &goodRequest)
+				wg.Done()
+			}()
+
+			b.TBatchWait(2)
+			b.TBatchClose()
+			wg.Wait()
+
+			So(badResponse, ShouldBeNil)
+			So(goodResponse, ShouldBeNil)
+			So(badError, ShouldNotBeNil)
+			So(goodError, ShouldNotBeNil)
+
+			So(badError.Error(), ShouldContainSubstring, "does not have all scheduler dimensions")
+			So(badError.Error(), ShouldNotContainSubstring, "error on different request")
+
+			So(goodError.Error(), ShouldContainSubstring, "error on different request")
+			So(goodError.Error(), ShouldNotContainSubstring, "does not have all scheduler dimensions")
+
+		})
+	})
+}
+
+func TestBatcherBehavior(t *testing.T) {
+	Convey("Given a testing context with a scheduler pool, and a batcher for that pool", t, func() {
+		ctx := gaetesting.TestingContext()
+		poolID := "Pool1"
+		admin := &QSchedulerAdminServerImpl{}
+		_, err := admin.CreateSchedulerPool(ctx, &qscheduler.CreateSchedulerPoolRequest{
+			PoolId: poolID,
+			Config: &qscheduler.SchedulerPoolConfig{},
+		})
+		So(err, ShouldBeNil)
+
+		b := batcher.NewForTest(poolID)
+		b.Start()
+		defer b.Close()
+
+		Convey("when a notification is sent to the batcher", func() {
+			taskID := "Task1"
+			req := swarming.NotifyTasksRequest{
+				SchedulerId: poolID,
+				Notifications: []*swarming.NotifyTasksItem{
+					{
+						Time: tutils.TimestampProto(time.Now()),
+						Task: &swarming.TaskSpec{
+							Id:    taskID,
+							State: swarming.TaskState_PENDING,
+							Slices: []*swarming.SliceSpec{
+								{},
+							},
+						},
+					},
+				},
+			}
+			wg := sync.WaitGroup{}
+			wg.Add(1)
+			var resp *swarming.NotifyTasksResponse
+			var err error
+			go func() {
+				resp, err = b.NotifyTasks(ctx, &req)
+				wg.Done()
+			}()
+
+			b.TBatchWait(1)
+
+			Convey("prior to operation being handled, response should be empty.", func() {
+				So(resp, ShouldBeNil)
+				So(err, ShouldBeNil)
+			})
+
+			Convey("upon datastore write, requests should return, and results should be reflected in scheduler.", func() {
+				b.TBatchClose()
+				wg.Wait()
+				So(resp, ShouldNotBeNil)
+				So(err, ShouldBeNil)
+				v := &QSchedulerViewServerImpl{}
+				inspection, err := v.InspectPool(ctx, &qscheduler.InspectPoolRequest{PoolId: poolID})
+				So(err, ShouldBeNil)
+				So(inspection.NumWaitingTasks, ShouldEqual, 1)
+			})
+		})
+
+		Convey("when 3 notifications are sent to the batcher", func() {
+			n := 3
+			wg := sync.WaitGroup{}
+			wg.Add(n)
+
+			for i := 0; i < n; i++ {
+				taskID := fmt.Sprintf("Task%d", i)
+				req := swarming.NotifyTasksRequest{
+					SchedulerId: poolID,
+					Notifications: []*swarming.NotifyTasksItem{
+						{
+							Time: tutils.TimestampProto(time.Now()),
+							Task: &swarming.TaskSpec{
+								Id:    taskID,
+								State: swarming.TaskState_PENDING,
+								Slices: []*swarming.SliceSpec{
+									{},
+								},
+							},
+						},
+					},
+				}
+				go func(index int) {
+					b.NotifyTasks(ctx, &req)
+					wg.Done()
+				}(i)
+			}
+
+			Convey("upon batch completion with all 3 requests, results should be reflected in scheduler", func() {
+				b.TBatchWait(3)
+				b.TBatchClose()
+				wg.Wait()
+				v := &QSchedulerViewServerImpl{}
+				inspection, err := v.InspectPool(ctx, &qscheduler.InspectPoolRequest{PoolId: poolID})
+				So(err, ShouldBeNil)
+				So(inspection.NumWaitingTasks, ShouldEqual, 3)
+			})
+		})
+	})
 }
