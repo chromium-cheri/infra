@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5e93a3a_27d05048",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-19T07:13:24Z",
+      "side": 1,
+      "message": "set currentbatch to nil",
+      "revId": "9b814cc866a89b122f5f8f0c93c9c5948ebb31fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
