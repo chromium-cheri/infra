@@ -18,6 +18,7 @@ import (
 	"context"
 
 	"infra/appengine/qscheduler-swarming/app/entities"
+	"infra/appengine/qscheduler-swarming/app/frontend/internal/operations"
 	swarming "infra/swarming"
 
 	"go.chromium.org/gae/service/datastore"
@@ -35,9 +36,7 @@ type RequestID = scheduler.RequestID
 // AccountID is a type alias for AccountID
 type AccountID = scheduler.AccountID
 
-// AccountIDTagKey is the key used in Task tags to specify which quotascheduler
-// account the task should be charged to.
-const AccountIDTagKey = "qs_account"
+
 
 // UnbatchedQSchedulerServer implements the QSchedulerServer interface, with a simple
 // implementation in which each mutating request is handled in its own read-modify-write
@@ -48,7 +47,7 @@ type UnbatchedQSchedulerServer struct { }
 
 // runSingleOperation returns a read-modify-write function for a single operation; the returned function is suitable
 // to be used with datastore.RunInTransaction.
-func runSingleOperation(op operation, schedulerID string) func(context.Context) error {
+func runSingleOperation(op operations.Operation, schedulerID string) func(context.Context) error {
 	return func(ctx context.Context) error {
 		sp, err := entities.Load(ctx, schedulerID)
 		if err != nil {
@@ -73,7 +72,7 @@ func (s *UnbatchedQSchedulerServer) AssignTasks(ctx context.Context, r *swarming
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	op, responsePointer := getAssignTasksOperation(r)
+	op, responsePointer := operations.AssignTasks(r)
 
 	if err := datastore.RunInTransaction(ctx, runSingleOperation(op, r.SchedulerId), nil); err != nil {
 		return nil, err
@@ -107,7 +106,7 @@ func (s *UnbatchedQSchedulerServer) NotifyTasks(ctx context.Context, r *swarming
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	op, responsePointer := getNotifyTasksOperation(r)
+	op, responsePointer := operations.NotifyTasks(r)
 
 	if err := datastore.RunInTransaction(ctx, runSingleOperation(op, r.SchedulerId), nil); err != nil {
 		return nil, err
