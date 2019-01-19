@@ -32,28 +32,6 @@ import (
 	"infra/qscheduler/qslib/scheduler"
 )
 
-const stateEntityKind = "qschedulerStateEntity"
-
-// datastoreEntity is the datastore entity used to store state for a given
-// types.QScheduler pool, in a few protobuf binaries.
-type datastoreEntity struct {
-	_kind string `gae:"$kind,qschedulerStateEntity"`
-
-	QSPoolID string `gae:"$id"`
-
-	// SchedulerData is the qslib/scheduler.Scheduler object serialized to
-	// protobuf binary format.
-	SchedulerData []byte `gae:",noindex"`
-
-	// ReconcilerData is the qslib/reconciler.State object serialized to protobuf
-	// binary format.
-	ReconcilerData []byte `gae:",noindex"`
-
-	// ConfigData is the SchedulerPoolConfig object, serialized to protobuf
-	// binary format.
-	ConfigData []byte `gae:",noindex"`
-}
-
 // Store implements a persistent store for types.QScheduler state.
 type Store struct {
 	entityID string
@@ -152,6 +130,33 @@ func (s *Store) RunOperationInTransaction(ctx context.Context, op types.Operatio
 	return datastore.RunInTransaction(ctx, operationRunner(op, s), nil)
 }
 
+// RunRevertableOperationInTransaction runs the given operation in a transaction on this store.
+func (s *Store) RunRevertableOperationInTransaction(ctx context.Context, op types.RevertableOperation) error {
+	return datastore.RunInTransaction(ctx, revertableOperationRunner(op, s), nil)
+}
+
+const stateEntityKind = "qschedulerStateEntity"
+
+// datastoreEntity is the datastore entity used to store state for a given
+// qscheduler pool, in a few protobuf binaries.
+type datastoreEntity struct {
+	_kind string `gae:"$kind,qschedulerStateEntity"`
+
+	QSPoolID string `gae:"$id"`
+
+	// SchedulerData is the qslib/scheduler.Scheduler object serialized to
+	// protobuf binary format.
+	SchedulerData []byte `gae:",noindex"`
+
+	// ReconcilerData is the qslib/reconciler.State object serialized to protobuf
+	// binary format.
+	ReconcilerData []byte `gae:",noindex"`
+
+	// ConfigData is the SchedulerPoolConfig object, serialized to protobuf
+	// binary format.
+	ConfigData []byte `gae:",noindex"`
+}
+
 // operationRunner returns a read-modify-write function for an operation.
 //
 // The returned function is suitable to be used with datastore.RunInTransaction.
@@ -164,6 +169,35 @@ func operationRunner(op types.Operation, store *Store) func(context.Context) err
 
 		if err = op(ctx, sp); err != nil {
 			return err
+		}
+
+		if err := store.Save(ctx, sp); err != nil {
+			return err
+		}
+
+		return nil
+	}
+}
+
+// revertableOperationRunner returns a read-modify-write function for a revertable operation.
+//
+// Revertable operations return a boolean to indicate that their mutations to state
+// should be reverted rather than saved.
+//
+// The returned function is suitable to be used with datastore.RunInTransaction.
+func revertableOperationRunner(op types.RevertableOperation, store *Store) func(context.Context) error {
+	return func(ctx context.Context) error {
+		sp, err := store.Load(ctx)
+		if err != nil {
+			return err
+		}
+
+		revert, err := op(ctx, sp)
+		if err != nil {
+			return err
+		}
+		if revert {
+			return nil
 		}
 
 		if err := store.Save(ctx, sp); err != nil {
