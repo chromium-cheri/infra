@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3cfbe1e5_e61c5291",
+        "filename": "go/src/infra/appengine/rotang/pkg/algo/weekendskip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1313074
+      },
+      "writtenOn": "2019-01-21T04:13:52Z",
+      "side": 1,
+      "message": "instance",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 40
+      },
+      "revId": "b0da6a32b01b167fc4cc44dc61a602f697d6c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2c028eb_a9e4af5e",
+        "filename": "go/src/infra/appengine/rotang/pkg/algo/weekendskip.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1313074
+      },
+      "writtenOn": "2019-01-21T04:13:52Z",
+      "side": 1,
+      "message": "I don\u0027t quite understand this section of the comment?",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 14
+      },
+      "revId": "b0da6a32b01b167fc4cc44dc61a602f697d6c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b45fd202_2ad4bd8d",
+        "filename": "go/src/infra/appengine/rotang/pkg/algo/weekendskip_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1313074
+      },
+      "writtenOn": "2019-01-21T04:13:52Z",
+      "side": 1,
+      "message": "Not for this CL, as it looks to be consistent with the rest of the project\u0027s code base, but how about grouping the imports like:\n\n\"testing\"\n\"time\"\n\n\"infra/appengine/rotang\"\n\"github.com/kylelemons/godebug/pretty\"",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "b0da6a32b01b167fc4cc44dc61a602f697d6c155",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
