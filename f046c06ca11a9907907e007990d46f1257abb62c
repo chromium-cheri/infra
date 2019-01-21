@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ba3353ca_f1a7c689",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-21T23:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b835e92a_149fac38",
+      "range": {
+        "startLine": 221,
+        "startChar": 31,
+        "endLine": 221,
+        "endChar": 36
+      },
+      "revId": "f046c06ca11a9907907e007990d46f1257abb62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3704df98_c72e95f1",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 12
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "eb74cf4d_732fa1a2",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-21T23:25:07Z",
+      "side": 1,
+      "message": "Good idea! I was actually planning to do that in a separate CL for quarantine bad results.",
+      "parentUuid": "3704df98_c72e95f1",
+      "range": {
+        "startLine": 446,
+        "startChar": 15,
+        "endLine": 446,
+        "endChar": 35
+      },
+      "revId": "f046c06ca11a9907907e007990d46f1257abb62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20ac7573_ed59fd25",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 12
@@ -68,6 +116,30 @@
       "revId": "f046c06ca11a9907907e007990d46f1257abb62c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99fa7ec1_e86c06e3",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-21T23:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20ac7573_ed59fd25",
+      "range": {
+        "startLine": 448,
+        "startChar": 16,
+        "endLine": 448,
+        "endChar": 19
+      },
+      "revId": "f046c06ca11a9907907e007990d46f1257abb62c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
