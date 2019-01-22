@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4a77ef5_825b41d8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-22T17:05:44Z",
+      "side": 1,
+      "message": "nitty nit: this reads weird. Just finish at \"subcommand.\"",
+      "revId": "e5ccbf0ba2e9b9720f97abbcc4c518fef98b04d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cf6bb31_a403325f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/repair.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-22T17:05:44Z",
+      "side": 1,
+      "message": "skylab:manual_trigger is redundant?",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 27
+      },
+      "revId": "e5ccbf0ba2e9b9720f97abbcc4c518fef98b04d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
