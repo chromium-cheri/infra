@@ -24,7 +24,7 @@ import (
 
 // CreateTest subcommand: create a test task.
 var CreateTest = &subcommands.Command{
-	UsageLine: "create-test {-board BOARD | -model MODEL} -pool POOL -image IMAGE [-client-test] [-tag KEY:VALUE...] [-keyval KEY:VALUE] [-test-args ARGS] TEST_NAME [DIMENSION_KEY:VALUE...]",
+	UsageLine: "create-test {-board BOARD | -model MODEL} -pool POOL -image IMAGE -expiration-secs EXPIRATION_SECS [-client-test] [-tag KEY:VALUE...] [-keyval KEY:VALUE] [-test-args ARGS] TEST_NAME [DIMENSION_KEY:VALUE...]",
 	ShortDesc: "Create a test task, with the given test name and swarming dimensions",
 	LongDesc:  "Create a test task, with the given test name and swarming dimensions.",
 	CommandRun: func() subcommands.CommandRun {
@@ -39,6 +39,7 @@ var CreateTest = &subcommands.Command{
 		// format (e.g. DUT_POOL_BVT) or in a human readable format, e.g. bvt. Provide a
 		// list of common choices.
 		c.Flags.StringVar(&c.pool, "pool", "", "Device pool to run test on.")
+		c.Flags.IntVar(&c.expirationSecs, "expiration-secs", 60*60, "After the expiration seconds the test will expire.")
 		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Swarming tag for test; may be specified multiple times.")
 		c.Flags.Var(flag.StringSlice(&c.keyvals), "keyval", "Autotest keyval for test. Key may not contain : character. May be specified multiple times.")
 		c.Flags.StringVar(&c.testArgs, "test-args", "", "Test arguments string (meaning depends on test).")
@@ -49,17 +50,18 @@ var CreateTest = &subcommands.Command{
 
 type createTestRun struct {
 	subcommands.CommandRunBase
-	authFlags authcli.Flags
-	envFlags  envFlags
-	client    bool
-	image     string
-	board     string
-	model     string
-	pool      string
-	tags      []string
-	keyvals   []string
-	testArgs  string
-	qsAccount string
+	authFlags      authcli.Flags
+	envFlags       envFlags
+	client         bool
+	image          string
+	board          string
+	model          string
+	pool           string
+	expirationSecs int
+	tags           []string
+	keyvals        []string
+	testArgs       string
+	qsAccount      string
 }
 
 // validateArgs ensures that the command line arguments are
@@ -127,7 +129,7 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 	e := c.envFlags.Env()
 
 	logdogURL := generateAnnotationURL(e)
-	slices, err := getSlices(taskName, c.client, logdogURL, provisionableLabels, dimensions, keyvals, c.testArgs)
+	slices, err := getSlices(taskName, c.client, logdogURL, provisionableLabels, dimensions, keyvals, c.testArgs, c.expirationSecs)
 	if err != nil {
 		return errors.Annotate(err, "create test").Err()
 	}
@@ -189,10 +191,10 @@ func toKeyvalMap(keyvals []string) (map[string]string, error) {
 	return m, nil
 }
 
-func taskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPair) *swarming.SwarmingRpcsTaskSlice {
+func taskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPair, expirationSecs int) *swarming.SwarmingRpcsTaskSlice {
 	return &swarming.SwarmingRpcsTaskSlice{
 		// TODO(akeshet): Determine correct expiration time.
-		ExpirationSecs:  30,
+		ExpirationSecs:  int64(expirationSecs),
 		WaitForCapacity: false,
 		Properties: &swarming.SwarmingRpcsTaskProperties{
 			Command:    command,
@@ -203,9 +205,16 @@ func taskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPair) 
 	}
 }
 
+// Per discussion in crbug.com/876579, set 5% of the expirationSecs for the first slice as
+// it doesn't require provision.
+func getExpirationSecsForSlices(expirationSecs int) (int, int) {
+	s := int(0.05 * float64(expirationSecs))
+	return s, expirationSecs - s
+}
+
 // getSlices generates and returns the set of swarming task slices for the given test task.
 func getSlices(taskName string, clientTest bool, annotationURL string, provisionableDimensions []string,
-	dimensions []string, keyvals map[string]string, testArgs string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
+	dimensions []string, keyvals map[string]string, testArgs string, expirationSecs int) ([]*swarming.SwarmingRpcsTaskSlice, error) {
 	basePairs, err := toPairs(dimensions)
 	if err != nil {
 		return nil, errors.Annotate(err, "create slices").Err()
@@ -217,15 +226,17 @@ func getSlices(taskName string, clientTest bool, annotationURL string, provision
 
 	s0cmd := skylabWorkerCommand(taskName, clientTest, keyvals, annotationURL, nil, testArgs)
 	s0Dims := append(basePairs, provisionablePairs...)
-	s0 := taskSlice(s0cmd, s0Dims)
 
 	if len(provisionableDimensions) == 0 {
+		s0 := taskSlice(s0cmd, s0Dims, expirationSecs)
 		return []*swarming.SwarmingRpcsTaskSlice{s0}, nil
 	}
 
+	exp0, exp1 := getExpirationSecsForSlices(expirationSecs)
+	s0 := taskSlice(s0cmd, s0Dims, exp0)
 	s1cmd := skylabWorkerCommand(taskName, clientTest, keyvals, annotationURL, provisionableDimensions, testArgs)
 	s1Dims := basePairs
-	s1 := taskSlice(s1cmd, s1Dims)
+	s1 := taskSlice(s1cmd, s1Dims, exp1)
 
 	return []*swarming.SwarmingRpcsTaskSlice{s0, s1}, nil
 }
