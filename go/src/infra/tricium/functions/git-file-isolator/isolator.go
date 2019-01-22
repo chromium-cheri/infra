@@ -64,7 +64,8 @@ func main() {
 		c.Dir = tempDir
 		log.Printf("Running cmd: %s", c.Args)
 		if err := c.Run(); err != nil {
-			log.Fatalf("Failed to run command: %v, cmd: %s", err, c.Args)
+			log.Fatalf(("Failed to run command, got error %v\n" +
+				"Stderr: %q\nCmd: %s"), err, string(err.Stderr), c.Args)
 		}
 	}
 
