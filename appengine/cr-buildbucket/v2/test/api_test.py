@@ -136,7 +136,7 @@ class RpcImplTests(BaseTestCase):
     self.assertEqual(res.input.properties.items(), [('a', 'b')])
 
 
-class ToBuildMessagesTests(BaseTestCase):
+class ToBuildProtosTests(BaseTestCase):
 
   def test_steps(self):
     build = test_util.build()
@@ -153,10 +153,27 @@ class ToBuildMessagesTests(BaseTestCase):
         field_mask_pb2.FieldMask(paths=['steps']),
         build_pb2.Build.DESCRIPTOR,
     )
-    actual = api.builds_to_v2_async([build], mask).get_result()
+    actual = api.builds_to_protos_async([build], mask).get_result()
 
     self.assertEqual(len(actual), 1)
     self.assertEqual(list(actual[0].steps), steps)
+
+  def test_out_props(self):
+    props = bbutil.dict_to_struct({'a': 'b'})
+    build = test_util.build()
+    model.BuildOutputProperties(
+        key=model.BuildOutputProperties.key_for(build.key),
+        properties=props,
+    ).put()
+
+    mask = protoutil.Mask.from_field_mask(
+        field_mask_pb2.FieldMask(paths=['output.properties.fields.a']),
+        build_pb2.Build.DESCRIPTOR,
+    )
+    actual = api.builds_to_protos_async([build], mask).get_result()
+
+    self.assertEqual(len(actual), 1)
+    self.assertEqual(actual[0].output.properties, props)
 
 
 class GetBuildTests(BaseTestCase):
