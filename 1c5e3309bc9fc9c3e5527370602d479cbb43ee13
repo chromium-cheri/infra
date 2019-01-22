@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "837e0017_e14ca77e",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-22T23:58:07Z",
+      "side": 1,
+      "message": "This change probably shouldn\u0027t be in this CL.",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "1c5e3309bc9fc9c3e5527370602d479cbb43ee13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
