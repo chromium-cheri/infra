@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd786ac1_0f5139eb",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-22T21:57:59Z",
+      "side": 1,
+      "message": "I\u0027m not actually sure whether what was being printed was in fact already the stderr, but in any case after this I would find out...",
+      "revId": "7c30b54a6f21e484fd8969af52a7c31367efc711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
