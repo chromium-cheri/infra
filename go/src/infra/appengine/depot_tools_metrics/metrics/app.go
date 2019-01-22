@@ -107,6 +107,7 @@ func extractMetrics(content io.Reader) (Metrics, error) {
 	if err != nil {
 		return metrics, err
 	}
+	updateLegacyMetrics(metrics)
 	schema, err := ioutil.ReadFile("metrics_schema.json")
 	if err != nil {
 		return metrics, err
@@ -125,6 +126,20 @@ func extractMetrics(content io.Reader) (Metrics, error) {
 		return metrics, errors.New(errs)
 	}
 	return metrics, nil
+}
+
+// updateLegacyMetrics updates reports made by old checkouts to conform to the
+// new one.
+func updateLegacyMetrics(metrics Metrics) {
+	if _, ok := metrics["format_version"].(float64); !ok {
+		// Assuming version "0" for reports without a version field.
+		if timestamp, ok := metrics["timestamp"].(float64); ok {
+			metrics["timestamp"] = int64(timestamp) << 19
+		}
+		if depotToolsAge, ok := metrics["depot_tools_age"].(float64); ok {
+			metrics["depot_tools_age"] = int64(depotToolsAge) << 19
+		}
+	}
 }
 
 // putMetrics extracts the Metrics from the request and streams them into the
