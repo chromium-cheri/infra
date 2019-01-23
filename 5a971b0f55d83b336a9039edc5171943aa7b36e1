@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5da0fb96_9168b484",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/operations/operations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-23T00:43:30Z",
+      "side": 1,
+      "message": "I thought about options a bit, but didn\u0027t come up with anything great. External callers don\u0027t really instantiate or inherit from it (though they may reference it as a type, similar to context.Context).",
+      "parentUuid": "b044fcc5_09f2f616",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "354742e8_3c9aa3bd",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/operations/operations.go",
         "patchSetId": 6
@@ -60,6 +84,30 @@
       "side": 1,
       "message": "in my comment s/func singleOperationRunner/func readEditModifyContext/\n\nthat function does not need to know about operations any more, further conceptually separating operations from datastore transactions.",
       "parentUuid": "354742e8_3c9aa3bd",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a83211a6_b1fe4f6f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/operations/operations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-23T00:43:30Z",
+      "side": 1,
+      "message": "I don\u0027t think the \"result\" type returned from an operation is that confusing. It resembles a promise returned from a async function. The added boilerplate doesn\u0027t seem worth it.\n\nLet me think a bit about your suggestion though to digest it.\n\nIn the meantime, also please look at the follow-up (in progress) in which batching is actually implemented, in particular these two file: \n- https://chromium-review.googlesource.com/c/infra/infra/+/1422785/6/go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go\n- https://chromium-review.googlesource.com/c/infra/infra/+/1422785/6/go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+      "parentUuid": "09579ea9_d6eab087",
       "range": {
         "startLine": 58,
         "startChar": 5,
