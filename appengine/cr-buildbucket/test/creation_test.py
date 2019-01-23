@@ -122,7 +122,7 @@ class CreationTest(testing.AppengineTestCase):
     prop_struct = bbutil.dict_to_struct(props)
     build = self.add(dict(properties=prop_struct))
     self.assertEqual(build.proto.input.properties, prop_struct)
-    self.assertEqual(test_util.msg_to_dict(build.input_properties), props)
+    self.assertEqual(test_util.msg_to_dict(build.proto.input.properties), props)
     self.assertEqual(build.parameters.get(model.PROPERTIES_PARAMETER), props)
 
   def test_add_with_notify(self):
