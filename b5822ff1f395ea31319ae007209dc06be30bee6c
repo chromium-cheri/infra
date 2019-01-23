@@ -16,6 +16,24 @@
       "revId": "b5822ff1f395ea31319ae007209dc06be30bee6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333bf78d_338b4e53",
+        "filename": "appengine/monorail/elements/chops/chops-checkbox/chops-checkbox.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-23T22:13:06Z",
+      "side": 1,
+      "message": "This new check icon I swithced to was pretty small, so I made it a bit oversized to make it easier to read. Not a super big fan of how it looks different across platforms though - Eventually I\u0027ll want to switch this to using the Material Design check icon.",
+      "parentUuid": "cab3e029_62a2f1d2",
+      "revId": "b5822ff1f395ea31319ae007209dc06be30bee6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
