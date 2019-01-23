@@ -34,6 +34,24 @@
       "revId": "7c30b54a6f21e484fd8969af52a7c31367efc711",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e0123d3_7f566f1b",
+        "filename": "go/src/infra/tricium/functions/git-file-isolator/isolator.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-23T18:48:01Z",
+      "side": 1,
+      "message": "Good idea, and you were correct -- err.Stderr was empty. One of the ways to get the stderr was to set c.Stderr to a buffer; new revision uploaded now.",
+      "parentUuid": "18a65430_b51df0f2",
+      "revId": "7c30b54a6f21e484fd8969af52a7c31367efc711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
