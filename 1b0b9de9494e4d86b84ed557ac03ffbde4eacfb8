@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c363b6e8_6b1767eb",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-23T19:48:26Z",
+      "side": 1,
+      "message": "it\u0027s not a fully deletion of this func?",
+      "range": {
+        "startLine": 261,
+        "startChar": 3,
+        "endLine": 261,
+        "endChar": 13
+      },
+      "revId": "1b0b9de9494e4d86b84ed557ac03ffbde4eacfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e922a1a4_e4aecbec",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-23T19:48:26Z",
+      "side": 1,
+      "message": "same as above, it won\u0027t be deleted? Or the commit message is misleading.",
+      "range": {
+        "startLine": 635,
+        "startChar": 20,
+        "endLine": 635,
+        "endChar": 30
+      },
+      "revId": "1b0b9de9494e4d86b84ed557ac03ffbde4eacfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
