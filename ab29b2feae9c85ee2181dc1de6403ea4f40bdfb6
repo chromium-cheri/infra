@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d5d5804_13e31c76",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-23T02:07:37Z",
+      "side": 1,
+      "message": "I forgot, does this actually execute stuff in parallel or we need to yield list of futures to force parallelism?",
+      "range": {
+        "startLine": 514,
+        "startChar": 14,
+        "endLine": 514,
+        "endChar": 29
+      },
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "874924a4_642301f9",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-23T02:07:37Z",
+      "side": 1,
+      "message": "when is this None?",
+      "range": {
+        "startLine": 515,
+        "startChar": 9,
+        "endLine": 515,
+        "endChar": 14
+      },
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa13408_1e2d694f",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-23T02:07:37Z",
+      "side": 1,
+      "message": "build_mask\u003dNone, since the body assumes it can be None and it is not obvious to the caller it is allowed.",
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aed2d045_1bf4dda8",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-23T02:07:37Z",
+      "side": 1,
+      "message": "This comment is just a tease. Mutates how?\n\n\"Mutates builds.proto by optionally populating steps and output properties depending on whether they are requested by the build_mask.\"",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 17
+      },
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278ca00b_a8b356cb",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-23T02:07:37Z",
+      "side": 1,
+      "message": "just double checking: you really meant \"absent mask \u003d\u003d no fields at all\" vs \"absent mask \u003d\u003d include all fields\"? Since IIRC, the later is what happens in RPCs.",
+      "range": {
+        "startLine": 139,
+        "startChar": 17,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
