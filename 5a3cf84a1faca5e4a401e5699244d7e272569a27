@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ca8f0c1_968f7d9b",
+        "filename": "go/src/infra/tricium/api/v1/tricium.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-23T23:13:24Z",
+      "side": 1,
+      "message": "In general, I was thinking that we don\u0027t need fine precision here, because the main purpose of the the feedback information is just to see recent trends (days to weeks) in \"not useful\" reports. In fact, I was thinking in practice, to simplify things, the start_time and end_time might be rounded to whatever the resolution of the aggregated stats was -- for example, the stats could be per-hour or per-day, and the Feedback handler could potentially just round the start and end times to the nearest hour or day.\n\nDoes that sound reasonable, or confusing?\n\nAlthough, in this case, as of this CL, after switching to use ptypes.Timestamp to convert to time.Time, this is incorrect, nanosecond precision is not ignored.",
+      "parentUuid": "38a9192a_df4cb15d",
+      "range": {
+        "startLine": 255,
+        "startChar": 30,
+        "endLine": 255,
+        "endChar": 62
+      },
+      "revId": "5a3cf84a1faca5e4a401e5699244d7e272569a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bca7237_18bb190c",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_feedback.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "5a3cf84a1faca5e4a401e5699244d7e272569a27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dad4e4b1_5a088a35",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_feedback.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-23T23:13:24Z",
+      "side": 1,
+      "message": "Done, thanks",
+      "parentUuid": "8bca7237_18bb190c",
+      "revId": "5a3cf84a1faca5e4a401e5699244d7e272569a27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
