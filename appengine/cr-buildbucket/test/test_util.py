@@ -135,9 +135,6 @@ def build(**build_proto_fields):  # pragma: no cover
           model.PROPERTIES_PARAMETER:
               bbutil.struct_to_dict(proto.input.properties),
       },
-      result_details={
-          'properties': bbutil.struct_to_dict(proto.output.properties),
-      },
       canary_preference=model.CanaryPreference.PROD,
       canary=proto.infra.buildbucket.canary,
       cancel_reason_v2=proto.cancel_reason,
