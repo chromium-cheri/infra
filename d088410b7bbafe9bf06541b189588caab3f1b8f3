@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ff30a80_bf67d8e0",
+        "filename": "infra/tools/dockerbuild/wheels.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 1080,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-23T00:04:38Z",
+      "side": 1,
+      "message": "this is due versiom bump earlier inside infra_libs package itself, which is treated specially by dockerbuild",
+      "range": {
+        "startLine": 1074,
+        "startChar": 0,
+        "endLine": 1080,
+        "endChar": 26
+      },
+      "revId": "d088410b7bbafe9bf06541b189588caab3f1b8f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
