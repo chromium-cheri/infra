@@ -7,10 +7,13 @@
 This code changes each time something needs to be migrated once.
 """
 
+import copy
+
 from google.appengine.ext import ndb
 
 from components import utils
 
+import api
 import bulkproc
 import model
 import v2
@@ -42,14 +45,17 @@ def _fix_build_async(build_key):  # pragma: no cover
   if not build:
     return
 
-  if build.status_legacy != model.BuildStatus.COMPLETED:
-    return
-  build.proto = v2.build_to_v2(build)
-  build.proto.ClearField('id')
-  build.proto.ClearField('steps')
-  build.proto.output.ClearField('properties')
+  orig = copy.deepcopy(build.proto)
+  tags, gitiles_commit, gerrit_changes = api.parse_v1_tags(build.initial_tags)
 
-  if build.result_details:
-    build.result_details.pop('annotations', None)
+  if build.proto.tags != tags:
+    build.proto.tags = tags
 
-  yield build.put_async()
+  if gitiles_commit or not build.proto.input.HasField('gitiles_commit'):
+    build.proto.input.gitiles_commit.CopyFrom(gitiles_commit)
+
+  if gerrit_changes and not build.proto.input.gerrit_changes:
+    build.proto.gerrit_changes.extend(gerrit_changes)
+
+  if build.proto != orig:
+    yield build.put_async()
