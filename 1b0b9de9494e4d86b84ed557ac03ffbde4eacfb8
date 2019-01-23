@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5715e34c_130d3b77",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-23T20:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c363b6e8_6b1767eb",
+      "range": {
+        "startLine": 261,
+        "startChar": 3,
+        "endLine": 261,
+        "endChar": 13
+      },
+      "revId": "1b0b9de9494e4d86b84ed557ac03ffbde4eacfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e922a1a4_e4aecbec",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "1b0b9de9494e4d86b84ed557ac03ffbde4eacfb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc4789bc_06ecee31",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 635,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-23T20:21:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e922a1a4_e4aecbec",
+      "range": {
+        "startLine": 635,
+        "startChar": 20,
+        "endLine": 635,
+        "endChar": 30
+      },
+      "revId": "1b0b9de9494e4d86b84ed557ac03ffbde4eacfb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
