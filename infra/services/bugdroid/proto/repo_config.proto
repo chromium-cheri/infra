@@ -89,6 +89,9 @@ message Repo {
   // Dict of issue labels to apply to certain types of commit
   // (e.g "merge") from this repo
   repeated Pair issues_labels = 15;
+
+  // Whether to include paths in the comment posted to monorail.
+  optional bool with_paths = 16 [default = true];
 }
 
 message RepoConfigs {
