@@ -20,6 +20,7 @@ import gae_ts_mon
 
 from v2 import validation
 from proto import build_pb2
+from proto import common_pb2
 from proto import rpc_pb2
 import api_common
 import backfill_tag_index
@@ -105,6 +106,44 @@ class BucketMessage(messages.Message):
   error = messages.MessageField(ErrorMessage, 10)
 
 
+def parse_v1_tags(v1_tags):
+  """Parses V1 tags.
+
+  Returns a tuple of:
+    v2_tags: list of StringPair
+    gitiles_commit: common_pb2.GitilesCommit or None
+    gerrit_changes: list of common_pb2.GerritChange.
+  """
+  v2_tags = []
+  gitiles_commit = None
+  gitiles_ref = None
+  gerrit_changes = []
+
+  for t in v1_tags:
+    key, value = buildtags.parse(t)
+
+    if key == 'gitiles_ref':
+      gitiles_ref = value
+      continue
+
+    if key == buildtags.BUILDSET_KEY:
+      gitiles_commit = buildtags.parse_gitiles_commit_buildset(value)
+      if gitiles_commit:
+        continue
+
+      cl = buildtags.parse_gerrit_change_buildset(value)
+      if cl:
+        gerrit_changes.append(cl)
+        continue
+
+    v2_tags.append(common_pb2.StringPair(key=key, value=value))
+
+  if gitiles_commit and gitiles_ref:
+    gitiles_commit.ref = gitiles_ref
+
+  return v2_tags, gitiles_commit, gerrit_changes
+
+
 def put_request_message_to_build_request(put_request):
   """Converts PutRequest to BuildRequest.
 
@@ -140,9 +179,12 @@ def put_request_message_to_build_request(put_request):
       put_request.bucket
   )
 
-  for t in put_request.tags:
-    key, value = buildtags.parse(t)
-    sbr.tags.add(key=key, value=value)
+  # Parse tags. Extract gerrit change and gitiles commit.
+  tags, gitiles_commit, gerrit_changes = parse_v1_tags(put_request.tags)
+  sbr.tags.extend(tags)
+  if gitiles_commit:
+    sbr.gitiles_commit.CopyFrom(gitiles_commit)
+  sbr.gerrit_changes.extend(gerrit_changes)
 
   # Read PubSub callback.
   pubsub_callback_auth_token = None
