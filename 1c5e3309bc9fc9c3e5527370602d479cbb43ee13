@@ -22,6 +22,30 @@
       "revId": "1c5e3309bc9fc9c3e5527370602d479cbb43ee13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab053ae_50e3d514",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2019-01-23T01:26:48Z",
+      "side": 1,
+      "message": "Why not? It\u0027s supposed to update luci-go to a version which defines the proto structure which is used in the .cfg change.",
+      "parentUuid": "837e0017_e14ca77e",
+      "range": {
+        "startLine": 32,
+        "startChar": 5,
+        "endLine": 32,
+        "endChar": 48
+      },
+      "revId": "1c5e3309bc9fc9c3e5527370602d479cbb43ee13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
