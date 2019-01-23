@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9b05fbdd_258dcdb5",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-23T02:43:51Z",
+      "side": 1,
+      "message": "this is how i always understood future work\n\ni did dig around\nhttps://github.com/GoogleCloudPlatform/datastore-ndb-python/blob/master/ndb/model.py#L3930\nand yields in a loop make me think that yes, RPCs are executed in parallel\n\nanecdote from go/chops-pm-110\n\n\u003e During the mitigation, mass build deletion was slower than usual because of an NDB bug that is usually worked around in buildbucket code base. The bug is `yield list_of_futures` crashes if list_of_futures contains a GAE-native UserRPC object, as opposed to ndb.Future. This caused the first iteration of delete_many_builds\u0027s loop to send out deletion/cancelation RPCs to Datastore and Swarming for the first batch of builds, but then crash on the attempt to wait. The whole deletion task was retried. In other words, the loop has moved from Python level to Push Task level (task retries).\n\nso the RPCs were actually sent, but waiting on them failed. This also makes me think that RPCs when future are created.\n\nin case you are thinking of auto-batching, looks like ndb explicitly adds entities-being-put to a batch\nhttps://github.com/GoogleCloudPlatform/datastore-ndb-python/blob/master/ndb/context.py#L676",
+      "parentUuid": "6d5d5804_13e31c76",
+      "range": {
+        "startLine": 514,
+        "startChar": 14,
+        "endLine": 514,
+        "endChar": 29
+      },
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "874924a4_642301f9",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "dbc71bda_02bc9ee8",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-23T02:43:51Z",
+      "side": 1,
+      "message": "build did not even start yet",
+      "parentUuid": "874924a4_642301f9",
+      "range": {
+        "startLine": 515,
+        "startChar": 9,
+        "endLine": 515,
+        "endChar": 14
+      },
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfa13408_1e2d694f",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 5
@@ -62,6 +110,24 @@
       "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e2c22f_d08cedd7",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-23T02:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa13408_1e2d694f",
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "4f248f62_cc944165",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-23T02:43:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aed2d045_1bf4dda8",
+      "range": {
+        "startLine": 135,
+        "startChar": 2,
+        "endLine": 135,
+        "endChar": 17
+      },
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "278ca00b_a8b356cb",
         "filename": "appengine/cr-buildbucket/v2/api.py",
         "patchSetId": 5
@@ -108,6 +198,30 @@
       "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa61b647_3b7a5a37",
+        "filename": "appengine/cr-buildbucket/v2/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-23T02:43:51Z",
+      "side": 1,
+      "message": "i meant absent mask \u003d only default list of fields is returned, which does not include heavy fields such as steps and output properties. This is the reason why they are stored separately. If an RPC does not ask for them explicitly, they are not loaded.",
+      "parentUuid": "278ca00b_a8b356cb",
+      "range": {
+        "startLine": 139,
+        "startChar": 17,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "ab29b2feae9c85ee2181dc1de6403ea4f40bdfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
