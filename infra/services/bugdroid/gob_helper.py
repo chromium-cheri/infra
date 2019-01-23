@@ -273,6 +273,7 @@ class RestApiHelper(object):
     self._api_url = api_url
     self.logger = logger or DEFAULT_LOGGER
     self.headers = {}
+    self.count = 0
 
     # Add a Basic auth handler using credentials from netrc.
     urlp = urlparse.urlparse(self._api_url)
@@ -331,6 +332,9 @@ class GitilesHelper(RestApiHelper):
       Dict of gitiles commit details:
         commit, tree, parents, author, committer, message, tree_diff
     """
+    if 'chromium/src' not in self._api_url or self.count > 0:
+      return {}
+    self.count = 1
     commit_url = '%s/+/%s?format=JSON' % (self._api_url, ref)
     self.logger.debug('Commit request: %s', commit_url)
     try:
@@ -446,7 +450,7 @@ class GitilesHelper(RestApiHelper):
         path_filter = re.compile('|'.join(filter_paths))
       for log_item in [x for x in json_dict['log'] if not x.get('IGNORED')]:
         commit = log_item['commit']
-        paths = self.GetCommitDetails(commit).get('tree_diff')
+        paths = self.GetCommitDetails(commit).get('tree_diff', [])
         # If this commit doesn't affect the requested path(s), then remove it
         # from the results.
         if (path_filter and
