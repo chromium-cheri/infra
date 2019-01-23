@@ -8,6 +8,7 @@ class RotaShiftGenerate extends LitElement {
       shifts: {type: constants.Shifts},
       rota: {type: String},
       generators: {type: constants.Shifts},
+      modifiers: {type: constants.Shifts},
       updateState: {},
     };
   }
@@ -38,6 +39,7 @@ class RotaShiftGenerate extends LitElement {
     formBody.append('nrShifts', numberElement);
     formBody.append('startTime', startElement);
     formBody.append('generator', generatorElement);
+    formBody.append('modifiers', this.buildModifiers());
     try {
       const res = await fetch('generate', {
         method: 'POST',
@@ -127,6 +129,39 @@ class RotaShiftGenerate extends LitElement {
         `)};
       </select>
     `;
+  }
+
+  fillModifiers() {
+    if (!this.modifiers) {
+      return;
+    }
+    let res = html``;
+    for (let i = 0; i < this.modifiers.length; i++) {
+      if (this.modifiers[i].Checked) {
+        res = html`${res}<input type="checkbox" name="${this.modifiers[i].Name}"
+          value="${this.modifiers[i].Name}" id="modifier-${i}"
+            checked><small>${this.modifiers[i].Name}</small><br>`;
+        continue;
+      }
+      res = html`${res}<input type="checkbox" name="${this.modifiers[i].Name}"
+        value="${this.modifiers[i].Name}" id="modifier-${i}">
+          <small>${this.modifiers[i].Name}</small><br>`;
+    }
+    return res;
+  }
+
+  buildModifiers() {
+    let modifiers = [];
+    if (!this.modifiers) {
+      return modifiers;
+    }
+    for (let i = 0; i < this.modifiers.length; i++) {
+      if (this.shadowRoot.getElementById(`modifier-${i}`).checked) {
+        modifiers.push(this.shadowRoot.getElementById(`modifier-${i}`).value);
+      }
+    }
+    console.log(modifiers);
+    return modifiers;
   }
 
   shiftsTemplate(splitIdx, ss) {
@@ -232,6 +267,9 @@ class RotaShiftGenerate extends LitElement {
                 </div>
               <td>Generator:
                 ${this.fillGenerators()}
+              </td>
+              <td>Modifiers:
+                ${this.fillModifiers()}
               </td>
             </tr>
           </tbody>
