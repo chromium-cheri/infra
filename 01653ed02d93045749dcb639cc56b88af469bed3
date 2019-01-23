@@ -22,6 +22,30 @@
       "revId": "01653ed02d93045749dcb639cc56b88af469bed3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a439333_3e49b95f",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-23T00:57:08Z",
+      "side": 1,
+      "message": "For dispatch.yaml file, it seems that the url is expected to be a full url that includes host name.\n\nhttps://cloud.google.com/appengine/docs/standard/python/reference/dispatch-yaml",
+      "parentUuid": "2e8fe197_4ecdaf21",
+      "range": {
+        "startLine": 54,
+        "startChar": 9,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "01653ed02d93045749dcb639cc56b88af469bed3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
