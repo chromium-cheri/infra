@@ -9,6 +9,7 @@ import (
 	"strconv"
 	"time"
 
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 )
 
@@ -49,7 +50,7 @@ func (h *State) HandleGenerate(ctx *router.Context) {
 		}
 	default:
 		var err error
-		if start, err = time.ParseInLocation(elementTimeFormat, ctx.Request.FormValue("startTime"), mtvTime); err != nil {
+		if start, err = time.ParseInLocation(elementTimeFormat, ctx.Request.FormValue("startTime"), mtvTime()); err != nil {
 			http.Error(ctx.Writer, err.Error(), http.StatusBadRequest)
 			return
 		}
@@ -77,6 +78,22 @@ func (h *State) HandleGenerate(ctx *router.Context) {
 	if err != nil {
 		http.Error(ctx.Writer, err.Error(), http.StatusInternalServerError)
 		return
+	}
+
+	// TODO(olakar): Remove this when rotation TZ is implemented.
+	rota.Config.Shifts.TZ = *mtvTime()
+
+	for _, m := range rota.Config.Shifts.Modifiers {
+		mod, err := h.generators.FetchModifier(m)
+		if err != nil {
+			http.Error(ctx.Writer, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		if ss, err = mod.Modify(&rota.Config.Shifts, ss); err != nil {
+			http.Error(ctx.Writer, err.Error(), http.StatusInternalServerError)
+			return
+		}
+		logging.Infof(ctx.Context, "modifier: %q applied to generated shifts for rota: %q", m, rota.Config.Name)
 	}
 
 	res := RotaShifts{

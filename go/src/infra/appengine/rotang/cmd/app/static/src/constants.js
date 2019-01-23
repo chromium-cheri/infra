@@ -14,6 +14,18 @@ export const Shifts = {
     return result;
   },
 };
+export const JSON = {
+  fromAttribute: (value) => {
+    let result;
+    try {
+      result = JSON.parse(value);
+    } catch (x) {
+      result = value;
+      console.warn(`Could not JSON.parse value ${value}`);
+    }
+    return result;
+  },
+};
 export const TimeZones = [
   {name: 'America/Los_Angeles', description: 'Mountain View'},
   {name: 'America/New_York', description: 'New York'},

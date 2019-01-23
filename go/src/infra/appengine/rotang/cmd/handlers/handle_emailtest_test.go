@@ -98,7 +98,7 @@ func TestHandleEmailTestJSON(t *testing.T) {
 			{
 				Name:  "Test Testson",
 				Email: "test@user.com",
-				TZ:    *mtvTime,
+				TZ:    *mtvTime(),
 			},
 		},
 		shifts: []rotang.ShiftEntry{

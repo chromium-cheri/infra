@@ -343,7 +343,7 @@ type dayEntry struct {
 }
 
 func (h *State) legacyAllRotations(ctx *router.Context, _ string) (string, error) {
-	start := clock.Now(ctx.Context).In(mtvTime)
+	start := clock.Now(ctx.Context).In(mtvTime())
 	end := start.Add(timeDelta)
 	cs := h.configStore(ctx.Context)
 
