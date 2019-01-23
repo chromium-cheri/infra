@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b044fcc5_09f2f616",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/operations/operations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-23T00:06:27Z",
+      "side": 1,
+      "message": "There is naming stutter here: operations.Operations\n\ngolang packages should be named to avoid stutter when possible: https://blog.golang.org/package-names\n\noperations.AssignTask etc do sound reasonable, so this is a one-off problem with the package name here. Hence a soft request only to consider other names.",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 14
+      },
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354742e8_3c9aa3bd",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/operations/operations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-23T00:06:27Z",
+      "side": 1,
+      "message": "This is a surprising way to implement generic operations.\n\nCall-sites currently look like:\n\n  op, result \u003d operations.AssignTask(r)\n  err :\u003d datastore.RunInTransaction(... singleOperationRunner(ctx, op ...))\n  if err !\u003d nil {\n    return nil, err\n  }\n  return result.Response, result.Error\n\nI find it confusing that result is modified by the call to singleOperationRunner() and that I need to check for errors in two different locations, that returned by singleOperationRunner, and that stored in result.\n\nAlso, swarming.AssignTaskRequest an argument to AssignTask, but entities.QSchedulerState is an argument to the returned closure. This is only because the latter is a datastore entity (there isn\u0027t anything semantically saying the former can be used across multiple calls to the returned closure. So this setup incorrectly looks like partial interpretation.)\n\nClosure should only be returned if they are intended to be used multiple times / used as callbacks in an asynchronous fashion.\n\nI understand that the reason for all this is that you want singleOperationRunner to be able to be called with any operation.Operation\n\nA more conventional way to achieve the same might be:\n\n  package operations\n  func AssignTask(ctx context.Context, r *swarming.AssignTasksRequest, state *entities.QSchedulerState) {\n  ... actual implementation ...\n}\n\n  // readEditModifyContext\n  //\n  // Reads datastore state, passed it into f, and then writes it back on success.\n  //\n  // This is the replacement of runSingleOperation, except it no longer needs to know anything about operations.\n  func singleOperationRunner(ctx context.Context, f func(state *entites.QSchedulerState)) {\n    ... read state\n    f(state)\n    ... write state on success\n  }\n\n  ... point of use ...\n  \n  var response swarming.AssignTasksResponse\n  f \u003d func(state *entites.QSchedulerState) {\n    iresponse, err :\u003d operations.AssignTask(ctx, r, state)\n    if err \u003d\u003d nil {\n      response \u003d iresponse\n    }\n    return err\n  }\n  err :\u003d datastore.RunInTransaction(ctx,f)\n  return response, err\n\n\nGranted, this is a little extra boilerplate at call-sites (10 lines vs currently 6 lines), but this makes it a lot clearer when response is modified, where errors come from and you don\u0027t need operations.Operations which sounds like a forced generic type for all functions here. (You are free to have arbitrary function signatures in functions exported from operations package).\n\nThis will also make a future implementation with multiple operations per transaction easier since all that logic will be restricted to the local function defined above.",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e09d0eec_bee9aad6",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-23T00:06:27Z",
+      "side": 1,
+      "message": "Here and elsewhere: By convention, comments (including docstrings) are 80 char wide in the chops golang codebase.",
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0ac146_c5afebdb",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-23T00:06:27Z",
+      "side": 1,
+      "message": "nit: docstrings should be like\n\n  short description\n  \n  more detail\n\n\nSo something like:\n\n  QSchedulerServerImpl implements the QSchedulerServer interface.\n\n  QSchedulerServerImpl is only expected to scale to ~1 QPS of mutating operations\n  because each request is handled in its own datastore transaction.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 87
+      },
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10deaaa2_0675417b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-23T00:06:27Z",
+      "side": 1,
+      "message": "nit:\n\n  runSingleOperation returns a read-modify-write function for a single operation.\n\n  The returned function...",
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ae3bef_71996ecf",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-23T00:06:27Z",
+      "side": 1,
+      "message": "naming nit: runSingleOperations sounds like this function actually runs the provided operation. Similarly, RunInTransaction(... runSingleOperation(...)) sounds redundant. How about singleOperationRunner() ?",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 23
+      },
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
