@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "09579ea9_d6eab087",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/operations/operations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-23T00:07:37Z",
+      "side": 1,
+      "message": "in my comment s/func singleOperationRunner/func readEditModifyContext/\n\nthat function does not need to know about operations any more, further conceptually separating operations from datastore transactions.",
+      "parentUuid": "354742e8_3c9aa3bd",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e09d0eec_bee9aad6",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
         "patchSetId": 6
