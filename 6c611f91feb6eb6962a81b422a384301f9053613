@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2701fb7e_4067c579",
+        "filename": "infra/services/bugdroid/gob_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-23T21:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e066ecc_b4e0bf36",
+      "revId": "6c611f91feb6eb6962a81b422a384301f9053613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "620fa8ad_2c894f09",
         "filename": "infra/services/bugdroid/proto/repo_config.proto",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "6c611f91feb6eb6962a81b422a384301f9053613",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769f549f_f4f6559c",
+        "filename": "infra/services/bugdroid/proto/repo_config.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-23T21:27:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620fa8ad_2c894f09",
+      "revId": "6c611f91feb6eb6962a81b422a384301f9053613",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
