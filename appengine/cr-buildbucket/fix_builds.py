@@ -12,8 +12,6 @@ from google.appengine.ext import ndb
 from components import utils
 
 import bulkproc
-import model
-import v2
 
 PROC_NAME = 'fix_builds'
 
@@ -42,10 +40,4 @@ def _fix_build_async(build_key):  # pragma: no cover
   if not build:
     return
 
-  if not build.is_ended:
-    return
-  build.proto = v2.build_to_v2(build)
-  build.proto.ClearField('id')
-  build.proto.ClearField('steps')
-  build.proto.output.ClearField('properties')
   yield build.put_async()
