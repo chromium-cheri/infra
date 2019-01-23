@@ -57,7 +57,7 @@ deploy-findit-prod: _deploy_findit
 	"https://$(LOCAL_VERSION)-dot-frontend-"\
 	"dot-$(APPID).appspot.com/waterfall/list-flakes"
 	@echo "Ensure that the analyses are run in the new versions and givens " \
-	      "correct results, "
+	      "correct results, " \
 	      "and then set the new version as default for these modules " \
 	      "$(FINDIT_MODULES)."
 	@echo
