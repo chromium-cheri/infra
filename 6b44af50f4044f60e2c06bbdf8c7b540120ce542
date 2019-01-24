@@ -22,6 +22,30 @@
       "revId": "6b44af50f4044f60e2c06bbdf8c7b540120ce542",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "551e044b_a34f161e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-24T19:49:15Z",
+      "side": 1,
+      "message": "Can we punt? It\u0027s easy enough to add a new commandline arg.",
+      "parentUuid": "f95dcadb_1618a47b",
+      "range": {
+        "startLine": 197,
+        "startChar": 18,
+        "endLine": 197,
+        "endChar": 21
+      },
+      "revId": "6b44af50f4044f60e2c06bbdf8c7b540120ce542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
