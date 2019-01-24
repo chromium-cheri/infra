@@ -45,9 +45,9 @@ def _fix_build_async(build_key):  # pragma: no cover
     return
 
   old = copy.deepcopy(build.proto)
-  tags, gitiles_commit, gerrit_changes = api_common.parse_v1_tags(
-      build.initial_tags
-  )
+  tags, gitiles_commit, gerrit_changes = api_common.parse_v1_tags(build.tags)
+  exclude_tags = ('swarming_tag', 'swarming_dimension', 'builder')
+  tags = [t for t in tags if t.key not in exclude_tags]
 
   new = build.proto
   new.ClearField('tags')
