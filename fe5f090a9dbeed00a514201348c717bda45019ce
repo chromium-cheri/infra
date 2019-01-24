@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8550372f_cd769fc7",
+        "filename": "appengine/findit/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-24T17:41:16Z",
+      "side": 1,
+      "message": "Is it possible to record the build_ids somewhere? When alerts fire, it won\u0027t be actionable without build ids to dig into.",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 42
+      },
+      "revId": "fe5f090a9dbeed00a514201348c717bda45019ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fffa91c_a239aebc",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-24T17:41:16Z",
+      "side": 1,
+      "message": "I think host name is also needed to uniquely identify a project: commit.host.\n\nIn the future, we might also create separate reports for official builds, which is identified by refs, so to make things extensible, let\u0027s record refs as well: commmit.ref (https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/buildbucket/proto/common.proto?q\u003dGitilesCommit\u0026l\u003d77)",
+      "range": {
+        "startLine": 485,
+        "startChar": 10,
+        "endLine": 485,
+        "endChar": 36
+      },
+      "revId": "fe5f090a9dbeed00a514201348c717bda45019ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
