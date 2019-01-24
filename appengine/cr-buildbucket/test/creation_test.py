@@ -148,7 +148,6 @@ class CreationTest(testing.AppengineTestCase):
 
     build = self.add(dict(gitiles_commit=gitiles_commit))
     self.assertEqual(build.proto.input.gitiles_commit, gitiles_commit)
-    self.assertEqual(build.input_gitiles_commit, gitiles_commit)
     self.assertIn(
         (
             'buildset:commit/gitiles/gitiles.example.com/chromium/src/+/'
