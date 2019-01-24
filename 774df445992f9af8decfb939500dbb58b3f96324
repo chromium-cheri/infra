@@ -140,6 +140,30 @@
       "revId": "774df445992f9af8decfb939500dbb58b3f96324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff0a41fe_9fa794a5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-24T21:36:18Z",
+      "side": 1,
+      "message": "\u003e\u003e\u003e why aren\u0027t we doing this for suite.\n\nIf we want to wait for a DUT to be provisioned (in second slice), then yes, I need to set WaitForCapacity\u003dTrue. Currently, when suite schedule single test, it doesn\u0027t set WaitForCapacity, so WaitForCapacity\u003dFalse for everywhere.",
+      "parentUuid": "2eebbe04_f7e4a79e",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 29
+      },
+      "revId": "774df445992f9af8decfb939500dbb58b3f96324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
