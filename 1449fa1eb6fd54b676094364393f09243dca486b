@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d3a076f_868019e5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-24T21:42:56Z",
+      "side": 1,
+      "message": "Overwriting this is surprising. Instead, taskSlice() should accept this as an argument.",
+      "range": {
+        "startLine": 204,
+        "startChar": 1,
+        "endLine": 208,
+        "endChar": 21
+      },
+      "revId": "1449fa1eb6fd54b676094364393f09243dca486b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
