@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f47cb6c1_570bbd4c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-24T17:24:07Z",
+      "side": 1,
+      "message": "Is this branch expected? If not, maybe log an error.",
+      "range": {
+        "startLine": 549,
+        "startChar": 12,
+        "endLine": 549,
+        "endChar": 17
+      },
+      "revId": "af5b3288337c03e555db058596ad00094cb5f67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccba391b_ebdbc297",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-24T17:24:07Z",
+      "side": 1,
+      "message": "To double-check, this branch is to catch non-LUCI CI builds, is that correct?",
+      "range": {
+        "startLine": 557,
+        "startChar": 0,
+        "endLine": 557,
+        "endChar": 41
+      },
+      "revId": "af5b3288337c03e555db058596ad00094cb5f67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36fb2b2d_0597969f",
+        "filename": "appengine/findit/waterfall/build_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-24T17:24:07Z",
+      "side": 1,
+      "message": "Add a field to reduce the size of the response?\n\nfields\u003dFieldMask(paths\u003d[\u0027builder\u0027]",
+      "range": {
+        "startLine": 283,
+        "startChar": 46,
+        "endLine": 283,
+        "endChar": 54
+      },
+      "revId": "af5b3288337c03e555db058596ad00094cb5f67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
