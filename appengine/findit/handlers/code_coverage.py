@@ -392,11 +392,11 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
     # Load the manifest based on the DEPS file.
     # TODO (crbug.com/921714): output the manifest as a build output property.
     manifest = _RetrieveManifest(repo_url, commit.id, 'unix')
-    report = PostsubmitReport(
-        key=ndb.Key(PostsubmitReport,
-                    '%s$%s$%s' % (commit.host, commit.project, commit.id)),
+
+    report = PostsubmitReport.Create(
         server_host=commit.host,
         project=commit.project,
+        ref=commit.ref,
         revision=commit.id,
         commit_position=change_log.commit_position,
         commit_timestamp=change_log.committer.time,
@@ -682,6 +682,7 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
   def HandleGet(self):
     host = self.request.get('host', 'chromium.googlesource.com')
     project = self.request.get('project', 'chromium/src')
+    ref = self.request.get('ref', 'refs/heads/master')
 
     change = self.request.get('change')
     patchset = self.request.get('patchset')
@@ -766,8 +767,8 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
         template = 'coverage/project_view.html'
         data_type = 'project'
       else:
-        key = ndb.Key(PostsubmitReport, '%s$%s$%s' % (host, project, revision))
-        report = key.get()
+        report = PostsubmitReport.Get(
+            server_host=host, project=project, ref=ref, revision=revision)
         if not report:
           return BaseHandler.CreateError('Report record not found', 404)
 
@@ -836,6 +837,7 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
           'data': {
               'host': host,
               'project': project,
+              'ref': ref,
               'revision': revision,
               'path': path,
               'path_root': path_root,
