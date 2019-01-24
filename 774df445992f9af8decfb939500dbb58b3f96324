@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "166a8afb_df50ec10",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-24T18:38:24Z",
+      "side": 1,
+      "message": "\u003e one?\n\nDone\n\n\u003e \n\u003e If the last slice set this as True, it implies the last slice may have NO_RESOURCE to run, and users want to wait until there\u0027s one DUT to run. I can think of the use cases could be:\n\u003e I want to run a test on pool:XXX, but there\u0027s no DUT in pool:XXX, I want to wait until some other tools move DUTs to this pool.\n\u003e I want to run a test on dut-status:ready, but there\u0027s no DUT. I want to wait until one DUT get repaired.\n\nMy observation was that a task failed with NO_RESOURCE because of not having any bots in ready state, but I could be wrong.\n\nBut yes, I think we do want to support having a task wait for a DUT to be repaired, so that\u0027s one good reason to have this flag be true.\n\n\u003e \n\u003e For the first slice, does user need the following case?\n\u003e I want to run a test on cros-version:RXX, but there\u0027s no DUT. I want to wait until one DUT get provisioned.\n\u003e I think this case only happened in CQ as there\u0027s a provision suite before.\n\nI think of the provision suite as a temporary measure and sort of a hack, hopefully we can stop relying on it eventually.\n\nI don\u0027t have a strong opinion on wait_for_capacity for the first slice, because quotascheduler will basically ignore it and chose the correct slice for a task independently as long as the task remains alive.\n\nSo, commit message clarified a bit.",
+      "parentUuid": "01bacd47_9900373f",
+      "range": {
+        "startLine": 9,
+        "startChar": 65,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "774df445992f9af8decfb939500dbb58b3f96324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28864bbb_8de0a91d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "774df445992f9af8decfb939500dbb58b3f96324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8679d87_ba5d8650",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-24T18:38:24Z",
+      "side": 1,
+      "message": "Ok, I thought I saw otherwise but I could be mistaken. Removed this claim.",
+      "parentUuid": "28864bbb_8de0a91d",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "774df445992f9af8decfb939500dbb58b3f96324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
