@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "04f5d165_ecc20045",
+        "filename": "go/src/infra/tricium/functions/cpplint/cpplint_parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-24T23:22:29Z",
+      "side": 1,
+      "message": "This is the main important change in this CL; with this change, when cpplint searches for a repo root it finds the input dir.",
+      "revId": "497bf24977e9d556ce57d61f3516d41be656e298",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
