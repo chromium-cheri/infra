@@ -194,8 +194,8 @@ func toKeyvalMap(keyvals []string) (map[string]string, error) {
 func taskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPair, timeoutMins int) *swarming.SwarmingRpcsTaskSlice {
 	return &swarming.SwarmingRpcsTaskSlice{
 		// TODO(akeshet): Determine correct expiration time.
-		ExpirationSecs:  30,
-		WaitForCapacity: false,
+		ExpirationSecs:  300,
+		WaitForCapacity: true,
 		Properties: &swarming.SwarmingRpcsTaskProperties{
 			Command:              command,
 			Dimensions:           dimensions,
