@@ -32,6 +32,7 @@ class MrEditField extends Polymer.Element {
       initialValues: {
         type: Array,
         value: () => [],
+        observer: '_clearExtraFields',
       },
       // For enum fields, the possible options that you have. Each entry is a
       // label type with an additional optionName field added.
@@ -41,7 +42,7 @@ class MrEditField extends Polymer.Element {
       },
       _acType: {
         type: String,
-        computed: '_computeAcType(acType, type, multi)',
+        computed: '_computeAcType(acType, type)',
       },
       _initialValue: {
         type: String,
@@ -107,20 +108,30 @@ class MrEditField extends Polymer.Element {
   }
 
   getValues() {
-    const val = this._getInput().value;
     if (this.multi) {
       if (this._fieldIsEnum(this.type)) {
-        const checkboxes = Array.from(Polymer.dom(this.root).querySelectorAll(
-          '.enum-input'));
-        return checkboxes.filter((c) => c.checked).map((c) => c.value.trim());
+        const valueList = [];
+        Polymer.dom(this.root).querySelectorAll('.enum-input').forEach((c) => {
+          if (c.checked) {
+            valueList.push(c.value.trim());
+          }
+        });
+        return valueList;
       } else {
-        let valueList = val.split(this.delimiter);
-        valueList = valueList.map((s) => (s.trim()));
-        valueList = valueList.filter((s) => (s.length > 0));
+        const valueList = [];
+        console.log('LEMUR');
+        console.log(Polymer.dom(this.root).querySelector('#multi-grid'));
+        Polymer.dom(this.root).querySelectorAll('.multi').forEach((input) => {
+          console.log(input);
+          const val = input.value.trim();
+          if (val.length) {
+            valueList.push(val);
+          }
+        });
         return valueList;
       }
     }
-    return [val.trim()];
+    return [this._getInput().value];
   }
 
   getValue() {
@@ -180,9 +191,9 @@ class MrEditField extends Polymer.Element {
     return initialValue === optionName;
   }
 
-  _computeAcType(acType, type, multi) {
+  _computeAcType(acType, type) {
     if (type === fieldTypes.USER_TYPE) {
-      return multi ? 'member' : 'owner';
+      return 'owner';
     }
     return acType;
   }
@@ -190,6 +201,26 @@ class MrEditField extends Polymer.Element {
   _computeDomAutocomplete(acType) {
     if (acType) return 'off';
     return '';
+  }
+
+  _addEntry() {
+    let input = document.createElement('input');
+    input.classList.add('multi');
+    input.classList.add('extra');
+    input.dataset.acType = this._acType;
+    input.autocomplete = this._computeDomAutocomplete(this._acType);
+    input.style = 'width: unset';
+    Polymer.dom(this.root).querySelector('#multi-grid').appendChild(input);
+  }
+
+  _clearExtraFields() {
+    const grid = Polymer.dom(this.root).querySelector('#multi-grid');
+    Polymer.dom(this.root).querySelectorAll('.extra').forEach((input) => {
+      grid.removeChild(input);
+    });
+    Polymer.dom(this.root).querySelectorAll('.multi').forEach((input, i) => {
+      input.value = this.initialValues[i];
+    });
   }
 }
 
