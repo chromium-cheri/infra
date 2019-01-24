@@ -281,7 +281,6 @@ class Build(ndb.Model):
   cancel_reason_v2 = datastore_utils.ProtobufProperty(build_pb2.CancelReason)
 
   swarming_hostname = ndb.StringProperty()
-  service_account = ndb.StringProperty()
 
   # LogDog integration
 
