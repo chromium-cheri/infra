@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01bacd47_9900373f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-24T18:08:07Z",
+      "side": 1,
+      "message": "one?\n\nIf the last slice set this as True, it implies the last slice may have NO_RESOURCE to run, and users want to wait until there\u0027s one DUT to run. I can think of the use cases could be:\nI want to run a test on pool:XXX, but there\u0027s no DUT in pool:XXX, I want to wait until some other tools move DUTs to this pool.\nI want to run a test on dut-status:ready, but there\u0027s no DUT. I want to wait until one DUT get repaired.\n\nFor the first slice, does user need the following case?\nI want to run a test on cros-version:RXX, but there\u0027s no DUT. I want to wait until one DUT get provisioned.\nI think this case only happened in CQ as there\u0027s a provision suite before.",
+      "range": {
+        "startLine": 9,
+        "startChar": 65,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "774df445992f9af8decfb939500dbb58b3f96324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28864bbb_8de0a91d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-24T18:08:07Z",
+      "side": 1,
+      "message": "Is it true? if all devices are \"busy\" (there\u0027re bots that can run the task, but they\u0027re busy running other tasks), the request will be pending no matter what\u0027s the value of wait_for_capacity. If no devices fulfill the requirements of this task (NO_RESOURCE), then request will be denied if wait_for_capacity\u003dFalse.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 62
+      },
+      "revId": "774df445992f9af8decfb939500dbb58b3f96324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
