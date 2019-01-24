@@ -93,6 +93,29 @@
       "revId": "774df445992f9af8decfb939500dbb58b3f96324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2eebbe04_f7e4a79e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-24T19:21:27Z",
+      "side": 1,
+      "message": "This should be False for first slice and True for the second one.\n\nSee https://cs.chromium.org/chromium/infra/luci/appengine/swarming/proto/api/swarming.proto?type\u003dcs\u0026q\u003dwait_for_capacity\u0026sq\u003df:%5E(infra%7Cbuild)/+package:chromium\u0026g\u003d0\u0026l\u003d684\n\nThis means that if there are no bots *currently* provisioned to the right labele, we immediately try to provision a bot, but wait around if there are no bots that can be provisioned.\n\n+xixuan, why aren\u0027t we doing this for suite. The suite tasks wait around before trying to provision, because they set WaitForCapacity to True for both slices.",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 29
+      },
+      "revId": "774df445992f9af8decfb939500dbb58b3f96324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
