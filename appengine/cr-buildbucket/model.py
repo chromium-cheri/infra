@@ -184,6 +184,10 @@ class Build(ndb.Model):
       lambda self: config.parse_bucket_id(self.bucket_id)[0]
   )
 
+  # Making this property computed is not-entirely trivial because
+  # ComputedProperty saves it as int, as opposed to datetime.datetime.
+  create_time = ndb.DateTimeProperty()
+
   # Superset of proto.tags. May contain auto-added tags.
   # A list of colon-separated key-value pairs.
   tags = ndb.StringProperty(repeated=True)
@@ -262,7 +266,6 @@ class Build(ndb.Model):
   initial_tags = ndb.StringProperty(repeated=True, indexed=False)
 
   update_time = ndb.DateTimeProperty(auto_now=True)
-  create_time = ndb.DateTimeProperty(auto_now_add=True)
   created_by = auth.IdentityProperty()
   input_gitiles_commit = datastore_utils.ProtobufProperty(
       common_pb2.GitilesCommit
@@ -294,6 +297,23 @@ class Build(ndb.Model):
   def _pre_put_hook(self):
     """Checks Build invariants before putting."""
     super(Build, self)._pre_put_hook()
+
+    self.update_v1_status_fields()
+    if self.proto:  # pragma: no branch
+      # TODO(crbug.com/917851): once all entities have proto property,
+      # update proto fields directly and remove this code.
+      # This code updates only fields that are changed after creation.
+      # Fields immutable after creation must be set already.
+      self.proto.update_time.FromDatetime(self.update_time)
+
+      self.proto.ClearField('start_time')
+      if self.start_time:  # pragma: no branch
+        self.proto.start_time.FromDatetime(self.start_time)
+
+      self.proto.ClearField('end_time')
+      if self.complete_time:  # pragma: no branch
+        self.proto.end_time.FromDatetime(self.complete_time)
+
     config.validate_bucket_id(self.bucket_id)
     is_started = self.proto.status == common_pb2.STARTED
     is_ended = self.is_ended
@@ -306,31 +326,16 @@ class Build(ndb.Model):
     tag_delm = buildtags.DELIMITER
     assert (not self.tags or
             all(tag_delm in t for t in self.tags))  # pragma: no cover
-    assert self.create_time
-    assert (self.complete_time is not None) == is_ended
-    assert not is_started or self.start_time
-    assert not self.start_time or self.start_time >= self.create_time
-    assert not self.complete_time or self.complete_time >= self.create_time
-    assert (
-        not self.complete_time or not self.start_time or
-        self.complete_time >= self.start_time
-    )
 
+    assert self.proto.HasField('create_time')
+    assert self.proto.HasField('end_time') == is_ended
+    assert not is_started or self.proto.HasField('start_time')
+    assert not _ts_less(self.proto.start_time, self.proto.create_time)
+    assert not _ts_less(self.proto.end_time, self.proto.create_time)
+    assert not _ts_less(self.proto.end_time, self.proto.start_time)
     self.experimental = bool(self.experimental)
     self.initial_tags = sorted(set(self.initial_tags))
     self.tags = sorted(set(self.tags))
-
-    self.update_v1_status_fields()
-    if self.proto:  # pragma: no branch
-      # TODO(crbug.com/917851): once all entities have proto property,
-      # update proto fields directly and remove this code.
-      # This code updates only fields that are changed after creation.
-      # Fields immutable after creation must be set already.
-      self.proto.update_time.FromDatetime(self.update_time)
-      if self.start_time:  # pragma: no branch
-        self.proto.start_time.FromDatetime(self.start_time)
-      if self.complete_time:  # pragma: no branch
-        self.proto.end_time.FromDatetime(self.complete_time)
 
   def update_v1_status_fields(self):
     """Updates V1 status fields."""
@@ -484,3 +489,7 @@ def build_id_range(create_time_low, create_time_high):
     # convert exclusive to inclusive
     id_low = _id_time_segment(create_time_high - _TIME_RESOLUTION)
   return id_low, id_high
+
+
+def _ts_less(ts1, ts2):
+  return ts1.seconds and ts2.seconds and ts1.ToDatetime() < ts2.ToDatetime()

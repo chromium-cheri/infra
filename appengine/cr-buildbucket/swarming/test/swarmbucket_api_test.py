@@ -286,7 +286,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                         'project': 'chromium',
                         'bucket': 'luci.chromium.try',
                         'created_by': 'anonymous:anonymous',
-                        'created_ts': 1448841600000000,
+                        'created_ts': '1448841600000000',
                         'id': '1',
                         'tags': [],
                     },

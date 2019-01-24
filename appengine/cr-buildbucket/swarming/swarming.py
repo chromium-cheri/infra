@@ -308,13 +308,14 @@ def _buildbucket_property(build):
   [1]:
   https://chromium.googlesource.com/chromium/tools/build/+/82373bb503dca5f91cd0988d49df38394fdf8b0b/scripts/master/buildbucket/integration.py#329
   """
+  created_ts = api_common.proto_to_timestamp(build.proto.create_time)
   return {
       'hostname': app_identity.get_default_version_hostname(),
       'build': {
           'project': build.project,
           'bucket': api_common.format_luci_bucket(build.bucket_id),
           'created_by': build.created_by.to_bytes(),
-          'created_ts': utils.datetime_to_timestamp(build.create_time),
+          'created_ts': str(created_ts),
           'id': str(build.key.id()),
           # Note: this includes only user-specified tags.
           # It does not include auto-generated tags, such as "swarming_tag".

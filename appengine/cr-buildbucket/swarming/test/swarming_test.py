@@ -710,16 +710,11 @@ class SwarmingTest(BaseTest):
                 'buildbucket': {
                     'hostname': 'cr-buildbucket.appspot.com',
                     'build': {
-                        'project':
-                            'chromium',
-                        'bucket':
-                            'luci.chromium.try',
-                        'created_by':
-                            'anonymous:anonymous',
-                        'created_ts':
-                            utils.datetime_to_timestamp(build.create_time),
-                        'id':
-                            '1',
+                        'project': 'chromium',
+                        'bucket': 'luci.chromium.try',
+                        'created_by': 'anonymous:anonymous',
+                        'created_ts': '1448841600000000',
+                        'id': '1',
                         'tags': ['buildset:1'],
                     },
                 },
@@ -1120,16 +1115,11 @@ class SwarmingTest(BaseTest):
                 'buildbucket': {
                     'hostname': 'cr-buildbucket.appspot.com',
                     'build': {
-                        'project':
-                            'chromium',
-                        'bucket':
-                            'luci.chromium.try',
-                        'created_by':
-                            'anonymous:anonymous',
-                        'created_ts':
-                            utils.datetime_to_timestamp(build.create_time),
-                        'id':
-                            '1',
+                        'project': 'chromium',
+                        'bucket': 'luci.chromium.try',
+                        'created_by': 'anonymous:anonymous',
+                        'created_ts': '1448841600000000',
+                        'id': '1',
                         'tags': ['buildset:1'],
                     },
                 },
@@ -1222,7 +1212,7 @@ class SwarmingTest(BaseTest):
             'projects/testbed-test/topics/swarming',
         'pubsub_userdata':
             json.dumps({
-                'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
+                'created_ts': 1448841600000000,
                 'swarming_hostname': 'swarming.example.com',
                 'build_id': 1L,
             },

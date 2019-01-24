@@ -68,8 +68,7 @@ class BuildTest(testing.AppengineTestCase):
   def test_proto_population(self):
     build = model.Build(
         bucket_id='chromium/try',
-        proto=build_pb2.Build(status=common_pb2.SUCCESS),
-        create_time=datetime.datetime(2019, 1, 1),
+        proto=build_pb2.Build(status=common_pb2.SUCCESS, create_time=dict()),
         start_time=datetime.datetime(2019, 1, 2),
         complete_time=datetime.datetime(2019, 1, 3),
         update_time=datetime.datetime(2019, 1, 3),
