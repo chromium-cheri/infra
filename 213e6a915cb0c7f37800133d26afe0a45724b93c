@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "459cfc0b_aa13cf6d",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-01-24T03:23:26Z",
+      "side": 1,
+      "message": "I don\u0027t know go but did some quick googling. Am I reading it right that this code basically checks if there is a format_version, and if there isn\u0027t executing the following code block?\n\nAnd the if statements below execute if and only if there is a timestamp or depot_tools_age field that are floats?",
+      "revId": "213e6a915cb0c7f37800133d26afe0a45724b93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
