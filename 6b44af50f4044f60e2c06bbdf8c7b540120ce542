@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f95dcadb_1618a47b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-24T19:24:15Z",
+      "side": 1,
+      "message": "5 minutes isn\u0027t long enough (and hardly better than 30 seconds). If all bots are busy running a task, this should be at least long enough to give this task a chance once those tasks finish.\n\nThe average runtime of autotest tasks (from no data whatsoever) is likely more than 5 minutes.\n\nIf I create a task with ExecutionTimeout of 1 hour, I\u0027m OK with adding another 10 minutes for expiry.\n\nSo, even though I\u0027m not sure what the exact ratio is, this should be a fraction of the runtime timeout. Perhaps start with 0.1 * ExecutionTimeout",
+      "range": {
+        "startLine": 197,
+        "startChar": 18,
+        "endLine": 197,
+        "endChar": 21
+      },
+      "revId": "6b44af50f4044f60e2c06bbdf8c7b540120ce542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
