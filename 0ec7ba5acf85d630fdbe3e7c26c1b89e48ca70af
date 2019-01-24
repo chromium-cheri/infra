@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "004a45f5_04c5bc4b",
+        "filename": "appengine/findit/services/flake_detection/update_flake_counts_service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-24T21:33:24Z",
+      "side": 1,
+      "message": "and not ci_flake_occurrences?",
+      "range": {
+        "startLine": 143,
+        "startChar": 69,
+        "endLine": 143,
+        "endChar": 70
+      },
+      "revId": "0ec7ba5acf85d630fdbe3e7c26c1b89e48ca70af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
