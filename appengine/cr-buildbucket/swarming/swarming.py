@@ -956,11 +956,7 @@ def create_task_async(build):
       build.proto.infra.logdog.hostname = host
       build.proto.infra.logdog.project = project
       build.proto.infra.logdog.prefix = prefix
-    build.tags.append(buildtags.unparse(buildtags.SWARMING_TAG_KEY, t))
   task_slices = task_req.get('task_slices') or [{}]
-  for d in task_slices[0].get('properties', {}).get('dimensions', []):
-    dt = buildtags.unparse(d['key'], d['value'])
-    build.tags.append(buildtags.unparse(buildtags.SWARMING_DIMENSION_KEY, dt))
 
   build.service_account = task_req.get('service_account', '')
   build.proto.infra.swarming.task_service_account = build.service_account
