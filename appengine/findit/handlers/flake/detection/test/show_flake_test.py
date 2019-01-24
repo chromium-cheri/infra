@@ -116,7 +116,7 @@ class ShowFlakeTest(WaterfallTestCase):
             'merge_destination_key':
                 None,
             'last_updated_time_in_monorail':
-                None,
+                '2 days, 00:00:00',
             'last_updated_time_with_analysis_results':
                 None,
             'labels': [],
