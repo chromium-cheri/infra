@@ -164,6 +164,30 @@
       "revId": "774df445992f9af8decfb939500dbb58b3f96324",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65470c32_4b43d289",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-24T21:48:01Z",
+      "side": 1,
+      "message": "run_suite_skylab should be updated to do the same thing as `skylab create-test` does after this CL -- first slice waits for a short period (30 seconds) with WaitForCapacity\u003dTrue, second slice waits for most of the ExpirationTimeSeconds, with WaitForCapacity\u003dTrue (to allow for DUTs to be repaired)\n\nThe only reason to do otherwise would be to constrain the total number of DUTs that a suite might end up provisioning, but this is a poor way to implement that feature -- fanout is dependent on current builds on the DUTs.",
+      "parentUuid": "ff0a41fe_9fa794a5",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 199,
+        "endChar": 29
+      },
+      "revId": "774df445992f9af8decfb939500dbb58b3f96324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
