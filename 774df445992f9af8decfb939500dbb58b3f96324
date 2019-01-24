@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "988c62a9_874d20e5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-24T19:53:14Z",
+      "side": 1,
+      "message": "My understanding (and Aviv\u0027s) was wrong. WaitForCapacity controls whether the task is kept PENDING even when not alive bots exist with the given dimensions (bot state is irrelevant).\n\nSee https://cs.chromium.org/chromium/infra/luci/appengine/swarming/server/task_scheduler.py?type\u003dcs\u0026q\u003dwait_for_capacity+file:swarming\u0026sq\u003df:%5E(infra%7Cbuild)/+package:chromium\u0026g\u003d0\u0026l\u003d941\nhttps://cs.chromium.org/chromium/infra/luci/appengine/swarming/server/bot_management.py?type\u003dcs\u0026q\u003dhas_capacity+file:swarming\u0026sq\u003df:%5E(infra%7Cbuild)/+package:chromium\u0026g\u003d0\u0026l\u003d651\n\nSo, we want WaitForCapacity\u003dFalse for the second slice for sure (if there are no DUTs that can be provisioned even, why wait?)\nWe also wait it false for for the first slice -- if there are no provisioned DUTs (not even ones that are busy), we definitely want to immediately provision one.",
+      "parentUuid": "166a8afb_df50ec10",
+      "range": {
+        "startLine": 9,
+        "startChar": 65,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "774df445992f9af8decfb939500dbb58b3f96324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28864bbb_8de0a91d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
