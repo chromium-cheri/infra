@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "fa93e69f_7c615284",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/operations/operations.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-24T22:43:44Z",
+      "side": 1,
+      "message": "resolved via in person discussion; agreeing to disagree",
+      "parentUuid": "a83211a6_b1fe4f6f",
+      "range": {
+        "startLine": 58,
+        "startChar": 5,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "5a971b0f55d83b336a9039edc5171943aa7b36e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e09d0eec_bee9aad6",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
         "patchSetId": 6
