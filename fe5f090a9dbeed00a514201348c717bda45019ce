@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f8d0760a_a301aa6a",
+        "filename": "appengine/findit/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-01-24T19:59:25Z",
+      "side": 1,
+      "message": "In general metrics should have fields that make sense for grouping data by. The metric and alert will not point to the specific build, but we could record these somewhere on the application side (e.g. datastore)\n\nIn case an alert fires, it shouldn\u0027t be too hard to find the build that had the error from looking at recent build in the builder page. Later we can make a simple dashboard that shows recent failures, failed step, etc. and make the alert or playbook link to it.",
+      "parentUuid": "8550372f_cd769fc7",
+      "range": {
+        "startLine": 148,
+        "startChar": 0,
+        "endLine": 148,
+        "endChar": 42
+      },
+      "revId": "fe5f090a9dbeed00a514201348c717bda45019ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fffa91c_a239aebc",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "fe5f090a9dbeed00a514201348c717bda45019ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0fa0b99_48f1aec8",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-01-24T19:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fffa91c_a239aebc",
+      "range": {
+        "startLine": 485,
+        "startChar": 10,
+        "endLine": 485,
+        "endChar": 36
+      },
+      "revId": "fe5f090a9dbeed00a514201348c717bda45019ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
