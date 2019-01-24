@@ -184,7 +184,6 @@ def trigger_flash(api, bot, gs_image_path):
     'parameters': {
       'builder_name': DUT_FLASHING_BUILDER,
       'properties': {
-        'gs_image_bucket': CHROMEOS_IMAGE_BUCKET,
         # gs_image_path expects everything to the right of the bucket name
         'gs_image_path': gs_image_path.split(CHROMEOS_IMAGE_BUCKET+'/')[1],
       },
@@ -235,11 +234,10 @@ def RunSteps(api, swarming_server, swarming_pool, device_type, bb_host,
   lkgm_base = lkgm.split('.')[0]
 
   # Fetch the full path in GS for the board at the current lkgm.
-  latest_version_base, latest_version_gs_path = get_closest_available_version(
+  latest_version_base, gs_image_path = get_closest_available_version(
       api, device_type, lkgm_base)
-  if not latest_version_gs_path:
+  if not gs_image_path:
     api.python.failing_step('no available image at %s' % lkgm, '')
-  gs_image_path = latest_version_gs_path + '/chromiumos_test_image.tar.xz'
   # Do a quick GS ls to ensure the image path exists.
   api.gsutil.list(gs_image_path, name='ls ' + gs_image_path)
 

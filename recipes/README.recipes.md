@@ -683,7 +683,7 @@ To build a new package for all platforms:
 &mdash; **def [RunSteps](/recipes/recipes/build_gsutil_cipd_pkg.py#52)(api):**
 ### *recipes* / [cros\_flash](/recipes/recipes/cros_flash.py)
 
-[DEPS](/recipes/recipes/cros_flash.py#26): [build/chromite][build/recipe_modules/chromite], [build/repo][build/recipe_modules/repo], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/tempfile][recipe_engine/recipe_modules/tempfile]
+[DEPS](/recipes/recipes/cros_flash.py#27): [build/chromite][build/recipe_modules/chromite], [build/repo][build/recipe_modules/repo], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/tempfile][recipe_engine/recipe_modules/tempfile]
 
 This recipe is used to flash a CrOS DUT on a Chromium bot.
 
@@ -702,7 +702,7 @@ flashing the DUT. The basic steps of this recipe are:
 - Build the chroot.
 - Enter the chroot and flash the device.
 
-&mdash; **def [RunSteps](/recipes/recipes/cros_flash.py#52)(api):**
+&mdash; **def [RunSteps](/recipes/recipes/cros_flash.py#60)(api, gs_image_path):**
 ### *recipes* / [cros\_flash\_scheduler](/recipes/recipes/cros_flash_scheduler.py)
 
 [DEPS](/recipes/recipes/cros_flash_scheduler.py#29): [build/swarming\_client][build/recipe_modules/swarming_client], [depot\_tools/gitiles][depot_tools/recipe_modules/gitiles], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/tempfile][recipe_engine/recipe_modules/tempfile]
@@ -720,7 +720,7 @@ This recipe is intended to run several times during MTV's off-peak hours. Its
 builder should be backed by a single thin Ubuntu VM, while the tasks it launches
 run the cros_flash recipe and run on DUT swarming bots.
 
-&mdash; **def [RunSteps](/recipes/recipes/cros_flash_scheduler.py#211)(api, swarming_server, swarming_pool, device_type, bb_host, random_seed):**
+&mdash; **def [RunSteps](/recipes/recipes/cros_flash_scheduler.py#210)(api, swarming_server, swarming_pool, device_type, bb_host, random_seed):**
 
 &mdash; **def [get\_bots\_in\_pool](/recipes/recipes/cros_flash_scheduler.py#83)(api, swarming_server, pool, device_type):**
 
