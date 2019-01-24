@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b72bd99_31970790",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-field.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-24T23:51:28Z",
+      "side": 1,
+      "message": "Nit: For email fields, this size feels a bit too small since emails can be quite long. Consider making an alternate style for user fields that takes up more like half of the column.",
+      "revId": "6032a69497ac157d73a2329188fbd81600c83b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64e395d8_540d9663",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-field.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-24T23:51:28Z",
+      "side": 1,
+      "message": "Nit: These buttons feel a bit over-emphasized. Consider making them smaller. You can include the sahred mr-flt-styles file to make these buttons the same size as the other buttons on the page. Example of usage: https://cs.chromium.org/chromium/infra/appengine/monorail/elements/flt/mr-metadata/mr-metadata.html?type\u003dcs\u0026q\u003dmr-flt-styles+file:%5Einfra/appengine/monorail/elements/flt/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d18 \n\nI think maybe for this case the \"de-emphasized\" CSS class may work best to get a borderless button without a background.",
+      "revId": "6032a69497ac157d73a2329188fbd81600c83b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb4a0f0_476d71b9",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-field.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-24T23:51:28Z",
+      "side": 1,
+      "message": "In general, it\u0027s best to avoid doing dom manipulations on top of Polymer unless absolutely necessary. Polymer\u0027s templating already allows us to define how our DOM should look as a function of the state that creates the DOM, so it\u0027s usually more predictable, self-contained, and maintainable/extensible to make DOM changes through making changes to Polymer\u0027s state. \n\nFor example, in this case, rather than creating new input elements through document.createElement and appending them, I\u0027d recommend using Polymer\u0027s dom-repeat tag to create all input elements the page needs, including the ones the user adds through clicking the \"Add entry\" button. dom-repeat could take in an Array which contains a list of each of the individual input fields, including whether they have an initial value or not. And that Array could be updated when the user presses the \"Add entry\" button.",
+      "range": {
+        "startLine": 203,
+        "startChar": 0,
+        "endLine": 211,
+        "endChar": 3
+      },
+      "revId": "6032a69497ac157d73a2329188fbd81600c83b48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
