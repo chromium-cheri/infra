@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bf7e5921_aad3fe3d",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_feedback.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-24T17:44:32Z",
+      "side": 1,
+      "message": "There was a bug here -- stime is being redeclared, so this stime is different from the stime above, and so at the end of the function, the stime that\u0027s returned is always Jan 1 1970.",
+      "revId": "d97d6aa9e1fe7fe3a7912e2164ead0d11f4fff2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
