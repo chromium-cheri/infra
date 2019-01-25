@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "688eef1d_0b605ad6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-25T22:28:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "16ab0aa1_82e98733",
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78a490ca_ba1b662c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "36fde6c6_c2a24fa0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-25T22:28:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78a490ca_ba1b662c",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77d98f8e_3601f685",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c760c2_f79aa780",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-25T22:28:06Z",
+      "side": 1,
+      "message": "wording changed to declarative. Thank you!\n\nIn general, I can\u0027t modify cq.cfg in the same CL because they might be on different branches.",
+      "parentUuid": "77d98f8e_3601f685",
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "3e665328_8ca4ef61",
+        "filename": "infra/config/global/commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-25T22:28:06Z",
+      "side": 1,
+      "message": "these are submit_options, so submit up to 4 Cls in 480 seconds. This was, apparently, prior CQ default.",
+      "parentUuid": "16e96aa2_656e1614",
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "724d044e_50db2724",
         "filename": "infra/config/global/commit-queue.cfg",
         "patchSetId": 3
@@ -107,6 +185,24 @@
       "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8f78b35_d3503c04",
+        "filename": "infra/config/global/commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-25T22:28:06Z",
+      "side": 1,
+      "message": "you figured it all out correctly, which is a good sign :) Still, I expect people to refer to documentation following the link at the top of this doc, which, as I\u0027ve just realized, I forgot to add!",
+      "parentUuid": "724d044e_50db2724",
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
