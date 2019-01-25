@@ -253,9 +253,6 @@ class Build(ndb.Model):
   #
   # TODO(crbug.com/917851): delete these properties or move to "derived".
 
-  # Stores buildbucket.v2.Build.input.properties.
-  input_properties = datastore_utils.ProtobufProperty(struct_pb2.Struct)
-
   # a list of tags, where each tag is a string
   # with ":" symbol. The first occurrence of ":" splits tag name and tag
   # value. Contains only tags specified by the build request. Old Build
