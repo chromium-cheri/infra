@@ -139,7 +139,7 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 		tags = append(tags, "qs_account:"+c.qsAccount)
 	}
 
-	req := newTaskRequest(taskName, tags, slices, defaultTaskPriority)
+	req := newTaskRequest(taskName, tags, slices, int64(defaultTaskPriority))
 
 	ctx := cli.GetContext(a, c, env)
 	s, err := newSwarmingService(ctx, c.authFlags, e)
@@ -156,19 +156,6 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 
 	fmt.Fprintf(a.GetOut(), "Created Swarming task %s\n", swarmingTaskURL(e, resp.TaskId))
 	return nil
-}
-
-// toPairs converts a slice of strings in foo:bar form to a slice of swarming rpc string pairs.
-func toPairs(dimensions []string) ([]*swarming.SwarmingRpcsStringPair, error) {
-	pairs := make([]*swarming.SwarmingRpcsStringPair, len(dimensions))
-	for i, d := range dimensions {
-		k, v := strpair.Parse(d)
-		if v == "" {
-			return nil, fmt.Errorf("malformed dimension with key '%s' has no value", k)
-		}
-		pairs[i] = &swarming.SwarmingRpcsStringPair{Key: k, Value: v}
-	}
-	return pairs, nil
 }
 
 func toKeyvalMap(keyvals []string) (map[string]string, error) {
