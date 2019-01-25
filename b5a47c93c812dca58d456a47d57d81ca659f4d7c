@@ -71,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "a70508de_800f3050",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T22:56:17Z",
+      "side": 1,
+      "message": "It\u0027s more important for the subcommands of skylabe suite to be consistent with eachother, than to be consistent with other scripts. From the end user\u0027s point of view, they will not know of the existence of run_suite_skylab or its arguments.",
+      "parentUuid": "4dc58741_3cd000b5",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfb34664_79846d45",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
         "patchSetId": 3
@@ -117,6 +135,24 @@
       "side": 1,
       "message": "It will be used for critical pool arc-presubmit, so it need to be added at least before we migrate all critical pools of DUTs.\n\nI think \u0027swarming dimensions\u0027 like \u0027-dimension ***\u0027 are used to match this suite-task to some particular dimensions of bots. Currently cheets-build is supported directly in run_suite_skylab, like other arguments \u0027--test_retry, --max_retries, --create_and_return\u0027 which I will add later. Maybe suite_args can be used a little bit. But explicitly listing them is more clear to users.",
       "parentUuid": "47983a10_df7dba55",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c848dfbf_56d59a64",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T22:56:17Z",
+      "side": 1,
+      "message": "does this end up a basically a -provision argument to skylab_swarming_worker?\n\nIf so, I would rather allow a feature here for users to specify an arbitrary provisionable label, rather than a \"cheets build\".\n\ncheets is also a deprecated codename\n\n+pprabhu for comment",
+      "parentUuid": "2b9fb8e9_f1826b04",
       "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
