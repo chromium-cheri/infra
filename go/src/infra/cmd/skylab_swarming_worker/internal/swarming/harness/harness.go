@@ -19,26 +19,25 @@ import (
 
 	"infra/cmd/skylab_swarming_worker/internal/botinfo"
 	"infra/cmd/skylab_swarming_worker/internal/swarming"
+	"infra/cmd/skylab_swarming_worker/internal/swarming/harness/resultsdir"
 )
 
 // Info holds information about the Swarming harness.
 type Info struct {
 	*swarming.Bot
-	ResultsDir   string
-	DUTName      string
-	BotInfo      *botinfo.BotInfo
-	hostInfoPath string
+	ResultsDir       string
+	resultsDirCloser *resultsdir.Closer
+	DUTName          string
+	BotInfo          *botinfo.BotInfo
+	hostInfoPath     string
 }
 
 // Close closes and flushes out the harness resources.  This is safe
 // to call multiple times.
 func (i *Info) Close() error {
 	var errs []error
-	if i.ResultsDir != "" {
-		if err := sealResultsDir(i.ResultsDir); err != nil {
-			errs = append(errs, err)
-		}
-		i.ResultsDir = ""
+	if err := i.resultsDirCloser.Close(); err != nil {
+		errs = append(errs, err)
 	}
 	if i.hostInfoPath != "" && i.BotInfo != nil {
 		if err := updateBotInfoFromHostInfo(i.hostInfoPath, i.BotInfo); err != nil {
@@ -80,12 +79,13 @@ func Open(b *swarming.Bot) (i *Info, err error) {
 	}
 	i.BotInfo = bi
 
-	rd, err := prepareResultsDir(b)
+	i.ResultsDir = b.ResultsDir()
+	rdc, err := resultsdir.Open(i.ResultsDir)
 	if err != nil {
 		return nil, errors.Annotate(err, "open harness").Err()
 	}
-	i.ResultsDir = rd
-	log.Printf("Created results directory %s", rd)
+	i.resultsDirCloser = rdc
+	log.Printf("Created results directory %s", i.ResultsDir)
 
 	hi, err := loadDUTHostInfo(b)
 	if err != nil {
