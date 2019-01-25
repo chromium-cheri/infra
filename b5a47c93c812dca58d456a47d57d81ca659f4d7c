@@ -159,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "676e1f67_9001537d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-25T23:17:41Z",
+      "side": 1,
+      "message": "I think it will be passed to skylab_swarming_worker as -provision cheets-version:XXX together with -provision cros-version:YYY, like current autoserv command:\nautoserv ... --job-labels cros-version:nocturne-release/R73-11647.0.0-cheetsth,cheets-version:git_pi-arc/cheets_x86_64-userdebug/5259948\n\nIf we pass \u0027-provision-label git_pi-arc/cheets_x86_64-userdebug/5259948\u0027, which tool is responsible for recognizing this as an android build and translate it to the label \u0027cheets-version\u0027? create-suite command or run_suite_skylab?\n\nIf it\u0027s latter and we change run_suite_skylab to not accept cheets-build anymore, we need more work since currently run_suite_skylab share the same lib with run_suite, to parse build/cheets_build/*** from options (http://shortn/_a0sYqXKUgN).",
+      "parentUuid": "c848dfbf_56d59a64",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d815baa1_eb5f1f18",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
         "patchSetId": 3
