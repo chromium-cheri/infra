@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a523f18_581e7f51",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-25T00:18:08Z",
+      "side": 1,
+      "message": "Are these res \u003d statements meant to overwrite the variable value each iteration? It seems that that might not be the intended behavior with using a for loop?",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "6a7cd5e07040381398af4d2f5806e47894eeca69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f95dbc1d_e8541546",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-25T00:18:08Z",
+      "side": 1,
+      "message": "Rather than a loop through modifiers, I think you might be able to use a map function here instead.",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 31
+      },
+      "revId": "6a7cd5e07040381398af4d2f5806e47894eeca69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
