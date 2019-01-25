@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a52fc075_b6c41dcf",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-25T23:26:13Z",
+      "side": 1,
+      "message": "Are you going to mr-fix old builds  eventually or just keep this line forever (~18 months?)?",
+      "range": {
+        "startLine": 503,
+        "startChar": 0,
+        "endLine": 504,
+        "endChar": 27
+      },
+      "revId": "e91c208484c6b262ee4774df2210bbe61b0530a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
