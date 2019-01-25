@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16ab0aa1_82e98733",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-25T03:46:04Z",
+      "side": 1,
+      "message": "ptal the contents here, too, please. A CL like this will be sent for every old cq.cfg.",
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46eb78ef_154b38a7",
+        "filename": "infra/config/global/commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-25T03:46:04Z",
+      "side": 1,
+      "message": "you don\u0027t have to review this, but if you have comments i may still be able to react.",
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
