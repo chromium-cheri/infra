@@ -97,7 +97,7 @@ type Scheduler interface {
 	RunOnce(ctx context.Context) ([]*scheduler.Assignment, error)
 
 	// AddRequest adds a task request to the queue.
-	AddRequest(ctx context.Context, requestID RequestID, request *scheduler.TaskRequest, t time.Time) error
+	AddRequest(ctx context.Context, requestID RequestID, request *scheduler.TaskRequestProto, t time.Time) error
 
 	// IsAssigned returns whether the given request is currently assigned to the
 	// given worker.
@@ -113,7 +113,7 @@ type Scheduler interface {
 	NotifyRequest(ctx context.Context, requestID RequestID, workerID WorkerID, t time.Time) error
 
 	// GetRequest returns the (waiting or running) request for a given ID.
-	GetRequest(rid RequestID) (req *scheduler.TaskRequest, ok bool)
+	GetRequest(rid RequestID) (req *scheduler.TaskRequestProto, ok bool)
 
 	// AbortRequest informs the scheduler authoritatively that the given request
 	// is stopped (not running on a worker, and not in the queue) at the given time.
