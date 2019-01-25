@@ -22,6 +22,30 @@
       "revId": "76f4b62033de69e4919ecf7d89c0314ef8376c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e254d5c2_ed295d42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-01-25T22:32:39Z",
+      "side": 1,
+      "message": "\"if you are reading this\" -- one can be reading this in gitiles, but before luci config picked it up.",
+      "parentUuid": "94dc4ece_14454376",
+      "range": {
+        "startLine": 17,
+        "startChar": 59,
+        "endLine": 17,
+        "endChar": 73
+      },
+      "revId": "76f4b62033de69e4919ecf7d89c0314ef8376c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
