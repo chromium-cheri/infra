@@ -53,6 +53,24 @@
     },
     {
       "key": {
+        "uuid": "4dc58741_3cd000b5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-25T19:30:56Z",
+      "side": 1,
+      "message": "it\u0027s doable, but why we want it to be a positional argument? Currently all names here are the same as run_suite_skylab\u0027s arguments.",
+      "parentUuid": "8e96031a_e4146718",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfb34664_79846d45",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
         "patchSetId": 3
@@ -81,6 +99,24 @@
       "writtenOn": "2019-01-25T01:18:21Z",
       "side": 1,
       "message": "Does this need to be a first class feature? It\u0027s used by very few people. Could it be instead implemented in a generic way such as as extra swarming dimensions?",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b9fb8e9_f1826b04",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-25T19:30:56Z",
+      "side": 1,
+      "message": "It will be used for critical pool arc-presubmit, so it need to be added at least before we migrate all critical pools of DUTs.\n\nI think \u0027swarming dimensions\u0027 like \u0027-dimension ***\u0027 are used to match this suite-task to some particular dimensions of bots. Currently cheets-build is supported directly in run_suite_skylab, like other arguments \u0027--test_retry, --max_retries, --create_and_return\u0027 which I will add later. Maybe suite_args can be used a little bit. But explicitly listing them is more clear to users.",
+      "parentUuid": "47983a10_df7dba55",
       "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
