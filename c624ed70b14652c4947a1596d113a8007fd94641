@@ -19,6 +19,46 @@
     },
     {
       "key": {
+        "uuid": "78a490ca_ba1b662c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-01-25T04:12:15Z",
+      "side": 1,
+      "message": "\"functionally equivalent\" maybe, since it\u0027s not equivalent in contents (i.e. this isn\u0027t a copy). It\u0027s implied, but better to be explicit.",
+      "range": {
+        "startLine": 12,
+        "startChar": 18,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77d98f8e_3601f685",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-01-25T04:12:15Z",
+      "side": 1,
+      "message": "Could you modify the autogenerator to add a line to cq.cfg saying it\u0027s superseded by commit-queue.cfg and should be removed? Also, the wording of this part of the commit message as a request seems odd, especially if you\u0027re reviewing commit logs or something. Maybe something like \"Makes it safe to remove cq.cfg.\" That way it\u0027s declarative.",
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46eb78ef_154b38a7",
         "filename": "infra/config/global/commit-queue.cfg",
         "patchSetId": 3
@@ -30,6 +70,40 @@
       "writtenOn": "2019-01-25T03:46:04Z",
       "side": 1,
       "message": "you don\u0027t have to review this, but if you have comments i may still be able to react.",
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16e96aa2_656e1614",
+        "filename": "infra/config/global/commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-01-25T04:12:15Z",
+      "side": 1,
+      "message": "What does this mean? Start try jobs for up to 4 CLs in each 480 second period?",
+      "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "724d044e_50db2724",
+        "filename": "infra/config/global/commit-queue.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-01-25T04:12:15Z",
+      "side": 1,
+      "message": "I can sort of gather that there\u0027s some configured retry quota and a failure/transient failure/timeout exhausts that quota and if quota reaches 0 it doesn\u0027t retry anymore, but what\u0027s the difference between single and global quota? Is one per-builder and the other for the whole CQ attempt?",
       "revId": "c624ed70b14652c4947a1596d113a8007fd94641",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
