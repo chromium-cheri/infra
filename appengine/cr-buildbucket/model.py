@@ -148,7 +148,6 @@ class Build(ndb.Model):
   # legacy.
   #
   # Does not include:
-  #   id: stored in __key__
   #   output.properties: see BuildOutputProperties
   #   steps: see BuildSteps.
   #
