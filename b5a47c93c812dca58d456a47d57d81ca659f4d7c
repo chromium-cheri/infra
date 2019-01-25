@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bfb1560b_c667842f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T01:18:21Z",
+      "side": 1,
+      "message": "Can you include the output of `./skylab create-suite -h` here in the commit message?",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ff83dac_926e28e9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T01:18:21Z",
+      "side": 1,
+      "message": "note: you can run `go build` first, and then `./skylab create-suite ...`",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e96031a_e4146718",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T01:18:21Z",
+      "side": 1,
+      "message": "this should be a positional argument, by analogy to TEST_NAME being a positional argument in create-test",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfb34664_79846d45",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T01:18:21Z",
+      "side": 1,
+      "message": "This should be -image, to match the create-test command arguments. Also, you may as well copy paste the exact help text from there so that it is consistent.",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47983a10_df7dba55",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T01:18:21Z",
+      "side": 1,
+      "message": "Does this need to be a first class feature? It\u0027s used by very few people. Could it be instead implemented in a generic way such as as extra swarming dimensions?",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d815baa1_eb5f1f18",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T01:18:21Z",
+      "side": 1,
+      "message": "\"Swarming tag for suite task, and for all child tests; may be specified multiple times.\"\n\n(assuming that is in fact the behaiour)",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5d43cf1_f45c5476",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T01:18:21Z",
+      "side": 1,
+      "message": "stopped reviewing here, will pick up again after we agree on interface.",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
