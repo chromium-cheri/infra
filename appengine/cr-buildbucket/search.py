@@ -337,11 +337,13 @@ def _query_search_async(q):
   - q is valid
   - if bool(bucket_ids), permissions are checked.
   """
+  filter_by_project = False
   if not q.bucket_ids:
     q.bucket_ids = yield user.get_accessible_buckets_async()
     if q.bucket_ids is None:
       # User has access to all buckets.
-      pass
+      # Filter by project at the datastore level.
+      filter_by_project = True
     else:
       if q.project:
 
@@ -350,7 +352,7 @@ def _query_search_async(q):
           return project_id
 
         # Note: get_accessible_buckets_async is memcached per user for 10m.
-        q.bucket_id = {
+        q.bucket_ids = {
             bid for bid in q.bucket_ids if get_project_id(bid) == q.project
         }
       if not q.bucket_ids:
@@ -363,6 +365,9 @@ def _query_search_async(q):
   for t in q.tags:
     dq = dq.filter(model.Build.tags == t)
   filter_if = lambda p, v: dq if v is None else dq.filter(p == v)
+
+  if filter_by_project:
+    dq = dq.filter(model.Build.project == q.project)
 
   expected_statuses_v1 = None
   if q.status_is_v2:
