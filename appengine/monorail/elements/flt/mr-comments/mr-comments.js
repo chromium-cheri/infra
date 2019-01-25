@@ -106,8 +106,7 @@ class MrComments extends ReduxMixin(Polymer.Element) {
       options.push({
         url: '#',
         text: text,
-        handle: this._toggleHideDeletedComment.bind(this, comment, !expanded),
-        idx: options.length,
+        handler: this._toggleHideDeletedComment.bind(this, comment, !expanded),
       });
       options.push({separator: true});
     }
@@ -116,8 +115,7 @@ class MrComments extends ReduxMixin(Polymer.Element) {
       options.push({
         url: '#',
         text: text,
-        handle: this._deleteComment.bind(this, comment),
-        idx: options.length,
+        handler: this._deleteComment.bind(this, comment),
       });
     }
     if (comment.canFlag) {
@@ -125,8 +123,7 @@ class MrComments extends ReduxMixin(Polymer.Element) {
       options.push({
         url: '#',
         text: text,
-        handle: this._flagComment.bind(this, comment),
-        idx: options.length,
+        handler: this._flagComment.bind(this, comment),
       });
     }
     return options;
