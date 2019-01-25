@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1bb8cf6_1c656b68",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-25T06:31:48Z",
+      "side": 1,
+      "message": "I\u0027m a little bit confused by the logic here, why checking last_updated_time_in_monorail is not enough? Say flake detector posted a comment to the bug, shouldn\u0027t this be reflected by last_updated_time_in_monorail?",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 13
+      },
+      "revId": "720c7a2be9f1ac893930c65b2b8eb434638f123c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a50c01_6bf5864a",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-25T06:31:48Z",
+      "side": 1,
+      "message": "According to the demo, this shows as:\n(Assigned 1 day, 22:00:00 ago)\n\nIt seems incorrect because it reads as that the bug was assigned 1 day and 22h ago, however, it\u0027s not, it should be that the status if assigned, the last update made to the issue was 1 day and 22h hour, so I\u0027d suggest changing it to:\n\n(status: Assigned     Last updated: 1 day, 22:00:00 ago)",
+      "revId": "720c7a2be9f1ac893930c65b2b8eb434638f123c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
