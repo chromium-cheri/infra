@@ -12,19 +12,38 @@ import (
 	"io/ioutil"
 	"log"
 	"net/http"
+	"sort"
 
 	"github.com/google/uuid"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/skylab/internal/site"
 )
 
 const progName = "skylab"
-const defaultTaskPriority = 140
+
+type taskPriority struct {
+	name  string
+	level int
+}
+
+var taskPriorityMap = map[string]int{
+	"Weekly":    230,
+	"CTS":       215,
+	"Daily":     200,
+	"PostBuild": 170,
+	"Default":   140,
+	"Build":     110,
+	"PFQ":       80,
+	"CQ":        50,
+	"Super":     49,
+}
+var defaultTaskPriority = taskPriorityMap["Default"]
 
 type commonFlags struct {
 	debug bool
@@ -149,4 +168,29 @@ func newTaskRequest(taskName string, tags []string, slices []*swarming.SwarmingR
 		TaskSlices: slices,
 		Priority:   priority,
 	}
+}
+
+// toPairs converts a slice of strings in foo:bar form to a slice of swarming rpc string pairs.
+func toPairs(dimensions []string) ([]*swarming.SwarmingRpcsStringPair, error) {
+	pairs := make([]*swarming.SwarmingRpcsStringPair, len(dimensions))
+	for i, d := range dimensions {
+		k, v := strpair.Parse(d)
+		if v == "" {
+			return nil, fmt.Errorf("malformed dimension with key '%s' has no value", k)
+		}
+		pairs[i] = &swarming.SwarmingRpcsStringPair{Key: k, Value: v}
+	}
+	return pairs, nil
+}
+
+func sortedPriorities() []taskPriority {
+	s := make([]taskPriority, 0, len(taskPriorityMap))
+	for k, v := range taskPriorityMap {
+		s = append(s, taskPriority{k, v})
+	}
+
+	sort.Slice(s, func(i, j int) bool {
+		return s[i].level < s[j].level
+	})
+	return s
 }
