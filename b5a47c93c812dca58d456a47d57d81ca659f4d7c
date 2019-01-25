@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0bd30fae_a64d2c8d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-25T23:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfb1560b_c667842f",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ff83dac_926e28e9",
         "filename": "/COMMIT_MSG",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f0fc9b3_2427e8a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-25T23:57:07Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6ff83dac_926e28e9",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -103,6 +139,24 @@
       "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fccdf7de_4f2dbb51",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-25T23:57:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfb34664_79846d45",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -195,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "408111aa_dc743870",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-25T23:57:07Z",
+      "side": 1,
+      "message": "I see 2 things may be missing:\n\n1. for some reason (I don\u0027t know), if cheets-version is specified, cros-version will be changed to \"XXX/RYYY-cheetsth\", not \u0027XXX/RYYY\u0027 anymore.\n\n2. lose \u0027cheets-version\u0027 in keyvals[builds]\n\nA typical keyval list for cheets test:\nbuilds\u003d{\u0027cheets-version\u0027: \u0027git_pi-arc/cheets_x86_64-userdebug/5259948\u0027, \u0027cros-version\u0027: \u0027nocturne-release/R73-11647.0.0-cheetsth\u0027}\ntest_source_build\u003dnocturne-release/R73-11647.0.0\n...\nbuild\u003dnocturne-release/R73-11647.0.0-cheetsth\nsuite\u003darc-unit-test\n...\nlabel\u003dnocturne-release/R73-11647.0.0/arc-unit-test/cheets_SystemUIUnitTest_P\n...",
+      "parentUuid": "0ef20220_ac1c2181",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d815baa1_eb5f1f18",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
         "patchSetId": 3
@@ -206,6 +278,24 @@
       "writtenOn": "2019-01-25T01:18:21Z",
       "side": 1,
       "message": "\"Swarming tag for suite task, and for all child tests; may be specified multiple times.\"\n\n(assuming that is in fact the behaiour)",
+      "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deebedaa_878a4eb6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-25T23:57:07Z",
+      "side": 1,
+      "message": "Done. child tests didn\u0027t inherit these tags. They\u0027re only for suite.",
+      "parentUuid": "d815baa1_eb5f1f18",
       "revId": "b5a47c93c812dca58d456a47d57d81ca659f4d7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
