@@ -22,6 +22,30 @@
       "revId": "dd6745fbc12215bb9c25d071a806328fa2bb95a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c85423_7fa94b9c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-25T20:30:39Z",
+      "side": 1,
+      "message": "this test was insufficient\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1436844/2/appengine/cr-buildbucket/test/search_test.py#176\n\nit relied on setUp\u0027s mock of get_accessible_buckets_async which returned only chromium buckets.\nnow the test was changed to return v8 bucket too",
+      "parentUuid": "a2d548cc_f4e8f798",
+      "range": {
+        "startLine": 10,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 22
+      },
+      "revId": "dd6745fbc12215bb9c25d071a806328fa2bb95a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
