@@ -22,6 +22,30 @@
       "revId": "eb4e040d5a1a4d42d8c6b235d1869cfa263dd1b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b45e9bff_9730b794",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/entities/entities.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-25T20:31:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d9e658e_2038f7c6",
+      "range": {
+        "startLine": 117,
+        "startChar": 48,
+        "endLine": 117,
+        "endChar": 59
+      },
+      "revId": "eb4e040d5a1a4d42d8c6b235d1869cfa263dd1b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
