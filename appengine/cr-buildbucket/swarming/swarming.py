@@ -321,6 +321,7 @@ def _buildbucket_property(build):
   """
   # Exclude some fields from the property.
   export = copy.deepcopy(build.proto)
+  export.id = build.key.id()
   export.ClearField('status')
   export.ClearField('update_time')
   export.input.ClearField('properties')
