@@ -1,4 +1,35 @@
-'use strict';
+import '../../../node_modules/@polymer/polymer/polymer-legacy.js';
+import {ReduxMixin} from '../../redux/redux-mixin.js';
+import './mr-phase.js';
+import {PolymerElement} from '../../../node_modules/@polymer/polymer/polymer-element.js';
+const $_documentContainer = document.createElement('template');
+
+$_documentContainer.innerHTML = `<dom-module id="mr-launch-overview">
+  <template>
+    <style>
+      :host {
+        width: 100%;
+        display: flex;
+        flex-flow: column;
+        justify-content: flex-start;
+        align-items: stretch;
+      }
+      mr-phase {
+        margin-bottom: 0.75em;
+      }
+    </style>
+    <template is="dom-repeat" items="[[phases]]" as="phase">
+      <mr-phase phase-name="[[phase.phaseRef.phaseName]]" approvals="[[_approvalsForPhase(approvals, phase.phaseRef.phaseName)]]"></mr-phase>
+    </template>
+    <template is="dom-if" if="[[_phaselessApprovals.length]]">
+      <mr-phase approvals="[[_phaselessApprovals]]"></mr-phase>
+    </template>
+  </template>
+
+<dom-module>
+</dom-module></dom-module>`;
+
+document.head.appendChild($_documentContainer.content);
 
 /**
  * `<mr-launch-overview>`
@@ -6,25 +37,27 @@
  * This is a shorthand view of the phases for a user to see a quick overview.
  *
  */
-class MrLaunchOverview extends ReduxMixin(Polymer.Element) {
+class MrLaunchOverview extends ReduxMixin(PolymerElement) {
   static get is() {
     return 'mr-launch-overview';
   }
 
   static get properties() {
     return {
-      approvals: {
-        type: Array,
-        statePath: 'issue.approvalValues',
-      },
-      phases: {
-        type: Array,
-        statePath: 'issue.phases',
-      },
+      approvals: Array,
+      phases: Array,
       _phaselessApprovals: {
         type: Array,
         computed: '_approvalsForPhase(approvals)',
       },
+    };
+  }
+
+  static mapStateToProps(state, element) {
+    if (!state.issue) return;
+    return {
+      approvals: state.issue.approvalValues,
+      phases: state.issue.phases,
     };
   }
 
