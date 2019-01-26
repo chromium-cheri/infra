@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7d925bfc_e879408a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "goimport doesn\u0027t care about this ordering, so neither do I. But done.",
+      "parentUuid": "e7a72a14_0bd82cef",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 2
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e333f9fa_1514c63a",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c94c9355_574c2665",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e333f9fa_1514c63a",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 15
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "11a4d057_15382779",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d96f7d91_724140e0",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 16
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ded8ca7_87588098",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fa865223_82a88e6c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ded8ca7_87588098",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 21
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6aee2ba0_da01efcf",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -105,6 +201,30 @@
       "writtenOn": "2019-01-25T18:34:09Z",
       "side": 1,
       "message": "Why do you need masterResponse separately? Every place you use this, you could have returned the response via one of the *Responses slices above.",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "041e5cd2_41864c4e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "It\u0027s more convenient for the batch executor function to consider the master response separately from all the child responses.",
+      "parentUuid": "6aee2ba0_da01efcf",
       "range": {
         "startLine": 58,
         "startChar": 1,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "daf5442b_37f5ded5",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4106b00_2a46dc42",
+      "range": {
+        "startLine": 60,
+        "startChar": 48,
+        "endLine": 60,
+        "endChar": 53
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "24f1ef0c_2f67fd6d",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -151,6 +295,30 @@
       "writtenOn": "2019-01-25T18:34:09Z",
       "side": 1,
       "message": "It is confusing that `Prepare` blocks until the whole execution is finished. Need to see below why you have this setup.",
+      "range": {
+        "startLine": 67,
+        "startChar": 3,
+        "endLine": 67,
+        "endChar": 49
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9edb26eb_1138a8cc",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Any suggestion? Should I rename?\n\nBlocking is necessary because, returning of this fuction is what allows us to launch the next batch.",
+      "parentUuid": "24f1ef0c_2f67fd6d",
       "range": {
         "startLine": 67,
         "startChar": 3,
@@ -186,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "30860547_d41d6a08",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d781f9a_3247e429",
+      "range": {
+        "startLine": 73,
+        "startChar": 35,
+        "endLine": 73,
+        "endChar": 73
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ec0f3a7_4c3d766e",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -197,6 +389,30 @@
       "writtenOn": "2019-01-25T18:34:09Z",
       "side": 1,
       "message": "If the context that kicked off Prepare() cancelled the context passed in, it\u0027s their responsibility to return a reasonable error.\n\nBatcher should simply return the internal error as on line 74, and the place that cancelled this context should promote it into a stronger if necessary. They\u0027ll anyway have more details about why the context was cancelled.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 33
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2e19215_fbf1a16f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "The context that called this batcher doesn\u0027t know that it is the master context; it just happened to be elected as master because it was the first request of the new batch.\n\nIt shouldn\u0027t be up to that context to treat responses from batcher differently.\n\nPut another way, consider the code that called into the batcher for whichever request happened to be the master:\n\n  wait, result :\u003d batcher.Whatever(ctx, ...)\n  select {\n    \u003c- ctx.Done():\n      return nil, ctx.Err()\n    \u003c- wait:\n      return result.Result, result.Error\n  }\n\n\nIf ctx is cancelled or times out, there is no guarantee which of those two branches of the select statement will be picked (because when the context is cancelled, the wait channel will also be closed \"simultaneously\"). So, we should write the correct error message out for the master request, in case it is the lower branch that does get picked.",
+      "parentUuid": "6ec0f3a7_4c3d766e",
       "range": {
         "startLine": 75,
         "startChar": 0,
@@ -232,6 +448,30 @@
     },
     {
       "key": {
+        "uuid": "9c9a2143_05db9c30",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98638138_6718044a",
+      "range": {
+        "startLine": 124,
+        "startChar": 0,
+        "endLine": 127,
+        "endChar": 0
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "503203b0_a36b4164",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -255,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "3501836e_4e3935de",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503203b0_a36b4164",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 140,
+        "endChar": 4
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac7b4b71_43f6b654",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -266,6 +530,30 @@
       "writtenOn": "2019-01-25T18:34:09Z",
       "side": 1,
       "message": "It took me a while to realize that currentOp will end up writing results to allResults[currentIndex], that after having freshly seen in last CL how operations are implemented.\n\nI still think that this setup is very non-obvious to the reader. currentOp() writes to a field inside a struct that isn\u0027t even passed in as an argument. I\u0027m quite certain this is complexity for reader that should be removed by writing the code differently, as I noted in the last CL.\n\npromises are not common in golang, and no syntax here tells me that I\u0027m looking at a promise. So, as a reader, I\u0027m going to be confused about what\u0027s happening.",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 28
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17bbf319_3b790a78",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Hmm. Fair enough. Added a comment for now. I\u0027m open to further consideration on how to make it clearer.",
+      "parentUuid": "ac7b4b71_43f6b654",
       "range": {
         "startLine": 147,
         "startChar": 3,
@@ -301,6 +589,30 @@
     },
     {
       "key": {
+        "uuid": "7f862a66_5d1df5c3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "that requires errorable to expose a readable Error field; but I can do something similar using AllResultsError; wdyt?",
+      "parentUuid": "b3c5958d_b27a0ade",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "49a7b98c_937db9ff",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -318,6 +630,24 @@
     },
     {
       "key": {
+        "uuid": "2a53e8dd_07fb7a03",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Yeah, on balance I think you are right.\n\nIt might be nice to know for metrics purposes which kinds of errors inside of a batch are leading to large rates of batch failure. But I don\u0027t think that hypothetical is worth the tradeoff.",
+      "parentUuid": "49a7b98c_937db9ff",
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cd237cd1_9fa655a6",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -329,6 +659,30 @@
       "writtenOn": "2019-01-25T18:34:09Z",
       "side": 1,
       "message": "This is a nested function definition. It is especially important to keep it short (\u003c10 lines imho) for readability.",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 2
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af8f07b_45cd2790",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Moved it to it\u0027s own getRunner generator; doesn\u0027t change the nesting level, but hopefully improves readability by separating it better from the transaction execution. wdyt?",
+      "parentUuid": "cd237cd1_9fa655a6",
       "range": {
         "startLine": 171,
         "startChar": 0,
@@ -358,6 +712,24 @@
     },
     {
       "key": {
+        "uuid": "d94a6b01_152f7bf7",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Batcher calls it if it needs to propagate an error through a batch. (and Batcher only calls \"public\"* methods of batch)\n\n* None are really public, because batch is unexported.",
+      "parentUuid": "08758da9_6ce73ae8",
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f854c984_46c940d6",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 12
@@ -372,6 +744,24 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b82c29d7_47561e17",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f854c984_46c940d6",
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -398,6 +788,30 @@
     },
     {
       "key": {
+        "uuid": "b862c87f_48ccdb2f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "I disagree. The functionality within Batcher is unrelated to the scheduler-logic-specific code in operations. Eventually there may be other batching implementations, or the tests of the Batcher behavior alone may be moved here. Batcher is the only place in this codebase (so far) that deals with any concurrency issues, and building a mental firewall around that is also desirable.\n\nI don\u0027t see the reduced stutter worth the tradeoff.",
+      "parentUuid": "5e7dc5a6_ff105385",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f8d1d3e_7945fc7c",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 12
@@ -418,6 +832,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2c3263e_559cfd80",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f8d1d3e_7945fc7c",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -444,6 +882,30 @@
     },
     {
       "key": {
+        "uuid": "16cbbb6a_bef42774",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a674dde_fc80665b",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f168c9b5_2eec6038",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 12
@@ -464,6 +926,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aef07b5_85c0aa04",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f168c9b5_2eec6038",
+      "range": {
+        "startLine": 107,
+        "startChar": 35,
+        "endLine": 107,
+        "endChar": 39
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -507,6 +993,24 @@
     },
     {
       "key": {
+        "uuid": "375143c5_925f0906",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b286b86_eabb4393",
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4087a494_a82e7537",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 12
@@ -527,6 +1031,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0ffa41a_b1eeb40f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4087a494_a82e7537",
+      "range": {
+        "startLine": 121,
+        "startChar": 18,
+        "endLine": 121,
+        "endChar": 27
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -553,6 +1081,30 @@
     },
     {
       "key": {
+        "uuid": "4ce64d62_3e79e3fa",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "593a18c7_1d831a1c",
+      "range": {
+        "startLine": 132,
+        "startChar": 18,
+        "endLine": 132,
+        "endChar": 34
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b6ce964_b1279cfc",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 12
@@ -564,6 +1116,30 @@
       "writtenOn": "2019-01-25T18:34:09Z",
       "side": 1,
       "message": "note: I read this function body twice and am still mostly clueless about what\u0027s happening behind the scene.\n\n- function names can probably be improved (why is \"bootstrap() the last thing that is done)\n\nI\u0027ll go dig into the helper functions to understand, but that means that we need better abstraction within the function (helpers should let me read this function and still get some understanding of what\u0027s up)",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 24
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b1b38f0_186e0e4d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "ack\n\nsome of the functions have been renamed as a result of comments. leaving open to see if you are more satisfied in the next iteration.",
+      "parentUuid": "2b6ce964_b1279cfc",
       "range": {
         "startLine": 154,
         "startChar": 18,
@@ -596,6 +1172,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b03c7c58_3c9c8f83",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:59:25Z",
+      "side": 1,
+      "message": "Without this, there\u0027s nothing in the Batcher API that prevents a caller from using requests for multiple different schedulers on the same Batcher instance. And doing so is dangerously wrong (would result in weird crosstalk between schedulers, or weird database contention issues, both nightmares to debug).\n\nI prefer to be safe by making Batcher very clearly blow up if it is misused in this way.\n\nIn a follow-up CL, there will be a non-trivial method in a new QSchedulerServer implementation to determine the correct Batcher instance to use for a given request in a threadsafe way.",
+      "parentUuid": "8afdfa1e_8e84184b",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
