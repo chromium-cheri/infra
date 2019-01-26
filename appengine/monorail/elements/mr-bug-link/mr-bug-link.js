@@ -1,4 +1,22 @@
-'use strict';
+import '../../node_modules/@polymer/polymer/polymer-legacy.js';
+import { PolymerElement } from '../../node_modules/@polymer/polymer/polymer-element.js';
+const $_documentContainer = document.createElement('template');
+
+$_documentContainer.innerHTML = `<dom-module id="mr-bug-link">
+  <template>
+    <style>
+      :host([is-closed]) a {
+        text-decoration: line-through;
+      }
+    </style>
+    <a id="bugLink" href\$="/p/[[issue.projectName]]/issues/detail?id=[[issue.localId]]" title\$="[[issue.summary]]">
+      Issue <template is="dom-if" if="[[!_hideProjectName(projectName, issue.projectName)]]">[[issue.projectName]]:</template>[[issue.localId]]</a>
+  </template>
+  
+<dom-module>
+</dom-module></dom-module>`;
+
+document.head.appendChild($_documentContainer.content);
 
 /**
  * `<mr-bug-link>`
@@ -6,7 +24,7 @@
  * Displays a link to a bug.
  *
  */
-class MrBugLink extends Polymer.Element {
+class MrBugLink extends PolymerElement {
   static get is() {
     return 'mr-bug-link';
   }
