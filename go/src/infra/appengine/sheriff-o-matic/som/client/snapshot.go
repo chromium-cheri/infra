@@ -4,6 +4,7 @@
 
 package client
 
+/*
 import (
 	"encoding/json"
 	"fmt"
@@ -109,3 +110,4 @@ func write(path string, v interface{}) error {
 	err = enc.Encode(v)
 	return err
 }
+*/

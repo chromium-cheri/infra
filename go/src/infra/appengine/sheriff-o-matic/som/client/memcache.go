@@ -1,5 +1,6 @@
 package client
 
+/*
 import (
 	"encoding/json"
 	"fmt"
@@ -81,3 +82,4 @@ func (m *memcacheReader) CrbugItems(ctx context.Context, label string) ([]messag
 func (m *memcacheReader) Findit(ctx context.Context, master *messages.MasterLocation, builder string, buildNum int64, failedSteps []string) ([]*messages.FinditResult, error) {
 	return m.r.Findit(ctx, master, builder, buildNum, failedSteps)
 }
+*/

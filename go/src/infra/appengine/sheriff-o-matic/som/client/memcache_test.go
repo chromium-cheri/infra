@@ -1,5 +1,6 @@
 package client
 
+/*
 import (
 	"encoding/json"
 	"fmt"
@@ -99,3 +100,4 @@ func TestMemcacheReader(t *testing.T) {
 		})
 	})
 }
+*/

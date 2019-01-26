@@ -4,6 +4,7 @@
 
 package client
 
+/*
 import (
 	"encoding/json"
 	"fmt"
@@ -79,3 +80,4 @@ func read(ctx context.Context, path string, v interface{}) error {
 	err = dec.Decode(v)
 	return err
 }
+*/
