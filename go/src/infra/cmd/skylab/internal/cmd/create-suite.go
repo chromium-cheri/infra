@@ -21,7 +21,7 @@ import (
 
 // CreateSuite subcommand: create a suite task.
 var CreateSuite = &subcommands.Command{
-	UsageLine: "create-suite {-board BOARD | -model MODEL} -pool POOL -image IMAGE [-tag KEY:VALUE...] SUITE_NAME",
+	UsageLine: "create-suite {-board BOARD | -model MODEL} -pool POOL -image IMAGE [-priority PRIORITY] [-tag KEY:VALUE...] SUITE_NAME",
 	ShortDesc: "Create a suite task, with the given suite name.",
 	LongDesc:  "Create a suite task, with the given suite name.",
 	CommandRun: func() subcommands.CommandRun {
@@ -33,6 +33,7 @@ var CreateSuite = &subcommands.Command{
 		c.Flags.StringVar(&c.model, "model", "", "Model to run suite on.")
 		c.Flags.StringVar(&c.pool, "pool", "", "Device pool to run suite on.")
 		c.Flags.StringVar(&c.image, "image", "", "Fully specified image name to run suite against, e.g. reef-canary/R73-11580.0.0")
+		c.Flags.IntVar(&c.priority, "priority", defaultTaskPriority, fmt.Sprint("Specify the priority of the suite. A high value means this suite will be executed in a low priority. It should be an Integer value in ", sortedPriorities()))
 		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Swarming tag for suite; may be specified multiple times.")
 		return c
 	},
@@ -46,6 +47,7 @@ type createSuiteRun struct {
 	model     string
 	pool      string
 	image     string
+	priority  int
 	tags      []string
 }
 
@@ -67,7 +69,7 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 	suiteName := c.Flags.Arg(0)
 
 	dimensions := []string{"pool:ChromeOSSkylab-suite"}
-	slices, err := getSuiteSlices(c.board, c.model, c.pool, c.image, suiteName, dimensions)
+	slices, err := getSuiteSlices(c.board, c.model, c.pool, c.image, suiteName, c.priority, dimensions)
 	if err != nil {
 		return errors.Annotate(err, "create suite").Err()
 	}
@@ -84,7 +86,7 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 	}
 
 	taskName := c.image + "-" + suiteName
-	taskID, err := createSuiteTask(ctx, s, taskName, slices, tags)
+	taskID, err := createSuiteTask(ctx, s, taskName, c.priority, slices, tags)
 	if err != nil {
 		return errors.Annotate(err, "create suite").Err()
 	}
@@ -124,16 +126,16 @@ func newTaskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPai
 	}
 }
 
-func getSuiteSlices(board string, model string, pool string, image string, suiteName string, dimensions []string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
+func getSuiteSlices(board string, model string, pool string, image string, suiteName string, priority int, dimensions []string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
 	dims, err := toPairs(dimensions)
 	if err != nil {
 		return nil, errors.Annotate(err, "create slices").Err()
 	}
-	cmd := getRunSuiteCmd(board, model, pool, image, suiteName)
+	cmd := getRunSuiteCmd(board, model, pool, image, suiteName, priority)
 	return []*swarming.SwarmingRpcsTaskSlice{newTaskSlice(cmd, dims)}, nil
 }
 
-func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string) []string {
+func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string, priority int) []string {
 	cmd := []string{
 		"/usr/local/autotest/bin/run_suite_skylab",
 		"--build", image,
