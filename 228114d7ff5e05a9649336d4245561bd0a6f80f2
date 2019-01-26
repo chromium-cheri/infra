@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72cb83a5_8af6f94c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T05:09:26Z",
+      "side": 1,
+      "message": "move to Batcher",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f4096d5_f8bd645c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T05:09:26Z",
+      "side": 1,
+      "message": "b.nextLock.Lock()\n defer b.nextLock.Unlock()\n b.nextBach \u003d nil",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
