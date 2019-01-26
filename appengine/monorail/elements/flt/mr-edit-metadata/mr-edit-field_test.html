@@ -19,20 +19,41 @@
       element = fixture('basic');
     });
 
-    test('edit input updates value when initialValues change', function() {
-      element.initialValues = ['hello'];
+    test('edit input updates value when initialValues change', function(done) {
+      flush(() => {
+        element.initialValues = ['hello'];
 
-      assert.equal(element.getValue(), 'hello');
+        assert.equal(element.getValue(), 'hello');
 
-      // Simulate user input.
-      element.shadowRoot.querySelector('#editInput').value = 'jackalope';
-      // User input should not be overridden by the initialValue variable.
-      assert.equal(element.getValue(), 'jackalope');
-      // Initial values should not change based on user input.
-      assert.deepEqual(element.initialValues, ['hello']);
+        // Simulate user input.
+        element.shadowRoot.querySelector('#editInput').value = 'jackalope';
+        // User input should not be overridden by the initialValue variable.
+        assert.equal(element.getValue(), 'jackalope');
+        // Initial values should not change based on user input.
+        assert.deepEqual(element.initialValues, ['hello']);
 
-      element.initialValues = ['change values'];
-      assert.equal(element.getValue(), 'change values');
+        element.initialValues = ['change values'];
+        assert.equal(element.getValue(), 'change values');
+        done();
+      });
+    });
+
+    test('edit multiple input values', function(done) {
+      flush(() => {
+        element.initialValues = ['hello', 'world'];
+        assert.deepEqual(element.getValues(), ['hello', 'world']);
+
+        // Simulate user input.
+        element.shadowRoot.querySelector('#multi0').value = 'jackalope';
+        // User input should not be overridden by the initialValue variable.
+        assert.equal(element.getValues(), ['jackalope', 'world']);
+        // Initial values should not change based on user input.
+        assert.deepEqual(element.initialValues, ['hello', 'world']);
+
+        element.initialValues = ['changed', 'values', 'again'];
+        assert.equal(element.getValues(), ['changed', 'values', 'again']);
+        done();
+      });
     });
 
     test('edit select updates value when initialValues change', function(done) {
