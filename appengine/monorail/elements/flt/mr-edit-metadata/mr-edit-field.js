@@ -1,4 +1,57 @@
-'use strict';
+import '../../../node_modules/@polymer/polymer/polymer-legacy.js';
+import {fieldTypes} from '../../shared/field-types.js';
+import '../shared/flt-helpers.js';
+import { dom } from '../../../node_modules/@polymer/polymer/lib/legacy/polymer.dom.js';
+import { PolymerElement } from '../../../node_modules/@polymer/polymer/polymer-element.js';
+const $_documentContainer = document.createElement('template');
+
+$_documentContainer.innerHTML = `<dom-module id="mr-edit-field">
+  <template>
+    <style>
+      :host {
+        display: block;
+      }
+      :host([hidden]) {
+        display: none;
+      }
+      input,
+      select {
+        @apply --mr-edit-field-styles;
+      }
+      input[type="checkbox"] {
+        width: auto;
+        height: auto;
+      }
+    </style>
+    <template is="dom-if" if="[[_fieldIsEnum(type)]]">
+      <template is="dom-if" if="[[multi]]">
+        <template is="dom-repeat" items="[[options]]" as="option">
+          <label title\$="[[option.docstring]]">
+            <input class="enum-input" type="checkbox" name\$="[[name]]" value\$="[[option.optionName]]" checked\$="[[_optionInValues(initialValues, option.optionName)]]">
+            [[option.optionName]]
+          </label>
+        </template>
+      </template>
+      <select id="editSelect" hidden\$="[[multi]]">
+        <option value="">----</option>
+        <template is="dom-repeat" items="[[options]]" as="option">
+          <option value\$="[[option.optionName]]" selected\$="[[_computeIsSelected(_initialValue, option.optionName)]]">
+            [[option.optionName]]
+            <template is="dom-if" if="[[option.docstring]]">
+              - [[option.docstring]]
+            </template>
+          </option>
+        </template>
+      </select>
+    </template>
+
+    <input id="editInput" value\$="[[_initialValue]]" hidden\$="[[!_fieldIsBasic]]" data-ac-type\$="[[_acType]]" autocomplete\$="[[_computeDomAutocomplete(_acType)]]">
+  </template>
+
+<dom-module>
+</dom-module></dom-module>`;
+
+document.head.appendChild($_documentContainer.content);
 
 /**
  * `<mr-edit-field>`
@@ -6,7 +59,7 @@
  * A single edit input for a fieldDef + the values of the field.
  *
  */
-class MrEditField extends Polymer.Element {
+class MrEditField extends PolymerElement {
   static get is() {
     return 'mr-edit-field';
   }
@@ -79,7 +132,7 @@ class MrEditField extends Polymer.Element {
     }
     if (this._fieldIsEnum(this.type)) {
       if (this.multi) {
-        Polymer.dom(this.root).querySelectorAll('.enum-input').forEach(
+        dom(this.root).querySelectorAll('.enum-input').forEach(
           (checkbox) => {
             checkbox.checked = this._optionInValues(
               v, checkbox.value);
@@ -110,7 +163,7 @@ class MrEditField extends Polymer.Element {
     const val = this._getInput().value;
     if (this.multi) {
       if (this._fieldIsEnum(this.type)) {
-        const checkboxes = Array.from(Polymer.dom(this.root).querySelectorAll(
+        const checkboxes = Array.from(dom(this.root).querySelectorAll(
           '.enum-input'));
         return checkboxes.filter((c) => c.checked).map((c) => c.value.trim());
       } else {
@@ -167,9 +220,9 @@ class MrEditField extends Polymer.Element {
 
   _getInput() {
     if (this._fieldIsEnum(this.type) && !this.multi) {
-      return Polymer.dom(this.root).querySelector('#editSelect');
+      return dom(this.root).querySelector('#editSelect');
     }
-    return Polymer.dom(this.root).querySelector('#editInput');
+    return dom(this.root).querySelector('#editInput');
   }
 
   _optionInValues(values, optionName) {
