@@ -1,4 +1,21 @@
-'use strict';
+import '../../node_modules/@polymer/polymer/polymer-legacy.js';
+import { PolymerElement } from '../../node_modules/@polymer/polymer/polymer-element.js';
+const $_documentContainer = document.createElement('template');
+
+$_documentContainer.innerHTML = `<dom-module id="mr-user-link">
+  <template>
+    <template is="dom-if" if="[[userId]]">
+      <a id="userLink" href\$="/u/[[userId]]" title\$="[[displayName]]">
+        [[displayName]]</a>
+    </template>
+    <span id="userText" hidden\$="[[userId]]">
+      [[displayName]]</span>
+  </template>
+  
+<dom-module>
+</dom-module></dom-module>`;
+
+document.head.appendChild($_documentContainer.content);
 
 /**
  * `<mr-user-link>`
@@ -6,7 +23,7 @@
  * Displays a link to a user profile.
  *
  */
-class MrUserLink extends Polymer.Element {
+class MrUserLink extends PolymerElement {
   static get is() {
     return 'mr-user-link';
   }
