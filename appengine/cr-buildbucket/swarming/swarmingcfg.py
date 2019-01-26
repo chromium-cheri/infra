@@ -236,6 +236,10 @@ def validate_builder_cfg(builder, mixin_names, final, ctx):
     except errors.InvalidInputError as ex:
       ctx.error('name: %s', ex.message)
 
+  if final or builder.swarming_host:
+    with ctx.prefix('swarming_host: '):
+      _validate_hostname(builder.swarming_host, ctx)
+
   for i, t in enumerate(builder.swarming_tags):
     with ctx.prefix('tag #%d: ', i + 1):
       _validate_tag(t, ctx)
@@ -378,9 +382,6 @@ def validate_project_cfg(swarming, mixins, mixins_are_valid, ctx):
     return validation.Context(
         on_message=lambda msg: ctx.msg(msg.severity, '%s', msg.text)
     )
-
-  with ctx.prefix('hostname: '):
-    _validate_hostname(swarming.hostname, ctx)
 
   if swarming.task_template_canary_percentage.value > 100:
     ctx.error('task_template_canary_percentage.value must must be in [0, 100]')
