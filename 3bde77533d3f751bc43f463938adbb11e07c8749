@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7906ad6_e98bc4c4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:01:46Z",
+      "side": 1,
+      "message": "can we use \"image:\" instead, to be consistent with the argument sames?\n\nOr are we arelady relying on this \"build:\" tag elsewhere?",
+      "revId": "3bde77533d3f751bc43f463938adbb11e07c8749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36de3f3d_679ae167",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-26T01:01:46Z",
+      "side": 1,
+      "message": "the arguments say -board or -model; so this should only be appended if it exists, similar to --model.",
+      "revId": "3bde77533d3f751bc43f463938adbb11e07c8749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
