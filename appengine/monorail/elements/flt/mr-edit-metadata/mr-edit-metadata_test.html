@@ -72,6 +72,7 @@
     });
 
     test('changing custom fields produces delta', function(done) {
+      console.log('foo');
       element.fieldDefs = [
         {
           fieldRef: {
@@ -86,7 +87,11 @@
           },
         },
       ];
+      console.log('bar');
       flush(() => {
+        console.log(Polymer.dom(element.root).innerHTML);
+        console.log(Polymer.dom(Polymer.dom(element.root).querySelector(
+          '#testFieldInput').root).innerHTML);
         Polymer.dom(element.root).querySelector(
           '#testFieldInput').setValue('test value');
         assert.deepEqual(element.getDelta(), {
@@ -132,7 +137,7 @@
           fieldRef: {
             fieldName: 'enumField',
             fieldId: 1,
-            type: 'ENUM_FIELD'
+            type: 'ENUM_TYPE'
           },
           isMultivalued: true,
         },
