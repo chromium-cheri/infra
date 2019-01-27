@@ -7,6 +7,8 @@ package cmd
 import (
 	"context"
 	"fmt"
+	"strconv"
+	"strings"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -21,7 +23,7 @@ import (
 
 // CreateSuite subcommand: create a suite task.
 var CreateSuite = &subcommands.Command{
-	UsageLine: "create-suite {-board BOARD | -model MODEL} -pool POOL -image IMAGE [-tag KEY:VALUE...] SUITE_NAME",
+	UsageLine: "create-suite {-board BOARD | -model MODEL} -pool POOL -image IMAGE [-priority PRIORITY] [-tag KEY:VALUE...] SUITE_NAME",
 	ShortDesc: "Create a suite task, with the given suite name.",
 	LongDesc:  "Create a suite task, with the given suite name.",
 	CommandRun: func() subcommands.CommandRun {
@@ -33,6 +35,7 @@ var CreateSuite = &subcommands.Command{
 		c.Flags.StringVar(&c.model, "model", "", "Model to run suite on.")
 		c.Flags.StringVar(&c.pool, "pool", "", "Device pool to run suite on.")
 		c.Flags.StringVar(&c.image, "image", "", "Fully specified image name to run suite against, e.g. reef-canary/R73-11580.0.0")
+		c.Flags.IntVar(&c.priority, "priority", defaultTaskPriority, fmt.Sprint("Specify the priority of the suite. A high value means this suite will be executed in a low priority. It should be an Integer value in ", sortedPriorities()))
 		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Swarming tag for suite; may be specified multiple times.")
 		return c
 	},
@@ -46,6 +49,7 @@ type createSuiteRun struct {
 	model     string
 	pool      string
 	image     string
+	priority  int
 	tags      []string
 }
 
@@ -67,7 +71,7 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 	suiteName := c.Flags.Arg(0)
 
 	dimensions := []string{"pool:ChromeOSSkylab-suite"}
-	slices, err := getSuiteSlices(c.board, c.model, c.pool, c.image, suiteName, dimensions)
+	slices, err := getSuiteSlices(c.board, c.model, c.pool, c.image, suiteName, c.priority, dimensions)
 	if err != nil {
 		return errors.Annotate(err, "create suite").Err()
 	}
@@ -84,7 +88,7 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 	}
 
 	taskName := c.image + "-" + suiteName
-	taskID, err := createSuiteTask(ctx, s, taskName, slices, tags)
+	taskID, err := createSuiteTask(ctx, s, taskName, c.priority, slices, tags)
 	if err != nil {
 		return errors.Annotate(err, "create suite").Err()
 	}
@@ -97,8 +101,8 @@ func (c *createSuiteRun) validateArgs() error {
 		return NewUsageError(c.Flags, "missing suite name")
 	}
 
-	if c.board == "" {
-		return NewUsageError(c.Flags, "missing -board")
+	if c.board == "" && c.model == "" {
+		return NewUsageError(c.Flags, "missing -board or a -model")
 	}
 
 	if c.pool == "" {
@@ -109,7 +113,24 @@ func (c *createSuiteRun) validateArgs() error {
 		return NewUsageError(c.Flags, "missing -image")
 	}
 
+	if !valueInMap(c.priority, taskPriorityMap) {
+		return NewUsageError(c.Flags, fmt.Sprintf("Invalid priority %d. Priority should be an Integer in %v", c.priority, sortedPriorities()))
+	}
+
 	return nil
+}
+
+func valueInMap(v int, m map[string]int) bool {
+	for _, value := range m {
+		if v == value {
+			return true
+		}
+	}
+	return false
+}
+
+func arrayToString(a []int, delim string) string {
+	return strings.Trim(strings.Replace(fmt.Sprint(a), " ", delim, -1), "[]")
 }
 
 func newTaskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPair) *swarming.SwarmingRpcsTaskSlice {
@@ -124,22 +145,23 @@ func newTaskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPai
 	}
 }
 
-func getSuiteSlices(board string, model string, pool string, image string, suiteName string, dimensions []string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
+func getSuiteSlices(board string, model string, pool string, image string, suiteName string, priority int, dimensions []string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
 	dims, err := toPairs(dimensions)
 	if err != nil {
 		return nil, errors.Annotate(err, "create slices").Err()
 	}
-	cmd := getRunSuiteCmd(board, model, pool, image, suiteName)
+	cmd := getRunSuiteCmd(board, model, pool, image, suiteName, priority)
 	return []*swarming.SwarmingRpcsTaskSlice{newTaskSlice(cmd, dims)}, nil
 }
 
-func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string) []string {
+func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string, priority int) []string {
 	cmd := []string{
 		"/usr/local/autotest/bin/run_suite_skylab",
 		"--build", image,
 		"--board", board,
 		"--pool", pool,
 		"--suite_name", suiteName,
+		"--priority", strconv.Itoa(priority),
 		// By default the script creates the suite and return immediately, to avoid task timeout.
 		"--create_and_return"}
 	if model != "" {
@@ -148,8 +170,8 @@ func getRunSuiteCmd(board string, model string, pool string, image string, suite
 	return cmd
 }
 
-func createSuiteTask(ctx context.Context, s *swarming.Service, taskName string, slices []*swarming.SwarmingRpcsTaskSlice, tags []string) (taskID string, err error) {
-	req := newTaskRequest(taskName, tags, slices, defaultTaskPriority)
+func createSuiteTask(ctx context.Context, s *swarming.Service, taskName string, priority int, slices []*swarming.SwarmingRpcsTaskSlice, tags []string) (taskID string, err error) {
+	req := newTaskRequest(taskName, tags, slices, int64(priority))
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
 	resp, err := s.Tasks.New(req).Context(ctx).Do()
