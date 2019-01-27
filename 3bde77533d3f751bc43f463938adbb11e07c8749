@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "218d09ea_38d8512f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-27T23:28:17Z",
+      "side": 1,
+      "message": "cbuildbot uses \u0027build\u0027 tag for every task. suite-scheduler, run_suite_skylab, and here inherit this behavior. abort_suite_skylab use this for task searching. We can change to use image for all places if we decide to use \u0027image\u0027 to replace \u0027build\u0027 for everywhere.",
+      "parentUuid": "e7906ad6_e98bc4c4",
+      "revId": "3bde77533d3f751bc43f463938adbb11e07c8749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "36de3f3d_679ae167",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
         "patchSetId": 7
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-26T01:01:46Z",
       "side": 1,
       "message": "the arguments say -board or -model; so this should only be appended if it exists, similar to --model.",
+      "revId": "3bde77533d3f751bc43f463938adbb11e07c8749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b4d9514_22449a6d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-27T23:28:17Z",
+      "side": 1,
+      "message": "the argument is wrong, board is required. Changed the argument.",
+      "parentUuid": "36de3f3d_679ae167",
       "revId": "3bde77533d3f751bc43f463938adbb11e07c8749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
