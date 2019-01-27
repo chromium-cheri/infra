@@ -25,6 +25,7 @@ from gae_libs.handlers.base_handler import BaseHandler, Permission
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs.cache_decorator import Cached
 from libs.deps import chrome_dependency_fetcher
+from libs.time_util import ConvertUTCToPST
 from model import entity_util
 from model.proto.gen.code_coverage_pb2 import CoverageReport
 from model.code_coverage import CoverageData
@@ -680,15 +681,23 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
   PERMISSION_LEVEL = Permission.ANYONE
 
   def HandleGet(self):
-    host = self.request.get('host', 'chromium.googlesource.com')
-    project = self.request.get('project', 'chromium/src')
+    #host = self.request.get('host', 'chromium.googlesource.com')
+    #project = self.request.get('project', 'chromium/src')
 
-    change = self.request.get('change')
-    patchset = self.request.get('patchset')
+    #change = self.request.get('change')
+    #patchset = self.request.get('patchset')
 
-    revision = self.request.get('revision')
-    path = self.request.get('path')
-    data_type = self.request.get('data_type')
+    #revision = self.request.get('revision')
+    #path = self.request.get('path')
+    #data_type = self.request.get('data_type')
+
+    host = 'chromium.googlesource.com'
+    project = 'chromium/src'
+    change = None
+    patchset = None
+    revision = None
+    path = None
+    data_type = None
 
     if not data_type and path:
       if path.endswith('/'):
@@ -763,6 +772,10 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
                 -PostsubmitReport.commit_timestamp)
         entities, _, _ = query.fetch_page(100)
         data = [e._to_dict() for e in entities]
+        for report in data:
+          report['commit_timestamp'] = ConvertUTCToPST(
+              report['commit_timestamp'])
+
         template = 'coverage/project_view.html'
         data_type = 'project'
       else:

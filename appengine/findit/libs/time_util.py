@@ -18,6 +18,10 @@ def ConvertPSTToUTC(pst_datetime):
   return pst_datetime + timedelta(hours=8)
 
 
+def ConvertUTCToPST(utc_datetime):
+  return utc_datetime - timedelta(hours=8)
+
+
 def GetUTCNow():  # pragma: no cover.
   """Returns the datetime.utcnow. This is to mock for testing."""
   return datetime.utcnow()
