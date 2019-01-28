@@ -449,6 +449,30 @@
     },
     {
       "key": {
+        "uuid": "6b72fa59_5ba37323",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-28T19:15:26Z",
+      "side": 1,
+      "message": "per face to face discussion, we\u0027ve reached agreement on the context / channel semantics as implemented in this CL, but I agree that there are code organization problems in the CL as written that I\u0027ll address.",
+      "parentUuid": "44a58b3c_c7591d7c",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 33
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98638138_6718044a",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
