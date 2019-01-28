@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2849d4b1_1e502ee0",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-field.html",
+        "patchSetId": 10
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-28T23:53:41Z",
+      "side": 1,
+      "message": "Nit: This should be de-emphasized: https://cs.chromium.org/chromium/infra/appengine/monorail/elements/flt/shared/mr-flt-styles.html?q\u003dde-emphasized\u0026l\u003d35",
+      "range": {
+        "startLine": 87,
+        "startChar": 50,
+        "endLine": 87,
+        "endChar": 62
+      },
+      "revId": "5a2700cf10f28dd83eb479baa8d74c0c4103e40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
