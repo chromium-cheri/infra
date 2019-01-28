@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "965ad88d_77ce3650",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-28T23:42:02Z",
+      "side": 1,
+      "message": "Another option here would be to iterate through the changes and remove deleted files here, in which case we could also skip empty changes here. That seems like it might belong in a filterChanges function, although then it doesn\u0027t just filter changes, it also transforms them. Any thoughts?",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 15
+      },
+      "revId": "7b03de308d8d65792f3734cd0dd86f66e8ca20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
