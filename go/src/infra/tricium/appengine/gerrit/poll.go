@@ -190,8 +190,6 @@ func pollGerritProject(c context.Context, luciProject string, repo *tricium.Repo
 		logging.Warningf(c, "There were changes beyond the limit %d. Some will be skipped.", maxChanges)
 	}
 
-	changes = filterChangesWithFlags(changes)
-
 	// No changes found.
 	if len(changes) == 0 {
 		logging.Infof(c, "Poll done for %q. No changes found.", luciProject)
@@ -256,39 +254,14 @@ func pollGerritProject(c context.Context, luciProject string, repo *tricium.Repo
 	}
 	logging.Infof(c, "Poll done for %q. Processed %d change(s).", luciProject, len(changes))
 
+	// Filter out the changes that we don't actually want to process.
+	diff = filterChanges(c, repo, diff)
+
 	// Convert diff to Analyze requests.
 	//
 	// Running after the transaction because each seen change will result in one
 	// enqueued task and there is a limit on the number of action in a transaction.
 	return enqueueAnalyzeRequests(c, luciProject, repo, diff)
-}
-
-// filterChangesWithFlags filters out the changes where the current revision's footer
-// contains the flag that indicates Tricium should be skipped.
-func filterChangesWithFlags(changes []gr.ChangeInfo) []gr.ChangeInfo {
-	var filtered = changes[:0]
-	var falseValues = []string{"disable", "skip", "no", "none", "false"}
-	for _, change := range changes {
-		var flags map[string]string
-
-		if change.Revisions[change.CurrentRevision].Commit != nil {
-			flags = extractFooterFlags(change.Revisions[change.CurrentRevision].Commit.Message)
-		}
-		value, _ := flags["tricium"]
-
-		isFalse := false
-		for _, falseVal := range falseValues {
-			if value == falseVal {
-				isFalse = true
-				break
-			}
-		}
-
-		if !isFalse {
-			filtered = append(filtered, change)
-		}
-	}
-	return filtered
 }
 
 // extractUpdates extracts change updates, which determines what to analyze.
@@ -376,11 +349,23 @@ func isOpen(change gr.ChangeInfo) bool {
 	return change.Status == "NEW"
 }
 
-// enqueueAnalyzeRequests enqueues Analyze requests for the provided Gerrit changes.
+// filterChanges filters out changes that shouldn't be processed.
 //
-// Changes that shouldn't be analyzed will be skipped; this includes changes by
-// owners that aren't whitelisted, as well as empty changes, such as those
-// containing only deleted files.
+// Changes that shouldn't be analyzed include:
+//   - changes by owners that aren't whitelisted
+//   - changes with a "Tricium: no" CL description flag
+//   - TODO(crbug.com/807036): Trivial patchsets with no code change
+//
+// Changes with only deleted files are also filtered out below
+// in enqueueAnalyzeRequests, where the list of files is also
+// transformed.
+func filterChanges(c context.Context, repo *tricium.RepoDetails, changes []gr.ChangeInfo) []gr.ChangeInfo {
+	changes = filterChangesWithFlags(changes)
+	changes = filterByWhitelist(c, repo.WhitelistedGroup, changes)
+	return changes
+}
+
+// enqueueAnalyzeRequests enqueues Analyze requests for the provided Gerrit changes.
 func enqueueAnalyzeRequests(c context.Context, luciProject string, repo *tricium.RepoDetails, changes []gr.ChangeInfo) error {
 	if len(changes) == 0 {
 		return nil
@@ -388,7 +373,7 @@ func enqueueAnalyzeRequests(c context.Context, luciProject string, repo *tricium
 	logging.Infof(c, "Preparing to enqueue Analyze requests for %d changes for project %q.",
 		len(changes), luciProject)
 	gerritProject := repo.GetGerritProject()
-	changes = filterByWhitelist(c, repo.WhitelistedGroup, changes)
+
 	var tasks []*tq.Task
 	for _, change := range changes {
 		var files []*tricium.Data_File
@@ -501,6 +486,34 @@ func filterByWhitelist(c context.Context, whitelistedGroups []string, changes []
 		}
 	}
 	return whitelistedChanges
+}
+
+// filterChangesWithFlags filters out the changes where the current revision's footer
+// contains the flag that indicates Tricium should be skipped.
+func filterChangesWithFlags(changes []gr.ChangeInfo) []gr.ChangeInfo {
+	var filtered = changes[:0]
+	var falseValues = []string{"disable", "skip", "no", "none", "false"}
+	for _, change := range changes {
+		var flags map[string]string
+
+		if change.Revisions[change.CurrentRevision].Commit != nil {
+			flags = extractFooterFlags(change.Revisions[change.CurrentRevision].Commit.Message)
+		}
+		value, _ := flags["tricium"]
+
+		isFalse := false
+		for _, falseVal := range falseValues {
+			if value == falseVal {
+				isFalse = true
+				break
+			}
+		}
+
+		if !isFalse {
+			filtered = append(filtered, change)
+		}
+	}
+	return filtered
 }
 
 // extractFooterFlags extracts the Flag: Value and Flag=Value footers from the CL description.
