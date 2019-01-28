@@ -124,10 +124,6 @@ func (b *Borrower) Close() error {
 
 var provisionableLabelKeys = map[string]struct{}{
 	"cros-version": {},
-	// TODO(pprabhu) Remove. This is not really a provisionable label.
-	// Only here for development purposes while cros-version is being added properly
-	// to autoserv.
-	"storage": {},
 }
 
 var provisionableAttributeKeys = map[string]struct{}{
