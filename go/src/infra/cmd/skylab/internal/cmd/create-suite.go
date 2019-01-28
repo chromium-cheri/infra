@@ -24,7 +24,7 @@ import (
 
 // CreateSuite subcommand: create a suite task.
 var CreateSuite = &subcommands.Command{
-	UsageLine: "create-suite {-board BOARD | -model MODEL} -pool POOL -image IMAGE [-priority PRIORITY] [-timeout-mins TIMEOUT_MINS] [max-retries MAX_RETRIES] [-tag KEY:VALUE...] [-keyval KEY:VALUE...] SUITE_NAME",
+	UsageLine: "create-suite {-board BOARD | -model MODEL} -pool POOL -image IMAGE [-suite-id SUITE_ID] [-priority PRIORITY] [-timeout-mins TIMEOUT_MINS] [max-retries MAX_RETRIES] [-tag KEY:VALUE...] [-keyval KEY:VALUE...] SUITE_NAME",
 	ShortDesc: "Create a suite task, with the given suite name.",
 	LongDesc:  "Create a suite task, with the given suite name.",
 	CommandRun: func() subcommands.CommandRun {
@@ -36,6 +36,7 @@ var CreateSuite = &subcommands.Command{
 		c.Flags.StringVar(&c.model, "model", "", "Model to run suite on.")
 		c.Flags.StringVar(&c.pool, "pool", "", "Device pool to run suite on.")
 		c.Flags.StringVar(&c.image, "image", "", "Fully specified image name to run suite against, e.g. reef-canary/R73-11580.0.0")
+		c.Flags.StringVar(&c.suiteID, "suite-id", "", "Specify the suite that the task will wait for to finish. If it's not specified, the task will create a new suite and return immediately.")
 		c.Flags.IntVar(&c.priority, "priority", defaultTaskPriority, fmt.Sprint("Specify the priority of the suite. A high value means this suite will be executed in a low priority. It should be an Integer value in ", sortedPriorities()))
 		c.Flags.IntVar(&c.timeoutMins, "timeout-mins", 20, "Time (counting from when the task starts) after which task will be killed if it hasn't completed.")
 		c.Flags.IntVar(&c.maxRetries, "max-retries", 0, "Maximum retries allowed in total for all child tests of this suite. No retry if it is 0.")
@@ -53,6 +54,7 @@ type createSuiteRun struct {
 	model       string
 	pool        string
 	image       string
+	suiteID     string
 	priority    int
 	timeoutMins int
 	maxRetries  int
@@ -82,7 +84,7 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 	if err != nil {
 		return err
 	}
-	slices, err := getSuiteSlices(c.board, c.model, c.pool, c.image, suiteName, c.priority, c.timeoutMins, c.maxRetries, dimensions, keyvals)
+	slices, err := getSuiteSlices(c.board, c.model, c.pool, c.image, suiteName, c.suiteID, c.priority, c.timeoutMins, c.maxRetries, dimensions, keyvals)
 	if err != nil {
 		return errors.Annotate(err, "create suite").Err()
 	}
@@ -156,16 +158,16 @@ func newTaskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPai
 	}
 }
 
-func getSuiteSlices(board string, model string, pool string, image string, suiteName string, priority int, timeoutMins int, maxRetries int, dimensions []string, keyvals map[string]string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
+func getSuiteSlices(board string, model string, pool string, image string, suiteName string, suiteID string, priority int, timeoutMins int, maxRetries int, dimensions []string, keyvals map[string]string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
 	dims, err := toPairs(dimensions)
 	if err != nil {
 		return nil, errors.Annotate(err, "create slices").Err()
 	}
-	cmd := getRunSuiteCmd(board, model, pool, image, suiteName, priority, timeoutMins, maxRetries, keyvals)
+	cmd := getRunSuiteCmd(board, model, pool, image, suiteName, suiteID, priority, timeoutMins, maxRetries, keyvals)
 	return []*swarming.SwarmingRpcsTaskSlice{newTaskSlice(cmd, dims, timeoutMins)}, nil
 }
 
-func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string, priority int, timeoutMins int, maxRetries int, keyvals map[string]string) []string {
+func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string, suiteID string, priority int, timeoutMins int, maxRetries int, keyvals map[string]string) []string {
 	cmd := []string{
 		"/usr/local/autotest/bin/run_suite_skylab",
 		"--build", image,
@@ -173,9 +175,7 @@ func getRunSuiteCmd(board string, model string, pool string, image string, suite
 		"--pool", pool,
 		"--suite_name", suiteName,
 		"--priority", strconv.Itoa(priority),
-		"--timeout_mins", strconv.Itoa(timeoutMins),
-		// By default the script creates the suite and return immediately, to avoid task timeout.
-		"--create_and_return"}
+		"--timeout_mins", strconv.Itoa(timeoutMins)}
 	if model != "" {
 		cmd = append(cmd, "--model", model)
 	}
@@ -189,6 +189,11 @@ func getRunSuiteCmd(board string, model string, pool string, image string, suite
 			panic(err)
 		}
 		cmd = append(cmd, "--job_keyvals", string(keyvalsJSON))
+	}
+	if suiteID == "" {
+		cmd = append(cmd, "--create_and_return")
+	} else {
+		cmd = append(cmd, "--suite_id", suiteID)
 	}
 	return cmd
 }
