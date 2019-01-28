@@ -54,6 +54,137 @@
     },
     {
       "key": {
+        "uuid": "c221408f_f02ddffe",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-28T22:09:04Z",
+      "side": 1,
+      "message": "Needs a docstring so the reader knows what this package is about and whether they need to look here or not for what they\u0027re doing.",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b94b5e7_e99e1f8a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-28T22:09:04Z",
+      "side": 1,
+      "message": "This docstring really needs some sort of overview of how Batcher is implemented.  I cannot grasp it without carefully reading all the methods.",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f98593b_b619661d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-28T22:09:04Z",
+      "side": 1,
+      "message": "What error is this trying to catch?  Shouldn\u0027t there only be one scheduler running at a time?",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d472919c_f9edfdbe",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-28T22:09:04Z",
+      "side": 1,
+      "message": "If you need something only for tests, there\u0027s a good chance your API could be improved with an interface.  If Batcher took an interface for the datastore, then you can supply your own implementation for tests that do whatever you need.",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec952b58_2f3c84f4",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-28T22:09:04Z",
+      "side": 1,
+      "message": "Please don\u0027t split the logic up between Batch and Batcher, it\u0027s hard to read when you need to chase the logic back and forth between the two.",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff3153fc_9aeb0b24",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-28T22:09:04Z",
+      "side": 1,
+      "message": "This method is just implementing a channel where requests/batches are fed in and a goroutine pulls requests/batches off the channel.\n\nI think the way Batcher is structured is awkward and ignores the standard goroutine/channel/worker approach.\n\nThere should be a channel where requests are fed in.  A separate goroutine should then pull requests out of the channel, batch them, and run them.\n\nThat\u0027s a single channel and goroutine to do the same as what requires multiple mutexes, channels, and goroutines in this implementation.\n\nYou may need a few more channels depending on the desired semantics for cancellation (it\u0027s not clear to me what the intent is here or what it should be), but I think for this kind of problem no mutexes are needed at all.",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10f48e5f_24ef8404",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-28T22:09:04Z",
+      "side": 1,
+      "message": "You should pull the goroutine up to this call frame instead of hiding it under so many functions.\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#goroutine-lifetimes\n\nIt looks like you\u0027re leaking the goroutine when the context is canceled; that would be more obvious if the goroutine was created here.",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cb2f1f9_a508e938",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 13
