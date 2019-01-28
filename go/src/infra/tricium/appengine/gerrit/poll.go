@@ -190,8 +190,6 @@ func pollGerritProject(c context.Context, luciProject string, repo *tricium.Repo
 		logging.Warningf(c, "There were changes beyond the limit %d. Some will be skipped.", maxChanges)
 	}
 
-	changes = filterChangesWithFlags(changes)
-
 	// No changes found.
 	if len(changes) == 0 {
 		logging.Infof(c, "Poll done for %q. No changes found.", luciProject)
@@ -255,6 +253,9 @@ func pollGerritProject(c context.Context, luciProject string, repo *tricium.Repo
 		return err
 	}
 	logging.Infof(c, "Poll done for %q. Processed %d change(s).", luciProject, len(changes))
+
+	// Filter out the changes that we don't actually want to process.
+	diff = filterChanges(c, repo, diff)
 
 	// Convert diff to Analyze requests.
 	//
@@ -376,11 +377,20 @@ func isOpen(change gr.ChangeInfo) bool {
 	return change.Status == "NEW"
 }
 
-// enqueueAnalyzeRequests enqueues Analyze requests for the provided Gerrit changes.
+// filterChanges filters out changes that shouldn't be processed.
 //
-// Changes that shouldn't be analyzed will be skipped; this includes changes by
-// owners that aren't whitelisted, as well as empty changes, such as those
-// containing only deleted files.
+// Changes that shouldn't be analyzed include:
+//   - changes by owners that aren't whitelisted
+//   - empty changes and those that only contain deleted files
+//   - changes with a "Tricium: no" CL description flag
+//   - TODO(crbug.com/807036): Trivial patchsets with no code change
+func filterChanges(c context.Context, repo *tricium.RepoDetails, changes []gr.ChangeInfo) []gr.ChangeInfo {
+	changes = filterChangesWithFlags(changes)
+	changes = filterByWhitelist(c, repo.WhitelistedGroup, changes)
+	return changes
+}
+
+// enqueueAnalyzeRequests enqueues Analyze requests for the provided Gerrit changes.
 func enqueueAnalyzeRequests(c context.Context, luciProject string, repo *tricium.RepoDetails, changes []gr.ChangeInfo) error {
 	if len(changes) == 0 {
 		return nil
@@ -388,7 +398,7 @@ func enqueueAnalyzeRequests(c context.Context, luciProject string, repo *tricium
 	logging.Infof(c, "Preparing to enqueue Analyze requests for %d changes for project %q.",
 		len(changes), luciProject)
 	gerritProject := repo.GetGerritProject()
-	changes = filterByWhitelist(c, repo.WhitelistedGroup, changes)
+
 	var tasks []*tq.Task
 	for _, change := range changes {
 		var files []*tricium.Data_File
