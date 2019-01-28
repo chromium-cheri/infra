@@ -14,15 +14,17 @@ CREATE TABLE User (
 
   is_site_admin BOOLEAN DEFAULT FALSE,
   obscure_email BOOLEAN DEFAULT TRUE,
-  notify_issue_change BOOLEAN DEFAULT TRUE,
-  notify_starred_issue_change BOOLEAN DEFAULT TRUE,
-  email_compact_subject BOOLEAN DEFAULT FALSE,
-  email_view_widget BOOLEAN DEFAULT TRUE,
-  notify_starred_ping BOOLEAN DEFAULT FALSE,
+
+  -- TODO(jrobbins): Move some of these to UserPrefs.
+  notify_issue_change BOOLEAN DEFAULT TRUE,  -- Pref
+  notify_starred_issue_change BOOLEAN DEFAULT TRUE,  -- Pref
+  email_compact_subject BOOLEAN DEFAULT FALSE,  -- Pref
+  email_view_widget BOOLEAN DEFAULT TRUE,  -- Pref
+  notify_starred_ping BOOLEAN DEFAULT FALSE,  -- Pref
   banned VARCHAR(80),
   after_issue_update ENUM ('up_to_list', 'stay_same_issue', 'next_in_list'),
-  keep_people_perms_open BOOLEAN DEFAULT FALSE,
-  preview_on_hover BOOLEAN DEFAULT TRUE,
+  keep_people_perms_open BOOLEAN DEFAULT FALSE,  -- Pref
+  preview_on_hover BOOLEAN DEFAULT TRUE,  -- Pref
   ignore_action_limits BOOLEAN DEFAULT FALSE,
   last_visit_timestamp INT,
   email_bounce_timestamp INT,
@@ -31,6 +33,20 @@ CREATE TABLE User (
   PRIMARY KEY (user_id),
   UNIQUE KEY (email)
 ) ENGINE=INNODB;
+
+
+-- Key/value pairs for any non-default preference values.
+-- E.g., ("code_font", 1, NULL) would mean that issue comments should
+-- be shown to that user in a monospace font.
+CREATE TABLE UserPrefs (
+  user_id INT UNSIGNED NOT NULL,
+  name VARCHAR(40),
+  int_value INT,
+  str_value VARCHAR(80),
+
+  UNIQUE KEY (user_id, name)
+) ENGINE=INNODB;
+
 
 CREATE TABLE UserCommits (
   commit_sha VARCHAR(40),
