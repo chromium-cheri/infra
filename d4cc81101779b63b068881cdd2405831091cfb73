@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4186325e_93e6e0da",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-28T17:44:41Z",
+      "side": 1,
+      "message": "revert the debug code",
+      "range": {
+        "startLine": 694,
+        "startChar": 4,
+        "endLine": 700,
+        "endChar": 20
+      },
+      "revId": "d4cc81101779b63b068881cdd2405831091cfb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43e1392f_a5ee55c0",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 776,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-28T17:44:41Z",
+      "side": 1,
+      "message": "I would suggest doing the conversion on the UI page.\nFor server, it seems better to always response a UTC timestamp.",
+      "range": {
+        "startLine": 776,
+        "startChar": 39,
+        "endLine": 776,
+        "endChar": 54
+      },
+      "revId": "d4cc81101779b63b068881cdd2405831091cfb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8d01251_48309953",
+        "filename": "appengine/findit/libs/time_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-28T17:44:41Z",
+      "side": 1,
+      "message": "It could be 7/8, depending on day light saving or not.\nMaybe follow the above to add a comment.",
+      "range": {
+        "startLine": 22,
+        "startChar": 34,
+        "endLine": 22,
+        "endChar": 41
+      },
+      "revId": "d4cc81101779b63b068881cdd2405831091cfb73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
