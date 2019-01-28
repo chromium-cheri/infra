@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e533f0bc_3b0400c8",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-28T20:58:15Z",
+      "side": 1,
+      "message": "was thinking there might be delay. Updated logic of updating bugs by Findit instead.",
+      "parentUuid": "e1bb8cf6_1c656b68",
+      "range": {
+        "startLine": 228,
+        "startChar": 0,
+        "endLine": 232,
+        "endChar": 13
+      },
+      "revId": "720c7a2be9f1ac893930c65b2b8eb434638f123c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62a50c01_6bf5864a",
         "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "720c7a2be9f1ac893930c65b2b8eb434638f123c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4683745c_08af29c3",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-28T20:58:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "62a50c01_6bf5864a",
+      "revId": "720c7a2be9f1ac893930c65b2b8eb434638f123c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
