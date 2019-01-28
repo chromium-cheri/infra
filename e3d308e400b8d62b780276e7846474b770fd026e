@@ -34,6 +34,24 @@
       "revId": "e3d308e400b8d62b780276e7846474b770fd026e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7e8e03_eeff008e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-28T23:38:36Z",
+      "side": 1,
+      "message": "plus this can offer a view for a finished suite to list all child tests and their results.",
+      "parentUuid": "5c753077_9383e409",
+      "revId": "e3d308e400b8d62b780276e7846474b770fd026e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
