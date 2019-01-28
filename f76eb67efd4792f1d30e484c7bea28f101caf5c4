@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2bbe1f7_bf20bbe2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-28T18:25:00Z",
+      "side": 1,
+      "message": "this still implies that board OR model is required, but you said board is always required here.\n\nbtw why is board required for create-suite? I don\u0027t think it is required for create-test",
+      "revId": "f76eb67efd4792f1d30e484c7bea28f101caf5c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

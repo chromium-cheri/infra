@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "21c6fbbb_c5c83a3b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-28T18:25:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "218d09ea_38d8512f",
+      "revId": "3bde77533d3f751bc43f463938adbb11e07c8749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36de3f3d_679ae167",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
         "patchSetId": 7
@@ -69,6 +87,24 @@
       "revId": "3bde77533d3f751bc43f463938adbb11e07c8749",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5818ce94_9849a784",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-28T18:25:00Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8b4d9514_22449a6d",
+      "revId": "3bde77533d3f751bc43f463938adbb11e07c8749",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
