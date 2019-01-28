@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f129ae35_18d87f2c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-28T18:33:32Z",
+      "side": 1,
+      "message": "Is that for the suite (e.g. time from when the suite starts to when the suite task is killed?) or time for the child tasks, or both?\n\nFrom the implementation, it seems to me like this is just for the suite. But child jobs may start much later then the suite job starts, and may potnetially outlive the suite job? Or do we abort child jobs when the suite dies?",
+      "revId": "cdd1a94381f869f9f210749774e64029e815edd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
