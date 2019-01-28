@@ -22,6 +22,30 @@
       "revId": "c10dcc16242868e58dbb6b098d176e3fbc853c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9203b70_3204ad1f",
+        "filename": "appengine/cr-buildbucket/test/test_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-28T23:02:42Z",
+      "side": 1,
+      "message": "in all tests.\n\nthis happened to rely on not-well-known behavior of Struct to be falsy if it does not have fields. I\u0027ve changed it to explicitly check HasField",
+      "parentUuid": "b437f980_c605e87e",
+      "range": {
+        "startLine": 107,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 5
+      },
+      "revId": "c10dcc16242868e58dbb6b098d176e3fbc853c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
