@@ -27,10 +27,11 @@ from libs.cache_decorator import Cached
 from libs.deps import chrome_dependency_fetcher
 from model import entity_util
 from model.proto.gen.code_coverage_pb2 import CoverageReport
-from model.code_coverage import CoverageData
 from model.code_coverage import DependencyRepository
 from model.code_coverage import PostsubmitReport
-from model.code_coverage import PresubmitReport
+from model.code_coverage import FileCoverageData
+from model.code_coverage import PresubmitCoverageData
+from model.code_coverage import SummaryCoverageData
 from waterfall import waterfall_config
 
 # List of Gerrit projects that the Code Coverage service supports.
@@ -392,11 +393,11 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
     # Load the manifest based on the DEPS file.
     # TODO (crbug.com/921714): output the manifest as a build output property.
     manifest = _RetrieveManifest(repo_url, commit.id, 'unix')
-    report = PostsubmitReport(
-        key=ndb.Key(PostsubmitReport,
-                    '%s$%s$%s' % (commit.host, commit.project, commit.id)),
+
+    report = PostsubmitReport.Create(
         server_host=commit.host,
         project=commit.project,
+        ref=commit.ref,
         revision=commit.id,
         commit_position=change_log.commit_position,
         commit_timestamp=change_log.committer.time,
@@ -427,7 +428,7 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
 
         ndb.put_multi(entries)
         total += len(entries)
-        logging.info('Dumped %d CoverageData entries of type %s', total,
+        logging.info('Dumped %d coverage data entries of type %s', total,
                      actual_data_type)
 
         return [], total
@@ -460,9 +461,24 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
             self._FetchAndSaveFileIfNecessary(report, group_data['path'],
                                               group_data['revision'])
 
-          coverage_data = CoverageData.Create(commit.host, code_revision_index,
-                                              actual_data_type,
-                                              group_data['path'], group_data)
+          if actual_data_type == 'files':
+            coverage_data = FileCoverageData.Create(
+                server_host=commit.host,
+                project=commit.project,
+                ref=commit.ref,
+                revision=commit.id,
+                path=group_data['path'],
+                data=group_data)
+          else:
+            coverage_data = SummaryCoverageData.Create(
+                server_host=commit.host,
+                project=commit.project,
+                ref=commit.ref,
+                revision=commit.id,
+                data_type=actual_data_type,
+                path=group_data['path'],
+                data=group_data)
+
           entities.append(coverage_data)
           entities, total = FlushEntries(entities, total, last=False)
         del dataset  # Explicitly release memory.
@@ -470,11 +486,17 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
 
       if component_summaries:
         component_summaries.sort(key=lambda x: x['path'])
-        CoverageData.Create(commit.host, code_revision_index, 'components',
-                            '>>', {
-                                'dirs': component_summaries,
-                                'path': '>>'
-                            }).put()
+        SummaryCoverageData.Create(
+            server_host=commit.host,
+            project=commit.project,
+            ref=commit.ref,
+            revision=commit.id,
+            data_type='components',
+            path='>>',
+            data={
+                'dirs': component_summaries,
+                'path': '>>'
+            }).put()
         component_summaries = []
         logging.info('Summary of all components are saved to datastore.')
 
@@ -519,19 +541,14 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
 
   def _ProcessCLPatchData(self, patch, data, build_id):
     # For a CL/patch, we save the entire data in one entity.
-    CoverageData.Create(patch.host, '%s-%s' % (patch.change, patch.patchset),
-                        'patch', 'ALL', data).put()
-    PresubmitReport(
-        key=ndb.Key(
-            PresubmitReport, '%s$%s$%s$%s' % (patch.host, patch.change,
-                                              patch.patchset, build_id)),
+    PresubmitCoverageData.Create(
         server_host=patch.host,
-        project=patch.project,
         change=patch.change,
         patchset=patch.patchset,
-        build_id=build_id).put()
+        data=data).put()
 
-  def _processCodeCoverageData(self, build_id):
+  # todo, revert
+  def processCodeCoverageData(self, build_id):
     build = GetV2Build(
         build_id,
         fields=FieldMask(paths=['id', 'output.properties', 'input', 'builder']))
@@ -600,7 +617,8 @@ class ProcessCodeCoverageData(BaseHandler):  # pragma: no cover.
       return
 
     build_id = int(match.group(1))
-    return self._processCodeCoverageData(build_id)
+    # todo, revert
+    return self.processCodeCoverageData(build_id)
 
   def HandleGet(self):
     return self.HandlePost()  # For local testing purpose.
@@ -682,6 +700,7 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
   def HandleGet(self):
     host = self.request.get('host', 'chromium.googlesource.com')
     project = self.request.get('project', 'chromium/src')
+    ref = self.request.get('ref', 'refs/heads/master')
 
     change = self.request.get('change')
     patchset = self.request.get('patchset')
@@ -725,8 +744,8 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
             allowed_origin='*',
             **kwargs)
 
-      code_revision_index = '%s-%s' % (change, patchset)
-      entity = CoverageData.Get(host, code_revision_index, 'patch', 'ALL')
+      entity = PresubmitCoverageData.Get(
+          server_host=host, change=change, patchset=patchset)
       if not entity:
         return BaseHandler.CreateError(
             'Requested coverage data is not found.', 404, allowed_origin='*')
@@ -766,8 +785,8 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
         template = 'coverage/project_view.html'
         data_type = 'project'
       else:
-        key = ndb.Key(PostsubmitReport, '%s$%s$%s' % (host, project, revision))
-        report = key.get()
+        report = PostsubmitReport.Get(
+            server_host=host, project=project, ref=ref, revision=revision)
         if not report:
           return BaseHandler.CreateError('Report record not found', 404)
 
@@ -784,8 +803,21 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
 
           template = 'coverage/file_view.html'
 
-        code_revision_index = '%s-%s' % (project, revision)
-        entity = CoverageData.Get(host, code_revision_index, data_type, path)
+        if data_type == 'files':
+          entity = FileCoverageData.Get(
+              server_host=host,
+              project=project,
+              ref=ref,
+              revision=revision,
+              path=path)
+        else:
+          entity = SummaryCoverageData.Get(
+              server_host=host,
+              project=project,
+              ref=ref,
+              revision=revision,
+              path=path)
+
         if not entity:
           return BaseHandler.CreateError('Requested path does not exist', 404)
 
@@ -836,6 +868,7 @@ class ServeCodeCoverageData(BaseHandler):  # pragma: no cover.
           'data': {
               'host': host,
               'project': project,
+              'ref': ref,
               'revision': revision,
               'path': path,
               'path_root': path_root,
