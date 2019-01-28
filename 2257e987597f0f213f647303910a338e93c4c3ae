@@ -425,6 +425,30 @@
     },
     {
       "key": {
+        "uuid": "44a58b3c_c7591d7c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-28T17:24:59Z",
+      "side": 1,
+      "message": "I still disagree. Something somewhere canceled a context. It need not even be a timeout (at least Batch shouldn\u0027t make any such assumptions).\n\nOnly one request calls Prepare() in a batch. That request thus knows that if the context is canceled, it should correctly respond with a context cancellation error.\n\nI think that batch handling master differently from the rest is a weakness of this abstraction because it adds complexity. Both batch and batcher have logic around master election and thus fail to isolate concerns.",
+      "parentUuid": "c2e19215_fbf1a16f",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 33
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98638138_6718044a",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -613,6 +637,30 @@
     },
     {
       "key": {
+        "uuid": "8519b61f_324ce247",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-28T17:24:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7f862a66_5d1df5c3",
+      "range": {
+        "startLine": 149,
+        "startChar": 3,
+        "endLine": 151,
+        "endChar": 31
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49a7b98c_937db9ff",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -642,6 +690,24 @@
       "side": 1,
       "message": "Yeah, on balance I think you are right.\n\nIt might be nice to know for metrics purposes which kinds of errors inside of a batch are leading to large rates of batch failure. But I don\u0027t think that hypothetical is worth the tradeoff.",
       "parentUuid": "49a7b98c_937db9ff",
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "082699c9_acc01f2e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-28T17:24:59Z",
+      "side": 1,
+      "message": "If you need metrics, you can add it here later. If you want to use errors to collect metrics (which is encouraged in golang, see \"errors are values\" blogpost), you should make sure that you define your own error type which doesn\u0027t leak the extra information back to the user (The Error() method shouldn\u0027t include the information intended for metrics).",
+      "parentUuid": "2a53e8dd_07fb7a03",
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -692,6 +758,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aded09ba_72a96d7e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-28T17:24:59Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4af8f07b_45cd2790",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 2
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -809,6 +899,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4800a7fe_2ebd67fd",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-28T17:24:59Z",
+      "side": 1,
+      "message": "I think it\u0027s a mistake to design too much for future scenarios that we don\u0027t have real reasons to foresee (Are you going to implement another batcher? Why? If so, I expect an interface that keeps the Batcher implementation hidden from the rest of the world.) YAGNI.\n\nIf you want to keep a mental firewall around the execution model, you could do something like:\n\n  internal/operations/\n    execution/\n      batcher.go\n      batch.go\n    async/\n      assign.go\n      ...\n\nMy point is not to follow the exact directory structure that I\u0027m proposing but to think about naming packages in a way that that the qualified package.Type together is meaningful\n\n(batcher.Batcher, operations.Operations) tell me strictly less than (operations.Batcher, async.AssignOperation) or (execution.Batcher, async.AssignOperation)",
+      "parentUuid": "b862c87f_48ccdb2f",
+      "range": {
+        "startLine": 31,
+        "startChar": 5,
+        "endLine": 31,
+        "endChar": 12
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -1196,6 +1310,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e289b31a_e00eeaff",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-28T17:24:59Z",
+      "side": 1,
+      "message": "I\u0027m not arguing that this check is not necessary. I\u0027m arguing that Batcher is not the place for it.\n\nYou\u0027re passing in an ID for the only purpose of validating it. If Batcher doesn\u0027t need an ID, it shouldn\u0027t get one.\nThe thinner your interfaces are, the more decoupled your code will be, the fewer chances of introducing bugs that span multiple packages.\n\nI really think you need this check outside, when you call Batcher API.",
+      "parentUuid": "b03c7c58_3c9c8f83",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a889938d_d658a3cd",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-28T17:24:59Z",
+      "side": 1,
+      "message": "Do I wait for a patchset with that change?",
+      "parentUuid": "72cb83a5_8af6f94c",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f4096d5_f8bd645c",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 13
@@ -30,6 +48,29 @@
       "writtenOn": "2019-01-26T05:09:26Z",
       "side": 1,
       "message": "b.nextLock.Lock()\n defer b.nextLock.Unlock()\n b.nextBach \u003d nil",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4cb2f1f9_a508e938",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-01-28T17:24:59Z",
+      "side": 1,
+      "message": "Carrying forward: Please rename this to make it obvious that it is only relevant for tests.",
+      "range": {
+        "startLine": 222,
+        "startChar": 18,
+        "endLine": 222,
+        "endChar": 34
+      },
       "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
