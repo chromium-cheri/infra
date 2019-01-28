@@ -66,7 +66,6 @@ class ShowFlakeTest(WaterfallTestCase):
     flake.test_location = TestLocation()
     flake.test_location.file_path = '../../some/test/path/a.cc'
     flake.test_location.line_number = 42
-
     flake.flake_issue_key = flake_issue.key
     flake.put()
 
@@ -198,6 +197,21 @@ class ShowFlakeTest(WaterfallTestCase):
         }]
     }
 
+    print json.dumps({
+        'flake_json':
+            flake_dict,
+        'key':
+            flake.key.urlsafe(),
+        'show_all_occurrences':
+            '',
+        'weights': [('cq false rejection', 100), ('cq retry with patch', 10),
+                    ('cq hidden flake', 1), ('ci failed step', 10)]
+    },
+                     default=str,
+                     sort_keys=True,
+                     indent=2)
+
+    print json.dumps(json.loads(response.body), sort_keys=True, indent=2)
     self.assertEqual(
         json.dumps({
             'flake_json':
