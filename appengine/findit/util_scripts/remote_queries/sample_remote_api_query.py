@@ -16,9 +16,37 @@ from local_libs import remote_api  # pylint: disable=W
 # Set up the Remote API to use services on the live App Engine.
 remote_api.EnableFinditRemoteApi()
 
-from model.wf_step import WfStep
+#from handlers.code_coverage import ProcessCodeCoverageData
+#x = ProcessCodeCoverageData()
+#x.processCodeCoverageData(8924288958787033248)
 
-step = WfStep.Get('chromium.memory', 'Linux ASan Tests (sandboxed)', 11413,
-                  'browser_tests')
-with open('/tmp/step.log', 'w') as f:
-  f.write(step.log_data)
+
+from google.appengine.ext import ndb
+#from model.code_coverage import CoverageData
+"""
+data = ndb.Key(CoverageData, '0005b531900accfa7581c3739ec80e0c7c2dd2ea').get()
+
+print data.data
+"""
+
+most_recent_visible_reports = PostsubmitReport.query(
+      PostsubmitReport.server_host == report.server_host,
+      PostsubmitReport.project == report.project, PostsubmitReport.visible ==
+      True).order(-PostsubmitReport.commit_position).order(
+          -PostsubmitReport.commit_timestamp).fetch(1)
+
+def _GetLineCoveragePercentage(report):
+  line_coverage_percentage = None
+  summary = report.summary_metrics
+  for feature_summary in summary:
+    if feature_summary['name'] != 'line':
+      continue
+
+    line_coverage_percentage = float(
+        feature_summary['covered']) / feature_summary['total']
+
+  assert line_coverage_percentage is not None, (
+      'Given report has invalid summary')
+  return line_coverage_percentage
+
+print _GetLineCoveragePercentage(most_recent_visible_reports[0])
