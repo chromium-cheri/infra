@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29efef61_51130259",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T17:20:35Z",
+      "side": 1,
+      "message": "since it doesn\u0027t change in each for iteration, maybe compute it outside the for loop.",
+      "range": {
+        "startLine": 264,
+        "startChar": 24,
+        "endLine": 265,
+        "endChar": 63
+      },
+      "revId": "7e33c6fdd963ab1f66a7d3cbe68b48368804c556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff3c73c_562c3c41",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T17:20:35Z",
+      "side": 1,
+      "message": "tag.split(TAG_DELIMITER, 1)\n\nin case the tag value also includes the TAG_DELIMITER.",
+      "range": {
+        "startLine": 266,
+        "startChar": 15,
+        "endLine": 266,
+        "endChar": 39
+      },
+      "revId": "7e33c6fdd963ab1f66a7d3cbe68b48368804c556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c873f2dc_919d4811",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T17:20:35Z",
+      "side": 1,
+      "message": "For test_type, it can be browser_tests, network_service_browser_tests, etc.\nFor normalized step name, currently we use the isolate target name, and that means browser_tests for both cases above.\n\nTo be consistent, do you refer to the binary tag? It is the normalized_step_name. https://cs.chromium.org/chromium/infra/appengine/findit/services/flake_detection/detect_flake_occurrences.py?q\u003dbinary::\n\ntest_type is always expected to exist, because it is derived from the step name only.",
+      "range": {
+        "startLine": 405,
+        "startChar": 6,
+        "endLine": 405,
+        "endChar": 36
+      },
+      "revId": "7e33c6fdd963ab1f66a7d3cbe68b48368804c556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
