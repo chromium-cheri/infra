@@ -140,6 +140,30 @@
       "revId": "7e33c6fdd963ab1f66a7d3cbe68b48368804c556",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49adf374_17c500f7",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:15:32Z",
+      "side": 1,
+      "message": "OK. Sounds reasonable.\n\nI would suggest adding an explanation for this design choice to the CL description.",
+      "parentUuid": "035d9860_517088e0",
+      "range": {
+        "startLine": 405,
+        "startChar": 6,
+        "endLine": 405,
+        "endChar": 36
+      },
+      "revId": "7e33c6fdd963ab1f66a7d3cbe68b48368804c556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
