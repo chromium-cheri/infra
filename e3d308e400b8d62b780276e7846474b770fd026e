@@ -52,6 +52,24 @@
       "revId": "e3d308e400b8d62b780276e7846474b770fd026e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb9ae2b9_93c732ab",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:45:53Z",
+      "side": 1,
+      "message": "This sounds like it should be a separate subcommand from create-suite (e.g. wait-suite) because all the other arguments here are effectively irrelevant.\n\nIn clients can just wait for the swarming task to complete, rather than needing any skylab tool.",
+      "parentUuid": "be7e8e03_eeff008e",
+      "revId": "e3d308e400b8d62b780276e7846474b770fd026e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
