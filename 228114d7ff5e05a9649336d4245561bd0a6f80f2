@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "91fcaea5_db06011f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "a889938d_d658a3cd",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f4096d5_f8bd645c",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 13
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "8bc47f1d_5b36338a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "4f4096d5_f8bd645c",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c221408f_f02ddffe",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 13
@@ -68,6 +104,24 @@
       "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5b37d7_26f4bc6c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c221408f_f02ddffe",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "42ed5897_1ced032e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "no, there are multiple schedulers (or more correctly scheduler pools) each with their own datastore entity, being concurrently handled by a single appengine app.",
+      "parentUuid": "3f98593b_b619661d",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d472919c_f9edfdbe",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 13
@@ -119,6 +191,24 @@
       "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd884a7_5e1ae848",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "restructured a bit, though there are still some test fixtures attached to the new implementation.",
+      "parentUuid": "d472919c_f9edfdbe",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +235,30 @@
     },
     {
       "key": {
+        "uuid": "4975e9e2_0d71b6e8",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "I think the division of responsibility makes more sense in the new implenentation, though you may disagree. PTAL.",
+      "parentUuid": "ec952b58_2f3c84f4",
+      "range": {
+        "startLine": 70,
+        "startChar": 0,
+        "endLine": 72,
+        "endChar": 20
+      },
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff3153fc_9aeb0b24",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 13
@@ -159,6 +273,24 @@
       "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52512cef_16c6b7f3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "ACK, reimplemented this entire CL to be based on channels rather than mutexes.",
+      "parentUuid": "ff3153fc_9aeb0b24",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +317,30 @@
     },
     {
       "key": {
+        "uuid": "536ae1aa_3fc25b2b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "10f48e5f_24ef8404",
+      "range": {
+        "startLine": 131,
+        "startChar": 1,
+        "endLine": 131,
+        "endChar": 33
+      },
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4cb2f1f9_a508e938",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 13
@@ -205,6 +361,30 @@
       "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85843d4e_e237ef06",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "4cb2f1f9_a508e938",
+      "range": {
+        "startLine": 222,
+        "startChar": 18,
+        "endLine": 222,
+        "endChar": 34
+      },
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

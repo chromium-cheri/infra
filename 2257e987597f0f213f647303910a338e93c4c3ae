@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "6815ad18_ac17f19a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "041e5cd2_41864c4e",
+      "range": {
+        "startLine": 58,
+        "startChar": 1,
+        "endLine": 58,
+        "endChar": 25
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4106b00_2a46dc42",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 12
@@ -611,6 +635,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bdae8dc_acbc64c8",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17bbf319_3b790a78",
+      "range": {
+        "startLine": 147,
+        "startChar": 3,
+        "endLine": 147,
+        "endChar": 28
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -1149,6 +1197,30 @@
     },
     {
       "key": {
+        "uuid": "bfdb0a58_a8d07bb9",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "20022dc0_b7cc3315",
+      "range": {
+        "startLine": 108,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 3
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4087a494_a82e7537",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 12
@@ -1290,6 +1362,30 @@
     },
     {
       "key": {
+        "uuid": "85ca0413_7f134103",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "obsolete",
+      "parentUuid": "4b1b38f0_186e0e4d",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 24
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8afdfa1e_8e84184b",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 12
@@ -1358,6 +1454,30 @@
       "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7758a201_1b54327d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-29T23:35:38Z",
+      "side": 1,
+      "message": "this is actually also used as the schedulerID within a batch, to determine which entity to read from datastore. (this seems better to me than picking the scheduler id off an on arbitrary request in the batch)\n\nleaving as is for now, because I still think the batcher should panic if given the wrong request.",
+      "parentUuid": "e289b31a_e00eeaff",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 179,
+        "endChar": 2
+      },
+      "revId": "2257e987597f0f213f647303910a338e93c4c3ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
