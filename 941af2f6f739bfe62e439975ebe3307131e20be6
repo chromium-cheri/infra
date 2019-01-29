@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fa245c4c_11151e6e",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e277b86d_78613d71",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 30
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8368182b_bdf67efd",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f0e148_ed09a5b9",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Yes, agree, and data_type is not needed as part of the url params anymore.\n\nThis CL involves data model change, so I want to minimize non-test code changes, I\u0027ll have some follow-up non-op CLs to do some cleaning up.",
+      "parentUuid": "8368182b_bdf67efd",
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "2265dd25_3163ec8d",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "907d3012_127e9bfd",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed31c943_4aac2c36",
         "filename": "appengine/findit/model/code_coverage.py",
         "patchSetId": 5
@@ -76,6 +142,30 @@
       "writtenOn": "2019-01-29T18:13:28Z",
       "side": 1,
       "message": "nit: This is true for C++, but for java it can be different.",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 39
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "46320b49_a48dd75d",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Ack. Updated comments.",
+      "parentUuid": "ed31c943_4aac2c36",
       "range": {
         "startLine": 64,
         "startChar": 8,
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "9e7f5976_a30b355f",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de07fd9e_57beb614",
+      "range": {
+        "startLine": 71,
+        "startChar": 20,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7237892_db3508fe",
         "filename": "appengine/findit/model/code_coverage.py",
         "patchSetId": 5
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "78eb1786_0794b5e0",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7237892_db3508fe",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7bea5328_b024aee6",
         "filename": "appengine/findit/model/code_coverage.py",
         "patchSetId": 5
@@ -154,6 +292,30 @@
       "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0fea93a_89a6760c",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7bea5328_b024aee6",
+      "range": {
+        "startLine": 165,
+        "startChar": 55,
+        "endLine": 165,
+        "endChar": 59
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +365,54 @@
     },
     {
       "key": {
+        "uuid": "a0cb3ecb_db91b82b",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c1b557_a2e2e7d0",
+      "range": {
+        "startLine": 186,
+        "startChar": 9,
+        "endLine": 186,
+        "endChar": 10
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0cb6e4e_bc6ebf4f",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2303073_148492da",
+      "range": {
+        "startLine": 186,
+        "startChar": 49,
+        "endLine": 186,
+        "endChar": 60
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "807d4b57_8edd800a",
         "filename": "appengine/findit/model/code_coverage.py",
         "patchSetId": 5
@@ -223,6 +433,30 @@
       "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "003fb130_8bb05ba9",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-01-29T21:15:36Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "807d4b57_8edd800a",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 16
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
