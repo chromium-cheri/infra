@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecb534af_90591791",
+        "filename": "appengine/cr-buildbucket/api_common.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-01-29T17:51:51Z",
+      "side": 1,
+      "message": "nit: this doesn\u0027t need a deep copy, only outer result_details dict is modified.",
+      "range": {
+        "startLine": 168,
+        "startChar": 19,
+        "endLine": 168,
+        "endChar": 28
+      },
+      "revId": "707efd8f3d9a351a814cae203f153714fa441cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
