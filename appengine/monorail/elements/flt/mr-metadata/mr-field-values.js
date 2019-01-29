@@ -1,4 +1,46 @@
-'use strict';
+/* Copyright 2019 The Chromium Authors. All Rights Reserved.
+ *
+ * Use of this source code is governed by a BSD-style
+ * license that can be found in the LICENSE file or at
+ * https://developers.google.com/open-source/licenses/bsd
+ */
+ 
+import '../../../node_modules/@polymer/polymer/polymer-legacy.js';
+import '../../mr-user-link/mr-user-link.js';
+import {fieldTypes} from '../../shared/field-types.js';
+import { PolymerElement } from '../../../node_modules/@polymer/polymer/polymer-element.js';
+const $_documentContainer = document.createElement('template');
+
+$_documentContainer.innerHTML = `<dom-module id="mr-field-values">
+  <template>
+    <template is="dom-if" if="[[_fieldIsUrl(type)]]">
+      <template is="dom-repeat" items="[[values]]" as="value">
+        <a href\$="[[value]]">[[value]]</a>
+      </template>
+    </template>
+
+    <template is="dom-if" if="[[_fieldIsUser(type)]]">
+      <template is="dom-repeat" items="[[values]]" as="value">
+        <mr-user-link user-id="[[value]]" display-name="[[value]]"></mr-user-link>
+      </template>
+    </template>
+
+    <template is="dom-if" if="[[_fieldIsRemainingTypes(type)]]">
+      <template is="dom-repeat" items="[[values]]" as="value">
+        <a href\$="/p/[[projectName]]/issues/list?q=[[name]]=&quot;[[value]]&quot;">
+          [[value]]</a><span hidden\$="[[_isLastItem(values.length, index)]]">,</span>
+      </template>
+    </template>
+
+    <template is="dom-if" if="[[!values.length]]">
+      ----
+    </template>
+  </template>
+
+<dom-module>
+</dom-module></dom-module>`;
+
+document.head.appendChild($_documentContainer.content);
 
 /**
  * `<mr-field-values>`
@@ -7,7 +49,7 @@
  * according to their type.
  *
  */
-class MrFieldValues extends Polymer.Element {
+class MrFieldValues extends PolymerElement {
   static get is() {
     return 'mr-field-values';
   }

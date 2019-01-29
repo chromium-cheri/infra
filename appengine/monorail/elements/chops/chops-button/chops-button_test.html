@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<title>button</title>
+<meta charset="utf-8">
+<script src="../../node_modules/webcomponentsjs/webcomponents-lite.js"></script>
+<script src="../../node_modules/wct-browser-legacy/browser.js"></script>
+<script type="module" src="./chops-button.js"></script>
+
+<test-fixture id="chops-button-test">
+  <template>
+    <chops-button></chops-button>
+  </template>
+</test-fixture>
+
+<script type="module">
+  'use strict';
+
+  import './chops-button.js';
+
+  suite('chops-button', function() {
+    let element;
+    setup(function() {
+      element = fixture('chops-button-test');
+    });
+
+    test('chops-button can be disabled', function() {
+      expect(element.hasAttribute('disabled')).to.be.eql(false);
+
+      element.disabled = true;
+
+      expect(element.hasAttribute('disabled')).to.be.eql(true);
+    });
+  });
+</script>

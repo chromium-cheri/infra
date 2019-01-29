@@ -1,8 +1,21 @@
-// Copyright 2019 The Chromium Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+/* Copyright 2019 The Chromium Authors. All Rights Reserved.
+ *
+ * Use of this source code is governed by a BSD-style
+ * license that can be found in the LICENSE file or at
+ * https://developers.google.com/open-source/licenses/bsd
+ */
+ 
+import '../../node_modules/polymer-resin/standalone/polymer-resin.js';
+import {html} from '../../node_modules/@polymer/polymer/lib/utils/html-tag.js';
+import {dom} from '../../node_modules/@polymer/polymer/lib/legacy/polymer.dom.js';
+import {PolymerElement} from '../../node_modules/@polymer/polymer/polymer-element.js';
+import '../../node_modules/noclosure-resin-bridge/index.js';
+import page from '../../node_modules/page/page.js';
+import qs from 'qs';
 
-'use strict';
+import {ReduxMixin, actionType} from '../redux/redux-mixin.js';
+import '../flt/mr-approval-page/mr-approval-page.js';
+import '../mr-header/mr-header.js';
 
 /**
  * `<mr-app>`
@@ -10,7 +23,24 @@
  * The container component for all pages under the Monorail Polymer SPA.
  *
  */
-class MrApp extends ReduxMixin(Polymer.Element) {
+class MrApp extends ReduxMixin(PolymerElement) {
+  static get template() {
+    return html`
+      <script>
+        security.polymer_resin.install({
+          'allowedIdentifierPrefixes': [''],
+          'safeTypesBridge': security.polymer_resin.noclosure_bridge,
+        });
+      </script>
+      <mr-header project-name="[[projectName]]" user-display-name="[[userDisplayName]]" login-url="[[loginUrl]]" logout-url="[[logoutUrl]]">
+        <template is="dom-if" if="[[subheader]]">
+          <span slot="subheader">&gt; [[subheader]]</span>
+        </template>
+      </mr-header>
+      <main></main>
+    `;
+  }
+
   static get is() {
     return 'mr-app';
   }
@@ -21,7 +51,7 @@ class MrApp extends ReduxMixin(Polymer.Element) {
       logoutUrl: String,
       projectName: String,
       subheader: String,
-      user: String,
+      userDisplayName: String,
       _boundLoadApprovalPage: {
         type: Function,
         value: function() {
@@ -40,7 +70,7 @@ class MrApp extends ReduxMixin(Polymer.Element) {
     page('*', (ctx, next) => {
       // Run query string parsing on all routes.
       // Based on: https://visionmedia.github.io/page.js/#plugins
-      ctx.query = Qs.parse(location.search.slice(1));
+      ctx.query = qs.parse(location.search.slice(1));
 
       next();
     });
@@ -57,7 +87,7 @@ class MrApp extends ReduxMixin(Polymer.Element) {
       }
     }
 
-    const main = Polymer.dom(this.root).querySelector('main');
+    const main = dom(this.root).querySelector('main');
     if (main) {
       // Clone the main tag without copying its children.
       const mainClone = main.cloneNode(false);
@@ -68,7 +98,7 @@ class MrApp extends ReduxMixin(Polymer.Element) {
   }
 
   _loadApprovalPage(ctx, next) {
-    this.dispatch({
+    this.dispatchAction({
       type: actionType.UPDATE_ISSUE_REF,
       issueId: Number.parseInt(ctx.query.id),
       projectName: ctx.params.project,
@@ -79,7 +109,7 @@ class MrApp extends ReduxMixin(Polymer.Element) {
 
     this.loadWebComponent('mr-approval-page', {
       'projectName': ctx.params.project,
-      'user': this.user,
+      'userDisplayName': this.userDisplayName,
     });
   }
 }

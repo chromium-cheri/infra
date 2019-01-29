@@ -1,6 +1,52 @@
+/* Copyright 2019 The Chromium Authors. All Rights Reserved.
+ *
+ * Use of this source code is governed by a BSD-style
+ * license that can be found in the LICENSE file or at
+ * https://developers.google.com/open-source/licenses/bsd
+ */
+ 
+import './mr-day-icon.js';
+import { html } from '../../../node_modules/@polymer/polymer/lib/utils/html-tag.js';
+import { PolymerElement } from '../../../node_modules/@polymer/polymer/polymer-element.js';
+class MrActivityTable extends PolymerElement {
+  static get template() {
+    return html`
+    <style>
+      :host {
+        display: grid;
+        /* 8 columns = 7 days of the week + 1 column to label the week */
+        grid-auto-flow: column;
+        grid-auto-columns: auto auto auto auto auto auto auto auto auto auto auto auto auto;
+        grid-template-rows: auto auto auto auto auto auto auto;
+        margin: auto;
+        width: 90%;
+        text-align: center;
+        line-height: 110%;
+        justify-items: center;
+        min-height: 30%;
+      }
+      :host[hidden] {
+        display: none;
+      }
+      span {
+        font-size: 10px;
+        place-self: center;
+      }
+    </style>
 
-'use strict';
-class MrActivityTable extends Polymer.Element {
+    <template is="dom-repeat" items="[[daysOfWeek]]">
+      <span>[[item]]</span>
+    </template>
+    <template is="dom-repeat" items="[[startWeekday]]">
+      <span></span>
+    </template>
+    <template is="dom-repeat" items="[[activityArray]]" as="day">
+      <mr-day-icon activity-level="[[day.activityNum]]" on-tap="_onDaySelected" selected="[[_computeIsSelected(selectedDate, day.date)]]" commits="[[day.commits]]" comments="[[day.comments]]" date="[[day.date]]">
+      </mr-day-icon>
+    </template>
+`;
+  }
+
   static get is() {
     return 'mr-activity-table';
   }

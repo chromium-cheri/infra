@@ -1,7 +1,7 @@
 <meta charset="utf-8">
-<script src="/bower_components/webcomponentsjs/webcomponents-loader.js"></script>
-<script src="/bower_components/web-component-tester/browser.js"></script>
-<link rel="import" href="/elements/chops/chops-checkbox/chops-checkbox.html">
+<script src="../../node_modules/@webcomponents/webcomponentsjs/webcomponents-loader.js"></script>
+<script src="../../node_modules/wct-browser-legacy/browser.js"></script>
+<link rel="import" href="./chops-checkbox.js">
 <test-fixture id="basic">
   <template>
     <chops-checkbox></chops-checkbox>
@@ -10,6 +10,8 @@
 <script>
 (function() {
   'use strict';
+
+  import './chops-checkbox.js';
 
   suite('basic tests', function() {
     var element;
