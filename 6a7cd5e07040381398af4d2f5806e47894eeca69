@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e8973024_53de411d",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-01-29T01:21:32Z",
+      "side": 1,
+      "message": "It inserts res - html`${res} ...` .. \n\nOnly way that worked for me to add in stuff to the html`` template thing.\n\nThis was removed as part of fixing your next comment.",
+      "parentUuid": "0a523f18_581e7f51",
+      "range": {
+        "startLine": 141,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 14
+      },
+      "revId": "6a7cd5e07040381398af4d2f5806e47894eeca69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f95dbc1d_e8541546",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "6a7cd5e07040381398af4d2f5806e47894eeca69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59a96ee1_cc6b72a7",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotashiftgenerate.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-01-29T01:21:32Z",
+      "side": 1,
+      "message": "Yes that made things nicer for sure , thx.",
+      "parentUuid": "f95dbc1d_e8541546",
+      "range": {
+        "startLine": 138,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 31
+      },
+      "revId": "6a7cd5e07040381398af4d2f5806e47894eeca69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
