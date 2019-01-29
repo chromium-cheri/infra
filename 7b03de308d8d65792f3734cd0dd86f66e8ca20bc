@@ -49,6 +49,53 @@
     },
     {
       "key": {
+        "uuid": "9b1de868_2c7a3b7c",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-29T20:29:15Z",
+      "side": 1,
+      "message": "I agree that this is better, because:\n\n - Some duplication is removed (setting up the loop)\n - The helper functions are simpler (change -\u003e bool rather than []change -\u003e []change)\n\nIs this also why you would say this way is better?\n\nAlso note, extracting isAuthorAllowed out makes it so it\u0027s not so easy to keep the map of owners to whitelisted status -- the point of keeping that map was to avoid looking up the same author multiple times, but in practice it\u0027s not super common for the same author to upload many CLs in the same minute, so I think that doing that was a premature optimization.",
+      "parentUuid": "7ee7b2b4_5a6bc139",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 15
+      },
+      "revId": "7b03de308d8d65792f3734cd0dd86f66e8ca20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "004759f1_a539bde3",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-29T20:29:15Z",
+      "side": 1,
+      "message": "Looking at this part again, I\u0027m not sure it belongs in the filter changes function, but I think maybe it makes sense to put this in a function that\u0027s just responsible for getting the tricium.Data_File from the gr.FileInfo, now changed in latest patchset.",
+      "range": {
+        "startLine": 379,
+        "startChar": 0,
+        "endLine": 401,
+        "endChar": 41
+      },
+      "revId": "7b03de308d8d65792f3734cd0dd86f66e8ca20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "035bd9a0_76387f13",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 3
@@ -63,6 +110,24 @@
       "revId": "7b03de308d8d65792f3734cd0dd86f66e8ca20bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87550472_ae3aabb9",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-01-29T20:29:15Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t realize this when reviewing this before.\n\nComing from Python, I think one would expect line 494 to make a copy, but that\u0027s not what happens here.\n\n(Just to confirm, I tried it at https://play.golang.org/):\n\n    func main() {\n      \ts :\u003d []string{\"one\", \"two\", \"three\"}\n    \tt :\u003d s[:0]\n    \tt \u003d append(t, \"something else\")\n    \tfmt.Println(s)\n    }\n\nprints\n\n    something else two three",
+      "parentUuid": "035bd9a0_76387f13",
+      "revId": "7b03de308d8d65792f3734cd0dd86f66e8ca20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
