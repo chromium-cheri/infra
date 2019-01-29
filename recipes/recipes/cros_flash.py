@@ -96,7 +96,7 @@ def RunSteps(api):
     # Move into the named cache, and fetch a full ChromiumOS checkout.
     cros_checkout_path = api.path['cache'].join('builder')
     with api.context(cwd=cros_checkout_path):
-      api.chromite.checkout(repo_sync_args=['-j4'], branch=CROS_BRANCH)
+      api.chromite.checkout(repo_sync_args=['-c', '-j2'], branch=CROS_BRANCH)
 
       # Pass in --nouse-image below so the chroot is simply encased in a dir.
       # It'll otherwise try creating and mounting an image file (which can be a
