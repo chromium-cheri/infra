@@ -610,6 +610,12 @@ def _setup_recipes(build, builder_cfg, params):
     emails = [c.get('author', {}).get('email') for c in changes]
     props['blamelist'] = filter(None, emails)
 
+  if (len(build.proto.input.gerrit_changes) == 1 and
+      build.proto.input.gerrit_changes[0].project):
+    # TODO(crbug.com/877161): remove repository property
+    cl = build.proto.input.gerrit_changes[0]
+    props['repository'] = 'https://%s/%s' % (cl.host, cl.project)
+
   extra_task_template_params = {
       'recipe': builder_cfg.recipe.name,
       'properties_json': api_common.properties_to_json(props),
