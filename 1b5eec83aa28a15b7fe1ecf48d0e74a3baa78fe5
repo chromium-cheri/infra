@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7a6fe493_20881aa4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-29T19:03:03Z",
+      "side": 1,
+      "message": "ah it\u0027s for testing non-valid priority.",
+      "parentUuid": "9bd8636d_b1fb2f34",
+      "revId": "1b5eec83aa28a15b7fe1ecf48d0e74a3baa78fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4ce8f22_59240572",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-01-28T18:30:38Z",
       "side": 1,
       "message": "consider using flagx.NewChoice flag type (though it is multiple-choice string). That gives you built-in validation.\n\nIt may be more user friendly to have user pick from a set of well named strings, rather than a list of integers).\n\nAlso, don\u0027t you need a %s in \"It should be an Integer value in \" ?",
+      "revId": "1b5eec83aa28a15b7fe1ecf48d0e74a3baa78fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc308226_aa6eaedd",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-29T19:03:03Z",
+      "side": 1,
+      "message": "Done. Change priority to use string.\n\nIt uses fmt.Sprint instead of fmt.Sprintf. The help info is like:\n\nSpecify the priority of the suite. A high value means this suite will be executed in a low priority. It should be a string in [{Super 49} {CQ 50} {PFQ 80} {Build 110} {Default 140} {PostBuild 170} {Daily 200} {CTS 215} {Weekly 230}]",
+      "parentUuid": "e4ce8f22_59240572",
       "revId": "1b5eec83aa28a15b7fe1ecf48d0e74a3baa78fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
