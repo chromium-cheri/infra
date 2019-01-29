@@ -51,7 +51,6 @@ class FlakeGroupByOccurrences(FlakeGroup):
     super(FlakeGroupByOccurrences, self).__init__(occurrences,
                                                   flake.luci_project)
     self.normalized_step_name = flake.normalized_step_name
-    self.test_suite_name = flake.GetTestSuiteName()
     self.flakes.append(flake)
     self.builds = self._GenerateBuildsList(occurrences)
 
@@ -89,7 +88,6 @@ class FlakeGroupByOccurrences(FlakeGroup):
     # For unittest purpose.
     return {
         'normalized_step_name': self.normalized_step_name,
-        'test_suite_name': self.test_suite_name,
         'flakes': self.flakes,
         'builds': self.builds,
         'num_occurrences': self.num_occurrences
@@ -301,6 +299,7 @@ def GetFlakesWithEnoughOccurrences():
     flake's flake_score_last_week in descending order.
   """
   utc_one_day_ago = time_util.GetUTCNow() - datetime.timedelta(days=1)
+
   occurrences = FlakeOccurrence.query(
       ndb.AND(FlakeOccurrence.flake_type == FlakeType.CQ_FALSE_REJECTION,
               FlakeOccurrence.time_happened > utc_one_day_ago)).fetch()
@@ -311,6 +310,7 @@ def GetFlakesWithEnoughOccurrences():
 
   flake_key_to_occurrences = defaultdict(list)
   for occurrence in occurrences:
+
     flake_key_to_occurrences[occurrence.key.parent()].append(occurrence)
 
   unique_flake_keys = flake_key_to_occurrences.keys()
@@ -401,9 +401,8 @@ def _AddFlakeToGroupWithIssue(flake_groups_to_update_issue, flake_issue, flake,
 
 
 def _AddFlakeToGroupWithoutIssue(flake_groups_to_add_issue, flake, occurrences):
-  basic_group_key = '{}@{}@{}'.format(flake.luci_project,
-                                      flake.normalized_step_name,
-                                      flake.GetTestSuiteName())
+  basic_group_key = '{}@{}'.format(flake.luci_project,
+                                   flake.normalized_step_name)
 
   grouped = False
   for flake_group in flake_groups_to_add_issue[basic_group_key]:
@@ -765,20 +764,17 @@ def _CreateIssueForFlakeGroup(flake_group):
   issue_generator = FlakeDetectionGroupIssueGenerator(
       flake_group.flakes,
       flake_group.num_occurrences,
-      normalized_step_name=flake_group.normalized_step_name,
-      test_suite_name=flake_group.test_suite_name)
+      normalized_step_name=flake_group.normalized_step_name)
   issue_id = monorail_util.CreateIssueWithIssueGenerator(
       issue_generator=issue_generator)
   if not issue_id:
-    logging.warning('Failed to create monorail bug for flake group: %s@%s.',
-                    flake_group.normalized_step_name,
-                    flake_group.test_suite_name)
+    logging.warning('Failed to create monorail bug for flake group: %s.',
+                    flake_group.normalized_step_name)
     return None
   logging.info(
-      '%s was created for flake_group: %s@%s.',
+      '%s was created for flake_group: %s.',
       FlakeIssue.GetLinkForIssue(issue_generator.GetMonorailProject(),
-                                 issue_id), flake_group.normalized_step_name,
-      flake_group.test_suite_name)
+                                 issue_id), flake_group.normalized_step_name)
   for flake in flake_group.flakes:
     _AssignIssueToFlake(issue_id, flake)
 
