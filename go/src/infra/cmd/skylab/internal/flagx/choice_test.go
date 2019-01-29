@@ -19,7 +19,7 @@ func TestChoice(t *testing.T) {
 		fs.Usage = func() {}
 		fs.SetOutput(ioutil.Discard)
 		var s string
-		fs.Var(NewChoice(&s, "Apple", "Orange"), "fruit", "")
+		fs.Var(NewChoice(&s, []string{"Apple", "Orange"}), "fruit", "")
 		Convey("When parsing with flag absent", func() {
 			err := fs.Parse([]string{})
 			Convey("The parsed string should be empty", func() {
