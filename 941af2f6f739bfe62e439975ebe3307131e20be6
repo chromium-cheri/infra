@@ -1,0 +1,228 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e277b86d_78613d71",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "break if found",
+      "range": {
+        "startLine": 331,
+        "startChar": 6,
+        "endLine": 331,
+        "endChar": 30
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8368182b_bdf67efd",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 728,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "Maybe better to separate the code below into two functions: one for per-CL and one for full-repo.",
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907d3012_127e9bfd",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "Maybe mention explicitly that is it Optional ?",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 7
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed31c943_4aac2c36",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "nit: This is true for C++, but for java it can be different.",
+      "range": {
+        "startLine": 64,
+        "startChar": 8,
+        "endLine": 64,
+        "endChar": 39
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "de07fd9e_57beb614",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "if",
+      "range": {
+        "startLine": 71,
+        "startChar": 20,
+        "endLine": 71,
+        "endChar": 22
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7237892_db3508fe",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "maybe mention that the file can be from a dependency checkout, and it is not necessarily a source file checked into the root repo.\n\nOtherwise, a reader might thinks that it is a file in the repo of the given gitiles commit.",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 22
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bea5328_b024aee6",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "assert that path starts with \"//\"?",
+      "range": {
+        "startLine": 165,
+        "startChar": 55,
+        "endLine": 165,
+        "endChar": 59
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2303073_148492da",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "or \u003c\u003c",
+      "range": {
+        "startLine": 186,
+        "startChar": 49,
+        "endLine": 186,
+        "endChar": 60
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c1b557_a2e2e7d0",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "//\n\nor // for the root directory",
+      "range": {
+        "startLine": 186,
+        "startChar": 9,
+        "endLine": 186,
+        "endChar": 10
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "807d4b57_8edd800a",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-29T18:13:28Z",
+      "side": 1,
+      "message": "I would suggest adding the data_type as part of the key to avoid potential conflict of path when more types of aggregation are added.",
+      "range": {
+        "startLine": 193,
+        "startChar": 6,
+        "endLine": 193,
+        "endChar": 16
+      },
+      "revId": "941af2f6f739bfe62e439975ebe3307131e20be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
