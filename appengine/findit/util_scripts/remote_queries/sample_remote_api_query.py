@@ -16,9 +16,15 @@ from local_libs import remote_api  # pylint: disable=W
 # Set up the Remote API to use services on the live App Engine.
 remote_api.EnableFinditRemoteApi()
 
-from model.wf_step import WfStep
+from handlers.code_coverage import ProcessCodeCoverageData
+x = ProcessCodeCoverageData()
+x.processCodeCoverageData(8923109321614469616)
 
-step = WfStep.Get('chromium.memory', 'Linux ASan Tests (sandboxed)', 11413,
-                  'browser_tests')
-with open('/tmp/step.log', 'w') as f:
-  f.write(step.log_data)
+
+from google.appengine.ext import ndb
+#from model.code_coverage import CoverageData
+"""
+data = ndb.Key(CoverageData, '0005b531900accfa7581c3739ec80e0c7c2dd2ea').get()
+
+print data.data
+"""
