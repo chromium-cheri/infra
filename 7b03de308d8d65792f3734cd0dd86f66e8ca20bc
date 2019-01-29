@@ -22,6 +22,47 @@
       "revId": "7b03de308d8d65792f3734cd0dd86f66e8ca20bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee7b2b4_5a6bc139",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-01-29T01:54:33Z",
+      "side": 1,
+      "message": "I\u0027d be more confortable to have a pipeline where the decision to process a change is inside a single function, and then you iterate on the changes.\n\nTo clarify what I mean, line 499-510 could be a function, and then you\u0027d do:\n\nvar toProcess []gr.ChangeInfo\nfor _, c :\u003d range changes {\n  if !hasSkipCommand(c) \u0026\u0026 isAuthorAllowed(c) {\n    toProcess \u003d append(toProcess, c)\n  }\n}\n\nwhere isAuthorAllowed would be the content of lines 460 to 483.",
+      "parentUuid": "965ad88d_77ce3650",
+      "range": {
+        "startLine": 359,
+        "startChar": 0,
+        "endLine": 361,
+        "endChar": 15
+      },
+      "revId": "7b03de308d8d65792f3734cd0dd86f66e8ca20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "035bd9a0_76387f13",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 513,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-01-29T01:54:33Z",
+      "side": 1,
+      "message": "Site note: this is overwriting changes (since filtered is aliasing changes at line 494) as you are iterate on it (line 496). This works, but is somewhat unusual. Especially that changes (the argument) is returned, but is also mutated.",
+      "revId": "7b03de308d8d65792f3734cd0dd86f66e8ca20bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
