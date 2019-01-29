@@ -18,7 +18,7 @@ type Choice struct {
 }
 
 // NewChoice creates a Choice value
-func NewChoice(output *string, choices ...string) Choice {
+func NewChoice(output *string, choices []string) Choice {
 	return Choice{choices: choices, output: output}
 }
 
