@@ -54,6 +54,10 @@ class MrEditMetadata extends MetadataMixin(Polymer.Element) {
         type: Array,
         value: () => [],
       },
+      derivedLabels: {
+        type: Array,
+        value: [],
+      },
       phaseName: String,
       projectConfig: {
         type: String,
@@ -96,6 +100,14 @@ class MrEditMetadata extends MetadataMixin(Polymer.Element) {
       _nicheFieldCount: {
         type: Boolean,
         computed: '_computeNicheFieldCount(fieldDefs)',
+      },
+      _ccNames: {
+        type: Array,
+        computed: '_computeCCNames(cc)',
+      },
+      _derivedCCs: {
+        type: Array,
+        computed: '_computeDerivedCCs(cc)',
       },
     };
   }
@@ -325,9 +337,14 @@ class MrEditMetadata extends MetadataMixin(Polymer.Element) {
     return `${name}Input`;
   }
 
-  _mapUserRefsToNames(users) {
+  _computeCCNames(users) {
     if (!users) return [];
-    return users.map((u) => (u.displayName));
+    return users.filter((u) => !u.isDerived).map((u) => (u.displayName));
+  }
+
+  _computeDerivedCCs(users) {
+    if (!users) return [];
+    return users.filter((u) => u.isDerived).map((u) => (u.displayName));
   }
 
   _mapComponentRefsToNames(components) {
