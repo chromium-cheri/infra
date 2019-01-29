@@ -120,28 +120,28 @@ func (c *createSuiteRun) validateArgs() error {
 	return nil
 }
 
-func newTaskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPair) *swarming.SwarmingRpcsTaskSlice {
+func newTaskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPair, timeoutMins int) *swarming.SwarmingRpcsTaskSlice {
 	return &swarming.SwarmingRpcsTaskSlice{
 		ExpirationSecs:  300,
 		WaitForCapacity: false,
 		Properties: &swarming.SwarmingRpcsTaskProperties{
 			Command:              command,
 			Dimensions:           dimensions,
-			ExecutionTimeoutSecs: 60 * 60,
+			ExecutionTimeoutSecs: int64(timeoutMins * 60),
 		},
 	}
 }
 
-func getSuiteSlices(board string, model string, pool string, image string, suiteName string, priority int, dimensions []string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
+func getSuiteSlices(board string, model string, pool string, image string, suiteName string, priority int, timeoutMins int, dimensions []string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
 	dims, err := toPairs(dimensions)
 	if err != nil {
 		return nil, errors.Annotate(err, "create slices").Err()
 	}
-	cmd := getRunSuiteCmd(board, model, pool, image, suiteName, priority)
-	return []*swarming.SwarmingRpcsTaskSlice{newTaskSlice(cmd, dims)}, nil
+	cmd := getRunSuiteCmd(board, model, pool, image, suiteName, priority, timeoutMins)
+	return []*swarming.SwarmingRpcsTaskSlice{newTaskSlice(cmd, dims, timeoutMins)}, nil
 }
 
-func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string, priority int) []string {
+func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string, priority int, timeoutMins int) []string {
 	cmd := []string{
 		"/usr/local/autotest/bin/run_suite_skylab",
 		"--build", image,
@@ -149,6 +149,7 @@ func getRunSuiteCmd(board string, model string, pool string, image string, suite
 		"--pool", pool,
 		"--suite_name", suiteName,
 		"--priority", strconv.Itoa(priority),
+		"--timeout_mins", strconv.Itoa(timeoutMins),
 		// By default the script creates the suite and return immediately, to avoid task timeout.
 		"--create_and_return"}
 	if model != "" {
