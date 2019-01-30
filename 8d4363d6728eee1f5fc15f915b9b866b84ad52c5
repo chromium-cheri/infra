@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b0277ed2_c2a6fce6",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-30T18:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f09b0539_52717376",
+      "range": {
+        "startLine": 1991,
+        "startChar": 4,
+        "endLine": 1991,
+        "endChar": 15
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29ecc67c_44cf0fe2",
         "filename": "appengine/monorail/businesslogic/work_env.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-01-30T02:11:08Z",
       "side": 1,
       "message": "Why not do this in user_svc?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 35,
+        "endLine": 1459,
+        "endChar": 47
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38ad1860_6408e810",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-30T18:19:18Z",
+      "side": 1,
+      "message": "I\u0027d like to have the services layer only be responsible for the mechanics of storage and communicating with other backend services, while business logic like this should be in the businesslogic directory or *_bizobj.py files.",
+      "parentUuid": "29ecc67c_44cf0fe2",
       "range": {
         "startLine": 1459,
         "startChar": 35,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "15225bef_29926112",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-30T18:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b7ef763_45346a6c",
+      "range": {
+        "startLine": 201,
+        "startChar": 18,
+        "endLine": 201,
+        "endChar": 20
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3bd32cc_2d609ca7",
         "filename": "appengine/monorail/schema/project.sql",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "a2e4a5ca_df76df8a",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-30T18:19:18Z",
+      "side": 1,
+      "message": "I added the same -- Pref marker to this one.\n\nI had been hoping to phase out this feature, but I just checked the DB and found that about 6% of users who have visited within the past year use the up_to_list setting.  It still might be a good idea to phase it out, but we should probably check with some of those users first.",
+      "parentUuid": "f3bd32cc_2d609ca7",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a7c11adc_78e2d81b",
         "filename": "appengine/monorail/schema/project.sql",
         "patchSetId": 5
@@ -105,6 +201,30 @@
       "writtenOn": "2019-01-30T02:11:08Z",
       "side": 1,
       "message": "Will this still be true if we move some of the settings in the User table here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 49
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9947e367_2ea27164",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-30T18:19:18Z",
+      "side": 1,
+      "message": "Yes.  I added comments to clarify.   For any preference that the user has not explicitly set to something, there will be no row, and the client should go with the default that is coded in that client.",
+      "parentUuid": "a7c11adc_78e2d81b",
       "range": {
         "startLine": 38,
         "startChar": 27,
