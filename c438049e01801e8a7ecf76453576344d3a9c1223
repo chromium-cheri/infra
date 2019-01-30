@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bacd823_b5d72731",
+        "filename": "appengine/findit/services/monorail_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-30T08:53:00Z",
+      "side": 1,
+      "message": "Is",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 6
+      },
+      "revId": "c438049e01801e8a7ecf76453576344d3a9c1223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3698ec95_bab0ed57",
+        "filename": "appengine/findit/services/monorail_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-30T08:53:00Z",
+      "side": 1,
+      "message": "Better to pass in a boolean flag to indicate that we want to reopen the bug instead of reopening it silently.",
+      "range": {
+        "startLine": 204,
+        "startChar": 4,
+        "endLine": 204,
+        "endChar": 33
+      },
+      "revId": "c438049e01801e8a7ecf76453576344d3a9c1223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e579cf89_37a6ee69",
+        "filename": "appengine/findit/services/monorail_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-30T08:53:00Z",
+      "side": 1,
+      "message": "What if the closed bug already has an owner?",
+      "revId": "c438049e01801e8a7ecf76453576344d3a9c1223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
