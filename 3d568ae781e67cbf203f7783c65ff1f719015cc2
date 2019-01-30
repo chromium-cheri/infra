@@ -22,6 +22,30 @@
       "revId": "3d568ae781e67cbf203f7783c65ff1f719015cc2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c294be1_8302bd52",
+        "filename": "appengine/findit/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-30T17:16:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2755a34c_daa503c0",
+      "range": {
+        "startLine": 34,
+        "startChar": 29,
+        "endLine": 34,
+        "endChar": 48
+      },
+      "revId": "3d568ae781e67cbf203f7783c65ff1f719015cc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
