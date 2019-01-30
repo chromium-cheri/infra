@@ -1176,9 +1176,6 @@ def _sync_build_in_memory(
       build.proto.infra.swarming.bot_dimensions.add(key=d['key'], value=v)
   build.proto.infra.swarming.bot_dimensions.sort(key=lambda d: (d.key, d.value))
 
-  # error message to include in result_details. Used only if build is complete.
-  errmsg = ''
-
   terminal_states = {
       'EXPIRED',
       'TIMED_OUT',
@@ -1191,12 +1188,13 @@ def _sync_build_in_memory(
   state = (task_result or {}).get('state')
   if build_run_result_error:
     build.proto.status = common_pb2.INFRA_FAILURE
-    errmsg = '%s returned by the swarming task is bad: %s.' % (
-        _BUILD_RUN_RESULT_FILENAME, build_run_result_error
+    build.proto.output.summary_markdown = (
+        '%s returned by the swarming task is bad: %s.' %
+        (_BUILD_RUN_RESULT_FILENAME, build_run_result_error)
     )
   elif state is None:
     build.proto.status = common_pb2.INFRA_FAILURE
-    errmsg = (
+    build.proto.output.summary_markdown = (
         'Swarming task %s on %s unexpectedly disappeared' %
         (build.swarming_task_id, build.swarming_hostname)
     )
@@ -1259,8 +1257,10 @@ def _sync_build_in_memory(
       build.result_details['ui'] = {
           'info': '\n'.join(ann.get('text', [])),
       }
-    if errmsg:
-      build.result_details['error'] = {'message': errmsg}
+    if build.proto.status != common_pb2.SUCCESS:
+      build.result_details['error'] = {
+          'message': build.proto.output.summary_markdown
+      }
   return True
 
 
