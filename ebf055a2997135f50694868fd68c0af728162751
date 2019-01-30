@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c575452b_45e6b8e1",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-30T23:32:47Z",
+      "side": 1,
+      "message": "better?\n\n const (\n   priorityFoo batchPriority \u003d iota\n   priorityBar\n   nPriorities int \u003d iota\n )\n\nhttps://play.golang.org/p/AMpQaPg6zKS",
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be2fcec9_47e3d03f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-30T23:32:47Z",
+      "side": 1,
+      "message": "nit: since this isn\u0027t exported, I\u0027m okay with batchedOp for a shorter name (I think operation -\u003e op is a common enough abbreviation)",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14f6aac_15af3961",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-30T23:32:47Z",
+      "side": 1,
+      "message": "I think the type already provides this info",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 51
+      },
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e13dc1_faeed9df",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-30T23:32:47Z",
+      "side": 1,
+      "message": "Can this be merged with done and making done a chan error?",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 13
+      },
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1556a17e_9521e8ce",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-30T23:32:47Z",
+      "side": 1,
+      "message": "comment: I noticed that the way Operations are implemented is a bit of a monstrosity.  I hope we can improve on that.",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
