@@ -16,6 +16,24 @@
       "revId": "cdd1a94381f869f9f210749774e64029e815edd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4652f337_2d4de861",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-30T13:56:30Z",
+      "side": 1,
+      "message": "For both. \n\nIt\u0027s possible that suite_job is timedout but child job is still running. I think it\u0027s by design so that if you trigger a suite job with given suite_id later, the suite will be resumed and carry over its previous child tests to avoid a long-run suite task (it\u0027s hard to set a timeout in advance for suite as this suite may retry some long-run tests for times). \n\nIn cbuildbot, for synchronized (need to wait for results) suite, the next round builder will kill the suites scheduled by last round. For async suite, the suite is created and returned immediately (means no one needs to kill it), then TPM/test teams rely on dashboard to see whether all results are there.",
+      "parentUuid": "f129ae35_18d87f2c",
+      "revId": "cdd1a94381f869f9f210749774e64029e815edd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
