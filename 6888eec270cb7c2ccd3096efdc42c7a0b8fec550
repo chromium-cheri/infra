@@ -22,6 +22,30 @@
       "revId": "6888eec270cb7c2ccd3096efdc42c7a0b8fec550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd5a050a_f660f997",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-30T23:31:49Z",
+      "side": 1,
+      "message": "There\u0027s some shared code at the moment, but there\u0027s not really a standard place for utils. Let\u0027s hold off on that until after the Polymer 3.0 migration since I think sharing code will be a lot easier with ES modules.",
+      "parentUuid": "884c22ea_3e1f4d33",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 24
+      },
+      "revId": "6888eec270cb7c2ccd3096efdc42c7a0b8fec550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
