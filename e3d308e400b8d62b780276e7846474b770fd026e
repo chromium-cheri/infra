@@ -70,6 +70,24 @@
       "revId": "e3d308e400b8d62b780276e7846474b770fd026e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "349aeaf8_95a864b4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-01-30T14:06:15Z",
+      "side": 1,
+      "message": "\"In clients can just wait for the swarming task to complete\", wait for the \"create-suite\" task to complete? \n\nFor cbuildbot we can not do it now as the builder has a saliency check every several minutes and the waiting is cut down by this saliency check.",
+      "parentUuid": "eb9ae2b9_93c732ab",
+      "revId": "e3d308e400b8d62b780276e7846474b770fd026e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
