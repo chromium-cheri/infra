@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "884c22ea_3e1f4d33",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-30T23:28:04Z",
+      "side": 1,
+      "message": "Is there a misc or utils module we could put this in?",
+      "range": {
+        "startLine": 195,
+        "startChar": 2,
+        "endLine": 195,
+        "endChar": 24
+      },
+      "revId": "6888eec270cb7c2ccd3096efdc42c7a0b8fec550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
