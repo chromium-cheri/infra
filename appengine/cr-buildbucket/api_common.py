@@ -11,6 +11,7 @@ from protorpc import messages
 
 from components import utils
 
+from proto import common_pb2
 import bbutil
 import config
 import logging
@@ -168,6 +169,12 @@ def build_to_message(build, build_output_properties, include_lease_key=False):
     result_details['properties'] = _properties_to_dict(
         build_output_properties.properties
     )
+
+  if (build.proto.status != common_pb2.SUCCESS and
+      build.proto.output.summary_markdown):
+    result_details['error'] = {
+        'message': build.proto.output.summary_markdown,
+    }
 
   if build.proto.infra.swarming.bot_dimensions:
     by_key = {}
