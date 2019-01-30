@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "33b12607_3728d34b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-30T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1feabc0b_06dd853a",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "60264b93_8a938890",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
         "patchSetId": 3
@@ -39,6 +63,24 @@
       "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad367274_6125417d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-30T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60264b93_8a938890",
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "59780def_33c82f72",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-30T00:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2a483e8_abbdfd16",
+      "range": {
+        "startLine": 43,
+        "startChar": 14,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f9c450e_d918cfa1",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
         "patchSetId": 3
@@ -85,6 +151,30 @@
       "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8985bbf0_163ff0a5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-30T00:09:39Z",
+      "side": 1,
+      "message": "treating it like an error instead of panic adds a lot of boilerplate code to every place that toLabels is called, to unwrap the error (making it impossible to inline it inside of struct instantiation).\n\nin practice, when faced with an error like this the app that was deseralizing this proto into a state would probably end up panicing anyway.",
+      "parentUuid": "0f9c450e_d918cfa1",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 62
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "660db0c8_5ce41066",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-30T00:09:39Z",
+      "side": 1,
+      "message": "added TODO to move to internal package.",
+      "parentUuid": "26cfd3c2_4b532854",
+      "range": {
+        "startLine": 111,
+        "startChar": 5,
+        "endLine": 111,
+        "endChar": 15
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ce7a3d98_64931722",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
         "patchSetId": 3
@@ -131,6 +245,30 @@
       "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f595de_c7960f11",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-30T00:09:39Z",
+      "side": 1,
+      "message": "MapBuilder is not intended to be used from going from ID -\u003e string, only from string-\u003eID (while generating an index map).\n\nI\u0027ll update the docstring.",
+      "parentUuid": "ce7a3d98_64931722",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 1
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "1f6c18dc_dfb3a459",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-30T00:09:39Z",
+      "side": 1,
+      "message": "disagree, this is a direct extension of For, and is the principle method of mapBuilder that is actually being called.",
+      "parentUuid": "bc77ce29_857dc320",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 1
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9b46d5d_a3305064",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
         "patchSetId": 3
@@ -177,6 +339,30 @@
       "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8850882b_db640e24",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-30T00:09:39Z",
+      "side": 1,
+      "message": "I don\u0027t care if the map is stable; this proto is not intended to be human readable or ever serlialized in a form other than binary proto.",
+      "parentUuid": "f9b46d5d_a3305064",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 22
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
