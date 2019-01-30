@@ -192,11 +192,9 @@ class Build(ndb.Model):
   # search results unless explicitly requested.
   experimental = ndb.BooleanProperty()
 
-  swarming_task_id = ndb.StringProperty()
-
   @property
   def is_luci(self):  # pragma: no cover
-    return bool(self.swarming_hostname)
+    return self.proto.infra.HasField('swarming')
 
   @property
   def is_ended(self):  # pragma: no cover
@@ -266,8 +264,6 @@ class Build(ndb.Model):
   canary = ndb.BooleanProperty()
 
   complete_time = ndb.DateTimeProperty()
-
-  swarming_hostname = ndb.StringProperty()
 
   def _pre_put_hook(self):
     """Checks Build invariants before putting."""
