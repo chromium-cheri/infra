@@ -1307,7 +1307,7 @@ class SwarmingTest(BaseTest):
             'projects/testbed-test/topics/swarming',
         'pubsub_userdata':
             json.dumps({
-                'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
+                'created_ts': 1448841600000000,
                 'swarming_hostname': 'swarming.example.com',
                 'build_id': 1L,
             },
