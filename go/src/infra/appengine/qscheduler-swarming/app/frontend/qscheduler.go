@@ -47,7 +47,7 @@ type QSchedulerServerImpl struct{}
 //
 // The returned function is suitable to be used with
 // datastore.RunInTransaction.
-func singleOperationRunner(op operations.Operation, schedulerID string) func(context.Context) error {
+func singleOperationRunner(op operations.StateMutator, schedulerID string) func(context.Context) error {
 	return func(ctx context.Context) error {
 		sp, err := entities.Load(ctx, schedulerID)
 		if err != nil {
@@ -72,7 +72,7 @@ func (s *QSchedulerServerImpl) AssignTasks(ctx context.Context, r *swarming.Assi
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	op, result := operations.AssignTasks(r)
+	op, result := operations.AssignTasksMutator(r)
 
 	if err := datastore.RunInTransaction(ctx, singleOperationRunner(op, r.SchedulerId), nil); err != nil {
 		return nil, err
@@ -106,7 +106,7 @@ func (s *QSchedulerServerImpl) NotifyTasks(ctx context.Context, r *swarming.Noti
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	op, result := operations.NotifyTasks(r)
+	op, result := operations.NotifyTasksMutator(r)
 
 	if err := datastore.RunInTransaction(ctx, singleOperationRunner(op, r.SchedulerId), nil); err != nil {
 		return nil, err

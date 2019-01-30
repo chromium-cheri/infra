@@ -40,10 +40,10 @@ import (
 // account the task should be charged to.
 const AccountIDTagKey = "qs_account"
 
-// Operation is the type for functions that examine and mutate a state.
-type Operation func(ctx context.Context, state *entities.QSchedulerState) error
+// StateMutator is the type for functions that examine and mutate a state.
+type StateMutator func(ctx context.Context, state *entities.QSchedulerState) error
 
-// AssignResult holds an eventual result or error from an AssignTasks operation.
+// AssignResult holds an eventual result or error from an AssignTasks mutator.
 type AssignResult struct {
 	Response *swarming.AssignTasksResponse
 	Error    error
@@ -55,11 +55,11 @@ func (a *AssignResult) SetError(err error) {
 	a.Error = err
 }
 
-// AssignTasks returns an operation that will perform the given Assign request.
+// AssignTasksMutator returns an operation that will perform the given Assign request.
 //
 // The result object will have the operation response stored in it after
 // the operation has run.
-func AssignTasks(r *swarming.AssignTasksRequest) (Operation, *AssignResult) {
+func AssignTasksMutator(r *swarming.AssignTasksRequest) (StateMutator, *AssignResult) {
 	var response AssignResult
 	return func(ctx context.Context, state *entities.QSchedulerState) (err error) {
 		defer func() {
@@ -100,7 +100,7 @@ func AssignTasks(r *swarming.AssignTasksRequest) (Operation, *AssignResult) {
 	}, &response
 }
 
-// NotifyResult holds an eventual result or error from a NotifyTasks operation.
+// NotifyResult holds an eventual result or error from a NotifyTasks mutator.
 type NotifyResult struct {
 	Response *swarming.NotifyTasksResponse
 	Error    error
@@ -112,9 +112,9 @@ func (a *NotifyResult) SetError(err error) {
 	a.Error = err
 }
 
-// NotifyTasks returns an operation that will perform the given Notify request,
+// NotifyTasksMutator returns an operation that will perform the given Notify request,
 // and result object that will get the results after the operation is run.
-func NotifyTasks(r *swarming.NotifyTasksRequest) (Operation, *NotifyResult) {
+func NotifyTasksMutator(r *swarming.NotifyTasksRequest) (StateMutator, *NotifyResult) {
 	var response NotifyResult
 	return func(ctx context.Context, sp *entities.QSchedulerState) (err error) {
 		defer func() {
