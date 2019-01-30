@@ -20,6 +20,7 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
       issue: {
         type: Object,
         statePath: 'issue',
+        observer: '_issueChanged',
       },
       issueId: {
         type: Number,
@@ -143,6 +144,12 @@ class MrApprovalPage extends ReduxMixin(Polymer.Element) {
       });
     });
   }
+
+  _issueChanged() {
+    document.title = `Approval Issue ${this.issueId} - ${this.issue.summary} - `
+      + `${this.projectName} - Monorail`;
+  }
+
 }
 
 customElements.define(MrApprovalPage.is, MrApprovalPage);

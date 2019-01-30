@@ -40,7 +40,7 @@ class MrApp extends ReduxMixin(Polymer.Element) {
     page('*', (ctx, next) => {
       // Run query string parsing on all routes.
       // Based on: https://visionmedia.github.io/page.js/#plugins
-      ctx.query = Qs.parse(location.search.slice(1));
+      ctx.query = Qs.parse(ctx.querystring);
 
       next();
     });
@@ -68,10 +68,11 @@ class MrApp extends ReduxMixin(Polymer.Element) {
   }
 
   _loadApprovalPage(ctx, next) {
+    const issueId = Number.parseInt(ctx.query.id);
     this.dispatch({
       type: actionType.UPDATE_ISSUE_REF,
-      issueId: Number.parseInt(ctx.query.id),
       projectName: ctx.params.project,
+      issueId,
     });
 
     this.projectName = ctx.params.project;
