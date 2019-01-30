@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f09b0539_52717376",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1991,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-30T02:11:08Z",
+      "side": 1,
+      "message": "Why not use self.admin_user here and above?",
+      "range": {
+        "startLine": 1991,
+        "startChar": 4,
+        "endLine": 1991,
+        "endChar": 15
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29ecc67c_44cf0fe2",
+        "filename": "appengine/monorail/businesslogic/work_env.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1459,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-30T02:11:08Z",
+      "side": 1,
+      "message": "Why not do this in user_svc?",
+      "range": {
+        "startLine": 1459,
+        "startChar": 35,
+        "endLine": 1459,
+        "endChar": 47
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7ef763_45346a6c",
+        "filename": "appengine/monorail/framework/framework_bizobj.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-30T02:11:08Z",
+      "side": 1,
+      "message": "Please turn it into a constant framework_constants.MAX_PREF_VALUE_LENGTH or enforce it in a case by case basis using regular expressions.",
+      "range": {
+        "startLine": 201,
+        "startChar": 18,
+        "endLine": 201,
+        "endChar": 20
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3bd32cc_2d609ca7",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-30T02:11:08Z",
+      "side": 1,
+      "message": "Why not this one too?\nMaybe also add a comment explaining what things go in this table, and what things go in UserPrefs?",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 25,
+        "endChar": 20
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c11adc_78e2d81b",
+        "filename": "appengine/monorail/schema/project.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-01-30T02:11:08Z",
+      "side": 1,
+      "message": "Will this still be true if we move some of the settings in the User table here?",
+      "range": {
+        "startLine": 38,
+        "startChar": 27,
+        "endLine": 38,
+        "endChar": 49
+      },
+      "revId": "8d4363d6728eee1f5fc15f915b9b866b84ad52c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
