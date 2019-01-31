@@ -145,3 +145,30 @@ func (s *Store) Load(ctx context.Context) (*QScheduler, error) {
 		Config:      c,
 	}, nil
 }
+
+// RunOperationInTransaction runs the given operation in a transaction on this store.
+func (s *Store) RunOperationInTransaction(ctx context.Context, op Operation) error {
+	return datastore.RunInTransaction(ctx, operationRunner(op, s), nil)
+}
+
+// operationRunner returns a read-modify-write function for an operation.
+//
+// The returned function is suitable to be used with datastore.RunInTransaction.
+func operationRunner(op Operation, store *Store) func(context.Context) error {
+	return func(ctx context.Context) error {
+		sp, err := store.Load(ctx)
+		if err != nil {
+			return err
+		}
+
+		if err = op(ctx, sp); err != nil {
+			return err
+		}
+
+		if err := store.Save(ctx, sp); err != nil {
+			return err
+		}
+
+		return nil
+	}
+}
