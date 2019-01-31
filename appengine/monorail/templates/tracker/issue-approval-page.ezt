@@ -1,7 +1,8 @@
 [define title]Approval Issue [local_id][end]
 [include "../framework/polymer-header.ezt"]
 
-[if-any dev_mode]
+
+[if-any local_mode]
 <link rel="import" href="/elements/mr-app/mr-app.html?version=[app_version]" nonce="[nonce]">
 [else]
 <link rel="import" href="/elements/mr-app/mr-app.vulcanized.html?version=[app_version]" nonce="[nonce]">
