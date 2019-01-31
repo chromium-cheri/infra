@@ -32,7 +32,7 @@ class MrBugLink extends Polymer.Element {
   }
 
   _computeIssueUrl(issue) {
-    const issueType = issue.approvalValues ? 'approval' : 'detail';
+    const issueType = issue.approvalValues ? 'approval' : 'approval';
     return `/p/${issue.projectName}/issues/${issueType}?id=${issue.localId}`;
   }
 }
