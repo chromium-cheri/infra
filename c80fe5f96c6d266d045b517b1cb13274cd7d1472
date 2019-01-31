@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4506cf59_b73e09d3",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-01-31T01:03:24Z",
+      "side": 0,
+      "message": "I assume this was for DB gen1 where a db_region did not have to be specified. But prod, staging, and dev are all on gen2 now where db_region must to specified.",
+      "range": {
+        "startLine": 309,
+        "startChar": 2,
+        "endLine": 309,
+        "endChar": 13
+      },
+      "revId": "c80fe5f96c6d266d045b517b1cb13274cd7d1472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
