@@ -154,8 +154,10 @@
         // The user is not signed in.
         return undefined;
       }
-      if (response.expires_at < new Date()) {
-        // The token has expired, so reload it.
+      const expiresAt = (
+        response.expires_at - window.getAuthorizationHeaders.RELOAD_EARLY_MS);
+      if (expiresAt < new Date()) {
+        // The token has expired or is about to expire, so reload it.
         return user.reloadAuthResponse();
       }
       return response;
@@ -164,4 +166,6 @@
       return {Authorization: response.token_type + ' ' + response.access_token};
     });
   };
+
+  window.getAuthorizationHeaders.RELOAD_EARLY_MS = 60e3;
 })();

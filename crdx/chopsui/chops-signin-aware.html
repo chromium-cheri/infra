@@ -46,12 +46,39 @@ class ChopsSigninAware extends Polymer.Element {
     window.removeEventListener('user-update', this.onUserUpdate_);
   }
 
+  scheduleUpdate_() {
+    const self = this;
+    // Automatically reload a random number of ms before the token actually
+    // expires, but after getAuthorizationHeaders() is willing to refresh it.
+    // Reloading the token takes about half a second, so if there are fewer than
+    // 30 chops-signin-aware elements on a page, then one of them will probably
+    // "win" and reload the token first, and the others will receive that
+    // reloaded token. There's a small chance (that grows with the number of
+    // chops-signin-aware elements on the page) that multiple simultaneous
+    // issueToken requests will be issued. That's ok, it just wastes a small
+    // amount of CPU, memory, and bandwidth.
+    window.getAuthInstanceAsync().then(function(auth) {
+      if (!auth) return undefined;
+      const user = auth.currentUser.get();
+      const response = user.getAuthResponse();
+      if (response.expires_at === undefined) {
+        // The user is not signed in.
+        return;
+      }
+      const expiresAt = (response.expires_at - (
+          Math.random() * window.getAuthorizationHeaders.RELOAD_EARLY_MS));
+      const delayMs = expiresAt - (new Date() - 0);
+      setTimeout(self.updateProperties_.bind(self), delayMs);
+    });
+  }
+
   updateProperties_() {
     const self = this;
     return window.getAuthorizationHeaders().then(function(headers) {
       self._setAuthHeaders(headers);
       self._setProfile(window.getUserProfileSync());
       self._setSignedIn(!!self.profile);
+      self.scheduleUpdate_();
     });
   }
 
