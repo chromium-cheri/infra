@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "4ad0dbd9_07febf60",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-31T23:08:12Z",
+      "side": 1,
+      "message": "We can give it a try. I just wanted we are evaluating the trade-off here.\n\nMight not be a bad idea to add a brief summary in the CL description for this design choice.",
+      "parentUuid": "d6d3b9bb_b63f31d0",
+      "range": {
+        "startLine": 703,
+        "startChar": 4,
+        "endLine": 704,
+        "endChar": 54
+      },
+      "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1bdd0a4_8e445d67",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 1
