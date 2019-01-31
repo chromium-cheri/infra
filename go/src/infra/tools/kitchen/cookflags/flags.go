@@ -12,8 +12,10 @@ import (
 )
 
 const (
-	defaultCheckoutDir = "kitchen-checkout"
-	defaultWorkDir     = "kitchen-workdir"
+	// Keep these as short as we can to give as much headroom to the task's path
+	// lengths on windows.
+	defaultCheckoutDir = "kc"
+	defaultWorkDir     = "k"
 )
 
 // CookFlags are all of the flags necessary for the kitchen 'cook' command.
@@ -83,7 +85,7 @@ func (c *CookFlags) Register(fs *flag.FlagSet) {
 		&c.WorkDir,
 		"workdir",
 		defaultWorkDir,
-		`The working directory for recipe execution. It must not exist or be empty. Defaults to "./kitchen-workdir."`)
+		`The working directory for recipe execution. It must not exist or be empty. Defaults to "./k."`)
 
 	if c.Properties == nil {
 		c.Properties = PropertyFlag{}
