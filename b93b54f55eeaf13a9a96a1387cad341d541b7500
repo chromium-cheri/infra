@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b18f1404_f121ef9d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swarming/harness/dutinfo/dutinfo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-01-31T18:01:15Z",
+      "side": 1,
+      "message": "unclear from docstring and name why a function for Loading info about a DUT also accepts an update function.",
+      "revId": "b93b54f55eeaf13a9a96a1387cad341d541b7500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
