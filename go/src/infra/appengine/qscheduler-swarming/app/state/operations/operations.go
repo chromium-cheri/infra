@@ -40,9 +40,6 @@ import (
 // account the task should be charged to.
 const AccountIDTagKey = "qs_account"
 
-// Operation is the type for functions that examine and mutate a state.
-type Operation func(ctx context.Context, state *state.QScheduler) error
-
 // AssignResult holds an eventual result or error from an AssignTasks operation.
 type AssignResult struct {
 	Response *swarming.AssignTasksResponse
@@ -59,7 +56,7 @@ func (a *AssignResult) SetError(err error) {
 //
 // The result object will have the operation response stored in it after
 // the operation has run.
-func AssignTasks(r *swarming.AssignTasksRequest) (Operation, *AssignResult) {
+func AssignTasks(r *swarming.AssignTasksRequest) (func(context.Context, *state.QScheduler) error, *AssignResult) {
 	var response AssignResult
 	return func(ctx context.Context, state *state.QScheduler) (err error) {
 		defer func() {
@@ -114,7 +111,7 @@ func (a *NotifyResult) SetError(err error) {
 
 // NotifyTasks returns an operation that will perform the given Notify request,
 // and result object that will get the results after the operation is run.
-func NotifyTasks(r *swarming.NotifyTasksRequest) (Operation, *NotifyResult) {
+func NotifyTasks(r *swarming.NotifyTasksRequest) (func(context.Context, *state.QScheduler) error, *NotifyResult) {
 	var response NotifyResult
 	return func(ctx context.Context, sp *state.QScheduler) (err error) {
 		defer func() {
