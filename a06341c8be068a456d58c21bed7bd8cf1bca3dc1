@@ -16,6 +16,24 @@
       "revId": "a06341c8be068a456d58c21bed7bd8cf1bca3dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f47a044_70bfa715",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-01-31T08:55:11Z",
+      "side": 1,
+      "message": "I don\u0027t have preference if both have target information. If you want to take 1, I will change the code.",
+      "parentUuid": "80c683e8_06249b3c",
+      "revId": "a06341c8be068a456d58c21bed7bd8cf1bca3dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
