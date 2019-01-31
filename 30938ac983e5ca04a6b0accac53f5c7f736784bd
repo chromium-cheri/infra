@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a26fd9dd_267f4533",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-01-31T18:13:57Z",
+      "side": 1,
+      "message": "FYI: It\u0027s usually a best practice to keep the Redux state serializeable. ie: see https://redux.js.org/faq/organizing-state#can-i-put-functions-promises-or-other-non-serializable-items-in-my-store-state \n\nHowever, I don\u0027t think we currently do anything that really needs Reduxd state to be serialized, and I also acknowledge that it\u0027d be messy to pass a reference to the dom nodes to check to page.js without using Redux here. \n\nSo I think it\u0027s okay to leave this like this for now for pragmatism but perhaps we should consider adding a TODO to refactor this in the future to avoid having to add DOM elements to the Redux state.",
+      "range": {
+        "startLine": 299,
+        "startChar": 6,
+        "endLine": 299,
+        "endChar": 23
+      },
+      "revId": "30938ac983e5ca04a6b0accac53f5c7f736784bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
