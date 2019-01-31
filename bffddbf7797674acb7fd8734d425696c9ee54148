@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27dbe826_fe59f31e",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-31T18:11:07Z",
+      "side": 1,
+      "message": "Note: If and when we set up a DNS entry for bugs-dev.chromium.org, then we\u0027ll need a monorail-dev entry in preferred_domains too so that the monorail-dev server can send email notification with the preferred domain in the URL of any links.",
+      "revId": "bffddbf7797674acb7fd8734d425696c9ee54148",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

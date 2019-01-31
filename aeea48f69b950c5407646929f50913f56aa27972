@@ -22,6 +22,30 @@
       "revId": "aeea48f69b950c5407646929f50913f56aa27972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9d481f5_721c6487",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-01-31T18:11:07Z",
+      "side": 1,
+      "message": "Actually, I think we needed per-instance DB replica names before the gen2 upgrade.  The problem was that one of our replicas went bad somehow.  So, I made a \"replica-09a\" DB instance and changed it for one monorail instance.  Later, we ran on 9 replicas for a while.\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1121214\n\nIt is possible that the same kind of solution could be needed again.  But, you could simply note that in the comment on lines 56-67.",
+      "parentUuid": "0213f672_a8582eaa",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "aeea48f69b950c5407646929f50913f56aa27972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
