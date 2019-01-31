@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7b8b85b5_f5395985",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-31T21:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44a93efb_1aa47918",
+      "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "90f21242_5a5436b8",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "090ff356_4ad503f6",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-31T21:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90f21242_5a5436b8",
+      "range": {
+        "startLine": 575,
+        "startChar": 4,
+        "endLine": 576,
+        "endChar": 70
+      },
+      "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fdfff2a_352ee0d8",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2019-01-31T19:06:26Z",
       "side": 1,
       "message": "what if there are too many components? in that case, is the ownership clear?",
+      "range": {
+        "startLine": 703,
+        "startChar": 4,
+        "endLine": 704,
+        "endChar": 54
+      },
+      "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6d3b9bb_b63f31d0",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-31T21:20:01Z",
+      "side": 1,
+      "message": "I\u0027ve thought about using common parent component, pick 1 or 2 more representative ones, etc. Though looking at bugs with label \u0027Test-Flaky\u0027, there are some of them having multiple components.\n\nPlus, I just asked kbr@ and he said he\u0027d expect all related components to be included.",
+      "parentUuid": "6fdfff2a_352ee0d8",
       "range": {
         "startLine": 703,
         "startChar": 4,
@@ -85,6 +151,30 @@
       "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dfd56d0_43e0b83b",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-01-31T21:20:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1bdd0a4_8e445d67",
+      "range": {
+        "startLine": 759,
+        "startChar": 4,
+        "endLine": 760,
+        "endChar": 70
+      },
+      "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
