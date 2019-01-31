@@ -34,6 +34,24 @@
       "revId": "a06341c8be068a456d58c21bed7bd8cf1bca3dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e82e919_822631da",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1116017
+      },
+      "writtenOn": "2019-01-31T09:10:07Z",
+      "side": 1,
+      "message": "IMO, if information is directly provided, it should be preferred than inferred one, so 1. seems natural to me.",
+      "parentUuid": "2f47a044_70bfa715",
+      "revId": "a06341c8be068a456d58c21bed7bd8cf1bca3dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
