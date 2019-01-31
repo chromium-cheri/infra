@@ -13,14 +13,13 @@ Table of contents:
 
 - [Term Definitions](#term-definitions)
 - [Workflow](#workflow)
+- [Rank Flaky Tests](#rank-flaky-tests)
+- [Search Flakes](#search-flakes)
 - [Bug Filing Criteria](#bug-filing-criteria)
 - [Contacts](#contacts)
 - [FAQ](#faq)
 
 ## Term Definitions
-Within Flake Detector, a flaky test is defined to be a test failure that could
-cause a CL to be **incorrectly** rejected by [CQ].
-
 **Equivalent patchsets**. If two patchsets meet the following requirements, then
 they are considered to be equivalent:
 * They are associated with the same CL.
@@ -40,19 +39,69 @@ if it has a matching failed (retry with patch) step, otherwise it means that
 either the test failures are caused by bugs on tip of tree or they're not the
 culprits that caused the build to fail.
 
-**Flaky tests**. Any test that failed in the (retry with patch) step is a flaky
-test.
+**Flaky tests**. Any test that failed nondeterministically is a flaky test. For
+types of flaky tests, see below.
+
+**Flake types**. Within Flake Detector, there are several flake types defined by
+the negative impact of a flaky run.
+* **CQ false rejection**, a test failure that causes a build-level retry or even
+ causes a CL to be **incorrectly** rejected by [CQ].
+* **CQ retry with patch**, a test failure that causes an additional 'retry with
+patch' step.
+* **CQ hidden flake**, a test failure that causes test-runner level retry.
 
 ## Workflow
-1. It leverages existing data sources for CQ ([cq_raw]), completed builds
+1. It leverages existing data sources for CQ ([CQ_raw]), completed builds
    ([completed_builds_BETA]) and test results ([test_results]) BigQuery tables.
-2. It runs cron jobs that execute a [SQL query] once every 10 minutes to detect
+2. It runs cron jobs that execute [SQL queries] once every 10 minutes to detect
    flaky tests and store the results.
 3. It analyzes the results by aggregating occurrences of the same tests and
    present them in following forms:
    * Automatically [file bugs].
    * [Ranked flaky tests].
    * Trigger culprit analysis using [Flake Analyzer] service.
+
+## Rank Flaky Tests
+Detected flakes are ranked by a **unified score** which measures their negative
+impacts.
+
+The score is calculated based on impacted CLs and weights of each flake type.
+The weights are proportional to the negative impact of flake types heuristically.
+
+ ![Flake Score Example]
+
+## Search Flakes
+* Flake Detector supports searching by **test name** for a specific flaky test
+ without time limit. For example you can search for
+  [external/wpt/IndexedDB/interleaved-cursors-large.html].
+* Flake Detector also supports tag-based filtering for flaky tests that have
+ occurred in the past 7 days.
+
+| Tag | Example |
+|-----|---------|
+| suite | In Findit, suite is the smallest group of tests that are defined in the same file or directory, with some special cases. <ul><li>[suite::GCMConnectionHandlerImplTest] matches gtest GCMConnectionHandlerImplTest.* </li> <li>[suite::FullscreenVideoTest] matches Java tests *.FullscreenVideoTest#test.* </li> <li>[suite::third_party/blink/web_tests/fast/events] matches Blink layout tests fast/events/* </li> <li>[suite::webgl_conformance_tests] matches Telemetry-based gpu tests gpu_tests.webgl_conformance_integration_test.* </li></ul> |
+| step | [step::content_browsertests (with patch)]|
+| test_type | [test_type::content_browsertests] matches tests in steps with content_browsertests as canonical step name.|
+| binary | [binary::content_browsertests] matches tests in steps with content_browsertests as isolate target.|
+| builder | [builder::win7_chromium_rel_ng] |
+| master | [master::tryserver.chromium.android] |
+| bucket | [bucket::try] |
+| luci_project | [luci_project::chromium] |
+| source | [source::base/hash_unittest.cc] matches tests defined in the source file base/hash_unittest.cc. |
+| directory | [directory::base/] matches tests whose test files are in base/ directory.|
+| component | [component::Blink>Accessibility] matches tests whose directory's [OWNERS] file has Blink>Accessibility as COMPONENT. Tests in sub-components are **not** included.|
+| parent_component | [parent_component::Blink>Accessibility] matches tests whose component is Blink>Accessibility or a sub-component of Blink>Accessibility.|
+| watchlist | [watchlist::accessibility] matches tests whose source files match the accessibility watchlist in src/WATCHLISTS. |
+| gerrit_project | [gerrit_project::chromium/src] matches flaky tests that have impacted CLs in chromium/src.|
+
+* You may search flakes with arbitrary combination of the above supported tags:
+  * All tags could be combined with "@"
+  * Any tag turns from a positive filter to a negative filter if it is prefixed with "-".
+  * At least one positive filter should be included.
+
+* The search results will only include flakes that:
+  * match ALL positive filters
+  * do NOT match ANY negative fliters
 
 ## Group Similar Flaky Tests
 When Flake Detector presents flaky tests to end-users, similar flaky tests are
@@ -67,11 +116,18 @@ grouped together to avoid duplications, and it uses the following criteria:
 ## Bug Filing Criteria
 To avoid being noisy, a flaky test is only reported to Monorail if all the
 following requirements are met:
-* At least 3 unreported flake occurrences that are associated with different CLs
-  within the past 24 hours.
+* At least 3 unreported CQ false rejection or CQ retry with patch occurrences
+  that are associated with different CLs within the past 24 hours. Or at least
+  20 unreported CQ flake occurrences of all types with different CLs within the
+  past 24 hours.
 * Any bug can only be created or updated at most once within any 24 hours
   window.
 * At most 30 bugs can be created or updated within any 24 hours window.
+
+Additionally, Flake Detector also groups flakes and file one bug for each flake
+group. Flakes will be grouped together if:
+* They have the same test-type,
+* They have failed in exactly the same builds in the past 24 hours.
 
 ## Contacts
 
@@ -85,7 +141,7 @@ For questions and general discussions, please use [findit group].
 
 ### Why deprecate Chromium-try-flake?
 There are mainly 3 reasons:
-1. The API of the underlying key service ([Chromium-cq-status]) is going to be
+1. The API of the underlying key service ([Chromium-CQ-status]) is going to be
    deprecated. [crbug.com/859430]
 2. Chromium-try-flakes itself is hard to maintain now, and the Findit Flake
    Detector is a much cleaner solution and will be actively maintained and
@@ -111,13 +167,13 @@ of tree, it currently only supports projects that use chromium_trybot recipe.
 Supports for projects that don’t use chromium_trybot recipe could be added
 later, please follow [crbug.com/840831].
 
-[CQ]: https://chrome-internal.googlesource.com/infra/infra_internal/+/master/infra_internal/services/cq/README.md
+[CQ]: https://chrome-internal.googlesource.com/infra/infra_internal/+/master/infra_internal/services/CQ/README.md
 [https://findit-for-me.appspot.com/ranked-flakes]: https://findit-for-me.appspot.com/ranked-flakes
 [Chromium-try-flakes]: https://chromium-try-flakes.appspot.com/
-[cq_raw]: https://bigquery.cloud.google.com/table/chrome-infra-events:raw_events.cq
+[CQ_raw]: https://bigquery.cloud.google.com/table/chrome-infra-events:raw_events.CQ
 [completed_builds_BETA]: https://bigquery.cloud.google.com/table/cr-buildbucket:builds.completed_BETA?tab=details
 [test_results]: https://bigquery.cloud.google.com/table/test-results-hrd:events.test_results
-[SQL query]: https://cs.chromium.org/chromium/infra/appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql
+[SQL queries]: https://cs.chromium.org/chromium/infra/appengine/findit/services/flake_detection/
 [file bugs]: https://bugs.chromium.org/p/chromium/issues/list?can=2&q=test-findit-detected&colspec=ID+Pri+M+Stars+ReleaseBlock+Component+Status+Owner+Summary+OS+Modified&x=m&y=releaseblock&cells=ids
 [Ranked flaky tests]: https://findit-for-me.appspot.com/ranked-flakes
 [Flake Analyzer]: https://findit-for-me.appspot.com/waterfall/list-flakes
@@ -125,6 +181,26 @@ later, please follow [crbug.com/840831].
 [Example of webkit layout tests with different queries]: images/webkit_layout_tests_with_different_queries.png
 [file a bug]: https://bugs.chromium.org/p/chromium/issues/entry?components=Tools%3ETest%3EFindIt%3EFlakiness
 [findit group]: https://groups.google.com/a/chromium.org/forum/?pli=1#!forum/findit
-[Chromium-cq-status]: http://chromium-cq-status.appspot.com/
+[Chromium-CQ-status]: http://chromium-CQ-status.appspot.com/
 [crbug.com/859430]: https://crbug.com/859430
 [crbug.com/840831]: https://crbug.com/840831
+[Flake Score Example]: images/flake_score.png
+[OWNERS]: https://cs.chromium.org/chromium/src/third_party/blink/renderer/modules/accessibility/OWNERS?q=COMPONENT
+[external/wpt/IndexedDB/interleaved-cursors-large.html]: https://analysis.chromium.org/ranked-flakes?flake_filter=external/wpt/IndexedDB/interleaved-cursors-large.html
+[suite::GCMConnectionHandlerImplTest]:  https://analysis.chromium.org/ranked-flakes?flake_filter=suite::GCMConnectionHandlerImplTest
+[suite::FullscreenVideoTest]: https://analysis.chromium.org/ranked-flakes?flake_filter=suite::FullscreenVideoTest
+[suite::third_party/blink/web_tests/fast/events]: https://analysis.chromium.org/ranked-flakes?flake_filter=suite::third_party/blink/web_tests/fast/events
+[suite::webgl_conformance_tests]: https://analysis.chromium.org/ranked-flakes?flake_filter=suite::webgl_conformance_tests
+[step::content_browsertests (with patch)]: https://analysis.chromium.org/ranked-flakes?flake_filter=step::content_browsertests (with patch)
+[test_type::content_browsertests]: https://analysis.chromium.org/ranked-flakes?flake_filter=test_type::content_browsertests
+[binary::content_browsertests]: https://analysis.chromium.org/ranked-flakes?flake_filter=binary::content_browsertests
+[builder::win7_chromium_rel_ng]: https://analysis.chromium.org/ranked-flakes?flake_filter=builder::win7_chromium_rel_ng
+[master::tryserver.chromium.android]: https://analysis.chromium.org/ranked-flakes?flake_filter=master::tryserver.chromium.android
+[bucket::try]: https://analysis.chromium.org/ranked-flakes?flake_filter=bucket::try
+[luci_project::chromium]: https://analysis.chromium.org/ranked-flakes?flake_filter=luci_project::chromium
+[directory::base/]: https://analysis.chromium.org/ranked-flakes?flake_filter=directory::base/
+[component::Blink>Accessibility]: https://analysis.chromium.org/ranked-flakes?flake_filter=component::Blink>Accessibility
+[parent_component::Blink>Accessibility]: https://analysis.chromium.org/ranked-flakes?flake_filter=parent_component::Blink>Accessibility
+[watchlist::accessibility]: https://analysis.chromium.org/ranked-flakes?flake_filter=watchlist::accessibility
+[source::base/hash_unittest.cc]: https://analysis.chromium.org/ranked-flakes?flake_filter=source::base/hash_unittest.cc
+[gerrit_project::chromium/src]: https://analysis.chromium.org/ranked-flakes?flake_filter=gerrit_project::chromium/src
