@@ -52,6 +52,24 @@
       "revId": "a06341c8be068a456d58c21bed7bd8cf1bca3dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b944da98_ebf50374",
+        "filename": "go/src/infra/appengine/chromium_build_stats/ninjalog/ninjalog.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 567,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-01-31T09:15:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e82e919_822631da",
+      "revId": "a06341c8be068a456d58c21bed7bd8cf1bca3dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
