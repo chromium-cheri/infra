@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2ccdce9_e8c93ae1",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-31T18:55:23Z",
+      "side": 1,
+      "message": "if we have user feedback, we can adjust the examples here.",
+      "range": {
+        "startLine": 128,
+        "startChar": 113,
+        "endLine": 128,
+        "endChar": 252
+      },
+      "revId": "aa49574b30d7ffa71cf9d0d0d4a78067cfbadc41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
