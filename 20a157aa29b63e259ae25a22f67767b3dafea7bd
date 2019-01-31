@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e5533f53_a5edc7d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-01-31T07:26:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31de88fc_87766c59",
+      "revId": "20a157aa29b63e259ae25a22f67767b3dafea7bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "019cfe5a_a6c782ef",
         "filename": "appengine/cr-buildbucket/api_common.py",
         "patchSetId": 1
