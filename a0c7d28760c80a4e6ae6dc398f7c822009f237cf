@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44a93efb_1aa47918",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-31T19:06:26Z",
+      "side": 1,
+      "message": "component is not enough for ownership. I\u0027d not remove the label if only component is assigned.",
+      "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90f21242_5a5436b8",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 576,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-31T19:06:26Z",
+      "side": 1,
+      "message": "see comment above.",
+      "range": {
+        "startLine": 575,
+        "startChar": 4,
+        "endLine": 576,
+        "endChar": 70
+      },
+      "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdfff2a_352ee0d8",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-31T19:06:26Z",
+      "side": 1,
+      "message": "what if there are too many components? in that case, is the ownership clear?",
+      "range": {
+        "startLine": 703,
+        "startChar": 4,
+        "endLine": 704,
+        "endChar": 54
+      },
+      "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1bdd0a4_8e445d67",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 760,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-01-31T19:06:26Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 759,
+        "startChar": 4,
+        "endLine": 760,
+        "endChar": 70
+      },
+      "revId": "a0c7d28760c80a4e6ae6dc398f7c822009f237cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
