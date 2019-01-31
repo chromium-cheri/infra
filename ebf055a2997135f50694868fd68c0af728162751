@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "dd033e2a_482b1e6d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e13dc1_faeed9df",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 13
+      },
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1556a17e_9521e8ce",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 22

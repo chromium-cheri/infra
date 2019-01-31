@@ -1,0 +1,232 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6cf88718_986ddf2a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "Making this a higher order function is unnecessary.  You can just call it above:\n\n func(ctx context.Context) error { return b.Run(ctx) }\n\nMaking it a higher order function adds an indentation level and is a little uncomfortable to see.\n\nThis is also consistent with the way RunInTransaction is usually called with a closure\n\nhttps://godoc.org/google.golang.org/appengine/datastore#hdr-Transactions\n\n\terr :\u003d datastore.RunInTransaction(ctx, func(ctx context.Context) error {\n\t\tvar err1 error\n\t\tcount, err1 \u003d inc(ctx, datastore.NewKey(ctx, \"Counter\", \"singleton\", 0, nil))\n\t\treturn err1\n\t}, nil)",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7b472d_d3ebbf7a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "merge with if line",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59119030_85d218d1",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "Terminate the batch by returning nil?  should be err?",
+      "range": {
+        "startLine": 118,
+        "startChar": 12,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce72f7b5_de554ab4",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this also update the result errors?",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "372a0ec5_666719c9",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "prefer closed for a channel signalling closing, and also because it\u0027s more effort figuring out which done is which since we work with multiple channels called done here, all of which are semantically distinct.",
+      "range": {
+        "startLine": 50,
+        "startChar": 1,
+        "endLine": 50,
+        "endChar": 5
+      },
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1253464_01d5a318",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "Can this just be a part of New()?  Is there a case where one would create a Batcher and not Start it immediately?\n\nIs the sync.Once really needed?  It\u0027s only useful if multiple goroutines are calling Start on the same Batcher concurrently.\n\nIf this is part of New(), it becomes impossible for multiple goroutine to call Start on the same Batcher concurrently since creating a new Batcher starts the goroutine exactly once.\n\nMake sure to document the goroutine lifetime clearly: https://github.com/golang/go/wiki/CodeReviewComments#goroutine-lifetimes",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6702caa_a3b2a128",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "These methods don\u0027t seem necessary as part of the Batcher method set.  The guiding principle I\u0027m using is that the method set for a data structure should be the minimal set.  The abstraction is thus very tight and any additional convenience functions can be defined on top.\n\nBatcher only needs to expose runOperation.\n\nThen Notify/AssignTasks can be made into functions that take a Batcher as an argument and have no need to access internal Batcher methods.  In fact, all Notify/AssignTask need is the RunOperation method, so you could do\n\n func NotifyTasks(ctx context.Context, b OperationRunner, r *swarming.NotifyTasksRequest)\n\n type OperationRunner interface {\n     RunOperation(...)\n }\n\nAnd you can provide fake implementations for unit tests.",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4118c647_268b2be0",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "Echoing comment about context ownership for batch requests, and adding another reason:  Since we only respect cancellation of the context for the first request in a batch, it makes the behavior of request cancellation inconsistent.  Cancelling a request *sometimes* prevents it from being run, depending on whether it\u0027s the first request in a batch.",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c0b0c06_2a5ce283",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "On a similar note, I don\u0027t see the point of skipping cancelled requests like this since overall cancelling requests is unreliable so we may as well run them always and save the complexity overhead.  Context is only used to unblock runOperation/Assign/NotifyTasks.",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6260ff_71b07566",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "There\u0027s still some complexity points here that I don\u0027t understand the need for.\n\nDo we need an enqueued channel whose only purpose is returning a done channel?  You can just pass the done channel instead of enqueued in batchOp.\n\nDo we need to pass a result whose only purpose is setting an error?  We can just make the done channel a chan error that either receives an error or nil when done.  (Also, the name result is deceptive since it\u0027s only used for setting errors; the actual result is set in the operation closure.  The fact that I need to say \"actual result\" suggests \"result\" is a bad name.)",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ba9653_f29b89ff",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "Exposing test only API is bad.  Whatever you need should be available through the normal API only.\n\nYou can use the OperationRunner interface I suggested above, by providing a non-batched OperationRunner implementation for the qscheduler unit tests, and writing separate unit tests specifically for the Batcher implementation of the OperationRunner interface.  You can also add an integration test for qscheduler using an actual Batcher, but as an integration test, that should not require the level of granularity that would make you need TBatch{Wait,Start}.\n\nThis also lets you substitute different implementations of OperationRunner to test performance, etc.",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 15
+      },
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e51a34_5c740217",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_test.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T22:57:22Z",
+      "side": 1,
+      "message": "Is this a unit test or integration test?  If it\u0027s a unit test, it should only be testing Batcher, not tons of qscheduler code also.  It should also be in the batcher package.  If it\u0027s an integration test, it probably shouldn\u0027t be named TestBatcherErrors and shouldn\u0027t be testing or relying on details of the internal Batcher implementation (e.g. TBatchStart).\n\nIn either case I\u0027d like to see unit tests for Batcher specifically.\n\nditto for following test.",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
