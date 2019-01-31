@@ -1016,7 +1016,7 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ot9f7N)."""
     flake_group = flake_issue_util.FlakeGroupByOccurrences(flake1, occurrences1)
     flake_group.AddFlakeIfBelong(flake2, occurrences2)
 
-    flake_issue_util._CreateIssuesForFlakes([flake_group])
+    flake_issue_util._CreateIssuesForFlakes([flake_group], 30)
 
     flake_issue = flake_issue_util.GetFlakeIssue(flake1)
     self.assertEqual(234567, flake_issue.issue_id)
