@@ -28,6 +28,10 @@ class MrApp extends ReduxMixin(Polymer.Element) {
           return this._loadApprovalPage.bind(this);
         },
       },
+      formsToCheck: {
+        type: Array,
+        statePath: 'formsToCheck',
+      },
     };
   }
 
@@ -45,6 +49,15 @@ class MrApp extends ReduxMixin(Polymer.Element) {
       next();
     });
     page('/p/:project/issues/approval', this._boundLoadApprovalPage);
+    page.exit('*', (ctx, next) => {
+      const isDirty = this.formsToCheck.some((form) =>
+        (Object.keys(form.getDelta()).length !== 0));
+      if (!isDirty || confirm('Discard your changes?')) {
+        next();
+        return true;
+      }
+      return false;
+    });
     page();
   }
 
