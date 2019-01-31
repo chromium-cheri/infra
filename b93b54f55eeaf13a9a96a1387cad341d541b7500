@@ -16,6 +16,24 @@
       "revId": "b93b54f55eeaf13a9a96a1387cad341d541b7500",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf25235f_f2e08ea0",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swarming/harness/dutinfo/dutinfo.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-01-31T21:31:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b18f1404_f121ef9d",
+      "revId": "b93b54f55eeaf13a9a96a1387cad341d541b7500",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
