@@ -79,10 +79,10 @@
     'implicit': True,  # Required by apache_beam
   },
   'cryptography': {
-    'version': '1.4',
+    'version': '2.2.2',
     'build': '0',
     'repo': 'external/github.com/pyca/cryptography',
-    'rev': '69365ce2041081fe6b109496bbb9c56f86ccb7b5',
+    'rev': '4ec6a48d5cb99636fe8e99e29d1a9221dcce8fde',
     'implicit': True,  # Required by pyOpenSSL
   },
   'dataflow': {
