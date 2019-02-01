@@ -34,6 +34,24 @@
       "revId": "20bc3e3871f56b23affdffb49b4fc12dba9009c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a028c48f_283da360",
+        "filename": "go/src/infra/tricium/functions/shellcheck/shellcheck-v0.6.0.linux.x86_64.tar.xz.sum",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-02-01T22:50:14Z",
+      "side": 1,
+      "message": "yeah.  iiuc, the tricium pipeline will build a cipd on the server, and for that it needs to fetch the shellcheck archive from the network, and for that to be secure, we need this hash check.",
+      "parentUuid": "9cea4b0b_6fed3f0c",
+      "revId": "20bc3e3871f56b23affdffb49b4fc12dba9009c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
