@@ -294,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "19eeddd9_57f53742",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T02:09:30Z",
+      "side": 1,
+      "message": "If we don\u0027t cancel here, then when using this context as the master context to datastore.RunInTransaction it will almost certainly cancel there instead, thus spoiling the entire batch.",
+      "parentUuid": "4118c647_268b2be0",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 14
+      },
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c0b0c06_2a5ce283",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 23
@@ -308,6 +332,24 @@
       "revId": "58e255ad883ae557b51a330a24c056e853bec620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d408c3_ed05c729",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T02:09:30Z",
+      "side": 1,
+      "message": "See above.\n\nI think we can also avoid adding already-cancelled requests to a batch, will take that up separately.",
+      "parentUuid": "1c0b0c06_2a5ce283",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -366,6 +408,30 @@
       "revId": "58e255ad883ae557b51a330a24c056e853bec620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5abf6057_f800a449",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T02:09:30Z",
+      "side": 1,
+      "message": "The batcher tests are now specific just to batcher, without any qscchduler concepts.\n\nI don\u0027t yet see a way around needing these test fixtures, for what I\u0027m trying to test.",
+      "parentUuid": "b4ba9653_f29b89ff",
+      "range": {
+        "startLine": 207,
+        "startChar": 5,
+        "endLine": 207,
+        "endChar": 15
+      },
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
