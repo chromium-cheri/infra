@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b63249fd_19b06e88",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-01T20:20:03Z",
+      "side": 1,
+      "message": "I decided to land this in a second CL for easier reviewing.",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "47a2db7485829781d9fcce70b4d819b374602291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5450a7_3a8cb373",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-01T20:20:03Z",
+      "side": 1,
+      "message": "Do I need to worry about synchronization here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "47a2db7485829781d9fcce70b4d819b374602291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4730bae4_11c1734e",
+        "filename": "go/src/infra/tricium/appengine/common/config/update_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-01T20:20:03Z",
+      "side": 1,
+      "message": "Is the version the hash of the service config settings?",
+      "range": {
+        "startLine": 205,
+        "startChar": 25,
+        "endLine": 205,
+        "endChar": 65
+      },
+      "revId": "47a2db7485829781d9fcce70b4d819b374602291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

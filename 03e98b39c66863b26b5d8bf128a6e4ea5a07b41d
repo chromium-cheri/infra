@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5f031d53_4c80c706",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-01T20:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3fc70e9e_844ca821",
+      "range": {
+        "startLine": 26,
+        "startChar": 52,
+        "endLine": 26,
+        "endChar": 70
+      },
+      "revId": "03e98b39c66863b26b5d8bf128a6e4ea5a07b41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c197a0af_4499c84a",
         "filename": "go/src/infra/tricium/appengine/common/config/update.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "03e98b39c66863b26b5d8bf128a6e4ea5a07b41d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c724635_e13f7557",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-01T20:20:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c197a0af_4499c84a",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "03e98b39c66863b26b5d8bf128a6e4ea5a07b41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
