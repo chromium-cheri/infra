@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ce84572_3fe21aac",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1177,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-01T18:55:16Z",
+      "side": 1,
+      "message": "nit: since it\u0027s markdown, maybe `%s` ?",
+      "range": {
+        "startLine": 1177,
+        "startChar": 9,
+        "endLine": 1177,
+        "endChar": 11
+      },
+      "revId": "44da54bb3a8bdfa3cded309538a81436d9fde549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc7712b5_d70f835d",
+        "filename": "appengine/cr-buildbucket/swarming/test/swarming_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2279,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-01T18:55:16Z",
+      "side": 1,
+      "message": "tbh, surprised assertTrue works here. Isn\u0027t the intend here to ensure summary_markdown is set? If so,can \"hasField(\u0027summary_markdown\u0027) be used instead?",
+      "revId": "44da54bb3a8bdfa3cded309538a81436d9fde549",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
