@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fc70e9e_844ca821",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-01T19:53:51Z",
+      "side": 1,
+      "message": "project config validation",
+      "range": {
+        "startLine": 26,
+        "startChar": 52,
+        "endLine": 26,
+        "endChar": 70
+      },
+      "revId": "03e98b39c66863b26b5d8bf128a6e4ea5a07b41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c197a0af_4499c84a",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-01T19:53:51Z",
+      "side": 1,
+      "message": "The convention in Go is to use all caps for initialisms (that are in a multiword camel case variable name), so this would be validatedPC.See: https://github.com/golang/go/wiki/CodeReviewComments#initialisms\n\nAnother very Go-ish variable name here would be `vpc` - in a lot of Go code, local variable names that don\u0027t span more than 10ish lines are usually kept super short.\n\nRelated: https://talks.golang.org/2014/names.slide",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 12
+      },
+      "revId": "03e98b39c66863b26b5d8bf128a6e4ea5a07b41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
