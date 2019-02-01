@@ -7,6 +7,7 @@ import os
 import datetime
 
 from google.appengine.ext import ndb
+from google.protobuf import field_mask_pb2
 from google.protobuf import text_format
 
 from components import auth
@@ -68,6 +69,28 @@ class BaseTestCase(testing.AppengineTestCase):
     if expected_code != prpc.StatusCode.OK:
       self.assertIsNone(res)
     return res
+
+
+class BuildToProtoTests(BaseTestCase):
+
+  def test_trimming(self):
+    build = test_util.build(
+        id=1,
+        builder=dict(project='chromium', bucket='try', builder='linux'),
+        status=common_pb2.SUCCESS,
+    )
+
+    mask = protoutil.Mask.from_field_mask(
+        field_mask_pb2.FieldMask(paths=['id', 'builder']),
+        build_pb2.Build.DESCRIPTOR
+    )
+
+    actual = (api.builds_to_protos_async([build], mask).get_result())[0]
+    expected = build_pb2.Build(
+        id=1,
+        builder=dict(project='chromium', bucket='try', builder='linux'),
+    )
+    self.assertEqual(actual, expected)
 
 
 class RpcImplTests(BaseTestCase):

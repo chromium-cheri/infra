@@ -129,19 +129,29 @@ def bucket_id_string(builder_id):
   return config.format_bucket_id(builder_id.project, builder_id.bucket)
 
 
+@ndb.tasklet
 def builds_to_protos_async(builds, build_mask=None):
   """Converts model.Build instances to build_pb2.Build messages.
 
   Mutates builds's proto by populating id and optionally populating steps and
   output properties depending on whether they are requested by the build_mask.
   """
-  return model.builds_to_protos_async(
+  protos = yield model.builds_to_protos_async(
       builds,
       load_steps=build_mask and build_mask.includes('steps'),
       load_output_properties=(
           build_mask and build_mask.includes('output.properties')
       ),
   )
+
+  # Trim the protos before returning.
+  # This is important because Python impl of protobuf deep-copies sub-messages
+  #   m0 = M(sub=m1, subs=[m2, m3])  # m1, m2 and m3 are deep-copied
+  if build_mask:
+    for p in protos:
+      build_mask.trim(p)
+
+  raise ndb.Return(protos)
 
 
 def build_predicate_to_search_query(predicate):
