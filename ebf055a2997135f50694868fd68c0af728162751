@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "06518e94_1436f467",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T02:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c575452b_45e6b8e1",
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be2fcec9_47e3d03f",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 22
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "a681cd7c_7270e559",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T02:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2fcec9_47e3d03f",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 19
+      },
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d14f6aac_15af3961",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 22
@@ -62,6 +104,30 @@
       "revId": "ebf055a2997135f50694868fd68c0af728162751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51033738_658e39a3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T02:05:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d14f6aac_15af3961",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 51
+      },
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -132,6 +198,30 @@
       "revId": "ebf055a2997135f50694868fd68c0af728162751",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbb098b5_0934cf7a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 22
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T02:05:44Z",
+      "side": 1,
+      "message": "I have another CL that simplifies their implementation a little, in this stack.",
+      "parentUuid": "1556a17e_9521e8ce",
+      "range": {
+        "startLine": 110,
+        "startChar": 26,
+        "endLine": 110,
+        "endChar": 37
+      },
+      "revId": "ebf055a2997135f50694868fd68c0af728162751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "cf647b90_6cf51b1a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T02:05:44Z",
+      "side": 1,
+      "message": "Still needed? Implementation is significantly simpler now.",
+      "parentUuid": "3b94b5e7_e99e1f8a",
+      "revId": "228114d7ff5e05a9649336d4245561bd0a6f80f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3f98593b_b619661d",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
         "patchSetId": 13
