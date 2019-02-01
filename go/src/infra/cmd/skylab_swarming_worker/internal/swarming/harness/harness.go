@@ -92,12 +92,9 @@ func Open(b *swarming.Bot, o ...Option) (i *Info, err error) {
 
 	var uf dutinfo.UpdateFunc
 	if c.updateInventory {
-		uf = func(old, new *inventory.DeviceUnderTest) error {
-			oc, nc := old.GetCommon(), new.GetCommon()
-			if oc.GetId() != nc.GetId() {
-				return errors.Reason("update inventory labels: aborting because DUT ID was changed").Err()
-			}
-			if err := admin.UpdateLabels(oc.GetId(), oc.GetLabels(), nc.GetLabels()); err != nil {
+		uf = func(new *inventory.DeviceUnderTest) error {
+			c := new.GetCommon()
+			if err := admin.UpdateLabels(c.GetId(), c.GetLabels()); err != nil {
 				return errors.Annotate(err, "update inventory labels").Err()
 			}
 			return nil
