@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9116d491_d1fa1ef8",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/admin/admin.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T18:17:35Z",
+      "side": 1,
+      "message": "avoid shadowing \"new\" keyword with variable name.",
+      "revId": "7c85678bbb4d06c9dcc164b716cec0a5fdc1802d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
