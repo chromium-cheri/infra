@@ -52,6 +52,8 @@
       comments="[[_comments]]"
       comments-shown-count=5
     >
+    </mr-comments>
+    <template is="dom-if" if="[[_shouldOfferEdit(issuePermissions)]]">
       <h3 id="editIssue" class="medium-heading">Add a comment and make changes</h3>
       <mr-edit-issue
         id="metadataForm"
@@ -67,7 +69,7 @@
         blocking="[[issue.blockingIssueRefs]]"
         label-names="[[_labelNames]]"
       ></mr-edit-issue>
-    </mr-comments>
+    </template>
   </template>
   <script src="./mr-issue-details.js"></script>
 <dom-module>

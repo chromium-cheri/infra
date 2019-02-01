@@ -25,6 +25,10 @@ class MrIssueDetails extends ReduxMixin(Polymer.Element) {
         type: String,
         statePath: 'projectName',
       },
+      issuePermissions: {
+        type: Array,
+        statePath: 'issuePermissions',
+      },
       _description: {
         type: String,
         computed: '_computeDescription(comments)',
@@ -63,6 +67,10 @@ class MrIssueDetails extends ReduxMixin(Polymer.Element) {
       }
     }
     return {};
+  }
+
+  _shouldOfferEdit(issuePermissions) {
+    return (issuePermissions || []).includes('editissue');
   }
 }
 customElements.define(MrIssueDetails.is, MrIssueDetails);
