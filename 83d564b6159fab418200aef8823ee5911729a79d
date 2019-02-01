@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f20af052_24ebe2a9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-01T17:48:41Z",
+      "side": 1,
+      "message": "nit: could be terse / clearer. \n\n  // LabelMap maps label IDs to their string values.\n  //\n  // Requests and workers store labels by IDs.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "83d564b6159fab418200aef8823ee5911729a79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
