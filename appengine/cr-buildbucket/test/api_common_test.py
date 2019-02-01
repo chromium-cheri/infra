@@ -46,6 +46,10 @@ class ApiCommonTests(testing.AppengineTestCase):
         'buildset:1',
         'swarming_hostname:swarming.example.com',
         'swarming_task_id:deadbeef',
+        (
+            'swarming_tag:log_location:'
+            'logdog://logdog.example.com/chromium/bb/+/annotations'
+        ),
     ]
     result_details = {
         'properties': {'a': 'b'},
