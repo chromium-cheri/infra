@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3912078e_59b579a0",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/event/abort_windows.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T18:23:08Z",
+      "side": 1,
+      "message": "what prevents this file from being built in the unix build?",
+      "revId": "febfad7595cad25bc2a3e99812702e12c05b0b39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
