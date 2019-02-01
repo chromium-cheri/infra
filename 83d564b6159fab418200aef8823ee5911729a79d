@@ -22,6 +22,30 @@
       "revId": "83d564b6159fab418200aef8823ee5911729a79d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "530a8a8e_e048f2f2",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T18:10:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f20af052_24ebe2a9",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 51
+      },
+      "revId": "83d564b6159fab418200aef8823ee5911729a79d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

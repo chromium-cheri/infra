@@ -320,6 +320,30 @@
     },
     {
       "key": {
+        "uuid": "e1b069f7_16492ae6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T18:10:17Z",
+      "side": 1,
+      "message": "When deserializing a proto into a State struct, you only have the ID-\u003estring map to work with. So, your suggestion won\u0027t really work.\n\nI\u0027ll update the docstring about mapBuilder to make it obvious that it is used during proto serialization only.\n\nEDIT: Actually he docstring already explicitly states\n// This is intended for use when serializing a State into a StateProto.\n// It is not needed or used when going from StateProto to State.",
+      "parentUuid": "ff56acc6_7f91e5c6",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 1
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc77ce29_857dc320",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
         "patchSetId": 3
@@ -391,6 +415,30 @@
     },
     {
       "key": {
+        "uuid": "47fa51a8_d64102bc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T18:10:17Z",
+      "side": 1,
+      "message": "mapBuild is already unexported. Renaming ForSet -\u003e forSet has no impact external to this package.\n\nI\u0027m attempting to follow a convention where even private classes can have \"public\" and \"private\" methods. In this case, mapBuilder is a private class, but ForSet is intended as part of its interface (from the perspective of other classes in this package).",
+      "parentUuid": "224a5ab2_03328857",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 1
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9b46d5d_a3305064",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
         "patchSetId": 3
@@ -450,6 +498,30 @@
       "side": 1,
       "message": "I\u0027d like to push this point. When you\u0027re generating and persisting some mapping like this, it pays to create a stable mapping.\n\nLet\u0027s say you want to generate some metrics by polling the state, or you want to create an audit log of the state. Or you want to change your algorithm somehow so that the state is somewhat distributed.\nIn all these cases, changing the whole state simply because your mapping is unstable will create havoc.\n\nI think large diffs in persisted state when there was no real change is something to avoid from the start.",
       "parentUuid": "8850882b_db640e24",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 22
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d09dc09_477e3ab5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T18:10:17Z",
+      "side": 1,
+      "message": "The proto is only intended as the serialized storage form of state. All metrics or any semantic usage of state will be based on the State struct.\n\nI also don\u0027t see any realistic and performant way to generate a stable map. I don\u0027t want to be storing this map or any kind of \"map hint\" on the State struct, that\u0027s a violation of separation of concerns (State shouldn\u0027t care about details of its serialization format).\n\nTherefore, I\u0027d need a map that can be stable re-generated. What would that be? alphanumeric sort of all labels and give them sequential IDs? Takes a lot longer to build that map and it doesn\u0027t work, because labels will get inserted all over the alphanumeric space.\nUse a hash of the label as its ID? That generates large IDs that are uniformly distributed in uint64 space, meaning my label ints (which are stored as varint behind the scenes) now take 8 bytes instead of 2 or 3.\n\nIn the case of distributing my state, again I will split the state into independent protos that have their own label maps. Having a stable map is irrelevant to this, and trying to keep a single stable centralized map for many independent state shards would actually be more complex.",
+      "parentUuid": "ca719e3e_89aed3d5",
       "range": {
         "startLine": 155,
         "startChar": 0,
