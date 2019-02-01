@@ -210,6 +210,24 @@
       "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83a5c250_9a8e3130",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/resize-pool.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-01T00:05:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3b921b30_69142cbe",
+      "revId": "9b88452e853dcc765a31e03f199fb82616a8912f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
