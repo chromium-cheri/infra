@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6df469a_9b89311b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-01T17:22:26Z",
+      "side": 1,
+      "message": "You moved type Operation to a sibling file, but are no longer returning values of the type here.\n\n  op, _ \u003d operations.AssignTasks(r)\n  store.RunOperationInTransaction(ctx, op)\n\nop is in practice the same type in those two statements, so it\u0027s more obvious if it is actually the same go type.\nI think it\u0027s preferable to keep Operation in package operation that both the user and state package depend on.\n\nEDIT\nIf you instead want to let state decide what mutator functions look like, you need an interface not a function type.",
+      "range": {
+        "startLine": 59,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 96
+      },
+      "revId": "2fa96d89e035fac67b88368398314fb496fff03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
