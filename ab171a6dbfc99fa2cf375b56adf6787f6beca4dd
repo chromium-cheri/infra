@@ -296,6 +296,30 @@
     },
     {
       "key": {
+        "uuid": "ff56acc6_7f91e5c6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-01T17:53:44Z",
+      "side": 1,
+      "message": "I saw that, but wasn\u0027t happy with it.\n\nI am disagreeing with this split of responsibility. The translation from ID -\u003e label and label -\u003e ID is split in two different places (mapBuilder vs toLabel). Readers will have to understand both.\n\nAlso, this causes important issues like the stability of the IDs assigned to labels to be harder to notice.",
+      "parentUuid": "96f595de_c7960f11",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 1
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bc77ce29_857dc320",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
         "patchSetId": 3
@@ -343,6 +367,30 @@
     },
     {
       "key": {
+        "uuid": "224a5ab2_03328857",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-01T17:53:44Z",
+      "side": 1,
+      "message": "Then make for() internal.",
+      "parentUuid": "1f6c18dc_dfb3a459",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 1
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f9b46d5d_a3305064",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
         "patchSetId": 3
@@ -387,6 +435,30 @@
       "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ca719e3e_89aed3d5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-01T17:53:44Z",
+      "side": 1,
+      "message": "I\u0027d like to push this point. When you\u0027re generating and persisting some mapping like this, it pays to create a stable mapping.\n\nLet\u0027s say you want to generate some metrics by polling the state, or you want to create an audit log of the state. Or you want to change your algorithm somehow so that the state is somewhat distributed.\nIn all these cases, changing the whole state simply because your mapping is unstable will create havoc.\n\nI think large diffs in persisted state when there was no real change is something to avoid from the start.",
+      "parentUuid": "8850882b_db640e24",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 22
+      },
+      "revId": "ab171a6dbfc99fa2cf375b56adf6787f6beca4dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
