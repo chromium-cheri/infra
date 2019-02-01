@@ -30,6 +30,10 @@ var exampleConfig = map[config.Set]memory.Files{
 			  type: GIT_FILE_DETAILS
 			  is_platform_specific: false
 			}
+			data_details {
+			  type: FILES
+			  is_platform_specific: false
+			}
 			functions {
 			  type: ISOLATOR
 			  name: "GitFileIsolator"
@@ -51,6 +55,7 @@ var exampleConfig = map[config.Set]memory.Files{
 			  }
 			}
 
+			buildbucket_server_host: "cr-buildbucket-dev.appspot.com"
 			swarming_server: "https://chromium-swarm.appspot.com"
 			isolate_server: "https://isolateserver.appspot.com"
 		`,
