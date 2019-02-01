@@ -22,6 +22,30 @@
       "revId": "2fa96d89e035fac67b88368398314fb496fff03d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc4803f_de17d448",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-01T17:52:27Z",
+      "side": 1,
+      "message": "My first reason for moving Operation to state package was to avoid the dreaded stutter of operation.Operations.\n\nI also need to be a bit careful to avoid circular imports; this package needs to import state package (where state.QScheduler is defined); therefore, state package cannot import this package.\n\nI guess since I\u0027m importing the state package already I can have these all return a state.Operation.",
+      "parentUuid": "d6df469a_9b89311b",
+      "range": {
+        "startLine": 59,
+        "startChar": 50,
+        "endLine": 59,
+        "endChar": 96
+      },
+      "revId": "2fa96d89e035fac67b88368398314fb496fff03d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
