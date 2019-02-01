@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4583331e_12356503",
+        "filename": "appengine/monorail/elements/flt/mr-issue-details/mr-issue-details.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-01T22:28:12Z",
+      "side": 1,
+      "message": "Nit: Make sure to move the edit form outside of \u003cmr-comment\u003e for approval cards as well.",
+      "revId": "5ee93fd91b34aa2a338832884e33af2ff439dd84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
