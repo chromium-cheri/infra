@@ -504,9 +504,19 @@ def _tag_index_search_async(q):
 
   # Load index entries and put them to a min-heap, sorted by build_id.
   entry_heap = []  # tuples (build_id, TagIndexEntry).
+  get_start_time = utils.utcnow()
   indexes = yield ndb.get_multi_async(TagIndex.all_shard_keys(indexed_tag))
+  logging.info(
+      'datastore fetch took %dms',
+      (utils.utcnow() - get_start_time).total_seconds() * 1000
+  )
   indexes = [idx for idx in indexes if idx]
+  bucket_start_time = utils.utcnow()
   yield _populate_tag_index_entry_bucket_id(indexes)
+  logging.info(
+      'populating bucket ID took %dms',
+      (utils.utcnow() - bucket_start_time).total_seconds() * 1000
+  )
   for idx in indexes:
     if idx.permanently_incomplete:
       raise errors.TagIndexIncomplete(
@@ -582,8 +592,14 @@ def _tag_index_search_async(q):
       eof = True
       break
 
+    get_start_time = utils.utcnow()
     builds = yield ndb.get_multi_async(
         ndb.Key(model.Build, e.build_id) for e in entries_to_fetch
+    )
+    logging.info(
+        'getting builds took %dms (have %d results)',
+        (utils.utcnow() - bucket_start_time).total_seconds() * 1000,
+        len(result)
     )
     for e, b in zip(entries_to_fetch, builds):
       # Check for inconsistent entries.
