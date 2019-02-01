@@ -16,6 +16,24 @@
       "revId": "7c85678bbb4d06c9dcc164b716cec0a5fdc1802d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4fc0e15_0b7e1c7d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/admin/admin.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-01T19:55:17Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll need to see if I can pick a better name and replace it everywhere.  I think this is a trivial problem in Go due to static type checking, unlike Python",
+      "parentUuid": "9116d491_d1fa1ef8",
+      "revId": "7c85678bbb4d06c9dcc164b716cec0a5fdc1802d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
