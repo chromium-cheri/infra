@@ -19,6 +19,7 @@ import model
 
 
 class ApiCommonTests(testing.AppengineTestCase):
+  maxDiff = None
 
   def setUp(self):
     super(ApiCommonTests, self).setUp()
@@ -49,6 +50,9 @@ class ApiCommonTests(testing.AppengineTestCase):
             'swarming_tag:log_location:'
             'logdog://logdog.example.com/chromium/bb/+/annotations'
         ),
+        'swarming_tag:luci_project:chromium',
+        'swarming_tag:recipe_name:trybot',
+        'swarming_tag:recipe_package:infra/recipes',
         'swarming_task_id:deadbeef',
     ]
     result_details = {
