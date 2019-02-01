@@ -52,6 +52,24 @@
       "revId": "20bc3e3871f56b23affdffb49b4fc12dba9009c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7fd51e7_86ba8d1a",
+        "filename": "go/src/infra/tricium/functions/shellcheck/shellcheck-v0.6.0.linux.x86_64.tar.xz.sum",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128435
+      },
+      "writtenOn": "2019-02-01T22:52:16Z",
+      "side": 1,
+      "message": "Ah got it. So we deploy the shellcheck to the bot through cipd. \n\nMaybe silly question, given this file isn\u0027t very big, why not add it to depot_tools directly or some repo in chromeos (like chromite)?",
+      "parentUuid": "a028c48f_283da360",
+      "revId": "20bc3e3871f56b23affdffb49b4fc12dba9009c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
