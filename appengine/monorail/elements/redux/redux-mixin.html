@@ -5,6 +5,8 @@
     const actionType = {
       // Misc global state.
       UPDATE_ISSUE_REF: 'UPDATE_ISSUE_REF',
+      UPDATE_FORMS_TO_CHECK: 'UPDATE_FORMS_TO_CHECK',
+      CLEAR_FORMS_TO_CHECK: 'CLEAR_FORMS_TO_CHECK',
 
       // AJAX request state.
       FETCH_PROJECT_CONFIG_START: 'FETCH_PROJECT_CONFIG_START',
@@ -294,6 +296,9 @@
       isStarred: false,
       issuePermissions: [],
 
+      // Fields to be checked for user changes before leaving the page.
+      formsToCheck: [],
+
       fetchingUser: false,
       fetchUserError: null,
 
@@ -359,6 +364,14 @@
             issueId: action.issueId || state.issueId,
             projectName: action.projectName || state.projectName,
           });
+
+        case actionType.UPDATE_FORMS_TO_CHECK:
+          return Object.assign({}, state, {
+            formsToCheck: state.formsToCheck.concat([action.form])
+          });
+
+        case actionType.CLEAR_FORMS_TO_CHECK:
+          return Object.assign({}, state, {formsToCheck: []});
 
         // Request for getting configuration settings for a project.
         case actionType.FETCH_PROJECT_CONFIG_START:
