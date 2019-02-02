@@ -19,6 +19,9 @@ package appengine
 import (
 	"net/http"
 
+	"google.golang.org/appengine/log"
+	"google.golang.org/appengine"
+	
 	"infra/appengine/qscheduler-swarming/app/config"
 	"infra/appengine/qscheduler-swarming/app/cron"
 	"infra/appengine/qscheduler-swarming/app/frontend"
@@ -44,5 +47,11 @@ func init() {
 
 	config.SetupValidation()
 
+	http.HandleFunc("/_ah/stop", stopHandler)
 	http.DefaultServeMux.Handle("/", r)
+}
+
+func stopHandler(w http.ResponseWriter, r *http.Request) {
+	ctx := appengine.NewContext(r)
+	log.Debugf(ctx, "In stophandler.")
 }
