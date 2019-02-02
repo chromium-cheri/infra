@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24e6eb47_a2a5649d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-02T01:33:09Z",
+      "side": 1,
+      "message": "I don\u0027t understand the purposes of this check.\n\nI though UselessSwitch was a blackbox tester that Repair will always set to false.\nWe happen to be using it as a request freshness check too? What happens when we start caring about a bunch of other labels?\nIf we really want a freshness check, can we do it with some other uuid rather than trying to compare all the old labels?",
+      "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c304cb_ed0dc52f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-02T01:33:09Z",
+      "side": 1,
+      "message": "we use Dut elsewhere, prefer getDutByID",
+      "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
