@@ -114,7 +114,9 @@
         </template>
       </div>
     </template>
-    <slot></slot>
+    <template is="dom-if" if="[[_shouldOfferEdit(issuePermissions, editPermission)]]">
+      <slot></slot>
+    </template>
   </template>
   <script src="./mr-comments.js"></script>
 <dom-module>

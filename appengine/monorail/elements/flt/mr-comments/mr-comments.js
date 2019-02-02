@@ -30,6 +30,10 @@ class MrComments extends ReduxMixin(Polymer.Element) {
         type: String,
         statePath: 'user',
       },
+      issuePermissions: {
+        type: Array,
+        statePath: 'issuePermissions',
+      },
       _commentsHidden: {
         type: Boolean,
         value: true,
@@ -159,6 +163,10 @@ class MrComments extends ReduxMixin(Polymer.Element) {
 
   _showDiff(comment) {
     return comment.descriptionNum || comment.amendments;
+  }
+
+  _shouldOfferEdit(issuePermissions) {
+    return (issuePermissions || []).includes('editissue');
   }
 }
 customElements.define(MrComments.is, MrComments);
