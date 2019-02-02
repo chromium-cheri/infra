@@ -105,6 +105,24 @@
       "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "826feae2_8fa9bac9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-02T02:04:02Z",
+      "side": 1,
+      "message": "The other functions are based off the protobuf generated name for the RPC.\n\nIf you feel strongly I can fix it, but I think it\u0027s easier to reason about Dut vs DUT based on whether it\u0027s machine generated compared to Dut vs DUT based on which file/package it\u0027s defined in.  The idea is that there should only be a few places using machine generated names (protobuf and rpc call) and everything else is DUT.",
+      "parentUuid": "2a38f6e8_65ca55a8",
+      "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
