@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ac9e8ce_fe6fe810",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-02T01:50:16Z",
+      "side": 1,
+      "message": "This is to deal with the update conflict problem: task A changes a field from x to y, task B changes it from x to z, now when task A calls the update, it\u0027s trying to set z to y.  Is it a problem, is this the best way to deal with it? Not sure yet\n\nI will iterate on this later; first want to get everything working first, then I can clean up the implementation.\n\n(UselessSwitch is just an arbitrary label, I\u0027m implementing it first; after it works I can add support for the rest of the labels.)",
+      "parentUuid": "24e6eb47_a2a5649d",
+      "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "31c304cb_ed0dc52f",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-02-02T01:33:09Z",
       "side": 1,
       "message": "we use Dut elsewhere, prefer getDutByID",
+      "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "007a70db_1bafbd68",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-02T01:50:16Z",
+      "side": 1,
+      "message": "We use Dut for generated code, e.g. a dut_id field will compile to DutId by protobuf.  Go style is all caps for human written code.\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms\n\nI\u0027m aware we\u0027re not consistent about it (e.g. \nhttps://chromium.googlesource.com/infra/infra/+/04201571b7596733fee452b360da701c763023c7/go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/internal/dutpool/util.go#23\nhttps://chromium.googlesource.com/infra/infra/+/04201571b7596733fee452b360da701c763023c7/go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go#93\n) but if we need to pick a style we may as well use follow the language style.",
+      "parentUuid": "31c304cb_ed0dc52f",
       "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
