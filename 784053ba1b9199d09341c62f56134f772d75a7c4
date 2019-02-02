@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89a932a1_b7cf77e6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-02T00:44:28Z",
+      "side": 1,
+      "message": "Yeah, it is not working on the deployed version :( \nDid you file a bug, or should I file one?",
+      "range": {
+        "startLine": 48,
+        "startChar": 16,
+        "endLine": 48,
+        "endChar": 61
+      },
+      "revId": "784053ba1b9199d09341c62f56134f772d75a7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89da0a4d_19ffb565",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 12
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-02T00:44:28Z",
+      "side": 1,
+      "message": "Maybe file bugs for these?",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 11
+      },
+      "revId": "784053ba1b9199d09341c62f56134f772d75a7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93601bb2_d4539164",
+        "filename": "appengine/monorail/static/js/prpc.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-02T00:44:28Z",
+      "side": 1,
+      "message": "nit",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 1
+      },
+      "revId": "784053ba1b9199d09341c62f56134f772d75a7c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
