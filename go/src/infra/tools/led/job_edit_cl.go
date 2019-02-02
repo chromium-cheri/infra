@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -24,32 +25,49 @@ type gerritCL struct {
 	// patch_set
 	patchset uint64
 
-	// patch_project
-	patchProject string
-
-	// patch_ref
-	patchRef string
-
-	// patch_repository_url
-	// repository
-	repository string
+	// gerrit project
+	project string
 
 	// blamelist == [blame]
 	blame string
 }
 
-func (g *gerritCL) getProperties() map[string]interface{} {
-	return map[string]interface{}{
-		"patch_gerrit_url":     "https://" + g.host,
-		"patch_issue":          g.issue,
-		"patch_set":            g.patchset,
-		"patch_project":        g.patchProject,
-		"patch_ref":            g.patchRef,
-		"patch_repository_url": g.repository,
-		"repository":           g.repository,
-		"patch_storage":        "gerrit",
-		"blamelist":            []string{g.blame},
+func getStrMap(m map[string]interface{}, key ...string) map[string]interface{} {
+	for _, k := range key {
+		sub, _ := m[k].(map[string]interface{})
+		if sub == nil {
+			sub = map[string]interface{}{}
+			m[k] = sub
+		}
+		m = sub
 	}
+	return m
+}
+
+func getStrMapInList(m map[string]interface{}, key string, idx int) map[string]interface{} {
+	lst, _ := m[key].([]map[string]interface{})
+	if lst == nil {
+		lst = []map[string]interface{}{}
+		m[key] = lst
+	}
+	for len(lst) <= idx {
+		lst = append(lst, map[string]interface{}{})
+	}
+	m[key] = lst
+	return lst[idx]
+}
+
+func (g *gerritCL) setProperties(properties map[string]interface{}) {
+	properties["repository"] = fmt.Sprintf("https://%s/%s", g.host, g.project)
+	properties["blamelist"] = []string{g.blame}
+
+	input := getStrMap(properties, "$recipe_engine/buildbucket", "build", "input")
+	gerritChanges := getStrMapInList(input, "gerritChanges", 0)
+
+	gerritChanges["change"] = fmt.Sprintf("%d", g.issue)
+	gerritChanges["host"] = g.host
+	gerritChanges["patchset"] = fmt.Sprintf("%d", g.patchset)
+	gerritChanges["project"] = g.project
 }
 
 func (g *gerritCL) loadRemoteData(ctx context.Context, authClient *http.Client) error {
@@ -64,12 +82,10 @@ func (g *gerritCL) loadRemoteData(ctx context.Context, authClient *http.Client) 
 		return errors.Annotate(err, "GetChangeDetail").Err()
 	}
 
-	g.patchProject = ci.Project
+	g.project = ci.Project
 	for commitID, rd := range ci.Revisions {
 		if rd.Number == int(g.patchset) || (g.patchset == 0 && commitID == ci.CurrentRevision) {
 			g.patchset = uint64(rd.Number)
-			g.patchRef = rd.Ref
-			g.repository = rd.Fetch["http"].URL
 			g.blame = rd.Uploader.Email
 			break
 		}
@@ -171,16 +187,14 @@ func (ejd *EditJobDefinition) ChromiumCL(ctx context.Context, authClient *http.C
 		toDel := []string{
 			"blamelist", "issue", "patch_gerrit_url", "patch_issue", "patch_project",
 			"patch_ref", "patch_repository_url", "patch_set", "patch_storage",
-			"patchset", "repository", "rietveld",
+			"patchset", "repository", "rietveld", "buildbucket",
 		}
 		for _, key := range toDel {
 			delete(u.RecipeProperties, key)
 		}
 
 		// set the properties.
-		for k, v := range clImpl.getProperties() {
-			u.RecipeProperties[k] = v
-		}
+		clImpl.setProperties(u.RecipeProperties)
 
 		return nil
 	})
