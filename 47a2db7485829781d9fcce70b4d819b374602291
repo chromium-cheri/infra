@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "27365b63_f81c3f9c",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-02T00:25:54Z",
+      "side": 1,
+      "message": "SGTM (and in fact I\u0027m not sure how important that is, so I\u0027d say add it if it\u0027s relatively quick to add).",
+      "parentUuid": "b63249fd_19b06e88",
+      "range": {
+        "startLine": 24,
+        "startChar": 18,
+        "endLine": 24,
+        "endChar": 24
+      },
+      "revId": "47a2db7485829781d9fcce70b4d819b374602291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a169176a_4072dbb9",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-02T00:25:54Z",
+      "side": 1,
+      "message": "This could also be:\n\n\tif err :\u003d updateServiceConfig(c); err !\u003d nil {\n\t\treturn err\n\t}",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 2
+      },
+      "revId": "47a2db7485829781d9fcce70b4d819b374602291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4e5450a7_3a8cb373",
         "filename": "go/src/infra/tricium/appengine/common/config/update.go",
         "patchSetId": 4
@@ -36,6 +83,30 @@
       "writtenOn": "2019-02-01T20:20:03Z",
       "side": 1,
       "message": "Do I need to worry about synchronization here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "47a2db7485829781d9fcce70b4d819b374602291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5db2d19_2e1ea178",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-02T00:25:54Z",
+      "side": 1,
+      "message": "As far as I understand, I don\u0027t think so, since each project config should be independent and updating one doesn\u0027t affect or depend on any of the others.",
+      "parentUuid": "4e5450a7_3a8cb373",
       "range": {
         "startLine": 56,
         "startChar": 34,
@@ -68,6 +139,30 @@
       "revId": "47a2db7485829781d9fcce70b4d819b374602291",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdee8fa8_6cde3b3a",
+        "filename": "go/src/infra/tricium/appengine/common/config/update_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-02T00:25:54Z",
+      "side": 1,
+      "message": "I believe so. Note that in this test we use a in-memory fake config service (\"go.chromium.org/luci/config/impl/memory\"), so after setting up the canned example configs, when UpdateAllConfigs is run, the fake config service returns this revision as the revision of the service config.\n\nSo this particular revision value is dependent on the internals of that fake, but we mainly just care that it\u0027s a non-empty revision in this case.",
+      "parentUuid": "4730bae4_11c1734e",
+      "range": {
+        "startLine": 205,
+        "startChar": 25,
+        "endLine": 205,
+        "endChar": 65
+      },
+      "revId": "47a2db7485829781d9fcce70b4d819b374602291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
