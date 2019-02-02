@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "62c968ad_512dd8ee",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-02T01:56:59Z",
+      "side": 1,
+      "message": "ok, so the check will require equality over all the labels the crosskylabadmin knows about? makes sense.",
+      "parentUuid": "6ac9e8ce_fe6fe810",
+      "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31c304cb_ed0dc52f",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a38f6e8_65ca55a8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-02T01:56:59Z",
+      "side": 1,
+      "message": "the other functions within this file (non generated) also say Dut.\n\nIf you\u0027re going with DUT here, please take a followup to rename the others for consistency.",
+      "parentUuid": "007a70db_1bafbd68",
+      "revId": "8e6234c4ba708c13c2ad4cd103a749b0b219d474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
