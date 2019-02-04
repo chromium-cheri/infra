@@ -142,6 +142,30 @@
       "revId": "c73f1e4f40ad43ae5226105e993dff3be54b6591",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "613fad05_90e51479",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-02-04T19:26:44Z",
+      "side": 1,
+      "message": "i think so, otherwise led overwrites an _arbitrary_ CL, because the CL order is arbitrary.\nAs a user of led, if I wanted to specify multiple CLs, I\u0027d want to specify the flag multiple times.",
+      "parentUuid": "f938649a_e548bc28",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "c73f1e4f40ad43ae5226105e993dff3be54b6591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
