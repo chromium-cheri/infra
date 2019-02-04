@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdd3089e_675c0982",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-02-04T17:36:57Z",
+      "side": 1,
+      "message": "this now looks very much as https://chromium.googlesource.com/infra/luci/luci-go/+/8cd9d2b9/buildbucket/proto/common.proto#55\nbuildbucket.v2.GerritChange is the input to buildbucket v2 API. Consider at least embedding?",
+      "range": {
+        "startLine": 20,
+        "startChar": 5,
+        "endLine": 20,
+        "endChar": 13
+      },
+      "revId": "c73f1e4f40ad43ae5226105e993dff3be54b6591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7ff4991_36b281b6",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-02-04T17:36:57Z",
+      "side": 1,
+      "message": "note that this will overwrite a non-map value that was there before",
+      "range": {
+        "startLine": 40,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 9
+      },
+      "revId": "c73f1e4f40ad43ae5226105e993dff3be54b6591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a20f3ff8_46400089",
+        "filename": "go/src/infra/tools/led/job_edit_cl.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-02-04T17:36:57Z",
+      "side": 1,
+      "message": "this is the only usage of this func. Wouldn\u0027t be simpler to just\n\n  input[\u0027gerritChanges\u0027] \u003d []map[string]interface{}{...} \n\n?\n\nwhat if the original build passed multiple CLs, but the user of led asked for one?",
+      "range": {
+        "startLine": 65,
+        "startChar": 18,
+        "endLine": 65,
+        "endChar": 33
+      },
+      "revId": "c73f1e4f40ad43ae5226105e993dff3be54b6591",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
