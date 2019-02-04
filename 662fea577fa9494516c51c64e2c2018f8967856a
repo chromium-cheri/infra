@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b404e747_b77bfbec",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-04T23:31:32Z",
+      "side": 1,
+      "message": "ReduxMixin needed because of this.",
+      "range": {
+        "startLine": 198,
+        "startChar": 34,
+        "endLine": 198,
+        "endChar": 53
+      },
+      "revId": "662fea577fa9494516c51c64e2c2018f8967856a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
