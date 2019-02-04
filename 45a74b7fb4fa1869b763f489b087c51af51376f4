@@ -16,6 +16,24 @@
       "revId": "45a74b7fb4fa1869b763f489b087c51af51376f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a9d36dd_ec3e0daf",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/metrics.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-04T23:03:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a44d21c1_0fa2e9de",
+      "revId": "45a74b7fb4fa1869b763f489b087c51af51376f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
