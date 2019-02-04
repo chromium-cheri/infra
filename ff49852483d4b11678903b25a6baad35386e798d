@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52ed8465_2416ef14",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-04T17:16:45Z",
+      "side": 1,
+      "message": "archived",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "ff49852483d4b11678903b25a6baad35386e798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eb77462_28999438",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-04T17:16:45Z",
+      "side": 1,
+      "message": "In this approach, how should we handle this case?\nsuite.test was flaky a month ago, and a flake bug was filed and fixed.\nToday, it becomes flaky again and causes a lot of CQ false rejections.",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "ff49852483d4b11678903b25a6baad35386e798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
