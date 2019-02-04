@@ -58,7 +58,7 @@ func (a *AssignResult) SetError(err error) {
 // the operation has run.
 func AssignTasks(r *swarming.AssignTasksRequest) (types.Operation, *AssignResult) {
 	var response AssignResult
-	return func(ctx context.Context, state *types.QScheduler) (err error) {
+	return func(ctx context.Context, state *types.QScheduler, metrics scheduler.MetricsSink) (err error) {
 		defer func() {
 			response.Error = err
 		}()
@@ -74,7 +74,7 @@ func AssignTasks(r *swarming.AssignTasksRequest) (types.Operation, *AssignResult
 			}
 		}
 
-		schedulerAssignments, err := state.Reconciler.AssignTasks(ctx, state.Scheduler, tutils.Timestamp(r.Time), scheduler.NullMetricsSink, idles...)
+		schedulerAssignments, err := state.Reconciler.AssignTasks(ctx, state.Scheduler, tutils.Timestamp(r.Time), metrics, idles...)
 		if err != nil {
 			return err
 		}
@@ -113,7 +113,7 @@ func (a *NotifyResult) SetError(err error) {
 // and result object that will get the results after the operation is run.
 func NotifyTasks(r *swarming.NotifyTasksRequest) (types.Operation, *NotifyResult) {
 	var response NotifyResult
-	return func(ctx context.Context, sp *types.QScheduler) (err error) {
+	return func(ctx context.Context, sp *types.QScheduler, metrics scheduler.MetricsSink) (err error) {
 		defer func() {
 			response.Error = err
 		}()
@@ -165,7 +165,7 @@ func NotifyTasks(r *swarming.NotifyTasksRequest) (types.Operation, *NotifyResult
 				State:               t,
 				WorkerId:            n.Task.BotId,
 			}
-			if err := sp.Reconciler.Notify(ctx, sp.Scheduler, scheduler.NullMetricsSink, update); err != nil {
+			if err := sp.Reconciler.Notify(ctx, sp.Scheduler, metrics, update); err != nil {
 				sp.Reconciler.TaskError(n.Task.Id, err.Error())
 				logging.Warningf(ctx, err.Error())
 				continue
