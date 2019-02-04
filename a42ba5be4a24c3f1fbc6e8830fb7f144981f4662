@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b6615e9_dc505994",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-04T17:32:25Z",
+      "side": 1,
+      "message": "Just a thought FYI: later on, we might want to split them into closed v.s. open.",
+      "range": {
+        "startLine": 9,
+        "startChar": 31,
+        "endLine": 9,
+        "endChar": 38
+      },
+      "revId": "a42ba5be4a24c3f1fbc6e8830fb7f144981f4662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2617c949_9456c3ab",
+        "filename": "appengine/findit/model/flake/reporting/report.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-04T17:32:25Z",
+      "side": 1,
+      "message": "remove",
+      "revId": "a42ba5be4a24c3f1fbc6e8830fb7f144981f4662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c625f6a_c62d420e",
+        "filename": "appengine/findit/ui/elements/flake_report/top_components.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-04T17:32:25Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "a42ba5be4a24c3f1fbc6e8830fb7f144981f4662",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
