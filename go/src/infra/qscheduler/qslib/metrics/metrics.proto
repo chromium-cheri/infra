@@ -37,45 +37,114 @@ message TaskEvent {
   // AccountId is the account that the task will be charged to.
   string account_id = 5;
 
+  // BotId is the bot that the event occurred on (relevant for all event
+  // types except for EVENT_TYPE_ENQUEUED).
+  string bot_id = 6;
+
+  // BotDimensions are the dimensions of the bot (if relevant).
+  repeated string bot_dimentions = 7;
+
   enum EventType {
+    // Invalid or unspecified event type.
     EVENT_TYPE_UNSPECIFIED = 0;
+
+    // Task was enqueued.
     EVENT_TYPE_ENQUEUED = 1;
+
+    // Task was assigned to a bot.
     EVENT_TYPE_ASSIGNED = 2;
+
+    // Task (which was previously assigned to a bot) was interrupted by another
+    // task.
     EVENT_TYPE_PREEMPTED = 3;
+
+    // Task (which was previously assigned to a bot) changed its running
+    // priority.
     EVENT_TYPE_REPRIORITIZED = 4;
+
+    // Task (which was previously assigned to a bot) completed on that bot,
+    // because the bot reported itself as idle.
+    EVENT_TYPE_COMPLETED = 5;
   }
 
   // EventType is the type of event that occurred.
-  EventType event_type = 6;
+  EventType event_type = 8;
+
+  // AccountValid indicates whether this task's account is valid (exists)
+  // at this time.
+  bool account_valid = 9;
+
+  // AccountBalance is the task's account's balance at this time.
+  repeated double account_balance = 10;
+
+  // Cost is the total cost accumulated so far to the account, when running
+  // this task.
+  repeated double cost = 11;
+
+  // Reserved field values for additional non-details fields to be added.
+  reserved 12 to 99;
 
   // EnqueuedDetails represents event details that are specific to the
   // ENQUEUED event type.
-  message EnqueuedDetails {
-
-  }
+  message EnqueuedDetails { }
 
   // AssignedDetails represents event details that are specific to the
   // ASSIGNED event type.
   message AssignedDetails {
+    // ProvisionRequred is whether provision is required to run this task
+    // on the bot (i.e. if a slice other than the 0th slice was selected).
+    bool provision_required = 1;
 
+    // Priority is the qscheduler priority that the task is running at.
+    int32 priority = 2;
+
+    // Preempting is true of this task preempted another one that was already
+    // running on the bot.
+    bool preempting = 3;
+
+    // PreemptionCost is the cost paid by this task's account in order to
+    // preempt the previous task on this bot, if this was a preempting
+    // assignment.
+    repeated double preemption_cost = 4;
   }
 
   // PreemptedDetails represents event details that are specific to the
   // PREEMPTED event type.
   message PreemptedDetails {
+    // PreemptingAccountId is the account id of the task that preempted this
+    // task.
+    string preempting_account_id = 1;
 
+    // PreemptingTaskId is the task id of the task that preempted this task.
+    string preempting_task_id = 2;
+
+    // Priority is the priority that this task was running at prior to being
+    // preempted.
+    int32 priority = 3;
+
+    // PreemptingPriority is the priority of the task that preempted this task.
+    int32 preempting_priority = 4;
   }
 
   // ReprioritizedDetails represents event details that are specific to the
   // PREPRIORITIZED event type.
   message ReprioritizedDetails {
+    // OldPriority is the previous priority the task was running at.
+    int32 old_priority = 1;
 
+    // NewPriority is the new priority the task is running at.
+    int32 new_priority = 2;
   }
 
+  // ReprioritizedDetails represents event details that are specific to the
+  // COMPLETED event type.
+  message CompletedDetails { }
+
   oneof details {
-    EnqueuedDetails enqueued_details = 7;
-    AssignedDetails assigned_details = 8;
-    PreemptedDetails preempted_details = 9;
-    ReprioritizedDetails reprioritized_details = 10;
+    EnqueuedDetails enqueued_details = 100;
+    AssignedDetails assigned_details = 101;
+    PreemptedDetails preempted_details = 102;
+    ReprioritizedDetails reprioritized_details = 103;
+    CompletedDetails completed_details = 104;
   }
 }
