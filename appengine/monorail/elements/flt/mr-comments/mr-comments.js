@@ -9,7 +9,7 @@ import {PolymerElement, html} from '@polymer/polymer';
 
 import '../../chops/chops-timestamp/chops-timestamp.js';
 import '../../mr-comment-content/mr-comment-content.js';
-import {actionCreator} from '../../redux/redux-mixin.js';
+import {ReduxMixin, actionCreator} from '../../redux/redux-mixin.js';
 /**
  * `<mr-comments>`
  *
@@ -17,7 +17,7 @@ import {actionCreator} from '../../redux/redux-mixin.js';
  * feature launch tracking page.
  *
  */
-export class MrComments extends PolymerElement {
+export class MrComments extends ReduxMixin(PolymerElement) {
   static get template() {
     return html`
       <style>
@@ -225,7 +225,6 @@ export class MrComments extends PolymerElement {
       const expanded = expandedDeletedComments[comment.sequenceNum];
       const text = (expanded ? 'Hide' : 'Show') + ' comment content';
       options.push({
-        url: '#',
         text: text,
         handle: this._toggleHideDeletedComment.bind(this, comment),
       });
@@ -234,7 +233,6 @@ export class MrComments extends PolymerElement {
     if (comment.canDelete) {
       const text = (comment.isDeleted ? 'Undelete' : 'Delete') + ' comment';
       options.push({
-        url: '#',
         text: text,
         handle: this._deleteComment.bind(this, comment),
       });
@@ -242,7 +240,6 @@ export class MrComments extends PolymerElement {
     if (comment.canFlag) {
       const text = (comment.isSpam ? 'Unflag' : 'Flag') + ' comment';
       options.push({
-        url: '#',
         text: text,
         handle: this._flagComment.bind(this, comment),
       });
