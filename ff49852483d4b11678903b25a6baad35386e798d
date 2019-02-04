@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94d5608f_e79e92fc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-04T18:28:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52ed8465_2416ef14",
+      "range": {
+        "startLine": 9,
+        "startChar": 53,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "ff49852483d4b11678903b25a6baad35386e798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eb77462_28999438",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -45,6 +69,66 @@
       "revId": "ff49852483d4b11678903b25a6baad35386e798d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fcfe3c1_9fb02294",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-04T18:28:22Z",
+      "side": 1,
+      "message": "This case is handled at https://chromium-review.googlesource.com/c/infra/infra/+/1450651/2/appengine/findit/services/flake_detection/detect_flake_occurrences.py#428.\n\narchived will be reset to False.",
+      "parentUuid": "9eb77462_28999438",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "ff49852483d4b11678903b25a6baad35386e798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f7b4427_2df98e60",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-04T18:28:22Z",
+      "side": 1,
+      "message": "Can only use \u003d\u003d in ndb queries.",
+      "parentUuid": "b815c30a_ba07e76a",
+      "revId": "ff49852483d4b11678903b25a6baad35386e798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0c5319f_146d80dd",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-04T18:28:22Z",
+      "side": 1,
+      "message": "Can only use \u0027\u003d\u003d\u0027 in ndb queries.",
+      "parentUuid": "493627d9_66ca7607",
+      "revId": "ff49852483d4b11678903b25a6baad35386e798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
