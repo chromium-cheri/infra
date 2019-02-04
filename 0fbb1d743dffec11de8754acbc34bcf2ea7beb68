@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "20a42d15_d5583dd0",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-04T17:23:13Z",
+      "side": 1,
+      "message": "create_or_update_bug ?",
+      "range": {
+        "startLine": 715,
+        "startChar": 4,
+        "endLine": 715,
+        "endChar": 18
+      },
+      "revId": "0fbb1d743dffec11de8754acbc34bcf2ea7beb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d51d11_f4c2c0af",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 716,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-04T17:23:13Z",
+      "side": 1,
+      "message": "indent",
+      "range": {
+        "startLine": 716,
+        "startChar": 4,
+        "endLine": 716,
+        "endChar": 13
+      },
+      "revId": "0fbb1d743dffec11de8754acbc34bcf2ea7beb68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
