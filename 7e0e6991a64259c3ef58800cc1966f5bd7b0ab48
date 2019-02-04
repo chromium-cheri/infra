@@ -16,6 +16,24 @@
       "revId": "7e0e6991a64259c3ef58800cc1966f5bd7b0ab48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76e58a60_f6e6a723",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-04T20:15:50Z",
+      "side": 1,
+      "message": "Added a note here that G304 is \"Potential file inclusion via variable\" which we think is noisy -- is that what you had in mind?",
+      "parentUuid": "877edd5f_fbc9e184",
+      "revId": "7e0e6991a64259c3ef58800cc1966f5bd7b0ab48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
