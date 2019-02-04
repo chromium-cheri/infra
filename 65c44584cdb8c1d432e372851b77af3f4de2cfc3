@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dcff67ff_709081d7",
+        "filename": "go/src/infra/qscheduler/qslib/metrics/metrics.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-04T21:52:45Z",
+      "side": 1,
+      "message": "Please rename to EVENT_TYPE_UNSPECIFIED, unless you plan to have INVALID entries.",
+      "revId": "65c44584cdb8c1d432e372851b77af3f4de2cfc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
