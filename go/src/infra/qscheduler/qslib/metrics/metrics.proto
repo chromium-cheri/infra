@@ -43,6 +43,7 @@ message TaskEvent {
     ASSIGNED = 2;
     PREEMPTED = 3;
     REPRIORITIZED = 4;
+    COMPLETED = 5;
   }
 
   // EventType is the type of event that occurred.
@@ -57,19 +58,65 @@ message TaskEvent {
   // AssignedDetails represents event details that are specific to the
   // ASSIGNED event type.
   message AssignedDetails {
+    // BotId is the id of the bot the task was assigned to.
+    string bot_id = 1;
 
+    // BotDimentions are the dimensions of the bot.
+    repeated string bot_dimensions = 2;
+
+    // ProvisionRequred is whether provision is required to run this task
+    // on the bot (i.e. if a slice other than the 0th slice was selected).
+    bool provision_required = 3;
+
+    // Priority is the qscheduler priority that the task is running at.
+    int32 priority = 4;
+
+    // Preempting is true of this task preempted another one that was already
+    // running on the bot.
+    bool preempting = 5;
+
+    // PreemptionCost is the cost paid by this task's account in order to
+    // preempt the previous task on this bot, if this was a preempting
+    // assignment.
+    repeated double preemption_cost = 6;
   }
 
   // PreemptedDetails represents event details that are specific to the
   // PREEMPTED event type.
   message PreemptedDetails {
+    // PreemptingAccountId is the account id of the task that preempted this
+    // task.
+    string preempting_account_id = 1;
 
+    // BotId is the id of the bot the task was running on.
+    string bot_id = 2;
+
+    // PreemptingTaskId is the task id of the task that preempted this task.
+    string preempting_task_id = 3;
+
+    // Priority is the priority that this task was running at prior to being
+    // preempted.
+    int32 priority = 4;
+
+    // PreemptingPriority is the priority of the task that preempted this task.
+    int32 preempting_priority = 5;
   }
 
   // ReprioritizedDetails represents event details that are specific to the
   // PREPRIORITIZED event type.
   message ReprioritizedDetails {
+    // BotId is the id of the bot this task is running on.
+    string bot_id = 1;
 
+    // OldPriority is the previous priority the task was running at.
+    int32 old_priority = 2;
+
+    // NewPriority is the new priority the task is running at.
+    int32 new_priority = 3;
+  }
+
+  message CompletedDetails {
+    string bot_id = 1;
   }
 
   oneof details {
@@ -77,5 +124,17 @@ message TaskEvent {
     AssignedDetails assigned_details = 8;
     PreemptedDetails preempted_details = 9;
     ReprioritizedDetails reprioritized_details = 10;
+    CompletedDetails completed_details = 11;
   }
+
+  // AccountValid indicates whether this task's account is valid (exists)
+  // at this time.
+  bool account_valid = 12;
+
+  // AccountBalance is the task's account's balance at this time.
+  repeated double account_balance = 13;
+
+  // Cost is the total cost accumulated so far to the account, when running
+  // this task.
+  repeated double cost = 14;
 }
