@@ -25,6 +25,7 @@ message TaskEvent {
   // TaskId is the task ID that the event happened to.
   string task_id = 1;
 
+
   // Time is the time at which the event happened.
   google.protobuf.Timestamp time = 2;
 
@@ -78,4 +79,9 @@ message TaskEvent {
     PreemptedDetails preempted_details = 9;
     ReprioritizedDetails reprioritized_details = 10;
   }
+}
+
+// EventList wraps a repeated TaskEvent.
+message EventList {
+  repeated TaskEvent events = 1;
 }
