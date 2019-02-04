@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e93d88dd_8c16bdb1",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-04T23:32:29Z",
+      "side": 0,
+      "message": "Maybe this is causing the page to reload, since it\u0027s an URL change?",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 16
+      },
+      "revId": "3f4f7d99432c4bd7d6887d973594b69939f7fea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
