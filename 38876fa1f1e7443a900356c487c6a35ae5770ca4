@@ -22,6 +22,30 @@
       "revId": "38876fa1f1e7443a900356c487c6a35ae5770ca4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10dc3643_e0b3d5f9",
+        "filename": "go/src/infra/appengine/rotang/pkg/jsoncfg/jsoncfg.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-02-04T06:11:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c3c8973_1cd34283",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 104,
+        "endChar": 5
+      },
+      "revId": "38876fa1f1e7443a900356c487c6a35ae5770ca4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
