@@ -9,7 +9,7 @@ import {PolymerElement, html} from '@polymer/polymer';
 
 import '../../chops/chops-timestamp/chops-timestamp.js';
 import '../../mr-comment-content/mr-comment-content.js';
-import {actionCreator} from '../../redux/redux-mixin.js';
+import {ReduxMixin, actionCreator} from '../../redux/redux-mixin.js';
 /**
  * `<mr-comments>`
  *
@@ -17,7 +17,7 @@ import {actionCreator} from '../../redux/redux-mixin.js';
  * feature launch tracking page.
  *
  */
-export class MrComments extends PolymerElement {
+export class MrComments extends ReduxMixin(PolymerElement) {
   static get template() {
     return html`
       <style>
@@ -200,9 +200,10 @@ export class MrComments extends PolymerElement {
   }
 
   _toggleHideDeletedComment(comment) {
-    const expandedComments = Object.assign({}, this._expandedDeletedComments);
-    expandedComments[comment.sequenceNum] = !expandedComments[comment.sequenceNum];
-    this._expandedDeletedComments = expandedComments;
+    const commentId = `c${comment.sequenceNum}`;
+    this._expandedDeletedComments = Object.assign({},
+      this._expandedDeletedComments,
+      {[commentId]: !this._expandedDeletedComments[commentId]});
   }
 
   _offerCommentOptions(comment) {
@@ -216,16 +217,15 @@ export class MrComments extends PolymerElement {
 
   _hideDeletedComment(expandedDeletedComments, comment) {
     return (comment.isDeleted
-            && !expandedDeletedComments[comment.sequenceNum]);
+            && !expandedDeletedComments[`c${comment.sequenceNum}`]);
   }
 
   _getCommentOptions(expandedDeletedComments, comment) {
     const options = [];
     if (this._canExpandDeletedComment(comment)) {
-      const expanded = expandedDeletedComments[comment.sequenceNum];
+      const expanded = expandedDeletedComments[`c${comment.sequenceNum}`];
       const text = (expanded ? 'Hide' : 'Show') + ' comment content';
       options.push({
-        url: '#',
         text: text,
         handle: this._toggleHideDeletedComment.bind(this, comment),
       });
@@ -234,7 +234,6 @@ export class MrComments extends PolymerElement {
     if (comment.canDelete) {
       const text = (comment.isDeleted ? 'Undelete' : 'Delete') + ' comment';
       options.push({
-        url: '#',
         text: text,
         handle: this._deleteComment.bind(this, comment),
       });
@@ -242,7 +241,6 @@ export class MrComments extends PolymerElement {
     if (comment.canFlag) {
       const text = (comment.isSpam ? 'Unflag' : 'Flag') + ' comment';
       options.push({
-        url: '#',
         text: text,
         handle: this._flagComment.bind(this, comment),
       });
