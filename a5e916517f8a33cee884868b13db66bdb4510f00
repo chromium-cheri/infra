@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4103edf_0387e3de",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-04T22:04:42Z",
+      "side": 1,
+      "message": "Do you really need the double pointer? It looks like you can just change response to a non-pointer\n\n  var response swarming.NotifyTasksResponse\n\nThe inner function forms a closure around response so you don\u0027t need a pointer.",
+      "range": {
+        "startLine": 87,
+        "startChar": 68,
+        "endLine": 87,
+        "endChar": 69
+      },
+      "revId": "a5e916517f8a33cee884868b13db66bdb4510f00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
