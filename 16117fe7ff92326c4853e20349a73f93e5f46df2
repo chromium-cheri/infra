@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4673583_0adfeb07",
+        "filename": "appengine/monorail/static/js/autolink_test.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-05T22:11:34Z",
+      "side": 1,
+      "message": "(fyi) this is unnecessary in type\u003dmodule",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "16117fe7ff92326c4853e20349a73f93e5f46df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9491952_0cc4c54f",
+        "filename": "appengine/monorail/static/js/monitoring/ts-mon.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-05T22:11:34Z",
+      "side": 1,
+      "message": "I like the original format since it\u0027s more compact, and grammatically \"Rights\" and \"Reserved\" should not be capitalized. Also the line-comment format is what Chromium seems to use:\nhttps://cs.chromium.org/search/?q\u003d%22the+chromium+authors%22\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "16117fe7ff92326c4853e20349a73f93e5f46df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
