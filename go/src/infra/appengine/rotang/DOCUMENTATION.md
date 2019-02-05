@@ -209,6 +209,10 @@ Already scheduled shifts will be unaffected , you'll have to swap  with someone 
     Number of days before an on-call shift to send mails out.
 
     Note: *No mails will be produced until the rotation is enabled.*
+    
+  * **Email Notify Enable**
+  
+    Used to Enable/Disable sending mail notifications.
 
   * **Members**
 
