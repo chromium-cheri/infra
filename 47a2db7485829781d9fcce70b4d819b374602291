@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "f69e40e6_aa14ff75",
+        "filename": "go/src/infra/tricium/appengine/common/config/update.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-05T23:08:04Z",
+      "side": 1,
+      "message": "Yep, it should definitely only be read-only.",
+      "parentUuid": "a1b2c2c0_4fb5e06a",
+      "range": {
+        "startLine": 56,
+        "startChar": 34,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "47a2db7485829781d9fcce70b4d819b374602291",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4730bae4_11c1734e",
         "filename": "go/src/infra/tricium/appengine/common/config/update_test.go",
         "patchSetId": 4
