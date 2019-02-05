@@ -24,8 +24,10 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"google.golang.org/appengine/delay"
+	"google.golang.org/appengine"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+	"cloud.google.com/go/bigquery"
 
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
 	"infra/appengine/qscheduler-swarming/app/state/types"
@@ -201,7 +203,12 @@ func doFlush(ctx context.Context, eventsProto []byte) error {
 
 	logging.Debugf(ctx, "Flushing events: \n%s", proto.MarshalTextString(events))
 
-	// TODO(akeshet): Write event records to BigQuery table.
+	client, err := bigquery.NewClient(ctx, appengine.AppID(ctx))
+	if err != nil {
+		return err
+	}
 
-	return nil
+	table := client.Dataset("qs_events").Table("task_events")
+	i := table.Inserter()
+	return i.Put(ctx, events.Events)
 }
