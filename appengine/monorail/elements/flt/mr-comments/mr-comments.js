@@ -9,7 +9,7 @@ import {PolymerElement, html} from '@polymer/polymer';
 
 import '../../chops/chops-timestamp/chops-timestamp.js';
 import '../../mr-comment-content/mr-comment-content.js';
-import {actionCreator} from '../../redux/redux-mixin.js';
+import {ReduxMixin, actionCreator} from '../../redux/redux-mixin.js';
 /**
  * `<mr-comments>`
  *
@@ -17,7 +17,7 @@ import {actionCreator} from '../../redux/redux-mixin.js';
  * feature launch tracking page.
  *
  */
-export class MrComments extends PolymerElement {
+export class MrComments extends ReduxMixin(PolymerElement) {
   static get template() {
     return html`
       <style>
@@ -129,7 +129,9 @@ export class MrComments extends PolymerElement {
           </template>
         </div>
       </template>
-      <slot></slot>
+      <template is="dom-if" if="[[_shouldOfferEdit(issuePermissions, editPermission)]]">
+        <slot></slot>
+      </template>
     `;
   }
 
@@ -151,6 +153,8 @@ export class MrComments extends PolymerElement {
         type: Number,
         value: 4,
       },
+      editPermission: String,
+      issuePermissions: Object,
       _commentsHidden: {
         type: Boolean,
         value: true,
@@ -168,6 +172,12 @@ export class MrComments extends PolymerElement {
         type: Object,
         value: {},
       },
+    };
+  }
+
+  static mapStateToProps(state, element) {
+    return {
+      issuePermissions: state.issuePermissions,
     };
   }
 
@@ -277,6 +287,10 @@ export class MrComments extends PolymerElement {
 
   _showDiff(comment) {
     return comment.descriptionNum || comment.amendments;
+  }
+
+  _shouldOfferEdit(issuePermissions, editPermission) {
+    return (issuePermissions || []).includes(editPermission);
   }
 }
 customElements.define(MrComments.is, MrComments);
