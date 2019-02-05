@@ -46,6 +46,30 @@
       "revId": "aeea48f69b950c5407646929f50913f56aa27972",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c34752a7_2556ec82",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-02-05T00:38:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9d481f5_721c6487",
+      "range": {
+        "startLine": 59,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 27
+      },
+      "revId": "aeea48f69b950c5407646929f50913f56aa27972",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
