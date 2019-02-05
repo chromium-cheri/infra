@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dc1c96bc_ffa52efb",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T01:12:09Z",
+      "side": 1,
+      "message": "do you mean the member TaskEvents, or the metrics.TaskEvent type?\n\nThis method is necessary to implement MetricsSink.",
+      "parentUuid": "d393abd3_233a8dae",
+      "revId": "812ab1a447cd2e1b22cc250566e4043e975e9855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d35efb1_66737751",
         "filename": "go/src/infra/qscheduler/qslib/metrics/metrics.proto",
         "patchSetId": 4
