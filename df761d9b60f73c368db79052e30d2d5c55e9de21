@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8dfef7fe_9f542ce2",
+        "filename": "appengine/monorail/features/test/hotlistissuescsv_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-05T01:29:46Z",
+      "side": 1,
+      "message": "Please add another test where the token matches the a path with the user ID.\n\nAlso, why is the path passed to _MakeMR in this test\n  /u/\u003cuser\u003e/hotlists/\u003chotlist\u003e?token\u003d\u003ctoken\u003e\nbut in the last test it was\n  /u/\u003cuser\u003e/hotlists/\u003chotlist\u003e/csv?token\u003dbad\n?",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "df761d9b60f73c368db79052e30d2d5c55e9de21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
