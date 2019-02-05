@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3557bc1_3d3b2341",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-05T23:30:37Z",
+      "side": 1,
+      "message": "What\u0027s the usage of this proto? \n\nJudging from the fields it contains info in json.output[ninja_info]?\n\nAre we expecting buildbucket to send us this info instead?",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3f5f4fc_b15e5a56",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-05T23:30:37Z",
+      "side": 1,
+      "message": "represents",
+      "range": {
+        "startLine": 8,
+        "startChar": 18,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6be45e0_59e0105d",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-05T23:30:37Z",
+      "side": 1,
+      "message": "What\u0027s the relationship between this proto and buildbucket\u0027s ScheduleBuildRequest? How will this be used when schedule a build?",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfff374a_e62ad9da",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-05T23:30:37Z",
+      "side": 1,
+      "message": "filed number should be unique? same below.",
+      "range": {
+        "startLine": 89,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e23b2c0_45692ae7",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-05T23:30:37Z",
+      "side": 1,
+      "message": "failed?",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 11
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da31d218_5a95532d",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-05T23:30:37Z",
+      "side": 1,
+      "message": "3?",
+      "range": {
+        "startLine": 152,
+        "startChar": 43,
+        "endLine": 152,
+        "endChar": 44
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
