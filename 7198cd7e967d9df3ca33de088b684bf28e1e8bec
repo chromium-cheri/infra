@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d66b0234_d9ce9246",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/wipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-05T23:40:55Z",
+      "side": 1,
+      "message": "Happy new year!",
+      "revId": "7198cd7e967d9df3ca33de088b684bf28e1e8bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911f04a3_0a83fa0c",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/wipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-05T23:40:55Z",
+      "side": 1,
+      "message": "FYI, you can use the generic prpc tool, not elegant but it works; something like:\n\necho \u0027{\"pool_id\": \"foo\":} | prpc call qscheduler.appspot.com qscheduler.QSchedulerAdmin.Wipe\n\nor something like that. But having a one-off command is fine too. It mostly depends on how accessible you want something as dangerous as this to be.",
+      "revId": "7198cd7e967d9df3ca33de088b684bf28e1e8bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
