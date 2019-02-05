@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fe13c9a1_a648f7af",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "Eh, okay.  It\u0027s not too much extra complexity so I can live with it.  The fact that it\u0027s basically implementing currying bugs me.\n\ne.g. in Haskell a function foo(one, two, three) is actually a function that takes one argument and returns bar(two, three), which is a function that takes one argument and returns baz(three), which is the function that actually does the work.  I don\u0027t think that pattern is idiomatic in Go.\n\nIn Python/Go I find it more idiomatic to define the function at point of use, e.g.\n\nPython: map(partial(some_func, some_args), some_list)\nPython: map(lambda x: some_func(some_args, x), some_list)\n\nAlso there is quite a bit of indentation here, so refactoring could reduce it a bit, even if you split it into two methods.\n\n func (b *batch) getRunn() func(context.Context) error {\n     return b.Run\n }\n\n func (b *batch) Run(context.Context) error {}\n\nActually, why not just define Run as so and just pass b.Run to RunInTransaction ;)",
+      "parentUuid": "83d1dd7e_af9a0e1e",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a7b472d_d3ebbf7a",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
         "patchSetId": 23
@@ -107,6 +125,30 @@
       "side": 1,
       "message": "no, returning err here would indicate a batch-wide error.",
       "parentUuid": "59119030_85d218d1",
+      "range": {
+        "startLine": 118,
+        "startChar": 12,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "15935cd6_b12dffe9",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batch.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "But this is in a transaction, right?  So any errors will affect the whole batch.  Is there a point in only returning an error for one operation when all of the operations in the batch get canceled?\n\nAll the caller does with the error is call AllResultsError.  So can\u0027t you just remove the AllResultsError call above and return the \"batch failed due to error on different request\" error here?",
+      "parentUuid": "f5e02801_a08619ce",
       "range": {
         "startLine": 118,
         "startChar": 12,
@@ -233,6 +275,24 @@
       "revId": "58e255ad883ae557b51a330a24c056e853bec620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d284ce48_e9e32783",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "I think we can adopt the http package design here.  Server has a ListenAndServe method which is a blocking function.\n\nThe caller would create a Batcher and then call go HandleRequests if the caller doesn\u0027t want to block, and then call Close() to shut down.\n\nhttps://godoc.org/net/http#Server.Close",
+      "parentUuid": "8cd05ecf_113aad33",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -382,6 +442,24 @@
       "side": 1,
       "message": "\u003e Do we need an enqueued channel whose only purpose is returning a done channel?  You can just pass the done channel instead of enqueued in batchOp.\n\nThat would mean the done channels are supplied from outside the batcher? Then that means closing many channels once a batch is complete to signal to all of the waiting callers, rather than closing a single channel.\n\n\u003e \n\u003e Do we need to pass a result whose only purpose is setting an error?  We can just make the done channel a chan error that either receives an error or nil when done.  (Also, the name result is deceptive since it\u0027s only used for setting errors; the actual result is set in the operation closure.  The fact that I need to say \"actual result\" suggests \"result\" is a bad name.)\n\nDone.",
       "parentUuid": "8e6260ff_71b07566",
+      "revId": "58e255ad883ae557b51a330a24c056e853bec620",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6973067f_5f20f892",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/internal/batcher/batcher.go",
+        "patchSetId": 23
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "\u003e Then that means closing many channels once a batch is complete to signal to all of the waiting callers, rather than closing a single channel.\n\nThat\u0027s fine.  You are already performing just as many sends to pass the single channel around. (closing is roughly the same as sending performance wise, it involves locking internally).\n\nN callers: N channels, N sends + 1 close channel, 1 close\n\nvs\n\nN callers: N channels, N close\n\nhttps://github.com/golang/go/blob/master/src/runtime/chan.go\n\nAlso this is probably premature optimization.",
+      "parentUuid": "3506b141_6231063e",
       "revId": "58e255ad883ae557b51a330a24c056e853bec620",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

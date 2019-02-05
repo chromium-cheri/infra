@@ -1,0 +1,301 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a4ae898_1479695c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "This will be BatchPriority type instead of int type if you don\u0027t define it explicitly.  You probably want this to be int type.\n\n   ...\n   nBatchPriorities int \u003d iota",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d00a1a6_012a40fe",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "(Copied)\n\nI think we can adopt the http package design here.  Server has a ListenAndServe method which is a blocking function.\n\nThe caller would create a Batcher and then call go HandleRequests if the caller doesn\u0027t want to block, and then call Close() to shut down.\n\nhttps://godoc.org/net/http#Server.Close",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b482e180_ead89fd8",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "s//that/",
+      "range": {
+        "startLine": 88,
+        "startChar": 33,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9c7d040_b8a8824a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "You may want to specify that the caller has to read a value from the wait channel for correctness.  This ties into the comment below about the buffered wait channel.\n\nIn this case we are probably okay since we know we will only send one value on the channel and the channel has 1 buffer, but in general it\u0027s easy to leak goroutines waiting to send on a channel that is blocked because no one will receieve it, and patch over the problem by adding buffering to the channel.\n\n(tl;dr, for each send there should be a recv, and using buffering to patch over the fact that a sent value doesn\u0027t have a receiver is bad.  If we\u0027re sending we should tell the caller they should recv)",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c6b7936_42a5cb82",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "comment: it\u0027s really easy to hide bugs in concurrent logic with buffered channels.  It\u0027d be nice to be able to use unbuffered channels in tests to ensure the race detector can find deadlocks and such, but switch to buffered channels in prod.  (Correct concurrent code will run with both unbuffered and buffered channels.  Incorrect concurrent code will deadlock/panic with unbuffered channels but may run okay with buffered channels in the right cases.)\n\n(e.g. a testMode param/field in BatchRunner)",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f892e420_72acaa53",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "nit: break not needed.  I wouldn\u0027t say either approach is strictly better/worse, but FYI.",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79aa33ff_1f4eb1e3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "prefer \n\n nb :\u003d \u0026batch{}",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "559bd612_abaad2c1",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "Does close need to be a separate method?  It looks like you should always call execute, close together.",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0a7c0d_055a0c53",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "(Copied)\n\nEh, okay.  It\u0027s not too much extra complexity so I can live with it.  The fact that it\u0027s basically implementing currying bugs me.\n\ne.g. in Haskell a function foo(one, two, three) is actually a function that takes one argument and returns bar(two, three), which is a function that takes one argument and returns baz(three), which is the function that actually does the work.  I don\u0027t think that pattern is idiomatic in Go.\n\nIn Python/Go I find it more idiomatic to define the function at point of use, e.g.\n\nPython: map(partial(some_func, some_args), some_list)\nPython: map(lambda x: some_func(some_args, x), some_list)\n\n---------------\n\nAlso there is quite a bit of indentation here, so refactoring could reduce it a bit, even if you split it into two methods.\n\n func (b *batch) getRunner(store) RevertableOp {\n     return func(context, state) { return b.Run(ctx, store, state) }\n }\n\n func (b *batch) Run(ctx, store, state) error {}",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "339a0982_0ce5fff1",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "This function doesn\u0027t ever return an error, which suggests something is unnecessary in your design here (such as maybe the bool should be an error).",
+      "range": {
+        "startLine": 246,
+        "startChar": 18,
+        "endLine": 246,
+        "endChar": 21
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e685c3f7_bcbb88ac",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "You don\u0027t really need an if here, if op.err is nil you can just send the nil anyway.",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd3818d_ddaf971f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "This test for error propagation is really just testing batchedOp code.  If you limit the scope of this code to batchedOp you won\u0027t need the test controls on BatchRunner.\n\nIf you also want to test the BatchRunner code, I\u0027d recommend splitting it up into two parts, a Batcher and Runner.  The Batcher just reads requests into a slice and calls Runner.RunBatch([]op).\n\nYou can then test the Batcher code by substituting a fake Runner and checking what groups of op slices the fake Runner was called with (the fake Runner just stores the op slices for checking, possibly also blocking on a channel so you can control it; it\u0027s important that these test controls are part of a fake component and not embedded in the thing you are testing), and vice versa test the Runner code by manually feeding batches of op slices to the Runner.\n\nYou can probably also test the batchedOp methods as a part of Runner, merging the two ideas above.  You will probably find that it then makes sense to move the execute methods off batchedOp onto Runner and make batchedOp a dumb data struct/data carrier (probably keeping the append method), which I think I suggested previously and also pprabhu did.",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d63f05e_23f01234",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "I don\u0027t see what the point of this is.  Returning nil will cause RunInTransaction to commit any changes (but there are no changes since we do not call Save()).\n\nHence we may as well return an error here.  The revert bool seems redundant and semantically equal to returning an error.\n\nEdit: so I think you\u0027re adding all of these new abstractions for the sole purpose of attaching a different error to a single op.  I\u0027m pretty sure there\u0027s a simpler way of doing this, such as a bool guilty flag on the op so you can check if a single op was guilty.",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 13
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9de89562_43c124dd",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/types/types.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "typo?",
+      "range": {
+        "startLine": 29,
+        "startChar": 65,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45563f5f_20f0c253",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/types/types.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-05T00:20:37Z",
+      "side": 1,
+      "message": "typo its possessive?",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
