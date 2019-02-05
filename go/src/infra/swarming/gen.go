@@ -15,7 +15,7 @@
 // Code generated but not really. DO NOT EDIT.
 // That's not really true but we need to silence golint.
 
-package swarming_v1
+package swarming
 
 //go:generate cproto -proto-path ../../../../luci/appengine/swarming/proto/api ../../../../luci/appengine/swarming/proto/api
 //go:generate svcdec -type ExternalSchedulerServer
