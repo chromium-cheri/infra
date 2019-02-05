@@ -86,6 +86,30 @@
       "revId": "3f4f7d99432c4bd7d6887d973594b69939f7fea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35236b99_ca5b11b3",
+        "filename": "appengine/monorail/elements/redux/redux-mixin.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-05T19:38:20Z",
+      "side": 0,
+      "message": "Agreed. Thanks for simplifying that.",
+      "parentUuid": "72b84247_2a10e635",
+      "range": {
+        "startLine": 312,
+        "startChar": 2,
+        "endLine": 312,
+        "endChar": 19
+      },
+      "revId": "3f4f7d99432c4bd7d6887d973594b69939f7fea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
