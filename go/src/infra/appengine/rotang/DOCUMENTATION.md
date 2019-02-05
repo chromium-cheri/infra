@@ -84,6 +84,8 @@ Already scheduled shifts will be unaffected , you'll have to swap  with someone 
 - Follow link [Upload Legacy JSON rota configuration](https://rota-ng.appspot.com/upload) and select the legacy JSON file.
 - Submit
 
+Note: Remember to update the e-mail `Subject` and `Body` with the new template expands. Also set `StartTime` to a sensible value.
+
 #### Configuration Options
 
 
@@ -209,6 +211,10 @@ Already scheduled shifts will be unaffected , you'll have to swap  with someone 
     Number of days before an on-call shift to send mails out.
 
     Note: *No mails will be produced until the rotation is enabled.*
+
+  * **Email Notify Enable**
+
+    Used to Enable/Disable sending mail notifications.
 
   * **Members**
 
