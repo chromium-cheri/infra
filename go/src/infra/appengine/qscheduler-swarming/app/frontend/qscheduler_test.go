@@ -20,8 +20,10 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/luci/appengine/gaetesting"
+	"go.chromium.org/luci/appengine/tq/tqtesting"
 
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
+	"infra/appengine/qscheduler-swarming/app/taskqueue"
 	"infra/qscheduler/qslib/tutils"
 	swarming "infra/swarming"
 )
@@ -29,6 +31,9 @@ import (
 func TestAssignTasks(t *testing.T) {
 	Convey("Given a testing context with a scheduler pool", t, func() {
 		ctx := gaetesting.TestingContext()
+		tq := tqtesting.GetTestable(ctx, &taskqueue.Dispatcher)
+		tq.CreateQueues()
+
 		poolID := "Pool1"
 		admin := &QSchedulerAdminServerImpl{}
 		sch := &QSchedulerServerImpl{}

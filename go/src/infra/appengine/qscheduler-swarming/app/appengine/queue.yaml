@@ -1,0 +1,3 @@
+queue:
+- name: flush-task-events
+  rate: 100/s

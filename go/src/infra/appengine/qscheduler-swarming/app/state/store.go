@@ -21,14 +21,15 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/logging"
 
-	"google.golang.org/appengine/delay"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
 	"infra/appengine/qscheduler-swarming/app/state/types"
+	"infra/appengine/qscheduler-swarming/app/taskqueue"
 	"infra/qscheduler/qslib/metrics"
 	"infra/qscheduler/qslib/reconciler"
 	"infra/qscheduler/qslib/scheduler"
@@ -174,34 +175,26 @@ func operationRunner(op types.Operation, store *Store) func(context.Context) err
 			return err
 		}
 
-		// This call emits a task queue entry if and only if the datastore
-		// transaction completes successfully.
-		eList := &metrics.EventList{Events: m.taskEvents}
-		eventBytes, err := proto.Marshal(eList)
+		err = flushEventsViaTQ(ctx, m.taskEvents)
 		if err != nil {
 			return err
 		}
-		flushMetrics.Call(ctx, eventBytes)
 
 		return nil
 	}
 }
 
-var flushMetrics *delay.Function
+func flushEventsViaTQ(ctx context.Context, m []*metrics.TaskEvent) error {
+	eList := &metrics.EventList{Events: m}
+	logging.Debugf(ctx, "Enqueueing task to flush %d task events, %d bytes", len(eList.Events))
 
-func init() {
-	flushMetrics = delay.Func("flushMetrics", doFlush)
-}
-
-func doFlush(ctx context.Context, eventsProto []byte) error {
-	events := &metrics.EventList{}
-	if err := proto.Unmarshal(eventsProto, events); err != nil {
-		return err
+	task := &tq.Task{
+		Payload: eList,
 	}
 
-	logging.Debugf(ctx, "Flushing events: \n%s", proto.MarshalTextString(events))
-
-	// TODO(akeshet): Write event records to BigQuery table.
+	if err := taskqueue.Dispatcher.AddTask(ctx, task); err != nil {
+		return errors.Wrap(err, "unable to flush taskqueue events")
+	}
 
 	return nil
 }

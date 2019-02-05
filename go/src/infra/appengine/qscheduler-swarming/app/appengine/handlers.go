@@ -22,6 +22,7 @@ import (
 	"infra/appengine/qscheduler-swarming/app/config"
 	"infra/appengine/qscheduler-swarming/app/cron"
 	"infra/appengine/qscheduler-swarming/app/frontend"
+	"infra/appengine/qscheduler-swarming/app/taskqueue"
 
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/common/data/rand/mathrand"
@@ -41,6 +42,7 @@ func init() {
 	standard.InstallHandlers(r)
 	frontend.InstallHandlers(r, mwBase)
 	cron.InstallHandlers(r, mwBase)
+	taskqueue.Dispatcher.InstallRoutes(r, mwBase)
 
 	config.SetupValidation()
 
