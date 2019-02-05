@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a322c220_ada7bd83",
+        "filename": "appengine/monorail/static/js/autolink_test.html",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-05T22:17:26Z",
+      "side": 1,
+      "message": "Ack. Can go through and remove these.",
+      "parentUuid": "e4673583_0adfeb07",
+      "range": {
+        "startLine": 7,
+        "startChar": 2,
+        "endLine": 7,
+        "endChar": 15
+      },
+      "revId": "16117fe7ff92326c4853e20349a73f93e5f46df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c9491952_0cc4c54f",
         "filename": "appengine/monorail/static/js/monitoring/ts-mon.js",
         "patchSetId": 14
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-05T22:11:34Z",
       "side": 1,
       "message": "I like the original format since it\u0027s more compact, and grammatically \"Rights\" and \"Reserved\" should not be capitalized. Also the line-comment format is what Chromium seems to use:\nhttps://cs.chromium.org/search/?q\u003d%22the+chromium+authors%22\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "range": {
+        "startLine": 5,
+        "startChar": 1,
+        "endLine": 5,
+        "endChar": 3
+      },
+      "revId": "16117fe7ff92326c4853e20349a73f93e5f46df2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fa84411_3566ca02",
+        "filename": "appengine/monorail/static/js/monitoring/ts-mon.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-05T22:17:26Z",
+      "side": 1,
+      "message": "Cool, I have no strong opinion. I made an arbitrary call because I noticed there were like 3-4 different license formats that Monorail files used, and I just picked one to try to make them all more consistent. \n\nCan change them to this style in a followup CL.",
+      "parentUuid": "c9491952_0cc4c54f",
       "range": {
         "startLine": 5,
         "startChar": 1,
