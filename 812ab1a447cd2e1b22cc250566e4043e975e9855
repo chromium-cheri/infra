@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "7c7c8e10_5db0508b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-05T12:50:45Z",
+      "side": 1,
+      "message": "Well, technically it is exported; the runtime information is generated and someone can reflect an instance and interact with the property. I prefer to make it lower case to be clearer.",
+      "parentUuid": "aaa746f8_dda1b0d8",
+      "revId": "812ab1a447cd2e1b22cc250566e4043e975e9855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d35efb1_66737751",
         "filename": "go/src/infra/qscheduler/qslib/metrics/metrics.proto",
         "patchSetId": 4
