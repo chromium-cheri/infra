@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "fa9757e3_a530caa2",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-05T01:35:22Z",
+      "side": 1,
+      "message": "Ah ok, why make TaskEvents exported then?",
+      "parentUuid": "dc1c96bc_ffa52efb",
+      "revId": "812ab1a447cd2e1b22cc250566e4043e975e9855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d35efb1_66737751",
         "filename": "go/src/infra/qscheduler/qslib/metrics/metrics.proto",
         "patchSetId": 4
