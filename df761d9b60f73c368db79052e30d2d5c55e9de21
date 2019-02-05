@@ -46,6 +46,30 @@
       "revId": "df761d9b60f73c368db79052e30d2d5c55e9de21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe2053bc_d02ad488",
+        "filename": "appengine/monorail/features/test/hotlistissuescsv_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-05T16:31:07Z",
+      "side": 1,
+      "message": "I added another case to each test so that each one is testing both user ID and email in the URL.",
+      "parentUuid": "9bcc99cc_7cd34aaf",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 31
+      },
+      "revId": "df761d9b60f73c368db79052e30d2d5c55e9de21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
