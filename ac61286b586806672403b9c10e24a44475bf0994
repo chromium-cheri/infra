@@ -198,6 +198,47 @@
       "revId": "ac61286b586806672403b9c10e24a44475bf0994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "336cbb39_767e36c1",
+        "filename": "go/src/infra/qscheduler/qslib/metrics/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-05T00:45:04Z",
+      "side": 1,
+      "message": "As you prefer. I don\u0027t have any opinion.",
+      "parentUuid": "5640c699_d613b664",
+      "range": {
+        "startLine": 132,
+        "startChar": 57,
+        "endLine": 132,
+        "endChar": 64
+      },
+      "revId": "ac61286b586806672403b9c10e24a44475bf0994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2eb71b2c_02fab2bb",
+        "filename": "go/src/infra/qscheduler/qslib/metrics/metrics.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-05T00:45:04Z",
+      "side": 1,
+      "message": "Note that I don\u0027t know if bqschemaupdater supports oneof, you may want to double check with Nodir, or (better) try it right away to see the result.",
+      "revId": "ac61286b586806672403b9c10e24a44475bf0994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
