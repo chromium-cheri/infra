@@ -22,6 +22,47 @@
       "revId": "3f4f7d99432c4bd7d6887d973594b69939f7fea1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f2e4b0c_3dda2298",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-05T00:01:26Z",
+      "side": 0,
+      "message": "I think when I was testing I noticed that hash changes did trigger page.js handlers to launch. I noticed that if I typed in the comment form then deleted a comment, for example, it\u0027d show the confirmation for whether you wanted to discard changes. \n\nSo I think maybe somehow that might have caused this regression. I feel like there might be some sort of bug in how the routing handlers are set up to look into here.",
+      "parentUuid": "e93d88dd_8c16bdb1",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 228,
+        "endChar": 16
+      },
+      "revId": "3f4f7d99432c4bd7d6887d973594b69939f7fea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b56d13c_03102bfc",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-05T00:01:26Z",
+      "side": 0,
+      "message": "Nit: Removing this seems to get rid of the link styling for menu items which makes it harder to tell that they\u0027re clickable. \n\nThis is something I\u0027ve always struggled a bit with coming up with a clean solution for. Some people add \"javascript:void();\" to the href attribute of \u003ca\u003e tags meant to launch scripts, but it feels pretty nonstandard, and I think it will be blocked by Polymer Resin anyways (since it\u0027s a script). \n\nProbably the best would be to add a link color to the CSS for \u003ca\u003e tags that don\u0027t have href attributes set. It\u0027s not perfect because different browsers have different default link colors and AFAIK there\u0027s no way to tell the browser to \"make this look like a native link\". But eventually we\u0027ll probably want to make sure all the links in Monorail, including the FLT page, use a specific explicitly defined link color of our choices, anyways.",
+      "revId": "3f4f7d99432c4bd7d6887d973594b69939f7fea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
