@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9cfe8114_c7336b22",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-05T08:51:53Z",
+      "side": 1,
+      "message": "nit: your could just guard this attribute instead of the whole element to reduce copypasta, then you also wouldn\u0027t need else branch",
+      "range": {
+        "startLine": 147,
+        "startChar": 49,
+        "endLine": 147,
+        "endChar": 56
+      },
+      "revId": "980692ce57698f88338174f3eb05f907a796702e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
