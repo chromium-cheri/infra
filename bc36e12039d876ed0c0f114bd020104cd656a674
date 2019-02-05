@@ -16,6 +16,24 @@
       "revId": "bc36e12039d876ed0c0f114bd020104cd656a674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c4aafba_38e91b25",
+        "filename": "go/src/infra/swarming/gen.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T19:03:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5aa5d25_436b6334",
+      "revId": "bc36e12039d876ed0c0f114bd020104cd656a674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
