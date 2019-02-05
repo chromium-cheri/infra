@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18de7558_62a1f52e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a4ae898_1479695c",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d00a1a6_012a40fe",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
         "patchSetId": 33
@@ -39,6 +63,24 @@
       "revId": "604199529565748a009839d85203050454c93cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0dc881b_2a30fb44",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "I can consider architectural changes in a follow-up.",
+      "parentUuid": "7d00a1a6_012a40fe",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "06734886_a5ad552e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b482e180_ead89fd8",
+      "range": {
+        "startLine": 88,
+        "startChar": 33,
+        "endLine": 88,
+        "endChar": 34
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9c7d040_b8a8824a",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
         "patchSetId": 33
@@ -79,6 +145,24 @@
       "revId": "604199529565748a009839d85203050454c93cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "855eb3b0_d51390c3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "There is no guarantee that each reader will read from this channel (because that reader\u0027s context might end up getting cancelled prior to their read). So, this needs to be a buffered channel (as it is) to avoid this.",
+      "parentUuid": "a9c7d040_b8a8824a",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "fb377c7f_2adbe8d9",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "See above regarding this channel.\n\nI do want such a prod vs. test distinction for the requests channel. Adding a TODO for that.",
+      "parentUuid": "1c6b7936_42a5cb82",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f892e420_72acaa53",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
         "patchSetId": 33
@@ -119,6 +227,24 @@
       "revId": "604199529565748a009839d85203050454c93cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf5bba6_855de8cc",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f892e420_72acaa53",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "4788042d_089675c5",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "79aa33ff_1f4eb1e3",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "559bd612_abaad2c1",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
         "patchSetId": 33
@@ -156,6 +300,24 @@
     },
     {
       "key": {
+        "uuid": "2ce261f2_c4844d79",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "559bd612_abaad2c1",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb0a7c0d_055a0c53",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
         "patchSetId": 33
@@ -170,6 +332,24 @@
       "revId": "604199529565748a009839d85203050454c93cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc9a1811_a6fa6e12",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "ACK. I think adding yet another level of indirection is not worth the indentation saving.",
+      "parentUuid": "eb0a7c0d_055a0c53",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -196,6 +376,30 @@
     },
     {
       "key": {
+        "uuid": "f488ac76_72cb4402",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "339a0982_0ce5fff1",
+      "range": {
+        "startLine": 246,
+        "startChar": 18,
+        "endLine": 246,
+        "endChar": 21
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e685c3f7_bcbb88ac",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
         "patchSetId": 33
@@ -213,6 +417,24 @@
     },
     {
       "key": {
+        "uuid": "a84e67a4_6e95fd84",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "that\u0027s unnecessary, and presumably just closing the channel is more performant.\n\nAlso, closing the channel means a `err, ok :\u003d \u003c- done` read would behave differently.",
+      "parentUuid": "e685c3f7_bcbb88ac",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cd3818d_ddaf971f",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner_test.go",
         "patchSetId": 33
@@ -227,6 +449,24 @@
       "revId": "604199529565748a009839d85203050454c93cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29a32b2b_f26ca833",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner_test.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "This also tests runRequestsInBatches, which is the heart of Batcher.\n\nThe Batcher setup and Close methods are also tested (and bugs were found). Though that could be more explicit.\n\nIn a follow-up, I\u0027m likely to get rid of this error propagation behavior entirely (an error in one request, as long as it doesn\u0027t corrupt the state, shouldn\u0027t prevent other requests from running in the same batch) so I\u0027ll be revisiting this test in a future CL. At that point, I can consider simplifying the test harness.",
+      "parentUuid": "1cd3818d_ddaf971f",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -253,6 +493,30 @@
     },
     {
       "key": {
+        "uuid": "d15ab395_ab48b301",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "a bool flag on the guilty op won\u0027t work in my follow-up, in which an erroneous op doesn\u0027t abort the batch (and therefore there could be multiple error batches).\n\nSo, in that follow-up, will address this.",
+      "parentUuid": "4d63f05e_23f01234",
+      "range": {
+        "startLine": 200,
+        "startChar": 0,
+        "endLine": 200,
+        "endChar": 13
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9de89562_43c124dd",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/types/types.go",
         "patchSetId": 33
@@ -276,6 +540,30 @@
     },
     {
       "key": {
+        "uuid": "03c133fa_59434909",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/types/types.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9de89562_43c124dd",
+      "range": {
+        "startLine": 29,
+        "startChar": 65,
+        "endLine": 29,
+        "endChar": 79
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45563f5f_20f0c253",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/types/types.go",
         "patchSetId": 33
@@ -296,6 +584,30 @@
       "revId": "604199529565748a009839d85203050454c93cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "049bd6f7_e6c6585e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/types/types.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-05T18:49:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45563f5f_20f0c253",
+      "range": {
+        "startLine": 31,
+        "startChar": 34,
+        "endLine": 31,
+        "endChar": 39
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
