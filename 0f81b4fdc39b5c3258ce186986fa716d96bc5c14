@@ -22,6 +22,30 @@
       "revId": "0f81b4fdc39b5c3258ce186986fa716d96bc5c14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2179bea3_7cdd707a",
+        "filename": "appengine/monorail/elements/mr-dropdown/mr-dropdown.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-06T19:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a203f661_25cffa0a",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "0f81b4fdc39b5c3258ce186986fa716d96bc5c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
