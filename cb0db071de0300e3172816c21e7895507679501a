@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "927fa58b_937c127d",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-06T18:47:15Z",
+      "side": 1,
+      "message": "Could you check local_id instead?  It could be useful for some clients to be able to reference other issues in the same project by just supplying the local_id with no project name.",
+      "revId": "cb0db071de0300e3172816c21e7895507679501a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
