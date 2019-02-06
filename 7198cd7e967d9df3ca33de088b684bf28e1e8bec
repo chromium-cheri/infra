@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b56d254e_06378302",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/wipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-06T00:22:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d66b0234_d9ce9246",
+      "revId": "7198cd7e967d9df3ca33de088b684bf28e1e8bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "911f04a3_0a83fa0c",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/wipe.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "7198cd7e967d9df3ca33de088b684bf28e1e8bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f94feba_dabc43ff",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/wipe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-06T00:22:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "911f04a3_0a83fa0c",
+      "revId": "7198cd7e967d9df3ca33de088b684bf28e1e8bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
