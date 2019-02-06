@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a203f661_25cffa0a",
+        "filename": "appengine/monorail/elements/mr-dropdown/mr-dropdown.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-06T01:30:55Z",
+      "side": 1,
+      "message": "Giving the \u003chr\u003e a margin creates weird tiny pockets of whitespace above and below - could they be removed?\n\n(I implemented these changes in the abandoned previous CL if you want to check it out)\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1357212/16/appengine/monorail/static/js/elements/mr-dropdown.js#122",
+      "range": {
+        "startLine": 57,
+        "startChar": 10,
+        "endLine": 57,
+        "endChar": 28
+      },
+      "revId": "0f81b4fdc39b5c3258ce186986fa716d96bc5c14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
