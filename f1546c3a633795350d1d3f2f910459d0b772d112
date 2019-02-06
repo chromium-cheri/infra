@@ -48,6 +48,98 @@
     },
     {
       "key": {
+        "uuid": "ad904bd2_8f8b8510",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "example\n\nmaybe add:\n* for CrOS, because more than \u003e800 software packages are in every build,\n  this edge is the package and its immediate dependencies.\n\nLater, FindIt can add an understanding of Package file manifests, as an optimization.",
+      "range": {
+        "startLine": 9,
+        "startChar": 48,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f64734a_17717935",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "Mismatch",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73851ecb_d023fdce",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "This could be several megabytes long; is that okay?",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3edad29a_50743b57",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "I don\u0027t think this will have any meaning to CrOS.",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6be45e0_59e0105d",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -64,6 +156,52 @@
         "startChar": 8,
         "endLine": 67,
         "endChar": 33
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c80b4e7f_1a972fea",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "I think that this will always be root or manifest-internal (where the Annealing snapshots are) for CrOS.",
+      "range": {
+        "startLine": 74,
+        "startChar": 72,
+        "endLine": 74,
+        "endChar": 79
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d3cbe34_088c536a",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "Do you mean \"should\" since the field name is root_repo_revision?",
+      "range": {
+        "startLine": 80,
+        "startChar": 23,
+        "endLine": 80,
+        "endChar": 26
       },
       "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -94,6 +232,29 @@
     },
     {
       "key": {
+        "uuid": "9e44cf53_53ab556e",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "I don\u0027t think that CrOS can use this.",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e23b2c0_45692ae7",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -110,6 +271,98 @@
         "startChar": 5,
         "endLine": 92,
         "endChar": 11
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92e32d1d_9b9858ae",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "Will FindIt always invoke our parent-bisect builder and then we will use this field to know which child builder to bisect run?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acdc3396_8765040e",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "Is this output_nodes?",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0745a88f_7f8a2037",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "I don\u0027t think CrOS can use this.",
+      "range": {
+        "startLine": 111,
+        "startChar": 18,
+        "endLine": 111,
+        "endChar": 37
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74ec9c4_03c3c816",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1196209
+      },
+      "writtenOn": "2019-02-06T01:25:56Z",
+      "side": 1,
+      "message": "Since our bisect builds will only be testing a single revision, we set this if the bisect build fails and leave it empty if the bisect build succeeds?",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 16
       },
       "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
