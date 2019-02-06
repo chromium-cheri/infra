@@ -1,6 +1,8 @@
-// Copyright 2019 The Chromium Authors. All rights reserved.
-// Use of this source code is governed by a BSD-style license that can be
-// found in the LICENSE file.
+/* Copyright 2019 The Chromium Authors. All Rights Reserved.
+ *
+ * Use of this source code is governed by a BSD-style
+ * license that can be found in the LICENSE file.
+ */
 
 import '../../../node_modules/@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
@@ -160,7 +162,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
           <template is="dom-if" if="[[statuses.length]]">
             <label for="statusInput">Status:</label>
 
-            <select id="statusInput">
+            <select id="statusInput" on-change="_statusInputChanged">
               <template is="dom-repeat" items="[[_statusesGrouped]]" as="group">
                 <optgroup label$="[[group.name]]" hidden$="[[!group.name]]">
                   <template is="dom-repeat" items="[[group.statuses]]">
@@ -191,6 +193,15 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                 </template>
               </template>
             </select>
+
+            <template is="dom-if" if="[[_showMergedInto]]">
+              <label for="mergedIntoInput">Merged into:</label>
+
+              <mr-edit-field
+                id="mergedIntoInput"
+                initial-values="[[_mapIssueRefsToIssueStrings(mergedInto, projectName)]]"
+              ></mr-edit-field>
+            </template>
           </template>
 
 
@@ -285,7 +296,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
             <label for="blockedOnInput" on-click="_clickLabelForCustomInput">Blocked on:</label>
             <mr-edit-field
               id="blockedOnInput"
-              initial-values="[[_mapBlockerRefsToIdStrings(blockedOn, projectName)]]"
+              initial-values="[[_mapIssueRefsToIssueStrings(blockedOn, projectName)]]"
               name="blocked-on"
               multi
             ></mr-edit-field>
@@ -293,7 +304,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
             <label for="blockingInput" on-click="_clickLabelForCustomInput">Blocking:</label>
             <mr-edit-field
               id="blockingInput"
-              initial-values="[[_mapBlockerRefsToIdStrings(blocking, projectName)]]"
+              initial-values="[[_mapIssueRefsToIssueStrings(blocking, projectName)]]"
               name="blocking"
               multi
             ></mr-edit-field>
@@ -371,7 +382,11 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
         type: Array,
         value: () => [],
       },
-      status: String,
+      status: {
+        type: String,
+        value: '',
+        observer: '_initialStatusChanged',
+      },
       statuses: {
         type: Array,
         value: () => [],
@@ -384,6 +399,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
         type: Array,
         value: () => [],
       },
+      mergedInto: Object,
       ownerName: {
         type: String,
         value: '',
@@ -441,6 +457,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
         type: Array,
         computed: '_computeDerivedCCs(cc)',
       },
+      _showMergedInto: Boolean,
     };
   }
 
@@ -519,6 +536,21 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
       const newStatus = statusInput.value;
       if (newStatus !== this.status) {
         result['status'] = newStatus;
+      }
+    }
+
+    console.log('this.mergedInto', this.mergedInto);
+    console.log('_showMergedInto', this._showMergedInto);
+    console.log(
+      'mergedIntoInput', root.querySelector('#mergedIntoInput').getValue());
+    if (this.mergedInto && !this._showMergedInto) {
+      result['mergedInto'] = '';
+    } else if (this._showMergedInto) {
+      const newMergedInto = root.querySelector('#mergedIntoInput').getValue();
+      const oldMergedInto = this._mapIssueRefsToIssueStrings(
+        this.mergedInto, this.projectName);
+      if (newMergedInto !== oldMergedInto) {
+        result['mergedInto'] = newMergedInto;
       }
     }
 
@@ -660,8 +692,22 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
     ];
   }
 
-  _mapBlockerRefsToIdStrings(arr, projectName) {
-    if (!arr || !arr.length) return [];
+  _statusInputChanged() {
+    const statusInput = dom(this.root).querySelector('#statusInput');
+    this._showMergedInto = (statusInput.value === 'Duplicate');
+    console.log('_statusInputChanged', statusInput.value);
+  }
+
+  _initialStatusChanged() {
+    this._showMergedInto = (this.status === 'Duplicate');
+    console.log('_initialStatusChanged', this.status);
+  }
+
+  _mapIssueRefsToIssueStrings(arr, projectName) {
+    if (!arr) return [];
+    if (!Array.isArray(arr)) {
+      arr = [arr];
+    }
     return arr.map((v) => {
       if (v.projectName === projectName) {
         return `${v.localId}`;
