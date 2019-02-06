@@ -3,7 +3,7 @@
  * Use of this source code is governed by a BSD-style
  * license that can be found in the LICENSE file.
  */
- 
+
 class MrFlipper extends HTMLElement {
 
   static is() {
@@ -105,7 +105,7 @@ class MrFlipper extends HTMLElement {
           justify-content: center;
           flex-direction: column;
           // TODO(zhangtiff): Replace this with a global link color variable.
-          --mr-flipper-link-color: #00c;
+          --mr-flipper-link-color: var(--chops-link-color);
         }
         a {
           display: block;
