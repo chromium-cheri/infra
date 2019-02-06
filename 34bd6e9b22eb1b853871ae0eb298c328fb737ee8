@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7046579_b9d1570d",
+        "filename": "appengine/monorail/templates/tracker/issue-comment-normal-part.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-06T00:34:51Z",
+      "side": 1,
+      "message": "Where is this closed?",
+      "range": {
+        "startLine": 5,
+        "startChar": 6,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "34bd6e9b22eb1b853871ae0eb298c328fb737ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
