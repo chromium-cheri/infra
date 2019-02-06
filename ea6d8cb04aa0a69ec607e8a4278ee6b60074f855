@@ -20,6 +20,24 @@
     },
     {
       "key": {
+        "uuid": "649eabf8_fe3ded41",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-06T22:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df4c4ee3_e70ccf80",
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7ed3342_68f98f7b",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 2
@@ -38,6 +56,24 @@
     },
     {
       "key": {
+        "uuid": "574a5b1f_bc8a77cd",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-06T22:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7ed3342_68f98f7b",
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12b8e55d_b15cf3ab",
         "filename": "appengine/findit/index.yaml",
         "patchSetId": 2
@@ -49,6 +85,30 @@
       "writtenOn": "2019-02-06T00:20:53Z",
       "side": 1,
       "message": "once this is deployed, all legacy data are not included in the index. How should we deal with that?",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 18
+      },
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ffb1514_8e7d3ed2",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-06T22:38:05Z",
+      "side": 1,
+      "message": "My plan is to update legacy data after deployment and before making the new version default",
+      "parentUuid": "12b8e55d_b15cf3ab",
       "range": {
         "startLine": 244,
         "startChar": 2,
@@ -84,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "05368ee5_e7eb90c5",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-06T22:38:05Z",
+      "side": 1,
+      "message": "Other indexes are obsolete. I plan to have a clean up CL to get rid of false_rejection_count_last_week and impacted_cl_count_last_week",
+      "parentUuid": "c89ffe23_a3243f3a",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 22
+      },
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dc8a1127_0fdd7b9a",
         "filename": "appengine/findit/model/flake/flake.py",
         "patchSetId": 2
@@ -98,6 +182,24 @@
       "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a92a51ff_9d2c86dc",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-06T22:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc8a1127_0fdd7b9a",
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -124,6 +226,30 @@
     },
     {
       "key": {
+        "uuid": "cb0b4602_28639f7a",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-06T22:38:05Z",
+      "side": 1,
+      "message": "When new occurrence happens. See https://chromium-review.googlesource.com/c/infra/infra/+/1450651/2/appengine/findit/services/flake_detection/detect_flake_occurrences.py#430",
+      "parentUuid": "307183fe_b018534a",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 63
+      },
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d73ca7fd_a074291e",
         "filename": "appengine/findit/services/flake_issue_util.py",
         "patchSetId": 2
@@ -138,6 +264,24 @@
       "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab7d2eb_568958b7",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-06T22:38:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73ca7fd_a074291e",
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
