@@ -1,0 +1,143 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df4c4ee3_e70ccf80",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 366,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-06T00:20:53Z",
+      "side": 1,
+      "message": "Add a pylint disable here.",
+      "parentUuid": "4338f970_5b79d20f",
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7ed3342_68f98f7b",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-06T00:20:53Z",
+      "side": 1,
+      "message": "Same here",
+      "parentUuid": "41f03798_da064975",
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b8e55d_b15cf3ab",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-06T00:20:53Z",
+      "side": 1,
+      "message": "once this is deployed, all legacy data are not included in the index. How should we deal with that?",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 18
+      },
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c89ffe23_a3243f3a",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-06T00:20:53Z",
+      "side": 1,
+      "message": "Do we need to add `archived` here and other Flake-related index?",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 22
+      },
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8a1127_0fdd7b9a",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-06T00:20:53Z",
+      "side": 1,
+      "message": "whether to",
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "307183fe_b018534a",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-06T00:20:53Z",
+      "side": 1,
+      "message": "When reset back to False?",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 63
+      },
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d73ca7fd_a074291e",
+        "filename": "appengine/findit/services/flake_issue_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-06T00:20:53Z",
+      "side": 1,
+      "message": "ForClosedIssue\n\nI assume the input issues are closed ones",
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

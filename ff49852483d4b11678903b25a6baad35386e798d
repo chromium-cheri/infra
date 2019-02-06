@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b9d30757_8fc2ff2f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-06T00:20:53Z",
+      "side": 1,
+      "message": "Mind adding a brief explanation in the CL description?",
+      "parentUuid": "3fcfe3c1_9fb02294",
+      "range": {
+        "startLine": 9,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "ff49852483d4b11678903b25a6baad35386e798d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f7b4427_2df98e60",
         "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
         "patchSetId": 1
