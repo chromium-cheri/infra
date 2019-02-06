@@ -236,7 +236,7 @@ export class MrComments extends ReduxMixin(PolymerElement) {
       options.push({
         url: '#',
         text: text,
-        handler: this._toggleHideDeletedComment.bind(this, comment),
+        handler: this._toggleHideDeletedComment.bind(this, comment, !expanded),
       });
       options.push({separator: true});
     }
