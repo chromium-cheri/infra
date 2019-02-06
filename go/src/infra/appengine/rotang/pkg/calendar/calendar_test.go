@@ -111,7 +111,7 @@ func TestCreateEvent(t *testing.T) {
 	for _, tst := range tests {
 		t.Run(tst.name, func(t *testing.T) {
 			c := New(tst.credFunc)
-			_, err := c.CreateEvent(tst.ctx, tst.cfg, tst.shifts)
+			_, err := c.CreateEvent(tst.ctx, tst.cfg, tst.shifts, false)
 			if got, want := (err != nil), tst.fail; got != want {
 				t.Fatalf("%s: CreateEvent(ctx, _, _) = %t want: %t, err: %v", tst.name, got, want, err)
 			}
