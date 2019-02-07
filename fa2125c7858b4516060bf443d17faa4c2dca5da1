@@ -16,6 +16,24 @@
       "revId": "fa2125c7858b4516060bf443d17faa4c2dca5da1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a80caab_9a177c46",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-07T21:12:31Z",
+      "side": 1,
+      "message": "correct, it will be cancelled instead.",
+      "parentUuid": "96edbade_1912cd0f",
+      "revId": "fa2125c7858b4516060bf443d17faa4c2dca5da1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
