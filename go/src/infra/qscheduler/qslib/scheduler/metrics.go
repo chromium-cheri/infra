@@ -75,15 +75,28 @@ func eventEnqueued(request *TaskRequest, s *state, t time.Time) *metrics.TaskEve
 }
 
 // eventAssigned returns a TaskEvent for ASSIGNED events.
-func eventAssigned(request *TaskRequest, w *worker, preempting bool, preemptionCost balance, p int32,
+func eventAssigned(request *TaskRequest, w *worker, preempting bool, preemptionCost balance, p Priority,
 	provisionRequred bool, s *state, t time.Time) *metrics.TaskEvent {
 	e := eventCommon(request, w, s, t)
 	e.EventType = metrics.TaskEvent_ASSIGNED
 	e.AssignedDetails = &metrics.TaskEvent_AssignedDetails{
 		Preempting:        preempting,
 		PreemptionCost:    preemptionCost[:],
-		Priority:          p,
+		Priority:          int32(p),
 		ProvisionRequired: provisionRequred,
+	}
+	return e
+}
+
+func eventPreempted(request *TaskRequest, w *worker, priority Priority, preemptingRequest *TaskRequest,
+	preemptingPriority Priority, s *state, t time.Time) *metrics.TaskEvent {
+	e := eventCommon(request, w, s, t)
+	e.EventType = metrics.TaskEvent_PREEMPTED
+	e.PreemptedDetails = &metrics.TaskEvent_PreemptedDetails{
+		PreemptingAccountId: string(preemptingRequest.AccountID),
+		PreemptingPriority:  int32(preemptingPriority),
+		PreemptingTaskId:    string(preemptingRequest.ID),
+		Priority:            int32(priority),
 	}
 	return e
 }
