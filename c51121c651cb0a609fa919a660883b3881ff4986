@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1207afed_a1d20928",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T00:21:24Z",
+      "side": 1,
+      "message": "\u003e Missing copyright statement.\n\u003e Use the following for BSD:\n\u003e Copyright \u003cyear\u003e The \u003cgroup\u003e Authors. All rights reserved.\n\u003e Use of this source code is governed by a BSD-style license that can be\n\u003e found in the LICENSE file.\n\u003e \n\u003e Or the following for MIT: Copyright \u003cyear\u003e The \u003cgroup\u003e Authors\n\u003e \n\u003e Use of this source code is governed by a MIT-style\n\u003e license that can be found in the LICENSE file or at\n\u003e https://opensource.org/licenses/MIT\n\nPlease Fix",
+      "parentUuid": "f8c67488_f26d964e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "c51121c651cb0a609fa919a660883b3881ff4986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57c5800f_a52f5262",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T00:21:24Z",
+      "side": 1,
+      "message": "Nit: You can import @polymer/polymer/polymer-legacy.js here instead to import the NPM module. Using the named import style (which only works for NPM dependencies) makes it a bit easier to rearrange files without having to change all the named imports.",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 66
+      },
+      "revId": "c51121c651cb0a609fa919a660883b3881ff4986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd042f16_91cdfec1",
+        "filename": "appengine/monorail/elements/flt/mr-edit-metadata/mr-edit-status.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T00:21:24Z",
+      "side": 1,
+      "message": "Nit: When there\u0027s no Mergedinto field, it looks a bit odd that the status row has more space around it than the other input fields.",
+      "revId": "c51121c651cb0a609fa919a660883b3881ff4986",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
