@@ -1,0 +1,175 @@
+[
+    {
+        "name": "project",
+        "type": "RECORD",
+        "mode": "REQUIRED",
+        "fields": [
+            {
+                "name": "name",
+                "type": "STRING",
+                "mode": "REQUIRED"
+            },
+            {
+                "name": "gitURL",
+                "type": "STRING",
+                "mode": "REQUIRED"
+            },
+            {
+                "name": "gerrit",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                    {
+                        "name": "host",
+                        "type": "STRING",
+                        "mode": "REQUIRED"
+                    },
+                    {
+                        "name": "project",
+                        "type": "STRING",
+                        "mode": "REQUIRED"
+                    },
+                    {
+                        "name": "change",
+                        "type": "STRING",
+                        "mode": "REQUIRED"
+                    },
+                    {
+                        "name": "reportingDisabled",
+                        "type": "BOOLEAN",
+                        "mode": "REQUIRED"
+                    }
+                ]
+            },
+            {
+                "name": "luci",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                    {
+                        "name": "what-data-here",
+                        "type": "STRING",
+                        "mode": "REQUIRED"
+                    }
+                ]
+            }
+        ]
+    },
+    {
+        "name": "title",
+        "type": "STRING",
+        "mode": "REQUIRED"
+    },
+    {
+        "name": "patchsets",
+        "type": "RECORD",
+        "mode": "REPEATED",
+        "fields": [
+            {
+                "name": "number -valid-for-LUCI?",
+                "type": "INTEGER",
+                "mode": "REQUIRED"
+            },
+            {
+                "name": "gitRef",
+                "type": "STRING",
+                "mode": "REQUIRED"
+            },
+            {
+                "name": "files",
+                "type": "RECORD",
+                "mode": "REPEATED",
+                "fields": [
+                    {
+                        "name": "platforms",
+                        "type": "INTEGER",
+                        "mode": "REQUIRED"
+                    },
+                    {
+                        "name": "paths",
+                        "type": "STRING",
+                        "mode": "REPEATED"
+                    }
+                ]
+            },
+            {
+                "name": "analysis",
+                "type": "RECORD",
+                "mode": "NULLABLE",
+                "fields": [
+                    {
+                        "name": "request",
+                        "type": "RECORD",
+                        "mode": "NULLABLE",
+                        "fields": [
+                            {
+                                "name": "platforms",
+                                "type": "INTEGER",
+                                "mode": "REQUIRED"
+                            },
+                            {
+                                "name": "requestReceived",
+                                "type": "DATETIME",
+                                "mode": "REQUIRED"
+                            },
+                            {
+                                "name": "luciDatastoreID",
+                                "type": "INTEGER",
+                                "mode": "REQUIRED"
+                            }
+                        ]
+                    },
+                    {
+                        "name": "results",
+                        "type": "RECORD",
+                        "mode": "NULLABLE",
+                        "fields": [
+                            {
+                                "name": "platforms",
+                                "type": "INTEGER",
+                                "mode": "REQUIRED"
+                            },
+                            {
+                                "name": "state",
+                                "type": "STRING",
+                                "mode": "REQUIRED"
+                            },
+                            {
+                                "name": "comments",
+                                "type": "RECORD",
+                                "mode": "REPEATED",
+                                "fields": [
+                                    {
+                                        "name": "UUID",
+                                        "type": "STRING",
+                                        "mode": "REQUIRED"
+                                    },
+                                    {
+                                        "name": "creationTime",
+                                        "type": "DATETIME",
+                                        "mode": "REQUIRED"
+                                    },
+                                    {
+                                        "name": "analyzer",
+                                        "type": "STRING",
+                                        "mode": "REQUIRED"
+                                    },
+                                    {
+                                        "name": "category",
+                                        "type": "STRING",
+                                        "mode": "REQUIRED"
+                                    },
+                                    {
+                                        "name": "notUsefulCount",
+                                        "type": "INTEGER",
+                                        "mode": "REQUIRED"
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }
+        ]
+    }
+]
