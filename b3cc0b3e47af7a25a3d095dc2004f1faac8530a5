@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1cd260d5_bd39d70a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T22:27:08Z",
+      "side": 1,
+      "message": "Thanks! Added a detailed description to the CL.",
+      "parentUuid": "8834811d_bbe48e32",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4399e48_5de54b07",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d631db8c_524dbb25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T22:27:08Z",
+      "side": 1,
+      "message": "Sure! Added a detailed description to the CL.",
+      "parentUuid": "e4399e48_5de54b07",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "94110595_985db0d8",
+        "filename": "appengine/monorail/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T22:27:08Z",
+      "side": 1,
+      "message": "It\u0027s to catch sourcemaps which usually have file extensions like file.min.js.map",
+      "parentUuid": "e4f16d20_dc1e0491",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c50228c9_8432f52d",
         "filename": "appengine/monorail/Makefile",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2019-02-07T19:39:42Z",
       "side": 1,
       "message": "Could this be bundled as well so we could remove `deployed_node_modules` altogether?",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f30eaba_6d5be9e2",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T22:27:08Z",
+      "side": 1,
+      "message": "I think that makes sense to do. I\u0027ll save that change for a followup CL since this one is indeed getting kind of big.",
+      "parentUuid": "c50228c9_8432f52d",
       "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -93,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "711df868_5850931e",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T22:27:08Z",
+      "side": 1,
+      "message": "No strong opinion here. Changed the folder to dist since I think it is indeed a bit more standard. :)",
+      "parentUuid": "414ddd17_52c99dc0",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a26bda2e_10026356",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
         "patchSetId": 4
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "2e1477ec_ab1a948c",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T22:27:08Z",
+      "side": 1,
+      "message": "Yup. I ended changing how prpcClient was included on pages, and I figured it was easier/moved us closer to what we wanted long-term to remove the prpcCall wrapper than to try to rework the logic.",
+      "parentUuid": "a26bda2e_10026356",
+      "range": {
+        "startLine": 177,
+        "startChar": 22,
+        "endLine": 177,
+        "endChar": 44
+      },
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08ecf677_f6087f1d",
         "filename": "appengine/monorail/static_src/elements/mr-flipper.js",
         "patchSetId": 4
@@ -133,6 +253,42 @@
     },
     {
       "key": {
+        "uuid": "5c276e03_89e911d1",
+        "filename": "appengine/monorail/static_src/elements/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T22:27:08Z",
+      "side": 1,
+      "message": "This is an inconsistency between different elements. I haven\u0027t fixed it yet because I\u0027m not sure which style we should prefer.",
+      "parentUuid": "08ecf677_f6087f1d",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b87f6412_84045594",
+        "filename": "appengine/monorail/static_src/ezt-footer-scripts-package.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T22:27:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84d6b098_dab6faa4",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d70ecb9d_e8dd5777",
         "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
         "patchSetId": 4
@@ -147,6 +303,24 @@
       "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe84a59_60c48d8f",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-07T22:27:08Z",
+      "side": 1,
+      "message": "Changed to type\u003d\"module\" with defer.",
+      "parentUuid": "d70ecb9d_e8dd5777",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
