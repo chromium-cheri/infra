@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a677d6b8_e216d704",
+        "filename": "go/src/infra/tricium/appengine/common/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-07T23:58:13Z",
+      "side": 1,
+      "message": "Note that this will not work once there\u0027s more transient states as defined at https://cs.chromium.org/chromium/infra/luci/appengine/swarming/proto/api/swarming.proto?l\u003d1002",
+      "revId": "c4e33ae42b8f3c0b8cb08c49bd11c0b9d4403f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
