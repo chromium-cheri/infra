@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1619f867_138f2733",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-07T00:10:18Z",
+      "side": 1,
+      "message": "I think we should always show this",
+      "range": {
+        "startLine": 116,
+        "startChar": 10,
+        "endLine": 118,
+        "endChar": 16
+      },
+      "revId": "5dac25daea751a9f3b9dd3c211d2d34a847850b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
