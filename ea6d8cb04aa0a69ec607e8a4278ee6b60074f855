@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "3073d89e_54302c7d",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-07T00:57:56Z",
+      "side": 1,
+      "message": "Can we mention that as an AI in the bug or in the CL description?",
+      "parentUuid": "5ffb1514_8e7d3ed2",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 18
+      },
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c89ffe23_a3243f3a",
         "filename": "appengine/findit/index.yaml",
         "patchSetId": 2
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "Other indexes are obsolete. I plan to have a clean up CL to get rid of false_rejection_count_last_week and impacted_cl_count_last_week",
       "parentUuid": "c89ffe23_a3243f3a",
+      "range": {
+        "startLine": 257,
+        "startChar": 2,
+        "endLine": 257,
+        "endChar": 22
+      },
+      "revId": "ea6d8cb04aa0a69ec607e8a4278ee6b60074f855",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0038fcef_15552868",
+        "filename": "appengine/findit/index.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-07T00:57:56Z",
+      "side": 1,
+      "message": "Can you add a comment to mention that they are obsolete?",
+      "parentUuid": "05368ee5_e7eb90c5",
       "range": {
         "startLine": 257,
         "startChar": 2,
