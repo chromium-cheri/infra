@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4f42e65_10175d0a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/eventlog.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-07T00:41:12Z",
+      "side": 1,
+      "message": "nit: just initialize it right away, it is equivalent to doing it in init:\n\nvar tasks \u003d \u0026bqlog.Log{\n\tQueueName: \"flush-events\",\n\tDatasetID: \"qs_events\",\n\tTableID:   \"task_events\",\n}",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fcfe467_e843aee3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-07T00:41:12Z",
+      "side": 1,
+      "message": "if you want to test that that have been flushes, there\u0027s tq.GetScheduledTasks()[\"flush-events\"]. It should be pretty easy to at least test a number of submitted events. Their bodies are serialized, so testing their bodies will be a bit harder..",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae884d9c_fa59272d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-07T00:41:12Z",
+      "side": 1,
+      "message": "how many events are here usually? I think there\u0027s a limit on how many events can a transaction insert (something around 100, but I\u0027m not sure)",
+      "range": {
+        "startLine": 181,
+        "startChar": 35,
+        "endLine": 181,
+        "endChar": 45
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e434733_b7609d17",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-07T00:41:12Z",
+      "side": 1,
+      "message": "nit: return eventlog.TaskEvents(ctx, m.taskEvents...)",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 12
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c015987_046346bb",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-07T00:41:12Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 12
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
