@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f8ac8733_a069861b",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-07T20:59:24Z",
+      "side": 1,
+      "message": "Unrelated to this CL?\nPlease update the CL lower in the stack that introduced the eventAssigned function.",
+      "range": {
+        "startLine": 78,
+        "startChar": 95,
+        "endLine": 78,
+        "endChar": 103
+      },
+      "revId": "4124af79051fe37114dc7ae288c1720f111a5193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024f2f96_e177b89f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/metrics.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-07T20:59:24Z",
+      "side": 1,
+      "message": "Same comment as lower CL about using a struct to contain all these arguments.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 51
+      },
+      "revId": "4124af79051fe37114dc7ae288c1720f111a5193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
