@@ -347,6 +347,12 @@ WITH
                 AND 'REBASELINE' IN UNNEST(run.expected)))))
       FROM
         UNNEST(run.actual) AS actual) AS num_expected_runs,
+      (
+        # This is to count the unknown test results of the test.
+      SELECT
+        countif ( actual = 'UNKNOWN')
+      FROM
+        UNNEST(run.actual) AS actual) AS num_unknown_runs,
       run.actual,
       run.expected
     FROM
@@ -364,14 +370,17 @@ WITH
       # Ignore disabled tests.
       AND 'SKIP' NOT IN UNNEST(run.actual))
   WHERE
-    # For tests with patch, they failed if there is no success.
-    (step_name like '%(with patch)%' AND num_expected_runs = 0)
+    # For tests with patch, they failed if there is no success nor expected result,
+     # and not all results are UNKNOWN.
+    (step_name like '%(with patch)%' AND num_expected_runs = 0 AND
+     num_unknown_runs != ARRAY_LENGTH(actual))
     # For tests without patch, they passed if there is no failure.
     OR (step_name like '%(without patch)%' AND
       num_expected_runs = ARRAY_LENGTH(actual))
-    # For tests retry with patch, they failed if there is any failure.
+    # For tests retry with patch, they failed if there is any deterministic
+    # failure (result that is not success, expected or UNKNOWN).
     OR (step_name like '%(retry with patch)%' AND
-      num_expected_runs != ARRAY_LENGTH(actual))
+      num_expected_runs + num_unknown_runs != ARRAY_LENGTH(actual))
   ),
 
   # flaky_tests is to find the failed tests in flaky test steps (with patch).
