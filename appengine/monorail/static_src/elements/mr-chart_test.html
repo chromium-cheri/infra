@@ -1,0 +1,68 @@
+<meta charset="utf-8">
+<script src="/node_modules/wct-browser-legacy/browser.js"></script>
+<script type="module" src="./mr-chart.js"></script>
+
+<test-fixture id="basic">
+  <template>
+    <mr-chart project-name="rutabaga"></mr-chart>
+  </template>
+</test-fixture>
+
+<script type="module">
+import MrChart from './mr-chart.js';
+import AutoRefreshPrpcClient from '../prpc.js';
+
+// TODO(jeffcarp): Export prefix from prpc-client and use that.
+const xssiPrefix = ')]}\'';
+
+suite('MrChart', function() {
+  let dataLoadedPromise, element;
+
+  setup(function() {
+    window.CS_env = {
+      token: 'rutabaga-token',
+      tokenExpiresSec: 0,
+      app_version: 'rutabaga-version',
+    };
+    sinon.stub(AutoRefreshPrpcClient, 'isTokenExpired', () => false);
+    sinon.stub(window, 'fetch', () => {
+      return new Promise((resolve, reject) => {
+        const dataStr = JSON.stringify({
+          snapshotCount: [{count: 0}],
+          unsupportedField: [],
+          searchLimitReached: false,
+        });
+        const responseBody = new Blob([xssiPrefix + dataStr]);
+
+        resolve(new Response(responseBody, {
+          status: 201,
+          headers: {
+            'Content-type': 'application/json',
+            'X-Prpc-Grpc-Code': 0,
+          },
+        }));
+      });
+    });
+    // Stub RAF to execute immediately.
+    sinon.stub(window, 'requestAnimationFrame', (func) => func());
+
+    element = fixture('basic');
+  });
+
+  teardown(function() {
+    window.fetch.restore();
+    window.requestAnimationFrame.restore();
+    AutoRefreshPrpcClient.isTokenExpired.restore();
+  });
+
+  suite('constructor', function() {
+    test('sets this.projectname', () => {
+      assert.equal(element.projectName, 'rutabaga');
+    });
+
+    // TODO(jeffcarp): Add back test for data loading on instantiation.
+  });
+
+
+});
+</script>

@@ -8,6 +8,9 @@
   <a href="https://www.google.com/policies/privacy/">Privacy</a>
 </div>
 
+<script src="/static/build/ezt-element-package.min.js?version=[app_version]" nonce="[nonce]"></script>
+
+
   [include "debug.ezt"]
 
   [include "master-footer-shared.ezt"]
