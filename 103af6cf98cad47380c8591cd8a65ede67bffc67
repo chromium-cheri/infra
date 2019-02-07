@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "83a8af96_703e11f2",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/eventlog.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-07T18:44:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4f42e65_10175d0a",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 20
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fcfe467_e843aee3",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_test.go",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b556a18f_599e2356",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-07T18:44:03Z",
+      "side": 1,
+      "message": "ACK. Whether there were flushes is basically a side effect of the behavior that this is trying to test, so I\u0027d rather not test it here.",
+      "parentUuid": "7fcfe467_e843aee3",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 36
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae884d9c_fa59272d",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
         "patchSetId": 8
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-07T00:41:12Z",
       "side": 1,
       "message": "how many events are here usually? I think there\u0027s a limit on how many events can a transaction insert (something around 100, but I\u0027m not sure)",
+      "range": {
+        "startLine": 181,
+        "startChar": 35,
+        "endLine": 181,
+        "endChar": 45
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34e8f2e0_e63f43fa",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-07T18:44:03Z",
+      "side": 1,
+      "message": "There would be probably 0-100  events here.\n\nHowever, I thought the limit was on how many taskqueue entries can be emitted within a transaction? This is the number of rows. All the rows are being emitted by a single taskqueue task I believe (it\u0027s a single call to bq.Insert)\n\nCorrect me if I\u0027m wrong and that bq.Insert emits a separate task for each row.",
+      "parentUuid": "ae884d9c_fa59272d",
       "range": {
         "startLine": 181,
         "startChar": 35,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "17f4db32_77aaea73",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-07T18:44:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e434733_b7609d17",
+      "range": {
+        "startLine": 181,
+        "startChar": 2,
+        "endLine": 185,
+        "endChar": 12
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c015987_046346bb",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5721a10_38c1e9f4",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-07T18:44:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c015987_046346bb",
+      "range": {
+        "startLine": 213,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 12
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
