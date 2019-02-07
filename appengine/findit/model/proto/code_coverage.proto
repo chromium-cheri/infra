@@ -8,33 +8,8 @@ package codecoverage;
 
 // Represents the code coverage for multiple full lines in the file.
 message LineRange {
-  // The first line in the range. Inclusive.
   int32 first = 1;
-
-  // The last line in the range. Inclusive.
-  // If not set, it is the same as `first` above.
   int32 last = 2;
-
-  // Meaning of values:
-  // * positive: the lines are covered.
-  // * zero: the lines are instrumented but not covered by tests.
-  // * negative: if the lines are uncoverable or uninstrumented
-  //
-  // If the coverage tool doesn't support counting how many times a line was
-  // executed, the value could only be 1 or 0; otherwise the value could be
-  // larger than 1. If the values ar the exactly the same for a few consecutive
-  // lines, they could be merged into one bigger line range.
-  // For example, four small ranges in the middle are merged into a bigger one.
-  // |line number|actual count|
-  // |28         |1           |   --->  LineRange(?, 28, 1)
-  // |29         |10          |   --->  LineRange(29, 32, 10)
-  // |30         |10          |
-  // |31         |10          |
-  // |32         |10          |
-  // |33         |1           |   --->  LineRange(33, ?, 1)
-  //
-  // TODO(crbug.com/925886): As of Jan 28th, 2019, there could be negative
-  // |count| in the metadata.
   int64 count = 3;
 }
 
@@ -223,24 +198,12 @@ message ConfigSetting {
 
 // Represents a code coverage report.
 message CoverageReport {
-  // Either a Gitiles commit or a Gerrit patch must be provided.
   GitilesCommit commit = 1;
   GerritPatch patch = 2;
 
-  // The build/test/etc configurations that were used to generate coverage data.
-  repeated ConfigSetting build_configs = 3;
-
-  // Code coverage info of individual source files.
+  repeated ConfigSetting configs = 3;
   repeated File files = 4;
-
-  // Code coverage info of individual source files saved in separate files.
-  repeated string file_shards = 5;
-
-  // Code coverage summary for all directories.
-  repeated GroupCoverageSummary dirs = 6;
-
-  // Code coverage summary for all crbug components.
-  repeated GroupCoverageSummary components = 7;
+  repeated GroupCoverageSummary aggregated_summaries = 5;
 
   // Code coverage summary for the root directory.
   repeated Metric summaries = 8;
