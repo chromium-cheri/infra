@@ -304,7 +304,7 @@ func (run *schedulerRun) Run(m MetricsSink) ([]*Assignment, error) {
 		// already running tasks that qualify.
 		run.reprioritizeRunningTasks(p)
 		// Step 4: Preempt any lower priority running tasks.
-		output = append(output, run.preemptRunningTasks(p)...)
+		output = append(output, run.preemptRunningTasks(p, m)...)
 		// Step 5: Give any requests that were throttled in this pass a chance to be scheduled
 		// during the final FreeBucket pass.
 		run.moveThrottledRequests(p)
@@ -453,7 +453,7 @@ func (run *schedulerRun) matchIdleBots(priority Priority, mf matcher, metrics Me
 			run.scheduler.state.applyAssignment(m)
 			output = append(output, m)
 			metrics.AddEvent(eventAssigned(match.request, w, false, balance{},
-				int32(priority), false /* TODO calculate provision_required */, run.scheduler.state,
+				priority, false /* TODO calculate provision_required */, run.scheduler.state,
 				run.scheduler.state.lastUpdateTime))
 			break
 		}
@@ -563,7 +563,7 @@ func workersBelow(ws map[WorkerID]*worker, priority Priority, accountID AccountI
 // preemptRunningTasks interrupts lower priority already-running tasks, and
 // replaces them with higher priority tasks. When doing so, it also reimburses
 // the account that had been charged for the task.
-func (run *schedulerRun) preemptRunningTasks(priority Priority) []*Assignment {
+func (run *schedulerRun) preemptRunningTasks(priority Priority, metrics MetricsSink) []*Assignment {
 	state := run.scheduler.state
 	var output []*Assignment
 	candidates := make([]*worker, 0, len(state.workers))
@@ -610,6 +610,14 @@ func (run *schedulerRun) preemptRunningTasks(priority Priority) []*Assignment {
 				Time:        state.lastUpdateTime,
 			}
 			run.assignRequestToWorker(worker.ID, m.node, priority)
+			metrics.AddEvent(
+				eventAssigned(
+					r, worker, true, worker.runningTask.cost, priority, false, /* TODO: calculate provision_requred */
+					state, state.lastUpdateTime))
+			metrics.AddEvent(
+				eventPreempted(
+					worker.runningTask.request, worker, worker.runningTask.priority,
+					m.request, priority, state, state.lastUpdateTime))
 			state.applyAssignment(mut)
 			output = append(output, mut)
 		}
