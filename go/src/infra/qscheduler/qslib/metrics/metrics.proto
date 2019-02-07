@@ -144,13 +144,29 @@ message TaskEvent {
   // COMPLETED event type.
   message CompletedDetails { }
 
-  oneof details {
-    EnqueuedDetails enqueued_details = 100;
-    AssignedDetails assigned_details = 101;
-    PreemptedDetails preempted_details = 102;
-    ReprioritizedDetails reprioritized_details = 103;
-    CompletedDetails completed_details = 104;
-  }
+  // Only one of the following details fields should be specified. However,
+  // we do not make use a of oneof{} field here, because that leads to
+  // a schema that is incompatible with bigquery export.
+
+  // EnqueuedDetails are details specific to an ENQUEUED event.
+  // Only one details field should be specified.
+  EnqueuedDetails enqueued_details = 100;
+
+  // AssignedDetails are details specific to an ASSIGNED event.
+  // Only one details field should be specified.
+  AssignedDetails assigned_details = 101;
+
+  // PreemptedDetails are details specific to an PREEMPTED event.
+  // Only one details field should be specified.
+  PreemptedDetails preempted_details = 102;
+
+  // ReprioritizedDetails are details specific to an REPRIORITIZED event.
+  // Only one details field should be specified.
+  ReprioritizedDetails reprioritized_details = 103;
+
+  // CompletedDetails are details specific to an COMPLETED event.
+  // Only one details field should be specified.
+  CompletedDetails completed_details = 104;
 }
 
 // EventList wraps a repeated TaskEvent.
