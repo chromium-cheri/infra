@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4cad0ea6_64b9f470",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-07T19:39:42Z",
+      "side": 0,
+      "message": "Great! Glad we can stop doing this.",
+      "range": {
+        "startLine": 72,
+        "startChar": 8,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "cfba068e008745ed805be3f7ad3278a9892fab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0468bdf_f66054fa",
+        "filename": "appengine/monorail/templates/framework/footer-script.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-07T19:39:42Z",
+      "side": 0,
+      "message": "Is this intentional?",
+      "revId": "cfba068e008745ed805be3f7ad3278a9892fab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

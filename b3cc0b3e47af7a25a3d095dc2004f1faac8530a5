@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4399e48_5de54b07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-07T19:39:42Z",
+      "side": 1,
+      "message": "Since this is such a big change can you elaborate on the description here?",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c50228c9_8432f52d",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-07T19:39:42Z",
+      "side": 1,
+      "message": "Could this be bundled as well so we could remove `deployed_node_modules` altogether?",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "414ddd17_52c99dc0",
+        "filename": "appengine/monorail/app.yaml.m4",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-07T19:39:42Z",
+      "side": 1,
+      "message": "In other projects I\u0027ve seen `dist` used as a folder name for built files. WDYT?",
+      "range": {
+        "startLine": 51,
+        "startChar": 15,
+        "endLine": 51,
+        "endChar": 20
+      },
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a26bda2e_10026356",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-07T19:39:42Z",
+      "side": 1,
+      "message": "Is this part of this CL?",
+      "range": {
+        "startLine": 177,
+        "startChar": 22,
+        "endLine": 177,
+        "endChar": 44
+      },
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
