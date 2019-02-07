@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "6f067f26_ad561829",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-07T23:24:48Z",
+      "side": 1,
+      "message": "I think that should be guaranteed.  Rather, the caller should probably pass in the channel so the caller is the one who owns the responsibility of reading back from it.  My experience has been that channels/goroutine/concurrency deserve the extra attention to avoid tricky bugs in even apparently very simple code.",
+      "parentUuid": "855eb3b0_d51390c3",
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1c6b7936_42a5cb82",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
         "patchSetId": 33
@@ -201,6 +219,30 @@
       "side": 1,
       "message": "See above regarding this channel.\n\nI do want such a prod vs. test distinction for the requests channel. Adding a TODO for that.",
       "parentUuid": "1c6b7936_42a5cb82",
+      "range": {
+        "startLine": 93,
+        "startChar": 22,
+        "endLine": 93,
+        "endChar": 25
+      },
+      "revId": "604199529565748a009839d85203050454c93cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da7f3795_a7c4fc37",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 33
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-07T23:24:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "fb377c7f_2adbe8d9",
       "range": {
         "startLine": 93,
         "startChar": 22,
