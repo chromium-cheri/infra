@@ -90,7 +90,7 @@ func (c *cmdEditIsolated) Run(a subcommands.Application, args []string, env subc
 		}
 	}()
 
-	authClient, err := mkAuthClient(ctx, authOpts)
+	_, authClient, err := getAuthClient(ctx, authOpts)
 	if err != nil {
 		logging.Errorf(ctx, "failed to create tempdir: %s", err)
 		return 1

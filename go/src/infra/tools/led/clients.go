@@ -16,13 +16,8 @@ import (
 )
 
 func newSwarmClient(ctx context.Context, authOpts auth.Options, swarmingHost string) (*auth.Authenticator, *http.Client, *swarming.Service, error) {
-	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
-	authClient, err := authenticator.Client()
-	switch {
-	case err == auth.ErrLoginRequired:
-		fmt.Fprintln(os.Stderr, "Login required: run `led auth-login`.")
-		os.Exit(1)
-	case err != nil:
+	authenticator, authClient, err := getAuthClient(ctx, authOpts)
+	if err != nil {
 		return nil, nil, nil, err
 	}
 
@@ -32,4 +27,14 @@ func newSwarmClient(ctx context.Context, authOpts auth.Options, swarmingHost str
 	}
 	swarm.BasePath = fmt.Sprintf("https://%s/_ah/api/swarming/v1/", swarmingHost)
 	return authenticator, authClient, swarm, nil
+}
+
+func getAuthClient(ctx context.Context, authOpts auth.Options) (*auth.Authenticator, *http.Client, error) {
+	authenticator := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
+	authClient, err := authenticator.Client()
+	if err == auth.ErrLoginRequired {
+		fmt.Fprintln(os.Stderr, "Login required: run `led auth-login`.")
+		os.Exit(1)
+	}
+	return authenticator, authClient, err
 }
