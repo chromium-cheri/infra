@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bb87b3a5_16447a2c",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-07T04:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3443105e_25f76166",
+      "range": {
+        "startLine": 5,
+        "startChar": 54,
+        "endLine": 5,
+        "endChar": 77
+      },
+      "revId": "37538492666fc1f94e919d4a0d67cec3c5e59e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1394e1ba_2d73fcd9",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-07T00:09:05Z",
       "side": 1,
       "message": "IIRC, {{}} is for bidirectional data binding, while [[]] is for readonly data binding.\n\nMind double check?",
+      "range": {
+        "startLine": 14,
+        "startChar": 102,
+        "endLine": 14,
+        "endChar": 127
+      },
+      "revId": "37538492666fc1f94e919d4a0d67cec3c5e59e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bf4c39_fc916d4b",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-07T04:50:06Z",
+      "side": 1,
+      "message": "For data binding, that\u0027s right. Though here it\u0027s an event listener.",
+      "parentUuid": "1394e1ba_2d73fcd9",
       "range": {
         "startLine": 14,
         "startChar": 102,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "701473ff_828e6fa3",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-07T04:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24a466f4_5d8deb3e",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 8
+      },
+      "revId": "37538492666fc1f94e919d4a0d67cec3c5e59e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08a0f9c7_2bec46d0",
         "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "66324545_d738b1e1",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-07T04:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08a0f9c7_2bec46d0",
+      "range": {
+        "startLine": 205,
+        "startChar": 8,
+        "endLine": 205,
+        "endChar": 29
+      },
+      "revId": "37538492666fc1f94e919d4a0d67cec3c5e59e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a758f7a2_16da3da8",
         "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
         "patchSetId": 5
@@ -105,6 +201,30 @@
       "writtenOn": "2019-02-07T00:09:05Z",
       "side": 1,
       "message": "what if it is null, undefined?",
+      "range": {
+        "startLine": 206,
+        "startChar": 17,
+        "endLine": 206,
+        "endChar": 28
+      },
+      "revId": "37538492666fc1f94e919d4a0d67cec3c5e59e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af127814_b1d9db79",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-07T04:50:06Z",
+      "side": 1,
+      "message": "\"\" is the default value from handler, so normally that should not happen. Add support for null and undefined.",
+      "parentUuid": "a758f7a2_16da3da8",
       "range": {
         "startLine": 206,
         "startChar": 17,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "295e03f8_03cf907f",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-07T04:50:06Z",
+      "side": 1,
+      "message": "Assuming you mean 2 buttons? Their functionalities will be duplicated when coexist. I\u0027d use a toggle button here.",
+      "parentUuid": "ba8300c1_1e38721c",
+      "range": {
+        "startLine": 228,
+        "startChar": 8,
+        "endLine": 232,
+        "endChar": 10
+      },
+      "revId": "37538492666fc1f94e919d4a0d67cec3c5e59e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d56717b5_17987b95",
         "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
         "patchSetId": 5
@@ -160,6 +304,30 @@
       "revId": "37538492666fc1f94e919d4a0d67cec3c5e59e22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e002e899_c2c783e3",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank_flakes.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-07T04:50:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d56717b5_17987b95",
+      "range": {
+        "startLine": 304,
+        "startChar": 10,
+        "endLine": 305,
+        "endChar": 67
+      },
+      "revId": "37538492666fc1f94e919d4a0d67cec3c5e59e22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
