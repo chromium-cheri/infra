@@ -26,7 +26,7 @@ func TestGetProvisionableLabels(t *testing.T) {
 	cases := []struct {
 		caseName        string
 		sliceDimensions [][]string
-		expected        []string
+		expected        *labels
 		errorExpected   bool
 	}{
 		// 0 slices should return an error.
@@ -81,7 +81,7 @@ func TestGetProvisionableLabels(t *testing.T) {
 				n.Task.Slices = append(n.Task.Slices, newSlice)
 			}
 			Convey("when getProvisionableLabels is called, it returns expected value and error.", func() {
-				got, gotError := ProvisionableLabels(n)
+				got, gotError := computeLabels(n)
 				So(got, ShouldResemble, c.expected)
 				if c.errorExpected {
 					So(gotError, ShouldNotBeNil)
