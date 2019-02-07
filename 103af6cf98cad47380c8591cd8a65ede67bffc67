@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "116b245f_5b8d2090",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-07T19:47:38Z",
+      "side": 1,
+      "message": "Ah, you are correct, bqlog bundles all rows into a single task: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/appengine/bqlog/bqlog.go?q\u003dbqlog.\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d299\n\nSo it should be fine as long as we fit into task queue task limit (1MB)",
+      "parentUuid": "34e8f2e0_e63f43fa",
+      "range": {
+        "startLine": 181,
+        "startChar": 35,
+        "endLine": 181,
+        "endChar": 45
+      },
+      "revId": "103af6cf98cad47380c8591cd8a65ede67bffc67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e434733_b7609d17",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
         "patchSetId": 8
