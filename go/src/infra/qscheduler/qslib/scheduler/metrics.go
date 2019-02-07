@@ -79,13 +79,11 @@ func eventAssigned(request *TaskRequest, w *worker, preempting bool, preemptionC
 	provisionRequred bool, s *state, t time.Time) *metrics.TaskEvent {
 	e := eventCommon(request, w, s, t)
 	e.EventType = metrics.TaskEvent_ASSIGNED
-	e.Details = &metrics.TaskEvent_AssignedDetails_{
-		AssignedDetails: &metrics.TaskEvent_AssignedDetails{
-			Preempting:        preempting,
-			PreemptionCost:    preemptionCost[:],
-			Priority:          p,
-			ProvisionRequired: provisionRequred,
-		},
+	e.AssignedDetails = &metrics.TaskEvent_AssignedDetails{
+		Preempting:        preempting,
+		PreemptionCost:    preemptionCost[:],
+		Priority:          p,
+		ProvisionRequired: provisionRequred,
 	}
 	return e
 }
