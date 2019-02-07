@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "8834811d_bbe48e32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-07T20:11:19Z",
+      "side": 1,
+      "message": "When making a large CL like this, it would be useful to include a bulleted list of things that are being changed.  E.g., \n* replace vulcanize with webpack  \n* rename directories X and Y to Z\n* ...",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e4399e48_5de54b07",
         "filename": "/COMMIT_MSG",
         "patchSetId": 4
@@ -13,6 +30,23 @@
       "writtenOn": "2019-02-07T19:39:42Z",
       "side": 1,
       "message": "Since this is such a big change can you elaborate on the description here?",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4f16d20_dc1e0491",
+        "filename": "appengine/monorail/.gitignore",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-07T20:11:19Z",
+      "side": 1,
+      "message": "Is there a reason for the final *?",
       "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -76,6 +110,40 @@
         "endLine": 177,
         "endChar": 44
       },
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ecf677_f6087f1d",
+        "filename": "appengine/monorail/static_src/elements/mr-flipper.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-07T20:11:19Z",
+      "side": 1,
+      "message": "Just curious, why are some elements done with \"export default class\" and others are just \"export class\"?",
+      "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d70ecb9d_e8dd5777",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-07T20:11:19Z",
+      "side": 1,
+      "message": "Should this be type\u003d\"module\"? or have async or defer?",
       "revId": "b3cc0b3e47af7a25a3d095dc2004f1faac8530a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

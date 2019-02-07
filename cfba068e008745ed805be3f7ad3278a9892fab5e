@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "852433c7_791a5910",
+        "filename": "appengine/monorail/static/js/elements/mr-flipper_test.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-07T20:11:19Z",
+      "side": 0,
+      "message": "Why is this file being deleted?",
+      "revId": "cfba068e008745ed805be3f7ad3278a9892fab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c0468bdf_f66054fa",
         "filename": "appengine/monorail/templates/framework/footer-script.ezt",
         "patchSetId": 4
@@ -36,6 +53,23 @@
       "writtenOn": "2019-02-07T19:39:42Z",
       "side": 0,
       "message": "Is this intentional?",
+      "revId": "cfba068e008745ed805be3f7ad3278a9892fab5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44e5e18_a8e94b6d",
+        "filename": "appengine/monorail/templates/framework/polymer-header.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-07T20:11:19Z",
+      "side": 0,
+      "message": "Do we still need this?",
       "revId": "cfba068e008745ed805be3f7ad3278a9892fab5e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
