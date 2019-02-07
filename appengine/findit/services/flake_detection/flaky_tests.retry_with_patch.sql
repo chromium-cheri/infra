@@ -211,10 +211,11 @@ WITH
     # Ignore disabled tests.
     AND ARRAY_LENGTH(run.actual) > 0
     AND 'SKIP' NOT IN UNNEST(run.actual)
-    # A failed test should have at least one run with an unexpected status.
+    # A failed test should have at least one run with an unexpected deterministic status.
     # For gtests, this is straightforward:
     #  1. Passing status is only PASS.
     #  2. Expected statuses could only be SKIP and PASS.
+    #  3. UNKNOWN status is nondeterministic so ignore the test.
     # For WebKit layout tests, this is very tricky:
     #  1. Passing statuses include PASS and those *BASELINE.
     #  2. Expected statuses include FAIL, CRASH, TIMEOUT, LEAK, TEXT, etc.
@@ -224,6 +225,12 @@ WITH
     # The last run of a failed test should not be a PASS or expected failures.
     AND run.actual[ORDINAL(ARRAY_LENGTH(run.actual))] != 'PASS'
     AND run.actual[ORDINAL(ARRAY_LENGTH(run.actual))] NOT IN UNNEST(run.expected)
+    # The test results should not all be UNKNOWN.
+    AND (
+      SELECT
+        countif ( actual = 'UNKNOWN')
+      FROM
+        UNNEST(run.actual) AS actual) != ARRAY_LENGTH(run.actual)
     # For WebKit layout tests, an unexpected failing status might not mean a
     # failing test. https://chromium.googlesource.com/chromium/src/+/5319d9b60/third_party/blink/tools/blinkpy/web_tests/models/test_expectations.py#969
     # In BigQuery table, it is 'IMAGE_TEXT' instead of 'IMAGE+TEXT'. https://crbug.com/601405

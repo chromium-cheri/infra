@@ -196,6 +196,12 @@ WITH
                 AND 'REBASELINE' IN UNNEST(run.expected)))))
       FROM
         UNNEST(run.actual) AS actual) AS num_expected_runs,
+      (
+        # This is to count the unknown test results of the test.
+      SELECT
+        countif ( actual = 'UNKNOWN')
+      FROM
+        UNNEST(run.actual) AS actual) AS num_unknown_runs,
       run.actual,
       run.expected
     FROM
@@ -216,9 +222,9 @@ WITH
       # Ignore disabled tests.
       AND 'SKIP' NOT IN UNNEST(run.actual))
   WHERE
-    # Hidden flakes have both expected and unexpected test results.
+    # Hidden flakes have both expected and unexpected deterministic test results.
     num_expected_runs > 0
-    AND num_expected_runs < ARRAY_LENGTH(actual))
+    AND num_expected_runs + num_unknown_runs < ARRAY_LENGTH(actual))
 
 SELECT
   ## Refer to individual fields to avoid duplicate fields.
