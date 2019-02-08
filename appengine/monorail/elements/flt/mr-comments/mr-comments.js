@@ -9,6 +9,15 @@ import '../../chops/chops-timestamp/chops-timestamp.js';
 import '../../mr-comment-content/mr-comment-content.js';
 import '../../mr-dropdown/mr-dropdown.js';
 import {ReduxMixin, actionCreator} from '../../redux/redux-mixin.js';
+
+// Match: projectName:localIdFormat
+const ISSUE_ID_REGEX = /(?:-?([a-z0-9-]+):)?(\d+)/i;
+const BUG_FIELD_NAMES = [
+  'Blocking',
+  'Blockedon',
+  'Mergedinto',
+];
+
 /**
  * `<mr-comments>`
  *
@@ -102,7 +111,13 @@ export class MrComments extends ReduxMixin(PolymerElement) {
             <template is="dom-if" if="[[_showDiff(comment)]]">
               <div class="issue-diff">
                 <template is="dom-repeat" items="[[comment.amendments]]" as="delta">
-                  <strong>[[delta.fieldName]]:</strong> [[delta.newOrDeltaValue]]
+                  <strong>[[delta.fieldName]]:</strong>
+                  <template is="dom-repeat" items="[[_bugsForAmendment(delta)]]" as="bug">
+                    <a href="[[bug.url]]">[[bug.value]]</a>
+                  </template>
+                  <template is="dom-if" if="[[!_amendmentIsBug(delta.fieldName)]]">
+                    [[delta.newOrDeltaValue]]
+                  </template>
                   <template is="dom-if" if="[[delta.oldValue]]">
                     (was: [[delta.oldValue]])
                   </template>
@@ -152,6 +167,7 @@ export class MrComments extends ReduxMixin(PolymerElement) {
         type: Number,
         value: 4,
       },
+      projectName: String,
       editPermission: String,
       issuePermissions: Object,
       _commentsHidden: {
@@ -176,6 +192,7 @@ export class MrComments extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
+      projectName: state.projectName,
       issuePermissions: state.issuePermissions,
     };
   }
@@ -261,6 +278,25 @@ export class MrComments extends ReduxMixin(PolymerElement) {
 
   toggleComments() {
     this._commentsHidden = !this._commentsHidden;
+  }
+
+  _amendmentIsBug(fieldName) {
+    return BUG_FIELD_NAMES.includes(fieldName);
+  }
+
+  _bugsForAmendment(delta) {
+    if (!this._amendmentIsBug(delta.fieldName)) {
+      return [];
+    }
+    return delta.newOrDeltaValue.split(' ').map((bug) => {
+      const matches = bug.match(ISSUE_ID_REGEX);
+      const projectName = matches[1] ? matches[1] : this.projectName;
+      const localId = matches[2];
+      return {
+        url: `/p/${projectName}/issues/approval?id=${localId}`,
+        value: bug,
+      };
+    });
   }
 
   _computeCommentHidden(commentsHidden, commentsHiddenCount, index) {
