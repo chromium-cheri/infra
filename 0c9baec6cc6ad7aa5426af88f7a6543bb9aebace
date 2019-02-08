@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e187b147_5952e3e9",
+        "filename": "appengine/monorail/elements/chops/chops-toggle/chops-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-08T21:15:41Z",
+      "side": 1,
+      "message": "OK, I\u0027ll do that when I rebase on top of your new CL.",
+      "parentUuid": "725bd1f2_520436bd",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 66
+      },
+      "revId": "0c9baec6cc6ad7aa5426af88f7a6543bb9aebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0929cafe_7669fff2",
         "filename": "appengine/monorail/elements/chops/chops-toggle/chops-toggle.js",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-08T18:05:28Z",
       "side": 1,
       "message": "I think as currently implemented it\u0027s a bit difficult for me to tell whether the state is \"on\" or \"off\" just from the color. I think this UI widget seems most similar to Material Design choice chips to me ( https://material.io/design/components/chips.html#filter-chips ), so maybe they could have a checkmark icon added for the on state or something similar?",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "0c9baec6cc6ad7aa5426af88f7a6543bb9aebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "723c9256_15391a5c",
+        "filename": "appengine/monorail/elements/chops/chops-toggle/chops-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-08T21:15:41Z",
+      "side": 1,
+      "message": "I\u0027d like it to be compact and unobtrusive, so let\u0027s try it without any icon.   I think that users will understand how to use the code font button because they will see the effect of it the first time that they try it.  Also, several of our internal tools have a \"code font\" option that is located in approximately the same location.  If we find that we end up using ChopsToggle in places where the state is not super-obvious, then we should probably use chops-checkbox in that situation instead.",
+      "parentUuid": "0929cafe_7669fff2",
       "range": {
         "startLine": 19,
         "startChar": 8,
