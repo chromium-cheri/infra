@@ -313,3 +313,19 @@ A shift scheduled for Monday - Wednesday would be turned into three one day shif
 
 This lays the groundwork for single day swaps instead of having to swap a full shift.
 The UI will need to catch up to make this useful.
+
+#### TZAdjust
+
+This modifier adjusts shift times according to daylight savings time.
+
+Eg.
+
+When generating the following shifts in MTV time, (PST -> PDT changes 2019-03-11):
+
+  `2019-03-04 to 2019-03-08 -> StartTime: 2019-03-04 00:00:00 -0800 PST EndTime: 2019-03-04 00:00:00 -0800 PST`
+  `2019-03-11 to 2019-03-15 -> StartTime: 2019-03-11 01:00:00 -0700 PDT EndTime: 2019-03-15 01:00:00 -0700 PDT`
+
+With TZAdjust enabled:
+
+  `2019-03-04 to 2019-03-08 -> StartTime: 2019-03-04 00:00:00 -0800 PST EndTime: 2019-03-04 00:00:00 -0800 PST`
+  `2019-03-11 to 2019-03-15 -> StartTime: 2019-03-11 00:00:00 -0700 PDT EndTime: 2019-03-15 00:00:00 -0700 PDT`

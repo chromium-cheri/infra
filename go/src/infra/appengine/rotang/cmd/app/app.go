@@ -163,6 +163,7 @@ func init() {
 	// And the modifiers.
 	gs.RegisterModifier(algo.NewWeekendSkip())
 	gs.RegisterModifier(algo.NewSplitShift())
+	gs.RegisterModifier(algo.NewTZAdjust())
 
 	opts := handlers.Options{
 		ProjectID:      appengine.AppID,
