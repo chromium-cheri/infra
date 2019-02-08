@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7e9422d_3d71714b",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-08T18:09:23Z",
+      "side": 1,
+      "message": "Nit: Rather than using this.projectName here, it\u0027s better to add projectName as a parameter to the function. That way, if the projectName changed, the bug link would get recomputed accordingly.\n\n(I know in practice here the project name is unlikely to change while viewing a bug, but it\u0027s a general Polymer best practice.)",
+      "revId": "571d2dd2f9b7c4b9b3a58213ba197adaa734c672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
