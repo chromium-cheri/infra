@@ -34,6 +34,46 @@ func (m *MockInventoryClient) EXPECT() *MockInventoryClientMockRecorder {
 	return m.recorder
 }
 
+// DeployDut mocks base method
+func (m *MockInventoryClient) DeployDut(ctx context.Context, in *DeployDutRequest, opts ...grpc.CallOption) (*DeployDutResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "DeployDut", varargs...)
+	ret0, _ := ret[0].(*DeployDutResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeployDut indicates an expected call of DeployDut
+func (mr *MockInventoryClientMockRecorder) DeployDut(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeployDut", reflect.TypeOf((*MockInventoryClient)(nil).DeployDut), varargs...)
+}
+
+// DeleteDut mocks base method
+func (m *MockInventoryClient) DeleteDut(ctx context.Context, in *DeleteDutRequest, opts ...grpc.CallOption) (*DeleteDutResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "DeleteDut", varargs...)
+	ret0, _ := ret[0].(*DeleteDutResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteDut indicates an expected call of DeleteDut
+func (mr *MockInventoryClientMockRecorder) DeleteDut(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteDut", reflect.TypeOf((*MockInventoryClient)(nil).DeleteDut), varargs...)
+}
+
 // EnsurePoolHealthy mocks base method
 func (m *MockInventoryClient) EnsurePoolHealthy(ctx context.Context, in *EnsurePoolHealthyRequest, opts ...grpc.CallOption) (*EnsurePoolHealthyResponse, error) {
 	m.ctrl.T.Helper()
@@ -195,6 +235,36 @@ func NewMockInventoryServer(ctrl *gomock.Controller) *MockInventoryServer {
 // EXPECT returns an object that allows the caller to indicate expected use
 func (m *MockInventoryServer) EXPECT() *MockInventoryServerMockRecorder {
 	return m.recorder
+}
+
+// DeployDut mocks base method
+func (m *MockInventoryServer) DeployDut(arg0 context.Context, arg1 *DeployDutRequest) (*DeployDutResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeployDut", arg0, arg1)
+	ret0, _ := ret[0].(*DeployDutResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeployDut indicates an expected call of DeployDut
+func (mr *MockInventoryServerMockRecorder) DeployDut(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeployDut", reflect.TypeOf((*MockInventoryServer)(nil).DeployDut), arg0, arg1)
+}
+
+// DeleteDut mocks base method
+func (m *MockInventoryServer) DeleteDut(arg0 context.Context, arg1 *DeleteDutRequest) (*DeleteDutResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "DeleteDut", arg0, arg1)
+	ret0, _ := ret[0].(*DeleteDutResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// DeleteDut indicates an expected call of DeleteDut
+func (mr *MockInventoryServerMockRecorder) DeleteDut(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "DeleteDut", reflect.TypeOf((*MockInventoryServer)(nil).DeleteDut), arg0, arg1)
 }
 
 // EnsurePoolHealthy mocks base method
