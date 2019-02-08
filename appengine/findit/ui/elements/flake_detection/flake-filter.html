@@ -1,5 +1,10 @@
 <link rel="import" href="/bower_components/iron-icons/iron-icons.html">
+<link rel="import" href="/bower_components/neon-animation/web-animations.html">
 <link rel="import" href="/bower_components/paper-button/paper-button.html">
+<link rel="import" href="/bower_components/paper-dropdown-menu/paper-dropdown-menu.html">
+<link rel="import" href="/bower_components/paper-input/paper-input.html">
+<link rel="import" href="/bower_components/paper-item/paper-item.html">
+<link rel="import" href="/bower_components/paper-listbox/paper-listbox.html">
 <link rel="import" href="/bower_components/paper-tooltip/paper-tooltip.html">
 <link rel="import" href="/bower_components/polymer/polymer.html">
 
@@ -7,17 +12,47 @@
 <dom-module id="flake-filter">
   <template>
     <style>
+      paper-input {
+        width: 300px;
+      }
+
+      .side-by-side {
+        float: left;
+      }
+
+      /* Clear floats after the columns */
+      section:after {
+        content: "";
+        display: table;
+        clear: both;
+      }
 
     </style>
-    <div class="filter-div" id="filter-div-{{index}}">
-      <input type="text" size="100" name="flake-filter" id="filter-text-{{index}}" value="{{filter}}" on-change="_changeFilter">
-      <paper-button noink id="remove-button-{{index}}" on-tap="_removeFilterInput">
+    <section id="filter-section-{{index}}">
+      <paper-dropdown-menu noink class="side-by-side" name="filter-name" label="Filter Name" id="filter-name-dropdown-{{index}}" on-iron-select="_onFilterNameSelected" required>
+        <paper-listbox slot="dropdown-content" class="dropdown-content" attr-for-selected="value" selected$="{{filter_name}}">
+          <template is="dom-repeat" items="{{_getFilterNames(filter_names)}}" as="filter_name">
+            <paper-item value={{filter_name}}>{{filter_name}}</paper-item>
+          </template>
+        </paper-listbox>
+      </paper-dropdown-menu>
+
+      <paper-dropdown-menu class="side-by-side" noink name="filter-flag" id="filter-flag-dropdown-{{index}}" disabled$="{{_flagDropdownDisable()}}" on-iron-select="_changeFilter" required>
+        <paper-listbox slot="dropdown-content" class="dropdown-content" attr-for-selected="value" selected$="{{filter_flag}}">
+          <paper-item value="+">=</paper-item>
+          <paper-item value="-">!=</paper-item>
+        </paper-listbox>
+      </paper-dropdown-menu>
+
+      <paper-input class="side-by-side" name="filter-value" id="filter-value-{{index}}" label="Filter Value" value={{filter_value}} on-change="_changeFilter"></paper-input>
+
+      <paper-button noink class="side-by-side" id="remove-button-{{index}}" on-tap="_removeFilterInput">
         <iron-icon icon="remove-circle-outline"></iron-icon>
       </paper-button>
-      <paper-button noink id="add-button-{{index}}" on-tap="_addEmptyFilterInput">
+      <paper-button noink class="side-by-side" id="add-button-{{index}}" on-tap="_addEmptyFilterInput">
         <iron-icon icon="add-circle-outline"></iron-icon>
       </paper-button>
-    </div>
+    </section>
   </template>
   <script>
     (function () {
@@ -32,12 +67,82 @@
           filter: {
             type: String
           },
+          filter_names: {
+            type: Array
+          },
+          filter_parts: {
+            type: Array,
+            computed: '_getFilterParts(filter)'
+          },
+          filter_name: {
+            type: String,
+            computed: '_getCurrentFilterName(filter_parts)'
+          },
+          filter_flag: {
+            type: String,
+            computed: '_getCurrentFilterFlag(filter_parts)'
+          },
+          filter_value: {
+            type: String,
+            computed: '_getCurrentFilterValue(filter_parts)'
+          },
+        },
+
+        _getFilterNames: function(filter_names) {
+          return ['test'].concat(filter_names);
+        },
+
+        _getFilterParts: function (filter) {
+         let currentFilter = filter;
+          let parts = currentFilter.split("::");
+          if (parts.length == 1) {
+            // Search for a test. Negative filter is not supported for this.
+            return ['test', '+', parts[0]];
+          }
+
+          if (parts.length == 2) {
+            let flag = '+';
+            if (filter.startsWith('-')) {
+              // Negative filter.
+              flag = '-';
+            }
+            return [parts[0], flag, parts[1]];
+          }
+          return ['', '+', ''];
+        },
+
+        _getCurrentFilterName: function () {
+          if (this.filter_parts) {
+            return this.filter_parts[0];
+          }
+          return '';
+        },
+
+        _getCurrentFilterFlag: function () {
+          if (this.filter_parts) {
+            return this.filter_parts[1];
+          }
+          return '+';
+        },
+
+        _getCurrentFilterValue: function () {
+          if (this.filter_parts) {
+            return this.filter_parts[2];
+          }
+          return '';
+        },
+
+        _flagDropdownDisable: function () {
+          if (this.filter_name == 'test') {
+            return true;
+          }
+          return false;
         },
 
         _removeFilterInput: function(e) {
           let filterGroup = this.parentNode;
           let filterId = '#flake-filter-' + this.index;
-          let filter = filterGroup.querySelector(filterId);
+          return filterGroup.querySelector(filterId);
           filterGroup.removeChild(filter);
         },
 
@@ -50,9 +155,47 @@
           filterGroup.appendChild(newFilter);
         },
 
-        _changeFilter: function (e) {
-          this.filter = Polymer.dom(e).localTarget.value;
+
+        _findFilterSection: function() {
+          let filterGroup = this.parentNode;
+          let filterId = '#flake-filter-' + this.index;
+          let filter = filterGroup.querySelector(filterId);
+          return Polymer.dom(this.root).querySelector('#filter-section-'+this.index);
         },
+
+        _changeFilter: function (e) {
+          let filter_section = this._findFilterSection();
+          let filter_name = filter_section.querySelector('#filter-name-dropdown-'+this.index).value;
+          let filter_flag = filter_section.querySelector('#filter-flag-dropdown-'+this.index).value;
+          let filter_value = filter_section.querySelector('#filter-value-'+this.index).value;
+
+          let tmpFilter = '';
+          if (filter_flag == '-') {
+            tmpFilter = '-';
+          }
+
+          if (filter_name == 'test') {
+            tmpFilter = filter_value;
+          } else {
+            tmpFilter += filter_name + '::' + filter_value;
+          }
+          this.filter = tmpFilter;
+        },
+
+        _onFilterNameSelected: function (e) {
+          this._changeFilter();
+
+          // Also enable/disable filter-flag-dropdown based on filter_name.
+          let filter_section = this._findFilterSection();
+          let flag_dropdown = filter_section.querySelector('#filter-flag-dropdown-'+this.index);
+
+          if (this.filter_name == 'test') {
+            flag_dropdown.contentElement.selected = '+';
+            flag_dropdown.disabled = true;
+          } else {
+            flag_dropdown.disabled = false;
+          }
+        }
       });
     })();
   </script>
