@@ -2,6 +2,40 @@
   "comments": [
     {
       "key": {
+        "uuid": "74319479_eeb28265",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-08T18:15:20Z",
+      "side": 1,
+      "message": "A better name would be ISSUE_REF_FIELD_NAMES.",
+      "revId": "571d2dd2f9b7c4b9b3a58213ba197adaa734c672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e907ae8_863d0fc8",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-08T18:15:20Z",
+      "side": 1,
+      "message": "A better name would be _amendmentHasIssueRefs().",
+      "revId": "571d2dd2f9b7c4b9b3a58213ba197adaa734c672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7e9422d_3d71714b",
         "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
         "patchSetId": 2
