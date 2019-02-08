@@ -8,3 +8,4 @@
 
 import './mr-dropdown/mr-account-dropdown.js';
 import './mr-bulk-approval-update/mr-bulk-approval-update.js';
+import './mr-code-font-toggle/mr-code-font-toggle.js';
