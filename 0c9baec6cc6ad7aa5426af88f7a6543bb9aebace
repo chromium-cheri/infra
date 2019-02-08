@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b32c0242_f73843e9",
+        "filename": "appengine/monorail/elements/chops/chops-toggle/chops-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-08T21:24:20Z",
+      "side": 1,
+      "message": "Okay, SGTM.",
+      "parentUuid": "723c9256_15391a5c",
+      "range": {
+        "startLine": 19,
+        "startChar": 8,
+        "endLine": 19,
+        "endChar": 15
+      },
+      "revId": "0c9baec6cc6ad7aa5426af88f7a6543bb9aebace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ff0cc149_12f91262",
         "filename": "appengine/monorail/elements/mr-code-font-toggle/mr-code-font-toggle.js",
         "patchSetId": 1
