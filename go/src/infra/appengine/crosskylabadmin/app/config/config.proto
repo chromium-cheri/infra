@@ -30,6 +30,10 @@ message Config {
   // Inventory contains configuration information about skylab inventory
   // repo.
   Inventory inventory = 5;
+
+  // host is the fully qualified hostname for this crosskylabadmin
+  // instance, e.g. some-project.appspot.com.
+  string host = 6;
 }
 
 // Swarming contains information about the Swarming instance that hosts the bots
