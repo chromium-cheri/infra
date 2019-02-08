@@ -31,8 +31,6 @@ type state struct {
 	queuedRequests map[RequestID]*TaskRequest
 
 	// balance of all quota accounts for this pool, keyed by account id.
-	// TODO(akeshet): Turn this into map[string]*balance, and then get rid of a bunch of
-	// unnecessary array copying.
 	balances map[AccountID]Balance
 
 	// workers that may run tasks, and their states, keyed by worker id.
