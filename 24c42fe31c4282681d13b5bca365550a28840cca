@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8344f1d5_409d080c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-08T20:46:02Z",
+      "side": 1,
+      "message": "Is there supposed to be an empty line here?",
+      "revId": "24c42fe31c4282681d13b5bca365550a28840cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ee24e4_b86ea3ce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-08T20:46:02Z",
+      "side": 1,
+      "message": "nit: old_specs, new_specs, since this is a DeployDut the device is redundant.",
+      "range": {
+        "startLine": 90,
+        "startChar": 8,
+        "endLine": 90,
+        "endChar": 24
+      },
+      "revId": "24c42fe31c4282681d13b5bca365550a28840cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c171e0ce_99f35ea4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-08T20:46:02Z",
+      "side": 1,
+      "message": "The request API is confusing/ambiguous, for example what happens if you do/don\u0027t supply an id in new spec and do/don\u0027t supply an id in old spec and if they mismatch and if you don\u0027t supply an id in new spec but do supply an old spec, etc...\n\nIt may be better to just create two APIs, one for deploy and one for repair, and push the complexity of choosing between the two elsewhere.",
+      "revId": "24c42fe31c4282681d13b5bca365550a28840cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe0acffe_dbbacf91",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-08T20:46:02Z",
+      "side": 1,
+      "message": "comment: I\u0027ve come to dislike sub structs like this.  It\u0027s not very fun to interact with and IMO it doesn\u0027t provide any real advantage compared to just a flat struct organize with comment sections and good names.",
+      "range": {
+        "startLine": 107,
+        "startChar": 10,
+        "endLine": 107,
+        "endChar": 17
+      },
+      "revId": "24c42fe31c4282681d13b5bca365550a28840cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4e8eab3_37717e3b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-08T20:46:02Z",
+      "side": 1,
+      "message": "Probably wants a gerrit url",
+      "revId": "24c42fe31c4282681d13b5bca365550a28840cca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
