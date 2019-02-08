@@ -67,6 +67,24 @@
       "revId": "571d2dd2f9b7c4b9b3a58213ba197adaa734c672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b74c5a4f_5ef0deb7",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-08T18:31:56Z",
+      "side": 1,
+      "message": "Given these requirements, I wonder if it might make sense to switch this link to use the mr-bug-link component that already exists and to make sure to add the TODO/permissions checking to mr-bug-link so that all other bug links have that feature as well.",
+      "parentUuid": "4d661f69_ad891376",
+      "revId": "571d2dd2f9b7c4b9b3a58213ba197adaa734c672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
