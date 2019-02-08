@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "172b9629_064a4523",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-08T20:18:37Z",
+      "side": 1,
+      "message": "When you have a comment like this, it suggests that you can move the code out to a function/method with a descriptive name, e.g.\n\n  // Do foo\n  some code\n\nshould be\n\n  DoFoo()\n\n  func DoFoo() {\n     some code\n  }",
+      "revId": "78d97f23031781f8b64131fa3e3e34d1a6fea9f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
