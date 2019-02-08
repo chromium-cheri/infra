@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca0cc796_1ae936f3",
+        "filename": "go/src/infra/tricium/metrics/raw_changes_schema.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-08T17:49:36Z",
+      "side": 1,
+      "message": "Is this the summary string of the CL?",
+      "range": {
+        "startLine": 59,
+        "startChar": 17,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "5f6c81a968d9746c7594e2eef3bea8ae56397266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a45f573c_f5ac6c5c",
+        "filename": "go/src/infra/tricium/metrics/raw_changes_schema.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-08T17:49:36Z",
+      "side": 1,
+      "message": "Could also be called revisions",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "5f6c81a968d9746c7594e2eef3bea8ae56397266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86f2e306_66a61d4e",
+        "filename": "go/src/infra/tricium/metrics/raw_changes_schema.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-08T17:49:36Z",
+      "side": 1,
+      "message": "Not sure whether platforms would belong inside files",
+      "range": {
+        "startLine": 84,
+        "startChar": 33,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "revId": "5f6c81a968d9746c7594e2eef3bea8ae56397266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f2b04b_659a27ea",
+        "filename": "go/src/infra/tricium/metrics/raw_changes_schema.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-08T17:49:36Z",
+      "side": 1,
+      "message": "Note that this might be \"not useful count at time of merge\", if we send rows once and don\u0027t update them later.",
+      "range": {
+        "startLine": 163,
+        "startChar": 49,
+        "endLine": 163,
+        "endChar": 63
+      },
+      "revId": "5f6c81a968d9746c7594e2eef3bea8ae56397266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
