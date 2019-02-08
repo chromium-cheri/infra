@@ -50,6 +50,23 @@
       "revId": "571d2dd2f9b7c4b9b3a58213ba197adaa734c672",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d661f69_ad891376",
+        "filename": "appengine/monorail/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-08T18:26:05Z",
+      "side": 1,
+      "message": "Please add a TODO to check permissions to view the destination project and only link to the issue if the user has permission to view it.  Likewise, if the user has permission to view, add a title\u003d\"\" element with the issue summary.",
+      "revId": "571d2dd2f9b7c4b9b3a58213ba197adaa734c672",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
