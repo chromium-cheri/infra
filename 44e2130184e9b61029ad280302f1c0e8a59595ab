@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b54b196_43878d1a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-08T01:03:49Z",
+      "side": 1,
+      "message": "It\u0027s possible to derive this from the GCP project ID which is accessible here (e.g. \u003cfoo\u003e.appspot.com), but it may be useful to provide an alternate hostname (e.g. some-service.domain.com) which is CNAMEd to the appspot URL, or perhaps to use a different instance of the admin service, e.g. one admin service is ACLed for inventory/label updates, and another tasker service redirects repair tasks to use the other admin service.\n\nThoughts?",
+      "revId": "44e2130184e9b61029ad280302f1c0e8a59595ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
