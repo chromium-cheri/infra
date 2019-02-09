@@ -21,7 +21,7 @@ import (
 // RemoveDuts subcommand: RemoveDuts a DUT from a drone.
 var RemoveDuts = &subcommands.Command{
 	UsageLine: "remove-duts [-drone DRONE] [DUT_ID...]",
-	ShortDesc: "Remove a DUT from a drone",
+	ShortDesc: "remove a DUT from a drone",
 	LongDesc:  "Remove a DUT from a drone",
 	CommandRun: func() subcommands.CommandRun {
 		c := &removeDutsRun{}
