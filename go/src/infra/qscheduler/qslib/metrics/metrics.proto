@@ -41,9 +41,12 @@ message TaskEvent {
     // priority.
     REPRIORITIZED = 4;
 
-    // Task (which was previously assigned to a bot) completed on that bot,
-    // because the bot reported itself as idle.
+    // Task (which was previously assigned to a bot) completed.
     COMPLETED = 5;
+
+    // Task (which was not previously assigned to a bot) was cancelled and
+    // removed from the queue.
+    CANCELLED = 6;
   }
 
   // EventType is the type of event that occurred.
@@ -90,7 +93,21 @@ message TaskEvent {
 
   // EnqueuedDetails represents event details that are specific to the
   // ENQUEUED event type.
-  message EnqueuedDetails { }
+  message EnqueuedDetails {
+    enum Reason {
+      // Unspecified reason.
+      UNSPECIFIED = 0;
+
+      // The task was newly enqueued.
+      NEW_TASK = 1;
+
+      // The task was previously running on a bot, but scheduler was informed
+      // that it is idle.
+      REENQUEUED_FROM_BOT = 2;
+    }
+
+    Reason reason = 1;
+  }
 
   // AssignedDetails represents event details that are specific to the
   // ASSIGNED event type.
@@ -140,9 +157,32 @@ message TaskEvent {
     int32 new_priority = 2;
   }
 
-  // ReprioritizedDetails represents event details that are specific to the
+  // CompletedDetails represents event details that are specific to the
   // COMPLETED event type.
-  message CompletedDetails { }
+  message CompletedDetails {
+    enum Reason {
+      // Unspecified reason.
+      UNSPECIFIED = 0;
+
+      // The bot that this task was previously running on reported itself as
+      // idle.
+      BOT_IDLE = 1;
+
+      // The task reported itself as completed.
+      TASK_IDLE = 2;
+
+      // A different task reported itself as running on the bot that this task
+      // was previously assigned to.
+      OTHER_TASK_ON_BOT = 3;
+    }
+
+    // The reason the task was completed.
+    Reason reason = 1;
+  }
+
+  // CancelledDetails represents event details that are specific to the
+  // CANCELLED event type.
+  message CancelledDetails { }
 
   oneof details {
     EnqueuedDetails enqueued_details = 100;
@@ -150,6 +190,7 @@ message TaskEvent {
     PreemptedDetails preempted_details = 102;
     ReprioritizedDetails reprioritized_details = 103;
     CompletedDetails completed_details = 104;
+    CancelledDetails cancelled_details = 105;
   }
 }
 
