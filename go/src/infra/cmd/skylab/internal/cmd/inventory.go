@@ -25,7 +25,7 @@ import (
 // Inventory subcommand: Print host inventory.
 var Inventory = &subcommands.Command{
 	UsageLine: "inventory [-dev] [-labs N]",
-	ShortDesc: "Print host inventory",
+	ShortDesc: "print host inventory",
 	LongDesc:  "Print host inventory.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &inventoryRun{}

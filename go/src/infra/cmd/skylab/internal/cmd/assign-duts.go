@@ -21,7 +21,7 @@ import (
 // AssignDuts subcommand: AssignDuts a DUT to a drone.
 var AssignDuts = &subcommands.Command{
 	UsageLine: "assign-duts [-drone DRONE] [DUT_ID...]",
-	ShortDesc: "Assign a DUT to a drone",
+	ShortDesc: "assign a DUT to a drone",
 	LongDesc:  "Assign a DUT to a drone",
 	CommandRun: func() subcommands.CommandRun {
 		c := &assignDutsRun{}
