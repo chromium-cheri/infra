@@ -21,7 +21,7 @@ import (
 // Update subcommand: Update skylab tool.
 var Update = &subcommands.Command{
 	UsageLine: "update",
-	ShortDesc: "Update skylab tool",
+	ShortDesc: "update skylab tool",
 	LongDesc:  "Update skylab tool.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &updateRun{}

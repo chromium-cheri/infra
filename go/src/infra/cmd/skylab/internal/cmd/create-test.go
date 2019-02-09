@@ -24,7 +24,7 @@ import (
 // CreateTest subcommand: create a test task.
 var CreateTest = &subcommands.Command{
 	UsageLine: "create-test {-board BOARD | -model MODEL} -pool POOL -image IMAGE [-timeout-mins TIMEOUT_MINS] [-client-test] [-tag KEY:VALUE...] [-provision-label LABEL...] [-keyval KEY:VALUE] [-test-args ARGS] TEST_NAME [DIMENSION_KEY:VALUE...]",
-	ShortDesc: "Create a test task, with the given test name and swarming dimensions",
+	ShortDesc: "create a test task, with the given test name and swarming dimensions",
 	LongDesc:  "Create a test task, with the given test name and swarming dimensions.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &createTestRun{}
