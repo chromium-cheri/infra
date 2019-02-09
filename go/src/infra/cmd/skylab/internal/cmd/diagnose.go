@@ -25,7 +25,7 @@ import (
 // Diagnose subcommand: Diagnose DUT status.
 var Diagnose = &subcommands.Command{
 	UsageLine: "diagnose [-dev] [-short] [HOST...]",
-	ShortDesc: "Diagnose DUT status",
+	ShortDesc: "diagnose DUT status",
 	LongDesc:  "Diagnose DUT status.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &diagnoseRun{}

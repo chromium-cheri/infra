@@ -8,8 +8,6 @@ import (
 	"bufio"
 	"context"
 	"fmt"
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/site"
 	"os"
 	"strconv"
 
@@ -18,12 +16,15 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
+
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/cmd/skylab/internal/site"
 )
 
 // ResizePool subcommand: Resize DUT pools
 var ResizePool = &subcommands.Command{
 	UsageLine: "resize-pool [-spare SPARE] TARGET MODEL SIZE",
-	ShortDesc: "Resize the target pool for model",
+	ShortDesc: "resize the target pool for model",
 	LongDesc: `
 Resize the given MODEL's TARGET pool to SIZE.
 Borrow required duts from or return extra duts to SPARE pool.`,

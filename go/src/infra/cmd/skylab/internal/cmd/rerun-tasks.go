@@ -22,7 +22,7 @@ import (
 // RerunTasks subcommand.
 var RerunTasks = &subcommands.Command{
 	UsageLine: "rerun-tasks [TASK_ID...]",
-	ShortDesc: "Rerun Skylab tasks",
+	ShortDesc: "rerun Skylab tasks",
 	LongDesc:  "Rerun Skylab tasks with new tasks.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &rerunTasksRun{}
