@@ -41,9 +41,8 @@ message TaskEvent {
     // priority.
     REPRIORITIZED = 4;
 
-    // Task (which was previously assigned to a bot) completed on that bot,
-    // because the bot reported itself as idle.
-    COMPLETED = 5;
+    // Task is no longer running or queued.
+    REMOVED = 5;
   }
 
   // EventType is the type of event that occurred.
@@ -90,7 +89,23 @@ message TaskEvent {
 
   // EnqueuedDetails represents event details that are specific to the
   // ENQUEUED event type.
-  message EnqueuedDetails { }
+  message EnqueuedDetails {
+    enum Reason {
+      // Unspecified reason.
+      UNSPECIFIED = 0;
+
+      // The task was newly enqueued.
+      NEW_TASK = 1;
+
+      // The task was previously running on a bot, but scheduler was informed
+      // that it is idle.
+      //
+      // TODO(akeshet): Rework the code to eliminate this corner case.
+      REENQUEUED_FROM_BOT = 2;
+    }
+
+    Reason reason = 1;
+  }
 
   // AssignedDetails represents event details that are specific to the
   // ASSIGNED event type.
@@ -140,16 +155,38 @@ message TaskEvent {
     int32 new_priority = 2;
   }
 
-  // ReprioritizedDetails represents event details that are specific to the
-  // COMPLETED event type.
-  message CompletedDetails { }
+  // RemovedDetails represents event details that are specific to the
+  // REMOVED event type.
+  message RemovedDetails {
+    enum Reason {
+      // Unspecified reason.
+      UNSPECIFIED = 0;
+
+      // The bot that this task was previously running on reported itself as
+      // idle.
+      BOT_IDLE = 1;
+
+      // The task reported itself as completed.
+      TASK_COMPLETED = 2;
+
+      // The task reported itself as aborted.
+      TASK_ABORTED = 3;
+
+      // A different task reported itself as running on the bot that this task
+      // was previously assigned to.
+      OTHER_TASK_ON_BOT = 4;
+    }
+
+    // The reason the task was completed.
+    Reason reason = 1;
+  }
 
   oneof details {
     EnqueuedDetails enqueued_details = 100;
     AssignedDetails assigned_details = 101;
     PreemptedDetails preempted_details = 102;
     ReprioritizedDetails reprioritized_details = 103;
-    CompletedDetails completed_details = 104;
+    RemovedDetails removed_details = 104;
   }
 }
 

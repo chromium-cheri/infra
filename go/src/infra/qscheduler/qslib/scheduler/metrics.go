@@ -67,9 +67,10 @@ func eventCommon(request *TaskRequest, w *worker, s *state, t time.Time) *metric
 }
 
 // eventEnqueued returns a TaskEvent for ENQUEUED events.
-func eventEnqueued(request *TaskRequest, s *state, t time.Time) *metrics.TaskEvent {
+func eventEnqueued(request *TaskRequest, s *state, t time.Time, details *metrics.TaskEvent_EnqueuedDetails) *metrics.TaskEvent {
 	e := eventCommon(request, nil, s, t)
 	e.EventType = metrics.TaskEvent_ENQUEUED
+	e.Details = &metrics.TaskEvent_EnqueuedDetails_{EnqueuedDetails: details}
 	return e
 }
 
@@ -81,6 +82,7 @@ func eventAssigned(request *TaskRequest, w *worker, s *state, t time.Time, detai
 	return e
 }
 
+// eventPreempted returns a TaskEvent for PREEMPTED events.
 func eventPreempted(request *TaskRequest, w *worker, s *state, t time.Time, details *metrics.TaskEvent_PreemptedDetails) *metrics.TaskEvent {
 	e := eventCommon(request, w, s, t)
 	e.EventType = metrics.TaskEvent_PREEMPTED
@@ -88,9 +90,18 @@ func eventPreempted(request *TaskRequest, w *worker, s *state, t time.Time, deta
 	return e
 }
 
+// eventReprioritized returns a TaskEvent for REPRIORITIZED events.
 func eventReprioritized(request *TaskRequest, w *worker, s *state, t time.Time, details *metrics.TaskEvent_ReprioritizedDetails) *metrics.TaskEvent {
 	e := eventCommon(request, w, s, t)
 	e.EventType = metrics.TaskEvent_REPRIORITIZED
 	e.Details = &metrics.TaskEvent_ReprioritizedDetails_{ReprioritizedDetails: details}
+	return e
+}
+
+// eventRemoved returns a TaskEvent for REMOVED events.
+func eventRemoved(request *TaskRequest, w *worker, s *state, t time.Time, details *metrics.TaskEvent_RemovedDetails) *metrics.TaskEvent {
+	e := eventCommon(request, w, s, t)
+	e.EventType = metrics.TaskEvent_REMOVED
+	e.Details = &metrics.TaskEvent_RemovedDetails_{RemovedDetails: details}
 	return e
 }
