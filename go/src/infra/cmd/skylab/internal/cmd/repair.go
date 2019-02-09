@@ -21,7 +21,7 @@ import (
 // Repair subcommand: Repair hosts.
 var Repair = &subcommands.Command{
 	UsageLine: "repair [HOST...]",
-	ShortDesc: "Repair hosts",
+	ShortDesc: "create repair tasks",
 	LongDesc:  "Repair hosts.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &repairRun{}
