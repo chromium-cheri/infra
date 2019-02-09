@@ -19,6 +19,7 @@ import (
 	"fmt"
 	"time"
 
+	"infra/qscheduler/qslib/metrics"
 	"infra/qscheduler/qslib/tutils"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -127,16 +128,19 @@ func (s *state) addRequest(ctx context.Context, r *TaskRequest, t time.Time, m M
 	if _, ok := s.getRequest(r.ID); ok {
 		// Request already exists, simply notify that it should be idle at the
 		// given time.
-		s.notifyRequest(ctx, r.ID, "", t)
+		s.notifyRequest(ctx, r.ID, "", t, m)
 	} else {
 		r.confirm(t)
 		s.queuedRequests[r.ID] = r
-		m.AddEvent(eventEnqueued(r, s, t))
+		m.AddEvent(eventEnqueued(r, s, t,
+			&metrics.TaskEvent_EnqueuedDetails{
+				Reason: metrics.TaskEvent_EnqueuedDetails_NEW_TASK,
+			}))
 	}
 }
 
 // markIdle implements MarkIdle for a given state.
-func (s *state) markIdle(workerID WorkerID, labels stringset.Set, t time.Time) {
+func (s *state) markIdle(workerID WorkerID, labels stringset.Set, t time.Time, m MetricsSink) {
 	w, ok := s.workers[workerID]
 	if !ok {
 		// This is a new worker, create it and return.
@@ -172,19 +176,22 @@ func (s *state) markIdle(workerID WorkerID, labels stringset.Set, t time.Time) {
 
 	// Our worker wasn't previously idle. Remove the previous request it was
 	// running.
-	previousRequestID := w.runningTask.request.ID
-	s.deleteRequest(previousRequestID)
+	previousRequest := w.runningTask.request
+	m.AddEvent(eventRemoved(
+		previousRequest, w, s, t,
+		&metrics.TaskEvent_RemovedDetails{Reason: metrics.TaskEvent_RemovedDetails_BOT_IDLE}))
+	s.deleteRequest(previousRequest.ID)
 }
 
 // notifyRequest implements Scheduler.NotifyRequest for a given State.
-func (s *state) notifyRequest(ctx context.Context, requestID RequestID, workerID WorkerID, t time.Time) {
+func (s *state) notifyRequest(ctx context.Context, requestID RequestID, workerID WorkerID, t time.Time, m MetricsSink) {
 	if requestID == "" {
 		panic("Must supply a requestID.")
 	}
 
 	if request, ok := s.getRequest(requestID); ok {
 		if !t.Before(request.confirmedTime) {
-			s.updateRequest(ctx, requestID, workerID, t, request)
+			s.updateRequest(ctx, requestID, workerID, t, request, m)
 		}
 	} else {
 		// The request didn't exist, but the notification might be more up to date
@@ -194,12 +201,14 @@ func (s *state) notifyRequest(ctx context.Context, requestID RequestID, workerID
 }
 
 // abortRequest implements Scheduler.AbortRequest for a given State.
-func (s *state) abortRequest(ctx context.Context, requestID RequestID, t time.Time) {
+func (s *state) abortRequest(ctx context.Context, requestID RequestID, t time.Time, m MetricsSink) {
 	// Reuse the notifyRequest logic. First, notify that task is not running. Then, remove
 	// the request from queue if it is present.
-	s.notifyRequest(ctx, requestID, "", t)
+	s.notifyRequest(ctx, requestID, "", t, m)
 	if req, ok := s.getRequest(requestID); ok {
 		if !t.Before(req.confirmedTime) {
+			m.AddEvent(eventRemoved(req, nil, s, t,
+				&metrics.TaskEvent_RemovedDetails{Reason: metrics.TaskEvent_RemovedDetails_TASK_ABORTED}))
 			s.deleteRequest(requestID)
 		}
 	}
@@ -220,7 +229,7 @@ func (s *state) getRequest(requestID RequestID) (r *TaskRequest, ok bool) {
 // only be called for requests that were already determined to be stale relative
 // to time t.
 func (s *state) updateRequest(ctx context.Context, requestID RequestID, workerID WorkerID, t time.Time,
-	r *TaskRequest) {
+	r *TaskRequest, m MetricsSink) {
 	if requestID == "" {
 		panic("empty request ID")
 	}
@@ -262,6 +271,8 @@ func (s *state) updateRequest(ctx context.Context, requestID RequestID, workerID
 		// request into the queue and removing the alleged worker.
 		s.deleteWorker(allegedWorkerID)
 		r.confirmedTime = t
+		m.AddEvent(eventEnqueued(r, s, t,
+			&metrics.TaskEvent_EnqueuedDetails{Reason: metrics.TaskEvent_EnqueuedDetails_REENQUEUED_FROM_BOT}))
 		s.queuedRequests[requestID] = r
 		return
 	}
@@ -307,6 +318,9 @@ func (s *state) applyAssignment(m *Assignment) {
 
 		// Remove the preempted job from worker.
 		oldRequestID := worker.runningTask.request.ID
+		// Note: all other callers to deleteRequest include a metrics.TaskEvent
+		// side effect. This one doesn't because it's TaskEvent (PREEMPTED)
+		// has already been emitted.
 		s.deleteRequest(oldRequestID)
 	}
 
@@ -394,6 +408,9 @@ func (s *state) deleteWorker(workerID WorkerID) {
 
 // deleteRequest deletes the request with the given ID, whether it is running
 // or queued. If the request is neither running nor enqueued, it does nothing.
+//
+// If a metrics event is emitted as a side effect, it is emitted for the given
+// time.
 func (s *state) deleteRequest(requestID RequestID) {
 	if _, ok := s.queuedRequests[requestID]; ok {
 		delete(s.queuedRequests, requestID)
