@@ -25,7 +25,7 @@ import (
 // CreateSuite subcommand: create a suite task.
 var CreateSuite = &subcommands.Command{
 	UsageLine: "create-suite -board BOARD -pool POOL -image IMAGE [-model MODEL] [-priority PRIORITY] [-timeout-mins TIMEOUT_MINS] [max-retries MAX_RETRIES] [-tag KEY:VALUE...] [-keyval KEY:VALUE...] SUITE_NAME",
-	ShortDesc: "Create a suite task, with the given suite name.",
+	ShortDesc: "create a suite task",
 	LongDesc:  "Create a suite task, with the given suite name.",
 	CommandRun: func() subcommands.CommandRun {
 		c := &createSuiteRun{}
