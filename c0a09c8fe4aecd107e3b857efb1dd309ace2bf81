@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4c069ee_4f920e87",
+        "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-09T01:32:40Z",
+      "side": 1,
+      "message": "Good question -- although messages are reused in the swarming protos that are used as BQ rows (e.g. https://cs.chromium.org/chromium/infra/luci/appengine/swarming/proto/api/swarming.proto?q\u003dTaskResult\u0026l\u003d802), it seems like if some nested messages were changed, that could potentially make it so new rows couldn\u0027t be sent to an existing table, which wouldn\u0027t be good.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f89f79_3b3d6859",
+        "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-09T01:32:40Z",
+      "side": 1,
+      "message": "Gerrit project name is already inside message Gerrit -- and it seems like what message Gerrit represents is a Gerrit change, which is what this whole overall message is meant to represent -- I think host, project, change, reporting_disabled could all be top-level fields of Change.",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9dde7219_399d5f86",
+        "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-09T01:32:40Z",
+      "side": 1,
+      "message": "Tricium runs (AnalyzeRequest RPCs) are triggered either via pRPC (currently not used except occasionally manually) or via the Tricium poll cron job. This field could be removed.\n\nHowever, it *is* the case that Tricium runs can either be for a Gerrit patchset or for any other arbitrary git ref. In the latter case we don\u0027t have gerrit info and there\u0027s no Gerrit change, so this message wouldn\u0027t make sense anyway.",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 58
+      },
+      "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a0bef49_78a72c9e",
+        "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-09T01:32:40Z",
+      "side": 1,
+      "message": "Could add an example e.g. \"refs/changes/34/1234/8\". But since number is already above, maybe this format doesn\u0027t matter.",
+      "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
