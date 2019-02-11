@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "bf9ceb52_123afefc",
+        "filename": "go/src/infra/tools/vpython/vpythonsmoketest/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-11T21:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7a3fa01_214db9df",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "ab82f39caffec61faa3cfe8e4d2bd7e9ec3e86a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "08f31f39_32847578",
         "filename": "go/src/infra/tools/vpython/vpythonsmoketest/main.go",
         "patchSetId": 3
@@ -93,6 +117,30 @@
       "revId": "ab82f39caffec61faa3cfe8e4d2bd7e9ec3e86a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb9c3ba_81a0d3bf",
+        "filename": "go/src/infra/tools/vpython/vpythonsmoketest/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-11T21:33:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08f31f39_32847578",
+      "range": {
+        "startLine": 127,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 21
+      },
+      "revId": "ab82f39caffec61faa3cfe8e4d2bd7e9ec3e86a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
