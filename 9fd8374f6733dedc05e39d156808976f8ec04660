@@ -16,6 +16,23 @@
       "revId": "9fd8374f6733dedc05e39d156808976f8ec04660",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b215c174_6aec8bae",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-11T23:00:06Z",
+      "side": 1,
+      "message": "Ah, I see we\u0027re already doing this.  I have mixed feelings about this.",
+      "revId": "9fd8374f6733dedc05e39d156808976f8ec04660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
