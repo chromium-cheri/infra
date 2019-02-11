@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5f5b1f14_75dfa229",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-11T23:34:35Z",
+      "side": 1,
+      "message": "You can simplify this with a strategic use of goto (or perhaps some other restructuring).  As it is, this is pretty ugly, and duplicates these lines.\n\ne.g. very fast attempt, not guaranteed to be correct\n\n    func (s *state) addRequest(ctx context.Context, r *TaskRequest, t time.Time, m MetricsSink) {\n\t    if r.ID \u003d\u003d \"\" {\n\t\t    panic(\"empty request id\")\n\t    }\n\t    if oldR, ok :\u003d s.getRequest(r.ID); ok {\n\t\t    // Request is already known.\n\t\t    wid, ok :\u003d s.runningRequestsCache[r.ID]\n\t\t    if !ok {\n\t\t\t    // Request was already idle. Just update request\u0027s confirmed time.\n\t\t\t    oldR.confirm(t)\n\t\t\t    return\n\t\t    }\n\t\t    // Request was running.\n\t\t    w :\u003d s.workers[wid]\n\t\t    if !(!t.Before(oldR.confirmedTime) \u0026\u0026 !t.Before(w.confirmedTime)) {\n\t\t\t    return\n\t\t    }\n\t\t    // This notification is newer than the known state of request.\n\t\t    // Respect it.\n\t\t    s.deleteWorker(wid)\n\t    }\n\t    // Request is not already known.\n\t    r.confirm(t)\n\t    s.queuedRequests[r.ID] \u003d r\n\t    m.AddEvent(eventEnqueued(r, s, t))\n    }",
+      "revId": "7342a85a6739ab5bb36aa36b7252663909d0a624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "461825de_98a94b33",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-11T23:34:35Z",
+      "side": 1,
+      "message": "Please be consistent with periods",
+      "range": {
+        "startLine": 199,
+        "startChar": 32,
+        "endLine": 199,
+        "endChar": 33
+      },
+      "revId": "7342a85a6739ab5bb36aa36b7252663909d0a624",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
