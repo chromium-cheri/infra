@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c06c4645_def27237",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_eventupdate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1313074
+      },
+      "writtenOn": "2019-02-11T00:45:27Z",
+      "side": 1,
+      "message": "This really should be in the first group of imports, with the rest of the packages from the standard library.",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "0305cf613d5b5aa9d227921c861d178f2661a9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
