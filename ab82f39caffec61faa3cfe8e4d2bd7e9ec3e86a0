@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "604741c8_89b0ed35",
+        "filename": "go/src/infra/tools/vpython/vpythonsmoketest/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-11T20:40:16Z",
+      "side": 1,
+      "message": "Note: this actually should be \u0027testdata\u0027. Go natively understand such directories (unliked \u0027test_data\u0027). For example, changing a file inside \u0027testdata\u0027 somehow causes Go test cache to be invalidated (I have no idea how this mechanism works, but it does and I rely on it heavily in https://chromium.googlesource.com/infra/luci/luci-go/+/master/lucicfg/testdata/): https://github.com/golang/go/issues/22583",
+      "parentUuid": "ff553c28_fbd3ce6e",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "ab82f39caffec61faa3cfe8e4d2bd7e9ec3e86a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08f31f39_32847578",
         "filename": "go/src/infra/tools/vpython/vpythonsmoketest/main.go",
         "patchSetId": 3
