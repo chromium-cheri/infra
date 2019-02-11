@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b63d2d2f_561db945",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-11T22:41:19Z",
+      "side": 1,
+      "message": "I agree with splitting the handlers, but I think there should still be a Notify method that wraps this switch.  The logic that knows to map update.State to the individual methods should only exist in one place, and the Reconciler that actually handles the update seems like the right place for it.\n\nPut another way, it\u0027s odd that the logic that understands which reconciler.State method to call based on the reconciler.TaskInstant.State field exists not in the reconciler package but in the operations package.\n\nPut another way, what\u0027s the point of the TaskInstant.State field if all you do is check that you called the right method?",
+      "range": {
+        "startLine": 148,
+        "startChar": 10,
+        "endLine": 148,
+        "endChar": 22
+      },
+      "revId": "704261375767682cc1f63eb2ac847c7ed48f3fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdf94c8c_2da14b3c",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-11T22:41:19Z",
+      "side": 1,
+      "message": "comment: none of these ever return an error?",
+      "range": {
+        "startLine": 211,
+        "startChar": 1,
+        "endLine": 211,
+        "endChar": 7
+      },
+      "revId": "704261375767682cc1f63eb2ac847c7ed48f3fb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
