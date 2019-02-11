@@ -44,6 +44,22 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
         next_page_token='next...')
 
   @monorail_servicer.PRPCMethod
+  def ListProjectTemplates(self, mc, request):
+    """Return the specific project's templates."""
+    if not request.project_name:
+      raise exceptions.InputException('Param `project_name` required.')
+    project = self._GetProject(mr, request)
+
+    with work_env.WorkEnv(mc, self.services) as we:
+      templates = we.ListProjectTemplates(project)
+
+    with mc.profiler.Phase('converting to response objects'):
+      response = project_pb2.ListProjectTemplatesResponse(
+          templates=converters.ConvertTemplates(templates))
+
+    return response
+
+  @monorail_servicer.PRPCMethod
   def GetConfig(self, mc, request):
     """Return the specified project config."""
     project = self._GetProject(mc, request)
