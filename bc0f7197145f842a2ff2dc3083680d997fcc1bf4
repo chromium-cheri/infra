@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f836eccb_32e2b4c4",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-11T23:09:41Z",
+      "side": 0,
+      "message": "I\u0027d prefer you wrap this up in a request to maintain consistence with the other APIs.\n\nAlso, this method is already on the higher side of number of arguments, so we should be looking for ways to consolidate the arguments, not increase them.",
+      "revId": "bc0f7197145f842a2ff2dc3083680d997fcc1bf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
