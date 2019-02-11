@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "680c9560_0b40b9ee",
+        "filename": "go/src/infra/tricium/metrics/raw_changes_schema.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-11T22:12:14Z",
+      "side": 1,
+      "message": "yeah, and this isn\u0027t in the GAE datastore from what I can see so I\u0027m going to drop it.",
+      "parentUuid": "ca0cc796_1ae936f3",
+      "range": {
+        "startLine": 59,
+        "startChar": 17,
+        "endLine": 59,
+        "endChar": 22
+      },
+      "revId": "5f6c81a968d9746c7594e2eef3bea8ae56397266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a45f573c_f5ac6c5c",
         "filename": "go/src/infra/tricium/metrics/raw_changes_schema.json",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "70e8b1de_4b62e255",
+        "filename": "go/src/infra/tricium/metrics/raw_changes_schema.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-11T22:12:14Z",
+      "side": 1,
+      "message": "Yeah, I think that Gerrit has a Change/revision view. For Luci analyzer runs is the name \"revision\" still applicable?",
+      "parentUuid": "a45f573c_f5ac6c5c",
+      "range": {
+        "startLine": 64,
+        "startChar": 17,
+        "endLine": 64,
+        "endChar": 26
+      },
+      "revId": "5f6c81a968d9746c7594e2eef3bea8ae56397266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "86f2e306_66a61d4e",
         "filename": "go/src/infra/tricium/metrics/raw_changes_schema.json",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-08T17:49:36Z",
       "side": 1,
       "message": "Not sure whether platforms would belong inside files",
+      "range": {
+        "startLine": 84,
+        "startChar": 33,
+        "endLine": 84,
+        "endChar": 42
+      },
+      "revId": "5f6c81a968d9746c7594e2eef3bea8ae56397266",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91d28ea7_85ef9b39",
+        "filename": "go/src/infra/tricium/metrics/raw_changes_schema.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-11T22:12:14Z",
+      "side": 1,
+      "message": "I got it from here: https://cs.chromium.org/chromium/infra/go/src/infra/tricium/api/v1/data.proto?l\u003d75\u0026rcl\u003d1b267bb5cc37f5e75f11a26ec6051511513ea17b",
+      "parentUuid": "86f2e306_66a61d4e",
       "range": {
         "startLine": 84,
         "startChar": 33,

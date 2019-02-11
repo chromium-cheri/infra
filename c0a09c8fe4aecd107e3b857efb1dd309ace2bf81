@@ -25,6 +25,54 @@
     },
     {
       "key": {
+        "uuid": "1839dc43_9b683975",
+        "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-11T22:12:14Z",
+      "side": 1,
+      "message": "OK. I Created a local File/Status/State definitions.",
+      "parentUuid": "a4c069ee_4f920e87",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4c12a9b4_fca0cc23",
+        "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-11T22:12:14Z",
+      "side": 1,
+      "message": "OK. I Created a local File/Status/State.",
+      "parentUuid": "a4c069ee_4f920e87",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74f89f79_3b3d6859",
         "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
         "patchSetId": 2
@@ -45,6 +93,30 @@
       "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b50d1799_534fbfe8",
+        "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-11T22:12:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74f89f79_3b3d6859",
+      "range": {
+        "startLine": 16,
+        "startChar": 2,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "71893837_cafdab21",
+        "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-11T22:12:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9dde7219_399d5f86",
+      "range": {
+        "startLine": 43,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 58
+      },
+      "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a0bef49_78a72c9e",
         "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
         "patchSetId": 2
@@ -82,6 +178,24 @@
       "writtenOn": "2019-02-09T01:32:40Z",
       "side": 1,
       "message": "Could add an example e.g. \"refs/changes/34/1234/8\". But since number is already above, maybe this format doesn\u0027t matter.",
+      "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3889239_64b19ccd",
+        "filename": "go/src/infra/tricium/metrics/tricium_bq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-11T22:12:14Z",
+      "side": 1,
+      "message": "I added your e.g. to the comment. Am I correct that this is a URL relative to Change.git_url?",
+      "parentUuid": "2a0bef49_78a72c9e",
       "revId": "c0a09c8fe4aecd107e3b857efb1dd309ace2bf81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
