@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d666996_f04b1a44",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-11T22:55:51Z",
+      "side": 1,
+      "message": "I would prefer you not do this.  Package level type aliases are primarily intended to ease refactoring, for example if you need to move a type to another package.  Then making a type alias allows you to move the types and gradually fix code in followup CLs.\n\nIf you want to save typing, you can define type aliases with limited scope, e.g. in the function body.  Even then, I would suggest setting up your text editor to expand these so they aren\u0027t hard to type.  I would only recommend type aliases to save typing if you\u0027re working with nested protobuf enums which result in truly horrifyingly long type names that impair readability.\n\nhttps://chromium.googlesource.com/infra/infra/+/6759c8c87f5b20e96215db107ec1b050ade347bd/go/src/infra/libs/skylab/inventory/autotest/labels/capabilities.go#175",
+      "revId": "9fd8374f6733dedc05e39d156808976f8ec04660",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
