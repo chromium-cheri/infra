@@ -1,0 +1,128 @@
+// Copyright 2019 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package metrics;
+
+// TODO(cmumford): Should this be using these protos? Is it
+//                 bad to couple the BigQuery schema to them?
+import "infra/tricium/api/v1/data.proto";
+import "infra/tricium/api/v1/tricium.proto";
+import "google/protobuf/timestamp.proto";
+
+message Change {
+  message Gerrit {
+    // Gerrit host.
+    //
+    // This value must not include the URL schema and is assumed to not include
+    // literal string "##", since this string is used internally as a separator.
+    // The schema is assumed to be "https".
+    string host = 1;
+
+    // Gerrit project name.
+    //
+    // This value is assumed to not include "##".
+    string project = 2;
+
+    // Gerrit change ID.
+    //
+    // This value should be of the form "<project>~<branch>~<Change-Id>", where
+    // <Change-Id> is a Change-Id footer string, and not a legacy change ID
+    // number. Note that "refs/heads/" can be omitted from the branch.
+    //
+    // Example: "myProject~master~I8473b95934b5732ac55d26311a706c9c2bde9940"
+    string change = 3;
+  }
+
+  message Revision {
+    // The revision number. In Gerrit this is the change revision and is
+    // displayed as the patchset number in Polygerrit.
+    int32 number = 2;
+
+    // Gerrit change revision ref string.
+    //
+    // This value should be the fetch URL for a revision of a change. Note that
+    // the last number of a change revision ref is the corresponding patch set.
+    string git_ref = 3;
+
+    message Analysis {
+      message Request {
+        // Platforms this request applies to.
+        //
+        // This is a int64 bit map using the tricium.Platform_Name number
+        // values for platforms.
+        int64 platforms = 1;
+
+        // Time when the request was received.
+        google.protobuf.Timestamp received = 2;
+      }
+
+      message Result {
+        // Platforms this result applies to.
+        //
+        // This is a int64 bit map using the tricium.Platform_Name number
+        // values for platforms.
+        int64 platforms = 1;
+
+        // Overall state for the run provided in the progress request.
+        tricium.State state = 2;
+      }
+
+      // TODO(cmumford): Should this be inside Result?
+      message Comment {
+        // This is the external ID for the comment and the ID used in any external
+        // communication about the comment by the service. For instance,
+        // this is the ID used to report feedback for a comment.
+        string UUID = 1;
+
+        // Comment creation time in terms of when it is tracked in the service not
+        // when it is created by the analyzer. This timestamp allows for filtering
+        // on time when summarizing analyzer feedback.
+        google.protobuf.Timestamp creation_time = 2;
+
+        // The analyzer code comment encoded tricium.Data_Comment JSON message
+        bytes comment = 3;
+
+        // Analyzer function name.
+        string analyzer = 4;
+
+        // Comment category with subcategories.
+        //
+        // This includes the analyzer name, e.g., "ClangTidy/llvm-header-guard".
+        string category = 5;
+
+        // Platforms this comment applies to.
+        //
+        // This is a int64 bit map using the tricium.Platform_Name number
+        // values for platforms.
+        int64 platforms = 6;
+      }
+
+      // The analysis request.
+      Request request = 1;
+
+      // The analysis result.
+      Result result = 2;
+
+      // Comments added to Gerrit during analysis.
+      repeated Comment comments = 3;
+    }
+
+    // All files in this change revision.
+    repeated tricium.Data.File files = 4;
+
+    // The Tricium analysis request/results for this change revision.
+    Analysis analysis = 5;
+  }
+
+  // The Gerrit project information for which the change is intended.
+  Gerrit gerrit = 1;
+
+  // Full URL of Git repository hosting files in the change.
+  string git_url = 2;
+
+  // All revisions in this change.
+  repeated Revision revisions = 3;
+}
