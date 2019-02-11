@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b7a3fa01_214db9df",
+        "filename": "go/src/infra/tools/vpython/vpythonsmoketest/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-02-11T20:41:57Z",
+      "side": 1,
+      "message": "This is a good tip; maruel can you also rename `test_data` folder to `testdata` too while you\u0027re at it? Each test could have a subdirectory of it",
+      "parentUuid": "604741c8_89b0ed35",
+      "range": {
+        "startLine": 25,
+        "startChar": 4,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "ab82f39caffec61faa3cfe8e4d2bd7e9ec3e86a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "08f31f39_32847578",
         "filename": "go/src/infra/tools/vpython/vpythonsmoketest/main.go",
         "patchSetId": 3
