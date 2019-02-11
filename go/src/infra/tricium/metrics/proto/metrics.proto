@@ -1,0 +1,183 @@
+// Copyright 2019 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package metrics;
+
+import "google/protobuf/timestamp.proto";
+
+message Change {
+  // File change status.
+  //
+  // This corresponds to the status field provided by Gerrit in FileInfo:
+  // https://goo.gl/ABFHDg
+  enum Status {
+    MODIFIED = 0;
+    ADDED = 1;
+    DELETED = 2;
+    RENAMED = 3;
+    COPIED = 4;
+    REWRITTEN = 5;
+  }
+
+  enum State {
+    // Pending is for when an analysis request has been received but the
+    // corresponding workflow, function, or workers are not running yet.
+    PENDING = 0;
+
+    // Running is for when the workflow, function, or workers of a request have
+    // been launched, but have not finished.
+    RUNNING = 1;
+
+    // Success is for a workflow, function, or worker that successfully completed.
+    //
+    // Success of workflows and functions is aggregated from underlying
+    // functions and workers, where full success means success is aggregated.
+    SUCCESS = 2;
+
+    // Failure is for a workflow, function, or worker that completed with failure.
+    //
+    // Failure of workflows and functions is aggregated from underlying functions
+    // and workers, where any occurrence of failure means failure is aggregated.
+    FAILURE = 3;
+
+    // Canceled is for user canceled workflows, functions, and workers.
+    // NB! Not supported yet.
+    CANCELED = 4;
+
+    // Timed out is for workers where the triggered swarming task timed out.
+    // NB! Not supported yet.
+    TIMED_OUT = 5;
+
+    // Aborted is for workers aborted due to a failing worker dependency.
+    //
+    // For instance, the worker providing the data needed by a worker may have
+    // failed.
+    ABORTED = 6;
+  }
+
+  message File {
+    // Path to the file from the root of the isolated input.
+    //
+    // The path is relative to the root of the repository being analyzed,
+    // and the path separator character is "/".
+    string path = 1;
+
+    // Whether or not this file contains binary content (not text).
+    bool is_binary = 2;
+
+    // How the file was changed.
+    Status status = 3;
+  }
+
+  message Revision {
+    // The revision number. In Gerrit this is the change revision and is
+    // displayed as the patchset number in Polygerrit.
+    int32 number = 2;
+
+    // Gerrit change revision ref string.
+    //
+    // This value should be the fetch URL for a revision of a change. Note that
+    // the last number of a change revision ref is the corresponding patch set.
+    // e.g. "refs/changes/34/1234/8".
+    string git_ref = 3;
+
+    message Analysis {
+      message Request {
+        // Platforms this request applies to.
+        //
+        // This is a int64 bit map using the tricium.Platform_Name number
+        // values for platforms.
+        int64 platforms = 1;
+
+        // Time when the request was received.
+        google.protobuf.Timestamp received = 2;
+      }
+
+      message Result {
+        // Platforms this result applies to.
+        //
+        // This is a int64 bit map using the tricium.Platform_Name number
+        // values for platforms.
+        int64 platforms = 1;
+
+        // Overall state for the run provided in the progress request.
+        State state = 2;
+      }
+
+      // TODO(cmumford): Should this be inside Result?
+      message Comment {
+        // This is the external ID for the comment and the ID used in any external
+        // communication about the comment by the service. For instance,
+        // this is the ID used to report feedback for a comment.
+        string UUID = 1;
+
+        // Comment creation time in terms of when it is tracked in the service not
+        // when it is created by the analyzer. This timestamp allows for filtering
+        // on time when summarizing analyzer feedback.
+        google.protobuf.Timestamp creation_time = 2;
+
+        // The analyzer code comment encoded tricium.Data_Comment JSON message
+        bytes comment = 3;
+
+        // Analyzer function name.
+        string analyzer = 4;
+
+        // Comment category with subcategories.
+        //
+        // This includes the analyzer name, e.g., "ClangTidy/llvm-header-guard".
+        string category = 5;
+
+        // Platforms this comment applies to.
+        //
+        // This is a int64 bit map using the tricium.Platform_Name number
+        // values for platforms.
+        int64 platforms = 6;
+      }
+
+      // The analysis request.
+      Request request = 1;
+
+      // The analysis result.
+      Result result = 2;
+
+      // Comments added to Gerrit during analysis.
+      repeated Comment comments = 3;
+    }
+
+    // All files in this change revision.
+    repeated File files = 4;
+
+    // The Tricium analysis request/results for this change revision.
+    Analysis analysis = 5;
+  }
+
+  // Gerrit host.
+  //
+  // This value must not include the URL schema and is assumed to not include
+  // literal string "##", since this string is used internally as a separator.
+  // The schema is assumed to be "https".
+  string gerrit_host = 1;
+
+  // Gerrit project name.
+  //
+  // This value is assumed to not include "##".
+  string gerrit_project = 2;
+
+  // Gerrit change ID.
+  //
+  // This value should be of the form "<project>~<branch>~<Change-Id>", where
+  // <Change-Id> is a Change-Id footer string, and not a legacy change ID
+  // number. Note that "refs/heads/" can be omitted from the branch.
+  //
+  // Example: "myProject~master~I8473b95934b5732ac55d26311a706c9c2bde9940"
+  string gerrit_change = 3;
+
+  // Full URL of Git repository hosting files in the change.
+  string git_url = 4;
+
+  // All revisions in this change.
+  repeated Revision revisions = 5;
+}
