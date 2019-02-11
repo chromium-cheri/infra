@@ -111,12 +111,12 @@ func NotifyTasks(r *swarming.NotifyTasksRequest) (types.Operation, *swarming.Not
 			case taskStateAbsent:
 				sp.Reconciler.NotifyTaskAbsent(ctx, sp.Scheduler, metrics, RequestID(n.Task.Id), tutils.Timestamp(n.Time))
 			case taskStateRunning:
-				rR := &reconciler.TaskRunningRequest{
+				r := &reconciler.TaskRunningRequest{
 					RequestID: RequestID(n.Task.Id),
 					Time:      tutils.Timestamp(n.Time),
 					WorkerID:  WorkerID(n.Task.BotId),
 				}
-				sp.Reconciler.NotifyTaskRunning(ctx, sp.Scheduler, metrics, rR)
+				sp.Reconciler.NotifyTaskRunning(ctx, sp.Scheduler, metrics, r)
 			case taskStateWaiting:
 				err = notifyTaskWaiting(ctx, sp, metrics, n)
 			default:
