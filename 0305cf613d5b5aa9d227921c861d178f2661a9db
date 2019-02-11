@@ -22,6 +22,30 @@
       "revId": "0305cf613d5b5aa9d227921c861d178f2661a9db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ebed0bb_126c2c9e",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_eventupdate_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-02-11T00:48:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c06c4645_def27237",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 10
+      },
+      "revId": "0305cf613d5b5aa9d227921c861d178f2661a9db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
