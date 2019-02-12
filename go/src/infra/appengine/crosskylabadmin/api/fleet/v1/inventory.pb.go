@@ -24,6 +24,37 @@ var _ = math.Inf
 // proto package needs to be updated.
 const _ = proto.ProtoPackageIsVersion3 // please upgrade the proto package
 
+type DutDeploymentResponse_Status int32
+
+const (
+	DutDeploymentResponse_DUT_DEPLOYMENT_STATUS_INVALID     DutDeploymentResponse_Status = 0
+	DutDeploymentResponse_DUT_DEPLOYMENT_STATUS_IN_PROGRESS DutDeploymentResponse_Status = 1
+	DutDeploymentResponse_DUT_DEPLOYMENT_STATUS_SUCCEEDED   DutDeploymentResponse_Status = 2
+	DutDeploymentResponse_DUT_DEPLOYMENT_STATUS_FAILED      DutDeploymentResponse_Status = 3
+)
+
+var DutDeploymentResponse_Status_name = map[int32]string{
+	0: "DUT_DEPLOYMENT_STATUS_INVALID",
+	1: "DUT_DEPLOYMENT_STATUS_IN_PROGRESS",
+	2: "DUT_DEPLOYMENT_STATUS_SUCCEEDED",
+	3: "DUT_DEPLOYMENT_STATUS_FAILED",
+}
+
+var DutDeploymentResponse_Status_value = map[string]int32{
+	"DUT_DEPLOYMENT_STATUS_INVALID":     0,
+	"DUT_DEPLOYMENT_STATUS_IN_PROGRESS": 1,
+	"DUT_DEPLOYMENT_STATUS_SUCCEEDED":   2,
+	"DUT_DEPLOYMENT_STATUS_FAILED":      3,
+}
+
+func (x DutDeploymentResponse_Status) String() string {
+	return proto.EnumName(DutDeploymentResponse_Status_name, int32(x))
+}
+
+func (DutDeploymentResponse_Status) EnumDescriptor() ([]byte, []int) {
+	return fileDescriptor_6ebb6f101f23e24c, []int{3, 0}
+}
+
 type EnsurePoolHealthyResponse_Failure int32
 
 const (
@@ -54,7 +85,389 @@ func (x EnsurePoolHealthyResponse_Failure) String() string {
 }
 
 func (EnsurePoolHealthyResponse_Failure) EnumDescriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{1, 0}
+	return fileDescriptor_6ebb6f101f23e24c, []int{8, 0}
+}
+
+type DeployDutRequest struct {
+	// new_specs are the device specs this deployment effort should set.
+	//
+	// This should be a serialized inventory.CommonDeviceSpecs protobuf.
+	//
+	// Note that deploy will use new_specs to initialize the device specs for the
+	// DUT, but the specs (in particular labels) may be updated further as a
+	// result of the deployment process itself.
+	//
+	// new_specs must satisfy following sanity conditions:
+	// - inventory.CommonDeviceSpecs.Id must be unset.
+	NewSpecs []byte `protobuf:"bytes,2,opt,name=new_specs,json=newSpecs,proto3" json:"new_specs,omitempty"`
+	// The deployment actions to take.
+	//
+	// Automated repair is always attempted at the end of deployment actions.
+	Actions              *DutDeploymentActions `protobuf:"bytes,3,opt,name=actions,proto3" json:"actions,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}              `json:"-"`
+	XXX_unrecognized     []byte                `json:"-"`
+	XXX_sizecache        int32                 `json:"-"`
+}
+
+func (m *DeployDutRequest) Reset()         { *m = DeployDutRequest{} }
+func (m *DeployDutRequest) String() string { return proto.CompactTextString(m) }
+func (*DeployDutRequest) ProtoMessage()    {}
+func (*DeployDutRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_6ebb6f101f23e24c, []int{0}
+}
+
+func (m *DeployDutRequest) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_DeployDutRequest.Unmarshal(m, b)
+}
+func (m *DeployDutRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_DeployDutRequest.Marshal(b, m, deterministic)
+}
+func (m *DeployDutRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_DeployDutRequest.Merge(m, src)
+}
+func (m *DeployDutRequest) XXX_Size() int {
+	return xxx_messageInfo_DeployDutRequest.Size(m)
+}
+func (m *DeployDutRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_DeployDutRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_DeployDutRequest proto.InternalMessageInfo
+
+func (m *DeployDutRequest) GetNewSpecs() []byte {
+	if m != nil {
+		return m.NewSpecs
+	}
+	return nil
+}
+
+func (m *DeployDutRequest) GetActions() *DutDeploymentActions {
+	if m != nil {
+		return m.Actions
+	}
+	return nil
+}
+
+type RedeployDutRequest struct {
+	// old_specs are the old device specs for a DUT already in the inventory that
+	// the client wants to re-deploy.
+	//
+	// This should be a serialized inventory.CommonDeviceSpecs protobuf.
+	//
+	// old_specs must satisfy following sanity conditions:
+	// - inventory.CommonDeviceSpecs.Id must be set. It will be used to identify
+	//   the dut to deploy.
+	OldSpecs []byte `protobuf:"bytes,1,opt,name=old_specs,json=oldSpecs,proto3" json:"old_specs,omitempty"`
+	// new_specs are the device specs this redeployment effort should set.
+	//
+	// This should be a serialized inventory.CommonDeviceSpecs protobuf.
+	//
+	// Note that deploy will use new_specs to initialize the device specs for the
+	// DUT, but the specs (in particular labels) may be updated further as a
+	// result of the deployment process itself.
+	//
+	// new_specs must satisfy following sanity conditions:
+	// - inventory.CommonDeviceSpecs.Id must be set and be identical to the one in
+	//   old_specs.
+	NewSpecs             []byte                `protobuf:"bytes,2,opt,name=new_specs,json=newSpecs,proto3" json:"new_specs,omitempty"`
+	Actions              *DutDeploymentActions `protobuf:"bytes,3,opt,name=actions,proto3" json:"actions,omitempty"`
+	XXX_NoUnkeyedLiteral struct{}              `json:"-"`
+	XXX_unrecognized     []byte                `json:"-"`
+	XXX_sizecache        int32                 `json:"-"`
+}
+
+func (m *RedeployDutRequest) Reset()         { *m = RedeployDutRequest{} }
+func (m *RedeployDutRequest) String() string { return proto.CompactTextString(m) }
+func (*RedeployDutRequest) ProtoMessage()    {}
+func (*RedeployDutRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_6ebb6f101f23e24c, []int{1}
+}
+
+func (m *RedeployDutRequest) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_RedeployDutRequest.Unmarshal(m, b)
+}
+func (m *RedeployDutRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_RedeployDutRequest.Marshal(b, m, deterministic)
+}
+func (m *RedeployDutRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_RedeployDutRequest.Merge(m, src)
+}
+func (m *RedeployDutRequest) XXX_Size() int {
+	return xxx_messageInfo_RedeployDutRequest.Size(m)
+}
+func (m *RedeployDutRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_RedeployDutRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_RedeployDutRequest proto.InternalMessageInfo
+
+func (m *RedeployDutRequest) GetOldSpecs() []byte {
+	if m != nil {
+		return m.OldSpecs
+	}
+	return nil
+}
+
+func (m *RedeployDutRequest) GetNewSpecs() []byte {
+	if m != nil {
+		return m.NewSpecs
+	}
+	return nil
+}
+
+func (m *RedeployDutRequest) GetActions() *DutDeploymentActions {
+	if m != nil {
+		return m.Actions
+	}
+	return nil
+}
+
+type GetDeploymentStatusRequest struct {
+	// An opaque ID returned by earlier deployment RPCs.
+	DeploymentId         string   `protobuf:"bytes,1,opt,name=deployment_id,json=deploymentId,proto3" json:"deployment_id,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *GetDeploymentStatusRequest) Reset()         { *m = GetDeploymentStatusRequest{} }
+func (m *GetDeploymentStatusRequest) String() string { return proto.CompactTextString(m) }
+func (*GetDeploymentStatusRequest) ProtoMessage()    {}
+func (*GetDeploymentStatusRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_6ebb6f101f23e24c, []int{2}
+}
+
+func (m *GetDeploymentStatusRequest) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_GetDeploymentStatusRequest.Unmarshal(m, b)
+}
+func (m *GetDeploymentStatusRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_GetDeploymentStatusRequest.Marshal(b, m, deterministic)
+}
+func (m *GetDeploymentStatusRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_GetDeploymentStatusRequest.Merge(m, src)
+}
+func (m *GetDeploymentStatusRequest) XXX_Size() int {
+	return xxx_messageInfo_GetDeploymentStatusRequest.Size(m)
+}
+func (m *GetDeploymentStatusRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_GetDeploymentStatusRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_GetDeploymentStatusRequest proto.InternalMessageInfo
+
+func (m *GetDeploymentStatusRequest) GetDeploymentId() string {
+	if m != nil {
+		return m.DeploymentId
+	}
+	return ""
+}
+
+type DutDeploymentResponse struct {
+	// Opaque ID to be used for future GetDeploymentStatus requests.
+	DeploymentId string                       `protobuf:"bytes,1,opt,name=deployment_id,json=deploymentId,proto3" json:"deployment_id,omitempty"`
+	Status       DutDeploymentResponse_Status `protobuf:"varint,2,opt,name=status,proto3,enum=crosskylabadmin.fleet.DutDeploymentResponse_Status" json:"status,omitempty"`
+	// URL for the inventory change for this DUT deployment, if any.
+	//
+	// This change only includes any explicit inventory changes made for
+	// deployment. Itj does not include any inventory changes that occur as a
+	// consequence of the automated repair attempt at the end of deployment.
+	ChangeUrl string `protobuf:"bytes,3,opt,name=change_url,json=changeUrl,proto3" json:"change_url,omitempty"`
+	// The Skylab task(s) created for the DUT deployment.
+	TaskUrls             []string `protobuf:"bytes,4,rep,name=task_urls,json=taskUrls,proto3" json:"task_urls,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *DutDeploymentResponse) Reset()         { *m = DutDeploymentResponse{} }
+func (m *DutDeploymentResponse) String() string { return proto.CompactTextString(m) }
+func (*DutDeploymentResponse) ProtoMessage()    {}
+func (*DutDeploymentResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_6ebb6f101f23e24c, []int{3}
+}
+
+func (m *DutDeploymentResponse) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_DutDeploymentResponse.Unmarshal(m, b)
+}
+func (m *DutDeploymentResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_DutDeploymentResponse.Marshal(b, m, deterministic)
+}
+func (m *DutDeploymentResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_DutDeploymentResponse.Merge(m, src)
+}
+func (m *DutDeploymentResponse) XXX_Size() int {
+	return xxx_messageInfo_DutDeploymentResponse.Size(m)
+}
+func (m *DutDeploymentResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_DutDeploymentResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_DutDeploymentResponse proto.InternalMessageInfo
+
+func (m *DutDeploymentResponse) GetDeploymentId() string {
+	if m != nil {
+		return m.DeploymentId
+	}
+	return ""
+}
+
+func (m *DutDeploymentResponse) GetStatus() DutDeploymentResponse_Status {
+	if m != nil {
+		return m.Status
+	}
+	return DutDeploymentResponse_DUT_DEPLOYMENT_STATUS_INVALID
+}
+
+func (m *DutDeploymentResponse) GetChangeUrl() string {
+	if m != nil {
+		return m.ChangeUrl
+	}
+	return ""
+}
+
+func (m *DutDeploymentResponse) GetTaskUrls() []string {
+	if m != nil {
+		return m.TaskUrls
+	}
+	return nil
+}
+
+type DeleteDutRequest struct {
+	// inventory.CommonDeviceSpecs.Id for the DUT to delete.
+	DutId                string   `protobuf:"bytes,1,opt,name=dut_id,json=dutId,proto3" json:"dut_id,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *DeleteDutRequest) Reset()         { *m = DeleteDutRequest{} }
+func (m *DeleteDutRequest) String() string { return proto.CompactTextString(m) }
+func (*DeleteDutRequest) ProtoMessage()    {}
+func (*DeleteDutRequest) Descriptor() ([]byte, []int) {
+	return fileDescriptor_6ebb6f101f23e24c, []int{4}
+}
+
+func (m *DeleteDutRequest) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_DeleteDutRequest.Unmarshal(m, b)
+}
+func (m *DeleteDutRequest) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_DeleteDutRequest.Marshal(b, m, deterministic)
+}
+func (m *DeleteDutRequest) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_DeleteDutRequest.Merge(m, src)
+}
+func (m *DeleteDutRequest) XXX_Size() int {
+	return xxx_messageInfo_DeleteDutRequest.Size(m)
+}
+func (m *DeleteDutRequest) XXX_DiscardUnknown() {
+	xxx_messageInfo_DeleteDutRequest.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_DeleteDutRequest proto.InternalMessageInfo
+
+func (m *DeleteDutRequest) GetDutId() string {
+	if m != nil {
+		return m.DutId
+	}
+	return ""
+}
+
+type DeleteDutResponse struct {
+	// URL for the inventory change that removed the requested DUT.
+	ChangeUrl            string   `protobuf:"bytes,1,opt,name=change_url,json=changeUrl,proto3" json:"change_url,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *DeleteDutResponse) Reset()         { *m = DeleteDutResponse{} }
+func (m *DeleteDutResponse) String() string { return proto.CompactTextString(m) }
+func (*DeleteDutResponse) ProtoMessage()    {}
+func (*DeleteDutResponse) Descriptor() ([]byte, []int) {
+	return fileDescriptor_6ebb6f101f23e24c, []int{5}
+}
+
+func (m *DeleteDutResponse) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_DeleteDutResponse.Unmarshal(m, b)
+}
+func (m *DeleteDutResponse) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_DeleteDutResponse.Marshal(b, m, deterministic)
+}
+func (m *DeleteDutResponse) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_DeleteDutResponse.Merge(m, src)
+}
+func (m *DeleteDutResponse) XXX_Size() int {
+	return xxx_messageInfo_DeleteDutResponse.Size(m)
+}
+func (m *DeleteDutResponse) XXX_DiscardUnknown() {
+	xxx_messageInfo_DeleteDutResponse.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_DeleteDutResponse proto.InternalMessageInfo
+
+func (m *DeleteDutResponse) GetChangeUrl() string {
+	if m != nil {
+		return m.ChangeUrl
+	}
+	return ""
+}
+
+type DutDeploymentActions struct {
+	// Stage the requested Chrome OS image on the USB attached to servo and DUT.
+	StageImageToUsb bool `protobuf:"varint,1,opt,name=stage_image_to_usb,json=stageImageToUsb,proto3" json:"stage_image_to_usb,omitempty"`
+	// Install DUT firmware from the image staged on USB.
+	InstallFirmware bool `protobuf:"varint,2,opt,name=install_firmware,json=installFirmware,proto3" json:"install_firmware,omitempty"`
+	// Install ChromeOS test image from the image staged on USB.
+	InstallTestImage     bool     `protobuf:"varint,3,opt,name=install_test_image,json=installTestImage,proto3" json:"install_test_image,omitempty"`
+	XXX_NoUnkeyedLiteral struct{} `json:"-"`
+	XXX_unrecognized     []byte   `json:"-"`
+	XXX_sizecache        int32    `json:"-"`
+}
+
+func (m *DutDeploymentActions) Reset()         { *m = DutDeploymentActions{} }
+func (m *DutDeploymentActions) String() string { return proto.CompactTextString(m) }
+func (*DutDeploymentActions) ProtoMessage()    {}
+func (*DutDeploymentActions) Descriptor() ([]byte, []int) {
+	return fileDescriptor_6ebb6f101f23e24c, []int{6}
+}
+
+func (m *DutDeploymentActions) XXX_Unmarshal(b []byte) error {
+	return xxx_messageInfo_DutDeploymentActions.Unmarshal(m, b)
+}
+func (m *DutDeploymentActions) XXX_Marshal(b []byte, deterministic bool) ([]byte, error) {
+	return xxx_messageInfo_DutDeploymentActions.Marshal(b, m, deterministic)
+}
+func (m *DutDeploymentActions) XXX_Merge(src proto.Message) {
+	xxx_messageInfo_DutDeploymentActions.Merge(m, src)
+}
+func (m *DutDeploymentActions) XXX_Size() int {
+	return xxx_messageInfo_DutDeploymentActions.Size(m)
+}
+func (m *DutDeploymentActions) XXX_DiscardUnknown() {
+	xxx_messageInfo_DutDeploymentActions.DiscardUnknown(m)
+}
+
+var xxx_messageInfo_DutDeploymentActions proto.InternalMessageInfo
+
+func (m *DutDeploymentActions) GetStageImageToUsb() bool {
+	if m != nil {
+		return m.StageImageToUsb
+	}
+	return false
+}
+
+func (m *DutDeploymentActions) GetInstallFirmware() bool {
+	if m != nil {
+		return m.InstallFirmware
+	}
+	return false
+}
+
+func (m *DutDeploymentActions) GetInstallTestImage() bool {
+	if m != nil {
+		return m.InstallTestImage
+	}
+	return false
 }
 
 type EnsurePoolHealthyRequest struct {
@@ -89,7 +502,7 @@ func (m *EnsurePoolHealthyRequest) Reset()         { *m = EnsurePoolHealthyReque
 func (m *EnsurePoolHealthyRequest) String() string { return proto.CompactTextString(m) }
 func (*EnsurePoolHealthyRequest) ProtoMessage()    {}
 func (*EnsurePoolHealthyRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{0}
+	return fileDescriptor_6ebb6f101f23e24c, []int{7}
 }
 
 func (m *EnsurePoolHealthyRequest) XXX_Unmarshal(b []byte) error {
@@ -158,7 +571,7 @@ func (m *EnsurePoolHealthyRequest_Options) Reset()         { *m = EnsurePoolHeal
 func (m *EnsurePoolHealthyRequest_Options) String() string { return proto.CompactTextString(m) }
 func (*EnsurePoolHealthyRequest_Options) ProtoMessage()    {}
 func (*EnsurePoolHealthyRequest_Options) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{0, 0}
+	return fileDescriptor_6ebb6f101f23e24c, []int{7, 0}
 }
 
 func (m *EnsurePoolHealthyRequest_Options) XXX_Unmarshal(b []byte) error {
@@ -221,7 +634,7 @@ func (m *EnsurePoolHealthyResponse) Reset()         { *m = EnsurePoolHealthyResp
 func (m *EnsurePoolHealthyResponse) String() string { return proto.CompactTextString(m) }
 func (*EnsurePoolHealthyResponse) ProtoMessage()    {}
 func (*EnsurePoolHealthyResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{1}
+	return fileDescriptor_6ebb6f101f23e24c, []int{8}
 }
 
 func (m *EnsurePoolHealthyResponse) XXX_Unmarshal(b []byte) error {
@@ -301,7 +714,7 @@ func (m *EnsurePoolHealthyForAllModelsRequest) Reset()         { *m = EnsurePool
 func (m *EnsurePoolHealthyForAllModelsRequest) String() string { return proto.CompactTextString(m) }
 func (*EnsurePoolHealthyForAllModelsRequest) ProtoMessage()    {}
 func (*EnsurePoolHealthyForAllModelsRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{2}
+	return fileDescriptor_6ebb6f101f23e24c, []int{9}
 }
 
 func (m *EnsurePoolHealthyForAllModelsRequest) XXX_Unmarshal(b []byte) error {
@@ -355,7 +768,7 @@ func (m *EnsurePoolHealthyForAllModelsResponse) Reset()         { *m = EnsurePoo
 func (m *EnsurePoolHealthyForAllModelsResponse) String() string { return proto.CompactTextString(m) }
 func (*EnsurePoolHealthyForAllModelsResponse) ProtoMessage()    {}
 func (*EnsurePoolHealthyForAllModelsResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{3}
+	return fileDescriptor_6ebb6f101f23e24c, []int{10}
 }
 
 func (m *EnsurePoolHealthyForAllModelsResponse) XXX_Unmarshal(b []byte) error {
@@ -406,7 +819,7 @@ func (m *ResizePoolRequest) Reset()         { *m = ResizePoolRequest{} }
 func (m *ResizePoolRequest) String() string { return proto.CompactTextString(m) }
 func (*ResizePoolRequest) ProtoMessage()    {}
 func (*ResizePoolRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{4}
+	return fileDescriptor_6ebb6f101f23e24c, []int{11}
 }
 
 func (m *ResizePoolRequest) XXX_Unmarshal(b []byte) error {
@@ -473,7 +886,7 @@ func (m *ResizePoolResponse) Reset()         { *m = ResizePoolResponse{} }
 func (m *ResizePoolResponse) String() string { return proto.CompactTextString(m) }
 func (*ResizePoolResponse) ProtoMessage()    {}
 func (*ResizePoolResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{5}
+	return fileDescriptor_6ebb6f101f23e24c, []int{12}
 }
 
 func (m *ResizePoolResponse) XXX_Unmarshal(b []byte) error {
@@ -519,7 +932,7 @@ func (m *DutSelector) Reset()         { *m = DutSelector{} }
 func (m *DutSelector) String() string { return proto.CompactTextString(m) }
 func (*DutSelector) ProtoMessage()    {}
 func (*DutSelector) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{6}
+	return fileDescriptor_6ebb6f101f23e24c, []int{13}
 }
 
 func (m *DutSelector) XXX_Unmarshal(b []byte) error {
@@ -561,7 +974,7 @@ func (m *PoolStatus) Reset()         { *m = PoolStatus{} }
 func (m *PoolStatus) String() string { return proto.CompactTextString(m) }
 func (*PoolStatus) ProtoMessage()    {}
 func (*PoolStatus) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{7}
+	return fileDescriptor_6ebb6f101f23e24c, []int{14}
 }
 
 func (m *PoolStatus) XXX_Unmarshal(b []byte) error {
@@ -613,7 +1026,7 @@ func (m *PoolChange) Reset()         { *m = PoolChange{} }
 func (m *PoolChange) String() string { return proto.CompactTextString(m) }
 func (*PoolChange) ProtoMessage()    {}
 func (*PoolChange) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{8}
+	return fileDescriptor_6ebb6f101f23e24c, []int{15}
 }
 
 func (m *PoolChange) XXX_Unmarshal(b []byte) error {
@@ -667,7 +1080,7 @@ func (m *RemoveDutsFromDronesRequest) Reset()         { *m = RemoveDutsFromDrone
 func (m *RemoveDutsFromDronesRequest) String() string { return proto.CompactTextString(m) }
 func (*RemoveDutsFromDronesRequest) ProtoMessage()    {}
 func (*RemoveDutsFromDronesRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{9}
+	return fileDescriptor_6ebb6f101f23e24c, []int{16}
 }
 
 func (m *RemoveDutsFromDronesRequest) XXX_Unmarshal(b []byte) error {
@@ -710,7 +1123,7 @@ func (m *RemoveDutsFromDronesRequest_Item) Reset()         { *m = RemoveDutsFrom
 func (m *RemoveDutsFromDronesRequest_Item) String() string { return proto.CompactTextString(m) }
 func (*RemoveDutsFromDronesRequest_Item) ProtoMessage()    {}
 func (*RemoveDutsFromDronesRequest_Item) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{9, 0}
+	return fileDescriptor_6ebb6f101f23e24c, []int{16, 0}
 }
 
 func (m *RemoveDutsFromDronesRequest_Item) XXX_Unmarshal(b []byte) error {
@@ -762,7 +1175,7 @@ func (m *RemoveDutsFromDronesResponse) Reset()         { *m = RemoveDutsFromDron
 func (m *RemoveDutsFromDronesResponse) String() string { return proto.CompactTextString(m) }
 func (*RemoveDutsFromDronesResponse) ProtoMessage()    {}
 func (*RemoveDutsFromDronesResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{10}
+	return fileDescriptor_6ebb6f101f23e24c, []int{17}
 }
 
 func (m *RemoveDutsFromDronesResponse) XXX_Unmarshal(b []byte) error {
@@ -811,7 +1224,7 @@ func (m *RemoveDutsFromDronesResponse_Item) Reset()         { *m = RemoveDutsFro
 func (m *RemoveDutsFromDronesResponse_Item) String() string { return proto.CompactTextString(m) }
 func (*RemoveDutsFromDronesResponse_Item) ProtoMessage()    {}
 func (*RemoveDutsFromDronesResponse_Item) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{10, 0}
+	return fileDescriptor_6ebb6f101f23e24c, []int{17, 0}
 }
 
 func (m *RemoveDutsFromDronesResponse_Item) XXX_Unmarshal(b []byte) error {
@@ -858,7 +1271,7 @@ func (m *AssignDutsToDronesRequest) Reset()         { *m = AssignDutsToDronesReq
 func (m *AssignDutsToDronesRequest) String() string { return proto.CompactTextString(m) }
 func (*AssignDutsToDronesRequest) ProtoMessage()    {}
 func (*AssignDutsToDronesRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{11}
+	return fileDescriptor_6ebb6f101f23e24c, []int{18}
 }
 
 func (m *AssignDutsToDronesRequest) XXX_Unmarshal(b []byte) error {
@@ -903,7 +1316,7 @@ func (m *AssignDutsToDronesRequest_Item) Reset()         { *m = AssignDutsToDron
 func (m *AssignDutsToDronesRequest_Item) String() string { return proto.CompactTextString(m) }
 func (*AssignDutsToDronesRequest_Item) ProtoMessage()    {}
 func (*AssignDutsToDronesRequest_Item) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{11, 0}
+	return fileDescriptor_6ebb6f101f23e24c, []int{18, 0}
 }
 
 func (m *AssignDutsToDronesRequest_Item) XXX_Unmarshal(b []byte) error {
@@ -955,7 +1368,7 @@ func (m *AssignDutsToDronesResponse) Reset()         { *m = AssignDutsToDronesRe
 func (m *AssignDutsToDronesResponse) String() string { return proto.CompactTextString(m) }
 func (*AssignDutsToDronesResponse) ProtoMessage()    {}
 func (*AssignDutsToDronesResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{12}
+	return fileDescriptor_6ebb6f101f23e24c, []int{19}
 }
 
 func (m *AssignDutsToDronesResponse) XXX_Unmarshal(b []byte) error {
@@ -1004,7 +1417,7 @@ func (m *AssignDutsToDronesResponse_Item) Reset()         { *m = AssignDutsToDro
 func (m *AssignDutsToDronesResponse_Item) String() string { return proto.CompactTextString(m) }
 func (*AssignDutsToDronesResponse_Item) ProtoMessage()    {}
 func (*AssignDutsToDronesResponse_Item) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{12, 0}
+	return fileDescriptor_6ebb6f101f23e24c, []int{19, 0}
 }
 
 func (m *AssignDutsToDronesResponse_Item) XXX_Unmarshal(b []byte) error {
@@ -1050,7 +1463,7 @@ func (m *ListServersRequest) Reset()         { *m = ListServersRequest{} }
 func (m *ListServersRequest) String() string { return proto.CompactTextString(m) }
 func (*ListServersRequest) ProtoMessage()    {}
 func (*ListServersRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{13}
+	return fileDescriptor_6ebb6f101f23e24c, []int{20}
 }
 
 func (m *ListServersRequest) XXX_Unmarshal(b []byte) error {
@@ -1090,7 +1503,7 @@ func (m *ListServersRequest_Filter) Reset()         { *m = ListServersRequest_Fi
 func (m *ListServersRequest_Filter) String() string { return proto.CompactTextString(m) }
 func (*ListServersRequest_Filter) ProtoMessage()    {}
 func (*ListServersRequest_Filter) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{13, 0}
+	return fileDescriptor_6ebb6f101f23e24c, []int{20, 0}
 }
 
 func (m *ListServersRequest_Filter) XXX_Unmarshal(b []byte) error {
@@ -1129,7 +1542,7 @@ func (m *ListServersResponse) Reset()         { *m = ListServersResponse{} }
 func (m *ListServersResponse) String() string { return proto.CompactTextString(m) }
 func (*ListServersResponse) ProtoMessage()    {}
 func (*ListServersResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{14}
+	return fileDescriptor_6ebb6f101f23e24c, []int{21}
 }
 
 func (m *ListServersResponse) XXX_Unmarshal(b []byte) error {
@@ -1177,7 +1590,7 @@ func (m *UpdateDutLabelsRequest) Reset()         { *m = UpdateDutLabelsRequest{}
 func (m *UpdateDutLabelsRequest) String() string { return proto.CompactTextString(m) }
 func (*UpdateDutLabelsRequest) ProtoMessage()    {}
 func (*UpdateDutLabelsRequest) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{15}
+	return fileDescriptor_6ebb6f101f23e24c, []int{22}
 }
 
 func (m *UpdateDutLabelsRequest) XXX_Unmarshal(b []byte) error {
@@ -1233,7 +1646,7 @@ func (m *UpdateDutLabelsResponse) Reset()         { *m = UpdateDutLabelsResponse
 func (m *UpdateDutLabelsResponse) String() string { return proto.CompactTextString(m) }
 func (*UpdateDutLabelsResponse) ProtoMessage()    {}
 func (*UpdateDutLabelsResponse) Descriptor() ([]byte, []int) {
-	return fileDescriptor_6ebb6f101f23e24c, []int{16}
+	return fileDescriptor_6ebb6f101f23e24c, []int{23}
 }
 
 func (m *UpdateDutLabelsResponse) XXX_Unmarshal(b []byte) error {
@@ -1262,7 +1675,15 @@ func (m *UpdateDutLabelsResponse) GetUrl() string {
 }
 
 func init() {
+	proto.RegisterEnum("crosskylabadmin.fleet.DutDeploymentResponse_Status", DutDeploymentResponse_Status_name, DutDeploymentResponse_Status_value)
 	proto.RegisterEnum("crosskylabadmin.fleet.EnsurePoolHealthyResponse_Failure", EnsurePoolHealthyResponse_Failure_name, EnsurePoolHealthyResponse_Failure_value)
+	proto.RegisterType((*DeployDutRequest)(nil), "crosskylabadmin.fleet.DeployDutRequest")
+	proto.RegisterType((*RedeployDutRequest)(nil), "crosskylabadmin.fleet.RedeployDutRequest")
+	proto.RegisterType((*GetDeploymentStatusRequest)(nil), "crosskylabadmin.fleet.GetDeploymentStatusRequest")
+	proto.RegisterType((*DutDeploymentResponse)(nil), "crosskylabadmin.fleet.DutDeploymentResponse")
+	proto.RegisterType((*DeleteDutRequest)(nil), "crosskylabadmin.fleet.DeleteDutRequest")
+	proto.RegisterType((*DeleteDutResponse)(nil), "crosskylabadmin.fleet.DeleteDutResponse")
+	proto.RegisterType((*DutDeploymentActions)(nil), "crosskylabadmin.fleet.DutDeploymentActions")
 	proto.RegisterType((*EnsurePoolHealthyRequest)(nil), "crosskylabadmin.fleet.EnsurePoolHealthyRequest")
 	proto.RegisterType((*EnsurePoolHealthyRequest_Options)(nil), "crosskylabadmin.fleet.EnsurePoolHealthyRequest.Options")
 	proto.RegisterType((*EnsurePoolHealthyResponse)(nil), "crosskylabadmin.fleet.EnsurePoolHealthyResponse")
@@ -1294,80 +1715,105 @@ func init() {
 }
 
 var fileDescriptor_6ebb6f101f23e24c = []byte{
-	// 1168 bytes of a gzipped FileDescriptorProto
-	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xbc, 0x57, 0xdd, 0x6e, 0x1a, 0xc7,
-	0x17, 0xff, 0x2f, 0x98, 0x0f, 0x1f, 0x1c, 0x87, 0x4c, 0x12, 0x07, 0x6f, 0xfe, 0x56, 0x9d, 0x4d,
-	0x23, 0x91, 0x7e, 0x40, 0x42, 0x94, 0xc6, 0x6d, 0x22, 0x55, 0x34, 0x40, 0x41, 0xb2, 0x21, 0x1d,
-	0xa0, 0x95, 0x73, 0xb3, 0x5a, 0xb3, 0x63, 0x7b, 0x95, 0xdd, 0x1d, 0xba, 0x33, 0x4b, 0x82, 0x6f,
-	0xfa, 0x00, 0xbd, 0xed, 0x55, 0x6f, 0xfa, 0x1a, 0x55, 0xd5, 0xcb, 0x56, 0xaa, 0xfa, 0x02, 0x7d,
-	0x9d, 0x6a, 0x67, 0x67, 0x31, 0xc6, 0xac, 0x0d, 0x69, 0xda, 0x3b, 0xe6, 0xcc, 0x39, 0xbf, 0xf3,
-	0xf1, 0x3b, 0xe7, 0xcc, 0x02, 0xcf, 0x2c, 0xf7, 0xd0, 0x33, 0xca, 0xc6, 0x70, 0x48, 0xdc, 0x23,
-	0xcb, 0x25, 0xe5, 0x81, 0x47, 0x19, 0x7b, 0x35, 0xb6, 0x8d, 0x03, 0xc3, 0x74, 0x2c, 0xb7, 0x6c,
-	0x0c, 0xad, 0xf2, 0xa1, 0x4d, 0x08, 0x2f, 0x8f, 0x1e, 0x96, 0x2d, 0x77, 0x44, 0x5c, 0x4e, 0xbd,
-	0x71, 0x69, 0xe8, 0x51, 0x4e, 0xd1, 0xcd, 0x19, 0xed, 0x92, 0xd0, 0x54, 0x3f, 0x5d, 0x0a, 0x74,
-	0x40, 0x1d, 0x87, 0xba, 0x21, 0xa2, 0xf6, 0x7b, 0x02, 0x0a, 0x75, 0x97, 0xf9, 0x1e, 0x79, 0x41,
-	0xa9, 0xdd, 0x24, 0x86, 0xcd, 0x8f, 0xc7, 0x98, 0x7c, 0xeb, 0x13, 0xc6, 0x51, 0x1d, 0xd6, 0x4c,
-	0x9f, 0xeb, 0x8c, 0xd8, 0x64, 0xc0, 0xa9, 0x57, 0x50, 0xb6, 0x95, 0x62, 0xae, 0xa2, 0x95, 0xe6,
-	0x46, 0x51, 0xaa, 0xf9, 0xbc, 0x2b, 0x35, 0x71, 0xce, 0x3c, 0x3d, 0xa0, 0xf7, 0x20, 0xc7, 0x0d,
-	0xef, 0x88, 0x70, 0x7d, 0x48, 0xa9, 0x5d, 0x48, 0x6c, 0x2b, 0xc5, 0x55, 0x0c, 0xa1, 0x28, 0xf0,
-	0x8a, 0xb6, 0x00, 0xd8, 0xd0, 0xf0, 0x48, 0x78, 0x9f, 0x14, 0xf7, 0xab, 0x42, 0x22, 0xae, 0x3f,
-	0x02, 0xe4, 0x18, 0x6f, 0x74, 0xdf, 0x3d, 0x0e, 0xc3, 0xd3, 0x4d, 0x9f, 0xb3, 0xc2, 0xca, 0xb6,
-	0x52, 0x4c, 0xe1, 0xbc, 0x63, 0xbc, 0xe9, 0x47, 0x17, 0x35, 0x9f, 0x33, 0xf4, 0x15, 0x64, 0xe8,
-	0x90, 0x5b, 0xd4, 0x65, 0x85, 0x94, 0x88, 0xf7, 0x49, 0x4c, 0xbc, 0x71, 0x69, 0x97, 0x3a, 0xa1,
-	0x39, 0x8e, 0x70, 0xd4, 0x3b, 0x90, 0x91, 0x32, 0xb4, 0x01, 0x69, 0xd3, 0x1b, 0x7b, 0xbe, 0x2b,
-	0x8a, 0x91, 0xc5, 0xf2, 0xa4, 0xfd, 0x9a, 0x84, 0xcd, 0x39, 0x80, 0x6c, 0x48, 0x5d, 0x46, 0x50,
-	0x0f, 0xb2, 0x87, 0x86, 0x65, 0xfb, 0x1e, 0x61, 0x05, 0x65, 0x3b, 0x59, 0x5c, 0xaf, 0xec, 0x2c,
-	0x1e, 0x54, 0x88, 0x51, 0x6a, 0x84, 0x00, 0x78, 0x82, 0x84, 0x3a, 0x80, 0xa6, 0xea, 0xaa, 0x33,
-	0x6e, 0x70, 0x9f, 0x89, 0xf2, 0xe6, 0x2a, 0x77, 0x62, 0xf0, 0x03, 0xe4, 0xae, 0x50, 0xc4, 0xf9,
-	0x53, 0x06, 0x42, 0x09, 0xda, 0x83, 0x6b, 0xa7, 0x3c, 0x44, 0x78, 0xc9, 0x45, 0xf1, 0xae, 0x4e,
-	0x18, 0x93, 0x70, 0x79, 0x48, 0xfa, 0x9e, 0x2d, 0x88, 0x5a, 0xc5, 0xc1, 0x4f, 0xf4, 0x14, 0x32,
-	0x83, 0x63, 0xc3, 0x3d, 0x22, 0x01, 0x37, 0xc9, 0x4b, 0x60, 0x9f, 0x0b, 0x4d, 0x1c, 0x59, 0x68,
-	0x2f, 0x21, 0x23, 0x6b, 0x80, 0xae, 0xc3, 0xd5, 0x46, 0xb5, 0xb5, 0xdb, 0xc7, 0x75, 0xbd, 0xd5,
-	0xfe, 0xba, 0xba, 0xdb, 0xaa, 0xe5, 0xff, 0x87, 0x6e, 0xc3, 0xad, 0x5e, 0xa7, 0xa3, 0xef, 0x55,
-	0xdb, 0xfb, 0x7a, 0xbf, 0xdd, 0xac, 0x57, 0x77, 0x7b, 0xcd, 0x7d, 0xbd, 0xd6, 0xef, 0x75, 0xf3,
-	0x0a, 0xda, 0x82, 0xcd, 0x76, 0xa7, 0xa7, 0xd7, 0xdb, 0x9d, 0xfe, 0x97, 0x4d, 0x3d, 0xba, 0xec,
-	0xbe, 0xa8, 0xe2, 0x7a, 0x37, 0x9f, 0xd0, 0x7e, 0x50, 0xe0, 0xfd, 0x73, 0xa5, 0x6f, 0x50, 0xaf,
-	0x6a, 0xdb, 0x7b, 0xd4, 0x24, 0x36, 0x8b, 0x46, 0x62, 0xa6, 0x97, 0x95, 0x4b, 0x7a, 0x39, 0xb1,
-	0x58, 0x2f, 0x27, 0xe7, 0xf7, 0xb2, 0xf6, 0x7d, 0x02, 0xee, 0x5d, 0x12, 0x96, 0xec, 0xb0, 0x21,
-	0xac, 0x39, 0x81, 0x44, 0xf7, 0x08, 0xf3, 0x6d, 0x2e, 0xba, 0x2c, 0x57, 0xd9, 0x5b, 0xb4, 0xcb,
-	0xe6, 0x61, 0x96, 0xc4, 0x11, 0x0b, 0xbc, 0xba, 0xcb, 0xbd, 0x31, 0xce, 0x39, 0xa7, 0x12, 0x75,
-	0x08, 0xf9, 0x59, 0x85, 0x80, 0xf1, 0x57, 0x64, 0x2c, 0xab, 0x12, 0xfc, 0x44, 0x0d, 0x48, 0x8d,
-	0x0c, 0xdb, 0x27, 0xb2, 0x2d, 0x1f, 0x2c, 0xdb, 0xf6, 0x38, 0x34, 0xff, 0x2c, 0xb1, 0xa3, 0x68,
-	0xbf, 0x29, 0x70, 0x0d, 0x13, 0x66, 0x9d, 0x08, 0xc5, 0xff, 0x7a, 0x49, 0x15, 0x21, 0x7f, 0x66,
-	0xda, 0xac, 0x13, 0x22, 0x79, 0x5b, 0x9f, 0x1a, 0x24, 0xeb, 0x84, 0xcc, 0xb4, 0xc0, 0xca, 0x4c,
-	0x0b, 0x68, 0x03, 0x40, 0xd3, 0x59, 0x48, 0x02, 0xe5, 0xb0, 0x28, 0x73, 0x87, 0x25, 0xb1, 0xf4,
-	0xb0, 0xdc, 0x85, 0xdc, 0x54, 0xaa, 0xe8, 0x06, 0xa4, 0x04, 0x77, 0x12, 0x3f, 0x3c, 0x68, 0x75,
-	0x80, 0xa9, 0x71, 0x45, 0xb0, 0x22, 0x92, 0x52, 0x44, 0x52, 0xe2, 0x37, 0xba, 0x0b, 0x57, 0xa2,
-	0x46, 0x1d, 0x50, 0xdf, 0xe5, 0xa2, 0x2e, 0x29, 0xbc, 0x26, 0x85, 0xcf, 0x03, 0x99, 0xb6, 0x1f,
-	0xc2, 0x84, 0x21, 0xa0, 0x9b, 0x90, 0x0e, 0xf8, 0xb0, 0xcc, 0xc8, 0x97, 0xe9, 0xf3, 0x96, 0x89,
-	0x36, 0x21, 0x4b, 0x6d, 0x73, 0xba, 0xb8, 0x19, 0x6a, 0x9b, 0xa2, 0xb2, 0x9b, 0x90, 0x75, 0xc9,
-	0xeb, 0xe9, 0xe5, 0x9f, 0x71, 0xc9, 0x6b, 0x51, 0xab, 0x9f, 0x15, 0xb8, 0x8d, 0x89, 0x43, 0x47,
-	0x24, 0x98, 0x87, 0x86, 0x47, 0x9d, 0x9a, 0x47, 0x5d, 0x32, 0x19, 0xc7, 0x2e, 0x64, 0xbd, 0xe0,
-	0xda, 0xb0, 0x99, 0x6c, 0xf9, 0xb8, 0x6d, 0x7f, 0x01, 0x4a, 0xa9, 0xc5, 0x89, 0x83, 0x27, 0x40,
-	0x6a, 0x0d, 0x56, 0x02, 0x49, 0x5c, 0x26, 0xf7, 0x60, 0xdd, 0x0c, 0xcc, 0xf5, 0x63, 0xca, 0xb8,
-	0x6b, 0x38, 0x44, 0xe6, 0x73, 0x45, 0x48, 0x9b, 0x52, 0xa8, 0xfd, 0xa9, 0xc0, 0xff, 0xe7, 0x3b,
-	0x95, 0x8c, 0x63, 0xc8, 0x08, 0x97, 0xc4, 0x94, 0xa1, 0xef, 0x2c, 0x15, 0xba, 0x1c, 0x52, 0x11,
-	0x7b, 0x04, 0x14, 0x75, 0x51, 0x62, 0xd2, 0x45, 0xef, 0x28, 0x99, 0x5f, 0x14, 0xd8, 0xac, 0x32,
-	0x66, 0x1d, 0xb9, 0x41, 0x18, 0x3d, 0x7a, 0x96, 0x85, 0x6f, 0x20, 0x67, 0x88, 0x4b, 0x87, 0xb8,
-	0x3c, 0x22, 0xe2, 0x71, 0x4c, 0x36, 0xb1, 0x30, 0x61, 0x2a, 0xd3, 0x48, 0xef, 0x28, 0xf8, 0x3f,
-	0x14, 0x50, 0xe7, 0x79, 0x9d, 0xf0, 0x90, 0x0d, 0x7d, 0x4e, 0x88, 0xf8, 0x64, 0x89, 0xd0, 0xa7,
-	0x69, 0x98, 0xe0, 0xfc, 0x6b, 0x3c, 0xfc, 0xa4, 0x00, 0xda, 0xb5, 0x18, 0xef, 0x12, 0x6f, 0x44,
-	0xbc, 0x09, 0x01, 0x4d, 0x48, 0x1f, 0x5a, 0x36, 0x27, 0xd1, 0xf6, 0x8b, 0x5b, 0xb3, 0xe7, 0x4d,
-	0x4b, 0x0d, 0x61, 0x87, 0xa5, 0xbd, 0xfa, 0x39, 0xa4, 0x43, 0x09, 0x7a, 0x0c, 0x2b, 0x1e, 0xb5,
-	0xc3, 0x75, 0xb0, 0x1e, 0xbb, 0x7b, 0x42, 0x34, 0x4c, 0x6d, 0x82, 0x85, 0xba, 0xd6, 0x86, 0xeb,
-	0x67, 0xbc, 0xc8, 0x22, 0x3f, 0x81, 0x0c, 0x0b, 0x45, 0xb2, 0xc6, 0x5b, 0x17, 0x03, 0x46, 0xda,
-	0x9a, 0x0e, 0x1b, 0xfd, 0xa1, 0x69, 0xf0, 0xa0, 0xff, 0x77, 0x8d, 0x83, 0xa9, 0xa7, 0x38, 0xa6,
-	0x92, 0x1b, 0x90, 0xb6, 0x85, 0x9e, 0xa8, 0xe0, 0x1a, 0x96, 0xa7, 0x40, 0xee, 0x11, 0x83, 0x51,
-	0x57, 0xee, 0x18, 0x79, 0xd2, 0x3e, 0x84, 0x5b, 0xe7, 0x1c, 0xc4, 0xed, 0xe4, 0xca, 0x5f, 0x69,
-	0x58, 0x6d, 0x45, 0x1f, 0xe5, 0x68, 0x04, 0xd7, 0xce, 0x3d, 0x5c, 0xa8, 0xbc, 0xe4, 0xe7, 0xa6,
-	0xba, 0xf4, 0x9b, 0x88, 0x7e, 0x54, 0x60, 0xeb, 0xc2, 0x27, 0x1c, 0x3d, 0x7d, 0xbb, 0x87, 0x3f,
-	0x0c, 0xe8, 0xd9, 0x3f, 0xf9, 0x6a, 0x40, 0x06, 0xc0, 0xe9, 0xf3, 0x86, 0x8a, 0xb1, 0x3b, 0x6d,
-	0xe6, 0x1d, 0x57, 0xef, 0x2f, 0xa0, 0x29, 0x5d, 0x7c, 0x07, 0x37, 0xe6, 0xed, 0x44, 0x54, 0x59,
-	0x7e, 0xf7, 0xab, 0x8f, 0xde, 0x62, 0xe9, 0xa2, 0x31, 0xa0, 0xf3, 0xbb, 0x00, 0x3d, 0x58, 0x76,
-	0xe3, 0xa9, 0x0f, 0x97, 0x5e, 0x34, 0xc8, 0x84, 0xdc, 0xd4, 0x7c, 0xa1, 0xfb, 0x0b, 0x4f, 0xba,
-	0xfa, 0xc1, 0x22, 0xaa, 0x93, 0xcf, 0xc9, 0xab, 0x33, 0x43, 0x81, 0x3e, 0x8e, 0x31, 0x9f, 0x3f,
-	0x9d, 0x6a, 0x69, 0x51, 0xf5, 0xd0, 0xe3, 0x17, 0x99, 0x97, 0x29, 0xa1, 0x70, 0x90, 0x16, 0x7f,
-	0x4c, 0x1f, 0xfd, 0x1d, 0x00, 0x00, 0xff, 0xff, 0xbd, 0x8d, 0x96, 0x24, 0x2a, 0x0f, 0x00, 0x00,
+	// 1565 bytes of a gzipped FileDescriptorProto
+	0x1f, 0x8b, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x02, 0xff, 0xbc, 0x58, 0xdd, 0x6e, 0xdb, 0xc8,
+	0x15, 0x2e, 0x25, 0x5b, 0x3f, 0x47, 0x8e, 0x2d, 0x4f, 0xfe, 0x6c, 0x25, 0x46, 0x6c, 0xa6, 0x41,
+	0xe5, 0x26, 0x95, 0x13, 0x05, 0x69, 0xd2, 0x26, 0x40, 0xa1, 0x5a, 0x74, 0x6c, 0xd4, 0xb6, 0xdc,
+	0x91, 0xd4, 0xc2, 0xb9, 0x28, 0x41, 0x8b, 0x63, 0x9b, 0x08, 0xc5, 0x51, 0x39, 0x43, 0x3b, 0xca,
+	0x4d, 0x1f, 0xa0, 0xb7, 0xed, 0x45, 0x8b, 0x05, 0xf6, 0x35, 0x16, 0x8b, 0xbd, 0xdc, 0x05, 0x16,
+	0xfb, 0x16, 0xfb, 0x1c, 0x7b, 0xb3, 0x98, 0xe1, 0x50, 0xa6, 0x65, 0xd1, 0x96, 0x92, 0x6c, 0x6e,
+	0x04, 0xce, 0x99, 0x33, 0xdf, 0xf9, 0x3f, 0x73, 0x46, 0xf0, 0xca, 0xf1, 0x0e, 0x7d, 0x6b, 0xcd,
+	0xea, 0xf5, 0x88, 0x77, 0xe4, 0x78, 0x64, 0xad, 0xe3, 0x53, 0xc6, 0xde, 0xf6, 0x5d, 0xeb, 0xc0,
+	0xb2, 0xbb, 0x8e, 0xb7, 0x66, 0xf5, 0x9c, 0xb5, 0x43, 0x97, 0x10, 0xbe, 0x76, 0xf2, 0x64, 0xcd,
+	0xf1, 0x4e, 0x88, 0xc7, 0xa9, 0xdf, 0xaf, 0xf4, 0x7c, 0xca, 0x29, 0xba, 0x39, 0xc4, 0x5d, 0x91,
+	0x9c, 0xa5, 0x3f, 0x4c, 0x04, 0xda, 0xa1, 0xdd, 0x2e, 0xf5, 0x42, 0x44, 0xfd, 0x04, 0x8a, 0x75,
+	0xd2, 0x73, 0x69, 0xbf, 0x1e, 0x70, 0x4c, 0xfe, 0x19, 0x10, 0xc6, 0xd1, 0x1d, 0xc8, 0x7b, 0xe4,
+	0xd4, 0x64, 0x3d, 0xd2, 0x61, 0x0b, 0xa9, 0x65, 0xad, 0x3c, 0x83, 0x73, 0x1e, 0x39, 0x6d, 0x8a,
+	0x35, 0x32, 0x20, 0x6b, 0x75, 0xb8, 0x43, 0x3d, 0xb6, 0x90, 0x5e, 0xd6, 0xca, 0x85, 0xea, 0xc3,
+	0xca, 0x48, 0xa5, 0x2a, 0xf5, 0x80, 0x87, 0xc8, 0x5d, 0xe2, 0xf1, 0x5a, 0x78, 0x04, 0x47, 0x67,
+	0xf5, 0xff, 0x6a, 0x80, 0x30, 0xb1, 0x47, 0x88, 0xa6, 0xae, 0xad, 0x44, 0x6b, 0xa1, 0x68, 0xea,
+	0xda, 0xa1, 0xe8, 0xcf, 0xa1, 0x57, 0x0d, 0x4a, 0xaf, 0x49, 0x8c, 0xa1, 0xc9, 0x2d, 0x1e, 0xb0,
+	0x48, 0xbd, 0xfb, 0x70, 0xcd, 0x1e, 0x6c, 0x99, 0x8e, 0x2d, 0x55, 0xcc, 0xe3, 0x99, 0x33, 0xe2,
+	0x96, 0xad, 0xff, 0x98, 0x82, 0x9b, 0xe7, 0x84, 0x60, 0xc2, 0x7a, 0xd4, 0x63, 0x64, 0xac, 0xe3,
+	0xe8, 0x2f, 0x90, 0x61, 0x52, 0xa8, 0x34, 0x71, 0xb6, 0xfa, 0x74, 0x1c, 0x3b, 0x22, 0x11, 0x15,
+	0xa5, 0xaf, 0x82, 0x40, 0x4b, 0x00, 0x9d, 0x63, 0xcb, 0x3b, 0x22, 0x66, 0xe0, 0xbb, 0xd2, 0x31,
+	0x79, 0x9c, 0x0f, 0x29, 0x6d, 0xdf, 0x15, 0x1e, 0xe5, 0x16, 0x7b, 0x2b, 0x36, 0xd9, 0xc2, 0xd4,
+	0x72, 0xba, 0x9c, 0xc7, 0x39, 0x41, 0x68, 0xfb, 0x2e, 0xd3, 0xff, 0xa7, 0x41, 0x26, 0x84, 0x43,
+	0x2b, 0xb0, 0x54, 0x6f, 0xb7, 0xcc, 0xba, 0xb1, 0xb7, 0xdd, 0xd8, 0xdf, 0x31, 0x76, 0x5b, 0x66,
+	0xb3, 0x55, 0x6b, 0xb5, 0x9b, 0xe6, 0xd6, 0xee, 0xdf, 0x6a, 0xdb, 0x5b, 0xf5, 0xe2, 0xaf, 0xd0,
+	0x03, 0x58, 0x49, 0x62, 0x31, 0xf7, 0x70, 0xe3, 0x35, 0x36, 0x9a, 0xcd, 0xa2, 0x86, 0xee, 0xc3,
+	0xbd, 0xd1, 0x6c, 0xcd, 0xf6, 0xfa, 0xba, 0x61, 0xd4, 0x8d, 0x7a, 0x31, 0x85, 0x96, 0xe1, 0xee,
+	0x68, 0xa6, 0x8d, 0xda, 0xd6, 0xb6, 0x51, 0x2f, 0xa6, 0xf5, 0x55, 0x91, 0xb6, 0x2e, 0xe1, 0x24,
+	0x96, 0x3b, 0x37, 0x21, 0x63, 0x07, 0x31, 0xb7, 0x4e, 0xdb, 0x81, 0x08, 0x47, 0x15, 0xe6, 0x63,
+	0xac, 0x2a, 0x12, 0xe7, 0xfd, 0xa2, 0x0d, 0xf9, 0x45, 0xff, 0x42, 0x83, 0x1b, 0xa3, 0xf2, 0x04,
+	0x3d, 0x04, 0xc4, 0xb8, 0x75, 0x44, 0x4c, 0xa7, 0x2b, 0x7e, 0x39, 0x35, 0x03, 0x76, 0x20, 0xcf,
+	0xe7, 0xf0, 0x9c, 0xdc, 0xd9, 0x12, 0x1b, 0x2d, 0xda, 0x66, 0x07, 0x68, 0x15, 0x8a, 0x8e, 0xc7,
+	0xb8, 0xe5, 0xba, 0xe6, 0xa1, 0xe3, 0x77, 0x4f, 0x2d, 0x9f, 0xc8, 0x98, 0xe6, 0xf0, 0x9c, 0xa2,
+	0x6f, 0x28, 0x32, 0x7a, 0x04, 0x28, 0x62, 0xe5, 0x84, 0xf1, 0x10, 0x5e, 0xc6, 0x2b, 0x87, 0x23,
+	0x90, 0x16, 0x61, 0x5c, 0xa2, 0xeb, 0xdf, 0xa5, 0x60, 0xc1, 0xf0, 0x58, 0xe0, 0x93, 0x3d, 0x4a,
+	0xdd, 0x4d, 0x62, 0xb9, 0xfc, 0xb8, 0x1f, 0xb9, 0xc1, 0x80, 0x19, 0xe1, 0x06, 0x46, 0x5c, 0xd2,
+	0xe1, 0xd4, 0x97, 0xca, 0x15, 0xaa, 0x7a, 0x72, 0x16, 0x35, 0x15, 0x27, 0x2e, 0xd8, 0x67, 0x0b,
+	0x74, 0x0f, 0x0a, 0xdc, 0xf2, 0x8f, 0x08, 0x37, 0x7b, 0x94, 0xba, 0x52, 0xef, 0x3c, 0x86, 0x90,
+	0x24, 0xa4, 0x0a, 0x17, 0xb2, 0x9e, 0xe5, 0x93, 0x70, 0x5f, 0xa5, 0x96, 0xa4, 0xc8, 0xed, 0x47,
+	0x80, 0xba, 0xd6, 0x3b, 0x33, 0xf0, 0x8e, 0x43, 0xf5, 0x4c, 0x3b, 0xe0, 0x22, 0xc7, 0xb4, 0xf2,
+	0x34, 0x2e, 0x76, 0xad, 0x77, 0xed, 0x68, 0xa3, 0x1e, 0x70, 0x86, 0xfe, 0x0a, 0x59, 0xda, 0x0b,
+	0xab, 0x77, 0x5a, 0xea, 0xfb, 0x3c, 0x41, 0xdf, 0x24, 0xb3, 0x2b, 0x8d, 0x9e, 0xaa, 0x64, 0x85,
+	0x53, 0x5a, 0x81, 0xac, 0xa2, 0xa1, 0x5b, 0x90, 0xb1, 0xfd, 0xbe, 0x1f, 0x78, 0x2a, 0x52, 0x6a,
+	0xa5, 0x7f, 0x93, 0x86, 0xc5, 0x11, 0x80, 0x2a, 0x47, 0x5a, 0x90, 0x3b, 0xb4, 0x1c, 0x37, 0xf0,
+	0x89, 0x68, 0x45, 0xe9, 0xf2, 0x6c, 0xf5, 0xc5, 0xf8, 0x4a, 0xa9, 0x72, 0xdc, 0x08, 0x01, 0xf0,
+	0x00, 0x09, 0x35, 0x00, 0xc5, 0xfc, 0x6a, 0xc6, 0x4a, 0xbd, 0x50, 0x5d, 0x49, 0xc0, 0x17, 0xc8,
+	0xaa, 0xb0, 0x8b, 0x67, 0x11, 0x50, 0xb5, 0xb9, 0x03, 0xf3, 0x67, 0x71, 0x88, 0xf0, 0xd2, 0xe3,
+	0xe2, 0xcd, 0x0d, 0x22, 0xa6, 0xe0, 0x8a, 0x90, 0x16, 0x25, 0x31, 0x25, 0xe3, 0x29, 0x3e, 0xd1,
+	0x4b, 0xc8, 0x86, 0x95, 0x21, 0x62, 0x93, 0xbe, 0x02, 0x76, 0x5d, 0x72, 0xe2, 0xe8, 0x84, 0xfe,
+	0x06, 0xb2, 0xca, 0x07, 0xe8, 0x3a, 0xcc, 0x89, 0xfa, 0x6d, 0x63, 0x23, 0xd6, 0x36, 0xee, 0xc0,
+	0xed, 0x56, 0xa3, 0x61, 0xee, 0xd4, 0x76, 0xf7, 0xcd, 0xf6, 0xee, 0xa6, 0x51, 0xdb, 0x6e, 0x6d,
+	0xee, 0x9b, 0xf5, 0x76, 0x4b, 0x34, 0x8b, 0x25, 0x58, 0xdc, 0x6d, 0xb4, 0x4c, 0x63, 0xb7, 0xd1,
+	0x7e, 0xbd, 0x69, 0x46, 0x9b, 0xcd, 0xbd, 0x1a, 0x36, 0x9a, 0xc5, 0x94, 0xfe, 0x1f, 0x0d, 0x7e,
+	0x7d, 0xc1, 0xf5, 0x1b, 0xd4, 0xaf, 0xb9, 0xee, 0x0e, 0xb5, 0x89, 0x3b, 0x68, 0xdb, 0x43, 0xb9,
+	0xac, 0x5d, 0x91, 0xcb, 0xa9, 0xf1, 0x72, 0x39, 0x3d, 0x3a, 0x97, 0xf5, 0x7f, 0xa7, 0xe0, 0xc1,
+	0x15, 0x6a, 0xa9, 0x0c, 0xeb, 0xc1, 0x4c, 0x57, 0x50, 0x4c, 0x9f, 0xb0, 0xc0, 0xe5, 0x32, 0xcb,
+	0x0a, 0xd5, 0x9d, 0x71, 0xb3, 0x6c, 0x14, 0x66, 0x45, 0x2e, 0xb1, 0xc4, 0x33, 0x3c, 0xee, 0xf7,
+	0x71, 0xa1, 0x7b, 0x46, 0x29, 0xf5, 0xa0, 0x38, 0xcc, 0x20, 0x22, 0xfe, 0x96, 0xf4, 0x95, 0x57,
+	0xc4, 0x27, 0xda, 0x80, 0xe9, 0x13, 0xcb, 0x0d, 0x88, 0x4a, 0xcb, 0xc7, 0x93, 0xa6, 0x3d, 0x0e,
+	0x8f, 0xff, 0x31, 0xf5, 0x42, 0xd3, 0xbf, 0xd5, 0x60, 0x1e, 0x13, 0xe6, 0xbc, 0x97, 0x8c, 0x9f,
+	0xbb, 0x49, 0x95, 0xa1, 0x78, 0xae, 0xda, 0x9c, 0xf7, 0x44, 0xc5, 0x6d, 0x36, 0x56, 0x48, 0xce,
+	0x7b, 0x32, 0x94, 0x02, 0x53, 0x43, 0x29, 0xa0, 0x77, 0xc4, 0xb8, 0x72, 0x66, 0x85, 0x0a, 0xa0,
+	0x2a, 0x16, 0x6d, 0x64, 0xb1, 0xa4, 0x26, 0x2e, 0x96, 0xfb, 0x50, 0x88, 0x99, 0x8a, 0x6e, 0xc0,
+	0xb4, 0x8c, 0x5d, 0x74, 0x9f, 0xc9, 0x85, 0x6e, 0x00, 0xc4, 0xca, 0x15, 0xc1, 0x94, 0x34, 0x4a,
+	0x93, 0x46, 0xc9, 0x6f, 0x31, 0x66, 0x44, 0x89, 0xda, 0xa1, 0x81, 0xc7, 0xa5, 0x5f, 0xa6, 0xf1,
+	0x8c, 0x22, 0xae, 0x0b, 0x9a, 0xbe, 0x1f, 0xc2, 0x84, 0x2a, 0x24, 0xdc, 0x9d, 0x68, 0x11, 0xc4,
+	0xf4, 0x15, 0x77, 0x6e, 0x96, 0xba, 0xb6, 0xf4, 0xec, 0x22, 0x88, 0xd9, 0x2b, 0xde, 0xfc, 0xb3,
+	0x1e, 0x39, 0x95, 0xbe, 0xfa, 0x4a, 0x83, 0x3b, 0x98, 0x74, 0xe9, 0x89, 0xb8, 0x72, 0xd9, 0x86,
+	0x4f, 0xbb, 0x75, 0x9f, 0x7a, 0x64, 0x50, 0x8e, 0x4d, 0xc8, 0xf9, 0x62, 0xdb, 0x72, 0x99, 0x4a,
+	0xf9, 0xa4, 0x6e, 0x7f, 0x09, 0x4a, 0x65, 0x8b, 0x93, 0x2e, 0x1e, 0x00, 0x95, 0xea, 0x30, 0x25,
+	0x28, 0x49, 0x96, 0x3c, 0x80, 0x59, 0x5b, 0x1c, 0x37, 0x8f, 0x29, 0xe3, 0x9e, 0xd5, 0x25, 0xca,
+	0x9e, 0x6b, 0x92, 0xba, 0xa9, 0x88, 0xfa, 0x0f, 0x1a, 0xdc, 0x1d, 0x2d, 0x54, 0x45, 0x1c, 0x43,
+	0x56, 0x8a, 0x24, 0xb6, 0x52, 0xfd, 0xc5, 0x44, 0xaa, 0xab, 0x22, 0x95, 0xba, 0x47, 0x40, 0x51,
+	0x16, 0xa5, 0x06, 0x59, 0xf4, 0x89, 0x8c, 0xf9, 0x5a, 0x83, 0xc5, 0x1a, 0x63, 0xce, 0x91, 0x27,
+	0xd4, 0x68, 0xd1, 0xf3, 0x51, 0xf8, 0x3b, 0x14, 0x2c, 0xb9, 0x29, 0xe6, 0x9b, 0x28, 0x10, 0xcf,
+	0x12, 0xac, 0x49, 0x84, 0x09, 0x4d, 0x89, 0x23, 0x7d, 0x22, 0xe5, 0xbf, 0xd7, 0xa0, 0x34, 0x4a,
+	0xea, 0x20, 0x0e, 0xb9, 0x50, 0xe6, 0x20, 0x10, 0xbf, 0x9f, 0x40, 0xf5, 0x78, 0x18, 0x06, 0x38,
+	0xbf, 0x58, 0x1c, 0xbe, 0xd4, 0x00, 0x6d, 0x3b, 0x8c, 0x37, 0x89, 0x7f, 0x42, 0xfc, 0x41, 0x00,
+	0x36, 0x21, 0x73, 0xe8, 0xb8, 0x9c, 0x44, 0xdd, 0x2f, 0xa9, 0xcd, 0x5e, 0x3c, 0x5a, 0xd9, 0x90,
+	0xe7, 0xb0, 0x3a, 0x5f, 0xfa, 0x13, 0x64, 0x42, 0x0a, 0x7a, 0x06, 0x53, 0x3e, 0x75, 0xc3, 0x76,
+	0x30, 0x9b, 0xd8, 0x7b, 0x42, 0x34, 0x4c, 0x5d, 0x82, 0x25, 0xbb, 0xbe, 0x0b, 0xd7, 0xcf, 0x49,
+	0x51, 0x4e, 0x7e, 0x0e, 0x59, 0x16, 0x92, 0x94, 0x8f, 0x97, 0x2e, 0x07, 0x8c, 0xb8, 0x75, 0x13,
+	0x6e, 0xb5, 0x7b, 0xb6, 0x25, 0x67, 0xee, 0x6d, 0xeb, 0x20, 0x76, 0x15, 0x27, 0x78, 0xf2, 0x16,
+	0x64, 0x5c, 0xc9, 0xa7, 0xde, 0x75, 0x6a, 0x25, 0xe8, 0x3e, 0xb1, 0x18, 0xf5, 0x54, 0x8f, 0x51,
+	0x2b, 0xfd, 0x21, 0xdc, 0xbe, 0x20, 0x20, 0xa9, 0x27, 0x57, 0x7f, 0xca, 0x43, 0x7e, 0x2b, 0x7a,
+	0x49, 0xa3, 0x03, 0xc8, 0x0f, 0x5e, 0xbc, 0xe8, 0x37, 0x49, 0x37, 0xce, 0xd0, 0xc3, 0xb4, 0xf4,
+	0x68, 0x92, 0x57, 0x18, 0x3a, 0x84, 0x42, 0xec, 0x71, 0x8b, 0x56, 0x13, 0x7b, 0x84, 0xfd, 0x71,
+	0x72, 0x4e, 0xe0, 0xfa, 0x88, 0xd7, 0x2a, 0x7a, 0x92, 0x00, 0x92, 0xfc, 0xb2, 0x9d, 0x50, 0xee,
+	0x3f, 0x84, 0x0f, 0xd5, 0x9b, 0xea, 0x12, 0x1f, 0x9e, 0x7f, 0xa0, 0x95, 0xca, 0x57, 0x33, 0x0e,
+	0xec, 0x9a, 0xbf, 0x30, 0x5c, 0xa0, 0xb5, 0x09, 0x9f, 0x04, 0xa5, 0x89, 0xe7, 0x16, 0xf4, 0x7f,
+	0x0d, 0x96, 0x2e, 0x1d, 0xb3, 0xd0, 0xcb, 0x0f, 0x1b, 0xce, 0x42, 0x85, 0x5e, 0x7d, 0xcc, 0x64,
+	0x87, 0x2c, 0x80, 0xb3, 0x11, 0x04, 0x95, 0x13, 0x73, 0x6a, 0x68, 0xd6, 0x2a, 0xad, 0x8e, 0xc1,
+	0xa9, 0x44, 0xfc, 0x0b, 0x6e, 0x8c, 0xba, 0xb7, 0x50, 0x75, 0xf2, 0xfb, 0xb9, 0xf4, 0xf4, 0x03,
+	0x2e, 0x46, 0xd4, 0x07, 0x74, 0xb1, 0x5f, 0xa3, 0xc7, 0x93, 0xde, 0x4a, 0xa5, 0x27, 0x13, 0x5f,
+	0x06, 0xc8, 0x86, 0x42, 0xac, 0x07, 0x26, 0xd6, 0xec, 0xc5, 0x6e, 0x5c, 0xfa, 0xed, 0x38, 0xac,
+	0x83, 0x91, 0x7f, 0x6e, 0xa8, 0x71, 0xa1, 0xdf, 0x25, 0x1c, 0x1f, 0xdd, 0x41, 0x4b, 0x95, 0x71,
+	0xd9, 0x43, 0x89, 0x7f, 0xce, 0xbe, 0x99, 0x96, 0x0c, 0x07, 0x19, 0xf9, 0x8f, 0xdf, 0xd3, 0x9f,
+	0x03, 0x00, 0x00, 0xff, 0xff, 0x2f, 0xc8, 0x72, 0x08, 0x83, 0x14, 0x00, 0x00,
 }
 
 // Reference imports to suppress errors if they are not otherwise used.
@@ -1382,6 +1828,34 @@ const _ = grpc.SupportPackageIsVersion4
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://godoc.org/google.golang.org/grpc#ClientConn.NewStream.
 type InventoryClient interface {
+	// Deploy a DUT.
+	//
+	// This RPC must be used to deploy a DUT that does not already exist in the
+	// inventory. See RedeployDutStart for redeploying an existing DUT.
+	//
+	// This RPC does not wait for the DUT deployment to finish. Clients may use
+	// GetDutDeploymentStatus to track progress.
+	//
+	// Request options allow control over the exact DUT preparation steps
+	// executed, but automated repair is always attempted as part of the
+	// deployment process.
+	DeployDut(ctx context.Context, in *DeployDutRequest, opts ...grpc.CallOption) (*DutDeploymentResponse, error)
+	// Redeploy a DUT.
+	//
+	// This RPC must be used to deploy a DUT that does not already exist in the
+	// inventory. See RedeployDutStart for redeploying an existing DUT.
+	//
+	// This RPC does not wait for the DUT deployment to finish. Clients may use
+	// GetDutDeploymentStatus to track progress.
+	//
+	// Request options allow control over the exact DUT preparation steps
+	// executed, but automated repair is always attempted as part of the
+	// deployment process.
+	RedeployDut(ctx context.Context, in *RedeployDutRequest, opts ...grpc.CallOption) (*DutDeploymentResponse, error)
+	// Get the status of a DUT deployment initiated by DeployDut or RedeployDut.
+	GetDeploymentStatus(ctx context.Context, in *GetDeploymentStatusRequest, opts ...grpc.CallOption) (*DutDeploymentResponse, error)
+	// Delete a DUT from inventory.
+	DeleteDut(ctx context.Context, in *DeleteDutRequest, opts ...grpc.CallOption) (*DeleteDutResponse, error)
 	// EnsurePoolHealthy ensures that a target pool has only healthy DUTs.
 	//
 	// EnsurePoolHealthy works by swapping unhealthy DUTs from target pool with
@@ -1416,6 +1890,42 @@ type inventoryPRPCClient struct {
 
 func NewInventoryPRPCClient(client *prpc.Client) InventoryClient {
 	return &inventoryPRPCClient{client}
+}
+
+func (c *inventoryPRPCClient) DeployDut(ctx context.Context, in *DeployDutRequest, opts ...grpc.CallOption) (*DutDeploymentResponse, error) {
+	out := new(DutDeploymentResponse)
+	err := c.client.Call(ctx, "crosskylabadmin.fleet.Inventory", "DeployDut", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *inventoryPRPCClient) RedeployDut(ctx context.Context, in *RedeployDutRequest, opts ...grpc.CallOption) (*DutDeploymentResponse, error) {
+	out := new(DutDeploymentResponse)
+	err := c.client.Call(ctx, "crosskylabadmin.fleet.Inventory", "RedeployDut", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *inventoryPRPCClient) GetDeploymentStatus(ctx context.Context, in *GetDeploymentStatusRequest, opts ...grpc.CallOption) (*DutDeploymentResponse, error) {
+	out := new(DutDeploymentResponse)
+	err := c.client.Call(ctx, "crosskylabadmin.fleet.Inventory", "GetDeploymentStatus", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *inventoryPRPCClient) DeleteDut(ctx context.Context, in *DeleteDutRequest, opts ...grpc.CallOption) (*DeleteDutResponse, error) {
+	out := new(DeleteDutResponse)
+	err := c.client.Call(ctx, "crosskylabadmin.fleet.Inventory", "DeleteDut", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *inventoryPRPCClient) EnsurePoolHealthy(ctx context.Context, in *EnsurePoolHealthyRequest, opts ...grpc.CallOption) (*EnsurePoolHealthyResponse, error) {
@@ -1489,6 +1999,42 @@ func NewInventoryClient(cc *grpc.ClientConn) InventoryClient {
 	return &inventoryClient{cc}
 }
 
+func (c *inventoryClient) DeployDut(ctx context.Context, in *DeployDutRequest, opts ...grpc.CallOption) (*DutDeploymentResponse, error) {
+	out := new(DutDeploymentResponse)
+	err := c.cc.Invoke(ctx, "/crosskylabadmin.fleet.Inventory/DeployDut", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *inventoryClient) RedeployDut(ctx context.Context, in *RedeployDutRequest, opts ...grpc.CallOption) (*DutDeploymentResponse, error) {
+	out := new(DutDeploymentResponse)
+	err := c.cc.Invoke(ctx, "/crosskylabadmin.fleet.Inventory/RedeployDut", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *inventoryClient) GetDeploymentStatus(ctx context.Context, in *GetDeploymentStatusRequest, opts ...grpc.CallOption) (*DutDeploymentResponse, error) {
+	out := new(DutDeploymentResponse)
+	err := c.cc.Invoke(ctx, "/crosskylabadmin.fleet.Inventory/GetDeploymentStatus", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *inventoryClient) DeleteDut(ctx context.Context, in *DeleteDutRequest, opts ...grpc.CallOption) (*DeleteDutResponse, error) {
+	out := new(DeleteDutResponse)
+	err := c.cc.Invoke(ctx, "/crosskylabadmin.fleet.Inventory/DeleteDut", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *inventoryClient) EnsurePoolHealthy(ctx context.Context, in *EnsurePoolHealthyRequest, opts ...grpc.CallOption) (*EnsurePoolHealthyResponse, error) {
 	out := new(EnsurePoolHealthyResponse)
 	err := c.cc.Invoke(ctx, "/crosskylabadmin.fleet.Inventory/EnsurePoolHealthy", in, out, opts...)
@@ -1554,6 +2100,34 @@ func (c *inventoryClient) UpdateDutLabels(ctx context.Context, in *UpdateDutLabe
 
 // InventoryServer is the server API for Inventory service.
 type InventoryServer interface {
+	// Deploy a DUT.
+	//
+	// This RPC must be used to deploy a DUT that does not already exist in the
+	// inventory. See RedeployDutStart for redeploying an existing DUT.
+	//
+	// This RPC does not wait for the DUT deployment to finish. Clients may use
+	// GetDutDeploymentStatus to track progress.
+	//
+	// Request options allow control over the exact DUT preparation steps
+	// executed, but automated repair is always attempted as part of the
+	// deployment process.
+	DeployDut(context.Context, *DeployDutRequest) (*DutDeploymentResponse, error)
+	// Redeploy a DUT.
+	//
+	// This RPC must be used to deploy a DUT that does not already exist in the
+	// inventory. See RedeployDutStart for redeploying an existing DUT.
+	//
+	// This RPC does not wait for the DUT deployment to finish. Clients may use
+	// GetDutDeploymentStatus to track progress.
+	//
+	// Request options allow control over the exact DUT preparation steps
+	// executed, but automated repair is always attempted as part of the
+	// deployment process.
+	RedeployDut(context.Context, *RedeployDutRequest) (*DutDeploymentResponse, error)
+	// Get the status of a DUT deployment initiated by DeployDut or RedeployDut.
+	GetDeploymentStatus(context.Context, *GetDeploymentStatusRequest) (*DutDeploymentResponse, error)
+	// Delete a DUT from inventory.
+	DeleteDut(context.Context, *DeleteDutRequest) (*DeleteDutResponse, error)
 	// EnsurePoolHealthy ensures that a target pool has only healthy DUTs.
 	//
 	// EnsurePoolHealthy works by swapping unhealthy DUTs from target pool with
@@ -1585,6 +2159,78 @@ type InventoryServer interface {
 
 func RegisterInventoryServer(s prpc.Registrar, srv InventoryServer) {
 	s.RegisterService(&_Inventory_serviceDesc, srv)
+}
+
+func _Inventory_DeployDut_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeployDutRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InventoryServer).DeployDut(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/crosskylabadmin.fleet.Inventory/DeployDut",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InventoryServer).DeployDut(ctx, req.(*DeployDutRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Inventory_RedeployDut_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(RedeployDutRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InventoryServer).RedeployDut(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/crosskylabadmin.fleet.Inventory/RedeployDut",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InventoryServer).RedeployDut(ctx, req.(*RedeployDutRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Inventory_GetDeploymentStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetDeploymentStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InventoryServer).GetDeploymentStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/crosskylabadmin.fleet.Inventory/GetDeploymentStatus",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InventoryServer).GetDeploymentStatus(ctx, req.(*GetDeploymentStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Inventory_DeleteDut_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DeleteDutRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InventoryServer).DeleteDut(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/crosskylabadmin.fleet.Inventory/DeleteDut",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InventoryServer).DeleteDut(ctx, req.(*DeleteDutRequest))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _Inventory_EnsurePoolHealthy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -1717,6 +2363,22 @@ var _Inventory_serviceDesc = grpc.ServiceDesc{
 	ServiceName: "crosskylabadmin.fleet.Inventory",
 	HandlerType: (*InventoryServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "DeployDut",
+			Handler:    _Inventory_DeployDut_Handler,
+		},
+		{
+			MethodName: "RedeployDut",
+			Handler:    _Inventory_RedeployDut_Handler,
+		},
+		{
+			MethodName: "GetDeploymentStatus",
+			Handler:    _Inventory_GetDeploymentStatus_Handler,
+		},
+		{
+			MethodName: "DeleteDut",
+			Handler:    _Inventory_DeleteDut_Handler,
+		},
 		{
 			MethodName: "EnsurePoolHealthy",
 			Handler:    _Inventory_EnsurePoolHealthy_Handler,
