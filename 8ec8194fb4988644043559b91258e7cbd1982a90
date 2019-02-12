@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7173837_160976d5",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-12T02:28:06Z",
+      "side": 1,
+      "message": "Some old issues don\u0027t have this.",
+      "range": {
+        "startLine": 297,
+        "startChar": 12,
+        "endLine": 297,
+        "endChar": 33
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "801a6f63_1e8b4016",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-12T02:28:06Z",
+      "side": 1,
+      "message": "When navigating from an FLT issue to a regular issue, the approval forms get registered before we get the new issue and disconnect them.",
+      "range": {
+        "startLine": 430,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 0
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde76929_6a2ae71d",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-12T02:28:06Z",
+      "side": 1,
+      "message": "... this is a hack to get around that, so that if this element is not connected, we don\u0027t take it into account when checking what forms are dirty.\n\nI don\u0027t know if there\u0027s a better way. Maybe we should just wire things up so that mr-app can ask what mr-edit-metadata components are currently connected.",
+      "range": {
+        "startLine": 487,
+        "startChar": 4,
+        "endLine": 487,
+        "endChar": 24
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f2f77e_b077d35c",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-status.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-12T02:28:06Z",
+      "side": 1,
+      "message": "Some issues have mergedInto set even though the status is not \u0027Duplicate\u0027.",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d64b9693_af7a5342",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-launch-overview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-12T02:28:06Z",
+      "side": 1,
+      "message": "When navigating from a FLT issue to a regular issue, this is undefined.",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
