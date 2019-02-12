@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "958822b6_8ea16d51",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-12T02:34:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f7173837_160976d5",
+      "range": {
+        "startLine": 297,
+        "startChar": 12,
+        "endLine": 297,
+        "endChar": 33
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "801a6f63_1e8b4016",
         "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62c4d943_f732e469",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-12T02:34:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "801a6f63_1e8b4016",
+      "range": {
+        "startLine": 430,
+        "startChar": 4,
+        "endLine": 431,
+        "endChar": 0
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "da89f77a_358616d3",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-12T02:34:56Z",
+      "side": 1,
+      "message": "I think that seems reaosnable. getDelta() doesn\u0027t really makes sense when the element isn\u0027t connected.",
+      "parentUuid": "dde76929_6a2ae71d",
+      "range": {
+        "startLine": 487,
+        "startChar": 4,
+        "endLine": 487,
+        "endChar": 24
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71f2f77e_b077d35c",
         "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-status.js",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "39f55063_3c1e3b16",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-status.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-12T02:34:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "71f2f77e_b077d35c",
+      "range": {
+        "startLine": 133,
+        "startChar": 8,
+        "endLine": 133,
+        "endChar": 35
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d64b9693_af7a5342",
         "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-launch-overview.js",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86130991_15dfc9e3",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-launch-overview.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-12T02:34:56Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d64b9693_af7a5342",
+      "range": {
+        "startLine": 65,
+        "startChar": 21,
+        "endLine": 65,
+        "endChar": 27
+      },
+      "revId": "8ec8194fb4988644043559b91258e7cbd1982a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
