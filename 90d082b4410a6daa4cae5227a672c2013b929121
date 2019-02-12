@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfdf7b85_163593f8",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-12T01:24:02Z",
+      "side": 1,
+      "message": "Nit: I like using a FOO_UNSPECIFIED \u003d 0 value so they don\u0027t default to something potentially unexpected.\n\nIt\u0027s likely fine here though.",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b8be52d_fb95bcda",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-12T01:24:02Z",
+      "side": 1,
+      "message": "I\u0027d recommend to only stream when the run is done, so in practice PENDING and RUNNING would never be used.",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8e76f4_6a45c099",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-12T01:24:02Z",
+      "side": 1,
+      "message": "The cloud api style guide recommends create_time. That\u0027s the style we use by default.\nhttps://cloud.google.com/apis/design/naming_convention#time_and_duration",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58cda1af_868fa5b8",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-12T01:24:02Z",
+      "side": 1,
+      "message": "Why add an encoded json blob?",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a98f5d3e_ce8fc367",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-12T01:24:02Z",
+      "side": 1,
+      "message": "We should use an enum here.",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f34f36_e406aa6c",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-12T01:24:02Z",
+      "side": 1,
+      "message": "I\u0027d recommend to have one row per run, so each row would have one revision, this is not repeated. As such, I don\u0027t recommend using the Revision message.",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
