@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "87bc75ca_b41971b2",
+        "filename": "crdx/packages/wct-runner/src/run-wct.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-02-12T22:21:27Z",
+      "side": 1,
+      "message": ".replace(/^\\/+/g, \u0027\u0027) or something like that instead? just in case, if there are no leading slashes we don\u0027t want to strip the first character.",
+      "range": {
+        "startLine": 236,
+        "startChar": 56,
+        "endLine": 236,
+        "endChar": 66
+      },
+      "revId": "a298d06dfe593ae1563992271108f7a029df6a0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
