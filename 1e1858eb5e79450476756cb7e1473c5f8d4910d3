@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "64c87750_b80e0d55",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-12T23:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ddc18c5e_579a3271",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "1e1858eb5e79450476756cb7e1473c5f8d4910d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77740552_33364c26",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "1e1858eb5e79450476756cb7e1473c5f8d4910d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e335c0_efa3beb7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-12T23:07:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77740552_33364c26",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 8
+      },
+      "revId": "1e1858eb5e79450476756cb7e1473c5f8d4910d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
