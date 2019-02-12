@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddc18c5e_579a3271",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-12T20:42:07Z",
+      "side": 1,
+      "message": "nit: is this already used?  Otherwise it\u0027s trivial to just renumber these now",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "1e1858eb5e79450476756cb7e1473c5f8d4910d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77740552_33364c26",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-12T20:42:07Z",
+      "side": 1,
+      "message": "DutDeploymentResponse is reused both for the create and wait rpcs.  Will the create rpcs ever use the status, url fields?  Even if so, it may be simpler for the client to have the create tasks always return only the deploy id and require a call to the wait rpc to collect results, otherwise the client has to duplicate handling code:\n\n\n doCreate()\n if done: handle()\n for poll doWait(): handle()\n\nvs \n\n doCreate()  # no special case\n for poll doWait(): handle()",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 8
+      },
+      "revId": "1e1858eb5e79450476756cb7e1473c5f8d4910d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
