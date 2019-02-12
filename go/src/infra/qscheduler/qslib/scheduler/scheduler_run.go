@@ -381,9 +381,10 @@ func (run *schedulerRun) preemptRunningTasks(priority Priority, mSink MetricsSin
 			mSink.AddEvent(
 				eventAssigned(m.request, worker, state, state.lastUpdateTime,
 					&metrics.TaskEvent_AssignedDetails{
-						Preempting:     true,
-						PreemptionCost: worker.runningTask.cost[:],
-						Priority:       int32(priority),
+						Preempting:        true,
+						PreemptionCost:    worker.runningTask.cost[:],
+						PreemptedTaskId:   string(worker.runningTask.request.ID),
+						Priority:          int32(priority),
 						ProvisionRequired: !worker.labels.Contains(r.ProvisionableLabels),
 					}))
 			mSink.AddEvent(
