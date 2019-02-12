@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "2ec8815f_f422b4c9",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-12T18:04:14Z",
+      "side": 1,
+      "message": "Are the two copyrights correct?",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 30
+      },
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfdf7b85_163593f8",
         "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
         "patchSetId": 5
@@ -16,6 +39,24 @@
       "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae7eeff_f68687d9",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-12T18:04:14Z",
+      "side": 1,
+      "message": "Done here and below.",
+      "parentUuid": "dfdf7b85_163593f8",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -36,6 +77,24 @@
     },
     {
       "key": {
+        "uuid": "e5cb8a8a_6442c7c6",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-12T18:04:14Z",
+      "side": 1,
+      "message": "Deleted - thx.",
+      "parentUuid": "9b8be52d_fb95bcda",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4b8e76f4_6a45c099",
         "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
         "patchSetId": 5
@@ -53,6 +112,24 @@
     },
     {
       "key": {
+        "uuid": "70614417_d22d8a91",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-12T18:04:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b8e76f4_6a45c099",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58cda1af_868fa5b8",
         "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
         "patchSetId": 5
@@ -64,6 +141,24 @@
       "writtenOn": "2019-02-12T01:24:02Z",
       "side": 1,
       "message": "Why add an encoded json blob?",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bbc4aa3_0fa4bfcd",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-12T18:04:14Z",
+      "side": 1,
+      "message": "My goal was to map the values from GAE datastore to BQ to enable analysis other than simply the comment effectiveness. Are you suggesting that I decode the JSON or leave it out entirely?",
+      "parentUuid": "58cda1af_868fa5b8",
       "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +182,24 @@
     },
     {
       "key": {
+        "uuid": "4bca7eef_6ec685c2",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-12T18:04:14Z",
+      "side": 1,
+      "message": "This is a bitfield which I believe protobufs don\u0027t support. Or are you suggesting I make this a repeating enum field?",
+      "parentUuid": "a98f5d3e_ce8fc367",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "26f34f36_e406aa6c",
         "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
         "patchSetId": 5
@@ -101,6 +214,24 @@
       "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c4af75_5ee28e7c",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-12T18:04:14Z",
+      "side": 1,
+      "message": "OK - I also removed the Analysis message and renamed Change to AnalysisRun.",
+      "parentUuid": "26f34f36_e406aa6c",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
