@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f5ef7e0c_d5224195",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-12T18:25:33Z",
+      "side": 1,
+      "message": "Yep, the headers in infra repo say \"Chromium authors\", and those in luci-go say \"LUCI authors\" (I believe).",
+      "parentUuid": "2ec8815f_f422b4c9",
+      "range": {
+        "startLine": 1,
+        "startChar": 22,
+        "endLine": 1,
+        "endChar": 30
+      },
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dfdf7b85_163593f8",
         "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
         "patchSetId": 5
@@ -54,6 +78,24 @@
       "side": 1,
       "message": "Done here and below.",
       "parentUuid": "dfdf7b85_163593f8",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "70eb5da1_58d5fb7b",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-12T18:25:33Z",
+      "side": 1,
+      "message": "Although note that in the messages returned by the Gerrit REST API, missing status means \"modified\". But it\u0027s alright for this to be a little different.",
+      "parentUuid": "aae7eeff_f68687d9",
       "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -92,6 +134,23 @@
       "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aecb7154_3c467b69",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-12T18:25:33Z",
+      "side": 1,
+      "message": "Semantically I think that would make sense. Another possible option to consider would be to flatten AnalysisRun to have the fields of Request and Result directly inside AnalysisRun. Not sure if that\u0027ll make queries simpler or not.",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -229,6 +288,24 @@
       "writtenOn": "2019-02-12T18:24:58Z",
       "side": 1,
       "message": "Either keep it as is or use a repeated enum.",
+      "parentUuid": "4bca7eef_6ec685c2",
+      "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8836cd6f_5ed16341",
+        "filename": "go/src/infra/tricium/metrics/proto/metrics.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-12T18:25:33Z",
+      "side": 1,
+      "message": "Note, the reason why this was put here as a bitfield is because that\u0027s how it is here: https://cs.chromium.org/chromium/infra/go/src/infra/tricium/api/v1/data.proto?l\u003d52\n\nBut it could also potentially be a repeated enum field, I believe -- it\u0027s possible for a comment to apply to \"any\" platform, or multiple specific platforms.",
       "parentUuid": "4bca7eef_6ec685c2",
       "revId": "90d082b4410a6daa4cae5227a672c2013b929121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
