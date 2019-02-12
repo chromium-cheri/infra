@@ -370,6 +370,30 @@
     },
     {
       "key": {
+        "uuid": "b69ec994_e335e7f4",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-02-12T21:51:41Z",
+      "side": 1,
+      "message": "I think it would be confusing to use this message to represent the results of testing a single revision (as opposed to testing a range of revisions bounded by one known good and one known bad).",
+      "parentUuid": "a74ec9c4_03c3c816",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da31d218_5a95532d",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -386,6 +410,29 @@
         "startChar": 43,
         "endLine": 152,
         "endChar": 44
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3dc2872_24e89035",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-02-12T21:51:41Z",
+      "side": 1,
+      "message": "This is more like \"the head of master branch in the bot\u0027s local git cache before the bisection started\"",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 50
       },
       "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
