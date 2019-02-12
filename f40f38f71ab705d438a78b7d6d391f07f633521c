@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29e8bb47_6a82249b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-12T22:34:13Z",
+      "side": 1,
+      "message": "the expanded format is a convenient at-a-glance way to see argument names. I don\u0027t agree with dropping it.",
+      "revId": "f40f38f71ab705d438a78b7d6d391f07f633521c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bf350f7_f81f71fa",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-12T22:34:13Z",
+      "side": 1,
+      "message": "This is not as clear as the original. We should be explicit, as there are many easily confusable concepts of timeout.",
+      "revId": "f40f38f71ab705d438a78b7d6d391f07f633521c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
