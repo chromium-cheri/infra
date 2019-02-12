@@ -233,7 +233,7 @@ function loaderPage(testFiles) {
       });
     })();
 
-    WCT.loadSuites([${testFiles.map(file => html`"${file}",`)}]);
+    WCT.loadSuites([${testFiles.map(file => html`"${file.substr(1)}",`)}]);
     </script>
   `;
 }
