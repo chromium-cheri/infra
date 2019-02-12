@@ -13,6 +13,16 @@ option go_package = "fleet";
 
 // Inventory service helps manage ChromeOS Dut Pools.
 service Inventory {
+  // ///////////////////////////////////////////////////////////////////////////
+  // DUT addition / update RPCs
+
+  // (Re)deploy a DUT.
+  //
+  // This RPC may be used to repair an existing DUT or to deploy a new one.
+  rpc DeployDut(DeployDutRequest) returns (DeployDutResponse);
+
+  // Delete a DUT from inventory.
+  rpc DeleteDut(DeleteDutRequest) returns (DeleteDutResponse);
 
   // ///////////////////////////////////////////////////////////////////////////
   // DUT pool balancing RPCs
@@ -59,6 +69,73 @@ service Inventory {
   // internally.  It is used by repair tasks to update DUT labels.
   rpc UpdateDutLabels(UpdateDutLabelsRequest) returns (UpdateDutLabelsResponse);
 }
+
+message DeployDutRequest {
+  // If non-empty, creates a new DeviceUnderTest with these specs
+  // or overwrites the specs for an existing DeviceUnderTest.
+  //
+  // This should be a serialized inventory.CommonDeviceSpecs protobuf.
+  //
+  // May be skipped if no inventory updates are required (for example
+  // when repairing an existing DeviceUnderTest).
+  //
+  // The following fields can not be updated. Setting these fields in
+  // the request is an error:
+  // - inventory.CommonDeviceSpecs.Id
+  // old_device_specs are the old device specs for a DUT already in the
+  // inventory that the client wants to re-deploy.
+  //
+  // This must not be set for a new DUT deployment (i.e., when the DUT is not
+  // already in the inventory).
+  bytes old_device_specs = 1;
+
+  // new_device_specs are the device specs this deployment effort should set.
+  //
+  // This should be a serialized inventory.CommonDeviceSpecs protobuf.
+  //
+  // Note that deploy will use new_device_specs to initialize the device specs
+  // for the DUT, but the specs (in particular labels) may be updated further as
+  // a result of the deployment process itself.
+  //
+  // new_device_specs must satisfy following sanity conditions:
+  // - inventory.CommonDeviceSpecs.Id
+  //    - For an existing DUT, must be set. It will be used to identify the dut
+  //      to deploy.
+  //    - For a new DUT, must be unset.
+  bytes new_device_specs = 2;
+
+  message Actions {
+    // Stage the requested Chrome OS image on the USB attached to servo and DUT.
+    bool stage_image_to_usb = 1;
+
+    // Install DUT firmware from the image staged on USB.
+    bool install_firmware = 2;
+
+    // Install ChromeOS test image from the image staged on USB.
+    bool install_test_image = 3;
+  }
+  Actions actions = 3;
+
+  // The ChromeOS image version to use.
+  //
+  // Required when actions.stage_image_to_usb is set. Ignored otherwise.
+  string image_version = 4;
+}
+
+message DeployDutResponse {
+  // The Skylab task created for the DUT deployment.
+  //
+  // This RPC does not wait for the task to complete.
+  // Clients may track progress of the Swarming task returned.
+  string task_url = 1;
+}
+
+message DeleteDutRequest {
+  // inventory.CommonDeviceSpecs.Id for the DUT to delete.
+  string dut_id = 1;
+}
+
+message DeleteDutResponse {}
 
 message EnsurePoolHealthyRequest {
   // dut_selectors filters the set of DUTs considered by EnsurePoolHealthy.
