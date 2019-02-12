@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a52cf1d0_667fde41",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-12T23:03:49Z",
+      "side": 1,
+      "message": "I think you need to move this initialization inside of f. Otherwise, if f gets retried byt retry.Retry you will be appending previous items to it",
+      "revId": "2c2a33b16d58b0b5dda6acf831f2bacc70d1ad58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
