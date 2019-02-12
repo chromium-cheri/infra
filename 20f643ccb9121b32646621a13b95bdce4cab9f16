@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ea6bd942_144f1a33",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-12T22:00:40Z",
+      "side": 1,
+      "message": "If not the default value for the first filter, it seems better to do that.\nFor second or later filters, it seems better to not have default value.",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96935be5_ccfa7669",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-12T22:00:40Z",
+      "side": 1,
+      "message": "how about adjust the ordering so that frequently-used values are shown first? We can order it by experience, or talk to a few users to collect feedback on the ordering.",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68ab9e42_d293144b",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-12T22:00:40Z",
+      "side": 1,
+      "message": "Change the popup dialog to use \"Filter\" instead of \"Tag\", or change it to \"Tag\"?",
+      "range": {
+        "startLine": 32,
+        "startChar": 80,
+        "endLine": 32,
+        "endChar": 86
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34696357_019c106e",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-12T22:00:40Z",
+      "side": 1,
+      "message": "Add some whitespace between those dropdown and input fields?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0beebb47_eac4aa73",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-12T22:00:40Z",
+      "side": 1,
+      "message": "make this dropdown smaller in width?",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 22
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cf5857f_91e50be5",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-12T22:00:40Z",
+      "side": 1,
+      "message": "\u003d\u003d",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64cf5fce_e41b9221",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-12T22:00:40Z",
+      "side": 1,
+      "message": "These names seems confusing at first read, please add comments to explain what each one is for.",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
