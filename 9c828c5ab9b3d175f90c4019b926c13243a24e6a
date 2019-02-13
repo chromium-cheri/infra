@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c26d565_866b993b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-13T20:10:14Z",
+      "side": 1,
+      "message": "If board is required, also update the description and help flags below.",
+      "revId": "9c828c5ab9b3d175f90c4019b926c13243a24e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba2932e3_43e67796",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-13T20:10:14Z",
+      "side": 1,
+      "message": "This is too long.  If you must make it long, add newlines and/or indent so it looks good.\n\nAlso please add required to the flags below since the default assumption is that flags are optional, thanks in advance.",
+      "revId": "9c828c5ab9b3d175f90c4019b926c13243a24e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
