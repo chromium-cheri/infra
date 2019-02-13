@@ -1,0 +1,270 @@
+syntax = "proto3";
+
+package findit.compile_failure;
+
+
+// Represents the compile failures in a specific build.
+message BuildCompileFailureOutput {
+  // A build edge represents one of the build commands to build a
+  // binary/object file/generated file/etc. For examples,
+  // * compiling source.cc to an object file is a build edge:
+  //   gomacc clang++ ... -I../lib/inclide -c source.cc -o source.o
+  // * generating a header file from a checked-in source file:
+  //   python ... --input flag.mojo --output flag.h
+  // * For CrOS, because more than >800 software packages are in every build,
+  //   this edge is the package and its immediate dependencies.
+  message BuildEdge {
+    // The checked-in source files in the code base that the build edge takes
+    // as inputs. For the above example, it is source.cc and all the included
+    // header files or the source files (e.g. flag.mojo) that generate the
+    // included header files.
+    //
+    // This field is optional. If available, it is used by the heuristic
+    // analysis to identify suspicious commits that change the dependent files.
+    //
+    // Note:
+    // * If the build edge is to link object files into an executable binary,
+    //   a shared lib, etc, it is better to not calculate the dependencies,
+    //   because it is too huge to be useful.
+    // * This is most useful for cxx/cc build edges that compile a single source
+    //   file into an object file.
+    // * Each element is a file path, and the file path is relative to the
+    //   checkout directory of the root repository. For example, if the checkout
+    //   of chromium/src is /path/chromium/src and one dependency file is
+    //   /path/chromium/src/third_party/blink/source.cc, then the file path
+    //   should be third_party/blink/source.cc
+    repeated string dependencies = 1;
+
+    // The stdout/stderr of the build edge.
+    //
+    // This field is optional. If available, file paths are extracted from the
+    // error output using regex, and those files are used by the heuristic
+    // analysis to identify suspicious commits that change those files.
+    //
+    // The best usage of this field is to capture ONLY the error log of the
+    // build edge which usually contains the critical file paths like the source
+    // file being compiled into an object file.
+    //
+    // Capturing the entire stdout/stderr of the build edge might not be useful,
+    // because if too many unrelated file paths are extracted, they can
+    // introduce false positives in suspicious commits.
+    //
+    // If `dependencies` above is available, this field is ignored.
+    string output = 2;
+
+    // Represent the list of targets the build edge will produce if it succeeds.
+    //
+    // This field is required. It is used to rerun the failed build edge to
+    // reproduce the failure for culprit finding.
+    //
+    // The more fine-grained output targets are available, the more efficient
+    // that rerun can do. For examples:
+    // * To build chrome.exe, //base/base64.cc has to be compiled into
+    //   obj/base/base64.obj first. If base64.cc failed to compile, it is better
+    //   to specify 'obj/base/base64.obj' here instead of 'chrome.exe'.
+    // * For CrOS, this can be the package name 'chromeos.chrome' that can be
+    //   interpreted by a chromeos build to rerun the failed build edge.
+    //   Later on, it can 'chromeos.chrome:obj/base/base64.obj' if the chromeos
+    //   build can support this.
+    string output_targets = 3;
+
+    // The build rule for the build edge, e.g. CXX for compiling a source file.
+    //
+    // This field is optional. This is used for monitoring purpose to understand
+    // which types of build edges fail more often.
+    string rule = 4;
+  }
+
+  // Represent all the failed build edges.
+  repeated BuildEdge failures = 1;
+}
+
+// Represents the input to a build to rerun a compile failure at a revision.
+message BuildRerunCompileFailureInput {
+  // The revision to pin the root repository at.
+  //
+  // This field is required.
+  string revision = 1;
+
+  // The name of a dependency repository.
+  //
+  // Usually, its value is the path to the repository checkout relative to the
+  // checkout directory of the root repository. For example, 'third_party/skia'
+  // for the Skia checkout in chromium/src.
+  //
+  // This field is optional.
+  // It is useful only when the compile failure is due to a roll/upgrade of a
+  // dependency repository of the root repository.
+  string dependency_name = 2;
+
+  // The revision of the dependency repository specified by `dependency_name`.
+  //
+  // This field is required only when `dependency_name` is set.
+  // It is used to check out a different revision of the dependency repository
+  // from the revision pinned by the root repository.
+  string dependency_revision = 3;
+
+  // This is the legacy concept of master name to look up the build config.
+  string target_mastername = 4;
+
+  // This is the builder name to look up the build config.
+  string target_buildername = 5;
+
+  // The list of compile targets to rebuild during bisection. Note that
+  // * A compile target might be newly-added by a revision in the regression
+  //   range, in which case directly compiling the target might fail the build
+  //   tool with an error like "Target not found".
+  // * Due to parallelism of distributed or multi-process compile, this list
+  //   might grow to 30 or even 100.
+  repeated string targets = 6;
+
+  // A reference to the first known failed build for debugging purpose.
+  string referenced_build_url = 7;
+}
+
+enum RerunResult {
+  // The compile/test was skipped, because the target/test doesn't exist.
+  SKIPPED = 0;
+
+  // The target fails to compile, or the test fails.
+  FAILED = 1;
+
+  // The target compiles successfully, or the test produces an expected result.
+  PASSED = 2;
+
+  // The compile/test runs into an unknown status, and we can't tell whether it
+  // was failed or passed.
+  UNKNOWN = 3;
+}
+
+// Bot cache metadata for bot selection optimization.
+message BotCacheMetadata {
+  // The HEAD revision of master branch in the bot's local git cache of the root
+  // repository before the build started.
+  string local_cached_revision = 1;
+
+  // The checked-out revision in the root repository before the build
+  // started. Can be null if the build directory was purged. It is used to check
+  // whether there is a purge of the build directory, bot reimage, etc.
+  string previous_checked_out_revision = 2;
+
+  // The checked-out revision in the root repository after the build
+  // completed. Can be null if the build was not started at all.
+  string current_checked_out_revision = 3;
+}
+
+// Represents the output from a build to rerun a compile failure at a revision.
+message BuildRerunCompileFailureOutput {
+  // Indicate whether the compile passed/failed/skipped/unknown/etc.
+  RerunResult result = 1;
+
+  // Whether the compile failures are flaky ones that are not reproducible in
+  // the last known good revision.
+  bool flaky_compile_failure = 2;
+
+  // Info about the cache in the bot. Used in bot selection for bot affinity.
+  BotCacheMetadata bot_cache_metadata = 3;
+}
+
+// Represents the input to a bisect build for analyzing a compile failure.
+//
+// Even though we use the term "bisect" here, the analysis itself is NOT
+// necessarily binary search. For examples:
+// * If the suspected revisions are provided and one of them turns out to be
+//   correct, no searching is needed.
+// * Depending on the build infra, linear search might be used for speed
+//   optimization due to incremental compile.
+message BisectCompileFailureInput {
+  // The name of the repository to bisect on. It can be the root repository
+  // itself or a dependency repository of the root one.
+  //
+  // Usually, its value is the path to the repository checkout relative to the
+  // checkout directory of the root repository.
+  //
+  // This field is optional. The bisection is on the root repository by default.
+  string bisect_repo_name = 1;
+
+  // The revision to pin the root repository if the bisection is on one of its
+  // dependency repositories.
+  //
+  // This field should NOT be set if the bisection is on the root repository.
+  string root_repo_revision = 2;
+
+  // The last known good revision in the bisected repository at which compile
+  // passed. Note that:
+  // * Due to flaky compile (usually due to misconfigured dependency in the
+  //   build files or device/network issues), it is suggested to rebuild the
+  //   failed targets at the last known good revision if the revision right
+  //   after is determined to be the culprit commit.
+  string good_revision = 3;
+
+  // The first known bad revision in the bisected repository at which compile
+  // failed.
+  string bad_revision = 4;
+
+  // This is the legacy concept of master name to look up the build config.
+  string target_mastername = 5;
+
+  // This is the builder name to look up the build config.
+  string target_buildername = 6;
+
+  // The list of compile targets to rebuild during bisection. Note that
+  // * A compile target might be newly-added by a revision in the regression
+  //   range, in which case directly compiling the target might fail the build
+  //   tool with an error like "Target not found".
+  // * Due to parallelism of distributed or multi-process compile, this list
+  //   might grow to 30 or even 100.
+  repeated string targets = 7;
+
+  // The list of revisions in the regression range that are most likely to be
+  // the culprit of the compile failure.
+  repeated string suspected_revisions = 8;
+
+  // A reference to the first known failed build for debugging purpose.
+  string referenced_build_url = 9;
+}
+
+// Bisect metadata for monitoring.
+message BisectMetadata {
+  // How many revisions are in the regression range.
+  int32 regression_range_size = 1;
+
+  // How many revisions were tested during the bisection.
+  int32 tested_revisions = 2;
+
+  enum AnalysisApproach {
+    // Indicate that bisect was used.
+    BINARY_SEARCH = 0;
+
+    // Indicate that linear search was used.
+    LINEAR_SEARCH = 1;
+
+    // Indicate that the given suspected revisions were tested first.
+    USE_SUSPECTS = 2;
+  }
+
+  // Record the analysis approaches
+  repeated AnalysisApproach approaches = 3;
+}
+
+// Represents the output from a bisect build for analyzing a compile failure.
+//
+// Note that it is encouraged to emit more output information for debugging
+// purpose. Only those information listed here are officially supported.
+message BisectCompileFailureOutput {
+  // The culprit commit in the bisected repository.
+  // This is a required field, but it can be null when no culprit is found due
+  // to various reasons: flaky compile failure, infra failures during bisect,
+  // etc.
+  string culprit = 1;
+
+  // Whether the compile failures are flaky ones that are not reproducible in
+  // the last known good revision.
+  bool flaky_compile_failure = 2;
+
+  // The metadata of the bisection.
+  BisectMetadata bisect_metadata = 3;
+
+  // Info about the cache in the bot. Used in bot selection for bot affinity.
+  BotCacheMetadata bot_cache_metadata = 4;
+}
