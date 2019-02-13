@@ -16,6 +16,24 @@
       "revId": "6d0850ed0ef0df4ce42a041516e24264a75afd4a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfa1bf0_12c71533",
+        "filename": "go/src/infra/tricium/docs/user-guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-13T23:40:32Z",
+      "side": 1,
+      "message": "Hm, that\u0027s true.\n\nWell, `git checkout -B branch-name --track origin/infra/config` also works if you don\u0027t have depot_tools installed; maybe I\u0027ll just note that?",
+      "parentUuid": "c84647fc_a9a40458",
+      "revId": "6d0850ed0ef0df4ce42a041516e24264a75afd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
