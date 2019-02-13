@@ -2,65 +2,40 @@
 
 ## Setting up a project to use Tricium
 
-### Add a project config
+### Adding a project config
 
 Project-specific configs are kept in individual project repos. The configs are
 accessed via the luci-config service, but edited via CLs in their respective
-repos. For instance, the project config for the "playground-gerrit-tricium"
-project (which uses the dev instance) is at:
-https://chromium.googlesource.com/playground/gerrit-tricium/+/infra/config/tricium-dev.cfg.
-The project config for "luci-py", which uses the prod instance, is at:
+repos. For instance, the project config for "luci-py" is [tricium-prod.cfg on
+infra/config branch in
+luci-py](https://chromium.googlesource.com/infra/luci/luci-py/+/infra/config/tricium-prod.cfg).
 
-https://chromium.googlesource.com/infra/luci/luci-py/+/infra/config/tricium-prod.cfg.
-
-Project configs are usually kept in the "infra/config" branch of your project's
+Project configs are generally kept in the "infra/config" branch of your project's
 repository. The actual location of the project config depends on the project's
 configuration in the list of projects for luci-config.
 
-To make changes on this branch, try something like the following, where $REPO is
-set to the project name on chromium.googlesource.com.
+To make changes on this branch, you can make a new branch with infra/config as
+the upstream by running `git new-branch --upstream origin/infra/config
+branch-name`.
 
-```
-export REPO=chromium/src
-mkdir -p infra-config/$REPO
-cd infra-config/$REPO
-git init
-git remote add origin https://chromium.googlesource.com/$REPO
-git config --unset-all remote.origin.fetch
-git config --add remote.origin.fetch infra/config:refs/remotes/origin/infra/config
-git config --add remote.origin.fetch infra/config:infra/config
-git fetch origin
-git checkout -t origin/infra/config -b my-edit
-```
+### Enabling the tricium Gerrit plugin for a Gerrit instance
 
-### Add a Gerrit Plugin Config for Project
+If your project uses a Gerrit instance that already has tricium enabled
+(e.g. chromium) then you don't need to do anything here.
 
-To modify the plugin tricium.config file for a repository, you must make a
-change in
-[refs/meta/config](https://gerrit-review.googlesource.com/Documentation/config-project-config.html#_the_refs_meta_config_namespace)
-for that repository.
+To enable the tricium plugin for a new Gerrit instance, make a change in
+[refs/meta/config](https://gerrit-review.googlesource.com/Documentation/config-project-config.html#_the_refs_meta_config_namespace).
 
 Depending on the configuration of the repository, you may be able to do this in
-a similar way as above:
+a similar way as above, e.g. by running `git new-branch --upstream
+origin/refs/meta/config branch-name`.
 
-```
-export REPO=chromium/src
-mkdir -p meta/$REPO
-cd meta/$REPO
-git init
-git remote add origin https://chromium.googlesource.com/$REPO
-git config --unset-all remote.origin.fetch
-git config --add remote.origin.fetch refs/meta/config:refs/remotes/origin/refs/meta/config
-git config --add remote.origin.fetch refs/meta/config:refs/meta/config
-git fetch origin
-git checkout -t origin/refs/meta/config -b my-edit
-```
+## Analyzer development
 
-## Analyzer Development
+See [contribute.md](./contribute.md) for more details about adding your own
+analyzers.
 
-See [contribute.md](./contribute.md).
-
-## Selectively disabling Tricium for some files
+## Selectively disabling Tricium for some files or directories
 
 There are some types of files for which we may never want to run Tricium,
 including generated files such as test expectation files. These can be
