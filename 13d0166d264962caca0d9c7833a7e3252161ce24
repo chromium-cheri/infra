@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "456ab146_51490f87",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1268042
+      },
+      "writtenOn": "2019-02-13T20:11:11Z",
+      "side": 1,
+      "message": "remove either \u0027more than\u0027 or \u003e",
+      "range": {
+        "startLine": 14,
+        "startChar": 36,
+        "endLine": 14,
+        "endChar": 39
+      },
+      "revId": "13d0166d264962caca0d9c7833a7e3252161ce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6be5575a_2167ddb3",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1268042
+      },
+      "writtenOn": "2019-02-13T20:11:11Z",
+      "side": 1,
+      "message": "more exact comment would be package name: \u0027chromeos-base/chromeos-chrome\u0027",
+      "range": {
+        "startLine": 65,
+        "startChar": 49,
+        "endLine": 65,
+        "endChar": 57
+      },
+      "revId": "13d0166d264962caca0d9c7833a7e3252161ce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
