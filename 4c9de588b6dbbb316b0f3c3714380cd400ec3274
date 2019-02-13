@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3960808f_fc912ed6",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-13T20:18:16Z",
+      "side": 1,
+      "message": "Go conventions are to not use Get* for getter methods.",
+      "range": {
+        "startLine": 268,
+        "startChar": 20,
+        "endLine": 268,
+        "endChar": 30
+      },
+      "revId": "4c9de588b6dbbb316b0f3c3714380cd400ec3274",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
