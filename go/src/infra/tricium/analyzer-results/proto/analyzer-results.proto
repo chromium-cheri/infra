@@ -1,0 +1,88 @@
+// Copyright 2019 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package analyzer.results;
+
+import "infra/tricium/api/v1/data.proto";
+import "infra/tricium/api/v1/tricium.proto";
+import "google/protobuf/timestamp.proto";
+
+message AnalysisRun {
+
+  // Platform for which requests and results are produced. There should be a
+  // 1:1 mapping of values in this enum and those in tricium.Platform_Name.
+  enum Platform {
+    Platform_ANY = 0;
+    // Generic Linux.
+    Platform_LINUX  = 1;
+    Platform_UBUNTU = 2;
+    // Generic Android.
+    Platform_ANDROID = 11;
+    // Generic Mac
+    Platform_MAC = 16;
+    Platform_OSX = 17;
+    Platform_IOS = 18;
+    // Generic Windows.
+    Platform_WINDOWS  = 21;
+    Platform_CHROMEOS = 26;
+    Platform_FUCHSIA  = 31;
+  }
+
+  // Gerrit host.
+  //
+  // This value must not include the URL schema and is assumed to not include
+  // literal string "##", since this string is used internally as a separator.
+  // The schema is assumed to be "https".
+  string gerrit_host = 1;
+
+  // Gerrit project name.
+  //
+  // This value is assumed to not include "##".
+  string gerrit_project = 2;
+
+  // Gerrit change ID.
+  //
+  // This value should be of the form "<project>~<branch>~<Change-Id>", where
+  // <Change-Id> is a Change-Id footer string, and not a legacy change ID
+  // number. Note that "refs/heads/" can be omitted from the branch.
+  //
+  // Example: "myProject~master~I8473b95934b5732ac55d26311a706c9c2bde9940"
+  string gerrit_change = 3;
+
+  // Full URL of Git repository hosting files in the change.
+  string git_url = 4;
+
+  // The revision number. In Gerrit this is the change revision and is
+  // displayed as the patchset number in PolyGerrit.
+  int32 revision_number = 5;
+
+  // Gerrit change revision ref string.
+  //
+  // This value should be the fetch URL for a revision of a change. Note that
+  // the last number of a change revision ref is the corresponding patch set.
+  // e.g. "refs/changes/34/1234/8".
+  string git_ref = 6;
+
+  // All files in the change revision analyzed by the run.
+  repeated tricium.Data.File files = 7;
+
+  // Platforms for which the request applies.
+  repeated Platform request_platforms = 8;
+
+  // Time when the request was received.
+  google.protobuf.Timestamp requested_time = 9;
+
+  // Platforms for which the result applies.
+  repeated Platform result_platforms = 10;
+
+  // Overall state for the run result. As results are only sent after
+  // completion PENDING and RUNNING would never be used.
+  tricium.State result_state = 11;
+
+  // Comments added to Gerrit during this analysis run.
+  repeated tricium.Data.Comment comments = 12;
+
+}
