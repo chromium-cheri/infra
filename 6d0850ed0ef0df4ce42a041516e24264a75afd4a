@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c84647fc_a9a40458",
+        "filename": "go/src/infra/tricium/docs/user-guide.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-13T18:57:01Z",
+      "side": 1,
+      "message": "The problem with this is that git new-branch is a wrapper in depot_tools and no all users have depot_tools installed.",
+      "revId": "6d0850ed0ef0df4ce42a041516e24264a75afd4a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
