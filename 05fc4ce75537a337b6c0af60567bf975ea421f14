@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "617c0f77_311cb1c7",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-02-13T00:11:21Z",
+      "side": 1,
+      "message": "Consider making this a constant at the top of the file.\n\n\n(I can see how we might end up creating a \u0027_constants.js\u0027 file for the FE that all files like this one would import.)",
+      "range": {
+        "startLine": 340,
+        "startChar": 45,
+        "endLine": 340,
+        "endChar": 56
+      },
+      "revId": "05fc4ce75537a337b6c0af60567bf975ea421f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
