@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b057bd14_39ed1a15",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-13T20:07:07Z",
+      "side": 1,
+      "message": "hm?",
+      "range": {
+        "startLine": 55,
+        "startChar": 18,
+        "endLine": 55,
+        "endChar": 30
+      },
+      "revId": "0c82ad31009896703e864d039d04a81130a43049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c00438a_fc76ccec",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-13T20:07:07Z",
+      "side": 1,
+      "message": "why? \u0027%s\u0027 already does this conversion",
+      "range": {
+        "startLine": 64,
+        "startChar": 46,
+        "endLine": 64,
+        "endChar": 50
+      },
+      "revId": "0c82ad31009896703e864d039d04a81130a43049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18c3a6a_5cc548ba",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-13T20:07:07Z",
+      "side": 1,
+      "message": "%d",
+      "range": {
+        "startLine": 64,
+        "startChar": 39,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "0c82ad31009896703e864d039d04a81130a43049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
