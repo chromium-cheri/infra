@@ -29,6 +29,7 @@ import (
 	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
 	"infra/appengine/qscheduler-swarming/app/eventlog"
 	"infra/appengine/qscheduler-swarming/app/state/types"
+	"infra/qscheduler/qslib/protos"
 	"infra/qscheduler/qslib/reconciler"
 	"infra/qscheduler/qslib/scheduler"
 )
@@ -106,7 +107,7 @@ func (s *Store) Load(ctx context.Context) (*types.QScheduler, error) {
 	}
 
 	r := new(reconciler.State)
-	sp := new(scheduler.SchedulerProto)
+	sp := new(protos.Scheduler)
 	c := new(qscheduler.SchedulerPoolConfig)
 	if err := proto.Unmarshal(dst.ReconcilerData, r); err != nil {
 		return nil, errors.Wrap(err, "unable to unmarshal Reconciler")
