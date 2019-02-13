@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bdf4d38_bd204986",
+        "filename": "go/src/infra/tricium/analyzer-results/proto/analyzer-results.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-13T19:12:43Z",
+      "side": 1,
+      "message": "These should probably be tricium.GerritRevision",
+      "revId": "dc66723a4c7eeb13de1183a15ba6ba6b8ec4c199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a3757dd_10d8e9a0",
+        "filename": "go/src/infra/tricium/analyzer-results/proto/analyzer-results.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-13T19:12:43Z",
+      "side": 1,
+      "message": "Why not use:\n  repeated Platform_Name request_platforms \u003d 8;\n  repeated Platform_Name result_platforms \u003d 9;",
+      "revId": "dc66723a4c7eeb13de1183a15ba6ba6b8ec4c199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b293dd0d_a441bad2",
+        "filename": "go/src/infra/tricium/analyzer-results/proto/analyzer-results.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-13T19:12:43Z",
+      "side": 1,
+      "message": "Remove empty line",
+      "revId": "dc66723a4c7eeb13de1183a15ba6ba6b8ec4c199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
