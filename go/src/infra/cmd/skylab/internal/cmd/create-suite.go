@@ -25,7 +25,7 @@ import (
 
 // CreateSuite subcommand: create a suite task.
 var CreateSuite = &subcommands.Command{
-	UsageLine: "create-suite [FLAGS...] SUITE_NAME",
+	UsageLine: "create-suite -board BOARD -pool POOL -image IMAGE [FLAGS...] SUITE_NAME",
 	ShortDesc: "create a suite task",
 	LongDesc: `Create a suite task, with the given suite name.
 
@@ -37,10 +37,10 @@ This command does not wait for the task to start running.`,
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 
-		c.Flags.StringVar(&c.board, "board", "", "Board to run suite on.")
+		c.Flags.StringVar(&c.board, "board", "", "Board to run suite on. Required.")
 		c.Flags.StringVar(&c.model, "model", "", "Model to run suite on.")
-		c.Flags.StringVar(&c.pool, "pool", "", "Device pool to run suite on.")
-		c.Flags.StringVar(&c.image, "image", "", "Fully specified image name to run suite against, e.g. reef-canary/R73-11580.0.0")
+		c.Flags.StringVar(&c.pool, "pool", "", "Device pool to run suite on. Required.")
+		c.Flags.StringVar(&c.image, "image", "", "Fully specified image name to run suite against, e.g. reef-canary/R73-11580.0.0. Required.")
 		c.Flags.Var(flagx.NewChoice(&c.priority, sortedPriorityKeys()...), "priority",
 			`Specify the priority of the suite.  A high value means this suite
 will be executed in a low priority.  It should one of:

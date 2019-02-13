@@ -23,7 +23,7 @@ import (
 
 // CreateTest subcommand: create a test task.
 var CreateTest = &subcommands.Command{
-	UsageLine: `create-test [FLAGS...] TEST_NAME [DIMENSION_KEY:VALUE...]`,
+	UsageLine: `create-test {-board BOARD | -model MODEL} -pool POOL -image IMAGE [FLAGS...] TEST_NAME [DIMENSION_KEY:VALUE...]`,
 	ShortDesc: "create a test task",
 	LongDesc: `Create a test task.
 
@@ -37,23 +37,23 @@ This command does not wait for the task to start running.`,
 		c.Flags.BoolVar(&c.client, "client-test", false, "Task is a client-side test.")
 		c.Flags.StringVar(&c.image, "image", "",
 			`Fully specified image name to run test against,
-e.g., reef-canary/R73-11580.0.0.`)
-		c.Flags.StringVar(&c.board, "board", "", "Board to run test on.")
-		c.Flags.StringVar(&c.model, "model", "", "Model to run test on.")
+e.g., reef-canary/R73-11580.0.0. Required.`)
+		c.Flags.StringVar(&c.board, "board", "", "Board to run test on. Board or model is required.")
+		c.Flags.StringVar(&c.model, "model", "", "Model to run test on. Board or model is required.")
 		// TODO(akeshet): Decide on whether these should be specified in their proto
 		// format (e.g. DUT_POOL_BVT) or in a human readable format, e.g. bvt. Provide a
 		// list of common choices.
-		c.Flags.StringVar(&c.pool, "pool", "", "Device pool to run test on.")
-		c.Flags.IntVar(&c.timeoutMins, "timeout-mins", 20, "Task runtime timeout.")
+		c.Flags.StringVar(&c.pool, "pool", "", "Device pool to run test on. Required.")
+		c.Flags.IntVar(&c.timeoutMins, "timeout-mins", 20, "Task timeout (counting from when task starts running).")
 		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Swarming tag for test; may be specified multiple times.")
 		c.Flags.Var(flag.StringSlice(&c.keyvals), "keyval",
-			`Autotest keyval for test.  May be specified multiple times.`)
+			`Autotest KEY:VAL for test.  May be specified multiple times.`)
 		c.Flags.StringVar(&c.testArgs, "test-args", "", "Test arguments string (meaning depends on test).")
-		c.Flags.StringVar(&c.qsAccount, "qs-account", "", "Quota Scheduler account to use for this task.  Optional.")
+		c.Flags.StringVar(&c.qsAccount, "qs-account", "", "Quota Scheduler account to use for this task.")
 		c.Flags.Var(flag.StringSlice(&c.provisionLabels), "provision-label",
 			`Additional provisionable labels to use for the test
 (e.g. cheets-version:git_pi-arc/cheets_x86_64).  May be specified
-multiple times.  Optional.`)
+multiple times.`)
 		return c
 	},
 }
