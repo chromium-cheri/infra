@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "04283c77_d0b91780",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-13T01:17:38Z",
+      "side": 1,
+      "message": "The expanded format is ugly/unreadable if you don\u0027t have a large screen.  This is standard practice for documenting Unix/Linux commands with many flags, e.g. man ffmpeg, man ls, man find.\n\nFeel free to push improvement CLs.",
+      "parentUuid": "29e8bb47_6a82249b",
+      "revId": "f40f38f71ab705d438a78b7d6d391f07f633521c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bf350f7_f81f71fa",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2019-02-12T22:34:13Z",
       "side": 1,
       "message": "This is not as clear as the original. We should be explicit, as there are many easily confusable concepts of timeout.",
+      "revId": "f40f38f71ab705d438a78b7d6d391f07f633521c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00bd0992_2c29b0b4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-13T01:17:38Z",
+      "side": 1,
+      "message": "Feel free to fix.  Make sure it\u0027s readable on a reasonably small terminal (~80-100 chars wide)",
+      "parentUuid": "3bf350f7_f81f71fa",
       "revId": "f40f38f71ab705d438a78b7d6d391f07f633521c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
