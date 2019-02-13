@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "bf638384_3b295140",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Use to validate the input info read from builders.\nHow to get the info is another design decision, but buildbucket should only send Findit the completion of a build, and Findit goes to buildbucket/logdog to read more info as needed.",
+      "parentUuid": "c3557bc1_3d3b2341",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3f5f4fc_b15e5a56",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceda5b3e_a498a2ae",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3f5f4fc_b15e5a56",
+      "range": {
+        "startLine": 8,
+        "startChar": 18,
+        "endLine": 8,
+        "endChar": 27
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "dffb893d_e7539565",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Done.\n\nAlso update the `output_nodes` to `output_targets`, and add a CrOS example.",
+      "parentUuid": "ad904bd2_8f8b8510",
+      "range": {
+        "startLine": 9,
+        "startChar": 48,
+        "endLine": 9,
+        "endChar": 56
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6f64734a_17717935",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ce52727a_a72f14c8",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f64734a_17717935",
+      "range": {
+        "startLine": 42,
+        "startChar": 11,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73851ecb_d023fdce",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2019-02-06T01:25:56Z",
       "side": 1,
       "message": "This could be several megabytes long; is that okay?",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312b0da9_4663a8a3",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "For Google App Engine, the max is 32MB for a http request out from Findit to external service. So a few MB is fine.\n\nI add some more explanation to clarify that the expected output is for the error log of the build edge ONLY, and extra unrelated info will introduce false positives.",
+      "parentUuid": "73851ecb_d023fdce",
       "range": {
         "startLine": 43,
         "startChar": 11,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "52b76259_93b3348b",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "I made it optional. It is used for monitoring purpose right now, but not for analysis.\n\nIf we can\u0027t surface that //base/base64.cc fails to compile besides chromeos.chrome fails to build, this can be useful.",
+      "parentUuid": "3edad29a_50743b57",
+      "range": {
+        "startLine": 52,
+        "startChar": 11,
+        "endLine": 52,
+        "endChar": 15
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6be45e0_59e0105d",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e7fa0cc3_0965160c",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Explained in the CL description: \"convert the bisect input into a json which then becomes part of the build input properties of a buildbucket build\"",
+      "parentUuid": "d6be45e0_59e0105d",
+      "range": {
+        "startLine": 67,
+        "startChar": 8,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c80b4e7f_1a972fea",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -174,6 +342,30 @@
       "writtenOn": "2019-02-06T01:25:56Z",
       "side": 1,
       "message": "I think that this will always be root or manifest-internal (where the Annealing snapshots are) for CrOS.",
+      "range": {
+        "startLine": 74,
+        "startChar": 72,
+        "endLine": 74,
+        "endChar": 79
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75df4ec6_58297434",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "On Browser side, sometimes a compile/test failure is due to a dependency rolling, for example a skia roll caused the breakage. In that case, we want to pin the revision in chromium/src and all the other dependencies but bisect into \u0027third_party/skia\u0027.\n\nDo you expect bisection into ChromeOS\u0027s dependency?",
+      "parentUuid": "c80b4e7f_1a972fea",
       "range": {
         "startLine": 74,
         "startChar": 72,
@@ -206,6 +398,30 @@
       "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ebb8caf_66e730bf",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "I actually meant \"should not\". For ChromeOS use case, I added a new proto above for the one-build-test-one-revision model.\n\nIf the bisection happens in the build itself -- one-build-test-many-revisions model and the bisection is on the root repository, we should not pin the revision at the root repo.",
+      "parentUuid": "8d3cbe34_088c536a",
+      "range": {
+        "startLine": 80,
+        "startChar": 23,
+        "endLine": 80,
+        "endChar": 26
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +471,54 @@
     },
     {
       "key": {
+        "uuid": "3c784349_15a35853",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "A new proto is added for the one-build-test-one-revision model.\n\nOn Browser side, we most likely will continue with the one-build-test-many-revisions model.",
+      "parentUuid": "9e44cf53_53ab556e",
+      "range": {
+        "startLine": 89,
+        "startChar": 9,
+        "endLine": 89,
+        "endChar": 22
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "655ec4fe_f5513959",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfff374a_e62ad9da",
+      "range": {
+        "startLine": 89,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 26
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e23b2c0_45692ae7",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -278,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "159f0b37_028c5ca7",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e23b2c0_45692ae7",
+      "range": {
+        "startLine": 92,
+        "startChar": 5,
+        "endLine": 92,
+        "endChar": 11
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92e32d1d_9b9858ae",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -289,6 +577,30 @@
       "writtenOn": "2019-02-06T01:25:56Z",
       "side": 1,
       "message": "Will FindIt always invoke our parent-bisect builder and then we will use this field to know which child builder to bisect run?",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 99,
+        "endChar": 27
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffd20d2a_af4a5b74",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "The target mastername/buildername, together with the compile_targets, are passed over to the ChromeOS recipes to scope down what to rerun. For now, target builder/master might be meaningless to ChromeOS recipes, because the compile_targets (e.g. chromeos.chrome) can be used to decide which child builder to rerun the compile. \n\nFor Browser, they are meaningful. We have one virtual builder named \"findit_variable\" with a dedicated pool of beefy VMs (32-core CPUs, etc), and a dedicated recipe that can match arbitrary master/builder for build/test configuration. Findit only triggers builds against the findit_variable builder. A few reasons: 1) Each Browser CI builder have only one dedicated bot; 2) It was preferred to not change the CI builder recipe for bisection purpose; 3) Use a separate VM pool to avoid the side-effect of high bisection load.",
+      "parentUuid": "92e32d1d_9b9858ae",
       "range": {
         "startLine": 99,
         "startChar": 9,
@@ -324,6 +636,30 @@
     },
     {
       "key": {
+        "uuid": "454f7a4f_43143d31",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Yes. change `output_nodes` to `output_targets`, and here `compile_targets` to just `targets`.",
+      "parentUuid": "acdc3396_8765040e",
+      "range": {
+        "startLine": 107,
+        "startChar": 18,
+        "endLine": 107,
+        "endChar": 33
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0745a88f_7f8a2037",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -335,6 +671,30 @@
       "writtenOn": "2019-02-06T01:25:56Z",
       "side": 1,
       "message": "I don\u0027t think CrOS can use this.",
+      "range": {
+        "startLine": 111,
+        "startChar": 18,
+        "endLine": 111,
+        "endChar": 37
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d876c058_ae880f32",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "As discussed offline, the bisection logic for CrOS will be on Findit side, so this is used within Findit.\n\nI\u0027m creating a new proto buffer for the one-bisect-build-one-revision model.",
+      "parentUuid": "0745a88f_7f8a2037",
       "range": {
         "startLine": 111,
         "startChar": 18,
@@ -394,6 +754,30 @@
     },
     {
       "key": {
+        "uuid": "c59a34a4_3a98fbb6",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "In the one-bisect-build-one-revision model, we just need to surface whether the build failed/passed/unknown/etc. The culprit will be determined on Findit side as part of the N-bisect logic.",
+      "parentUuid": "a74ec9c4_03c3c816",
+      "range": {
+        "startLine": 126,
+        "startChar": 9,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da31d218_5a95532d",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -417,6 +801,30 @@
     },
     {
       "key": {
+        "uuid": "a83ced7e_339deaef",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da31d218_5a95532d",
+      "range": {
+        "startLine": 152,
+        "startChar": 43,
+        "endLine": 152,
+        "endChar": 44
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3dc2872_24e89035",
         "filename": "appengine/findit/model/proto/compile_failure.proto",
         "patchSetId": 3
@@ -437,6 +845,30 @@
       "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e14f158_bd96282c",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-13T19:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3dc2872_24e89035",
+      "range": {
+        "startLine": 160,
+        "startChar": 3,
+        "endLine": 160,
+        "endChar": 50
+      },
+      "revId": "f1546c3a633795350d1d3f2f910459d0b772d112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
