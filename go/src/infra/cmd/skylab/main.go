@@ -49,6 +49,7 @@ func getApplication() *cli.Application {
 			cmd.CreateSuite,
 			cmd.Repair,
 			cmd.RerunTasks,
+			cmd.RerunTasksByTags,
 		},
 	}
 }

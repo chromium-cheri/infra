@@ -7,7 +7,6 @@ package cmd
 import (
 	"context"
 	"fmt"
-	"strings"
 	"time"
 
 	"github.com/maruel/subcommands"
@@ -94,37 +93,4 @@ func getSwarmingRequestsForIds(ctx context.Context, IDs []string, s *swarming.Se
 		requests[i] = request
 	}
 	return requests, nil
-}
-
-// createRerunRequest modifies a request to produce rerun a Skylab task.
-func createRerunRequest(original *swarming.SwarmingRpcsTaskRequest, siteEnv site.Environment) (*swarming.SwarmingRpcsNewTaskRequest, error) {
-	newURL := generateAnnotationURL(siteEnv)
-	for _, s := range original.TaskSlices {
-		cmd := s.Properties.Command
-		if cmd[0] != "/opt/infra-tools/skylab_swarming_worker" {
-			return nil, fmt.Errorf("task was not a Skylab task")
-		}
-
-		for j, c := range cmd {
-			if c == "-logdog-annotation-url" {
-				cmd[j+1] = newURL
-			}
-		}
-	}
-
-	addedRerunTag := false
-	for i, t := range original.Tags {
-		if strings.HasPrefix(t, "log_location:") {
-			original.Tags[i] = "log_location:" + newURL
-		}
-		if strings.HasPrefix(t, "skylab-tool:") {
-			original.Tags[i] = "skylab-tool:rerun-tasks"
-			addedRerunTag = true
-		}
-	}
-	if !addedRerunTag {
-		original.Tags = append(original.Tags, "skylab-tool:rerun-tasks")
-	}
-
-	return newTaskRequest(original.Name, original.Tags, original.TaskSlices, original.Priority), nil
 }
