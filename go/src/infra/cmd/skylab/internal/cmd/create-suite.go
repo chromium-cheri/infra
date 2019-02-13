@@ -25,7 +25,7 @@ import (
 
 // CreateSuite subcommand: create a suite task.
 var CreateSuite = &subcommands.Command{
-	UsageLine: "create-suite [FLAGS...] SUITE_NAME",
+	UsageLine: "create-suite -board BOARD -pool POOL -image IMAGE [FLAGS...] SUITE_NAME",
 	ShortDesc: "create a suite task",
 	LongDesc: `Create a suite task, with the given suite name.
 
