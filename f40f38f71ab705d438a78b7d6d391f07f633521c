@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "a5631bb2_6e2d2e51",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-13T02:00:08Z",
+      "side": 1,
+      "message": "I wouldn\u0027t say there is a very consistent standard, or a consistent definition on what constitutes \"many\". e.g. man git, gcloud help have similar number of arguments spelled out in the usage line.\n\nAt the very least. required arguments should be specified.",
+      "parentUuid": "04283c77_d0b91780",
+      "revId": "f40f38f71ab705d438a78b7d6d391f07f633521c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3bf350f7_f81f71fa",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
         "patchSetId": 11
