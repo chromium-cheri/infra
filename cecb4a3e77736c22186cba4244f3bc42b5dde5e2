@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b99219f_42fc7fbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-13T21:42:07Z",
+      "side": 1,
+      "message": "I think I know why you added it, but we shouldn\u0027t rely on users needing to add the skylab-tool:create-test. Instead, the command should filter out any skylab-tool:rerun-tasks tasks so that we don\u0027t retry retries.",
+      "revId": "cecb4a3e77736c22186cba4244f3bc42b5dde5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acc47e41_4ca5c8d6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks-by-tags.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-13T21:42:07Z",
+      "side": 1,
+      "message": "Rerun tasks that have the given tags.",
+      "revId": "cecb4a3e77736c22186cba4244f3bc42b5dde5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06ecf4c1_3479e732",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks-by-tags.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-13T21:42:07Z",
+      "side": 1,
+      "message": "please add a -dry-run mode in which we fetch and print, but don\u0027t actually retry; otherwise, it is hard for users to evaluate if their command is safe to run.\n\nOr, add a y/N prompt for confirmation, after we print list of tasks to be retried.",
+      "revId": "cecb4a3e77736c22186cba4244f3bc42b5dde5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e98735e9_7e061f81",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks-by-tags.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-13T21:42:07Z",
+      "side": 1,
+      "message": "1) We should set a modest limit on this (e.g. 20) with maybe a --no-limit flag for experts, so that we don\u0027t accidentally have people retrying thousands of tasks because they specified a very common tag.\n\n2) We should filter out any tasks with skylab-tool:rerun-tasks tag, so that we don\u0027t retry retries.",
+      "revId": "cecb4a3e77736c22186cba4244f3bc42b5dde5e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
