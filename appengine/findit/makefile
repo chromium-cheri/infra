@@ -45,6 +45,12 @@ help:
 
 
 ##### App Engine ###
+deploy-all-prod: deploy-findit-prod deploy-coverage-prod
+	@echo "Both Findit and Code Coverage were deployed to production."
+
+deploy-all-staging: deploy-findit-staging deploy-coverage-staging
+	@echo "Both Findit and Code Coverage were deployed to production."
+
 deploy-findit-prod: _deploy_findit
 	@echo "New version '$(LOCAL_VERSION)' of Findit was" \
 	      "deployed to $(APPID)."
@@ -149,4 +155,5 @@ endif
 
 .PHONY: _deploy_findit test update \
         help migrate deploy-findit-prod deploy-findit-staging \
-        deploy-coverage-prod deploy-coverage-staging
+        deploy-coverage-prod deploy-coverage-staging \
+        deploy-all-prod deploy-all-staging
