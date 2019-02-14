@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2e0fe4f7_353d4094",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "expanded.",
+      "parentUuid": "7ac7de8e_3d54c9eb",
+      "range": {
+        "startLine": 11,
+        "startChar": 36,
+        "endLine": 11,
+        "endChar": 39
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7b541fa8_2811c3df",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "28dadbf2_259997b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b541fa8_2811c3df",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 37
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35fa99f2_2dccafd7",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-12T17:41:05Z",
       "side": 1,
       "message": "a test in (with patch)\n\nsame for below.",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 33
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1ed969f_4bbb7217",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "Handled NOTRUN and UNKNOWN in a different approach in CL https://chromium-review.googlesource.com/c/infra/infra/+/1474339",
+      "parentUuid": "35fa99f2_2dccafd7",
       "range": {
         "startLine": 14,
         "startChar": 14,
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "cd940ded_abbb4b47",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "NOTRUN is not a test result type for json_test_result_format.",
+      "parentUuid": "e06d859b_2a0e4b63",
+      "range": {
+        "startLine": 198,
+        "startChar": 70,
+        "endLine": 199,
+        "endChar": 22
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095e64cf_23fc4010",
+        "filename": "appengine/findit/libs/test_results/webkit_layout_test_results.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58841680_eee96ef2",
+      "range": {
+        "startLine": 199,
+        "startChar": 23,
+        "endLine": 199,
+        "endChar": 26
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ce86665_a40561df",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -128,6 +248,30 @@
       "writtenOn": "2019-02-12T17:41:05Z",
       "side": 1,
       "message": "Is NOTRUN classified as UNKNOWN by the test-results app? Mind a double check?",
+      "range": {
+        "startLine": 353,
+        "startChar": 27,
+        "endLine": 353,
+        "endChar": 36
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d653d7b4_1a64896b",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "Confirmed with erikchen@ \u0027NOTRUN\u0027 should be used in this case rather than \u0027UNKNOWN\u0027.\n\nFiled bug: crbug.com/932231 for that.\n\nI\u0027ll update the query to filter out both \u0027NOTRUN\u0027 and \u0027UNKNOWN\u0027 status",
+      "parentUuid": "2ce86665_a40561df",
       "range": {
         "startLine": 353,
         "startChar": 27,
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "fceabb30_8a778cf3",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "I\u0027ve seen some tests\u0027 actual looks like [\u0027UNKNOWN\u0027, \u0027PASS\u0027], or [\u0027UNKNOWN\u0027, \u0027FAIL\u0027, \u0027PASS\u0027], etc. \n\nFor me I think UNKNOWN is a nondeterministic state so we should ignore runs with that status, but not sure if we should ignore that test entirely.",
+      "parentUuid": "bc11efc0_03ad0ff4",
+      "range": {
+        "startLine": 371,
+        "startChar": 6,
+        "endLine": 371,
+        "endChar": 42
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87cfe724_3d92a017",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
         "patchSetId": 2
@@ -174,6 +342,30 @@
       "writtenOn": "2019-02-12T17:41:05Z",
       "side": 1,
       "message": "Can you double check this with the CCI team? I don\u0027t know how UNKNOWN and NOTRUN are handled in the recipes.",
+      "range": {
+        "startLine": 373,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 67
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ba59813_05a750c7",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_false_rejection.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "Confirmed with erikchen@, they are both treated as \u0027FAIL\u0027s. But we need to filter them out at our side.",
+      "parentUuid": "87cfe724_3d92a017",
       "range": {
         "startLine": 373,
         "startChar": 4,
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "eac81626_ba0bb93e",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.hidden_flakes.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "Ignore the test entirely.",
+      "parentUuid": "442a883f_cacea1f7",
+      "range": {
+        "startLine": 221,
+        "startChar": 10,
+        "endLine": 221,
+        "endChar": 39
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2dc05ca_2d941acc",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
         "patchSetId": 2
@@ -229,6 +445,30 @@
       "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0c39780_0f950b04",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.retry_with_patch.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-14T22:31:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2dc05ca_2d941acc",
+      "range": {
+        "startLine": 229,
+        "startChar": 8,
+        "endLine": 233,
+        "endChar": 65
+      },
+      "revId": "c440a296af790a1b3d9f7a0336bbd430414dc6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
