@@ -16,6 +16,24 @@
       "revId": "d52a436143eebed059190ed10d6a406cdaaebba3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9af62b7d_29951a40",
+        "filename": "go/src/infra/tricium/api/bigquery/v1/analyzer-results.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-14T17:35:24Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3d578b6e_55cb8eda",
+      "revId": "d52a436143eebed059190ed10d6a406cdaaebba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
