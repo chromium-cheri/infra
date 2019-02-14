@@ -18,8 +18,10 @@ package scheduler
 // and code complexity reasons, this is a compile-time constant.
 const NumPriorities = 3
 
-// Balance is a vector that represents a cost or account balance.
-type Balance [NumPriorities]float64
+// Balance is a vector that represents a cost or account balance, per priority.
+//
+// This is expressed in worker-seconds.
+type Balance [NumPriorities]int32
 
 // Less determines whether Vector a is less than b, based on
 // priority ordered comparison

@@ -25,11 +25,11 @@ const (
 
 	// PromoteThreshold is the account balance at which the scheduler will consider
 	// promoting jobs.
-	PromoteThreshold = 5.0
+	PromoteThreshold int32 = 60
 
 	// DemoteThreshold is the account balance at which the scheduler will consider
 	// demoting jobs.
-	DemoteThreshold = -5.0
+	DemoteThreshold int32 = -60
 )
 
 // BestPriorityFor determines the highest available priority for a quota
@@ -51,20 +51,20 @@ func BestPriorityFor(b Balance) Priority {
 // The new balance calculation is based on the account's recharge rate,
 // maximum balance, and the number of currently running jobs per priority
 // bucket for that account.
-func nextBalance(balance Balance, c *protos.AccountConfig, elapsedSecs float64, runningJobs []int) Balance {
+func nextBalance(balance Balance, c *protos.AccountConfig, elapsedSecs float64, runningJobs []int32) Balance {
 	for priority := 0; priority < NumPriorities; priority++ {
 		val := balance[priority]
-		val -= elapsedSecs * float64(runningJobs[priority])
-		var chargeRate float64
-		if len(c.ChargeRate) > priority {
-			chargeRate = c.ChargeRate[priority]
+		val -= int32(elapsedSecs * float64(runningJobs[priority]))
+		var chargeRatePercentage int32
+		if len(c.ChargeRatePercentage) > priority {
+			chargeRatePercentage = c.ChargeRatePercentage[priority]
 		}
-		maxBalance := chargeRate * c.MaxChargeSeconds
+		maxBalance := chargeRatePercentage * c.MaxChargeSeconds / 100
 		// Check for value overflow prior to recharging or capping, because
 		// if the account value is already above cap we want to leave it there.
 		// It likley got over cap due to preemption reimbursement.
 		if val < maxBalance {
-			val += elapsedSecs * c.ChargeRate[priority]
+			val += int32(elapsedSecs * float64(c.ChargeRatePercentage[priority]) / 100.0)
 			if val > maxBalance {
 				val = maxBalance
 			}
@@ -76,10 +76,10 @@ func nextBalance(balance Balance, c *protos.AccountConfig, elapsedSecs float64, 
 }
 
 // NewAccountConfig creates a new Config instance.
-func NewAccountConfig(fanout int, chargeSeconds float64, chargeRate []float64) *protos.AccountConfig {
+func NewAccountConfig(fanout int, chargeSeconds int32, chargeRatePercentage []int32) *protos.AccountConfig {
 	return &protos.AccountConfig{
-		ChargeRate:       chargeRate,
-		MaxChargeSeconds: chargeSeconds,
-		MaxFanout:        int32(fanout),
+		ChargeRatePercentage: chargeRatePercentage,
+		MaxChargeSeconds:     chargeSeconds,
+		MaxFanout:            int32(fanout),
 	}
 }

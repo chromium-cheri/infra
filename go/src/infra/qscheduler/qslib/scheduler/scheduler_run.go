@@ -250,14 +250,18 @@ func (run *schedulerRun) reprioritizeRunningTasks(priority Priority, mSink Metri
 
 		runningAtP := workersAt(state.workers, priority, accountID)
 
-		chargeRate := accountConfig.ChargeRate[priority] - float64(len(runningAtP))
+		var baseChargeRatePercentage int32
+		if len(accountConfig.ChargeRatePercentage) > int(priority) {
+			baseChargeRatePercentage = accountConfig.ChargeRatePercentage[priority]
+		}
+		chargeRatePercentage := baseChargeRatePercentage - 100*int32(len(runningAtP))
 
 		switch {
-		case demote && chargeRate < 0:
-			doDemote(state, runningAtP, chargeRate, priority, mSink)
-		case promote && chargeRate > 0:
+		case demote && chargeRatePercentage < 0:
+			doDemote(state, runningAtP, chargeRatePercentage, priority, mSink)
+		case promote && chargeRatePercentage > 0:
 			runningBelowP := workersBelow(state.workers, priority, accountID)
-			doPromote(state, runningBelowP, chargeRate, priority, mSink)
+			doPromote(state, runningBelowP, chargeRatePercentage, priority, mSink)
 		}
 	}
 }
@@ -267,10 +271,11 @@ func (run *schedulerRun) reprioritizeRunningTasks(priority Priority, mSink Metri
 
 // doDemote is a helper function used by reprioritizeRunningTasks
 // which demotes some jobs (selected from candidates) from priority to priority + 1.
-func doDemote(state *state, candidates []*worker, chargeRate float64, priority Priority, mSink MetricsSink) {
+func doDemote(state *state, candidates []*worker, chargeRatePercentage int32, priority Priority, mSink MetricsSink) {
 	sortAscendingCost(candidates)
 
-	numberToDemote := minInt(len(candidates), int(math.Ceil(-chargeRate)))
+	deficit := int(math.Ceil(float64(-chargeRatePercentage) / 100.0))
+	numberToDemote := minInt(len(candidates), deficit)
 	for _, toDemote := range candidates[:numberToDemote] {
 		mSink.AddEvent(eventReprioritized(toDemote.runningTask.request, toDemote, state, state.lastUpdateTime,
 			&metrics.TaskEvent_ReprioritizedDetails{
@@ -285,10 +290,11 @@ func doDemote(state *state, candidates []*worker, chargeRate float64, priority P
 // doPromote is a helper function use by reprioritizeRunningTasks
 // which promotes some jobs (selected from candidates) from any level > priority
 // to priority.
-func doPromote(state *state, candidates []*worker, chargeRate float64, priority Priority, mSink MetricsSink) {
+func doPromote(state *state, candidates []*worker, chargeRatePercentage int32, priority Priority, mSink MetricsSink) {
 	sortDescendingCost(candidates)
 
-	numberToPromote := minInt(len(candidates), int(math.Ceil(chargeRate)))
+	surplus := int(math.Ceil(float64(chargeRatePercentage) / 100.0))
+	numberToPromote := minInt(len(candidates), surplus)
 	for _, toPromote := range candidates[:numberToPromote] {
 		mSink.AddEvent(eventReprioritized(toPromote.runningTask.request, toPromote, state, state.lastUpdateTime,
 			&metrics.TaskEvent_ReprioritizedDetails{

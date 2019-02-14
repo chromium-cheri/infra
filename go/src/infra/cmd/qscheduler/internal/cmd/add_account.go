@@ -85,9 +85,9 @@ func (c *addAccountRun) Run(a subcommands.Application, args []string, env subcom
 		AccountId: accountID,
 		PoolId:    poolID,
 		Config: &protos.AccountConfig{
-			ChargeRate:       chargeRateFloats,
-			MaxChargeSeconds: c.chargeTime,
-			MaxFanout:        int32(c.fanout),
+			ChargeRatePercentage: chargeRateFloats,
+			MaxChargeSeconds:     c.chargeTime,
+			MaxFanout:            int32(c.fanout),
 		},
 	}
 

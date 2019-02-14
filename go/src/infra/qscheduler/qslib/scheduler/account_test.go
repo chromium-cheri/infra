@@ -49,11 +49,11 @@ func TestAccountAdvanceWithNoOverflow(t *testing.T) {
 	expect := Balance{0, 2, 4}
 
 	config := &protos.AccountConfig{
-		ChargeRate:       []float64{1, 2, 3},
-		MaxChargeSeconds: 10,
+		ChargeRatePercentage: []int32{100, 200, 300},
+		MaxChargeSeconds:     10,
 	}
 	before := Balance{}
-	actual := nextBalance(before, config, 2, []int{1, 1, 1})
+	actual := nextBalance(before, config, 2, []int32{1, 1, 1})
 
 	if diff := pretty.Compare(actual, expect); diff != "" {
 		t.Errorf("Unexpected diff (-got +want): %s", diff)
@@ -65,19 +65,19 @@ func TestAccountAdvanceWithNoOverflow(t *testing.T) {
 // account balance is capped if it is supposed to be).
 func TestAccountAdvanceWithOverflow(t *testing.T) {
 	t.Parallel()
-	expect := []float64{10, 11, 10}
+	expect := []int32{10, 11, 10}
 	// P0 bucket will start below max and reach max.
 	// P1 bucket will have started above max already, but have spend that causes
 	//    it to be pulled to a lower value still above max.
 	// P2 bucket will have started above max, but have spend that causes it to be
 	//    pulled below max, and then will recharge to reach max again.
 	config := &protos.AccountConfig{
-		ChargeRate:       []float64{1, 1, 1},
-		MaxChargeSeconds: 10,
+		ChargeRatePercentage: []int32{100, 100, 100},
+		MaxChargeSeconds:     10,
 	}
 
-	before := Balance{9.5, 12, 10.5}
-	actual := nextBalance(before, config, 1, []int{0, 1, 1})
+	before := Balance{9, 12, 11}
+	actual := nextBalance(before, config, 1, []int32{0, 1, 1})
 
 	if diff := pretty.Compare(actual, expect); diff != "" {
 		t.Errorf("Unexpected diff (-got +want): %s", diff)

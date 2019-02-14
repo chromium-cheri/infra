@@ -129,7 +129,7 @@ func (e *UpdateOrderError) Error() string {
 // (or zero balance if nil).
 //
 // If an account with that id already exists, then it is overwritten.
-func (s *Scheduler) AddAccount(ctx context.Context, id AccountID, config *protos.AccountConfig, initialBalance []float64) {
+func (s *Scheduler) AddAccount(ctx context.Context, id AccountID, config *protos.AccountConfig, initialBalance []int32) {
 	s.config.AccountConfigs[string(id)] = config
 	bal := Balance{}
 	copy(bal[:], initialBalance)
@@ -173,14 +173,14 @@ func (s *Scheduler) UpdateTime(ctx context.Context, t time.Time) error {
 	//
 	// Since we are iterating over all running tasks, also use this
 	// opportunity to update the accumulate cost of running tasks.
-	jobsPerAcct := make(map[AccountID][]int)
+	jobsPerAcct := make(map[AccountID][]int32)
 
 	for _, w := range state.workers {
 		if !w.isIdle() {
 			id := w.runningTask.request.AccountID
 			c := jobsPerAcct[id]
 			if c == nil {
-				c = make([]int, NumPriorities)
+				c = make([]int32, NumPriorities)
 				jobsPerAcct[id] = c
 			}
 			rt := w.runningTask
@@ -188,7 +188,7 @@ func (s *Scheduler) UpdateTime(ctx context.Context, t time.Time) error {
 			// Count running tasks unless they are in the FreeBucket (p = NumPriorities).
 			if p < NumPriorities {
 				c[w.runningTask.priority]++
-				rt.cost[p] += elapsedSecs
+				rt.cost[p] += int32(elapsedSecs)
 			}
 		}
 	}
@@ -207,7 +207,7 @@ func (s *Scheduler) UpdateTime(ctx context.Context, t time.Time) error {
 		accountID := AccountID(id)
 		runningJobs := jobsPerAcct[accountID]
 		if runningJobs == nil {
-			runningJobs = make([]int, NumPriorities)
+			runningJobs = make([]int32, NumPriorities)
 		}
 		state.balances[accountID] = nextBalance(state.balances[accountID], acct, elapsedSecs, runningJobs)
 	}
