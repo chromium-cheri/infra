@@ -6,9 +6,11 @@ package tracker
 
 import (
 	"encoding/json"
+	"fmt"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes"
 	"github.com/google/uuid"
 	ds "go.chromium.org/gae/service/datastore"
 	tq "go.chromium.org/gae/service/taskqueue"
@@ -20,9 +22,13 @@ import (
 	"golang.org/x/net/context"
 
 	admin "infra/tricium/api/admin/v1"
+	bq "infra/tricium/api/bigquery"
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/track"
+
+	"strconv"
+	"strings"
 )
 
 // WorkerDone tracks the completion of a worker.
@@ -52,6 +58,142 @@ func validateWorkerDoneRequest(req *admin.WorkerDoneRequest) error {
 	if req.IsolatedOutputHash != "" && req.BuildbucketOutput != "" {
 		return errors.New("too many results (both isolate and buildbucket exist)")
 	}
+	return nil
+}
+
+// Given a Gerrit revision string return the revision number.
+// e.g. "refs/changes/34/1234/8" -> 8.
+func getGitRefRevision(rev string) (int, error) {
+	items := strings.Split(rev, "/")
+	if len(items) < 3 {
+		// Don't couple too closely to the Gerrit revision format but
+		// expect at least a "refs/changes/..." formatted revision.
+		return 0, errors.New("Invalid Gerrit revision")
+	}
+	return strconv.Atoi(items[len(items)-1])
+}
+
+// Given a bitfield whose bit positions correspond to tricium.Platform_Name
+// values return an array of tricium.Platform_Name values.
+func getPlatforms(platforms int64) ([]tricium.Platform_Name, error) {
+	if platforms == int64(tricium.Platform_ANY) {
+		return []tricium.Platform_Name{tricium.Platform_ANY}, nil
+	}
+	out := []tricium.Platform_Name{}
+
+	if platforms&(1<<uint64(tricium.Platform_LINUX-1)) != 0 {
+		out = append(out, tricium.Platform_LINUX)
+		platforms = platforms &^ (1 << uint64(tricium.Platform_LINUX-1))
+	}
+	if platforms&(1<<uint64(tricium.Platform_UBUNTU-1)) != 0 {
+		out = append(out, tricium.Platform_UBUNTU)
+		platforms = platforms &^ (1 << uint64(tricium.Platform_UBUNTU-1))
+	}
+	if platforms&(1<<uint64(tricium.Platform_ANDROID)-1) != 0 {
+		out = append(out, tricium.Platform_ANDROID)
+		platforms = platforms &^ (1 << uint64(tricium.Platform_ANDROID-1))
+	}
+	if platforms&(1<<uint64(tricium.Platform_MAC-1)) != 0 {
+		out = append(out, tricium.Platform_MAC)
+		platforms = platforms &^ (1 << uint64(tricium.Platform_MAC-1))
+	}
+	if platforms&(1<<uint64(tricium.Platform_OSX)-1) != 0 {
+		out = append(out, tricium.Platform_OSX)
+		platforms = platforms &^ (1 << uint64(tricium.Platform_OSX-1))
+	}
+	if platforms&(1<<uint64(tricium.Platform_IOS-1)) != 0 {
+		out = append(out, tricium.Platform_IOS)
+		platforms = platforms &^ (1 << uint64(tricium.Platform_IOS-1))
+	}
+	if platforms&(1<<uint64(tricium.Platform_WINDOWS-1)) != 0 {
+		out = append(out, tricium.Platform_WINDOWS)
+		platforms = platforms &^ (1 << uint64(tricium.Platform_WINDOWS-1))
+	}
+	if platforms&(1<<uint64(tricium.Platform_CHROMEOS-1)) != 0 {
+		out = append(out, tricium.Platform_CHROMEOS)
+		platforms = platforms &^ (1 << uint64(tricium.Platform_CHROMEOS-1))
+	}
+	if platforms&(1<<uint64(tricium.Platform_FUCHSIA-1)) != 0 {
+		out = append(out, tricium.Platform_FUCHSIA)
+		platforms = platforms &^ (1 << uint64(tricium.Platform_FUCHSIA-1))
+	}
+
+	if platforms != 0 {
+		return nil, fmt.Errorf("Unknown platform: %#x", platforms)
+	}
+
+	return out, nil
+}
+
+// Create and populate an AnalysisRun given the datastore entities.
+func createAnalysisResults(wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment) (*bq.AnalysisRun, error) {
+	revisionNumber, err := getGitRefRevision(areq.GitRef)
+	if err != nil {
+		return nil, err
+	}
+	requestedTime, err := ptypes.TimestampProto(areq.Received)
+	if err != nil {
+		return nil, err
+	}
+
+	rev := tricium.GerritRevision{
+		Host:    areq.GerritHost,
+		Project: areq.Project,
+		Change:  areq.GerritChange,
+		GitUrl:  areq.GitURL,
+		GitRef:  areq.GitRef,
+	}
+
+	files := []*tricium.Data_File{}
+	for _, f := range areq.Files {
+		files = append(files, &f)
+	}
+
+	gcomments := []*bq.AnalysisRun_GerritComment{}
+	for _, comment := range comments {
+		ctime, err := ptypes.TimestampProto(comment.CreationTime)
+		if err != nil {
+			return nil, err
+		}
+		tcomment := tricium.Data_Comment{}
+		if err := jsonpb.UnmarshalString(string(comment.Comment), &tcomment); err != nil {
+			return nil, err
+		}
+		p, err := getPlatforms(comment.Platforms)
+		if err != nil {
+			return nil, err
+		}
+		cinfo := bq.AnalysisRun_GerritComment{
+			Comment:     &tcomment,
+			CreatedTime: ctime,
+			Analyzer:    comment.Analyzer,
+			Platforms:   p,
+		}
+		gcomments = append(gcomments, &cinfo)
+	}
+
+	analysisRun := bq.AnalysisRun{
+		GerritRevision: &rev,
+		RevisionNumber: int32(revisionNumber),
+		Files:          files,
+		RequestedTime:  requestedTime,
+		ResultState:    ares.State,
+		ResultPlatform: wres.Platform,
+		Comments:       gcomments,
+	}
+
+	return &analysisRun, nil
+}
+
+// Mirror analyzer results to BigQuery for metrics and ad hoc analysis.
+func mirrorToBigQuery(c context.Context, wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment) error {
+	_, err := createAnalysisResults(wres, areq, ares, comments)
+	if err != nil {
+		return err
+	}
+
+	// TODO(cmumford): Use bqlog to write run to BigQuery.
+
 	return nil
 }
 
@@ -325,6 +467,13 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 			}
 		}
 	}
+
+	result := &track.AnalyzeRequestResult{ID: 1, Parent: requestKey}
+	if err := ds.Get(c, result); err != nil {
+		return errors.Annotate(err, "failed to get AnalyzeRequestResult entity").Err()
+	}
+	err = mirrorToBigQuery(c, workerRes, request, result, comments)
+
 	return nil
 }
 

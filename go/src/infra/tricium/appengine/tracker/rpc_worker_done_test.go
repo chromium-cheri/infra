@@ -331,3 +331,61 @@ func TestValidateWorkerDoneRequestRequest(t *testing.T) {
 		}), ShouldNotBeNil)
 	})
 }
+
+func TestGetGitRefRevision(t *testing.T) {
+	Convey("Valid GitRef", t, func() {
+		num, err := getGitRefRevision("refs/changes/34/1234/8")
+		So(err, ShouldBeNil)
+		So(num, ShouldEqual, 8)
+	})
+
+	Convey("Invalid revision number", t, func() {
+		num, err := getGitRefRevision("refs/changes/34/1234/X")
+		So(err, ShouldNotBeNil)
+		So(num, ShouldEqual, 0)
+	})
+
+	Convey("Invalid GitRef format", t, func() {
+		num, err := getGitRefRevision("refs/changes")
+		So(err, ShouldNotBeNil)
+		So(num, ShouldEqual, 0)
+	})
+
+	Convey("Empty GitRef", t, func() {
+		num, err := getGitRefRevision("")
+		So(err, ShouldNotBeNil)
+		So(num, ShouldEqual, 0)
+	})
+}
+
+func TestGetPlatforms(t *testing.T) {
+	Convey("Platform: ANY", t, func() {
+		values, err := getPlatforms(int64(tricium.Platform_ANY))
+		So(err, ShouldBeNil)
+		So(values, ShouldResemble, []tricium.Platform_Name{tricium.Platform_ANY})
+	})
+	Convey("Platform: UBUNTU", t, func() {
+		values, err := getPlatforms(int64(1 << uint64(tricium.Platform_UBUNTU-1)))
+		So(err, ShouldBeNil)
+		So(values, ShouldResemble, []tricium.Platform_Name{tricium.Platform_UBUNTU})
+	})
+	Convey("Platform: ANDROID|OSX|WINDOWS", t, func() {
+		values, err := getPlatforms(1<<uint64(tricium.Platform_ANDROID-1) +
+			1<<uint64(tricium.Platform_OSX-1) +
+			1<<uint64(tricium.Platform_WINDOWS-1))
+		So(err, ShouldBeNil)
+		So(values, ShouldResemble, []tricium.Platform_Name{tricium.Platform_ANDROID,
+			tricium.Platform_OSX,
+			tricium.Platform_WINDOWS})
+	})
+	Convey("Platform: Invalid", t, func() {
+		// Position 60 is currently unused in tricium.Platform_Name.
+		values, err := getPlatforms(1 << uint64(60-1))
+		So(err, ShouldNotBeNil)
+		So(values, ShouldBeNil)
+	})
+}
+
+func TestCreateAnalysisResults(t *testing.T) {
+	// TODO(cmumford): Implement this function.
+}
