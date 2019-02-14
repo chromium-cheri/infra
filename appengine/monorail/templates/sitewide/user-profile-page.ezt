@@ -56,7 +56,10 @@
   <p>
   <b>Linked parent account:</b>
     [include "../framework/user-link.ezt" linked_parent]
-    [# TODO(jrobbins): Allow unlinking.]
+    [if-any offer_unlink perms._EditOtherUsers]
+      <input type="button" class="unlink_account secondary"
+             data-parent="[linked_parent.email]" value="Unlink">
+    [end]
   </p>
 [end]
 
@@ -64,7 +67,11 @@
   <p>
   <b>Linked child accounts:</b>
   [for linked_children]
-    [include "../framework/user-link.ezt" linked_children][if-index linked_children last][else], [end]
+    [include "../framework/user-link.ezt" linked_children]
+    [if-any offer_unlink perms._EditOtherUsers]
+      <input type="button" class="unlink_account secondary"
+             data-child="[linked_children.email]" value="Unlink">
+    [end]
   [end]
   </p>
 [end]
