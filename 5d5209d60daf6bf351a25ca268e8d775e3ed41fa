@@ -22,6 +22,30 @@
       "revId": "5d5209d60daf6bf351a25ca268e8d775e3ed41fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e85dcd_e223ed73",
+        "filename": "appengine/findit/makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-14T17:04:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d607d82_a62aef9b",
+      "range": {
+        "startLine": 62,
+        "startChar": 55,
+        "endLine": 62,
+        "endChar": 65
+      },
+      "revId": "5d5209d60daf6bf351a25ca268e8d775e3ed41fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
