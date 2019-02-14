@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe118756_bf3d4173",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/types.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-14T21:39:26Z",
+      "side": 1,
+      "message": "Does it make sense to make this an anonymous field?",
+      "revId": "f8c166de8afcfa05d47e7fa2ec3d2d3ebbedb919",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
