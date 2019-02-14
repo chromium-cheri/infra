@@ -69,6 +69,24 @@
       "revId": "9c828c5ab9b3d175f90c4019b926c13243a24e6a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "251d24f7_159ae957",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-14T21:31:43Z",
+      "side": 1,
+      "message": "Since you cited man git, I think that\u0027s a good template to follow\n\nNAME\n       git - the stupid content tracker\n\nSYNOPSIS\n       git [--version] [--help] [-C \u003cpath\u003e] [-c \u003cname\u003e\u003d\u003cvalue\u003e]\n           [--exec-path[\u003d\u003cpath\u003e]] [--html-path] [--man-path] [--info-path]\n           [-p|--paginate|-P|--no-pager] [--no-replace-objects] [--bare]\n           [--git-dir\u003d\u003cpath\u003e] [--work-tree\u003d\u003cpath\u003e] [--namespace\u003d\u003cname\u003e]\n           [--super-prefix\u003d\u003cpath\u003e]\n           \u003ccommand\u003e [\u003cargs\u003e]\n\n$ git\nusage: git [--version] [--help] [-C \u003cpath\u003e] [-c \u003cname\u003e\u003d\u003cvalue\u003e]\n           [--exec-path[\u003d\u003cpath\u003e]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--bare]\n           [--git-dir\u003d\u003cpath\u003e] [--work-tree\u003d\u003cpath\u003e] [--namespace\u003d\u003cname\u003e]\n           \u003ccommand\u003e [\u003cargs\u003e]\n\n\u003e  I don\u0027t think it is necessary to try to guess or optimize for particular width display. \n\nI think it\u0027s good to optimize for human brains, which performs best at 72-80 chars roughly\n\nhttps://baymard.com/blog/line-length-readability\nhttps://en.wikipedia.org/wiki/Line_length",
+      "parentUuid": "be289691_bf3d181e",
+      "revId": "9c828c5ab9b3d175f90c4019b926c13243a24e6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
