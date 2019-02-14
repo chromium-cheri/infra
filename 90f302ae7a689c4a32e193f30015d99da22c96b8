@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "95f389cd_ddf6df58",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-14T19:31:20Z",
+      "side": 1,
+      "message": "I highly recommend to setup goimports upon save in your text editor, so you never have to manage these (a bit ala eclipse).",
+      "parentUuid": "fba1a89a_0ee9dc74",
+      "revId": "90f302ae7a689c4a32e193f30015d99da22c96b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42bec010_bc2238b1",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 11
@@ -42,6 +60,40 @@
     },
     {
       "key": {
+        "uuid": "79208523_a1a2ba88",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-14T19:31:20Z",
+      "side": 1,
+      "message": "Micro optimization:\n\n  files :\u003d make([]*tricium.Data_File, 0, len(areq.Files))",
+      "revId": "90f302ae7a689c4a32e193f30015d99da22c96b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b7447d_74c87561",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-14T19:31:20Z",
+      "side": 1,
+      "message": "Remove, the TODO is enough of a signal.",
+      "revId": "90f302ae7a689c4a32e193f30015d99da22c96b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "39100d36_ddc21777",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 11
@@ -53,6 +105,30 @@
       "writtenOn": "2019-02-14T19:06:30Z",
       "side": 1,
       "message": "Arguably you could also describe it as just \"sending\" rather than mirroring, since mirroring might imply that the data structure in datastore and BQ are exactly the same",
+      "range": {
+        "startLine": 114,
+        "startChar": 3,
+        "endLine": 114,
+        "endChar": 9
+      },
+      "revId": "90f302ae7a689c4a32e193f30015d99da22c96b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4c869d_4300dae3",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-14T19:31:20Z",
+      "side": 1,
+      "message": "or \"stream\", but \"send\" is fine",
+      "parentUuid": "39100d36_ddc21777",
       "range": {
         "startLine": 114,
         "startChar": 3,
