@@ -331,3 +331,33 @@ func TestValidateWorkerDoneRequestRequest(t *testing.T) {
 		}), ShouldNotBeNil)
 	})
 }
+
+func TestGetGitRefRevision(t *testing.T) {
+	Convey("Valid GitRef", t, func() {
+		num, err := getGitRefRevision("refs/changes/34/1234/8")
+		So(err, ShouldBeNil)
+		So(num, ShouldEqual, 8)
+	})
+
+	Convey("Invalid revision number", t, func() {
+		num, err := getGitRefRevision("refs/changes/34/1234/X")
+		So(err, ShouldNotBeNil)
+		So(num, ShouldEqual, 0)
+	})
+
+	Convey("Invalid GitRef format", t, func() {
+		num, err := getGitRefRevision("refs/changes")
+		So(err, ShouldNotBeNil)
+		So(num, ShouldEqual, 0)
+	})
+
+	Convey("Empty GitRef", t, func() {
+		num, err := getGitRefRevision("")
+		So(err, ShouldNotBeNil)
+		So(num, ShouldEqual, 0)
+	})
+}
+
+func TestCreateAnalysisResults(t *testing.T) {
+	// TODO(cmumford): Implement this function.
+}

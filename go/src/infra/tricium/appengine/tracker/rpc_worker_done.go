@@ -9,6 +9,7 @@ import (
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes"
 	"github.com/google/uuid"
 	ds "go.chromium.org/gae/service/datastore"
 	tq "go.chromium.org/gae/service/taskqueue"
@@ -20,9 +21,13 @@ import (
 	"golang.org/x/net/context"
 
 	admin "infra/tricium/api/admin/v1"
+	bq "infra/tricium/api/bigquery"
 	"infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/track"
+
+	"strconv"
+	"strings"
 )
 
 // WorkerDone tracks the completion of a worker.
@@ -52,6 +57,69 @@ func validateWorkerDoneRequest(req *admin.WorkerDoneRequest) error {
 	if req.IsolatedOutputHash != "" && req.BuildbucketOutput != "" {
 		return errors.New("too many results (both isolate and buildbucket exist)")
 	}
+	return nil
+}
+
+// Given a Gerrit revision string return the revision number.
+// e.g. "refs/changes/34/1234/8" -> 8.
+func getGitRefRevision(rev string) (int, error) {
+	items := strings.Split(rev, "/")
+	if len(items) < 3 {
+		// Don't couple too closely to the Gerrit revision format but
+		// expect at least a "refs/changes/..." formatted revision.
+		return 0, errors.New("Invalid Gerrit revision")
+	}
+	return strconv.Atoi(items[len(items)-1])
+}
+
+// Create and populate an AnalysisRun given the datastore entities.
+func createAnalysisResults(wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment) (*bq.AnalysisRun, error) {
+	revisionNumber, err := getGitRefRevision(areq.GitRef)
+	if err != nil {
+		return nil, err
+	}
+	requestedTime, err := ptypes.TimestampProto(areq.Received)
+	if err != nil {
+		return nil, err
+	}
+
+	rev := tricium.GerritRevision{
+		Host:    areq.GerritHost,
+		Project: areq.Project,
+		Change:  areq.GerritChange,
+		GitUrl:  areq.GitURL,
+		GitRef:  areq.GitRef,
+	}
+
+	files := []*tricium.Data_File{}
+	for _, f := range areq.Files {
+		files = append(files, &f)
+	}
+
+	// TODO(cmumford): Set Comments. proto uses []*tricium.Data_Comment
+	// but |comments| is []*track.Comment.
+	analysisRun := bq.AnalysisRun{
+		GerritRevision: &rev,
+		RevisionNumber: int32(revisionNumber),
+		Files:          files,
+		RequestedTime:  requestedTime,
+		ResultState:    ares.State,
+		ResultPlatform: wres.Platform,
+		//Comments:         comments,
+	}
+
+	return &analysisRun, nil
+}
+
+// Mirror analyzer results to BigQuery for metrics and ad hoc analysis.
+func mirrorToBigQuery(c context.Context, wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment) error {
+	_, err := createAnalysisResults(wres, areq, ares, comments)
+	if err != nil {
+		return err
+	}
+
+	// TODO(cmumford): Use bqlog to write run to BigQuery.
+
 	return nil
 }
 
@@ -325,6 +393,13 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 			}
 		}
 	}
+
+	result := &track.AnalyzeRequestResult{ID: 1, Parent: requestKey}
+	if err := ds.Get(c, result); err != nil {
+		return errors.Annotate(err, "failed to get AnalyzeRequestResult entity").Err()
+	}
+	err = mirrorToBigQuery(c, workerRes, request, result, comments)
+
 	return nil
 }
 
