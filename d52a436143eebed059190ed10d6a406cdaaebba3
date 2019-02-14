@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d578b6e_55cb8eda",
+        "filename": "go/src/infra/tricium/api/bigquery/v1/analyzer-results.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-14T16:10:59Z",
+      "side": 1,
+      "message": "Eventually we may want to fine tune the message GerritRevision but to get started, I think it\u0027s fine to ignore this problem.",
+      "revId": "d52a436143eebed059190ed10d6a406cdaaebba3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
