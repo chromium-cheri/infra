@@ -635,6 +635,16 @@ class UserService(object):
         cnxn, parent_id=parent_id, child_id=child_id)
     self.user_2lc.InvalidateKeys(cnxn, [parent_id, child_id])
 
+  def UnlinkAccounts(self, cnxn, parent_id, child_id):
+    """Delete a linked-account relationship."""
+    if not parent_id:
+      raise exceptions.InputException('Parent account is missing')
+    if not child_id:
+      raise exceptions.InputException('Child account is missing')
+    self.linkedaccount_tbl.Delete(
+        cnxn, parent_id=parent_id, child_id=child_id)
+    self.user_2lc.InvalidateKeys(cnxn, [parent_id, child_id])
+
   ### User settings
   # Settings are details about a user account that are usually needed
   # every time that user is displayed to another user.
@@ -751,7 +761,8 @@ class UserService(object):
   def SetUserPrefs(self, cnxn, user_id, pref_values):
     """Store the given list of UserPrefValues."""
     userprefs_rows = [(user_id, upv.name, upv.value) for upv in pref_values]
-    self.userprefs_tbl.InsertRows(cnxn, userprefs_rows, replace=True)
+    self.userprefs_tbl.InsertRows(
+        cnxn, USERPREFS_COLS, userprefs_rows, replace=True)
     self.userprefs_2lc.InvalidateKeys(cnxn, [user_id])
 
 
