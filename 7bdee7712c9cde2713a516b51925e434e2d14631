@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95cb16cc_b690985c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-14T22:55:39Z",
+      "side": 1,
+      "message": "maybe explain what the two statuses mean and when it happens",
+      "revId": "7bdee7712c9cde2713a516b51925e434e2d14631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a19d62_1f74b134",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-14T22:55:39Z",
+      "side": 1,
+      "message": "it is changed to blink_tests now?",
+      "range": {
+        "startLine": 11,
+        "startChar": 36,
+        "endLine": 11,
+        "endChar": 54
+      },
+      "revId": "7bdee7712c9cde2713a516b51925e434e2d14631",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
