@@ -22,6 +22,30 @@
       "revId": "0f779d10581b4eb387c3b92f91c8aba340f6fb44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2bbb830_b8f104cb",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T20:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a1b1b8cb_6c8d5145",
+      "range": {
+        "startLine": 56,
+        "startChar": 38,
+        "endLine": 56,
+        "endChar": 39
+      },
+      "revId": "0f779d10581b4eb387c3b92f91c8aba340f6fb44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
