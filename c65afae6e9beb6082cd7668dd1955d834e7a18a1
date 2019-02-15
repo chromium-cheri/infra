@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02232758_4372af1e",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-15T21:02:10Z",
+      "side": 1,
+      "message": "Rather than doing a full page reload here, would it make more sense to load the issue data then have the page re-render based on that?",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 28
+      },
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
