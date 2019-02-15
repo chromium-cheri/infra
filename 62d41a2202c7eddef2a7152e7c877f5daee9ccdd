@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "609f0bd2_5e170210",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-15T23:54:21Z",
+      "side": 1,
+      "message": "OK, I\u0027m not convinced yet, but let\u0027s go ahead with this and see how it looks after other options are also available.  Before this is ready to go live for all issues, we need to make sure that it is discoverable by our users (who are used to it being at the bottom).",
+      "parentUuid": "da1395a8_ad9d9052",
+      "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89978271_f3f50aa0",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 2
