@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1a018344_70d3ce66",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-15T21:16:54Z",
+      "side": 1,
+      "message": "I\u0027d rather keep the commands to delete, move, or copy issues in the issue update form.  If we move this one here, it will be far away from where users normally look when they are making changes to an issue.  \n\nAlso, the menu has zero items when the user lacks permission to delete.  It would be better to not show the menu icon when there are zero items.",
+      "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89978271_f3f50aa0",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 2
