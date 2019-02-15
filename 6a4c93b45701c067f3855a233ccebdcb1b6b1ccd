@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "14db8993_c108cb22",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-15T22:16:20Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "03da53a4_2a845a95",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "6a4c93b45701c067f3855a233ccebdcb1b6b1ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "016244bf_abf18a11",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "6a4c93b45701c067f3855a233ccebdcb1b6b1ccd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15a80eac_ae7b5347",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-15T22:16:20Z",
+      "side": 1,
+      "message": "Ack, thanks for explaining.",
+      "parentUuid": "025d09d2_226e37e2",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "6a4c93b45701c067f3855a233ccebdcb1b6b1ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
