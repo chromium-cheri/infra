@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "da1395a8_ad9d9052",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T23:16:56Z",
+      "side": 1,
+      "message": "Yes, I agree with Tiffany, I\u0027d prefer to put the option to delete an issue (and later to move it, copy it, or flag it as spam) on the kebab menu.\nIf you\u0027d still like me to move it near the issue update form, I can update another patch.\n\nAlso, I fixed it so that the menu is not shown when there are no items.",
+      "parentUuid": "9c5adfed_bcaef69c",
+      "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89978271_f3f50aa0",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 2
@@ -60,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "2fbd6b3b_a80b1c5b",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T23:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89978271_f3f50aa0",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 157,
+        "endChar": 51
+      },
+      "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "073b5d26_50ab885e",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 2
@@ -74,6 +116,24 @@
       "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4971b281_834263a6",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T23:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "073b5d26_50ab885e",
+      "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -97,6 +157,30 @@
       "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df0a1c4c_a57312f1",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T23:16:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97276188_9430fa47",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 5
+      },
+      "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
