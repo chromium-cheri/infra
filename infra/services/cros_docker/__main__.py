@@ -41,6 +41,7 @@ def main():
   container_descriptors = [
       containers.CrosContainerDescriptor(
           d, host.SSH_IDENTITY_FILE_PATH) for d in devices]
+  main_helpers.update_docker()
   main_helpers.launch_containers(docker_client, container_descriptors, args)
 
   return 0

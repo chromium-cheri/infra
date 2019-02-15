@@ -36,6 +36,7 @@ def main():
   for i in xrange(args.num_containers):
     container_descriptors.append(containers.ContainerDescriptor('%03d' % i))
 
+  main_helpers.update_docker()
   main_helpers.launch_containers(docker_client, container_descriptors, args)
 
   return 0
