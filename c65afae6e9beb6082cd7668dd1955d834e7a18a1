@@ -36,6 +36,42 @@
     },
     {
       "key": {
+        "uuid": "5d0369c6_1bbd059e",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T21:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e37941b_f259aff3",
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ff0fc035_7415876c",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T21:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9712b24e_4d41db17",
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "561a09ce_284109c0",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
         "patchSetId": 1
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "ffcb6202_2230a158",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T21:34:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "561a09ce_284109c0",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 12
+      },
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca97230c_547fdf84",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bab2391_a89c7bc2",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T21:34:44Z",
+      "side": 1,
+      "message": "container-outside has display flex, and no horizontal padding, so I wrapped it in a new container-deleted.",
+      "parentUuid": "ca97230c_547fdf84",
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -96,6 +174,30 @@
       "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a810b3_a50ef917",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T21:34:44Z",
+      "side": 1,
+      "message": "Good idea!\nDone.",
+      "parentUuid": "02232758_4372af1e",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 28
+      },
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
