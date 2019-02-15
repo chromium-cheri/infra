@@ -1,6 +1,7 @@
 <link rel="import" href="/bower_components/iron-form/iron-form.html">
 <link rel="import" href="/bower_components/polymer/polymer.html">
 <link rel="import" href="/bower_components/paper-button/paper-button.html">
+<link rel="import" href="/bower_components/paper-input/paper-input.html">
 <link rel="import" href="/bower_components/paper-tooltip/paper-tooltip.html">
 <link rel="import" href="/ui/elements/flake_detection/flake-filter.html">
 <link rel="import" href="/ui/elements/flake_detection/rank-flake-item.html">
@@ -90,6 +91,11 @@
         border-bottom:1px solid #9AA0A6;
         cursor: pointer;
       }
+
+      paper-input {
+        width: 800px;
+        padding-left: 25px;
+      }
     </style>
     <div id="form-div">
         <form id="flake-form" is="iron-form" method="get" action="/ranked-flakes">
@@ -100,17 +106,20 @@
           <input type="text" name="bug_id" id="bug_id" class="hidden" value="{{bug_id}}" disabled$="{{_isValueEmpty(bug_id)}}">
           <input type="text" name="monorail_project" id="monorail_project" class="hidden" value="{{monorail_project}}" disabled$="{{_isValueEmpty(monorail_project)}}">
           <input type="text" name="flake_filter" id="flake_filter" class="hidden" value="{{ flake_filter }}" disabled$="{{_isValueEmpty(flake_filter)}}">
+          <!--show test filter field if no tag filters.-->
+          <paper-input id="test-filter" placeholder="Search by full test name" class$="{{_getTestFilterClass()}}" value$="{{_getTestFilter()}}"></paper-input>
           <div id="filter-group">
-            <template is="dom-repeat" items="{{_getFilterList(flake_filter)}}" as="filter">
+            <template is="dom-repeat" items="{{_getFilterList()}}" as="filter">
               <flake-filter
                 id="flake-filter-{{index}}"
                 index={{index}}
-                filter={{filter}}></flake-filter>
+                filter={{filter}}
+                filter_names={{filter_names}}></flake-filter>
             </template>
           </div>
           <div id="form-buttons">
-            <paper-button on-tap="_toggleFilter">{{_getButtonText()}}</paper-button>
-            <paper-button id="submit-button" class$="{{_getSubmitButtonClass()}}" on-tap="_submitForm">apply filters</paper-button>
+            <paper-button id="toggle-button" on-tap="_toggleFilter">{{_getButtonText()}}</paper-button>
+            <paper-button id="submit-button" on-tap="_submitForm">apply filters</paper-button>
           </div>
           <div id="filter-message">
             * Press '?' for search options
@@ -191,17 +200,44 @@
             type: String,
             value: ""
           },
+          filter_names: {
+            type: Array
+          }
+        },
+
+        ready: function() {
+          if (this._haveFilterInputElements()) {
+            let filters = this._getFilterInputElements();
+            for (let filter of filters) {
+              filter.addEventListener(
+                  'remove-filter', this._updateToggleButtonUponFilterRemoved.bind(this));
+            }
+          }
         },
 
         _hasFilter: function () {
           return this.flake_filter != "";
         },
 
-        _getFilterList: function (flake_filter) {
-          if (this._hasFilter()) {
-            return flake_filter.split("@");
+        _getFilterList: function () {
+          if (this._hasFilter() && this.flake_filter.indexOf("::") > 0 ) {
+            return this.flake_filter.split("@");
           }
           return [];
+        },
+
+        _hasTagFilters: function () {
+          if (this._getFilterList().length != 0) {
+            return true;
+          }
+          return false;
+        },
+
+        _getTestFilter: function () {
+          if (this._hasFilter() && this.flake_filter.indexOf("::") <= 0 ) {
+            return this.flake_filter;
+          }
+          return '';
         },
 
         _isValueEmpty: function (value) {
@@ -230,11 +266,13 @@
         _getButtonText: function () {
           if (this._hasFilter() || this._haveFilterInputElements()) {
             return 'clear filters';}
-          return 'filter flakes';
+          return 'Filter by tag';
         },
 
-        _getSubmitButtonClass: function () {
-          if (! this._hasFilter()) return "hidden";
+        _getTestFilterClass: function () {
+          if (this._hasTagFilters()) {
+            return "hidden";
+          }
           return "";
         },
 
@@ -243,6 +281,9 @@
           let newFilter = document.createElement('flake-filter');
           newFilter.id = 'flake-filter-' + index;
           newFilter.index = index;
+          newFilter.filter_names = this.filter_names;
+          newFilter.addEventListener(
+              'remove-filter', this._updateToggleButtonUponFilterRemoved.bind(this));
           filter_group.appendChild(newFilter);
         },
 
@@ -256,18 +297,26 @@
 
         // Event handlers.
         _toggleFilter: function (e) {
-          let toggleButton = Polymer.dom(e).localTarget;
+          let toggleButton = this.shadowRoot.querySelector('#toggle-button');
           let form = toggleButton.parentElement.parentElement;
           let submitButton = this.shadowRoot.querySelector('#submit-button');
-          if (this._haveFilterInputElements()) {
-            submitButton.classList.add('hidden');
+          if (this._hasFilter() || this._haveFilterInputElements()) {
             this._removeFilterInputElements(e);
             this.flake_filter = "";
             form.submit();
           } else {
-            submitButton.classList.remove('hidden');
             this._addFilterInputElement(e, 0);
+            let test_filter = form.querySelector('#test-filter');
+            test_filter.classList.add('hidden');
             toggleButton.textContent = 'clear filters';
+          }
+        },
+
+        _updateToggleButtonUponFilterRemoved: function (e) {
+          let toggleButton = this.shadowRoot.querySelector('#toggle-button');
+          if (! this._haveFilterInputElements()) {
+            // All filters are removed, reset buttons.
+            toggleButton.textContent = 'Filter by tag';
           }
         },
 
@@ -287,15 +336,24 @@
         _submitForm: function (e) {
           let form = this.shadowRoot.querySelector('#flake-form');
 
+          // Filter by a specific test.
+          let test_filter_value = form.querySelector('#test-filter').value;
+          if (test_filter_value.length > 0) {
+            this.flake_filter = test_filter_value;
+            form.submit();
+            return;
+          }
+
+          // Filter by tag(s).
           let filter_group = this.shadowRoot.querySelector('#filter-group');
           let old_filter = this.flake_filter;
-          this.flake_filter = "";
+          this.flake_filter = '';
           for (let filter of filter_group.querySelectorAll('flake-filter')) {
              let filter_content = filter.filter;
-             if (filter_content && filter_content.indexOf("::") < 0) {
-               // Treats this as a filter for a specific test.
-               this.flake_filter = filter_content;
-               break;
+
+             if (filter_content && filter_content.endsWith('::')) {
+               // Incomplete input, ignore.
+               continue;
              }
 
              // Concatenates filters.
@@ -304,9 +362,6 @@
              } else if (filter_content) {
                this.flake_filter += '@' + filter_content;}
           }
-          // Prevents duplicate filter inputs.
-          if (old_filter == "") {
-            this._removeFilterInputElements(e);}
           form.submit();
         },
       });
