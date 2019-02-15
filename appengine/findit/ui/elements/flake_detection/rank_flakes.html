@@ -105,7 +105,8 @@
               <flake-filter
                 id="flake-filter-{{index}}"
                 index={{index}}
-                filter={{filter}}></flake-filter>
+                filter={{filter}}
+                filter_names={{filter_names}}></flake-filter>
             </template>
           </div>
           <div id="form-buttons">
@@ -191,6 +192,9 @@
             type: String,
             value: ""
           },
+          filter_names: {
+            type: Array
+          }
         },
 
         _hasFilter: function () {
@@ -243,6 +247,7 @@
           let newFilter = document.createElement('flake-filter');
           newFilter.id = 'flake-filter-' + index;
           newFilter.index = index;
+          newFilter.filter_names = this.filter_names;
           filter_group.appendChild(newFilter);
         },
 
@@ -292,10 +297,15 @@
           this.flake_filter = "";
           for (let filter of filter_group.querySelectorAll('flake-filter')) {
              let filter_content = filter.filter;
-             if (filter_content && filter_content.indexOf("::") < 0) {
+             if (filter_content && filter_content.indexOf('::') < 0) {
                // Treats this as a filter for a specific test.
                this.flake_filter = filter_content;
                break;
+             }
+
+             if (filter_content && filter_content.endsWith('::')) {
+               // Incomplete input, ignore.
+               continue;
              }
 
              // Concatenates filters.
