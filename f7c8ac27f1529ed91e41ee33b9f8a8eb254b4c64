@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4628a464_d242fc09",
+        "filename": "appengine/findit/ui/elements/flake_report/top_components.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-15T16:47:29Z",
+      "side": 1,
+      "message": "I think \"return count || 0;\" will works too.",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "f7c8ac27f1529ed91e41ee33b9f8a8eb254b4c64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
