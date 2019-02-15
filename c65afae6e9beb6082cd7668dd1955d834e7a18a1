@@ -19,6 +19,23 @@
     },
     {
       "key": {
+        "uuid": "1e37941b_f259aff3",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-15T21:10:00Z",
+      "side": 1,
+      "message": "This would look better with a little padding.  Right now both the text and the button are very close to the corner of the content area.",
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "561a09ce_284109c0",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
         "patchSetId": 1
