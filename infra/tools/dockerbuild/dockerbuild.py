@@ -95,7 +95,10 @@ def _main_wheel_build(args, system):
         continue
       seen.add(package)
 
-      cipd_exists = system.cipd.exists(package.name, *package.tags)
+      # We tag things with git revision for advisory purposes, not versioning
+      # purposes.
+      versions = [t for t in package.tags if not t.startswith('git_revision:')]
+      cipd_exists = system.cipd.exists(package.name, *versions)
       if cipd_exists and not args.rebuild:
         util.LOGGER.info('Package already exists: %s', package)
         continue
@@ -120,6 +123,7 @@ def _main_wheel_build(args, system):
         continue
 
       util.LOGGER.info('Uploading CIPD package for: %s', package)
+      # But when we register it, we want to attach all tags.
       system.cipd.register_package(pkg_path, *package.tags)
 
 
