@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9c5adfed_bcaef69c",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-15T21:35:59Z",
+      "side": 1,
+      "message": "Driving by this discussion. (Sorry to butt in) I think it\u0027s not a bad idea to move to eventually move to a kebab menu here since:\n\n- Delete issue is a bit different than editing an issue since a delete action happens kind of independently of editing. This seems to be a bit different from copying or moving an issue, which can work with edits. \n- It\u0027s consistent with the UI for interacting with comments, which I think it could make it more discoverable, especially since the issue header is sticky. \n- It will be near the edit description button, so it won\u0027t be completely out of the way of where users go to interact with issues. \n- I think flagging an issue as spam could go here as well, and that would end up moving more edit controls together. \n\nThat said, I\u0027m okay with moving this to the way it was on the old page if others think that\u0027s better for now. Just throwing my 2cents here.",
+      "parentUuid": "1a018344_70d3ce66",
+      "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89978271_f3f50aa0",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 2
