@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb5ae135_3fdc3efa",
+        "filename": "crdx/chopsui/chops-signin-aware.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-02-15T23:51:36Z",
+      "side": 1,
+      "message": "does every instance of chops-signin-aware need to use this scheduled update?",
+      "revId": "9d68b58c76309f19703541561462a4cc46168dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
