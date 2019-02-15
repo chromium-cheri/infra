@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15bf0f1b_e9aa6eea",
+        "filename": "go/src/infra/tricium/appengine/frontend/queue.yaml",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-15T23:30:24Z",
+      "side": 1,
+      "message": "In the cipd example, this is a pull queue (https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/cipd/appengine/frontend/queue.yaml)",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "bf5d70b4cd379014450070d2563372645201fd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa16be3c_c2e1fc4d",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-15T23:30:24Z",
+      "side": 1,
+      "message": "Nice, this is simpler than I feared it was going to be :-P",
+      "revId": "bf5d70b4cd379014450070d2563372645201fd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "144d1357_072c1e87",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-15T23:30:24Z",
+      "side": 1,
+      "message": "It\u0027s probably a good idea to add tests before committing.",
+      "revId": "bf5d70b4cd379014450070d2563372645201fd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
