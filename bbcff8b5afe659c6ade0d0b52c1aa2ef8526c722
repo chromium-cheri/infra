@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ec02097b_621d8d80",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T18:45:16Z",
+      "side": 1,
+      "message": "Changed the button text.\n\nWill talk with Sean.",
+      "parentUuid": "a0eba346_01f482ce",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 30
+      },
+      "revId": "bbcff8b5afe659c6ade0d0b52c1aa2ef8526c722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b834342_2c677a8e",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-02-15T17:11:48Z",
       "side": 1,
       "message": "Can you talk to jbudorick@ and kbr@ to collect initial feedback?\n\nIMO, these few tags should be at top:\ntest_type\nbuilder\nmaster",
+      "range": {
+        "startLine": 61,
+        "startChar": 4,
+        "endLine": 75,
+        "endChar": 13
+      },
+      "revId": "bbcff8b5afe659c6ade0d0b52c1aa2ef8526c722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de323af3_e3a8ef4c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T18:45:16Z",
+      "side": 1,
+      "message": "I actually think sorting the tags in alphabetic order is more common and user friendly and have talked with Prasad about this and got confirmed.",
+      "parentUuid": "5b834342_2c677a8e",
       "range": {
         "startLine": 61,
         "startChar": 4,
