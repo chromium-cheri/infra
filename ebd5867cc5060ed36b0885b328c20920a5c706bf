@@ -70,6 +70,30 @@
       "revId": "ebd5867cc5060ed36b0885b328c20920a5c706bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e579c0_aaaf777f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T22:55:30Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I need these fields yet. Dropping them until I figure out if I actually do.",
+      "parentUuid": "46ffe110_ab06bc64",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "ebd5867cc5060ed36b0885b328c20920a5c706bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
