@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc7cdb09_735ef434",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-15T09:03:32Z",
+      "side": 1,
+      "message": "Wouldn\u0027t this start an interactive prompt for password?",
+      "range": {
+        "startLine": 66,
+        "startChar": 27,
+        "endLine": 66,
+        "endChar": 32
+      },
+      "revId": "6a4c93b45701c067f3855a233ccebdcb1b6b1ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "016244bf_abf18a11",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-02-15T09:03:32Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be upgrade? Or is this upgrade from docker-engine to docker-ce? If the latter, shouldn\u0027t we also uninstall docker-engine or is this done by puppet? And finally, why can\u0027t all of this be done by puppet?",
+      "range": {
+        "startLine": 82,
+        "startChar": 49,
+        "endLine": 82,
+        "endChar": 56
+      },
+      "revId": "6a4c93b45701c067f3855a233ccebdcb1b6b1ccd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
