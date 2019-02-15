@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "6b9ea1a0_3b17367c",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-15T17:26:37Z",
+      "side": 1,
+      "message": "done. thx. I was thinking of a lambda, but like this better.",
+      "parentUuid": "cb144d98_99175859",
+      "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a7c1370_c0d68d32",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 13
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "cc8c66de_b868bf80",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-15T17:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a7c1370_c0d68d32",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49d80386_c54d5557",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 13
@@ -70,6 +112,30 @@
       "writtenOn": "2019-02-15T00:37:12Z",
       "side": 1,
       "message": "I wonder whether we could reuse the same slice (i.e. `files :\u003d areq.Files`) We won\u0027t mutate it and then store the AnalyzeRequest, so it should be OK, right?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e29433b_adcd1718",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-15T17:26:37Z",
+      "side": 1,
+      "message": "That\u0027s what I tried first. I took this approach because this was the error:\n\ncannot use files (type []tricium.Data_File) as type []*tricium.Data_File in field value",
+      "parentUuid": "49d80386_c54d5557",
       "range": {
         "startLine": 133,
         "startChar": 0,
