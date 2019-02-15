@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8537e0d_63c937c9",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-15T00:39:59Z",
+      "side": 1,
+      "message": "Will `report.new_bug_count || 0` work?",
+      "revId": "3b1257c07e781c844abf8cac8fe1a0aba4f585e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
