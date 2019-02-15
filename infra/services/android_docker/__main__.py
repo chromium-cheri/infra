@@ -104,6 +104,7 @@ def launch(docker_client, android_devices, args):
       logging.warning(
           'No devices detected. Rebooting host since uptime (%dm) > 1hr.',
           uptime)
+      main_helpers.update_docker()
       main_helpers.reboot_host()
       return
   container_descriptors = map(

@@ -55,11 +55,39 @@ def get_host_uptime():
   return uptime / 60
 
 
+def update_docker():
+  """Update the docker package prior to reboot.
+
+  This will automatically keep the docker package up to date and running prior
+  to reboot will ensure that no containers are running, so no disruptions. This
+  will also remove older docker packages (docker-engine) automatically.
+  """
+  try:
+    subprocess.check_call('/usr/bin/apt-get update'.split())
+  except subprocess.CalledProcessError:
+    logging.exception('Unable to apt-get update.')
+    return
+
+  try:
+    out = subprocess.check_output('/usr/bin/apt-cache search docker-ce'.split())
+  except subprocess.CalledProcessError:
+    logging.exception('Unable search apt-cache for docker-ce.')
+    return
+
+  if not any([l.startswith('docker-ce') for l in out.splitlines()]):
+    logging.error('apt-cache has no record of docker-ce')
+    return
+
+  try:
+    subprocess.check_call('/usr/bin/apt-get install -y docker-ce'.split())
+  except subprocess.CalledProcessError:
+    logging.exception('Unable to upgrade docker-ce.')
+
+
 def reboot_host():
   # Docker'ed hosts should have /sbin/reboot as password-less sudo.
-  cmd = ['sudo', '-n', '/sbin/reboot']
   try:
-    subprocess.check_call(cmd)
+    subprocess.check_call(['/sbin/reboot'])
   except subprocess.CalledProcessError:
     logging.exception('Unable to reboot host.')
 
