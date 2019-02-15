@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e7cce9e_e776fab2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T19:29:49Z",
+      "side": 1,
+      "message": "y/n is much more conventional than yes/no. Prefer y/n\n\nor, Y/n or y/N to indicate default choice.",
+      "revId": "c0cefbdf3b5390f72dee446f564fbe4cdf07d4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b8da3e5_3c58f203",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T19:29:49Z",
+      "side": 1,
+      "message": "no need to log these messages, just silently skip them.\n\nyou can add a helptext note that we don\u0027t retry retries",
+      "revId": "c0cefbdf3b5390f72dee446f564fbe4cdf07d4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52c87379_f270c6fd",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T19:29:49Z",
+      "side": 1,
+      "message": "this is no longer correct, would be\n\nrerun-tasks [-task-id TASK_ID...] [-tag TAG...]\n\ndrop the DRY_RUN usage help",
+      "revId": "c0cefbdf3b5390f72dee446f564fbe4cdf07d4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5a698d4_1082f8a0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T19:29:49Z",
+      "side": 1,
+      "message": "\"tasks that match all these days (and that were not already a retry task) will be retried\"",
+      "revId": "c0cefbdf3b5390f72dee446f564fbe4cdf07d4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82de08c8_26931b25",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T19:29:49Z",
+      "side": 1,
+      "message": "help text isn\u0027t very helpful.\n\n\"Print tasks that would be rerun, but don\u0027t actually rerun them.\"",
+      "revId": "c0cefbdf3b5390f72dee446f564fbe4cdf07d4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43055fcc_754d04e6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T19:29:49Z",
+      "side": 1,
+      "message": "\"missing task ID or task tags\"",
+      "revId": "c0cefbdf3b5390f72dee446f564fbe4cdf07d4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f8f43d_430d174d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T19:29:49Z",
+      "side": 1,
+      "message": "This function is doing more than just prompting, it\u0027s also printing a list of options. That should be separated from this function.\n\nNo need for this to return a string and an error either, it can simply return a bool.\n\nI\u0027m also curious if there\u0027s already a prompt helper function somewhere within the standard libraries or the chops libraries, that can be re-used, since it seems like a very common task.",
+      "revId": "c0cefbdf3b5390f72dee446f564fbe4cdf07d4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbaa5232_e7d69bd2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T19:29:49Z",
+      "side": 1,
+      "message": "[y/N]\n\nThis makes it obvious that N is the default.",
+      "revId": "c0cefbdf3b5390f72dee446f564fbe4cdf07d4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e341325_551353ea",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-15T19:29:49Z",
+      "side": 1,
+      "message": "return answer \u003d\u003d \"y\" || answer \u003d\u003d \"Y\"\n\nAny other input should be taken as no.",
+      "revId": "c0cefbdf3b5390f72dee446f564fbe4cdf07d4a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
