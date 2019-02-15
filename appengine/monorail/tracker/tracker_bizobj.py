@@ -238,6 +238,25 @@ def ExplicitAndDerivedNonMaskedLabels(issue, config):
   return labels, derived_labels
 
 
+def MakeApprovalValue(approval_id, approver_ids=None, status=None,
+                      setter_id=None, set_on=None, phase_id=None):
+  """Return an ApprovalValue PB with the given field values."""
+  av = tracker_pb2.ApprovalValue(
+      approval_id=approval_id)
+  if approver_ids is not None:
+    av.approver_ids = approver_ids
+  if status is not None:
+    av.status = status
+  if setter_id is not None:
+    av.setter_id = setter_id
+  if set_on is not None:
+    av.set_on = set_on
+  if phase_id is not None:
+    av.phase_id = phase_id
+
+  return av
+
+
 def MakeFieldDef(
     field_id, project_id, field_name, field_type_int, applic_type, applic_pred,
     is_required, is_niche, is_multivalued, min_value, max_value, regex,
