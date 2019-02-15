@@ -6,19 +6,22 @@
 import os
 import sys
 
-# Append path of Findit root directory to import remote_api.
+# Append paths so that dependencies would work.
 _FINDIT_DIR = os.path.join(
     os.path.dirname(__file__), os.path.pardir, os.path.pardir)
+_THIRD_PARTY_DIR = os.path.join(
+    os.path.dirname(__file__), os.path.pardir, os.path.pardir, 'third_party')
+_FIRST_PARTY_DIR = os.path.join(
+    os.path.dirname(__file__), os.path.pardir, os.path.pardir, 'first_party')
 sys.path.insert(0, _FINDIT_DIR)
+sys.path.insert(0, _THIRD_PARTY_DIR)
+sys.path.insert(0, _FIRST_PARTY_DIR)
 
 # During importing, sys.path will be setup appropriately.
 from local_libs import remote_api  # pylint: disable=W
 # Set up the Remote API to use services on the live App Engine.
-remote_api.EnableFinditRemoteApi()
+remote_api.EnableRemoteApi(app_id='findit-for-me')
 
-from model.wf_step import WfStep
-
-step = WfStep.Get('chromium.memory', 'Linux ASan Tests (sandboxed)', 11413,
-                  'browser_tests')
-with open('/tmp/step.log', 'w') as f:
-  f.write(step.log_data)
+from handlers.code_coverage import ProcessCodeCoverageData
+x = ProcessCodeCoverageData()
+x._processCodeCoverageData(8921743112976690704)

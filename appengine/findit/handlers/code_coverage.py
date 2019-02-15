@@ -408,6 +408,9 @@ class ProcessCodeCoverageData(BaseHandler):
     # TODO(crbug.com/921714): output the manifest as a build output property.
     manifest = _RetrieveManifest(repo_url, commit.id, 'unix')
 
+    from local_libs import remote_api
+    remote_api.EnableRemoteApi(app_id='findit-for-me-staging')
+
     report = PostsubmitReport.Create(
         server_host=commit.host,
         project=commit.project,
@@ -419,6 +422,7 @@ class ProcessCodeCoverageData(BaseHandler):
         summary_metrics=data.get('summaries'),
         build_id=build_id,
         visible=False)
+
     report.put()
 
     # Save the file-level, directory-level and line-level coverage data.
@@ -469,9 +473,9 @@ class ProcessCodeCoverageData(BaseHandler):
                 'summaries': group_data['summaries'],
             })
 
-          if actual_data_type == 'files' and 'revision' in group_data:
-            self._FetchAndSaveFileIfNecessary(report, group_data['path'],
-                                              group_data['revision'])
+          #if actual_data_type == 'files' and 'revision' in group_data:
+          #  self._FetchAndSaveFileIfNecessary(report, group_data['path'],
+          #                                    group_data['revision'])
 
           if actual_data_type == 'files':
             coverage_data = FileCoverageData.Create(
@@ -599,6 +603,9 @@ class ProcessCodeCoverageData(BaseHandler):
       gs_path = ('postsubmit/%s/%s/%s/coverage/%s/%s/metadata') % (
           commit.host, commit.project, commit.id, build.builder.builder,
           build_id)
+
+    gs_bucket = 'code-coverage-data'
+    gs_path = 'postsubmit/chromium.googlesource.com/chromium/src/257f264aee4bad5276d3982a704265d10571c141/coverage/linux-code-coverage/8921743112976690704/metadata'
 
     # Ensure that the coverage data is ready.
     if not gs_bucket or not gs_path:
