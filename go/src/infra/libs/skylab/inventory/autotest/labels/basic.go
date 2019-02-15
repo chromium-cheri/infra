@@ -43,6 +43,9 @@ func basicConverter(ls *inventory.SchedulableLabels) []string {
 		lv := "phase:" + v.String()[plen:]
 		labels = append(labels, lv)
 	}
+	if v := ls.GetReferenceDesign(); v != "" {
+		labels = append(labels, "reference_design:"+v)
+	}
 	for _, v := range ls.GetVariant() {
 		lv := "variant:" + v
 		labels = append(labels, lv)
