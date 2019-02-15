@@ -105,11 +105,12 @@
               <flake-filter
                 id="flake-filter-{{index}}"
                 index={{index}}
-                filter={{filter}}></flake-filter>
+                filter={{filter}}
+                filter_names={{filter_names}}></flake-filter>
             </template>
           </div>
           <div id="form-buttons">
-            <paper-button on-tap="_toggleFilter">{{_getButtonText()}}</paper-button>
+            <paper-button id="toggle-button" on-tap="_toggleFilter">{{_getButtonText()}}</paper-button>
             <paper-button id="submit-button" class$="{{_getSubmitButtonClass()}}" on-tap="_submitForm">apply filters</paper-button>
           </div>
           <div id="filter-message">
@@ -191,6 +192,19 @@
             type: String,
             value: ""
           },
+          filter_names: {
+            type: Array
+          }
+        },
+
+        ready: function() {
+          if (this._haveFilterInputElements()) {
+            let filters = this._getFilterInputElements();
+            for (let filter of filters) {
+              filter.addEventListener(
+                  'remove-filter', this._updateToggleButtonUponFilterRemoved.bind(this));
+            }
+          }
         },
 
         _hasFilter: function () {
@@ -243,6 +257,9 @@
           let newFilter = document.createElement('flake-filter');
           newFilter.id = 'flake-filter-' + index;
           newFilter.index = index;
+          newFilter.filter_names = this.filter_names;
+          newFilter.addEventListener(
+              'remove-filter', this._updateToggleButtonUponFilterRemoved.bind(this));
           filter_group.appendChild(newFilter);
         },
 
@@ -256,10 +273,10 @@
 
         // Event handlers.
         _toggleFilter: function (e) {
-          let toggleButton = Polymer.dom(e).localTarget;
+          let toggleButton = this.shadowRoot.querySelector('#toggle-button');
           let form = toggleButton.parentElement.parentElement;
           let submitButton = this.shadowRoot.querySelector('#submit-button');
-          if (this._haveFilterInputElements()) {
+          if (this._hasFilter() || this._haveFilterInputElements()) {
             submitButton.classList.add('hidden');
             this._removeFilterInputElements(e);
             this.flake_filter = "";
@@ -268,6 +285,14 @@
             submitButton.classList.remove('hidden');
             this._addFilterInputElement(e, 0);
             toggleButton.textContent = 'clear filters';
+          }
+        },
+
+        _updateToggleButtonUponFilterRemoved: function (e) {
+          let toggleButton = this.shadowRoot.querySelector('#toggle-button');
+          if (! this._haveFilterInputElements()) {
+            // All filters are removed, reset buttons.
+            toggleButton.textContent = 'filter flakes';
           }
         },
 
@@ -292,10 +317,15 @@
           this.flake_filter = "";
           for (let filter of filter_group.querySelectorAll('flake-filter')) {
              let filter_content = filter.filter;
-             if (filter_content && filter_content.indexOf("::") < 0) {
+             if (filter_content && filter_content.indexOf('::') < 0) {
                // Treats this as a filter for a specific test.
                this.flake_filter = filter_content;
                break;
+             }
+
+             if (filter_content && filter_content.endsWith('::')) {
+               // Incomplete input, ignore.
+               continue;
              }
 
              // Concatenates filters.
