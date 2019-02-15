@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f792773b_4e7b3480",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-15T23:33:56Z",
+      "side": 1,
+      "message": "This is not rendering right for me:\nhttps://screenshot.googleplex.com/ht8Uo3pLG3E.png",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
