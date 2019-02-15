@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eccea9df_fb48b208",
+        "filename": "go/src/infra/tricium/api/bigquery/analyzer-results.proto",
+        "patchSetId": 13
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-15T00:37:12Z",
+      "side": 1,
+      "message": "Do we also want to put an `included` field here and also list all the comments that weren\u0027t included because they\u0027re not in changed lines?",
+      "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb144d98_99175859",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-15T00:37:12Z",
+      "side": 1,
+      "message": "There must be some way to cut down on the repetition here. How about:\n\n    validPlatforms :\u003d []tricium.Platform_Name{\n      Platform_LINUX,\n      Platform_UBUNTU,\n      ...\n    }\n\n    for _, p :\u003d range validPlatforms {\n      mask :\u003d 1 \u003c\u003c uint64(p) - 1\n      if platforms \u0026 mask !\u003d 0 {\n\tout \u003d append(out, p)\n\tplatforms \u003d platforms \u0026^ mask\n      }\n    }",
+      "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7c1370_c0d68d32",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-15T00:37:12Z",
+      "side": 1,
+      "message": "For consistency with errors elsewhere, use go.chromium.org/luci/common/errors, e.g.\n\n    errors.Reason(\"Unknown platform: %#x\", platforms).Err()",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 24
+      },
+      "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d80386_c54d5557",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-15T00:37:12Z",
+      "side": 1,
+      "message": "I wonder whether we could reuse the same slice (i.e. `files :\u003d areq.Files`) We won\u0027t mutate it and then store the AnalyzeRequest, so it should be OK, right?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 2
+      },
+      "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f52245dd_1630bd7e",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-15T00:37:12Z",
+      "side": 1,
+      "message": "Note:\nThe barebones example is https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/appengine/bqlog/gae-test/gae-test/main.go, and one real usage is in CIPD (https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/cipd/appengine/impl/model/events.go) -- there are bunch of things that need to be added in different places: a task queue and cron job, cron job handler, and some set of functions. (Note, our cron.yaml and queue.yaml are in tricium/appengine/frontend/. We\u0027d want to find an appropriate place to put the cron job handler. Registering the handler might go in tricium/appengine/tracker/init.go.\n\nProbably not everything in the CIPD example is necessary for us. Note that CIPD still uses bqschemaupdater to update the schema even though https://chromium.googlesource.com/infra/infra/+/HEAD/doc/users/event_pipeline.md#options suggests that we might not be able to use bqschemaupdater if we use bqlog.",
+      "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
