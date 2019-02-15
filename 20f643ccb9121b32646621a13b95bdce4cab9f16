@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e3fa6cab_852b04b8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T07:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea6bd942_144f1a33",
+      "range": {
+        "startLine": 9,
+        "startChar": 42,
+        "endLine": 9,
+        "endChar": 69
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96935be5_ccfa7669",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f03c29c5_04718442",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T07:32:46Z",
+      "side": 1,
+      "message": "I changed the order by my assumptions on what tags are more popular. Also add logs on the tag usage and a TODO.",
+      "parentUuid": "96935be5_ccfa7669",
+      "range": {
+        "startLine": 145,
+        "startChar": 12,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "ccf691f9_ffe86d3f",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T07:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68ab9e42_d293144b",
+      "range": {
+        "startLine": 32,
+        "startChar": 80,
+        "endLine": 32,
+        "endChar": 86
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34696357_019c106e",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "0ddf8976_a4f1f4e2",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T07:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34696357_019c106e",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 26
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0beebb47_eac4aa73",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2019-02-12T22:00:40Z",
       "side": 1,
       "message": "make this dropdown smaller in width?",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 22
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a56b6b7_dd74365e",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T07:32:46Z",
+      "side": 1,
+      "message": "Looks like the width suits the items width (we have \u0027parent_component\u0027, which is long)?",
+      "parentUuid": "0beebb47_eac4aa73",
       "range": {
         "startLine": 43,
         "startChar": 9,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "5e12b983_b660e828",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T07:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cf5857f_91e50be5",
+      "range": {
+        "startLine": 44,
+        "startChar": 32,
+        "endLine": 44,
+        "endChar": 33
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64cf5fce_e41b9221",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
         "patchSetId": 2
@@ -160,6 +304,30 @@
       "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34d4fd4e_64507513",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-filter.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T07:32:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64cf5fce_e41b9221",
+      "range": {
+        "startLine": 70,
+        "startChar": 10,
+        "endLine": 92,
+        "endChar": 12
+      },
+      "revId": "20f643ccb9121b32646621a13b95bdce4cab9f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
