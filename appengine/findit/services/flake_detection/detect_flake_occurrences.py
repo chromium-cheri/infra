@@ -55,20 +55,22 @@ _COMPONENT_MAPPING_URL = ('https://storage.googleapis.com/chromium-owners/'
 
 # The tags used to filter flakes.
 # TODO(crbug.com/907688): find a way to keep the list updated.
+# TODO: Collect user feedback on frequently used tags and order tags
+# accordingly.
 SUPPORTED_TAGS = (
+    'builder',
+    'component',
+    'binary',
+    'test_type',
+    'suite',
     'gerrit_project',
     'luci_project',
     'bucket',
     'master',
-    'builder',
-    'binary',
-    'test_type',
     'step',
     'flake',
-    'suite',
     'watchlist',
     'directory',
-    'component',
     'parent_component',
     'source',
 )
