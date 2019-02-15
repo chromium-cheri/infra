@@ -16,6 +16,24 @@
       "revId": "3b1257c07e781c844abf8cac8fe1a0aba4f585e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e98ffda_59571098",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-15T02:16:21Z",
+      "side": 1,
+      "message": "It works. But I also use the function to update the new_bug_count at line 164. So I\u0027ll keep using the function here.",
+      "parentUuid": "d8537e0d_63c937c9",
+      "revId": "3b1257c07e781c844abf8cac8fe1a0aba4f585e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
