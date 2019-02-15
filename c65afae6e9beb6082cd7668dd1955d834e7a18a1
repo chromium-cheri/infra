@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "9712b24e_4d41db17",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-15T21:09:16Z",
+      "side": 1,
+      "message": "Nit: Perhaps reword to \"Issue \u003cid\u003e has been deleted.\" (taken from the old page)",
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561a09ce_284109c0",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-15T21:09:16Z",
+      "side": 1,
+      "message": "Nit: Usually for separating text with line breaks, I often like to wrap segments of text with \u003cp\u003e tags rather than using \u003cbr\u003e\u0027s. \u003cp\u003e tags add line breaks by default and it is more semantic to wrap text in paragraph tags. (See: https://developer.mozilla.org/en-US/docs/Glossary/Semantics#Semantics_in_HTML for more info on this general concept)",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 12
+      },
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca97230c_547fdf84",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-15T21:09:16Z",
+      "side": 1,
+      "message": "Nit: Wrap this in class\u003d\"container-outside\" to make sure this content has padding.",
+      "revId": "c65afae6e9beb6082cd7668dd1955d834e7a18a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02232758_4372af1e",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
         "patchSetId": 1
