@@ -162,6 +162,24 @@
       "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95a6a130_2226b01d",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-15T22:09:49Z",
+      "side": 1,
+      "message": "Thx for the links. I implemented a solution using CIPD as a model.",
+      "parentUuid": "f52245dd_1630bd7e",
+      "revId": "6f1103537b3c84f27bc82fa216b02f2b1a18ef44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
