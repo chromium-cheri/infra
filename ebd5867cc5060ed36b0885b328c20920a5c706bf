@@ -46,6 +46,30 @@
       "revId": "ebd5867cc5060ed36b0885b328c20920a5c706bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ffe110_ab06bc64",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-15T22:32:19Z",
+      "side": 1,
+      "message": "Fine, but I\u0027m still not sure this is a useful structure for this metric.\n\nMaybe a better structure would be a bunch of gauges with showing how many tasks have the given priority. Then reprioritization is just changes in two gauges.",
+      "parentUuid": "a42c5fc3_8ba39af2",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "ebd5867cc5060ed36b0885b328c20920a5c706bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
