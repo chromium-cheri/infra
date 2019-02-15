@@ -13,7 +13,7 @@ import (
 	"golang.org/x/net/context"
 
 	"infra/tricium/api/admin/v1"
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 	"infra/tricium/appengine/common/track"
 	"infra/tricium/appengine/common/triciumtest"
 )
@@ -330,4 +330,36 @@ func TestValidateWorkerDoneRequestRequest(t *testing.T) {
 			IsolatedOutputHash: "12ab34cd",
 		}), ShouldNotBeNil)
 	})
+}
+
+func TestGetPlatforms(t *testing.T) {
+	Convey("Platform: ANY", t, func() {
+		values, err := getPlatforms(int64(tricium.Platform_ANY))
+		So(err, ShouldBeNil)
+		So(values, ShouldResemble, []tricium.Platform_Name{tricium.Platform_ANY})
+	})
+	Convey("Platform: UBUNTU", t, func() {
+		values, err := getPlatforms(int64(1 << uint64(tricium.Platform_UBUNTU-1)))
+		So(err, ShouldBeNil)
+		So(values, ShouldResemble, []tricium.Platform_Name{tricium.Platform_UBUNTU})
+	})
+	Convey("Platform: ANDROID|OSX|WINDOWS", t, func() {
+		values, err := getPlatforms(1<<uint64(tricium.Platform_ANDROID-1) +
+			1<<uint64(tricium.Platform_OSX-1) +
+			1<<uint64(tricium.Platform_WINDOWS-1))
+		So(err, ShouldBeNil)
+		So(values, ShouldResemble, []tricium.Platform_Name{tricium.Platform_ANDROID,
+			tricium.Platform_OSX,
+			tricium.Platform_WINDOWS})
+	})
+	Convey("Platform: Invalid", t, func() {
+		// Position 60 is currently unused in tricium.Platform_Name.
+		values, err := getPlatforms(1 << uint64(60-1))
+		So(err, ShouldNotBeNil)
+		So(values, ShouldBeNil)
+	})
+}
+
+func TestCreateAnalysisResults(t *testing.T) {
+	// TODO(cmumford): Implement this function.
 }
