@@ -6,9 +6,11 @@ package tracker
 
 import (
 	"encoding/json"
+	"strconv"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes"
 	"github.com/google/uuid"
 	ds "go.chromium.org/gae/service/datastore"
 	tq "go.chromium.org/gae/service/taskqueue"
@@ -20,7 +22,8 @@ import (
 	"golang.org/x/net/context"
 
 	admin "infra/tricium/api/admin/v1"
-	"infra/tricium/api/v1"
+	bq "infra/tricium/api/bigquery"
+	tricium "infra/tricium/api/v1"
 	"infra/tricium/appengine/common"
 	"infra/tricium/appengine/common/track"
 )
@@ -52,6 +55,113 @@ func validateWorkerDoneRequest(req *admin.WorkerDoneRequest) error {
 	if req.IsolatedOutputHash != "" && req.BuildbucketOutput != "" {
 		return errors.New("too many results (both isolate and buildbucket exist)")
 	}
+	return nil
+}
+
+// Given a bitfield whose bit positions correspond to tricium.Platform_Name
+// values return an array of tricium.Platform_Name values.
+func getPlatforms(platforms int64) ([]tricium.Platform_Name, error) {
+	if platforms == int64(tricium.Platform_ANY) {
+		return []tricium.Platform_Name{tricium.Platform_ANY}, nil
+	}
+	out := []tricium.Platform_Name{}
+
+	validPlatforms := []tricium.Platform_Name{
+		tricium.Platform_LINUX,
+		tricium.Platform_UBUNTU,
+		tricium.Platform_ANDROID,
+		tricium.Platform_MAC,
+		tricium.Platform_OSX,
+		tricium.Platform_IOS,
+		tricium.Platform_WINDOWS,
+		tricium.Platform_CHROMEOS,
+		tricium.Platform_FUCHSIA,
+	}
+
+	for _, p := range validPlatforms {
+		mask := int64(1<<uint64(p) - 1)
+		if platforms&mask != 0 {
+			out = append(out, p)
+			platforms = platforms &^ mask
+		}
+	}
+
+	if platforms != 0 {
+		return nil, errors.Reason("Unknown platform: %#x", platforms).Err()
+	}
+
+	return out, nil
+}
+
+// Create and populate an AnalysisRun given the datastore entities.
+func createAnalysisResults(wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment) (*bq.AnalysisRun, error) {
+	revisionNumber, err := strconv.Atoi(common.PatchSetNumber(areq.GitRef))
+	if err != nil {
+		return nil, err
+	}
+	requestedTime, err := ptypes.TimestampProto(areq.Received)
+	if err != nil {
+		return nil, err
+	}
+
+	rev := tricium.GerritRevision{
+		Host:    areq.GerritHost,
+		Project: areq.Project,
+		Change:  areq.GerritChange,
+		GitUrl:  areq.GitURL,
+		GitRef:  areq.GitRef,
+	}
+
+	files := make([]*tricium.Data_File, 0, len(areq.Files))
+	for i, f := range areq.Files {
+		files[i] = &f
+	}
+
+	gcomments := make([]*bq.AnalysisRun_GerritComment, 0, len(comments))
+	for i, comment := range comments {
+		ctime, err := ptypes.TimestampProto(comment.CreationTime)
+		if err != nil {
+			return nil, err
+		}
+		tcomment := tricium.Data_Comment{}
+		if err := jsonpb.UnmarshalString(string(comment.Comment), &tcomment); err != nil {
+			return nil, err
+		}
+		p, err := getPlatforms(comment.Platforms)
+		if err != nil {
+			return nil, err
+		}
+		cinfo := bq.AnalysisRun_GerritComment{
+			Comment:     &tcomment,
+			CreatedTime: ctime,
+			Analyzer:    comment.Analyzer,
+			Platforms:   p,
+		}
+		gcomments[i] = &cinfo
+	}
+
+	analysisRun := bq.AnalysisRun{
+		GerritRevision: &rev,
+		RevisionNumber: int32(revisionNumber),
+		Files:          files,
+		RequestedTime:  requestedTime,
+		ResultState:    ares.State,
+		ResultPlatform: wres.Platform,
+		Comments:       gcomments,
+	}
+
+	return &analysisRun, nil
+}
+
+// Stream analyzer results to BigQuery for metrics and ad hoc analysis.
+func streamToBigQuery(c context.Context, wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment) error {
+	_, err := createAnalysisResults(wres, areq, ares, comments)
+	if err != nil {
+		return err
+	}
+
+	// TODO(cmumford): Use bqlog to write run to BigQuery.
+
 	return nil
 }
 
@@ -325,6 +435,13 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 			}
 		}
 	}
+
+	result := &track.AnalyzeRequestResult{ID: 1, Parent: requestKey}
+	if err := ds.Get(c, result); err != nil {
+		return errors.Annotate(err, "failed to get AnalyzeRequestResult entity").Err()
+	}
+	err = streamToBigQuery(c, workerRes, request, result, comments)
+
 	return nil
 }
 
