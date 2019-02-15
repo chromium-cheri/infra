@@ -6,7 +6,9 @@ package cmd
 
 import (
 	"context"
+	"encoding/json"
 	"fmt"
+	"io"
 	"strings"
 	"time"
 
@@ -28,14 +30,16 @@ var RerunTasks = &subcommands.Command{
 		c := &rerunTasksRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
+		c.Flags.BoolVar(&c.outputJSON, "output-json", false, "Format output as JSON.")
 		return c
 	},
 }
 
 type rerunTasksRun struct {
 	subcommands.CommandRunBase
-	authFlags authcli.Flags
-	envFlags  envFlags
+	authFlags  authcli.Flags
+	envFlags   envFlags
+	outputJSON bool
 }
 
 func (c *rerunTasksRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -65,6 +69,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
+	var originalToRerunID = make(map[string]string)
 	for i, original := range originalRequests {
 		originalID := originalIDs[i]
 		newRequest, err := createRerunRequest(original, siteEnv)
@@ -76,8 +81,10 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 		if err != nil {
 			return errors.Annotate(err, fmt.Sprintf("rerun task %s", originalID)).Err()
 		}
-		fmt.Fprintf(a.GetOut(), "Rerunning %s\tCreated Swarming task %s\n", originalID, swarmingTaskURL(siteEnv, resp.TaskId))
+		originalToRerunID[originalID] = resp.TaskId
 	}
+
+	printIDMap(a.GetOut(), originalToRerunID, c.outputJSON, siteEnv)
 
 	return nil
 }
@@ -127,4 +134,22 @@ func createRerunRequest(original *swarming.SwarmingRpcsTaskRequest, siteEnv site
 	}
 
 	return newTaskRequest(original.Name, original.Tags, original.TaskSlices, original.Priority), nil
+}
+
+func printIDMap(outStream io.Writer, originalToRerunID map[string]string, formatAsJSON bool, siteEnv site.Environment) {
+	if formatAsJSON {
+		outputMap := map[string]map[string]string{
+			"original_to_rerun_id_map": originalToRerunID,
+		}
+		outputJSON, err := json.Marshal(outputMap)
+		if err != nil {
+			panic(err)
+		}
+		fmt.Fprintf(outStream, string(outputJSON))
+		return
+	}
+	for originalID, rerunID := range originalToRerunID {
+		fmt.Fprintf(outStream, "Rerunning %s\tCreated Swarming task %s\n",
+			originalID, swarmingTaskURL(siteEnv, rerunID))
+	}
 }
