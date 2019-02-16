@@ -323,6 +323,9 @@ class IssueDetail(issuepeek.IssuePeek):
     is_member = framework_bizobj.UserIsInProject(
         mr.project, mr.auth.effective_ids)
 
+    js_comments_array = '[' + ','.join(
+        '{"content": "%r"}' % c.content for c in comment_views) + ']'
+
     return {
         'issue_tab_mode': 'issueDetail',
         'issue': issue_view,
@@ -332,6 +335,7 @@ class IssueDetail(issuepeek.IssuePeek):
         'num_descriptions': len(description_views),
         'multiple_descriptions': ezt.boolean(len(description_views) > 1),
         'comments': comment_views,
+        'js_comments_array': js_comments_array,
         'num_detail_rows': len(comment_views) + 4,
         'noisy': ezt.boolean(tracker_helpers.IsNoisy(
             len(comment_views), issue.star_count)),

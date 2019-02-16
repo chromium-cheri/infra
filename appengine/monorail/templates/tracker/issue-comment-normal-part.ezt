@@ -37,9 +37,9 @@
     [end]
 
 [if-any comments.description_num][else]
-[if-any comments.content]<pre class="issue_text">
-[for comments.text_runs][include "render-rich-text.ezt" comments.text_runs][end]
-</pre>[end][end]
+[if-any comments.content]
+<mr-comment-content content="[comments.content]" project-name="[projectname]"></mr-comment-content>
+[end][end]
 
    [if-any comments.description_num][else]
     [if-any comments.attachments]

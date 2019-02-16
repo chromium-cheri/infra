@@ -2,6 +2,10 @@
 [define category_css]css/ph_detail.css[end]
 [include "../framework/master-header.ezt" "showtabs"]
 
+<ezt-dummy-element
+  comments="[js_comments_array]"
+  project-name="[projectname]"
+></ezt-dummy-element>
 [define any_visible_deleted]false[end]
 [for comments]
  [if-any comments.can_delete_bool]
