@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "cc95a8d4_06a63963",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-16T00:13:16Z",
+      "side": 1,
+      "message": "SGTM. I think this is pretty low risk since I don\u0027t think it\u0027d be bad to change if we change our minds later.",
+      "parentUuid": "609f0bd2_5e170210",
+      "revId": "62d41a2202c7eddef2a7152e7c877f5daee9ccdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "89978271_f3f50aa0",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
         "patchSetId": 2
