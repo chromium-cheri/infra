@@ -37,27 +37,40 @@ class ChopsSigninAware extends Polymer.Element {
   }
 
   connectedCallback() {
+    // removeEventListener requires exactly the same function object that was
+    // passed to addEventListener, so bind the listener methods.
     this.onUserUpdate_ = this.onUserUpdate_.bind(this);
+    this.onHeadersReloaded_ = this.onHeadersReloaded_.bind(this);
+
     window.addEventListener('user-update', this.onUserUpdate_);
-    this.updateProperties_();
+    window.addEventListener(
+        'authorization-headers-reloaded', this.onHeadersReloaded_);
+
+    window.getAuthorizationHeaders().then(function(headers) {
+      self.updateProperties_(headers);
+    });
   }
 
   disconnectedCallback() {
     window.removeEventListener('user-update', this.onUserUpdate_);
+    window.removeEventListener(
+        'authorization-headers-reloaded', this.onHeadersReloaded_);
   }
 
-  updateProperties_() {
-    const self = this;
-    return window.getAuthorizationHeaders().then(function(headers) {
-      self._setAuthHeaders(headers);
-      self._setProfile(window.getUserProfileSync());
-      self._setSignedIn(!!self.profile);
-    });
+  updateProperties_(headers) {
+    this._setAuthHeaders(headers);
+    this._setProfile(window.getUserProfileSync());
+    this._setSignedIn(!!this.profile);
+  }
+
+  onHeadersReloaded_(event) {
+    this.updateProperties_(event.detail.headers);
   }
 
   onUserUpdate_() {
     const self = this;
-    return this.updateProperties_().then(function() {
+    return window.getAuthorizationHeaders().then(function(headers) {
+      self.updateProperties_(headers);
       self.dispatchEvent(new CustomEvent('user-update'));
     });
   }
