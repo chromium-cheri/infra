@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2d5038c_392ebde8",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-16T23:48:23Z",
+      "side": 1,
+      "message": "Do you mean \"as-is\"?",
+      "revId": "4bb1ec1c6f8007583b827bd3347db072ce4d8e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b19a0383_42c79217",
+        "filename": "appengine/monorail/services/test/issue_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 992,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-16T23:48:23Z",
+      "side": 1,
+      "message": "Nit: 2 spaces before comment # when on same line.",
+      "revId": "4bb1ec1c6f8007583b827bd3347db072ce4d8e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "660080fa_a8c7789b",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-16T23:48:23Z",
+      "side": 1,
+      "message": "This is fine, but I think you could simply pass them as keyword parameters to the ApprovalValue constructor.  In the case that each one is None, it is the same as not passing it.",
+      "revId": "4bb1ec1c6f8007583b827bd3347db072ce4d8e58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
