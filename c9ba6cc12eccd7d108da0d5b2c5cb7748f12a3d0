@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a086affd_7a953c40",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-02-16T02:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d7ae4f6_fc9a7d52",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afcfd690_f80035dd",
         "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
         "patchSetId": 7
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "1b2ea684_3e804e5d",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-02-16T02:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5485f1c1_47ea1183",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "405e314f_a42d0806",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-02-16T02:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcfd690_f80035dd",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f792773b_4e7b3480",
         "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
         "patchSetId": 7
@@ -82,6 +154,30 @@
       "writtenOn": "2019-02-15T23:33:56Z",
       "side": 1,
       "message": "This is not rendering right for me:\nhttps://screenshot.googleplex.com/ht8Uo3pLG3E.png",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 74
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "469851b6_d031feb5",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-02-16T02:51:47Z",
+      "side": 1,
+      "message": "I couldn\u0027t reproduce this, but with the new version is it rendering as expected?",
+      "parentUuid": "f792773b_4e7b3480",
       "range": {
         "startLine": 50,
         "startChar": 15,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "86d24426_4a5efeb2",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-02-16T02:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02d8f12a_5911171b",
+      "range": {
+        "startLine": 72,
+        "startChar": 31,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4a7a766_6b4fce0b",
         "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
         "patchSetId": 7
@@ -137,6 +257,30 @@
       "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9101af00_054724ab",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-02-16T02:51:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4a7a766_6b4fce0b",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
