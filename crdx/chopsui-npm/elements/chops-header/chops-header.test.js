@@ -21,6 +21,6 @@ test('initializes', () => {
 test('changing appTitle sets title', async () => {
   element.appTitle = 'test';
   await element.updateComplete;
-  const title = element.shadowRoot.querySelector('#title');
+  const title = element.shadowRoot.querySelector('#headerTitleTextMain');
   assert.equal(title.textContent.trim(), 'test');
 });
