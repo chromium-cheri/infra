@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "6d7ae4f6_fc9a7d52",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-16T00:14:21Z",
+      "side": 1,
+      "message": "Nit: eidt -\u003e edit",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 13
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afcfd690_f80035dd",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-16T00:14:21Z",
+      "side": 1,
+      "message": "Nit: Consider adding labels so that users can click on the text to focus the select.",
+      "range": {
+        "startLine": 48,
+        "startChar": 17,
+        "endLine": 48,
+        "endChar": 33
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5485f1c1_47ea1183",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-16T00:14:21Z",
+      "side": 1,
+      "message": "Nit: right align this text (and below) to make it consistent with other form fields on the page.",
+      "range": {
+        "startLine": 48,
+        "startChar": 12,
+        "endLine": 48,
+        "endChar": 16
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f792773b_4e7b3480",
         "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
         "patchSetId": 7
@@ -18,6 +87,52 @@
         "startChar": 15,
         "endLine": 50,
         "endChar": 74
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d8f12a_5911171b",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-16T00:14:21Z",
+      "side": 1,
+      "message": "Nit: Add a \\ before the $. In Polymer 3.0, since these are JavaScript template literals, it\u0027s better to escape the $\u0027s since $ is used programmatically in template literals.",
+      "range": {
+        "startLine": 72,
+        "startChar": 31,
+        "endLine": 72,
+        "endChar": 32
+      },
+      "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4a7a766_6b4fce0b",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-convert-issue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-16T00:14:21Z",
+      "side": 1,
+      "message": "Nit: type: Boolean",
+      "range": {
+        "startLine": 101,
+        "startChar": 8,
+        "endLine": 101,
+        "endChar": 16
       },
       "revId": "c9ba6cc12eccd7d108da0d5b2c5cb7748f12a3d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
