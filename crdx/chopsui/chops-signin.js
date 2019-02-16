@@ -145,6 +145,9 @@
     return authInitializedPromise.then(getUserProfileSync);
   };
 
+  const RELOAD_EARLY_MS = 60e3;
+  let reloadTimerId;
+
   window.getAuthorizationHeaders = function() {
     return window.getAuthInstanceAsync().then(function(auth) {
       if (!auth) return undefined;
@@ -154,14 +157,29 @@
         // The user is not signed in.
         return undefined;
       }
-      if (response.expires_at < new Date()) {
-        // The token has expired, so reload it.
+      if ((response.expires_at - RELOAD_EARLY_MS) < new Date()) {
+        // The token has expired or is about to expire, so reload it.
         return user.reloadAuthResponse();
       }
       return response;
     }).then(function(response) {
       if (!response) return {};
+
+      if (!reloadTimerId) {
+        // Automatically reload when the token is about to expire.
+        const delayMs = response.expires_at - RELOAD_EARLY_MS + 1 - new Date();
+        reloadTimerId = window.setTimeout(reloadAuthorizationHeaders, delayMs);
+      }
+
       return {Authorization: response.token_type + ' ' + response.access_token};
     });
   };
+
+  function reloadAuthorizationHeaders() {
+    reloadTimerId = undefined;
+    window.getAuthorizationHeaders().then(function(headers) {
+      window.dispatchEvent(new CustomEvent(
+          'authorization-headers-reloaded', {detail: {headers}}));
+    });
+  }
 })();
