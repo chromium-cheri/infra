@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2facbf9a_1872522a",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-02-18T22:56:01Z",
+      "side": 1,
+      "message": "this is importable w/ the old version?",
+      "range": {
+        "startLine": 19,
+        "startChar": 20,
+        "endLine": 19,
+        "endChar": 35
+      },
+      "revId": "0d1277b9683dc543663b6589aa334786bfe8daec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f60723d5_b137edd7",
+        "filename": "packages/infra_libs/infra_libs/httplib2_utils.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-02-18T22:56:01Z",
+      "side": 1,
+      "message": "what is \u0027key\u0027 then? It sort of seems like the \u0027try\u0027 and \u0027except\u0027 clauses are doing different things?\n\nCan we not just:\n\n  try:\n    from oauth2client.client import SignedJwtAssertionCredentials\n  except ImportError:\n    from oauth2client.service_account import SignedJwtAssertionCredentials\n\n?",
+      "range": {
+        "startLine": 141,
+        "startChar": 11,
+        "endLine": 141,
+        "endChar": 37
+      },
+      "revId": "0d1277b9683dc543663b6589aa334786bfe8daec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
