@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e81a9093_1ec48fb5",
+        "filename": "go/src/infra/tricium/appengine/frontend/queue.yaml",
+        "patchSetId": 18
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-18T18:21:52Z",
+      "side": 1,
+      "message": "oops - cut-and-paste error. Thx.",
+      "parentUuid": "15bf0f1b_e9aa6eea",
+      "range": {
+        "startLine": 33,
+        "startChar": 8,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "bf5d70b4cd379014450070d2563372645201fd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa16be3c_c2e1fc4d",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 18
@@ -36,6 +60,24 @@
       "writtenOn": "2019-02-15T23:30:24Z",
       "side": 1,
       "message": "Nice, this is simpler than I feared it was going to be :-P",
+      "revId": "bf5d70b4cd379014450070d2563372645201fd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ab15bc5_a09679e3",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-18T18:21:52Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aa16be3c_c2e1fc4d",
       "revId": "bf5d70b4cd379014450070d2563372645201fd09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -56,6 +98,24 @@
       "revId": "bf5d70b4cd379014450070d2563372645201fd09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def11b3f_77c186e7",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done_test.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-02-18T18:21:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "144d1357_072c1e87",
+      "revId": "bf5d70b4cd379014450070d2563372645201fd09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
