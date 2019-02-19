@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "81dc8066_cbcffb75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-19T19:14:22Z",
+      "side": 1,
+      "message": "Could you add a bit more context for this change?",
+      "range": {
+        "startLine": 7,
+        "startChar": 37,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "1a6442e73b6776e078c6abc853ba3ed04d502de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260e4d98_e42a1639",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-19T19:14:22Z",
+      "side": 1,
+      "message": "Is there a bug for this?",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "1a6442e73b6776e078c6abc853ba3ed04d502de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95937622_55dfc01a",
+        "filename": "appengine/monorail/static_src/elements/mr-comment-content/ezt-dummy-element.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-19T19:14:22Z",
+      "side": 1,
+      "message": "This class name doesn\u0027t match the element name - is that intentional? Can some description be added for what the dummy element is used for?",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 28
+      },
+      "revId": "1a6442e73b6776e078c6abc853ba3ed04d502de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ecc230aa_4d4e1e37",
         "filename": "appengine/monorail/static_src/elements/mr-comment-content/ezt-dummy-element.js",
         "patchSetId": 1
@@ -41,6 +110,29 @@
         "startChar": 7,
         "endLine": 47,
         "endChar": 76
+      },
+      "revId": "1a6442e73b6776e078c6abc853ba3ed04d502de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc46c764_023a75df",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-02-19T19:14:22Z",
+      "side": 1,
+      "message": "I think this either is or is very close to being an XSS vector. Even though %r is escaping strings, since it\u0027s constructing a string from user-supplied input and injecting it directly into the DOM I think this is playing with fire lol.\n\nFor this use case I think we should at least use JSON to encode data that\u0027s going from the back-end to the front-end. And I think the ideal way to handle this would be to define a new API endpoint for fetching comments. Is that planned?",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 69
       },
       "revId": "1a6442e73b6776e078c6abc853ba3ed04d502de0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
