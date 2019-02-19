@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0817bedc_015ee0ff",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-19T21:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09086d3d_742d5ac7",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09f25f67_a675320f",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "aaa98f37_f3f6c7b1",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-19T21:18:54Z",
+      "side": 1,
+      "message": "ACK, it is unusual. I\u0027ve wrapped this safe-get in its own function to use defer instead, but I think it is actually worse that way.",
+      "parentUuid": "09f25f67_a675320f",
+      "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "74f71c1b_0ffd1c91",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49e08a55_36445224",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-19T21:18:54Z",
+      "side": 1,
+      "message": "\u003e You don\u0027t have a close here.  I see a comment above, but there should be a comment here at least.\n\nTODO added.\n\n\u003e My bigger concern is that you\u0027re persisting process state across RPC calls in an environment that isn\u0027t designed to support that (are you using AppEngine standard or flex?).\n\nPlenty of process state is shared across RPC calls in both appengine standard and flex enviroment, and the luci-gae libraries are built around making use of this. The most prominent example I can think of is the luci/gae ts_mon library, which buffers metrics within a processes\u0027s memory between tsmon flushes.\n\n\u003e Two things I think of immediately are, what happens if the instance restarts betwee RPC calls,\n\nThen the old batchers are closed, and new ones created.\n\n\u003e and what happens if there are two instances serving RPC calls for the same scheduler?\n\nThis is why the appengine app is currently configured for manual single-instance scaling. Once the CPU load becomes too much for this, it will be necessary to implement some kind of scheduler leasing mechanism between different concurrent instances. But anyway this is the central nut that we need to crack to to address the problem of single-datastore-entity contention. Deferring work on that until I can see how big and soon a problem it is.",
+      "parentUuid": "74f71c1b_0ffd1c91",
+      "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61b3f25d_2a6b507d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-19T21:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c030699_97c43b49",
+      "range": {
+        "startLine": 103,
+        "startChar": 10,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
