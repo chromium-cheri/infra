@@ -17,6 +17,8 @@ package scheduler
 import (
 	"context"
 	"fmt"
+	"sort"
+	"strings"
 	"time"
 
 	"infra/qscheduler/qslib/protos"
@@ -51,6 +53,8 @@ type state struct {
 	// about them.
 }
 
+type fanoutClass string
+
 // TaskRequest represents a queued or running task TaskRequest.
 type TaskRequest struct {
 	// ID is the ID of this request.
@@ -84,6 +88,24 @@ func requestProto(r *TaskRequest, mb *mapBuilder) *protos.TaskRequest {
 		ProvisionableLabelIds: mb.ForSet(r.ProvisionableLabels),
 		BaseLabelIds:          mb.ForSet(r.BaseLabels),
 	}
+}
+
+// fanoutClass returns a string that uniquely identifies this task's account
+// and provisionable labels, and thus identifies the fanout class to be
+// used for this account.
+//
+// TODO(akeshet): Memoize the return value to avoid cost of recomputation.
+func (t *TaskRequest) fanoutClass() fanoutClass {
+	if t.AccountID == "" {
+		return ""
+	}
+
+	var provisionable sort.StringSlice = t.ProvisionableLabels.ToSlice()
+	provisionable.Sort()
+	fanoutItems := []string{string(t.AccountID)}
+	fanoutItems = append(fanoutItems, provisionable...)
+	seperator := "$;~$"
+	return fanoutClass(strings.Join(fanoutItems, seperator))
 }
 
 // taskRun represents the run-related information about a running task.
