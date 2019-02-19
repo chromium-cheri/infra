@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "361d5fdd_56433f53",
+        "filename": "go/src/infra/tricium/appengine/frontend/queue.yaml",
+        "patchSetId": 19
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-19T21:21:04Z",
+      "side": 1,
+      "message": "Or even not allowed, perhaps, I just tried to upload this version and got:\n\n01:18 PM Uploading task queue entries.\nError 400: --- begin server output ---\nInvalid queue configuration. Refill rate must not be specified for pull-based queue.\n--- end server output ---",
+      "parentUuid": "6ea6c312_d233348b",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "d6861d38874105b3234a539d081c478b8b6b7153",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5dc5c46_43922a94",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 19
