@@ -28,11 +28,12 @@ export class MrApp extends ReduxMixin(PolymerElement) {
           'safeTypesBridge': security.polymer_resin.noclosure_bridge,
         });
       </script>
-      <mr-header project-name="[[projectName]]" user-display-name="[[userDisplayName]]" login-url="[[loginUrl]]" logout-url="[[logoutUrl]]">
-        <template is="dom-if" if="[[subheader]]">
-          <span slot="subheader">&gt; [[subheader]]</span>
-        </template>
-      </mr-header>
+      <mr-header
+        project-name="[[projectName]]"
+        user-display-name="[[userDisplayName]]"
+        login-url="[[loginUrl]]"
+        logout-url="[[logoutUrl]]"
+      ></mr-header>
       <main></main>
     `;
   }
