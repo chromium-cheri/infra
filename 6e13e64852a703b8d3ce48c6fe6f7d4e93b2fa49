@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "623759f4_068e7cd2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internal-list-drone-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-19T17:01:02Z",
+      "side": 1,
+      "message": "s/2018/2019/",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "6e13e64852a703b8d3ce48c6fe6f7d4e93b2fa49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
