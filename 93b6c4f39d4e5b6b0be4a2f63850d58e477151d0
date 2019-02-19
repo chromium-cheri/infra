@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09086d3d_742d5ac7",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-19T20:59:26Z",
+      "side": 1,
+      "message": "style: Don\u0027t say thread in Go, prefer concurrent, goroutine, etc.\n\nExample https://godoc.org/sync#Map\n\nMap is like a Go map[interface{}]interface{} but is safe for concurrent use by multiple goroutines\n\nPractically speaking, there is a distinction between being threadsafe and safe for concurrent use, if you\u0027re dabbling with unsafe or CGo (using C code) then threadsafe !\u003d concurrent/goroutine safe.",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 13
+      },
+      "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09f25f67_a675320f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-19T20:59:26Z",
+      "side": 1,
+      "message": "It\u0027s unusual to call unlock like this without defer.  I see that you\u0027re avoiding issues locking twice in this function, but it\u0027s easy to overlook in a hurry and cause runtime errors if someone rewrites this.",
+      "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f71c1b_0ffd1c91",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-19T20:59:26Z",
+      "side": 1,
+      "message": "You don\u0027t have a close here.  I see a comment above, but there should be a comment here at least.\n\nMy bigger concern is that you\u0027re persisting process state across RPC calls in an environment that isn\u0027t designed to support that (are you using AppEngine standard or flex?).  Two things I think of immediately are, what happens if the instance restarts betwee RPC calls, and what happens if there are two instances serving RPC calls for the same scheduler?",
+      "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c030699_97c43b49",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-19T20:59:26Z",
+      "side": 1,
+      "message": "nit: you don\u0027t need to make a pointer here.",
+      "range": {
+        "startLine": 103,
+        "startChar": 10,
+        "endLine": 103,
+        "endChar": 11
+      },
+      "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
