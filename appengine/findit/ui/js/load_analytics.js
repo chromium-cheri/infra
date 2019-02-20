@@ -13,4 +13,5 @@ m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
 })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
 
 ga('create', 'UA-118440270-1', 'auto');
-ga('send', 'pageview');
+// Use the url path so that parameters are stripped out automatically.
+ga('send', 'pageview', document.location.pathname);
