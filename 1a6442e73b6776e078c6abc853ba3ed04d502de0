@@ -137,6 +137,30 @@
       "revId": "1a6442e73b6776e078c6abc853ba3ed04d502de0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8e2380b_6868303c",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-20T18:24:33Z",
+      "side": 1,
+      "message": "There is already an API endpoint for fetching comment data, but that does require changing comments to load async. \n\nThat said, if we did that, we could potentially try using the whole mr-comments component that exists on the FLT page rather than trying to pass in JSON parseable data through EZT. I think that might not be a bad idea because it would get us another step closer to users being comfortable with the new page style rather than old, especially if we used this as an opportunity to style the comment section to look like an in-between version of the two pages. \n\nI think that adds more work to this CL though. I\u0027ll leave that up to Edward to decide. At the very least, I think we should use a more standard JSON encoding function if we stick with this approach.",
+      "parentUuid": "dc46c764_023a75df",
+      "range": {
+        "startLine": 326,
+        "startChar": 4,
+        "endLine": 327,
+        "endChar": 69
+      },
+      "revId": "1a6442e73b6776e078c6abc853ba3ed04d502de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
