@@ -46,6 +46,30 @@
       "revId": "fe9cf346989c05e6f437ce0b5a2d72cea3215df6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "287ec3a9_13c61661",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-20T21:35:29Z",
+      "side": 1,
+      "message": "Ack. original_id_to_rerun_id_map?",
+      "parentUuid": "e1acfc9e_cd88dc19",
+      "range": {
+        "startLine": 142,
+        "startChar": 31,
+        "endLine": 142,
+        "endChar": 48
+      },
+      "revId": "fe9cf346989c05e6f437ce0b5a2d72cea3215df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
