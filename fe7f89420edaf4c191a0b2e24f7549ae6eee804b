@@ -22,6 +22,30 @@
       "revId": "fe7f89420edaf4c191a0b2e24f7549ae6eee804b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8048af7_0946b6c3",
+        "filename": "appengine/monorail/static_src/elements/mr-header/mr-search-bar.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-20T23:04:41Z",
+      "side": 1,
+      "message": "Sorry, forgot to respond to this earlier. This will not be intercepted, but for now I\u0027m avoiding using page.js here since this iwll eventually be on all pages. I can change this after http://crbug.com/monorail/4973",
+      "parentUuid": "b8d1953a_b14f2d9c",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 49
+      },
+      "revId": "fe7f89420edaf4c191a0b2e24f7549ae6eee804b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
