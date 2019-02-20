@@ -72,7 +72,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 	originalToRerunID := make(map[string]string)
 	for i, original := range originalRequests {
 		originalID := originalIDs[i]
-		newRequest, err := createRerunRequest(original, siteEnv)
+		newRequest, err := createRerunRequest(original, originalID, siteEnv)
 		if err != nil {
 			return errors.Annotate(err, fmt.Sprintf("rerun task %s", originalID)).Err()
 		}
@@ -111,7 +111,7 @@ func getSwarmingRequestsForIds(ctx context.Context, IDs []string, s *swarming.Se
 }
 
 // createRerunRequest modifies a request to produce rerun a Skylab task.
-func createRerunRequest(original *swarming.SwarmingRpcsTaskRequest, siteEnv site.Environment) (*swarming.SwarmingRpcsNewTaskRequest, error) {
+func createRerunRequest(original *swarming.SwarmingRpcsTaskRequest, originalID string, siteEnv site.Environment) (*swarming.SwarmingRpcsNewTaskRequest, error) {
 	newURL := generateAnnotationURL(siteEnv)
 	for _, s := range original.TaskSlices {
 		cmd := s.Properties.Command
@@ -127,6 +127,8 @@ func createRerunRequest(original *swarming.SwarmingRpcsTaskRequest, siteEnv site
 	}
 
 	addedRerunTag := false
+	addedOriginalIDTag := false
+	originalIDTag := "retry_original_task_id:" + originalID
 	for i, t := range original.Tags {
 		if strings.HasPrefix(t, "log_location:") {
 			original.Tags[i] = "log_location:" + newURL
@@ -135,9 +137,17 @@ func createRerunRequest(original *swarming.SwarmingRpcsTaskRequest, siteEnv site
 			original.Tags[i] = "skylab-tool:rerun-tasks"
 			addedRerunTag = true
 		}
+		if strings.HasPrefix(t, "retry_original_task_id:") {
+			original.Tags[i] = originalIDTag
+			addedOriginalIDTag = true
+		}
 	}
+
 	if !addedRerunTag {
 		original.Tags = append(original.Tags, "skylab-tool:rerun-tasks")
+	}
+	if !addedOriginalIDTag {
+		original.Tags = append(original.Tags, originalIDTag)
 	}
 
 	return newTaskRequest(original.Name, original.Tags, original.TaskSlices, original.Priority), nil
