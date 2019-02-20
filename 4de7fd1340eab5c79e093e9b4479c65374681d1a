@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dab61ac0_f0ac0c25",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-20T22:11:48Z",
+      "side": 1,
+      "message": "Why is this change needed, and why is it needed for this CL?",
+      "revId": "4de7fd1340eab5c79e093e9b4479c65374681d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d06e1c_36cb6068",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-20T22:11:48Z",
+      "side": 1,
+      "message": "Why is this change needed, and why is it needed for this CL?",
+      "revId": "4de7fd1340eab5c79e093e9b4479c65374681d1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
