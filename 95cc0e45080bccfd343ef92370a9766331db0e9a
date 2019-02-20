@@ -46,6 +46,30 @@
       "revId": "95cc0e45080bccfd343ef92370a9766331db0e9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b4355419_6544117e",
+        "filename": "go/src/infra/tools/kitchen/cookflags/logdog_flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-02-20T20:17:54Z",
+      "side": 0,
+      "message": "oops, failed to upload the local change before committing\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1479261",
+      "parentUuid": "99080145_bfea60bb",
+      "range": {
+        "startLine": 46,
+        "startChar": 21,
+        "endLine": 46,
+        "endChar": 57
+      },
+      "revId": "95cc0e45080bccfd343ef92370a9766331db0e9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
