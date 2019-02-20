@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8611ba47_2fe959a1",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-20T01:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c9b2eca_0a9e4da5",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 23
+      },
+      "revId": "c7469e00a3fed3ec25c9ba000e5824d0ac87bfb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bac46a9_30dfb40c",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "193642db_e6727860",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-20T01:45:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5bac46a9_30dfb40c",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 44
+      },
+      "revId": "c7469e00a3fed3ec25c9ba000e5824d0ac87bfb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f7714c9_e8321dd7",
         "filename": "appengine/monorail/static_src/elements/mr-header/mr-header.js",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-19T22:32:32Z",
       "side": 1,
       "message": "nit: It wasn\u0027t super clear for me that I could click this, or what to expect after clicking it.",
+      "range": {
+        "startLine": 74,
+        "startChar": 6,
+        "endLine": 74,
+        "endChar": 66
+      },
+      "revId": "c7469e00a3fed3ec25c9ba000e5824d0ac87bfb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b53f2d29_956266fe",
+        "filename": "appengine/monorail/static_src/elements/mr-header/mr-header.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-20T01:45:06Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s useful to know! I changed this to a home icon for now. I think that hsould make it feel clickable.",
+      "parentUuid": "4f7714c9_e8321dd7",
       "range": {
         "startLine": 74,
         "startChar": 6,
