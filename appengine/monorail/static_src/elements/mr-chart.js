@@ -27,12 +27,14 @@ export default class MrChart extends HTMLElement {
     // Set up DOM and initialize chart onto canvas.
     const shadowRoot = this.attachShadow({mode: 'open'});
     shadowRoot.appendChild(this._template().content.cloneNode(true));
-    const ctx = shadowRoot.getElementById('canvas').getContext('2d');
+    this.canvas = shadowRoot.getElementById('canvas');
+    const ctx = this.canvas.getContext('2d');
     this.chart = new window.Chart(ctx, this._chartConfig(this.indices, this.values));
     this.progressBar = shadowRoot.querySelector('progress');
     this.endDateInput = shadowRoot.getElementById('end-date');
     this.unsupportedFieldsEl = shadowRoot.getElementById('unsupported-fields');
     this.searchLimitEl = shadowRoot.getElementById('search-limit-message');
+    this.downloadEl = shadowRoot.querySelector('a#download');
 
     // Set up pRPC client.
     this.prpcClient = new AutoRefreshPrpcClient(
@@ -72,6 +74,10 @@ export default class MrChart extends HTMLElement {
       } else {
         this.progressBar.style.visibility = 'visible';
         this.endDateInput.disabled = true;
+      }
+
+      if (this.downloadEl) {
+        this.downloadEl.href = this.canvas.toDataURL('image/png;base64');
       }
 
       this._animationFrameRequested = false;
@@ -239,6 +245,24 @@ export default class MrChart extends HTMLElement {
           transition: width 1s;
           background-color: rgb(54, 162, 235);
         }
+        .actions {
+          margin: 1em 0 0;
+          padding: 1em 0;
+          text-align: center;
+        }
+        /* TODO: Unify this with outer .buttonify */
+        .buttonify {
+          font-size: 100%;
+          background: var(--chops-button-bg);
+          color: var(--chops-button-color) !important;
+          padding: 6.1px 10px;
+          margin-right: .6em;
+          border: var(--chops-button-border);
+          border-radius: var(--chops-button-radius);
+          box-shadow: var(--chops-shadow);
+          cursor: pointer;
+          text-decoration: none;
+        }
       </style>
       <div id="container">
         <canvas id="canvas"></canvas>
@@ -249,9 +273,19 @@ export default class MrChart extends HTMLElement {
             Note: Some results are not being counted.
             Please narrow your query.
           </p>
-          <label for="end-date">Choose end date:</label>
-          <br />
-          <input type="date" id="end-date" name="end-date" value="" />
+          <div>
+            <label for="end-date">Choose end date:</label>
+            <br />
+            <input type="date" id="end-date" name="end-date" value="" />
+          </div>
+          <div class="actions">
+            <a href=""
+              id="download"
+              download="monorail-chart.png"
+              class="buttonify secondary">
+              Download Chart as PNG
+            </a>
+          </div>
         </div>
       </div>
     `;
