@@ -37,14 +37,10 @@ func (p *LogDogFlags) register(fs *flag.FlagSet) {
 			"be specified multiple times.")
 }
 
-func (p *LogDogFlags) setupAndValidate() error {
-	if p.AnnotationURL.IsZero() && p.FilePath == "" {
-		return inputError("LogDog flag (-logdog-only) requires -logdog-annotation-url or -logdog-debug-out-file")
-	}
+func (p *LogDogFlags) validate() error {
 	if p.AnnotationURL.IsZero() {
 		return inputError("-logdog-debug-out-file requires -logdog-annotation-url")
 	}
-
 	return nil
 }
 
