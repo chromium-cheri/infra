@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47e8f9e0_f7dbc2d9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-20T23:45:37Z",
+      "side": 1,
+      "message": "Is this bug meant to be linked? AFAICT, it seems like this CL doesn\u0027t add deleting attachments, which I think is a separate feature from deleting comments.",
+      "range": {
+        "startLine": 9,
+        "startChar": 5,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "5d5cf23d6580d546e9e3d7bb84809e50ec47ae81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83645651_c5fe0d9b",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-20T23:45:37Z",
+      "side": 1,
+      "message": "The MP4 attachment overflows in the comment area for me: https://screenshot.googleplex.com/zAu5MctUzw8.png \n\nWould it be possible to find a way to make sure it decreases in size based on the comment size?",
+      "range": {
+        "startLine": 74,
+        "startChar": 8,
+        "endLine": 74,
+        "endChar": 29
+      },
+      "revId": "5d5cf23d6580d546e9e3d7bb84809e50ec47ae81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
