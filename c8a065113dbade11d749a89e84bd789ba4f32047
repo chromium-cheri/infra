@@ -45,6 +45,54 @@
       "revId": "c8a065113dbade11d749a89e84bd789ba4f32047",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b49bfebe_4ab8f98a",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-20T23:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe858bea_408f03f3",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 254,
+        "endChar": 56
+      },
+      "revId": "c8a065113dbade11d749a89e84bd789ba4f32047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f69f8ef5_d60d7312",
+        "filename": "go/deps.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-20T23:01:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48821ee9_dc6b3594",
+      "range": {
+        "startLine": 254,
+        "startChar": 57,
+        "endLine": 254,
+        "endChar": 61
+      },
+      "revId": "c8a065113dbade11d749a89e84bd789ba4f32047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
