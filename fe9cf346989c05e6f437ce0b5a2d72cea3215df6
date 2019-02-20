@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f641072a_bbcf7e9d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-20T21:57:27Z",
+      "side": 1,
+      "message": "Let\u0027s avoid adding boolean switch flags.\n\nThis parameter is an if statement disguised as a function.  Why not pull the if statement out?\n\n if c.outputJSON {\n     printJSONMap()\n } else {\n     printIDMap()\n }\n\nSupplemental leisure reading \nhttp://www.informit.com/articles/article.aspx?p\u003d1392524\nhttps://medium.com/@amlcurran/clean-code-the-curse-of-a-boolean-parameter-c237a830b7a3",
+      "range": {
+        "startLine": 139,
+        "startChar": 74,
+        "endLine": 139,
+        "endChar": 91
+      },
+      "revId": "fe9cf346989c05e6f437ce0b5a2d72cea3215df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ae161e07_4596aaf6",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 2
