@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3853753d_369429c5",
+        "filename": "crdx/chopsui-npm/webpack.config.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-02-20T16:02:23Z",
+      "side": 0,
+      "message": "It\u0027s good to not need this for devserver, but if we want to push the demos (as static files) to a GAE app in prod we\u0027ll still need a dist output dir of some kind, no?",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "08572dc5784904d85fe6dfc33aeada2443b5ef91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
