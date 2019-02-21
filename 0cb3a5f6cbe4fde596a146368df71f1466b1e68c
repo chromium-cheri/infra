@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9427042b_f45e4324",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-21T19:54:08Z",
+      "side": 1,
+      "message": "infra.git has a different bug format, example https://chromium-review.googlesource.com/c/infra/infra/+/1478441",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 19
+      },
+      "revId": "0cb3a5f6cbe4fde596a146368df71f1466b1e68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9dede69_0fa2d99e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-21T19:54:08Z",
+      "side": 1,
+      "message": "I think this could be simpler if you just remove the original tags if present, and add the new ones after, so you don\u0027t need these added flags, which I think are a bit of a smell.\n\nAny task that\u0027s using skylab_swarming_worker must have a log_location:, so you have a little bug here in that you don\u0027t have an added flag for log_location.\n\n\tfor i :\u003d 0; i \u003c len(original.Tags); {\n\t\tt :\u003d original.Tags[i]\n\t\tswitch {\n\t\tcase strings.HasPrefix(t, \"log_location:\"):\n\t\t\toriginal.Tags \u003d removeElem(original.Tags, i)\n\t\tcase strings.HasPrefix(t, \"skylab-tool:\"):\n\t\t\toriginal.Tags \u003d removeElem(original.Tags, i)\n\t\tcase strings.HasPrefix(t, \"retry_original_task_id:\"):\n\t\t\toriginal.Tags \u003d removeElem(original.Tags, i)\n\t\tdefault:\n\t\t\ti++\n\t\t}\n\t}\n\toriginal.Tags \u003d append(original.Tags, \"tag1\", \"tag2\")\n\n func removeElem(s []string, i int) []string {\n\t last :\u003d len(s) -1 \n\t s[i] \u003d s[last]\n\t return s[:last]\n }",
+      "revId": "0cb3a5f6cbe4fde596a146368df71f1466b1e68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63e7b86b_834771ba",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-21T19:54:08Z",
+      "side": 1,
+      "message": "Since everything else uses underscores, having this one tag use dashes is inconsistent.",
+      "revId": "0cb3a5f6cbe4fde596a146368df71f1466b1e68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
