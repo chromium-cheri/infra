@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9790aa07_3a0a07c7",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-21T18:25:15Z",
+      "side": 1,
+      "message": "\u003e Missing semicolon.\n\u003e To disable, add: // eslint-disable-line semi\n\nPlease Fix",
+      "parentUuid": "65a027b3_2352298e",
+      "revId": "1688f131dffc59e4fc9fee66caf35bcd6af0ee18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

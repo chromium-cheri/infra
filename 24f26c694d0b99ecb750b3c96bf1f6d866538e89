@@ -46,6 +46,30 @@
       "revId": "24f26c694d0b99ecb750b3c96bf1f6d866538e89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5157de1b_1b49fcd3",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-21T18:25:15Z",
+      "side": 1,
+      "message": "Thanks for double-checking!",
+      "parentUuid": "6f9ae424_58b7e256",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "24f26c694d0b99ecb750b3c96bf1f6d866538e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
