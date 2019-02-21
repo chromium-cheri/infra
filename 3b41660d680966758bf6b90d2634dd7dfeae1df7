@@ -16,6 +16,24 @@
       "revId": "3b41660d680966758bf6b90d2634dd7dfeae1df7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29160b4d_9ccffa93",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-02-21T01:41:32Z",
+      "side": 1,
+      "message": "Done.\n\nI also dropped the else following this golint advice:\n\"if block ends with a return statement, so drop this else and outdent its block\"",
+      "parentUuid": "61ceb047_b966edcf",
+      "revId": "3b41660d680966758bf6b90d2634dd7dfeae1df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
