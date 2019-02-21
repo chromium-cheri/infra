@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "383d5f21_e3817bf3",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-21T21:20:30Z",
+      "side": 1,
+      "message": "What about making the button background darker, as in the EZT page?",
+      "parentUuid": "7d1b4903_40f91ba7",
+      "range": {
+        "startLine": 183,
+        "startChar": 24,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "d814307223540fa0751bfe1ca23676185a507f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "61650da1_74246a07",
         "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "dc3baf1b_a2e50582",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-21T21:20:30Z",
+      "side": 1,
+      "message": "This is guarded by a \u003ctemplate if\u003d\"[[comment.canDelete]]\"\u003e so that only users that can delete comments can delete attachment (as was done in EZT pages).",
+      "parentUuid": "61650da1_74246a07",
+      "revId": "d814307223540fa0751bfe1ca23676185a507f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "264202cf_3cacfba2",
         "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
         "patchSetId": 1
@@ -53,6 +95,24 @@
       "writtenOn": "2019-02-21T20:55:32Z",
       "side": 1,
       "message": "Nit: I think the attachment filename should probably also be hidden when deleted since I think sometimes the filename itself could contain sensitive data.",
+      "revId": "d814307223540fa0751bfe1ca23676185a507f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29bbee92_f0d2e311",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-21T21:20:30Z",
+      "side": 1,
+      "message": "This is how it\u0027s done on the EZT page, and perhaps is good to have some indication of what the attachment is about if you want to un-delete it.\nI think I\u0027ll leave it as is.",
+      "parentUuid": "264202cf_3cacfba2",
       "revId": "d814307223540fa0751bfe1ca23676185a507f42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
