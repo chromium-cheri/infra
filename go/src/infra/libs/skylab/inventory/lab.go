@@ -15,11 +15,12 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
-const labFilename = "lab.textpb"
+// LabFilename is the name of inventory file for DUT etc.
+const LabFilename = "lab.textpb"
 
 // LoadLab loads lab inventory information from the inventory data directory.
 func LoadLab(dataDir string) (*Lab, error) {
-	b, err := ioutil.ReadFile(filepath.Join(dataDir, labFilename))
+	b, err := ioutil.ReadFile(filepath.Join(dataDir, LabFilename))
 	if err != nil {
 		return nil, errors.Annotate(err, "load lab inventory %s", dataDir).Err()
 	}
@@ -52,7 +53,7 @@ func WriteLab(lab *Lab, dataDir string) error {
 	if err := LoadLabFromString(labStr, &relab); err != nil {
 		return errors.Annotate(err, "validate lab inventory written to %s", dataDir).Err()
 	}
-	if err := oneShotWriteFile(dataDir, labFilename, labStr); err != nil {
+	if err := oneShotWriteFile(dataDir, LabFilename, labStr); err != nil {
 		return errors.Annotate(err, "write lab inventory %s", dataDir).Err()
 	}
 	return nil
