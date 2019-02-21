@@ -22,6 +22,30 @@
       "revId": "24f26c694d0b99ecb750b3c96bf1f6d866538e89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9ae424_58b7e256",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-21T18:09:24Z",
+      "side": 1,
+      "message": "Set the hostname explicitly https://developers.google.com/analytics/devguides/collection/analyticsjs/field-reference#hostname\n\nAccording to https://developers.google.com/analytics/devguides/collection/analyticsjs/single-page-applications#tracking_virtual_pageviews , the original version might be fine too.",
+      "parentUuid": "78559e94_f4d2a174",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "24f26c694d0b99ecb750b3c96bf1f6d866538e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
