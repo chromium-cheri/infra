@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "61ceb047_b966edcf",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-21T01:11:41Z",
+      "side": 1,
+      "message": "merge this with the if\n\n if err :\u003d foo(); err !\u003d nil {}\n\nThis is fine, but printing usually returns two values, a count and an error.  You\u0027re discarding both of these values from Fprintf in your print functions.  If you make both of the print functions return error or (int, error), you can reduce the amount of branched code in the if, since the error handling is the same\n\n if c.outputJSON {\n   _, err \u003d printJSONMap()  // (int, error)\n } else {\n   _, err \u003d printIDMap()\n }\n if err !\u003d nil {\n   return err\n }\n return nil\n\nIn this particular case, you could also simplify it to\n\n if c.outputJSON {\n   _, err \u003d printJSONMap()  // (int, error)\n } else {\n   _, err \u003d printIDMap()\n }\n return err\n\nor\n\n if c.outputJSON {\n   return printJSONMap()  // error\n } else {\n   return printIDMap()\n }",
+      "revId": "3b41660d680966758bf6b90d2634dd7dfeae1df7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
