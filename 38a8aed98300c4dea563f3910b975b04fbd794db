@@ -86,6 +86,30 @@
       "revId": "38a8aed98300c4dea563f3910b975b04fbd794db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "202c81ad_cb0cca9d",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-21T22:04:21Z",
+      "side": 1,
+      "message": "Err, I had confused the !\u003d above and somehow assumed it was \u003d\u003d.",
+      "parentUuid": "6ea30b52_4cded71a",
+      "range": {
+        "startLine": 377,
+        "startChar": 48,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "38a8aed98300c4dea563f3910b975b04fbd794db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
