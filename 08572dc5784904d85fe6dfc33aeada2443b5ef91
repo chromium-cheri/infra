@@ -22,6 +22,30 @@
       "revId": "08572dc5784904d85fe6dfc33aeada2443b5ef91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c42e5d8d_f325516f",
+        "filename": "crdx/chopsui-npm/webpack.config.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-02-21T01:36:16Z",
+      "side": 0,
+      "message": "For posterity: we spoke offline. Instead of pushing demos as a GAE app, we can run them as a static page in JSBin or CodePen that imports the components from unpkg.com.",
+      "parentUuid": "3853753d_369429c5",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 15
+      },
+      "revId": "08572dc5784904d85fe6dfc33aeada2443b5ef91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
