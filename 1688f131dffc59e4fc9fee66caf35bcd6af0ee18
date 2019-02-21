@@ -17,6 +17,24 @@
       "revId": "1688f131dffc59e4fc9fee66caf35bcd6af0ee18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7da4a55_c8dee528",
+        "filename": "appengine/findit/ui/js/load_analytics.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-21T20:26:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9790aa07_3a0a07c7",
+      "revId": "1688f131dffc59e4fc9fee66caf35bcd6af0ee18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
