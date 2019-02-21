@@ -1,0 +1,27 @@
+// Copyright 2019 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "infra/appengine/cros-tko/api/tko/v1/tko.proto";
+
+package tko_service;
+
+// TestResults service helps to manage test results.
+service TestResults {
+  // Query a test view by its task ID (afe_job_id or skylab task id).
+  rpc QueryByID(QueryByIdRequest) returns (QueryByIdResponse);
+}
+
+message QueryByIdRequest {
+  // task ID for the test to query.
+  string task_id = 1;
+
+  // task type for the test to query.
+  string task_reference_type = 2;
+}
+
+message QueryByIdResponse {
+  TestResultInfo results = 1;
+}

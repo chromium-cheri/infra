@@ -1,0 +1,29 @@
+// Copyright 2019 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package crostko.config;
+
+option go_package = "config";
+
+// Note: docstrings use generated go style variable names.
+
+// Config is the configuration data served by luci-config for this app.
+message Config {
+  // Auth describes which access levels are granted to which groups.
+  Auth auth = 1;
+}
+
+message Auth {
+  // AdminGroup is the luci-auth group controlling access to the administrative
+  // endpoints of this server.
+  //
+  // Members of this group also receive read access.
+  string admin_group = 1;
+
+  // ReadGroup is the luci-auth group controlloing access to the read
+  // endpoints of the server.
+  string view_group = 2;
+}
