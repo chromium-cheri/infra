@@ -373,6 +373,17 @@ func filterChanges(c context.Context, repo *tricium.RepoDetails, changes []gr.Ch
 			}.Infof(c, "Skipping change with skip footer.")
 			continue
 		}
+		if change.Revisions[change.CurrentRevision].Kind != "REWORK" {
+			// REWORK is the revision kind that involves real code change.
+			// For other possible values of Kind, see:
+			// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#revision-info
+			logging.Fields{
+				"changeID": change.ID,
+				"revision": change.CurrentRevision,
+				"kind":     change.Revisions[change.CurrentRevision].Kind,
+			}.Infof(c, "Skipping revision with no code change.")
+			continue
+		}
 		if !isAuthorAllowed(c, change, repo.WhitelistedGroup) {
 			logging.Fields{
 				"changeID": change.ID,
