@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7e9a2dcd_d9ba7d3f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-21T01:12:50Z",
+      "side": 1,
+      "message": "ACK, though that ship has sailed at this point.",
+      "parentUuid": "ed792e82_ef2902d3",
+      "range": {
+        "startLine": 54,
+        "startChar": 71,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "117358d4c37c48f4d47ff7d0c2e0c3b46e424a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "803b1720_f063e887",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "117358d4c37c48f4d47ff7d0c2e0c3b46e424a6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a03900c0_506af432",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-21T01:12:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "803b1720_f063e887",
+      "revId": "117358d4c37c48f4d47ff7d0c2e0c3b46e424a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
