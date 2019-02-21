@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed792e82_ef2902d3",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-21T01:03:48Z",
+      "side": 1,
+      "message": "If you used a defined type for the balance amount, you could probably avoid having to change most of these.  I don\u0027t think you\u0027ll run into too much trouble with types since Go allows assigning \"base\" types to defined types https://golang.org/ref/spec#Assignability",
+      "range": {
+        "startLine": 54,
+        "startChar": 71,
+        "endLine": 54,
+        "endChar": 78
+      },
+      "revId": "117358d4c37c48f4d47ff7d0c2e0c3b46e424a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803b1720_f063e887",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-21T01:03:48Z",
+      "side": 1,
+      "message": "this is kind of ugly. you can define a simple helper.",
+      "revId": "117358d4c37c48f4d47ff7d0c2e0c3b46e424a6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
