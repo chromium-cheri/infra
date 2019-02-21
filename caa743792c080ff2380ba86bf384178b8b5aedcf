@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f26e5bf6_bb7c0659",
+        "filename": "appengine/monorail/services/usergroup_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-21T23:34:15Z",
+      "side": 1,
+      "message": "This would need to be g[1] because the cols value on line 443 is being changed to have email before group_id.",
+      "revId": "caa743792c080ff2380ba86bf384178b8b5aedcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
