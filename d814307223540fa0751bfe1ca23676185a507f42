@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d1b4903_40f91ba7",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-21T20:55:32Z",
+      "side": 1,
+      "message": "Nit: I think the white background here feels a bit hard to read against the very light grey background. I\u0027d consider making either the button background transparent or bumping up the attachment background one shade of gray or so up.",
+      "range": {
+        "startLine": 183,
+        "startChar": 24,
+        "endLine": 183,
+        "endChar": 45
+      },
+      "revId": "d814307223540fa0751bfe1ca23676185a507f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61650da1_74246a07",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-21T20:55:32Z",
+      "side": 1,
+      "message": "Nit: I think not everyone has permission to delete attachments. If possible, could you either add permission checks or add a TODO/bug to add them later?",
+      "revId": "d814307223540fa0751bfe1ca23676185a507f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "264202cf_3cacfba2",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-21T20:55:32Z",
+      "side": 1,
+      "message": "Nit: I think the attachment filename should probably also be hidden when deleted since I think sometimes the filename itself could contain sensitive data.",
+      "revId": "d814307223540fa0751bfe1ca23676185a507f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
