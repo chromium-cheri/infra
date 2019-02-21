@@ -100,6 +100,7 @@ func (s *Store) Save(ctx context.Context, q *types.QScheduler) error {
 // Load loads the SchedulerPool with the given id from datastore and returns it.
 func (s *Store) Load(ctx context.Context) (*types.QScheduler, error) {
 	dst := &datastoreEntity{QSPoolID: s.entityID}
+	datastore.NewQuery(kindSchedulerBytes)
 	if err := datastore.Get(ctx, dst); err != nil {
 		e := errors.Wrap(err, "unable to get state entity")
 		return nil, status.Error(codes.NotFound, e.Error())
@@ -168,6 +169,26 @@ type datastoreEntity struct {
 	// ConfigData is the SchedulerPoolConfig object, serialized to protobuf
 	// binary format.
 	ConfigData []byte `gae:",noindex"`
+}
+
+const kindStateParent = "qschedulerStateParent"
+
+// qschedulerStateParent is the entity that serves as ancestor to all entities
+// for a given qscheduler pool.
+type qschedulerStateParent struct {
+	_kind string `gae:"$kind,qschedulerStateParent"`
+
+	QSPoolID string `gae:"$id"`
+}
+
+const kindSchedulerBytes = "qschedulerSchedulerBytes"
+
+type qschedulerSchedulerBytes struct {
+	_kind string `gae:"$kind,qschedulerSchedulerBytes"`
+
+	// SchedulerData is the qslib/scheduler.Scheduler object serialized to
+	// protobuf binary format.
+	SchedulerData []byte `gae:",noindex"`
 }
 
 // operationRunner returns a read-modify-write function for an operation.
