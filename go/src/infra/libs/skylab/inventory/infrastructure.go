@@ -13,11 +13,12 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
-const infraFilename = "server_db.textpb"
+// InfraFilename is the name of inventory file for servers.
+const InfraFilename = "server_db.textpb"
 
 // LoadInfrastructure loads infrastructure information from the inventory data directory.
 func LoadInfrastructure(dataDir string) (*Infrastructure, error) {
-	b, err := ioutil.ReadFile(filepath.Join(dataDir, infraFilename))
+	b, err := ioutil.ReadFile(filepath.Join(dataDir, InfraFilename))
 	if err != nil {
 		return nil, errors.Annotate(err, "load infrastructure inventory %s", dataDir).Err()
 	}
@@ -41,7 +42,7 @@ func WriteInfrastructure(infrastructure *Infrastructure, dataDir string) error {
 		return errors.Annotate(err, "write infrastructure inventory %s", dataDir).Err()
 	}
 	text := string(rewriteMarshaledTextProtoForPython(b.Bytes()))
-	return oneShotWriteFile(dataDir, infraFilename, text)
+	return oneShotWriteFile(dataDir, InfraFilename, text)
 }
 
 // WriteInfrastructureToString marshals infrastructure inventory information into a string.
