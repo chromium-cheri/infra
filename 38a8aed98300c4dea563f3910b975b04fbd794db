@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ee0dd5e0_f547fb8c",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-21T22:02:00Z",
+      "side": 1,
+      "message": "Edited this in latest patchset, oops",
+      "range": {
+        "startLine": 360,
+        "startChar": 0,
+        "endLine": 362,
+        "endChar": 40
+      },
+      "revId": "38a8aed98300c4dea563f3910b975b04fbd794db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0cfabc14_b9781d7d",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 2
@@ -39,6 +62,30 @@
       "revId": "38a8aed98300c4dea563f3910b975b04fbd794db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ea30b52_4cded71a",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-02-21T22:02:00Z",
+      "side": 1,
+      "message": "REWORK is indeed the kind with actual code change, the other kinds all involve only change to parent revision or commit description etc. (I believe); I removed the word \"real\" since maybe that might be clearer or sound better.",
+      "parentUuid": "f7b49ead_120baebe",
+      "range": {
+        "startLine": 377,
+        "startChar": 48,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "38a8aed98300c4dea563f3910b975b04fbd794db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
