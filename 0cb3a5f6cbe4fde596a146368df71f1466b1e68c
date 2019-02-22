@@ -42,6 +42,24 @@
     },
     {
       "key": {
+        "uuid": "8d4205ed_054b0305",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-02-22T02:10:59Z",
+      "side": 1,
+      "message": "I did it with replacement inplace instead.",
+      "parentUuid": "f9dede69_0fa2d99e",
+      "revId": "0cb3a5f6cbe4fde596a146368df71f1466b1e68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63e7b86b_834771ba",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 2
@@ -56,6 +74,24 @@
       "revId": "0cb3a5f6cbe4fde596a146368df71f1466b1e68c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbff3998_0705a639",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-02-22T02:10:59Z",
+      "side": 1,
+      "message": "This tag is already used in multiple other places (create-test, repair and create_suite). Will change it in a separate refactor CL",
+      "parentUuid": "63e7b86b_834771ba",
+      "revId": "0cb3a5f6cbe4fde596a146368df71f1466b1e68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
