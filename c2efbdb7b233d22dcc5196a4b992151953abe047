@@ -22,6 +22,30 @@
       "revId": "c2efbdb7b233d22dcc5196a4b992151953abe047",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c495d8_0faf8254",
+        "filename": "appengine/monorail/static/css/ph_detail.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-22T22:09:30Z",
+      "side": 0,
+      "message": "Done.  I actually went with 4px 8px.",
+      "parentUuid": "660a5e7c_213a9d94",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "c2efbdb7b233d22dcc5196a4b992151953abe047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
