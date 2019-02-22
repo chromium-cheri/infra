@@ -110,6 +110,30 @@
       "revId": "38a8aed98300c4dea563f3910b975b04fbd794db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9933486a_e81bc8fc",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-22T00:24:36Z",
+      "side": 1,
+      "message": "\u003e REWORK is indeed the kind with actual code change, the other kinds all involve only change to parent revision or commit description etc. (I believe); I removed the word \"real\" since maybe that might be clearer or sound better.\n\nThat\u0027s correct.\n\n\nIn the future, one I want CQ at least to get smarter and recognize substantial rebases as if they were reworks. Examples:\n(1)\n   CL -\u003e A -\u003e committed_base -\u003e ....\n   tip -\u003e ... /\n\n  after rebase:\n   CL -\u003e tip -\u003e committed_base -\u003e ...\n   (CL is based on top of some other CL A; then CL is rebased on top of the latest tip)\n \n(2)\n                           CL -\u003e super-committed-base -\u003e ...\n     tip -\u003e [lots of commits ] /\n\n   after rebase:\n\n     CL -\u003e tip-\u003e [lots of commits ] -\u003e super-committed-base -\u003e ...\n\n\n(3) reverse of (1), ie rebase CL on top of some helper CL.",
+      "parentUuid": "202c81ad_cb0cca9d",
+      "range": {
+        "startLine": 377,
+        "startChar": 48,
+        "endLine": 377,
+        "endChar": 53
+      },
+      "revId": "38a8aed98300c4dea563f3910b975b04fbd794db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
