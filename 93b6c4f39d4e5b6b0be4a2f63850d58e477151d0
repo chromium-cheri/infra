@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "51a6bf1d_92d9eae0",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-22T23:43:03Z",
+      "side": 1,
+      "message": "Why did you wrap it in an anonymous function instead of a helper?\n\ne.g.\n\n func getWithLock(m map[string]foo, k string, lk sync.Locker) (foo, bool) {\n   lk.Lock()\n   defer lk.Unlock()\n   k, ok :\u003d m[k]\n   return k, ok\n }\n\n batcher, ok \u003d getWithLock(s.batchers, id, s.batchersLock.RLocker())\n\nor\n\n func (s  *BatchedQSchedulerServer) getBatcher(id) {\n   lk.Lock()\n   defer lk.Unlock()\n   k, ok :\u003d m[k]\n   return k, ok\n }\n\n func  (s  *BatchedQSchedulerServer) getOrCreateBatcher(id) {\n   batcher, ok :\u003d s.getBatcher(id)\n   ...\n }\n\n(in a similar vein, it\u0027s unexpected that a getter method creates objects)",
+      "parentUuid": "aaa98f37_f3f6c7b1",
+      "revId": "93b6c4f39d4e5b6b0be4a2f63850d58e477151d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74f71c1b_0ffd1c91",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/batched_qscheduler.go",
         "patchSetId": 2
