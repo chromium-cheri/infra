@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0e30784a_512b195c",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-22T23:44:58Z",
+      "side": 1,
+      "message": "why do you need this escape hatch?",
+      "revId": "10e62ea4cad7880c14df0891a26a09d6a5bae7b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
