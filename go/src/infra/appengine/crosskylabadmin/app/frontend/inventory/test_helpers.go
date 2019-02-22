@@ -112,47 +112,34 @@ func setupLabInventoryArchive(c context.Context, g *fakes.GitilesClient, duts []
 }
 
 // testDutOnServer contains a subset of the fields in infrastructure servers.
-type testDutOnServer struct {
-	id          string
-	server      string
+type testInventoryServer struct {
+	hostname    string
 	environment inventory.Environment
+	dutIDs      []string
 }
 
 // setupLabInventoryArchive sets up fake gitiles to return the inventory of
 // duts provided.
-func setupInfraInventoryArchive(c context.Context, g *fakes.GitilesClient, duts []testDutOnServer) error {
-	return g.AddArchive(config.Get(c).Inventory, []byte{}, []byte(infraInventoryStrFromDuts(duts)))
-}
-
-// TODO(akeshet): Consider eliminating this helper and marshalling directly to a byte buffer
-// in addArchive.
-func infraInventoryStrFromDuts(duts []testDutOnServer) string {
-	infra := &inventory.Infrastructure{}
-	serversByName := make(map[string]*inventory.Server)
-	for _, d := range duts {
-		server, ok := serversByName[d.server]
-		if !ok {
-			server = dutTestServer(d.server, d.environment)
-			serversByName[d.server] = server
+func setupInfraInventoryArchive(c context.Context, g *fakes.GitilesClient, servers []testInventoryServer) error {
+	infra := &inventory.Infrastructure{
+		Servers: make([]*inventory.Server, 0, len(servers)),
+	}
+	for _, s := range servers {
+		status := inventory.Server_STATUS_PRIMARY
+		hostname := s.hostname
+		env := s.environment
+		server := &inventory.Server{
+			DutUids:     []string{},
+			Environment: &env,
+			Hostname:    &hostname,
+			Roles:       []inventory.Server_Role{inventory.Server_ROLE_SKYLAB_DRONE},
+			Status:      &status,
 		}
-		server.DutUids = append(server.DutUids, d.id)
+		server.DutUids = append(server.DutUids, s.dutIDs...)
+		infra.Servers = append(infra.Servers, server)
 	}
-	infra.Servers = make([]*inventory.Server, 0, len(serversByName))
-	for _, s := range serversByName {
-		infra.Servers = append(infra.Servers, s)
-	}
-
-	return proto.MarshalTextString(infra)
-}
-
-func dutTestServer(serverName string, env inventory.Environment) *inventory.Server {
-	status := inventory.Server_STATUS_PRIMARY
-	return &inventory.Server{
-		Hostname:    &serverName,
-		Environment: &env,
-		Roles:       []inventory.Server_Role{inventory.Server_ROLE_SKYLAB_DRONE},
-		Status:      &status,
-	}
+	infraStr := proto.MarshalTextString(infra)
+	return g.AddArchive(config.Get(c).Inventory, []byte{}, []byte(infraStr))
 }
 
 type trackerPartialFake struct {
