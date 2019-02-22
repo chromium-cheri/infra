@@ -14,6 +14,7 @@ from handlers import completed_build_pubsub_ingestor
 from handlers import home
 from handlers import swarming_pubsub_pipeline_callback
 from handlers import try_job_pubsub_pipeline_callback
+from handlers import url_redirect
 
 from components import endpoints_webapp2
 
@@ -26,6 +27,7 @@ default_web_pages_handler_mappings = [
     ('/_ah/push-handlers/tryjob',
      try_job_pubsub_pipeline_callback.TryJobPubSubPipelineCallback),
     ('/', home.Home),
+    (r'/.*', url_redirect.URLRedirect),
 ]
 default_web_application = webapp2.WSGIApplication(
     default_web_pages_handler_mappings, debug=False)
