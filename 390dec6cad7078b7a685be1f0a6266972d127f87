@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e9f6e16_d3bb1b7d",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/verify_skylab_inventory/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-22T23:51:38Z",
+      "side": 1,
+      "message": "Is there a reason for this to be a separate command instead of a subcommand on the skylab tool?",
+      "revId": "390dec6cad7078b7a685be1f0a6266972d127f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
