@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "660a5e7c_213a9d94",
+        "filename": "appengine/monorail/static/css/ph_detail.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1290219
+      },
+      "writtenOn": "2019-02-22T21:17:05Z",
+      "side": 0,
+      "message": "This is better than before, but text can still wrap too close to the box\u0027s right side.\n\nWhat would you think of this?\n\n  padding: 5px 8px 6px 8px;",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "c2efbdb7b233d22dcc5196a4b992151953abe047",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
