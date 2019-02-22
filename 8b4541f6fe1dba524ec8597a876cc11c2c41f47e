@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "768ca5d1_5fe09181",
+        "filename": "appengine/monorail/static/css/ph_detail.css",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-22T21:19:26Z",
+      "side": 1,
+      "message": "Nit: Now that that borders are gone,WDYT about adjusting the margins a bit here so that the comment text lines up more with the description text? \n\nAlso, unrelated but just in case it\u0027s helpful for this: one tip I learned from esprehn@ back in the day for making CSS look nice was to use pixels in powers of 2 for horizontal margins (ie: 1px, 2px, 4px, 8px, etc). I\u0027ve found it helpful because it makes it easy to make sure things line up nicely if the margins and padding across a UI are based on a system.",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "8b4541f6fe1dba524ec8597a876cc11c2c41f47e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
