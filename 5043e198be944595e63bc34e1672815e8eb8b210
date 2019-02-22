@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a94946d4_469d8564",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-22T22:28:25Z",
+      "side": 1,
+      "message": "nit: slightly prefer adding a minInt helper and during this into\n\ndc :\u003d minInt(len(ds), leastLoadedDronesCount)",
+      "revId": "5043e198be944595e63bc34e1672815e8eb8b210",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
