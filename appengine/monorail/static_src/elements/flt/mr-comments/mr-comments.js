@@ -6,6 +6,7 @@ import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
 import '../../chops/chops-timestamp/chops-timestamp.js';
+import '../../mr-bug-link/mr-bug-link.js';
 import '../../mr-comment-content/mr-comment-content.js';
 import '../../mr-dropdown/mr-dropdown.js';
 import {ReduxMixin, actionCreator} from '../../redux/redux-mixin.js';

@@ -52,32 +52,7 @@
  [end]
 [end]
 
-[for comments]
-  [if-any arg0]
-    [define show_comment][if-any comments.visible_bool]Yes[else]No[end][end]
-  [else]
-    [define show_comment][if-any comments.is_deleted_bool]No[else]Yes[end][end]
-  [end]
-
-  [is show_comment "Yes"]
-    <div class="[if-any comments.is_deleted_bool] delcom ifExpand[end]"
-         id="hc[comments.sequence]">
-      [include "issue-comment-normal-part.ezt" arg0]
-    </div>
-    <div class="[if-any comments.is_deleted_bool]ifCollapse[else]hidden[end]"
-         id="hc[comments.sequence]-deleted">
-      [include "issue-comment-tombstone-part.ezt" arg0]
-    </div>
-  [else]
-    [include "issue-comment-tombstone-part.ezt" arg0]
-  [end][# show_comment]
-[end][#for comments]
-
-
-[if-any cmnt_pagination]
- [if-any cmnt_pagination.visible]
-  <div class="vt issuecomment" width="100%" style="background:#e5ecf9; padding:2px .7em; margin:0">
-   [include "../framework/comment-pagination-part.ezt"]
-  </div>
- [end]
-[end]
+<ezt-dummy-element
+  issue-id="[issue.local_id]"
+  project-name="[projectname]"
+></ezt-dummy-element>
