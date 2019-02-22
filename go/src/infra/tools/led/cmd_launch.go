@@ -46,6 +46,7 @@ containing information about the launched task to stdout.
 			ret.authFlags.Register(&ret.Flags, authOpts)
 
 			ret.Flags.BoolVar(&ret.dump, "dump", false, "Dump swarming task to stdout instead of running it.")
+			ret.Flags.BoolVar(&ret.skipUserTag, "skip-user-tag", false, "Do not add a `user` tag to launched job.")
 
 			return ret
 		},
@@ -58,7 +59,8 @@ type cmdLaunch struct {
 	logCfg    logging.Config
 	authFlags authcli.Flags
 
-	dump bool
+	dump        bool
+	skipUserTag bool
 }
 
 func (c *cmdLaunch) validateFlags(ctx context.Context, args []string) (authOpts auth.Options, err error) {
@@ -124,6 +126,10 @@ func (c *cmdLaunch) Run(a subcommands.Application, args []string, env subcommand
 	if err != nil {
 		errors.Log(ctx, err)
 		return 1
+	}
+
+	if !c.skipUserTag {
+		jd.TopLevel.Tags = append(jd.TopLevel.Tags, "user:"+uid)
 	}
 
 	logging.Infof(ctx, "building swarming task")
