@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3c91bd3_2fefb8be",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-22T23:28:20Z",
+      "side": 1,
+      "message": "Why not make this a field on fanoutCounter?  It\u0027s impossible to use fanoutCounter without it.\n\nAlso, consider making this an interface to restrict and make it clear what behavior fanoutCounter needs.  fanoutCounter only needs, e.g. a GetFanoutForAccount method, and not all of the many other stuff that it could potentially access on SchedulerConfig.",
+      "range": {
+        "startLine": 40,
+        "startChar": 45,
+        "endLine": 40,
+        "endChar": 71
+      },
+      "revId": "b8845750a31357fe857b7467ff202ee880a3ee41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f9ef0fe_fa5de5a5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-22T23:28:20Z",
+      "side": 1,
+      "message": "Just use a strings.Builder?",
+      "revId": "b8845750a31357fe857b7467ff202ee880a3ee41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9576754_d3c30335",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-22T23:28:20Z",
+      "side": 1,
+      "message": "typo, separator.  Also, is there any significance to this weird separator?\n\nAlso, consider making it a constant, whether inside the function or at package level.",
+      "range": {
+        "startLine": 110,
+        "startChar": 1,
+        "endLine": 110,
+        "endChar": 10
+      },
+      "revId": "b8845750a31357fe857b7467ff202ee880a3ee41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
