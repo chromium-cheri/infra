@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a899b4ea_c7b2ef9b",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-02-23T04:59:14Z",
+      "side": 1,
+      "message": "why -checkout-dir had to be added in these cases? doesn\u0027t it have a default value?\n\nbtw, now that we don\u0027t mutate the checkout dir, \".\" is a reasonable default value. Can we make it the default?",
+      "revId": "5f236aff9c686b1bfff53b21aede9016aff30e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
