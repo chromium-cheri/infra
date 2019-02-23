@@ -34,6 +34,24 @@
       "revId": "5f236aff9c686b1bfff53b21aede9016aff30e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e62cbd7_8083d2ae",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-02-23T05:39:40Z",
+      "side": 1,
+      "message": "\u003e checkout-dir doesn\u0027t currently have a default value. \n\nIt does: https://chromium-review.googlesource.com/c/infra/infra/+/1484554/6/go/src/infra/tools/kitchen/cookflags/flags.go#60\n\n\u003e In buildbucket we set it to \u0027kitchen-checkout\u0027.\n\u003e \n\u003e Making the default \u0027.\u0027 would imply that we put the recipe bundle and kitchen in the same directory. \n\nIt wouldn\u0027t really. It wouldn\u0027t imply anything about location of the kitchen binary. I just find it more natural to be able to run \"kitchen cook\" in the directory that contains recipe executable.\n\nNote that I didn\u0027t suggest to change swarming task template. It will continue passing its value, and place kitchen and recipes in different dirs. So the default value doesn\u0027t impact the prod.\n\nNote that CheckoutDir is used only in place: https://chromium-review.googlesource.com/c/infra/infra/+/1484554/6/go/src/infra/tools/kitchen/cook.go#109\nkitchen doesn\u0027t really care about the dir, only about the location of recipes executable. Ideally, it would accept only the location of the executable and assume only its arguments, instead of accepting a dir that contains \"recipes\" executable. But that would be a backward incompatible change from swarmbucket perspective, so we shouldn\u0027t be doing that now.\n\ni am going to resolve this comment because it is not important",
+      "parentUuid": "77a35b7f_7f80c150",
+      "revId": "5f236aff9c686b1bfff53b21aede9016aff30e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
