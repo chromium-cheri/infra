@@ -52,6 +52,24 @@
       "revId": "5f236aff9c686b1bfff53b21aede9016aff30e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb985603_ff324a0a",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-02-23T06:12:03Z",
+      "side": 1,
+      "message": "Ah, I see what you mean; in that case we should probably:\n  * change the default to .\n  * change buildbucket to set the swarming cwd in the directory with recipes\n  * remove -checkout-dir from the templates \n  * remove the -checkout-dir flag and document that kitchen should be run from the directory with \u0027recipes/recipes.bat\u0027 in it.",
+      "parentUuid": "8e62cbd7_8083d2ae",
+      "revId": "5f236aff9c686b1bfff53b21aede9016aff30e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
