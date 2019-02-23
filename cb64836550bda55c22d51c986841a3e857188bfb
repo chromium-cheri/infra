@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0e530bd_0c0c85bc",
+        "filename": "appengine/findit/dispatch.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-23T00:59:59Z",
+      "side": 0,
+      "message": "This need to be kept. Because /coverage/api, which serves the coverage data for per-cl coverage, is hard coded in the Gerrit plugin.",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 34
+      },
+      "revId": "cb64836550bda55c22d51c986841a3e857188bfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

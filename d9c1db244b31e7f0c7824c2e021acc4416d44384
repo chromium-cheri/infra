@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93b5cca1_baf860b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-23T00:59:59Z",
+      "side": 1,
+      "message": "/ranked-flakes",
+      "range": {
+        "startLine": 9,
+        "startChar": 47,
+        "endLine": 9,
+        "endChar": 59
+      },
+      "revId": "d9c1db244b31e7f0c7824c2e021acc4416d44384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68107f66_06475ac5",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-23T00:59:59Z",
+      "side": 1,
+      "message": "Can it be analyze? And in any case, we should put it under flake/analysis instead of flake/ as I assume it\u0027s tied to flake analysis.",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 72
+      },
+      "revId": "d9c1db244b31e7f0c7824c2e021acc4416d44384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bee1cb8_6cc4b1c0",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-23T00:59:59Z",
+      "side": 1,
+      "message": "Why is this moved under waterfall/?",
+      "range": {
+        "startLine": 71,
+        "startChar": 33,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "d9c1db244b31e7f0c7824c2e021acc4416d44384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
