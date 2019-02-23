@@ -16,6 +16,24 @@
       "revId": "5f236aff9c686b1bfff53b21aede9016aff30e53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77a35b7f_7f80c150",
+        "filename": "go/src/infra/tools/kitchen/cookflags/flags_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-02-23T05:07:02Z",
+      "side": 1,
+      "message": "checkout-dir doesn\u0027t currently have a default value. In buildbucket we set it to \u0027kitchen-checkout\u0027.\n\nMaking the default \u0027.\u0027 would imply that we put the recipe bundle and kitchen in the same directory. This won\u0027t cause any conflicts today, but it does make me a bit nervous (since the cipd package is technically user-specified it makes sense to me to put it in a subdirectory which is known to not conflict with kitchen)",
+      "parentUuid": "a899b4ea_c7b2ef9b",
+      "revId": "5f236aff9c686b1bfff53b21aede9016aff30e53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
