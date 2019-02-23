@@ -22,6 +22,30 @@
       "revId": "b43c35d43300d6b74eb15981f3e335c16cd79c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58eb8487_26431909",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/fanout_counter.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-23T00:49:43Z",
+      "side": 1,
+      "message": "I want to avoid putting methods on proto-defined types. Just finished a bunch of work to move the protos to their own proto-only package.",
+      "parentUuid": "d71a22bd_161219c5",
+      "range": {
+        "startLine": 45,
+        "startChar": 30,
+        "endLine": 45,
+        "endChar": 52
+      },
+      "revId": "b43c35d43300d6b74eb15981f3e335c16cd79c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
