@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93265766_779fe7ab",
+        "filename": "go/src/infra/tools/led/job_userland.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-23T02:42:48Z",
+      "side": 1,
+      "message": "per https://chromium-review.googlesource.com/c/infra/infra/+/1484716/1/appengine/cr-buildbucket/swarming/swarming.py#635, need to add recipe_package:... tag, if I understand the purpose of this code correctly...",
+      "range": {
+        "startLine": 48,
+        "startChar": 14,
+        "endLine": 48,
+        "endChar": 30
+      },
+      "revId": "5089768c958ab69959518836f5678710e582160d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
