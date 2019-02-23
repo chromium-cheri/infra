@@ -78,6 +78,14 @@ export class MrApp extends ReduxMixin(PolymerElement) {
     page('*', (ctx, next) => {
       // We're not really navigating anywhere, so don't do anything.
       if (ctx.path === this._currentContext.path) {
+        // If the hash part of the URL changed, navigate to the requested
+        // element.
+        if (ctx.hash) {
+          this.dispatchAction({
+            type: actionType.SET_FOCUS_ID,
+            focusId: ctx.hash,
+          });
+        }
         Object.assign(ctx, this._currentContext);
         // Set ctx.handled to false, so we don't push the state to browser's
         // history.
