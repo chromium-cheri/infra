@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0e9d95c_2fa6ab9e",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-25T17:59:56Z",
+      "side": 1,
+      "message": "\u003e Missing semicolon.\n\u003e To disable, add: // eslint-disable-line semi\n\nPlease Fix",
+      "parentUuid": "d5ce05bf_71db5452",
+      "revId": "c87a9926c20e48574eeb66b759e3f66454fdf779",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
