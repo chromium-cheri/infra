@@ -9,6 +9,8 @@ import {flush} from '@polymer/polymer/lib/utils/flush.js';
 
 import '../../chops/chops-button/chops-button.js';
 import '../../chops/chops-timestamp/chops-timestamp.js';
+import '../../mr-bug-link/mr-bug-link.js';
+import '../../mr-user-link/mr-user-link.js';
 import '../../mr-comment-content/mr-comment-content.js';
 import '../../mr-dropdown/mr-dropdown.js';
 import {ReduxMixin, actionCreator} from '../../redux/redux-mixin.js';
@@ -60,12 +62,11 @@ export class MrComments extends ReduxMixin(PolymerElement) {
           padding: 0.5em 4px;
         }
         .card-comment {
-          border-bottom: var(--chops-normal-border);
           padding: 1em 0;
         }
         .comment-header {
-          color: hsl(0, 0%, 39%);
-          margin-bottom: 0.5em;
+          background: var(--chops-card-heading-bg);
+          padding: 4px;
           width: 100%;
           display: block;
         }
@@ -82,6 +83,9 @@ export class MrComments extends ReduxMixin(PolymerElement) {
           background: var(--chops-card-details-bg);
           padding: 4px;
           margin: 8px;
+        }
+        .comment-body {
+          margin: 4px;
         }
         .comment-attachment-header {
           display: flex;
@@ -119,14 +123,11 @@ export class MrComments extends ReduxMixin(PolymerElement) {
           color: #888;
         }
         .issue-diff {
+          background: var(--chops-card-details-bg);
           display: inline-block;
           font-size: 80%;
-          border-radius: 5px;
-          padding: 0.5em 8px;
-          width: auto;
-          background: hsl(227, 100%, 98%);
-          border: var(--chops-normal-border);
-          margin-bottom: 0.5em;
+          padding: 4px;
+          width: 100%;
         }
       </style>
       <button on-click="toggleComments" class="toggle" hidden\$="[[_hideToggle]]">
@@ -162,107 +163,109 @@ export class MrComments extends ReduxMixin(PolymerElement) {
               </div>
             </template>
           </span>
-          <template is="dom-if" if="[[_hideDeletedComment(_expandedDeletedComments, comment)]]">
-            <span class="deleted-comment-notice">
-              Deleted comment
-            </span>
-          </template>
-          <template is="dom-if" if="[[!_hideDeletedComment(_expandedDeletedComments, comment)]]">
-            <template is="dom-if" if="[[_showDiff(comment)]]">
-              <div class="issue-diff">
-                <template is="dom-repeat" items="[[comment.amendments]]" as="delta">
-                  <strong>[[delta.fieldName]]:</strong>
-                  <template
-                    is="dom-repeat"
-                    items="[[_issuesForAmendment(delta, projectName)]]"
-                    as="issue"
-                  >
-                    <mr-bug-link
-                      project-name="[[projectName]]"
-                      issue="[[issue.issue]]"
-                      text="[[issue.text]]"
-                    ></mr-bug-link>
-                  </template>
-                  <template is="dom-if" if="[[!_amendmentHasIssueRefs(delta.fieldName)]]">
-                    [[delta.newOrDeltaValue]]
-                  </template>
-                  <template is="dom-if" if="[[delta.oldValue]]">
-                    (was: [[delta.oldValue]])
-                  </template>
-                  <br>
-                </template>
-                <template is="dom-if" if="[[comment.descriptionNum]]">
-                  Description was changed.
-                </template>
-              </div><br>
+          <div class="comment-body">
+            <template is="dom-if" if="[[_hideDeletedComment(_expandedDeletedComments, comment)]]">
+              <span class="deleted-comment-notice">
+                Deleted comment
+              </span>
             </template>
-            <div>
-              <template is="dom-repeat" items="[[comment.attachments]]" as="attachment">
-                <div class="comment-attachment">
-                  <template is="dom-if" if="[[comment.canDelete]]">
-                    <div class="attachment-delete">
-                      <chops-button
-                        class="attachment-delete-button"
-                        on-click="_deleteAttachment"
-                        data-attachment-id\$="[[attachment.attachmentId]]"
-                        data-project-name\$="[[comment.projectName]]"
-                        data-local-id\$="[[comment.localId]]"
-                        data-sequence-num\$="[[comment.sequenceNum]]"
-                        data-mark-deleted\$="[[!attachment.isDeleted]]"
-                      >
-                        <template is="dom-if" if="[[attachment.isDeleted]]">
-                          Undelete
-                        </template>
-                        <template is="dom-if" if="[[!attachment.isDeleted]]">
-                          Delete
-                        </template>
-                      </chops-button>
-                    </div>
+            <template is="dom-if" if="[[!_hideDeletedComment(_expandedDeletedComments, comment)]]">
+              <template is="dom-if" if="[[_showDiff(comment)]]">
+                <div class="issue-diff">
+                  <template is="dom-repeat" items="[[comment.amendments]]" as="delta">
+                    <strong>[[delta.fieldName]]:</strong>
+                    <template
+                      is="dom-repeat"
+                      items="[[_issuesForAmendment(delta, projectName)]]"
+                      as="issue"
+                    >
+                      <mr-bug-link
+                        project-name="[[projectName]]"
+                        issue="[[issue.issue]]"
+                        text="[[issue.text]]"
+                      ></mr-bug-link>
+                    </template>
+                    <template is="dom-if" if="[[!_amendmentHasIssueRefs(delta.fieldName)]]">
+                      [[delta.newOrDeltaValue]]
+                    </template>
+                    <template is="dom-if" if="[[delta.oldValue]]">
+                      (was: [[delta.oldValue]])
+                    </template>
+                    <br>
                   </template>
-                  <div class="filename">
-                    <template is="dom-if" if="[[attachment.isDeleted]]">
-                      [Deleted]
-                    </template>
-                    <b>[[attachment.filename]]</b>
-                  </div>
-                  <template is="dom-if" if="[[!attachment.isDeleted]]">
-                    <div class="comment-attachment-header">
-                      <div class="filesize">[[_bytesOrKbOrMb(attachment.size)]]</div>
-                      <template is="dom-if" if="[[!attachment.isDeleted]]">
-                        <div class="attachment-view">
-                          <a href="[[attachment.viewUrl]]" target="_blank">View</a>
-                        </div>
-                        <div class="attachment-download">
-                          <a href="[[attachment.downloadUrl]]" target="_blank">Download</a>
-                        </div>
-                      </template>
-                    </div>
-                    <template is="dom-if" if="[[attachment.thumbnailUrl]]">
-                      <a href="[[attachment.viewUrl]]" target="_blank">
-                        <img
-                          class="preview"
-                          src\$="[[attachment.thumbnailUrl]]"
-                        >
-                      </a>
-                    </template>
-                    <template is="dom-if" if="[[_isVideo(attachment.contentType)]]">
-                      <video
-                        src\$="[[attachment.viewUrl]]"
-                        class="preview"
-                        controls
-                        width="640"
-                        preload="metadata"
-                      ></video>
-                    </template>
+                  <template is="dom-if" if="[[comment.descriptionNum]]">
+                    Description was changed.
                   </template>
-                </div>
+                </div><br>
               </template>
+              <div>
+                <template is="dom-repeat" items="[[comment.attachments]]" as="attachment">
+                  <div class="comment-attachment">
+                    <template is="dom-if" if="[[comment.canDelete]]">
+                      <div class="attachment-delete">
+                        <chops-button
+                          class="attachment-delete-button"
+                          on-click="_deleteAttachment"
+                          data-attachment-id\$="[[attachment.attachmentId]]"
+                          data-project-name\$="[[comment.projectName]]"
+                          data-local-id\$="[[comment.localId]]"
+                          data-sequence-num\$="[[comment.sequenceNum]]"
+                          data-mark-deleted\$="[[!attachment.isDeleted]]"
+                        >
+                          <template is="dom-if" if="[[attachment.isDeleted]]">
+                            Undelete
+                          </template>
+                          <template is="dom-if" if="[[!attachment.isDeleted]]">
+                            Delete
+                          </template>
+                        </chops-button>
+                      </div>
+                    </template>
+                    <div class="filename">
+                      <template is="dom-if" if="[[attachment.isDeleted]]">
+                        [Deleted]
+                      </template>
+                      <b>[[attachment.filename]]</b>
+                    </div>
+                    <template is="dom-if" if="[[!attachment.isDeleted]]">
+                      <div class="comment-attachment-header">
+                        <div class="filesize">[[_bytesOrKbOrMb(attachment.size)]]</div>
+                        <template is="dom-if" if="[[!attachment.isDeleted]]">
+                          <div class="attachment-view">
+                            <a href="[[attachment.viewUrl]]" target="_blank">View</a>
+                          </div>
+                          <div class="attachment-download">
+                            <a href="[[attachment.downloadUrl]]" target="_blank">Download</a>
+                          </div>
+                        </template>
+                      </div>
+                      <template is="dom-if" if="[[attachment.thumbnailUrl]]">
+                        <a href="[[attachment.viewUrl]]" target="_blank">
+                          <img
+                            class="preview"
+                            src\$="[[attachment.thumbnailUrl]]"
+                          >
+                        </a>
+                      </template>
+                      <template is="dom-if" if="[[_isVideo(attachment.contentType)]]">
+                        <video
+                          src\$="[[attachment.viewUrl]]"
+                          class="preview"
+                          controls
+                          width="640"
+                          preload="metadata"
+                        ></video>
+                      </template>
+                    </template>
+                  </div>
+                </template>
+              </div>
+              <mr-comment-content
+                hidden\$="[[comment.descriptionNum]]"
+                content="[[comment.content]]"
+                is-deleted="[[comment.isDeleted]]"
+              ></mr-comment-content>
             </div>
-            <mr-comment-content
-              hidden\$="[[comment.descriptionNum]]"
-              content="[[comment.content]]"
-              is-deleted="[[comment.isDeleted]]"
-            ></mr-comment-content>
           </template>
         </div>
       </template>
