@@ -18,6 +18,8 @@ import (
 	"testing"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/app/config"
+	"infra/appengine/crosskylabadmin/app/frontend/inventory/internal/fakes"
 	"infra/libs/skylab/inventory"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -108,17 +110,23 @@ func TestAssignDutsToDrones(t *testing.T) {
 		serverID := "server_id"
 		wrongEnvDutID := "wrong_env_dut"
 		wrongEnvServer := "wrong_env_server"
-		err := setupInfraInventoryArchive(tf.C, tf.FakeGitiles, []testInventoryServer{
-			{
-				hostname:    serverID,
-				environment: inventory.Environment_ENVIRONMENT_STAGING,
-				dutIDs:      []string{existingDutID},
-			},
-			{
-				hostname:    wrongEnvServer,
-				environment: inventory.Environment_ENVIRONMENT_PROD,
-				dutIDs:      []string{wrongEnvDutID},
-			},
+		err := tf.FakeGitiles.SetInventory(config.Get(tf.C).Inventory, fakes.InventoryData{
+			Lab: inventoryBytesFromDUTs([]testInventoryDut{
+				{serverID, "link", "DUT_POOL_SUITES"},
+				{wrongEnvDutID, "link", "DUT_POOL_SUITES"},
+			}),
+			Infrastructure: inventoryBytesFromServers([]testInventoryServer{
+				{
+					hostname:    serverID,
+					environment: inventory.Environment_ENVIRONMENT_STAGING,
+					dutIDs:      []string{existingDutID},
+				},
+				{
+					hostname:    wrongEnvServer,
+					environment: inventory.Environment_ENVIRONMENT_PROD,
+					dutIDs:      []string{wrongEnvDutID},
+				},
+			}),
 		})
 		So(err, ShouldBeNil)
 
