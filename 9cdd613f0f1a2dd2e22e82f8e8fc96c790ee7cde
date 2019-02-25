@@ -2,6 +2,24 @@
   "comments": [
     {
       "key": {
+        "uuid": "b0dd2594_66ebe121",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-25T18:37:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd99ca1a_53a4cd1f",
+      "revId": "9cdd613f0f1a2dd2e22e82f8e8fc96c790ee7cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72184129_41f13390",
         "filename": "appengine/monorail/static_src/elements/mr-comment-content/mr-description.js",
         "patchSetId": 1
@@ -16,6 +34,24 @@
       "revId": "9cdd613f0f1a2dd2e22e82f8e8fc96c790ee7cde",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c979de66_d8510818",
+        "filename": "appengine/monorail/static_src/elements/mr-comment-content/mr-description.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-25T18:37:13Z",
+      "side": 1,
+      "message": "Agreed. Gave this its own line for now. Screenshot: https://screenshot.googleplex.com/kWzbnLw9mzf.png\n\nLater on when I have a bit more time (wanted to get this one in before today\u0027s release so that it unblocks FLT issue conversion), I want to redesign this feature a bit. I filed a quick bug here to jot down my thoughts: http://crbug.com/monorail/4998 Feel free to leave a comment there if you have any opinions on that.",
+      "parentUuid": "72184129_41f13390",
+      "revId": "9cdd613f0f1a2dd2e22e82f8e8fc96c790ee7cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
