@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b7b6a7f_daf5f882",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-25T23:17:05Z",
+      "side": 1,
+      "message": "suggest: Add scheduler config argument to constructor\n\nOriginal wording is a little awkward to read.",
+      "range": {
+        "startLine": 7,
+        "startChar": 12,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "f44f2b0c4d018ecaa78bacd38f87a2b171bea6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c17b8f4b_964f62f2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-25T23:17:05Z",
+      "side": 1,
+      "message": "Commit message needs some context.  I can guess you\u0027re doing some refactoring to pass in a different config, but there\u0027s no context here.",
+      "revId": "f44f2b0c4d018ecaa78bacd38f87a2b171bea6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8750414c_53db8b70",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-25T23:17:05Z",
+      "side": 1,
+      "message": "Consider https://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis\n\n(or an alternate implementation of options)\n\nIt\u0027s fine now, but I\u0027m wary of the code accumulating more and more parameters.  Adding each individual parameter is a small change, but at the bottom of the slippery slope is an ugly function with a dozen parameters.\n\nIn particular, if most of the callers are going to new NewConfig(), using the functional options approach allows you to use a sensible default value so most callers don\u0027t have to do the repetitive NewConfig() call.",
+      "revId": "f44f2b0c4d018ecaa78bacd38f87a2b171bea6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
