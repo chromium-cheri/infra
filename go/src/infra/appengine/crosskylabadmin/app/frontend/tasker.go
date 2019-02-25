@@ -27,8 +27,8 @@ import (
 	"google.golang.org/grpc/status"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/config"
+	"infra/appengine/crosskylabadmin/app/frontend/internal/clients"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/datastore/botsummary"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/worker"
 )
