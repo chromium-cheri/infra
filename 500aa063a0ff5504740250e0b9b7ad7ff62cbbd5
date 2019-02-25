@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8add7c58_5c5f3a7b",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-25T18:10:31Z",
+      "side": 0,
+      "message": "I think this step is still needed, otherwise I get npm errors.  Or, it is at least needed for some users.",
+      "revId": "500aa063a0ff5504740250e0b9b7ad7ff62cbbd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72184129_41f13390",
+        "filename": "appengine/monorail/static_src/elements/mr-comment-content/mr-description.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-25T18:10:31Z",
+      "side": 1,
+      "message": "I don\u0027t think that the float:right we used on EZT pages looks very good with the FLT two column layout.  https://screenshot.googleplex.com/KTjp49G5kMv  It makes the first line so short, that it would be better to just wrap the \u003cselect\u003e in another \u003cdiv\u003e to let it use up an entire row by itself.",
+      "revId": "9cdd613f0f1a2dd2e22e82f8e8fc96c790ee7cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
