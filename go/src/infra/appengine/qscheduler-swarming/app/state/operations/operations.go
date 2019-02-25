@@ -153,6 +153,7 @@ func notifyTaskWaiting(ctx context.Context, sp *types.QScheduler, events schedul
 		ProvisionableLabels: stringset.NewFromSlice(provisionableLabels...),
 		RequestID:           scheduler.RequestID(n.Task.Id),
 		Time:                tutils.Timestamp(n.Time),
+		Tags:                n.Task.Tags,
 	}
 	sp.Reconciler.NotifyTaskWaiting(ctx, sp.Scheduler, events, r)
 
