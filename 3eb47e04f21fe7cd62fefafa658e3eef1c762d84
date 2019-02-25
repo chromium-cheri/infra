@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "570c7f41_ec79e9a2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-25T17:44:57Z",
+      "side": 1,
+      "message": "remote extra whitespace",
+      "range": {
+        "startLine": 12,
+        "startChar": 26,
+        "endLine": 12,
+        "endChar": 28
+      },
+      "revId": "3eb47e04f21fe7cd62fefafa658e3eef1c762d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3d748e_8a9ef326",
+        "filename": "appengine/findit/docs/flake_detector.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-25T17:44:57Z",
+      "side": 1,
+      "message": "Add CI flakes now that it is supported?",
+      "revId": "3eb47e04f21fe7cd62fefafa658e3eef1c762d84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
