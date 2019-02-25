@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2488ede_5545e5fc",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-25T22:18:14Z",
+      "side": 1,
+      "message": "Nit: This padding causes the header to \"escape\" the boundaries for the comment container. If you use Chrome inspector and highlight the container that the comment is contained in, you can see the overlap. \n\nTo avoid this problem, I like to set box-sizing: border-box; \n\nThis forces all padding to be within the size of an element. So for example a 100% element with 4px of padding only has a width of 100% instead of 100% + 4px.",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 23
+      },
+      "revId": "e60a305fbd863dfc44368b27ac0f443977a251bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9153fded_2e5e2fbf",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-25T22:18:14Z",
+      "side": 1,
+      "message": "Nit: I noticed that the kebab menu to do Delete/Flage as Spam, etc seems to have more space on the top than the bottom. If you change this container to a flexbox and set align-items: center; then you center that element perfectly, which I think will make it look nicer.",
+      "revId": "e60a305fbd863dfc44368b27ac0f443977a251bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f09d1bf7_0addc49a",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-25T22:18:14Z",
+      "side": 1,
+      "message": "Nit: I feel that this background color on its own is a bit too light to distinguish.WDYT about adding a light border around this element, so that it has higher contrast?",
+      "revId": "e60a305fbd863dfc44368b27ac0f443977a251bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68b3b830_78296315",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-25T22:18:14Z",
+      "side": 1,
+      "message": "Nit: I think this font is a bit too tiny. Perhaps it should be the same font size as the rest of the comment test.",
+      "range": {
+        "startLine": 128,
+        "startChar": 10,
+        "endLine": 128,
+        "endChar": 25
+      },
+      "revId": "e60a305fbd863dfc44368b27ac0f443977a251bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01332f4f_c7e9e41e",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-25T22:18:14Z",
+      "side": 1,
+      "message": "Nit: Add box-sizing: border-box here as well for hte same reason.",
+      "revId": "e60a305fbd863dfc44368b27ac0f443977a251bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
