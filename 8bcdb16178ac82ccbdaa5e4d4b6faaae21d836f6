@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b41e1bc_41ee982d",
+        "filename": "appengine/monorail/templates/tracker/issue-comments-part.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-26T01:10:48Z",
+      "side": 1,
+      "message": "Since the comments have a \"...\" menu with the option to show a deleted comment, we can remove the \"Show deleted comments\" link from the metadata column.  https://screenshot.googleplex.com/1NAusauJi7b.  If fact, it does not work.",
+      "revId": "8bcdb16178ac82ccbdaa5e4d4b6faaae21d836f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

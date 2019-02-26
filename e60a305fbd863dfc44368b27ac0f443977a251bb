@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "0102da18_b1ddd7ab",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-26T01:10:48Z",
+      "side": 1,
+      "message": "I think it is better without the border because when there is a list of comments and some have only updates and some have only textual content, it looks really inconsistent because some have borders and some do not.  I think it is OK to rely on just the background because the updates have their own formatting and do not look like English.",
+      "parentUuid": "89b0d235_b2ea8500",
+      "revId": "e60a305fbd863dfc44368b27ac0f443977a251bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68b3b830_78296315",
         "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
         "patchSetId": 4
