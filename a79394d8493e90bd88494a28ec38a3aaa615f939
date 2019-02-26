@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6fca6ad5_745b46d8",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/admin.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-26T00:59:42Z",
+      "side": 1,
+      "message": "Sure, adding TODO.",
+      "parentUuid": "e43bfb43_62b639bb",
+      "range": {
+        "startLine": 44,
+        "startChar": 14,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "a79394d8493e90bd88494a28ec38a3aaa615f939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "62a74b06_ae87d958",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_view.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2b42ab97_e909ac8d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_view.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-26T00:59:42Z",
+      "side": 1,
+      "message": "Added TODO",
+      "parentUuid": "62a74b06_ae87d958",
+      "range": {
+        "startLine": 88,
+        "startChar": 22,
+        "endLine": 88,
+        "endChar": 50
+      },
+      "revId": "a79394d8493e90bd88494a28ec38a3aaa615f939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e93781f_020e55de",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner_test.go",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "a79394d8493e90bd88494a28ec38a3aaa615f939",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d8ea1f2_7262d3db",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-26T00:59:42Z",
+      "side": 1,
+      "message": "added TODO",
+      "parentUuid": "7e93781f_020e55de",
+      "revId": "a79394d8493e90bd88494a28ec38a3aaa615f939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
