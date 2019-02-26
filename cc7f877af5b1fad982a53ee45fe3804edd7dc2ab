@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f209d1b_e4a16c2c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-26T00:19:30Z",
+      "side": 1,
+      "message": "This looks like it should be a method/function somewhere. e.g.\n\n sp.Scheduler \u003d sp.Scheduler.Wipe()\n // or\n sp.Scheduler.Reset()\n // or\n sp.Scheduler \u003d sp.Scheduler.NewWithConfig()",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "cc7f877af5b1fad982a53ee45fe3804edd7dc2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
