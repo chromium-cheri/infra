@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "7c8355da_f7b1ee79",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T01:42:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68107f66_06475ac5",
+      "range": {
+        "startLine": 33,
+        "startChar": 47,
+        "endLine": 33,
+        "endChar": 72
+      },
+      "revId": "d9c1db244b31e7f0c7824c2e021acc4416d44384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bee1cb8_6cc4b1c0",
         "filename": "appengine/findit/ui/elements/findit-app.html",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "d9c1db244b31e7f0c7824c2e021acc4416d44384",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65c688c2_e4de012c",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T01:42:29Z",
+      "side": 1,
+      "message": "For simplicity as of now. Eventually, it should be /p/chromium/trooper.",
+      "parentUuid": "1bee1cb8_6cc4b1c0",
+      "range": {
+        "startLine": 71,
+        "startChar": 33,
+        "endLine": 71,
+        "endChar": 50
+      },
+      "revId": "d9c1db244b31e7f0c7824c2e021acc4416d44384",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
