@@ -34,6 +34,24 @@
       "revId": "40cbdaa8d837a7885d86b392163c7ad931fbfec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e61b697_929d82c5",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-02-26T23:02:10Z",
+      "side": 1,
+      "message": "ok.  Or just if exit status isn\u0027t 0 respawn but I guess this is more accurate.",
+      "parentUuid": "ef060d3d_c3d2fb19",
+      "revId": "40cbdaa8d837a7885d86b392163c7ad931fbfec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
