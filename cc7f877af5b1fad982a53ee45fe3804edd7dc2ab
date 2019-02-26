@@ -22,6 +22,30 @@
       "revId": "cc7f877af5b1fad982a53ee45fe3804edd7dc2ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f852020d_4935dd3a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-26T01:30:38Z",
+      "side": 1,
+      "message": "Perhaps. Punting for now.",
+      "parentUuid": "2f209d1b_e4a16c2c",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 50
+      },
+      "revId": "cc7f877af5b1fad982a53ee45fe3804edd7dc2ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
