@@ -22,6 +22,30 @@
       "revId": "0c4b595597d8125042799788a27a523fd984f41d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06e92295_af782646",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-26T00:12:47Z",
+      "side": 1,
+      "message": "parens: done.\n\nThe flag name was determined on previous CL.",
+      "parentUuid": "f65d515f_56c15f99",
+      "range": {
+        "startLine": 59,
+        "startChar": 6,
+        "endLine": 59,
+        "endChar": 7
+      },
+      "revId": "0c4b595597d8125042799788a27a523fd984f41d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
