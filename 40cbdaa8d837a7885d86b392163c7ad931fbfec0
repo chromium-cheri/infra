@@ -16,6 +16,24 @@
       "revId": "40cbdaa8d837a7885d86b392163c7ad931fbfec0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef060d3d_c3d2fb19",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-02-26T22:57:22Z",
+      "side": 1,
+      "message": "I\u0027m thinking we might occasionally catch a container when it\u0027s actually being created (not broken). In this case the exit code is reported as zero, hence why I wouldn\u0027t want to kill them there.\n\nAnd all the broken cases I\u0027ve seen have had non-zero exit codes.",
+      "parentUuid": "2c462c4a_abf7d0e2",
+      "revId": "40cbdaa8d837a7885d86b392163c7ad931fbfec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
