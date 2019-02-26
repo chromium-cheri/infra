@@ -190,6 +190,52 @@
     },
     {
       "key": {
+        "uuid": "e6590bb5_38191048",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "How about \n\n/waterfall/list-flakes -\u003e /p/chromium/flake-portal/analyses(or \u0027all-analyses\u0027)\n/waterfall/flake -\u003e /p/chromium/flake-portal/analyze (or analysis)\n/waterfall/flake/flake-culprit -\u003e /p/chromium/flake-portal/culprit",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 52
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d724fe7f_1c72630c",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "Missing /waterfall/failure",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16af4f5f_86914395",
         "filename": "appengine/findit/handlers/url_redirect.py",
         "patchSetId": 4
@@ -234,6 +280,46 @@
       "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "883d256d_8a1f3ed0",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "May be out of scope, but shouldn\u0027t we include project for consistent failure analyses?",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8aa1246_90d9c198",
+        "filename": "appengine/findit/module-frontend.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "/p/chromium/flake-portal/.* ?",
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

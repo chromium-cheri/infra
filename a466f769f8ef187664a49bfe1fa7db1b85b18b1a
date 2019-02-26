@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7ddb9653_10c33e1f",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "Mind adding a TODO to correctly get the luci_project?",
+      "range": {
+        "startLine": 112,
+        "startChar": 16,
+        "endLine": 112,
+        "endChar": 24
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51e03fe6_f855c7d4",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "not in schema?",
+      "range": {
+        "startLine": 112,
+        "startChar": 38,
+        "endLine": 112,
+        "endChar": 44
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "793f7025_f09fd03f",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "See my comment in url_redirect.py",
+      "range": {
+        "startLine": 32,
+        "startChar": 54,
+        "endLine": 32,
+        "endChar": 62
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1015840_8f5f374d",
+        "filename": "appengine/findit/templates/flake/report/flake_report.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 88,
+        "startChar": 43,
+        "endLine": 88,
+        "endChar": 48
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86da2edd_280230eb",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "Not in _REDIRECTION_MAPPING?",
+      "range": {
+        "startLine": 409,
+        "startChar": 14,
+        "endLine": 409,
+        "endChar": 47
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b01b2cf_83a8fbbc",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "flake-portal",
+      "range": {
+        "startLine": 49,
+        "startChar": 132,
+        "endLine": 49,
+        "endChar": 137
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3590a85a_abc551c5",
+        "filename": "appengine/findit/templates/home.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "flake-portal",
+      "range": {
+        "startLine": 50,
+        "startChar": 45,
+        "endLine": 50,
+        "endChar": 50
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef0ebbe5_cdddf27b",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 45,
+        "startChar": 65,
+        "endLine": 45,
+        "endChar": 71
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "146dffed_3ad98923",
+        "filename": "appengine/findit/ui/elements/flake_detection/rank-flake-item.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 31,
+        "startChar": 58,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a649f714_cab723a7",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-26T20:26:29Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 184,
+        "startChar": 99,
+        "endLine": 184,
+        "endChar": 105
+      },
+      "revId": "a466f769f8ef187664a49bfe1fa7db1b85b18b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
