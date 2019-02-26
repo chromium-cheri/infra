@@ -44,6 +44,9 @@ type GerritFactory func(c context.Context, host string) (gerrit.GerritClient, er
 // GitilesFactory is a contsructor for a GerritClient
 type GitilesFactory func(c context.Context, host string) (gitiles.GitilesClient, error)
 
+// TaskerFactory is a constructor for a TaskerServer object.
+type TaskerFactory func() fleet.TaskerServer
+
 // TrackerFactory is a constructor for a TrackerServer object.
 type TrackerFactory func() fleet.TrackerServer
 
@@ -58,6 +61,12 @@ type ServerImpl struct {
 	//
 	// If GitilesFactory is nil, clients.NewGitilesClient is used.
 	GitilesFactory GitilesFactory
+
+	// TaskerServerFactory is a required factory function for creating a tracker object.
+	//
+	// TODO(pprabhu) Move tracker/tasker to individual sub-packages and inject
+	// dependencies directly (instead of factory functions).
+	TaskerFactory TaskerFactory
 
 	// TrackerServerFactory is a required factory function for creating a tracker object.
 	//

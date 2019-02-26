@@ -41,6 +41,7 @@ type testFixture struct {
 
 	FakeGerrit  *fakes.GerritClient
 	FakeGitiles *fakes.GitilesClient
+	MockTasker  *fleet.MockTaskerServer
 	MockTracker *fleet.MockTrackerServer
 }
 
@@ -63,12 +64,16 @@ func newTestFixture(t *testing.T) (testFixture, func()) {
 		GitilesFactory: func(context.Context, string) (gitiles.GitilesClient, error) {
 			return tf.FakeGitiles, nil
 		},
+		TaskerFactory: func() fleet.TaskerServer {
+			return tf.MockTasker
+		},
 		TrackerFactory: func() fleet.TrackerServer {
 			return tf.MockTracker
 		},
 	}
 
 	mc := gomock.NewController(t)
+	tf.MockTasker = fleet.NewMockTaskerServer(mc)
 	tf.MockTracker = fleet.NewMockTrackerServer(mc)
 
 	validate := func() {

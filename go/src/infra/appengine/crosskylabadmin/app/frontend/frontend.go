@@ -48,7 +48,10 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 		Prelude: checkAccess,
 	})
 	fleet.RegisterInventoryServer(&api, &fleet.DecoratedInventory{
-		Service: &inventory.ServerImpl{TrackerFactory: trackerFactory},
+		Service: &inventory.ServerImpl{
+			TaskerFactory:  taskerFactory,
+			TrackerFactory: trackerFactory,
+		},
 		Prelude: checkAccess,
 	})
 
@@ -77,7 +80,17 @@ func checkAccess(c context.Context, _ string, _ proto.Message) (context.Context,
 	return c, nil
 }
 
-var cachedTracker fleet.TrackerServer
+var (
+	cachedTasker  fleet.TaskerServer
+	cachedTracker fleet.TrackerServer
+)
+
+func taskerFactory() fleet.TaskerServer {
+	if cachedTasker == nil {
+		cachedTasker = &TaskerServerImpl{}
+	}
+	return cachedTasker
+}
 
 func trackerFactory() fleet.TrackerServer {
 	if cachedTracker == nil {
