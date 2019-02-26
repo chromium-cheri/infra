@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6c9d0be_dd5d5c6f",
+        "filename": "appengine/findit/services/test/flake_issue_util_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T00:52:55Z",
+      "side": 1,
+      "message": "After looking into the code more closely, it seems better to have a separate test case for the search existing bug case.\n\nThis case is to create an issue when there is no flake attached.\n\nhttps://bugs.chromium.org/p/chromium/issues/detail?id\u003d935791",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 72
+      },
+      "revId": "d93efda10e724c177922d7517df39c782ba381c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
