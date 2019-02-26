@@ -15,16 +15,60 @@
 package inventory
 
 import (
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"fmt"
 
+	"github.com/golang/protobuf/proto"
+	"github.com/google/uuid"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry"
+	"go.chromium.org/luci/grpc/grpcutil"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
+
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/appengine/crosskylabadmin/app/frontend/inventory/internal/store"
+	"infra/libs/skylab/inventory"
 )
 
 // DeployDut implements the method from fleet.InventoryServer interface.
-func (*ServerImpl) DeployDut(ctx context.Context, req *fleet.DeployDutRequest) (*fleet.DeployDutResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "deploy dut: not implemented yet")
+func (is *ServerImpl) DeployDut(ctx context.Context, req *fleet.DeployDutRequest) (resp *fleet.DeployDutResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	if req.Actions.StageImageToUsb {
+		return nil, status.Errorf(codes.Unimplemented, "action stage_image_to_usb not yet implemented")
+	}
+	if req.Actions.InstallFirmware {
+		return nil, status.Errorf(codes.Unimplemented, "action install_firmware not yet implemented")
+	}
+	if req.Actions.InstallTestImage {
+		return nil, status.Errorf(codes.Unimplemented, "action install_test_image not yet implemented")
+	}
+
+	var nd *inventory.CommonDeviceSpecs
+	if err := proto.Unmarshal(req.GetNewSpecs(), nd); err != nil {
+		return nil, errors.Annotate(err, "invalid new_specs").Err()
+	}
+	if nd.GetId() != "" {
+		return nil, status.Errorf(codes.InvalidArgument, "DUT ID set in new_specs")
+	}
+	if nd.GetHostname() == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "DUT hostname not set in new_specs")
+	}
+
+	s, err := is.newStore(ctx)
+	if err != nil {
+		return nil, err
+	}
+	changeURL, err := addNewDutToInventory(ctx, s, nd)
+	if err != nil {
+		return nil, err
+	}
+
+	_ = changeURL
+	return nil, status.Errorf(codes.Unimplemented, "not reached")
 }
 
 // RedeployDut implements the method from fleet.InventoryServer interface.
@@ -40,4 +84,39 @@ func (*ServerImpl) GetDeploymentStatus(ctx context.Context, req *fleet.GetDeploy
 // DeleteDut implements the method from fleet.InventoryServer interface.
 func (*ServerImpl) DeleteDut(ctx context.Context, req *fleet.DeleteDutRequest) (*fleet.DeleteDutResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "deploy dut: not implemented yet")
+}
+
+func addNewDutToInventory(ctx context.Context, s *store.GitStore, nd *inventory.CommonDeviceSpecs) (string, error) {
+	var respURL string
+	f := func() error {
+		if err := s.Refresh(ctx); err != nil {
+			return errors.Annotate(err, "add new dut to inventory").Err()
+		}
+
+		hostname := nd.GetHostname()
+		m := mapHostnameToDUTs(s.Lab.Duts)
+		if _, ok := m[hostname]; ok {
+			return errors.Reason("dut with hostname %s already exists", hostname).Err()
+		}
+
+		id := uuid.New().String()
+		nd.Id = &id
+		s.Lab.Duts = append(s.Lab.Duts, &inventory.DeviceUnderTest{
+			Common: nd,
+		})
+
+		if _, err := assignDutToDrone(ctx, s.Infrastructure, m, &fleet.AssignDutsToDronesRequest_Item{DutId: id}); err != nil {
+			return errors.Annotate(err, "add new dut to inventory").Err()
+		}
+
+		url, err := s.Commit(ctx, fmt.Sprintf("Add new DUT %s", hostname))
+		if err != nil {
+			return errors.Annotate(err, "add new dut to inventory").Err()
+		}
+		respURL = url
+		return nil
+	}
+
+	err := retry.Retry(ctx, transientErrorRetries(), f, retry.LogCallback(ctx, "addNewDutToInventory"))
+	return respURL, err
 }
