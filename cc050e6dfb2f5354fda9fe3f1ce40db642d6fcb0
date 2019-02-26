@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb079410_9c23f3b5",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-26T00:15:48Z",
+      "side": 1,
+      "message": "nit: If this was inverted, you would do\n\n -use-preemption\u003dfalse\n -use-preemption\u003dtrue (default)\n\nI think that this is generally easier to understand as it is piped through the system because you don\u0027t have to think about the double negative.\n\n use preemption/don\u0027t use preemption\n\nvs\n\n don\u0027t disable preemption/disable preemption\n\nIt\u0027s not huge, but I think this slightly improves the API.",
+      "revId": "cc050e6dfb2f5354fda9fe3f1ce40db642d6fcb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
