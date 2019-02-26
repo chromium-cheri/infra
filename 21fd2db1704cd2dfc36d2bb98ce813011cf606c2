@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce980155_b1ab8e2f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-26T16:30:09Z",
+      "side": 1,
+      "message": "sort",
+      "range": {
+        "startLine": 155,
+        "startChar": 0,
+        "endLine": 156,
+        "endChar": 8
+      },
+      "revId": "21fd2db1704cd2dfc36d2bb98ce813011cf606c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f589df8a_c46aae5a",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/types.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-26T16:30:09Z",
+      "side": 1,
+      "message": "not for this CL: This struct is large enough that I recommend keeping the fields sorted.",
+      "range": {
+        "startLine": 53,
+        "startChar": 3,
+        "endLine": 54,
+        "endChar": 1
+      },
+      "revId": "21fd2db1704cd2dfc36d2bb98ce813011cf606c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
