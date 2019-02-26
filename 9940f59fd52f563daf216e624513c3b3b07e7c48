@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb626a8b_e8fb7d83",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/assign-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-02-26T18:27:21Z",
+      "side": 1,
+      "message": "chosen",
+      "range": {
+        "startLine": 33,
+        "startChar": 62,
+        "endLine": 33,
+        "endChar": 69
+      },
+      "revId": "9940f59fd52f563daf216e624513c3b3b07e7c48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
