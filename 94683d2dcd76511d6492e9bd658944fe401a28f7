@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "65d74b13_993d4aa5",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T20:12:59Z",
+      "side": 1,
+      "message": "That\u0027s a better url. Done.",
+      "parentUuid": "5b323010_70ed4692",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 63
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "598bdf67_42909b58",
         "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "44b23d1f_a7603dd5",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T20:12:59Z",
+      "side": 1,
+      "message": "I\u0027d leave it hard-coded for now. The concept of project is confusing, and we need to a dedicated rework for it.\n\nThe luci project name is from buildbucket, and angle/angle and chromium/src can have the same luci project name \"chromium\". But that\u0027s not expected by Findit.",
+      "parentUuid": "598bdf67_42909b58",
+      "range": {
+        "startLine": 112,
+        "startChar": 16,
+        "endLine": 112,
+        "endChar": 24
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e07993af_f70cbd41",
         "filename": "appengine/findit/handlers/test/url_redirect_test.py",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-02-26T18:01:05Z",
       "side": 1,
       "message": "Creating this method just for testing doesn\u0027t seem great. Just to double-check, does |self.test_app.get(\u0027old.host.com/old/url1\u0027)| work?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601e25d7_9fa5c252",
+        "filename": "appengine/findit/handlers/test/url_redirect_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T20:12:59Z",
+      "side": 1,
+      "message": "It seems no way to mock the hostname and url on the production code, because it is return by the request. We have to go this way.",
+      "parentUuid": "e07993af_f70cbd41",
       "range": {
         "startLine": 35,
         "startChar": 6,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "577860af_6ae304e6",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T20:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f69e8f36_4622345c",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16af4f5f_86914395",
         "filename": "appengine/findit/handlers/url_redirect.py",
         "patchSetId": 4
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6a3919c2_89b5a405",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T20:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16af4f5f_86914395",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "da51f62d_eded849b",
         "filename": "appengine/findit/services/monorail_util.py",
         "patchSetId": 4
@@ -131,6 +251,60 @@
       "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1caea753_3f9af103",
+        "filename": "appengine/findit/services/monorail_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T20:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da51f62d_eded849b",
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "54eff89c_3a5e60cd",
+        "filename": "appengine/findit/services/test/monorail_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T20:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffab2ca_3c8410e2",
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3bf8bfcd_a75dfdf1",
+        "filename": "appengine/findit/services/test/monorail_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T20:12:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ffab2ca_3c8410e2",
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
