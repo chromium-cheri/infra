@@ -218,6 +218,7 @@ class IssueDetail(issuepeek.IssuePeek):
     if issue_spam_promise:
       issue_flaggers, comment_flaggers = issue_spam_promise.WaitAndGetValue()
 
+    # TODO(ehmaldonado): Remove comment_views, and possibly visible_comments.
     (issue_view, description_views,
      comment_views) = self._MakeIssueAndCommentViews(
          mr, issue, users_by_id, descriptions, visible_comments, config,
@@ -333,8 +334,6 @@ class IssueDetail(issuepeek.IssuePeek):
         'descriptions': description_views,
         'num_descriptions': len(description_views),
         'multiple_descriptions': ezt.boolean(len(description_views) > 1),
-        'comments': comment_views,
-        'num_detail_rows': len(comment_views) + 4,
         'noisy': ezt.boolean(tracker_helpers.IsNoisy(
             len(comment_views), issue.star_count)),
         'link_rel_canonical': framework_helpers.FormatCanonicalURL(mr, ['id']),
