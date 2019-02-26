@@ -207,6 +207,7 @@ def UpdateIssueWithIssueGenerator(issue_id, issue_generator, reopen=False):
     issue_generator: A FlakyTestIssueGenerator object.
     reopen: True to reopen a closed bug, otherwise False.
   """
+  print issue_id
   issue = GetMergedDestinationIssueForId(issue_id,
                                          issue_generator.GetMonorailProject())
   for label in issue_generator.GetLabels():
