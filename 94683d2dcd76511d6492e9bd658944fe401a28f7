@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b323010_70ed4692",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-26T18:01:05Z",
+      "side": 1,
+      "message": "I don\u0027t see the value of this entry. If we do want one for ranked flakes, I\u0027d probably use /p/chromium/flake-portal/flakes",
+      "range": {
+        "startLine": 76,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 63
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "598bdf67_42909b58",
+        "filename": "appengine/findit/handlers/flake/detection/rank_flakes.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-26T18:01:05Z",
+      "side": 1,
+      "message": "Use luci_project?",
+      "range": {
+        "startLine": 112,
+        "startChar": 16,
+        "endLine": 112,
+        "endChar": 24
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e07993af_f70cbd41",
+        "filename": "appengine/findit/handlers/test/url_redirect_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-26T18:01:05Z",
+      "side": 1,
+      "message": "Creating this method just for testing doesn\u0027t seem great. Just to double-check, does |self.test_app.get(\u0027old.host.com/old/url1\u0027)| work?",
+      "range": {
+        "startLine": 35,
+        "startChar": 6,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f69e8f36_4622345c",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-26T18:01:05Z",
+      "side": 1,
+      "message": "See the other comment regarding the naming.",
+      "range": {
+        "startLine": 35,
+        "startChar": 42,
+        "endLine": 35,
+        "endChar": 48
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16af4f5f_86914395",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-26T18:01:05Z",
+      "side": 1,
+      "message": "Switch the order so that they\u0027re sorted alphabetically?",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da51f62d_eded849b",
+        "filename": "appengine/findit/services/monorail_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-26T18:01:05Z",
+      "side": 1,
+      "message": "Remove?",
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
