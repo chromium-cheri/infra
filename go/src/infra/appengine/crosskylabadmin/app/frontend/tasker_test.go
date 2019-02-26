@@ -26,8 +26,8 @@ import (
 	"go.chromium.org/luci/common/proto/google"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/config"
+	"infra/appengine/crosskylabadmin/app/frontend/internal/clients"
 )
 
 func TestEnsureBackgroundTasks(t *testing.T) {

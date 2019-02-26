@@ -23,8 +23,8 @@ import (
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/config"
+	"infra/appengine/crosskylabadmin/app/frontend/internal/clients"
 )
 
 // This function only validates the DutID field, to ensure that the correct

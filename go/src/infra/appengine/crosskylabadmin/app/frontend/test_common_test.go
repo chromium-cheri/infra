@@ -17,7 +17,7 @@ package frontend
 import (
 	"testing"
 
-	"infra/appengine/crosskylabadmin/app/clients"
+	"infra/appengine/crosskylabadmin/app/frontend/internal/clients"
 
 	. "github.com/smartystreets/goconvey/convey"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"

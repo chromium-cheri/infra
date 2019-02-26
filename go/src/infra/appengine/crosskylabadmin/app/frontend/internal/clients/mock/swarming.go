@@ -9,7 +9,7 @@ import (
 	v1 "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	strpair "go.chromium.org/luci/common/data/strpair"
 	context "golang.org/x/net/context"
-	clients "infra/appengine/crosskylabadmin/app/clients"
+	clients "infra/appengine/crosskylabadmin/app/frontend/internal/clients"
 	reflect "reflect"
 )
 

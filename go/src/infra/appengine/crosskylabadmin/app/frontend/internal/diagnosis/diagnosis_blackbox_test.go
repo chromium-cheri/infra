@@ -24,7 +24,7 @@ import (
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/appengine/crosskylabadmin/app/clients"
+	"infra/appengine/crosskylabadmin/app/frontend/internal/clients"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis"
 )
 
