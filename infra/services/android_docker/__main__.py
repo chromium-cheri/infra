@@ -91,6 +91,19 @@ def add_device(docker_client, device, args):  # pylint: disable=unused-argument
 
 
 def launch(docker_client, android_devices, args):
+  # During system upgrades, some containers can crash during the "Created"
+  # state. Remove any of these if they appear stuck.
+  for c in docker_client.get_created_containers():
+    if c.exit_code == 0:
+      logging.warning(
+          'Container %s currently in "Created" state with an exit code of 0. '
+          'Leaving it untouched.')
+    else:
+      logging.error(
+          'Container %s appears stuck at "Created" with exit code %s. '
+          'Removing it.', c.name, str(c.exit_code))
+      # stop() doesn't appear to do anything, so go straight to removing() it.
+      c.remove(force=True)
   # If no devices were detected, there's a chance that the usb hubs on the host
   # are wedged. This can be fixed via a host reboot, so trigger one when this
   # occurs. But to avoid reboot-loops on machines that don't physically have
@@ -98,7 +111,8 @@ def launch(docker_client, android_devices, args):
   # enough.
   # TODO(bpastene): Replace the host reboot with a hub device reset, which has
   # been shown to heal it as well.
-  if not android_devices and not docker_client.get_running_containers():
+  running_containers = docker_client.get_running_containers()
+  if not android_devices and not running_containers:
     uptime = main_helpers.get_host_uptime()
     if uptime >= 60:  # 1 hour
       logging.warning(
@@ -106,6 +120,7 @@ def launch(docker_client, android_devices, args):
           uptime)
       main_helpers.reboot_host()
       return
+
   container_descriptors = map(
       containers.AndroidContainerDescriptor, android_devices)
   main_helpers.launch_containers(docker_client, container_descriptors, args)
