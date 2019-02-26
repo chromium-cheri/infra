@@ -213,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "9ab02855_10822155",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T21:14:02Z",
+      "side": 1,
+      "message": "These three are all about analysis, so it\u0027s better to group them under /analysis/, just like the group for /report/* and /flakes/*",
+      "parentUuid": "e6590bb5_38191048",
+      "range": {
+        "startLine": 36,
+        "startChar": 12,
+        "endLine": 41,
+        "endChar": 52
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d724fe7f_1c72630c",
         "filename": "appengine/findit/handlers/url_redirect.py",
         "patchSetId": 4
@@ -233,6 +257,30 @@
       "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f102a16_172a1669",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T21:14:02Z",
+      "side": 1,
+      "message": "It is left out. The redirection is for flakes, and to reduce redundant url-\u003ehandler mapping for the same handler.",
+      "parentUuid": "d724fe7f_1c72630c",
+      "range": {
+        "startLine": 42,
+        "startChar": 13,
+        "endLine": 42,
+        "endChar": 38
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -306,6 +354,30 @@
     },
     {
       "key": {
+        "uuid": "c2340c01_f9b76ee4",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T21:14:02Z",
+      "side": 1,
+      "message": "out of scope. We should do that in a follow-up effort.",
+      "parentUuid": "883d256d_8a1f3ed0",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 41
+      },
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8aa1246_90d9c198",
         "filename": "appengine/findit/module-frontend.yaml",
         "patchSetId": 4
@@ -320,6 +392,24 @@
       "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d285cb_ea02bc3d",
+        "filename": "appengine/findit/module-frontend.yaml",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T21:14:02Z",
+      "side": 1,
+      "message": "it should match /p/chromium/flake-portal too.",
+      "parentUuid": "b8aa1246_90d9c198",
+      "revId": "94683d2dcd76511d6492e9bd658944fe401a28f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
