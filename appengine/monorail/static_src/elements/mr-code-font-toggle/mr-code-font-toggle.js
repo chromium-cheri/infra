@@ -30,39 +30,35 @@ export class MrCodeFontToggle extends PolymerElement {
 
   static get properties() {
     return {
-      checked: {
-        type: Boolean,
-        observer: '_checkedChange',
-      },
+      userDisplayName: String,
+      checked: Boolean,
     };
   }
 
-  _checkedChangeHandler(evt) {
-    this._checkedChange(evt.detail.checked);
+  static get observers() {
+    return [
+      '_checkedChange(checked, userEmail)',
+    ];
   }
 
-  _checkedChange(checked) {
-    if (checked === this.checked) return;
-    const ancestor = document.querySelector('#color_control');
-    if (ancestor && window.prpcClient) {
-      this.checked = checked;
-      if (checked) {
-        ancestor.classList.add('codefont');
-      } else {
-        ancestor.classList.remove('codefont');
-      }
-      if (CS_env.loggedInUserEmail) {
-        const message = {
-            prefs: [{name: 'code_font', value: '' + checked}],
-        };
-        const setPrefsCall = window.prpcClient.call(
-            'monorail.Users', 'SetUserPrefs', message);
-        setPrefsCall.then((resp) => {
-           // successfully saved prefs
-        }).catch((reason) => {
-          console.error('SetUserPrefs failed: ' + reason);
-        });
-      }
+  _checkedChangeHandler(evt) {
+    const checked = evt.detail.checked;
+    this.checked = checked;
+    this.dispatchEvent(new CustomEvent('font-toggle', {detail: {checked}}));
+  }
+
+  _checkedChange(checked, userDisplayName) {
+    if (userDisplayName) {
+      const message = {
+        prefs: [{name: 'code_font', value: '' + checked}],
+      };
+      const setPrefsCall = window.prpcClient.call(
+        'monorail.Users', 'SetUserPrefs', message);
+      setPrefsCall.then((resp) => {
+        // successfully saved prefs
+      }).catch((reason) => {
+        console.error('SetUserPrefs failed: ' + reason);
+      });
     }
   }
 }

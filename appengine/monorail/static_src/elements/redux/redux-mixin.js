@@ -13,6 +13,7 @@ export const actionType = {
   UPDATE_FORMS_TO_CHECK: 'UPDATE_FORMS_TO_CHECK',
   CLEAR_FORMS_TO_CHECK: 'CLEAR_FORMS_TO_CHECK',
   SET_FOCUS_ID: 'SET_FOCUS_ID',
+  SET_CODE_FONT: 'SET_CODE_FONT',
 
   // AJAX request state.
   FETCH_PROJECT_CONFIG_START: 'FETCH_PROJECT_CONFIG_START',
@@ -345,6 +346,8 @@ export const initial = {
   // The ID of the element to be focused, as given by the hash part of the URL.
   focusId: null,
 
+  codeFont: false,
+
   fetchingUser: false,
   fetchUserError: null,
 
@@ -413,6 +416,9 @@ export const reducer = (state, action) => {
   switch (action.type) {
     case actionType.SET_FOCUS_ID:
       return Object.assign({}, state, {focusId: action.focusId});
+
+    case actionType.SET_CODE_FONT:
+      return Object.assign({}, state, {codeFont: action.codeFont});
 
     case actionType.RESET_STATE:
       return Object.assign({}, initial);

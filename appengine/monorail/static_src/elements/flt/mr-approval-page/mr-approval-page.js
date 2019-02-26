@@ -146,7 +146,9 @@ export class MrApprovalPage extends ReduxMixin(PolymerElement) {
             <mr-issue-metadata></mr-issue-metadata>
           </aside>
           <div class="container-issue">
-            <mr-issue-header></mr-issue-header>
+            <mr-issue-header
+              user-display-name="[[userDisplayName]]"
+            ></mr-issue-header>
             <div class="container-issue-content">
               <mr-issue-details class="main-item"></mr-issue-details>
               <mr-launch-overview class="main-item"></mr-launch-overview>
