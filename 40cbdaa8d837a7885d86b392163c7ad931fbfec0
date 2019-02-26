@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c462c4a_abf7d0e2",
+        "filename": "infra/services/android_docker/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-02-26T21:38:14Z",
+      "side": 1,
+      "message": "Do you really care about exit code here?  Like if it\u0027s not running, trash it and try again.  The only state you want is running.  All else is an error.  Force it to work or keep trying?",
+      "revId": "40cbdaa8d837a7885d86b392163c7ad931fbfec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
