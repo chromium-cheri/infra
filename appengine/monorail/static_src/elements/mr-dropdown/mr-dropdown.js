@@ -77,6 +77,9 @@ export class MrDropdown extends PolymerElement {
         .menu-item[hidden] {
           display: none;
         }
+        .menu-item[pointer] {
+          cursor: pointer;
+        }
         .menu hr {
           width: 96%;
           margin: 0 2%;
@@ -105,6 +108,7 @@ export class MrDropdown extends PolymerElement {
           </template>
           <template is="dom-if" if="[[!item.separator]]">
             <a
+              pointer\$="[[item.usePointer]]"
               href\$="[[item.url]]"
               on-click="_onClick"
               data-idx\$="[[index]]"
