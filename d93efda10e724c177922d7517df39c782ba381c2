@@ -22,6 +22,30 @@
       "revId": "d93efda10e724c177922d7517df39c782ba381c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38993708_98a19fbb",
+        "filename": "appengine/findit/services/test/flake_issue_util_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-26T00:53:58Z",
+      "side": 1,
+      "message": "I found that, there is no checking of the daily bug update limit when trying to attach to an existing bug.",
+      "parentUuid": "e6c9d0be_dd5d5c6f",
+      "range": {
+        "startLine": 260,
+        "startChar": 2,
+        "endLine": 264,
+        "endChar": 72
+      },
+      "revId": "d93efda10e724c177922d7517df39c782ba381c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
