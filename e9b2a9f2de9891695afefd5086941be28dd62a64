@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "230c44ba_547e19a3",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-27T22:33:28Z",
+      "side": 1,
+      "message": "Tools\u003eTest\u003eFindIt\u003eFlakiness\n\nSame for other flake pages",
+      "range": {
+        "startLine": 201,
+        "startChar": 33,
+        "endLine": 201,
+        "endChar": 50
+      },
+      "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbeb22a7_600f6370",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-27T22:33:28Z",
+      "side": 1,
+      "message": "Not sure if this is still inconsistent.\n\nIs it necessary for adding \u0027Findit\u0027?\n\nAnd I would use \u0027Flakes\u0027 instead of \u0027Flaky Tests\u0027",
+      "range": {
+        "startLine": 58,
+        "startChar": 65,
+        "endLine": 58,
+        "endChar": 124
+      },
+      "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149f8a3f_c296a5fe",
+        "filename": "appengine/findit/templates/flake/detection/show_flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-27T22:33:28Z",
+      "side": 1,
+      "message": "seems redundant?\n\nI think it should be good enough to use \u0027Flake Occurrences\u0027.\n\nOr, there\u0027s actually more than occurrences on the page. So maybe just \u0027Flake\u0027",
+      "range": {
+        "startLine": 18,
+        "startChar": 84,
+        "endLine": 18,
+        "endChar": 102
+      },
+      "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f77a10a_eca0b88f",
+        "filename": "appengine/findit/templates/flake/report/component_report.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-02-27T22:33:28Z",
+      "side": 1,
+      "message": "Flakiness State?",
+      "range": {
+        "startLine": 18,
+        "startChar": 73,
+        "endLine": 18,
+        "endChar": 82
+      },
+      "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
