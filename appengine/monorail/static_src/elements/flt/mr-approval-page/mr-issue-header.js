@@ -7,8 +7,9 @@ import {PolymerElement, html} from '@polymer/polymer';
 
 import '../../mr-flipper.js';
 import '../../chops/chops-timestamp/chops-timestamp.js';
-import {ReduxMixin, actionCreator} from '../../redux/redux-mixin.js';
+import {ReduxMixin, actionCreator, actionType} from '../../redux/redux-mixin.js';
 import '../../mr-user-link/mr-user-link.js';
+import '../../chops/chops-toggle/chops-toggle.js';
 import '../../mr-dropdown/mr-dropdown.js';
 
 
@@ -36,8 +37,9 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
           font-weight: normal;
           padding: 0.25em 16px;
           box-sizing: border-box;
-          display: grid;
-          grid-template-columns: 1fr auto auto;
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
         }
         h1 {
           font-size: 100%;
@@ -46,11 +48,12 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
           padding: 0;
           margin: 0;
         }
-        mr-dropdown {
-          justify-self: end;
+        chops-toggle {
+          min-width: fit-content;
+          margin: 3px;
+          font-size: 0.75em;
         }
         mr-flipper {
-          justify-self: end;
           font-size: 0.75em;
         }
         .byline {
@@ -61,7 +64,7 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
           color: hsl(227, 15%, 35%);
         }
         .main-text {
-          justify-self: start;
+          flex-basis: 100%;
         }
         @media (max-width: 840px) {
           :host {
@@ -82,6 +85,10 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
           on <chops-timestamp timestamp="[[issue.openedTimestamp]]"></chops-timestamp>
         </small>
       </div>
+      <chops-toggle
+        checked="[[_codeFont]]"
+        on-checked-change="_onFontToggle"
+      >Code</chops-toggle>
       <template is="dom-if" if="[[_issueOptions.length]]">
         <mr-dropdown
           items="[[_issueOptions]]"
@@ -104,11 +111,13 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
           return new Date();
         },
       },
+      userDisplayName: String,
       issue: {
         type: Object,
         value: () => {},
       },
       issuePermissions: Object,
+      prefs: Object,
       _issueOptions: {
         type: Array,
         computed: '_computeIssueOptions(issuePermissions)',
@@ -129,6 +138,10 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
         type: Number,
         computed: '_computePrevId(issue.localId)',
       },
+      _codeFont: {
+        type: Boolean,
+        computed: '_computeCodeFont(prefs)',
+      },
     };
   }
 
@@ -136,7 +149,37 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
     return {
       issue: state.issue,
       issuePermissions: state.issuePermissions,
+      user: state.user,
+      prefs: state.prefs,
     };
+  }
+
+  _computeCodeFont(prefs) {
+    if (!prefs) return false;
+    return prefs.get('code_font') === 'true';
+  }
+
+  _onFontToggle(e) {
+    const checked = e.detail.checked;
+    if (this.userDisplayName) {
+      const message = {
+        prefs: [{name: 'code_font', value: '' + checked}],
+      };
+      const setPrefsCall = window.prpcClient.call(
+        'monorail.Users', 'SetUserPrefs', message);
+      setPrefsCall.then((resp) => {
+        actionCreator.fetchUserPrefs(this.dispatchAction.bind(this));
+      }).catch((reason) => {
+        console.error('SetUserPrefs failed: ' + reason);
+      });
+    } else {
+      const newPrefs = new Map(this.prefs);
+      newPrefs.set('code_font', '' + checked);
+      this.dispatchAction({
+        type: actionType.FETCH_USER_PREFS_SUCCESS,
+        prefs: newPrefs,
+      });
+    }
   }
 
   _computeFlipperIndex(i, count) {
