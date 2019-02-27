@@ -12,11 +12,15 @@ Summary of classes:
 """
 
 import httplib
+import json
 import logging
 import time
 from third_party import ezt
 
 import settings
+from api import issues_servicer
+from api.api_proto import common_pb2
+from api.api_proto import issues_pb2
 from businesslogic import work_env
 from features import features_bizobj
 from features import send_notifications
@@ -48,6 +52,8 @@ from tracker import tracker_bizobj
 from tracker import tracker_constants
 from tracker import tracker_helpers
 from tracker import tracker_views
+
+from google.protobuf import json_format
 
 
 class IssueDetail(issuepeek.IssuePeek):
@@ -92,6 +98,16 @@ class IssueDetail(issuepeek.IssuePeek):
         'page_perms': page_perms,
         'delete_form_token': delete_form_token,
      }
+
+  def _GetJsonCommentsList(self, mr, project_name, local_id):
+    issues_svcr = issues_servicer.IssuesServicer(
+        self.services, make_rate_limiter=False)
+    request = issues_pb2.ListCommentsRequest(
+        issue_ref=common_pb2.IssueRef(
+            project_name=project_name,
+            local_id=local_id))
+    response = issues_svcr.ListComments.wrapped(issues_svcr, mr, request)
+    return json.dumps(json_format.MessageToDict(response)['comments'])
 
   def GatherPageData(self, mr):
     """Build up a dictionary of data values to use when rendering the page.
@@ -325,7 +341,13 @@ class IssueDetail(issuepeek.IssuePeek):
     is_member = framework_bizobj.UserIsInProject(
         mr.project, mr.auth.effective_ids)
 
+    # TODO(ehmaldonado): Remove comment_views and visible_comments, and use only
+    # comments_json.
+    comments_json = self._GetJsonCommentsList(
+        mr, issue_view.project_name, issue_view.local_id)
+
     return {
+        'comments_json': comments_json,
         'issue_tab_mode': 'issueDetail',
         'issue': issue_view,
         'title_summary': issue_view.summary,  # used in <head><title>
@@ -333,8 +355,6 @@ class IssueDetail(issuepeek.IssuePeek):
         'descriptions': description_views,
         'num_descriptions': len(description_views),
         'multiple_descriptions': ezt.boolean(len(description_views) > 1),
-        'comments': comment_views,
-        'num_detail_rows': len(comment_views) + 4,
         'noisy': ezt.boolean(tracker_helpers.IsNoisy(
             len(comment_views), issue.star_count)),
         'link_rel_canonical': framework_helpers.FormatCanonicalURL(mr, ['id']),

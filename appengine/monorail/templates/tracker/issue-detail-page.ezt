@@ -2,15 +2,6 @@
 [define category_css]css/ph_detail.css[end]
 [include "../framework/master-header.ezt" "showtabs"]
 
-[define any_visible_deleted]false[end]
-[for comments]
- [if-any comments.can_delete_bool]
-  [if-any comments.is_deleted_bool]
-   [define any_visible_deleted]true[end]
-  [end]
- [end]
-[end]
-
 [if-any page_perms.EditIssue page_perms.EditIssueSummary page_perms.EditIssueStatus page_perms.EditIssueOwner page_perms.EditIssueCc]
   [define offer_make_changes]yes[end]
 [else]
@@ -48,18 +39,6 @@
    [end]
    <div id="issue_meta_details">
    [include "issue-meta-part.ezt" "show make changes below"]
-
-     <div id="toggle-show-deleted-comments"
-          class="[is any_visible_deleted "true"][else]hidden[end]">
-      <br><br>
-      <div style="text-align:right; margin-right:.3em; font-size:90%">
-       <a class="ifCollapse toggleCollapse" href="#"
-          style="white-space:nowrap">Show deleted comments</a>
-       <a class="ifExpand toggleCollapse" href="#"
-          style="white-space:nowrap">Hide deleted comments</a>
-      </div>
-     </div>
-
    </div>
   </div> [# end meta-float]
 
@@ -226,129 +205,6 @@ runOnLoad(function() {
        _TKR_toggleStar($("star"), "[projectname]", [issue.local_id], null, null);
        _TKR_syncStarIcons($("star"), "star2");
     });
-
-  function markComment(sequenceNum, markedSpam, markedDeleted) {
-    const commentElId = 'hc' + sequenceNum;
-
-    const comment = $(commentElId);
-    const controls = $(commentElId + '-controls');
-    const deletedComment = $(commentElId + '-deleted');
-    const deletedControls = $(commentElId + '-deleted-controls');
-    const spamControls = $(commentElId + '-spam-controls');
-
-    if (markedSpam || markedDeleted) {
-      comment.classList.add('ifExpand');
-      comment.classList.add('delcom');
-      controls.classList.add('hidden');
-
-      deletedComment.classList.remove('hidden');
-      deletedComment.classList.add('ifCollapse');
-
-      if (markedDeleted) {
-        deletedControls.classList.remove('hidden');
-      } else if (spamControls) {
-        spamControls.classList.remove('hidden');
-      }
-    } else {
-      comment.classList.remove('ifExpand');
-      comment.classList.remove('delcom');
-      controls.classList.remove('hidden');
-
-      deletedComment.classList.add('hidden');
-      deletedComment.classList.remove('ifCollapse');
-      deletedControls.classList.add('hidden');
-      if (spamControls) {
-        spamControls.classList.add('hidden');
-      }
-    }
-
-    if (document.getElementsByClassName('delcom').length) {
-      $('toggle-show-deleted-comments').classList.remove('hidden');
-    } else {
-      $('toggle-show-deleted-comments').classList.add('hidden');
-    }
-  }
-
-  const flagCommentElements = document.getElementsByClassName('flagComment');
-  Array.from(flagCommentElements).forEach(el => {
-    el.addEventListener('click', function(event) {
-      const sequenceNum = event.target.dataset.sequenceNum;
-      const markSpam = (event.target.dataset.markSpam === 'true');
-
-      window.prpcClient.call('monorail.Issues', 'FlagComment', {
-        issueRef: {
-          projectName: window.CS_env.projectName,
-          localId: event.target.dataset.localId,
-        },
-        sequenceNum: sequenceNum,
-        flag: markSpam,
-      });
-
-      markComment(sequenceNum, markSpam, false);
-    });
-  });
-
-  const delCommentElements = document.getElementsByClassName('delComment');
-  Array.from(delCommentElements).forEach(el => {
-    el.addEventListener('click', function(event) {
-      const sequenceNum = event.target.dataset.sequenceNum;
-      const markDeleted = (event.target.dataset.markDeleted === 'true');
-
-      window.prpcClient.call('monorail.Issues', 'DeleteIssueComment', {
-        issueRef: {
-          projectName: window.CS_env.projectName,
-          localId: event.target.dataset.localId,
-        },
-        sequenceNum: sequenceNum,
-        delete: markDeleted,
-      });
-
-      markComment(sequenceNum, false, markDeleted);
-      event.preventDefault();
-    });
-  });
-
-  const delAttachmentElements =
-      document.getElementsByClassName('delAttachment');
-  Array.from(delAttachmentElements).forEach(el => {
-    el.addEventListener('click', async function(event) {
-      const localId = event.target.dataset.localId;
-      const sequenceNum = event.target.dataset.sequenceNum;
-      const attachmentId = event.target.dataset.attachmentId;
-      const markDeleted = event.target.dataset.markDeleted === 'true';
-
-      await window.prpcClient.call('monorail.Issues', 'DeleteAttachment', {
-        issueRef: {
-          projectName: window.CS_env.projectName,
-          localId: localId,
-        },
-        sequenceNum: sequenceNum,
-        attachmentId: attachmentId,
-        delete: markDeleted,
-      });
-
-      const deletedAttachment = $(`attachment-${attachmentId}-deleted`);
-      const undeletedAttachment = $(`attachment-${attachmentId}`);
-      if (markDeleted) {
-        deletedAttachment.classList.remove('hidden');
-        undeletedAttachment.classList.add('hidden');
-      } else {
-        deletedAttachment.classList.add('hidden');
-        undeletedAttachment.classList.remove('hidden');
-        // If the attachment was deleted when we first loaded the page, we
-        // didn't load the image/video preview, since it didn't exist.
-        // Load it once the attachment has been undeleted.
-        const attachmentImg = $(`attachment-${attachmentId}-img`);
-        const attachmentVideo = $(`attachment-${attachmentId}-video`);
-        if (attachmentImg && !attachmentImg.src) {
-          attachmentImg.src = attachmentImg.dataset.src;
-        }
-        if (attachmentVideo && !attachmentVideo.src) {
-          attachmentVideo.src = attachmentVideo.dataset.src;
-        }
-      }
-    });
-  });
 
   const updateForm = document.querySelector('form[id="issue_update_form"]');
   if (updateForm) {
