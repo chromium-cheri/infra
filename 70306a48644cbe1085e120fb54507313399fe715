@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "46353cdd_a762dcc8",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-02-27T23:10:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6466782f_8d5f7321",
+      "range": {
+        "startLine": 82,
+        "startChar": 55,
+        "endLine": 82,
+        "endChar": 64
+      },
+      "revId": "70306a48644cbe1085e120fb54507313399fe715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad20658c_d9ca85c8",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "24869977_0c4e9fa9",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-02-27T23:10:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad20658c_d9ca85c8",
+      "revId": "70306a48644cbe1085e120fb54507313399fe715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21ca0866_d2446e45",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "70306a48644cbe1085e120fb54507313399fe715",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4039d37c_a522191f",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-02-27T23:10:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "21ca0866_d2446e45",
+      "revId": "70306a48644cbe1085e120fb54507313399fe715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
