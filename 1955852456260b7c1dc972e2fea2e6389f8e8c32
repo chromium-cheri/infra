@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c262eba9_51e13ebc",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-issue-header.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-27T01:39:10Z",
+      "side": 1,
+      "message": "JavaScript :\u0027)",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 45
+      },
+      "revId": "1955852456260b7c1dc972e2fea2e6389f8e8c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68b56b21_6f419dd1",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 6
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-27T01:39:10Z",
+      "side": 1,
+      "message": "While moving this code here does get rid of the component overhead, it also means this code is now no longer tested. It also feels like a bit of logic is duplicated between here and the Polymer page (although they\u0027re not completely the same). \n\nWould it be reasonable to try to find some way to share this code?",
+      "range": {
+        "startLine": 163,
+        "startChar": 2,
+        "endLine": 163,
+        "endChar": 24
+      },
+      "revId": "1955852456260b7c1dc972e2fea2e6389f8e8c32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
