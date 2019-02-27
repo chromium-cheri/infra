@@ -68,16 +68,20 @@ def update_docker(version='18.06.3~ce~3-0~ubuntu'):
   # Not doing a lot of dpkg/apt-cache checking here as the runtime to just try
   # an install is only 1.1 seconds.
   try:
-    subprocess.check_call(['/usr/bin/apt-get', 'update'])
+    _ = subprocess.check_output(['/usr/bin/apt-get', 'update'],
+                                stderr=subprocess.STDOUT)
   except subprocess.CalledProcessError:
     # We don't care enough to abort reboot here, only if install fails.
-    logging.exception('Unable to apt-get update.')
+    logging.exception('Errors encountered while running apt-get update.')
 
   try:
-    subprocess.check_call(['/usr/bin/apt-get', 'install', '-y',
-                           'docker-ce=%s' % version])
+    out = subprocess.check_output(['/usr/bin/apt-get', 'install', '-y',
+                                  'docker-ce=%s' % version],
+                                  stderr=subprocess.STDOUT)
   except subprocess.CalledProcessError:
-    logging.exception('Unable to install/upgrade docker-ce to %s.', version)
+    logging.exception('Unable to install/upgrade docker-ce to %s:', version)
+    for l in out.splitlines():
+      logging.exception(l)
     return False
   return True
 
