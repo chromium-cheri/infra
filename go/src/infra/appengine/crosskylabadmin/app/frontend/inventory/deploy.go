@@ -82,8 +82,25 @@ func (*ServerImpl) RedeployDut(ctx context.Context, req *fleet.RedeployDutReques
 }
 
 // GetDeploymentStatus implements the method from fleet.InventoryServer interface.
-func (*ServerImpl) GetDeploymentStatus(ctx context.Context, req *fleet.GetDeploymentStatusRequest) (*fleet.GetDeploymentStatusResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "get deployment status: not implemented yet")
+func (is *ServerImpl) GetDeploymentStatus(ctx context.Context, req *fleet.GetDeploymentStatusRequest) (resp *fleet.GetDeploymentStatusResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	if err := req.Validate(); err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, err.Error())
+	}
+
+	s, err := getCachedDeploymentStatus(ctx, req.DeploymentId)
+	if err != nil {
+		return nil, err
+	}
+
+	if !s.IsFinal {
+		if err = is.refreshDeploymentStatus(ctx, req.DeploymentId, s); err != nil {
+			return nil, err
+		}
+	}
+	return toGetDeploymentStatusResponse(ctx, s), nil
 }
 
 // DeleteDut implements the method from fleet.InventoryServer interface.
@@ -164,6 +181,34 @@ func addNewDutToInventory(ctx context.Context, s *gitstore.InventoryStore, nd *i
 	return respURL, err
 }
 
+func (is *ServerImpl) refreshDeploymentStatus(ctx context.Context, deploymentID string, s *deploy.Status) error {
+	sc, err := is.newSwarmingClient(ctx, config.Get(ctx).Swarming.Host)
+	if err != nil {
+		return errors.Annotate(err, "refresh deployment status").Err()
+	}
+
+	if s.TaskID == "" {
+		markDeployFailed(ctx, deploymentID)
+		return nil
+	}
+
+	tr, err := sc.GetTaskResult(ctx, s.TaskID)
+	if err != nil {
+		return errors.Annotate(err, "refresh deployment status").Err()
+	}
+	switch tr.State {
+	case "COMPLETED":
+		s.Status = fleet.GetDeploymentStatusResponse_DUT_DEPLOYMENT_STATUS_SUCCEEDED
+		s.IsFinal = true
+	case "PENDING", "RUNNING":
+		s.Status = fleet.GetDeploymentStatusResponse_DUT_DEPLOYMENT_STATUS_IN_PROGRESS
+	default:
+		s.Status = fleet.GetDeploymentStatusResponse_DUT_DEPLOYMENT_STATUS_FAILED
+		s.IsFinal = true
+	}
+	return deploy.UpdateStatus(ctx, deploymentID, s)
+}
+
 func scheduleDeployTask(ctx context.Context, sc clients.SwarmingClient, dutID string) (string, error) {
 	tags := swarming.AddCommonTags(ctx, fmt.Sprintf("deploy_task:%s", dutID))
 	// TODO(crbug/929776) Use the admin_deploy task, once it's available.
@@ -203,4 +248,20 @@ func markDeployFailed(ctx context.Context, id string) {
 	s.Status = fleet.GetDeploymentStatusResponse_DUT_DEPLOYMENT_STATUS_FAILED
 	s.IsFinal = true
 	err = deploy.UpdateStatus(ctx, id, s)
+}
+
+func getCachedDeploymentStatus(ctx context.Context, id string) (*deploy.Status, error) {
+	s, err := deploy.GetStatus(ctx, id)
+	if err != nil {
+		return nil, errors.Annotate(err, "get cached deployment status").Err()
+	}
+	return s, nil
+}
+
+func toGetDeploymentStatusResponse(ctx context.Context, s *deploy.Status) *fleet.GetDeploymentStatusResponse {
+	return &fleet.GetDeploymentStatusResponse{
+		Status:    s.Status,
+		ChangeUrl: s.ChangeURL,
+		TaskUrl:   swarming.URLForTask(ctx, s.TaskID),
+	}
 }
