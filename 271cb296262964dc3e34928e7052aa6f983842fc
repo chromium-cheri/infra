@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e12a8299_29d70704",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-02-27T17:44:28Z",
+      "side": 1,
+      "message": "This loop is going to start with recentBuilds[0], which has already had its alertable steps identified above.",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3065da60_c9649f82",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-02-27T17:44:28Z",
+      "side": 1,
+      "message": "Design concern (possibly not worth fixing in this CL): By only caring about step failures, this code doesn\u0027t have the ability to detect:\n\n  Build X: net_unittests failure\n  Build X-1: compile failure, resulting in early abort and no tests run\n  Build X-2: net_unittests failure\n\nThe net_unittests failures in X and X-2 should be grouped, but because net_unittests didn\u0027t fail in X-1 (it didn\u0027t even run), the analysis will stop looking for it.",
+      "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503bd987_edb8e219",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-02-27T17:44:28Z",
+      "side": 1,
+      "message": "Since we don\u0027t need to preserve backwards compatibility with buildbot-based function signatures, I see no reason not to change this.",
+      "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
