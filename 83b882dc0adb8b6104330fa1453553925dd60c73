@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e77571c8_7989ea07",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-27T21:25:54Z",
+      "side": 1,
+      "message": "On the demo site, this seems to leave \"Loading...\" for ever in the case where the issue just has a description and no comments yet.",
+      "revId": "83b882dc0adb8b6104330fa1453553925dd60c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "552d7351_91111624",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-27T21:25:54Z",
+      "side": 1,
+      "message": "Until you resolve this TODO, you will not get a fair estimate of the latency for the new approach because the server is still making the comment views and doing server-side autolinking on them.  See issuepeek.py lines 214 and 228.",
+      "revId": "83b882dc0adb8b6104330fa1453553925dd60c73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
