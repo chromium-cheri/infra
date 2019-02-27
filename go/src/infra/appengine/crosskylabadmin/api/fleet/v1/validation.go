@@ -104,3 +104,11 @@ func (r *AssignDutsToDronesRequest) Validate() error {
 	}
 	return nil
 }
+
+// Validate returns an error if r is invalid.
+func (r *GetDeploymentStatusRequest) Validate() error {
+	if r.DeploymentId == "" {
+		return errors.New("deployment_id is required")
+	}
+	return nil
+}
