@@ -52,6 +52,109 @@
       "revId": "390dec6cad7078b7a685be1f0a6266972d127f87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a92a442b_f0796766",
+        "filename": "go/src/infra/libs/skylab/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-27T20:10:53Z",
+      "side": 1,
+      "message": "Why export this?  I don\u0027t see this used elsewhere.",
+      "range": {
+        "startLine": 17,
+        "startChar": 6,
+        "endLine": 17,
+        "endChar": 19
+      },
+      "revId": "390dec6cad7078b7a685be1f0a6266972d127f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "271a8387_b6f9a622",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory_verification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-27T20:10:53Z",
+      "side": 1,
+      "message": "The filename is stuttering: inventory/inventory_verification.go\n\nCan just be inventory/verification.go or inventory/verify.go",
+      "revId": "390dec6cad7078b7a685be1f0a6266972d127f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6cc8741_b6eb50b9",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory_verification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-27T20:10:53Z",
+      "side": 1,
+      "message": "If this is called *Order, it makes me think it only verifies order and not other checks.\n\nBut we want to verify multiple things, order is just one thing to check.\n\nIf it\u0027s just VerifyLabInventory, then I think it does general verification which can include many things, such as order, but as the user I don\u0027t worry about the specific things that are verified.",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "390dec6cad7078b7a685be1f0a6266972d127f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32172888_4396cefd",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory_verification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-27T20:10:53Z",
+      "side": 1,
+      "message": "If you\u0027re just checking equality there\u0027s no reason to use a hash function.  That\u0027s adding extra overhead in calculating the hash, and it adds the possibility of collisions.\n\nYou\u0027re also opening/reading in the file twice which is unnecessary and adds the possibility for race.\n\n1. Read in file once to buffer\n2. Load\n3. Write to string\n4. Compare string and buffer are the same",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "390dec6cad7078b7a685be1f0a6266972d127f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74d77a94_4f671cda",
+        "filename": "go/src/infra/libs/skylab/inventory/lab.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-27T20:10:53Z",
+      "side": 1,
+      "message": "Why export this?  I don\u0027t see this used elsewhere.",
+      "revId": "390dec6cad7078b7a685be1f0a6266972d127f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
