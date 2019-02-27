@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "06be0d1e_9e2e4432",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-27T23:48:14Z",
+      "side": 1,
+      "message": "Yeah, a bit of cleanup while I was around :)",
+      "parentUuid": "58b6630d_c344237e",
+      "revId": "8fb174fa7d9d12923fb92d1278ed19f1b2680aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e98f1d6b_51409b04",
         "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "8fb174fa7d9d12923fb92d1278ed19f1b2680aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bbfab08_e4c2abb9",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-02-27T23:48:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98f1d6b_51409b04",
+      "revId": "8fb174fa7d9d12923fb92d1278ed19f1b2680aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
