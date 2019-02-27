@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "81e5cc42_7a93774b",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-27T22:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "230c44ba_547e19a3",
+      "range": {
+        "startLine": 201,
+        "startChar": 33,
+        "endLine": 201,
+        "endChar": 50
+      },
+      "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbeb22a7_600f6370",
         "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268010e8_fd379306",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-27T22:45:39Z",
+      "side": 1,
+      "message": "We need to show Findit somewhere on the UI. Otherwise, there is no connection between the page and Findit.\n\nThe header fits best here.",
+      "parentUuid": "fbeb22a7_600f6370",
+      "range": {
+        "startLine": 58,
+        "startChar": 65,
+        "endLine": 58,
+        "endChar": 124
+      },
+      "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d9165027_086a5a4b",
+        "filename": "appengine/findit/templates/flake/detection/show_flake.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-27T22:45:39Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "149f8a3f_c296a5fe",
+      "range": {
+        "startLine": 18,
+        "startChar": 84,
+        "endLine": 18,
+        "endChar": 102
+      },
+      "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f77a10a_eca0b88f",
         "filename": "appengine/findit/templates/flake/report/component_report.html",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ee6faa_8586b99a",
+        "filename": "appengine/findit/templates/flake/report/component_report.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-27T22:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f77a10a_eca0b88f",
+      "range": {
+        "startLine": 18,
+        "startChar": 73,
+        "endLine": 18,
+        "endChar": 82
+      },
+      "revId": "e9b2a9f2de9891695afefd5086941be28dd62a64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
