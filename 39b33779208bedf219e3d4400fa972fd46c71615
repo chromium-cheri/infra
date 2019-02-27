@@ -1,0 +1,225 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d93c6a4_dcb7ab29",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "\"An already retry task won\u0027t be retried\" is confusing. People might think it means if you had task A then created retry B, then you can no longer retry A.\n\nAlso, the filtering out of retry tasks should only apply to tasks specified by tag search, in my opinion. This is to avoid situation in which you had A, did a tag retry (producting task B), then another tag retry with the same retry (producing C and D).\n\nIn the case where the user is explicitly specifying a task by its ID, we should retry it without filtering.",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9edde06_ee64992b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "Do we need a mix\u0026match bevaior between task-id and tag? I.e. have we thought of a necessary use case?\n\nIf not, I would prefer that we make them mutually exclusive options. You can only specify ids or tags, not both.\n\n\nIf we really need this behavior, then the help could be clearer: \"If both tags and task-ids are specified, only tasks that match both will be retried.\"",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d0debf0_535752f6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "these two declarations aren\u0027t needed, just use \n\ns, err :\u003d newSwarmingService(ctx, c.authFlags, siteEnv)\n\ninstead",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "871f445f_0aedb60a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "it\u0027s a little strange to have this errorcheck separate from the two calls.\n\nInstead, I suggest this:\n\n\tif len(c.taskIds) \u003e 0 {\n\t\tif originalTasks, err \u003d getSwarmingResultsForIds(ctx, c.taskIds, s); err !\u003d nil {\n                        return err\n                }\n\t} else {\n\t\tif originalTasks, err \u003d getSwarmingResultsForTags(ctx, c.tags, s); err !\u003d nil {\n                        return err\n                }\n\t}\n\nThis works because you\u0027ve already declared originalTasks above, so it doesn\u0027t end up being trapped in the if scope.",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c815ea_74f4cf8d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "drop \"all these\"",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c863eba_58967b01",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "return errors.New(\"user cancelled\")\n\nWe want the script to have a nonzero exit code in such a case. Also, this will cause the message to go to stderr which is better, we should save stdout for parseable data.",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "152fa4e2_36ad869d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "When you know the length in advance, it\u0027s a little more efficient and stylish to do this:\n\noriginalIDs :\u003d make([]string, len(originalTasks))\nfor i, r :\u003d range originalTasks {\n  originalIDs[i] \u003d r.TaskId\n}",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3a92c4d_fee631ed",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "This probably belongs on stderr, so that it doesn\u0027t interfere with the stdout output of this script being parseable.",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac131c20_13764fda",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "\"rerun tags \"",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc084d3d_f9606b74",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "suggest rename IDs -\u003e taskIDs",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39e06466_8cd8a935",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "originalTags",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa6d6e97_eec6c28d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "originalTagSeg.Has(rerunTag)",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ebb77d1_f5136fbd",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T22:12:08Z",
+      "side": 1,
+      "message": "\"Would have rerun \"",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
