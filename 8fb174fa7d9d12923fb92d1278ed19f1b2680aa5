@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "58b6630d_c344237e",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-27T23:18:56Z",
+      "side": 1,
+      "message": "Should this be part of this CL?",
+      "revId": "8fb174fa7d9d12923fb92d1278ed19f1b2680aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e98f1d6b_51409b04",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 8
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-02-27T23:18:56Z",
+      "side": 1,
+      "message": "You should probably have a // TODO: delete this after your other CL lands.",
+      "revId": "8fb174fa7d9d12923fb92d1278ed19f1b2680aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
