@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6466782f_8d5f7321",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-02-27T22:45:18Z",
+      "side": 1,
+      "message": "This should pin the version. I think this will do it:\n\n/usr/bin/apt-get install -y docker-ce\u003d18.06.3~ce~3-0~ubuntu",
+      "range": {
+        "startLine": 82,
+        "startChar": 55,
+        "endLine": 82,
+        "endChar": 64
+      },
+      "revId": "70306a48644cbe1085e120fb54507313399fe715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad20658c_d9ca85c8",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-02-27T22:45:18Z",
+      "side": 1,
+      "message": "Let\u0027s move update_docker() here into reboot_host() and guard it around an arg that defaults to false (or true once we\u0027re certain it\u0027s safe)\n\nThat way we can control which reboots trigger it.",
+      "revId": "70306a48644cbe1085e120fb54507313399fe715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21ca0866_d2446e45",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-02-27T22:45:18Z",
+      "side": 1,
+      "message": "This is where 99% of the reboots trigger.",
+      "revId": "70306a48644cbe1085e120fb54507313399fe715",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
