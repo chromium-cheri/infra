@@ -22,6 +22,30 @@
       "revId": "86201d66a9761e816cbe9b58265ea2771eccbec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d20896e0_9484fa03",
+        "filename": "appengine/monorail/templates/framework/master-footer.ezt",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-02-27T20:48:47Z",
+      "side": 0,
+      "message": "I think that makes sense. We explicitly put this script in the footer to prevent it from blocking the loading of the rest of the page, but it\u0027s possible we might start wanting the reverse as we add more important components to this bundle. \n\nThat said, I think it\u0027d increase time to first render and I think it still wouldn\u0027t render the element until the element is loaded on the page. So it\u0027s kind of a tradeoff. Feel free to try it and see if it seems to make things better.",
+      "parentUuid": "3c0310dc_cc34f908",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 103
+      },
+      "revId": "86201d66a9761e816cbe9b58265ea2771eccbec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
