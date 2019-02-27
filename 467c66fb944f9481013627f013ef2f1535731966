@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6569666c_31746e26",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/worker/worker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-27T19:52:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4e2376b_a7d829b9",
+      "revId": "467c66fb944f9481013627f013ef2f1535731966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84fe9d27_2f574393",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/worker/worker.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "467c66fb944f9481013627f013ef2f1535731966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bca5b3cb_30f0fb97",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/worker/worker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-27T19:52:37Z",
+      "side": 1,
+      "message": "Yeah, this is simply a package extraction CL.\n\nAs for duplication,  we don\u0027t have a good place to share code between the commandline tool and crosskylabadmin (yet).\nWe could extract this \"worker\" library out and use it from both places. Not enough in here yet for that imo.",
+      "parentUuid": "84fe9d27_2f574393",
+      "revId": "467c66fb944f9481013627f013ef2f1535731966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
