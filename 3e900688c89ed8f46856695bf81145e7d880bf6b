@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09bf4a5e_a81122a7",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-27T17:39:27Z",
+      "side": 1,
+      "message": "nit: ordering",
+      "range": {
+        "startLine": 8,
+        "startChar": 41,
+        "endLine": 11,
+        "endChar": 79
+      },
+      "revId": "3e900688c89ed8f46856695bf81145e7d880bf6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a2829e9_318cec63",
+        "filename": "appengine/findit/ui/elements/findit-app.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-27T17:39:27Z",
+      "side": 1,
+      "message": "nit: one more empty line after this",
+      "range": {
+        "startLine": 138,
+        "startChar": 10,
+        "endLine": 138,
+        "endChar": 30
+      },
+      "revId": "3e900688c89ed8f46856695bf81145e7d880bf6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
