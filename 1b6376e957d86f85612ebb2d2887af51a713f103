@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c278c709_0d503206",
+        "filename": "appengine/findit/frontend_main.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-02-27T00:19:38Z",
+      "side": 1,
+      "message": "This seems inconsistent, if we want to support /p/chromium/flake-portal/, should we support others as well? Such as /p/chromium/flake-portal/flakes",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 76,
+        "endChar": 64
+      },
+      "revId": "1b6376e957d86f85612ebb2d2887af51a713f103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
