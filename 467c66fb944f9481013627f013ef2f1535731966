@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c4e2376b_a7d829b9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/worker/worker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T18:10:00Z",
+      "side": 1,
+      "message": "typo",
+      "revId": "467c66fb944f9481013627f013ef2f1535731966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84fe9d27_2f574393",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/worker/worker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-02-27T18:10:00Z",
+      "side": 1,
+      "message": "This is a duplicate to logic also used within the skylab commandline tool. Consider unifying them (not required, and not necessarily in this CL).",
+      "revId": "467c66fb944f9481013627f013ef2f1535731966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
