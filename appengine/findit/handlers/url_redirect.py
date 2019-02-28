@@ -20,7 +20,7 @@ from gae_libs.handlers.base_handler import BaseHandler, Permission
 #   }
 # }
 _REDIRECTION_MAPPING = {
-    'findit-for-me.appspot.com': {
+    'analysis.chromium.org': {
         'hostname': 'analysis.chromium.org',
         'url-mappings': {
             '/coverage':
@@ -31,7 +31,7 @@ _REDIRECTION_MAPPING = {
                 '/p/chromium/flake-portal/report',
             '/flake/report/component':
                 '/p/chromium/flake-portal/report/component',
-            '/ranked-flakes':
+            '/p/chromium/flake-portal/flakes':
                 '/p/chromium/flake-portal/flakes',
             '/waterfall/flake':
                 '/p/chromium/flake-portal/analysis/analyze',
@@ -46,7 +46,7 @@ _REDIRECTION_MAPPING = {
 }
 _REDIRECTION_MAPPING['findit-for-me-staging.appspot.com'] = {
     'url-mappings': _REDIRECTION_MAPPING[
-        'findit-for-me.appspot.com']['url-mappings'],
+        'analysis.chromium.org']['url-mappings'],
 }
 
 
