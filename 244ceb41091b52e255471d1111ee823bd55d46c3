@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb16f4e3_b009d6fe",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-02-28T18:41:32Z",
+      "side": 1,
+      "message": "Not a DeviceUnderTest?",
+      "range": {
+        "startLine": 488,
+        "startChar": 36,
+        "endLine": 488,
+        "endChar": 53
+      },
+      "revId": "244ceb41091b52e255471d1111ee823bd55d46c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
