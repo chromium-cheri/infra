@@ -22,6 +22,30 @@
       "revId": "5518997fdf9814d8427a5db606f5c51552f87fd2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2014d62c_1e387b22",
+        "filename": "appengine/findit/ui/elements/flake_report/component_report.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-02-28T01:42:19Z",
+      "side": 1,
+      "message": "Fixed in https://chromium-review.googlesource.com/c/infra/infra/+/1493534",
+      "parentUuid": "c7bdc10f_468c1f44",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 122,
+        "endChar": 7
+      },
+      "revId": "5518997fdf9814d8427a5db606f5c51552f87fd2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
