@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0372fe1c_743a4394",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-02-28T01:28:02Z",
+      "side": 1,
+      "message": "This is true, but there is more going on inside this loop body than picking out alertable steps in the current build being examined. Skipping the first element causes problems.\n\nTake the case of a single element recentBuilds, which itself contains step failures. This loop would probably hit a bounds check panic if it tried to range over recentBuilds[1:], but even if it skipped the loop in that case, buildsByFailingStep would be empty and the subsequent lines in this function would produce no alert for the failure.",
+      "parentUuid": "e12a8299_29d70704",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3065da60_c9649f82",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 2
@@ -36,6 +60,24 @@
       "writtenOn": "2019-02-27T17:44:28Z",
       "side": 1,
       "message": "Design concern (possibly not worth fixing in this CL): By only caring about step failures, this code doesn\u0027t have the ability to detect:\n\n  Build X: net_unittests failure\n  Build X-1: compile failure, resulting in early abort and no tests run\n  Build X-2: net_unittests failure\n\nThe net_unittests failures in X and X-2 should be grouped, but because net_unittests didn\u0027t fail in X-1 (it didn\u0027t even run), the analysis will stop looking for it.",
+      "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "085b38c1_2c88ff89",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-02-28T01:28:02Z",
+      "side": 1,
+      "message": "Added some logic to handle this, but I think there\u0027s still a case to deal with where the *latest* build doesn\u0027t execute a step, but that step has been failing continuously up until then. \n\nThat would require more thought and care around when to start looking for failures. Say if a step is failing and you remove it from the actual recipe code, its last execution ever will be a failure. Naive approach would flag this as a step failure forever after.",
+      "parentUuid": "3065da60_c9649f82",
       "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
