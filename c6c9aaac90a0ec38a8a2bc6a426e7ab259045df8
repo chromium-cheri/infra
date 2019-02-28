@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "108efcf1_f30fb583",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-02-28T22:53:45Z",
+      "side": 1,
+      "message": "This will be used while converting issues with templates that have gates \u0027stable-full\u0027 renamed to \u0027stable\u0027.\nThis is extremely temporary.",
+      "revId": "c6c9aaac90a0ec38a8a2bc6a426e7ab259045df8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
