@@ -201,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "5b890698_24c09573",
+        "filename": "recipes/recipes/infra_wct_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-02-28T19:49:14Z",
+      "side": 1,
+      "message": "Recipe tests to me are mostly garbage (noisy garbage!) and I only add them to make the presubmit shut up. So I don\u0027t really have any reason to keep any of this code around. Prasad, if you can submit this code without this test, feel free to delete it.\n\nOtherwise we can circle back and cut tests and redundant recipe code in a follow-up CL.",
+      "parentUuid": "b4d44728_4ef698ca",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 55
+      },
+      "revId": "91c45a155b7462ba7c8dc42c9a922482821bc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1d0f23d_9b5e4235",
         "filename": "recipes/recipes/infra_wct_tester.py",
         "patchSetId": 1
