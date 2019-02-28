@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "e63eecc4_ef163d0a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-02-28T18:25:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0372fe1c_743a4394",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 37
+      },
+      "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3065da60_c9649f82",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 2
@@ -84,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "e061b6dd_36f3a85e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-02-28T18:25:16Z",
+      "side": 1,
+      "message": "Oh yeah, that would get messy. This looks good for now.",
+      "parentUuid": "085b38c1_2c88ff89",
+      "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "503bd987_edb8e219",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/buildbucket.go",
         "patchSetId": 2
@@ -98,6 +140,24 @@
       "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df39c7f1_9240ed5b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-02-28T18:25:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "503bd987_edb8e219",
+      "revId": "271cb296262964dc3e34928e7052aa6f983842fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
