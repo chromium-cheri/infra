@@ -86,6 +86,14 @@ service Inventory {
   rpc ListServers(ListServersRequest) returns (ListServersResponse);
 
   // ///////////////////////////////////////////////////////////////////////////
+  // Inventory ReadOnly RPCs
+
+  // GetDutInfo returns inventory information about DUTs.
+  //
+  // This RPC uses cached inventory data.
+  rpc GetDutInfo(GetDutInfoRequest) returns (GetDutInfoResponse);
+
+  // ///////////////////////////////////////////////////////////////////////////
   // RPCs used internally by the infrastructure. Not for end-user tools.
 
   // UpdateDutLabels sets the SchedulableLabels of a DUT.
@@ -93,6 +101,13 @@ service Inventory {
   // This API should only be used by the Skylab infrastructure
   // internally.  It is used by repair tasks to update DUT labels.
   rpc UpdateDutLabels(UpdateDutLabelsRequest) returns (UpdateDutLabelsResponse);
+
+  // UpdateCachedInventory updates the cached inventory data.
+  //
+  // Cached inventory data is used to serve read-only inventory RPCs.
+  // Cached inventory data is not used for inventory modification RPCs.
+  rpc UpdateCachedInventory(UpdateCachedInventoryRequest)
+      returns (UpdateCachedInventoryResponse);
 }
 
 message DeployDutRequest {
@@ -334,16 +349,6 @@ message ResizePoolResponse {
   repeated PoolChange changes = 2;
 }
 
-// NEXT TAG: 4
-message DutSelector {
-  string hostname = 2;
-
-  // ID assigned to the DUT in the inventory.
-  string id = 3;
-
-  string model = 1;
-}
-
 message PoolStatus {
   // size is the number of DUTs in this pool.
   int32 size = 1;
@@ -462,6 +467,34 @@ message ListServersResponse {
   repeated Server servers = 1;
 }
 
+message GetDutInfoRequest {
+  // selector select DUTs to get info for.
+  //
+  // Omit selector to get information for all DUTs in the inventory.
+  DutSelector selector = 1;
+
+  // Limit number of items returned per-page in the paginated response.
+  //
+  // If unset, a default page_size (smaller than infinity) is used.
+  int32 page_size = 2;
+
+  // Pagination cursor. For a new request, this must be unset.
+  string cursor = 3;
+}
+
+message GetDutInfoResponse {
+  // specs are the device specs for the selected DUTs.
+  //
+  // This is a serialized inventory.CommonDeviceSpecs protobuf.
+  repeated bytes specs = 1;
+
+  // Pagination cursor. Include this to obtain follow up page in a paginated
+  // response.
+  //
+  // cursor is unset when there are no more pages to read.
+  string cursor = 2;
+}
+
 message UpdateDutLabelsRequest {
   string dut_id = 1;
   // labels are the labels for the DUT that the client changed.  This
@@ -481,3 +514,17 @@ message UpdateDutLabelsResponse {
   // It is usually a Gerrit or Gitiles URL.
   string url = 1;
 }
+
+message UpdateCachedInventoryRequest {}
+message UpdateCachedInventoryResponse {}
+
+// NEXT TAG: 4
+message DutSelector {
+  string hostname = 2;
+
+  // ID assigned to the DUT in the inventory.
+  string id = 3;
+
+  string model = 1;
+}
+
