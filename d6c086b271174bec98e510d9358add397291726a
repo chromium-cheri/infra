@@ -46,6 +46,30 @@
       "revId": "d6c086b271174bec98e510d9358add397291726a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3b91825_b8735f88",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-02-28T21:35:30Z",
+      "side": 1,
+      "message": "you got it right that there is a race here. kitchen and this deprecated pipeline race. the long term solution is to get rid of the deprecated pipeline\n\nadded comment",
+      "parentUuid": "2c782c87_ef1ec7a8",
+      "range": {
+        "startLine": 1311,
+        "startChar": 31,
+        "endLine": 1311,
+        "endChar": 80
+      },
+      "revId": "d6c086b271174bec98e510d9358add397291726a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
