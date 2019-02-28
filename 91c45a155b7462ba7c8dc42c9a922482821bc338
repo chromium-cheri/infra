@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe942bc5_f6d3c1bc",
+        "filename": "recipes/recipes/infra_wct_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-28T18:57:23Z",
+      "side": 1,
+      "message": "omg, this seems repetitive, but now I see why internal vs public might have been a concern. Much better way to do this is to move this out of recipe -- recipe gives you absolutely nothing more than a shall script would.\n\nI recommend you instead adopt a scheme whereby your recipe would examine all subdirs of $REPO//appengine/\ncheck if specific appEngine contains a canonically named file, say \u0027ui.tests.sh\u0027 and then executes this script.\n\nThen, your recipe will not need to be changed every time you add a new apppengine or need to change shell commands executed.\n\nFinally, you won\u0027t need to hardcode all appengine app names in here.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 33
+      },
+      "revId": "91c45a155b7462ba7c8dc42c9a922482821bc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7e3495_fbd2e294",
+        "filename": "recipes/recipes/infra_wct_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-28T18:57:23Z",
+      "side": 1,
+      "message": "speaking of tests, your recipe seems very simple, why do you need so many tests cases which execute the same step sequence? Did I miss smth? If not, i recommend you leave just \"infra\" and \"infra_internal\" tests.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 12
+      },
+      "revId": "91c45a155b7462ba7c8dc42c9a922482821bc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1977cb93_ffef6187",
+        "filename": "recipes/recipes/infra_wct_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-28T18:57:23Z",
+      "side": 1,
+      "message": "this is legacy. use api.buildbucket.try_build(...) instead. Your recipe shouldn\u0027t care about neither buildername nor msatername, but only gerrit_project.",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 94,
+        "endChar": 38
+      },
+      "revId": "91c45a155b7462ba7c8dc42c9a922482821bc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07abfafa_0bc1db08",
+        "filename": "recipes/recipes/infra_wct_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-28T18:57:23Z",
+      "side": 1,
+      "message": "what\u0027s the point of this test? If you want to avoid running on non-linux, just add assertion in code.",
+      "revId": "91c45a155b7462ba7c8dc42c9a922482821bc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52293a49_af5805a0",
+        "filename": "recipes/recipes/infra_wct_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-28T18:57:23Z",
+      "side": 1,
+      "message": "what\u0027s special about this? Your recipe doesn\u0027t seem to check api.path.exists call, or did I miss smth?",
+      "range": {
+        "startLine": 105,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 55
+      },
+      "revId": "91c45a155b7462ba7c8dc42c9a922482821bc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d0f23d_9b5e4235",
+        "filename": "recipes/recipes/infra_wct_tester.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-02-28T18:57:23Z",
+      "side": 1,
+      "message": "ditto.",
+      "revId": "91c45a155b7462ba7c8dc42c9a922482821bc338",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
