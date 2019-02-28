@@ -86,6 +86,9 @@ message ModAccountRequest {
   google.protobuf.FloatValue max_charge_seconds = 4;
 
   google.protobuf.Int32Value max_fanout = 5;
+
+  // If true, delete this account.
+  bool delete = 6;
 }
 
 message ModAccountResponse {}
@@ -94,6 +97,9 @@ message ModSchedulerPoolRequest {
   string pool_id = 1;
 
   google.protobuf.BoolValue disable_preemption = 2;
+
+  // If true, delete this scheduler.
+  bool delete = 3;
 }
 
 message ModSchedulerPoolResponse {}
