@@ -25,7 +25,8 @@ def _GetFlakeIssueAndCulpritKeys(analysis_urlsafe_key):
       analysis_urlsafe_key)
 
   flake = analysis.flake_key.get() if analysis.flake_key else None
-  flake_issue_key = flake.flake_issue_key if flake else None
+  flake_issue_key = (
+      flake.flake_issue_key if flake and not flake.archived else None)
 
   return flake_issue_key, ndb.Key(urlsafe=analysis.culprit_urlsafe_key)
 
@@ -108,6 +109,9 @@ def _MergeFlakeIssuesAndUpdateMonorail(culprit, culprit_flake_issue,
 def MergeOrSplitFlakeIssueByCulprit(flake_issue_key, flake_culprit_key):
   """Associate FlakeCulprit with FlakeIssue and provided by MasterFlakeAnalysis.
 
+    If flake_issue and/or culprit_flake_issue has been closed over a week, no
+    merge needed.
+
     The end result of this method should include:
     1. FlakeCulprit's |flake_issue_key| before and after should not change.
     2. Flakeculprit's FlakeIssue.GetMostUpdatedIssue() should be the latest
@@ -139,9 +143,15 @@ def MergeOrSplitFlakeIssueByCulprit(flake_issue_key, flake_culprit_key):
       flake_issue_key)
 
   # At this stage, flake_issue may already have been merged as the result of
-  # another analysis, or manually in Monorail. These are expected to be rare as
+  # another analysis, or manually in Monorail. These are expected to be rare
   # as the window of opportunity for this to occur is small.
   flake_issue = flake_issue.GetMostUpdatedIssue()
+
+  if not flake_issue_util.IsFlakeIssueActionable(flake_issue):
+    logging.info(
+        'Flake issue %d has been closed over 7 days, don\'t take action on it.',
+        flake_issue.issue_id)
+    return None, None
 
   culprit = flake_culprit_key.get()
   assert culprit, 'FlakeCulprit {} missing unexpectedly!'.format(
@@ -156,11 +166,13 @@ def MergeOrSplitFlakeIssueByCulprit(flake_issue_key, flake_culprit_key):
             culprit.flake_issue_key))
     most_updated_culprit_flake_issue = culprit_flake_issue.GetMostUpdatedIssue()
 
-  if (culprit_flake_issue and not most_updated_culprit_flake_issue.closed and
-      most_updated_culprit_flake_issue.key != flake_issue.key):
-    # The culprit already has an open FlakeIssue so one should merge into the
-    # other. The calling code should then perform any syncing with impacted
-    # FlakeIssue |merge_destination_key|s.
+  if (culprit_flake_issue and
+      flake_issue_util.IsFlakeIssueActionable(most_updated_culprit_flake_issue)
+      and most_updated_culprit_flake_issue.key != flake_issue.key):
+    # The culprit already has an open/newly closed FlakeIssue so one should
+    # merge into the other. The calling code should then perform any syncing
+    # with impacted FlakeIssue |merge_destination_key|s.
+    # Note if the culprit flake
     return _MergeFlakeIssuesAndUpdateMonorail(
         culprit, most_updated_culprit_flake_issue, flake_issue)
 
