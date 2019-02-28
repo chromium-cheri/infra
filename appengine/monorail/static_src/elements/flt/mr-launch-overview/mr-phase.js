@@ -49,7 +49,7 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
         chops-dialog {
           font-size: 85%;
           --chops-dialog-theme: {
-            width: 500px;
+            width: 800px;
             max-width: 100%;
           };
         }

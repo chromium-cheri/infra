@@ -8,6 +8,7 @@ import {dom} from '@polymer/polymer/lib/legacy/polymer.dom.js';
 
 import '../../chops/chops-dialog/chops-dialog.js';
 import '../../chops/chops-timestamp/chops-timestamp.js';
+import '../../chops/chops-button/chops-button.js';
 import '../../mr-bug-link/mr-bug-link.js';
 import '../../mr-user-link/mr-user-link.js';
 import {actionCreator} from '../../redux/redux-mixin.js';
