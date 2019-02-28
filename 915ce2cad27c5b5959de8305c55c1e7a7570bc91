@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c864506_d51878a3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-02-28T01:45:19Z",
+      "side": 1,
+      "message": "I recommend to use https://golang.org/pkg/compress/zlib/ over gzip because the header size is smaller.",
+      "revId": "915ce2cad27c5b5959de8305c55c1e7a7570bc91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
