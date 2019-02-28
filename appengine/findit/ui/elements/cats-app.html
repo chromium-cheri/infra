@@ -67,6 +67,13 @@
           color:white;
         };
       }
+      .flake-item-link {
+        text-decoration: none;
+        color:white;
+      }
+      .flake-item-link:hover {
+        background-color: var(--app-primary-color);
+      }
       .flake-listbox {
         padding: 0px;
         color: white;
@@ -81,7 +88,7 @@
       .flake-menu-button :hover {
         color: black;
       }
-      .flake-name {
+      .group-name {
         @apply --layout-flex-none;
         padding: 0;
         color: #ffffffc7;
@@ -91,7 +98,7 @@
         font-weight: 500;
         /*font-weight: 500;*/
       }
-      .flake-name: hover {
+      .group-name: hover {
         color: black;
       }
     </style>
@@ -110,7 +117,7 @@
           <!-- Flakes selection -->
           <paper-menu-button class="flake-menu-button">
             <paper-button slot="dropdown-trigger">
-              <span class="flake-name">Flake Portal</span>
+              <span class="group-name">Flake Portal</span>
               <iron-icon
                   class="icon-dropdown"
                   icon="arrow-drop-down"></iron-icon>
