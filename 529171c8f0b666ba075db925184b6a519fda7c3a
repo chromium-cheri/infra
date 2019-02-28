@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b52c392_58f2b075",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-02-28T18:10:01Z",
+      "side": 0,
+      "message": "I\u0027ll soon move ListServers to also be one of the ReadOnly RPCs, backed by cached inventory data.",
+      "revId": "529171c8f0b666ba075db925184b6a519fda7c3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
