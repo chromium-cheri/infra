@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62ffb925_c94605f7",
+        "filename": "appengine/cr-buildbucket/swarming/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1311,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-02-28T21:26:55Z",
+      "side": 1,
+      "message": "so there a race condition here? And this CL fixes only situation when empty steps are racily override non-empty steps? (But it is still possible for non-empty stale steps to override more fresh steps?)",
+      "range": {
+        "startLine": 1311,
+        "startChar": 31,
+        "endLine": 1311,
+        "endChar": 80
+      },
+      "revId": "d6c086b271174bec98e510d9358add397291726a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
