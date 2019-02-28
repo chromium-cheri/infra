@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3960b6e0_415aa961",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "I prefer to not retry \"skylab-tool:rerun-tasks\" for 2 reasons:\n\n1. It\u0027s a difference that we should remember for rerun-task-by-id and rerun-task-by-tags. \n\n2. It may create a retry chain: A -\u003e (retry A) B -\u003e (retry B) C -\u003e (retry B or C) D. But if we restrict this to a strict 2-layer, anyone who want to retry B by ID can find the original task easily by checking B\u0027s tag \"retry_original_task_id\". Then instead of using a DFS to get what\u0027s all retry tasks for A, we could just filter tag \"retry_original_task_id:A\".\n\nWhat do you think?",
+      "parentUuid": "3d93c6a4_dcb7ab29",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9edde06_ee64992b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 11
@@ -30,6 +48,24 @@
       "writtenOn": "2019-02-27T22:12:08Z",
       "side": 1,
       "message": "Do we need a mix\u0026match bevaior between task-id and tag? I.e. have we thought of a necessary use case?\n\nIf not, I would prefer that we make them mutually exclusive options. You can only specify ids or tags, not both.\n\n\nIf we really need this behavior, then the help could be clearer: \"If both tags and task-ids are specified, only tasks that match both will be retried.\"",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e8d7c79_e7c309b3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "make them mutually exclusive. It seems more clear to users.",
+      "parentUuid": "b9edde06_ee64992b",
       "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7f7f3f1f_a74930d6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "9d0debf0_535752f6",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "871f445f_0aedb60a",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 11
@@ -67,6 +121,24 @@
       "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8340b7_ea529a93",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "871f445f_0aedb60a",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ce5b5841_078a68a5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20c815ea_74f4cf8d",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7c863eba_58967b01",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 11
@@ -101,6 +191,24 @@
       "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34574ea1_5efd8b04",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "7c863eba_58967b01",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "5ec14f2b_e95ed216",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "152fa4e2_36ad869d",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3a92c4d_fee631ed",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 11
@@ -135,6 +261,24 @@
       "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c3de416_86f65a27",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3a92c4d_fee631ed",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "81689597_187aaff2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac131c20_13764fda",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bc084d3d_f9606b74",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 11
@@ -169,6 +331,24 @@
       "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5e1ae2c_73578ba5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bc084d3d_f9606b74",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +369,24 @@
     },
     {
       "key": {
+        "uuid": "298c8ee2_734d3dc6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39e06466_8cd8a935",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa6d6e97_eec6c28d",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 11
@@ -206,6 +404,24 @@
     },
     {
       "key": {
+        "uuid": "7a0cb8e5_638f4f2b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa6d6e97_eec6c28d",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ebb77d1_f5136fbd",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 11
@@ -220,6 +436,24 @@
       "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1eb784_78c2d3ac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-02-28T18:45:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ebb77d1_f5136fbd",
+      "revId": "39b33779208bedf219e3d4400fa972fd46c71615",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
