@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9be329fa_53ca2baf",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-01T00:33:07Z",
+      "side": 1,
+      "message": "Nit: Now that this element is no longer inside of a ocmponent, you can change this div to \u003ch4\u003e instead of using a div with aria attributes. I originally used a div here to allow users of this component to dynamically change the heading level.",
+      "range": {
+        "startLine": 195,
+        "startChar": 10,
+        "endLine": 196,
+        "endChar": 24
+      },
+      "revId": "8ee5f9bacf565f240bac53daef9757031a0297f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7a61ac8_2d36a156",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-01T00:33:07Z",
+      "side": 1,
+      "message": "Nit: https://screenshot.googleplex.com/ZBNNuviP5Rq this button seems smaller than other ones on the page. Would it be possible to make them the same size?",
+      "range": {
+        "startLine": 199,
+        "startChar": 10,
+        "endLine": 199,
+        "endChar": 51
+      },
+      "revId": "8ee5f9bacf565f240bac53daef9757031a0297f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db1624e0_4cc85829",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-page/mr-approval-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-01T00:33:07Z",
+      "side": 1,
+      "message": "Nit: I want to gradually phase out dom(this.root) and replace it with element.shadowRoot. It works essentially the same and is native to Web Components (rather than added by Polymer).",
+      "range": {
+        "startLine": 216,
+        "startChar": 4,
+        "endLine": 216,
+        "endChar": 18
+      },
+      "revId": "8ee5f9bacf565f240bac53daef9757031a0297f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
