@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "665ccc21_99d6eb71",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-01T20:28:29Z",
+      "side": 1,
+      "message": "It seems better to use a white list to check the suffix like \"(with patch)\" and \"(retry with patch)\".\n\nThe first () text might not be the suffix.",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "87133213e7d1fb639e18a0df91c33b377d0ddbfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
