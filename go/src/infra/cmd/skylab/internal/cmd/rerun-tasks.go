@@ -43,6 +43,7 @@ var RerunTasks = &subcommands.Command{
 		c.Flags.BoolVar(&c.outputJSON, "output-json", false, "Format output as JSON.")
 		c.Flags.Var(flag.StringSlice(&c.taskIds), "task-id", "Swarming task ids for locating tests to retry. If it's a retry task which is kicked off by rerun-tasks command, it won't be retried. May be specified multiple times.")
 		c.Flags.Var(flag.StringSlice(&c.tags), "tag", "Tasks that match all these tags (and that were not already a retry task) will be retried. Task-id and tag cannot be both specified. May be specified multiple times.")
+		c.Flags.BoolVar(&c.skipPass, "skip-pass", false, "Skip rerunning passed tasks if True.")
 		c.Flags.BoolVar(&c.dryRun, "dry-run", false, "Print tasks that would be rerun, but don't actually rerun them.")
 		return c
 	},
@@ -55,6 +56,7 @@ type rerunTasksRun struct {
 	outputJSON bool
 	taskIds    []string
 	tags       []string
+	skipPass   bool
 	dryRun     bool
 }
 
@@ -94,13 +96,24 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 		}
 	}
 
-	printTaskInfo(originalTasks, siteEnv)
-	if answer := prompt(fmt.Sprintf("Do you want to rerun %d tasks? [y/N] > ", len(originalTasks))); !answer {
+	var filteredTasks []*swarming.SwarmingRpcsTaskResult
+	if c.skipPass {
+		for _, r := range originalTasks {
+			if r.Failure || r.InternalFailure {
+				filteredTasks = append(filteredTasks, r)
+			}
+		}
+	} else {
+		filteredTasks = originalTasks
+	}
+
+	printTaskInfo(filteredTasks, siteEnv)
+	if answer := prompt(fmt.Sprintf("Do you want to rerun %d tasks? [y/N] > ", len(filteredTasks))); !answer {
 		return errors.New("user cancelled")
 	}
 
-	originalIDs := make([]string, len(originalTasks))
-	for i, r := range originalTasks {
+	originalIDs := make([]string, len(filteredTasks))
+	for i, r := range filteredTasks {
 		originalIDs[i] = r.TaskId
 	}
 	originalRequests, err := getSwarmingRequestsForIds(ctx, originalIDs, s)
