@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50ebf54e_69aed691",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-01T21:47:32Z",
+      "side": 1,
+      "message": "comment: TaskError taking a string threw me off.  I assumed from the name that it takes an error.\n\nAlso, I assumed that TaskError was a constructor, but from the way it is used it looks like it should be AddTaskError.",
+      "range": {
+        "startLine": 113,
+        "startChar": 61,
+        "endLine": 113,
+        "endChar": 72
+      },
+      "revId": "db853e58c88a044bbfe69c9d6c465add17580d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc66a82_3724d69f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-01T21:47:32Z",
+      "side": 1,
+      "message": "The continues here are kind of odd.  The only after this is the debug print for success.\n\nI do see that the continues are the \"error\" path, but that coupled with the switch statement increases the cyclomatic complexity/control flow graph for a single debug print.",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 12
+      },
+      "revId": "db853e58c88a044bbfe69c9d6c465add17580d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ee0e6d9_419b0cd1",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-01T21:47:32Z",
+      "side": 1,
+      "message": "Added a blank line?  Not sure if intentional",
+      "revId": "db853e58c88a044bbfe69c9d6c465add17580d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
