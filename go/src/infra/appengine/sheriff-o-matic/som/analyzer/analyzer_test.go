@@ -17,7 +17,6 @@ import (
 	analyzertest "infra/appengine/sheriff-o-matic/som/analyzer/test"
 	clientTest "infra/appengine/sheriff-o-matic/som/client/test"
 	"infra/appengine/test-results/model"
-	"infra/libs/testing/ansidiff"
 	"infra/monitoring/messages"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -85,74 +84,6 @@ func newTestAnalyzer(minBuilds, maxBuilds int) *Analyzer {
 	a.FindIt = nil
 
 	return a
-}
-
-func TestMasterAlerts(t *testing.T) {
-	tests := []struct {
-		name   string
-		master string
-		be     messages.BuildExtract
-		t      time.Time
-		want   []messages.Alert
-	}{
-		{
-			name:   "empty",
-			master: "fake-empty",
-			want:   []messages.Alert{},
-		},
-		{
-			name:   "Not stale master",
-			master: "fake-not-stale",
-			be: messages.BuildExtract{
-				CreatedTimestamp: messages.EpochTime(100),
-			},
-			t:    time.Unix(100, 0),
-			want: []messages.Alert{},
-		},
-		{
-			name:   "Stale master",
-			master: "fake.master",
-			be: messages.BuildExtract{
-				CreatedTimestamp: messages.EpochTime(100),
-			},
-			t: time.Unix(100, 0).Add(20 * time.Minute),
-			want: []messages.Alert{
-				{
-					Key:       "stale master: https://ci.chromium.org/p/fake.master",
-					Title:     "Stale https://ci.chromium.org/p/fake.master master data",
-					Type:      messages.AlertStaleMaster,
-					Severity:  messages.StaleMaster,
-					Body:      "0h 20m elapsed since last update.",
-					Time:      messages.TimeToEpochTime(time.Unix(100, 0).Add(20 * time.Minute)),
-					Links:     []messages.Link{{Title: "Master", Href: urlParse("https://ci.chromium.org/p/fake.master", t).String()}},
-					StartTime: messages.EpochTime(100),
-				},
-			},
-		},
-		{
-			name:   "Future master",
-			master: "fake.master",
-			be: messages.BuildExtract{
-				CreatedTimestamp: messages.EpochTime(110),
-			},
-			t:    time.Unix(100, 0),
-			want: []messages.Alert{},
-		},
-	}
-
-	mc := &clientTest.MockReader{}
-	a := newTestAnalyzer(0, 10)
-	a.Milo = mc
-	ctx := context.Background()
-
-	for _, test := range tests {
-		a.Now = fakeNow(test.t)
-		got := a.MasterAlerts(ctx, &messages.MasterLocation{URL: *urlParse("https://ci.chromium.org/p/"+test.master, t)}, &test.be)
-		if !reflect.DeepEqual(got, test.want) {
-			t.Errorf("%s failed. Got %+v, want: %+v\nDiff: %v", test.name, got, test.want,
-				ansidiff.Diff(got, test.want))
-		}
-	}
 }
 
 func TestBuilderAlerts(t *testing.T) {

@@ -19,6 +19,7 @@ import (
 	"infra/appengine/sheriff-o-matic/som/analyzer/regrange"
 	"infra/appengine/sheriff-o-matic/som/analyzer/step"
 	"infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/model"
 	"infra/monitoring/messages"
 
 	"go.chromium.org/luci/common/data/stringset"
@@ -113,6 +114,8 @@ type Analyzer struct {
 	FindIt      client.FindIt
 	TestResults client.TestResults
 	BuildBucket client.BuildBucket
+
+	Trees map[string]*model.BuildBucketTree
 }
 
 // New returns a new Analyzer. If client is nil, it assigns a default implementation.
@@ -132,41 +135,8 @@ func New(minBuilds, maxBuilds int) *Analyzer {
 		Now: func() time.Time {
 			return time.Now()
 		},
+		Trees: map[string]*model.BuildBucketTree{},
 	}
-}
-
-// MasterAlerts returns alerts generated from the master.
-func (a *Analyzer) MasterAlerts(ctx context.Context, master *messages.MasterLocation, be *messages.BuildExtract) []messages.Alert {
-	ret := []messages.Alert{}
-
-	// Copied logic from builder_messages.
-	// No created_timestamp should be a warning sign, no?
-	if be.CreatedTimestamp == messages.EpochTime(0) {
-		return ret
-	}
-	expvars.Add("MasterAlerts", 1)
-	defer expvars.Add("MasterAlerts", -1)
-
-	elapsed := a.Now().Sub(be.CreatedTimestamp.Time())
-	if elapsed > a.StaleMasterThreshold {
-		ret = append(ret, messages.Alert{
-			Key:       fmt.Sprintf("stale master: %v", master),
-			Title:     fmt.Sprintf("Stale %s master data", master),
-			Body:      fmt.Sprintf("%dh %2dm elapsed since last update.", int(elapsed.Hours()), int(elapsed.Minutes())),
-			StartTime: messages.TimeToEpochTime(be.CreatedTimestamp.Time()),
-			Severity:  messages.StaleMaster,
-			Time:      messages.TimeToEpochTime(a.Now()),
-			Links:     []messages.Link{{Title: "Master", Href: master.URL.String()}},
-			Type:      messages.AlertStaleMaster,
-			// No extension for now.
-		})
-	}
-	if elapsed < 0 {
-		// Add this to the alerts returned, rather than just log it?
-		logging.Errorf(ctx, "Master %s timestamp is newer than current time (%s): %s old.", master, a.Now(), elapsed)
-	}
-
-	return ret
 }
 
 // BuilderAlerts returns alerts generated from builders connected to the master.
@@ -436,7 +406,6 @@ func (a *Analyzer) builderStepAlerts(ctx context.Context, tree string, master *m
 	if err != nil {
 		return nil, []error{err}
 	}
-
 	importantAlerts, err := a.stepFailureAlerts(ctx, tree, importantFailures, []*messages.FinditResult{})
 	if err != nil {
 		return nil, []error{err}
