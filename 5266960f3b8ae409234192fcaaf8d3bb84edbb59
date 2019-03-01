@@ -34,6 +34,24 @@
       "revId": "5266960f3b8ae409234192fcaaf8d3bb84edbb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "326639e2_223176bb",
+        "filename": "appengine/monorail/static_src/elements/mr-comment-content/mr-description.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-03-01T21:45:26Z",
+      "side": 1,
+      "message": "That makes sense. I guess my broader question is if we want to export chops-timestamp-helpers as a separate module in @chopsui on npm. Looks like it could still be useful to have in the future? Maybe we should merge the two and have a single module export both a component and js functions.",
+      "parentUuid": "eb2c76c6_93cacfe8",
+      "revId": "5266960f3b8ae409234192fcaaf8d3bb84edbb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
