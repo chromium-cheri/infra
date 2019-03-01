@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f052cc8_3c1e4db7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-01T23:12:03Z",
+      "side": 1,
+      "message": "Made two changes:\n- Update field masks to not request *all* of the data for each step, just name and status.  This cut down substantially on the ~180k build blobs we got back for each build.\n- Switched to a parallel worker pool, with one worker per builder.  This will make one SearchBuilds request per builder (no longer using BatchRequest). Each request gets O(100) builds in response. \n\nThis appears to work much better.  We can easily tweak the parallelism to control the number of in-flight RPCs we\u0027re making/processing.",
+      "parentUuid": "4fe46027_10255c21",
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3a1cf44_ee8249b4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/client.go",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb25314_1b1e90cb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-01T23:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3a1cf44_ee8249b4",
+      "range": {
+        "startLine": 482,
+        "startChar": 62,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "3fac5aeb_bb83bc59",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-01T23:12:03Z",
+      "side": 1,
+      "message": "It\u0027s cr-buildbucket-dev, and it doesn\u0027t have enough data to be useful in staging. :/\n\nI think it\u0027s probably fine for SoM to use cr-buildbucket in staging/dev since it\u0027s read-only.",
+      "parentUuid": "b35c4a57_47401f58",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 40
+      },
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d3316750_f8454c9c",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/trees.go",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2019-03-01T18:14:22Z",
       "side": 1,
       "message": "This json blob uses a mixture of spaces and tabs.\n\nI\u0027d change two things about it:\n1) Make it a separate file, so it can still be read from HEAD without redeploying the app. Also so it can read configuration for non-public trees.\n2) Make it a dict of\n\n  trees: {\n    treename: {\n      project: {\n        bucket: [\n          list,\n          of,\n          builders\n        ],\n      },\n    },\n  }",
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f9dcac_8360d36a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/trees.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-01T23:12:03Z",
+      "side": 1,
+      "message": "I\u0027d planned to make this a separate file - this string literal was just temporary.\n\nThe particular format I don\u0027t care so much about, but this is clear and requires almost zero processing in order to use it.  The less clever we are with JSON the better IMO.",
+      "parentUuid": "d3316750_f8454c9c",
       "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
