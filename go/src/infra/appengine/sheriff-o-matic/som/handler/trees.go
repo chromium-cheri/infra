@@ -86,3 +86,246 @@ func getTreeLogo(ctx *router.Context, sa string, sign signer) {
 	signedURL := fmt.Sprintf("https://storage.googleapis.com%s?%s", resource, params.Encode())
 	http.Redirect(w, r, signedURL, http.StatusFound)
 }
+
+// TODO: Replace this hard-coded list with a config file of some sort.
+func getTrees() map[string]*model.BuildBucketTree {
+	/*
+	   	Current chromium gatekeeper_trees.json entry:
+	   	"chromium": {
+	           "build-db": "waterfall_build_db.json",
+	           "masters": {
+	               "https://build.chromium.org/p/chromium": ["*"],
+	               "https://build.chromium.org/p/chromium.chromiumos": ["*"],
+	               "https://build.chromium.org/p/chromium.gpu": ["*"],
+	               "https://build.chromium.org/p/chromium.linux": ["*"],
+	               "https://build.chromium.org/p/chromium.mac": ["*"],
+	               "https://build.chromium.org/p/chromium.memory": ["*"],
+	               "https://build.chromium.org/p/chromium.webkit": ["*"],
+	               "https://build.chromium.org/p/chromium.win": ["*"]
+	           },
+	           "open-tree": true,
+	           "password-file": "/creds/gatekeeper/chromium_status_password",
+	           "revision-properties": "got_revision_cp",
+	           "set-status": true,
+	           "status-url": "https://chromium-status.appspot.com",
+	           "track-revisions": true
+	   		},
+
+	   		and this json blob should cover builders from all of those masters.
+	*/
+	const treeJSON = `
+{
+  "trees": [
+    {
+      "tree_name": "chromium",
+      "builders": [
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "android-dbg"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "android-rel"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "linux-dbg"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "linux-rel"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "mac-dbg"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "mac-rel"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "win-dbg"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "win-rel"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "win32-rel"
+				},
+	
+
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "WebKit Win10"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win 7 Tests x64 (1)"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win Builder"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win Builder (dbg)"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win x64 Builder"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win x64 Builder (dbg)"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win10 Tests x64"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win10 Tests x64 (dbg)"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win7 (32) Tests"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win7 Tests (1)"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Win7 Tests (dbg)(1)"
+        },
+        {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "Windows deterministic"
+				},
+				
+
+				{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "Mac Builder"
+				},
+				{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "Mac10.10 Tests"
+				},
+					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "Mac10.11 Tests"
+				},
+					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "Mac10.12 Tests"
+				},
+					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "Mac10.13 Tests"
+				},
+					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "Mac Builder (dbg)"
+				},
+ 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "Mac10.13 Tests (dbg)"
+				},
+ 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "ios-device"
+				}, 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "ios-simulator"
+				}, 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "ios-simulator-full-configs"
+				}, 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "ios-device-xcode-clang"
+				}, 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "ios-simulator-xcode-clang"
+				}, 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "ios-uirefresh-simulator"
+				}, 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "ios-webview"
+				}, 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "ios-slimnav"
+				},
+ 					{
+					"project": "chromium",
+					"bucket": "ci",
+					"builder": "WebKit Mac10.13 (retina)"
+				},
+
+
+
+
+         {
+          "project": "chromium",
+          "bucket": "ci",
+          "builder": "linux-xenial-rel"
+        }
+      ]
+    }
+  ]
+}
+`
+	cfg := &struct {
+		Trees []*model.BuildBucketTree `json:"trees"`
+	}{}
+	err := json.Unmarshal([]byte(treeJSON), cfg)
+	if err != nil {
+		panic(err.Error())
+	}
+	fmt.Printf("cfg: %+v\n\n\n", cfg)
+	ret := map[string]*model.BuildBucketTree{}
+	for _, tcfg := range cfg.Trees {
+		ret[tcfg.TreeName] = tcfg
+	}
+	return ret
+}

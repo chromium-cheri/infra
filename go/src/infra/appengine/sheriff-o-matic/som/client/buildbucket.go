@@ -30,10 +30,7 @@ func (bc *buildbucketClient) Build(ctx context.Context, id int64) (*bbpb.Build, 
 }
 
 func (bc *buildbucketClient) LatestBuilds(ctx context.Context, builderIDs []*bbpb.BuilderID) ([]*bbpb.Build, error) {
-	logging.Infof(ctx, "getting latest builds from buildbucket")
-
-	// Change this to a BatchRequest? Would need to change the signature of this func.
-
+	logging.Infof(ctx, "getting latest builds from buildbucket for %d builders", len(builderIDs))
 	reqs := []*bbpb.BatchRequest_Request{}
 
 	for _, builderID := range builderIDs {
@@ -42,11 +39,14 @@ func (bc *buildbucketClient) LatestBuilds(ctx context.Context, builderIDs []*bbp
 				SearchBuilds: &bbpb.SearchBuildsRequest{
 					Predicate: &bbpb.BuildPredicate{
 						Builder: builderID,
+						// TODO: expand this logic to handle in-process builds.
+						Status: bbpb.Status_ENDED_MASK,
 					},
 					Fields: &field_mask.FieldMask{
 						// Request build steps be included since they aren't by default.
-						Paths: []string{"builds.*.steps"},
+						Paths: []string{"builds.*.status", "builds.*.steps", "builds.*.builder", "builds.*.number", "builds.*.start_time"},
 					},
+					PageSize: 2,
 				}}})
 	}
 	req := &bbpb.BatchRequest{

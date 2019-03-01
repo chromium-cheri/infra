@@ -45,19 +45,21 @@ func withServiceClients(ctx *router.Context, next router.Handler) {
 
 func setServiceClients(ctx *router.Context, a *analyzer.Analyzer) {
 	if info.AppID(ctx.Context) == prodAppID {
-		logReader, findIt, miloClient, crBug, _, testResults := client.ProdClients(ctx.Context)
+		logReader, findIt, miloClient, crBug, _, testResults, bbucket := client.ProdClients(ctx.Context)
 		a.StepAnalyzers = step.DefaultStepAnalyzers(logReader, findIt, testResults)
 		a.CrBug = crBug
 		a.Milo = miloClient
 		a.FindIt = findIt
 		a.TestResults = testResults
+		a.BuildBucket = bbucket
 	} else {
-		logReader, findIt, miloClient, crBug, _, testResults := client.StagingClients(ctx.Context)
+		logReader, findIt, miloClient, crBug, _, testResults, bbucket := client.StagingClients(ctx.Context)
 		a.StepAnalyzers = step.DefaultStepAnalyzers(logReader, findIt, testResults)
 		a.CrBug = crBug
 		a.Milo = miloClient
 		a.FindIt = findIt
 		a.TestResults = testResults
+		a.BuildBucket = bbucket
 	}
 }
 

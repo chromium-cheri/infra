@@ -47,6 +47,18 @@ type Tree struct {
 	GerritInstance string   `json:"gerrit_instance,omitempty"`
 }
 
+type BuildBucketTree struct {
+	TreeName string `json:"tree_name"`
+	Builders []*TreeBuilder
+}
+
+// TreeBuilder is a builder that belongs to a particular tree or trees.
+type TreeBuilder struct {
+	Project string // buildbucket project name
+	Bucket  string // buildbucket bucket name
+	Builder string // buildbucket builder name
+}
+
 // AlertJSON is the JSON blob of an alert for a tree.
 type AlertJSON struct {
 	ID           string         `gae:"$id" json:"-"`
