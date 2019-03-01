@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57a3c991_419f6a2b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-01T22:04:57Z",
+      "side": 1,
+      "message": "comment: the expected would be better in a separate block \"then an error response is returned with no error\".  With that said, I don\u0027t especially like how goconvey works, in terms of how it is written (e.g. too much indent), how it is designed (breaks parallel running), and its performance implications. (the goconvey author himself has moved onto a different paradigm testing framework)  Testing frameworks and frameworks in general tend to bring a lot of complexity baggage because they assert a specific worldview that infects everything.  Plain Go tests are simple to read and write; no need to learn a new framework for every project that uses yet another testing framework.",
+      "revId": "36c5a514c047116e7aafe69faa8aec44af2f56d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
