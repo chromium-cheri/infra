@@ -56,6 +56,7 @@ suite. No retry if it is 0.`)
 			`Autotest keyval for test. Key may not contain : character. May be
 specified multiple times.`)
 		c.Flags.StringVar(&c.qsAccount, "qs-account", "", "Quotascheduler account for test jobs.")
+		c.Flags.BoolVar(&c.wait, "wait", false, "Create another swarming wait task to wait for the suite to finish.")
 		return c
 	},
 }
@@ -74,6 +75,7 @@ type createSuiteRun struct {
 	tags        []string
 	keyvals     []string
 	qsAccount   string
+	wait        bool
 }
 
 func (c *createSuiteRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -102,7 +104,7 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 	if err != nil {
 		return err
 	}
-	slices, err := getSuiteSlices(c.board, c.model, c.pool, c.image, suiteName, c.qsAccount, priority, c.timeoutMins, c.maxRetries, dimensions, keyvals)
+	slices, err := getSuiteSlices(c.board, c.model, c.pool, c.image, suiteName, c.qsAccount, priority, c.timeoutMins, c.maxRetries, dimensions, keyvals, "")
 	if err != nil {
 		return errors.Annotate(err, "create suite").Err()
 	}
@@ -119,12 +121,43 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 	}
 
 	taskName := c.image + "-" + suiteName
-	taskID, err := createSuiteTask(ctx, s, taskName, priority, slices, tags)
+	createTaskID, err := createSuiteTask(ctx, s, taskName, priority, slices, tags)
 	if err != nil {
 		return errors.Annotate(err, "create suite").Err()
 	}
-	fmt.Fprintf(a.GetOut(), "Created Swarming task %s\n", swarmingTaskURL(e, taskID))
+	fmt.Fprintf(a.GetOut(), "Suite create task %s\n", swarmingTaskURL(e, createTaskID))
+
+	if !c.wait {
+		return nil
+	}
+
+	// Reason: https://bugs.chromium.org/p/chromium/issues/detail?id=934952&desc=2#c12
+	var result *swarming.SwarmingRpcsTaskResult
+	for {
+		result, err = getSwarmingResultsForID(ctx, createTaskID, s)
+		if result.RunId != "" {
+			break
+		}
+		time.Sleep(30 * time.Second)
+	}
+
+	waitSlices, err := getSuiteSlices(c.board, c.model, c.pool, c.image, suiteName, c.qsAccount, priority, c.timeoutMins, c.maxRetries, dimensions, keyvals, result.RunId)
+	if err != nil {
+		return errors.Annotate(err, "wait suite").Err()
+	}
+	waitTaskID, err := createSuiteTask(ctx, s, taskName, priority, waitSlices, tags)
+	fmt.Fprintf(a.GetOut(), "Suite wait task %s\n", swarmingTaskURL(e, waitTaskID))
 	return nil
+}
+
+func getSwarmingResultsForID(ctx context.Context, ID string, s *swarming.Service) (*swarming.SwarmingRpcsTaskResult, error) {
+	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
+	defer cf()
+	r, err := s.Task.Result(ID).Context(ctx).Do()
+	if err != nil {
+		return nil, errors.Annotate(err, fmt.Sprintf("Rerun task %s", ID)).Err()
+	}
+	return r, nil
 }
 
 func (c *createSuiteRun) validateArgs() error {
@@ -159,16 +192,16 @@ func newTaskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPai
 	}
 }
 
-func getSuiteSlices(board string, model string, pool string, image string, suiteName string, qsAccount string, priority int, timeoutMins int, maxRetries int, dimensions []string, keyvals map[string]string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
+func getSuiteSlices(board string, model string, pool string, image string, suiteName string, qsAccount string, priority int, timeoutMins int, maxRetries int, dimensions []string, keyvals map[string]string, suiteID string) ([]*swarming.SwarmingRpcsTaskSlice, error) {
 	dims, err := toPairs(dimensions)
 	if err != nil {
 		return nil, errors.Annotate(err, "create slices").Err()
 	}
-	cmd := getRunSuiteCmd(board, model, pool, image, suiteName, qsAccount, priority, timeoutMins, maxRetries, keyvals)
+	cmd := getRunSuiteCmd(board, model, pool, image, suiteName, qsAccount, priority, timeoutMins, maxRetries, keyvals, suiteID)
 	return []*swarming.SwarmingRpcsTaskSlice{newTaskSlice(cmd, dims, timeoutMins)}, nil
 }
 
-func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string, qsAccount string, priority int, timeoutMins int, maxRetries int, keyvals map[string]string) []string {
+func getRunSuiteCmd(board string, model string, pool string, image string, suiteName string, qsAccount string, priority int, timeoutMins int, maxRetries int, keyvals map[string]string, suiteID string) []string {
 	cmd := []string{
 		"/usr/local/autotest/bin/run_suite_skylab",
 		"--build", image,
@@ -176,9 +209,15 @@ func getRunSuiteCmd(board string, model string, pool string, image string, suite
 		"--pool", pool,
 		"--suite_name", suiteName,
 		"--priority", strconv.Itoa(priority),
-		"--timeout_mins", strconv.Itoa(timeoutMins),
-		// By default the script creates the suite and return immediately, to avoid task timeout.
-		"--create_and_return"}
+		"--timeout_mins", strconv.Itoa(timeoutMins)}
+
+	if suiteID == "" {
+		cmd = append(cmd, "--create_and_return")
+	} else {
+		// suiteID being specified means the cmd is to resume a created suite.
+		cmd = append(cmd, "--suite_id", suiteID)
+	}
+
 	if model != "" {
 		cmd = append(cmd, "--model", model)
 	}
