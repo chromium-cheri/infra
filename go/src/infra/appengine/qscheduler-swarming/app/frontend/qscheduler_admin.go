@@ -116,6 +116,11 @@ func (s *QSchedulerAdminServerImpl) ModAccount(ctx context.Context, r *qschedule
 		if err != nil {
 			return err
 		}
+		if r.Delete {
+			sp.Scheduler.DeleteAccount(scheduler.AccountID(r.AccountId))
+			return store.Save(ctx, sp)
+		}
+
 		config := sp.Scheduler.Config()
 		accountConfig, ok := config.AccountConfigs[r.AccountId]
 		if !ok {
@@ -145,6 +150,13 @@ func (s *QSchedulerAdminServerImpl) ModSchedulerPool(ctx context.Context, r *qsc
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+
+	if r.Delete {
+		if err := state.Delete(ctx, r.PoolId); err != nil {
+			return nil, err
+		}
+		return &qscheduler.ModSchedulerPoolResponse{}, nil
+	}
 
 	do := func(ctx context.Context) error {
 		store := state.NewStore(r.PoolId)
