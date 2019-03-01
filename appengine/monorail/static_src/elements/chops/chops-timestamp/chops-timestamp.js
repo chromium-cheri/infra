@@ -4,7 +4,8 @@
 
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
-import moment from 'moment-timezone';
+
+import {standardTime, standardTimeShort} from './chops-timestamp-helpers';
 
 /**
  * `<chops-timestamp>` displays a formatted time string in PDT and the relative time.
@@ -18,12 +19,7 @@ import moment from 'moment-timezone';
 export class ChopsTimestamp extends PolymerElement {
   static get template() {
     return html`
-      <template is="dom-if" if="[[!short]]">
-        [[_formattedDate]] ([[_computeRelativeTime(_date)]])
-      </template>
-      <template is="dom-if" if="[[short]]" title="[[_formattedDate]]">
-        [[_computeRelativeTime(_date)]]
-      </template>
+      [[_displayedTime]]
     `;
   }
 
@@ -42,46 +38,51 @@ export class ChopsTimestamp extends PolymerElement {
         type: Boolean,
         value: false,
       },
-      /** The format of the date. */
-      dateFormat: {
+      /** Show the full timestamp on hover. */
+      title: {
         type: String,
-        value: 'ddd, D MMM YYYY, h:mm a z',
+        reflectToAttribute: true,
+        computed: '_renderAbsoluteTime(locale, _date)',
+      },
+      /** The locale this timestamp should be displayed in. */
+      locale: {
+        type: String,
+        value: 'en-US',
       },
       /** The moment object, which is stored in UTC, to be processed. */
       _date: {
         type: Object,
-        value: () => (moment()),
         computed: '_computeDate(timestamp)',
       },
-      /** The formatted date. */
-      _formattedDate: {
+      /** The displayed time. */
+      _displayedTime: {
         type: String,
-        computed: '_computeDisplayedTime(_date, dateFormat)',
+        computed: '_computeDisplayedTime(locale, _date, short)',
       },
     };
   }
 
   _computeDate(timestamp) {
     // Check if timestamp is unix time first.
-    let date = Number.parseInt(timestamp);
-    if (Number.isNaN(date)) {
-      // Date.parse returns milliseconds since epoch but we want seconds.
-      date = Date.parse(timestamp) / 1000;
-      if (Number.isNaN(date)) {
-        // Default to now if all else fails.
-        date = (new Date()).getTime() / 1000;
+    let unixTime = Number.parseInt(timestamp) * 1000;
+    if (Number.isNaN(unixTime)) {
+      // Date.parse returns the time in milliseconds.
+      unixTime = Date.parse(timestamp);
+
+      if (Number.isNaN(unixTime)) {
+        // If Date.parse fails, we have an invalidly timestamp.
+        throw 'Timestamp is in an invalid format!';
       }
     }
-
-    return moment.unix(date).tz('America/Los_Angeles');
+    return new Date(unixTime);
   }
 
-  _computeDisplayedTime(date, format) {
-    return date.format(format);
-  }
-
-  _computeRelativeTime(date) {
-    return date.fromNow();
+  _computeDisplayedTime(locale, date, short) {
+    if (!date) return;
+    if (short) {
+      return standardTimeShort(locale, date);
+    }
+    return standardTime(locale, date);
   }
 }
 customElements.define(ChopsTimestamp.is, ChopsTimestamp);
