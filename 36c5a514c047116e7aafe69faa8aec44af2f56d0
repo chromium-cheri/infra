@@ -16,6 +16,24 @@
       "revId": "36c5a514c047116e7aafe69faa8aec44af2f56d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9487154c_e1b85b09",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-01T22:17:58Z",
+      "side": 1,
+      "message": "I think of this as a precondition check for the real expectation check in the inner block.",
+      "parentUuid": "57a3c991_419f6a2b",
+      "revId": "36c5a514c047116e7aafe69faa8aec44af2f56d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
