@@ -16,6 +16,24 @@
       "revId": "5266960f3b8ae409234192fcaaf8d3bb84edbb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb2c76c6_93cacfe8",
+        "filename": "appengine/monorail/static_src/elements/mr-comment-content/mr-description.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-01T19:41:18Z",
+      "side": 1,
+      "message": "This is because the timestamp here is displayed in the options of a \u003cselect\u003e element, which doesn\u0027t allow nesting additiona elements inside the options. It\u0027s not ideal but eventually I\u0027d like to remove this selector anyways, so this use should go away. (Tracked in: http://crbug.com/monorail/4998 )",
+      "parentUuid": "7965d306_8e57e400",
+      "revId": "5266960f3b8ae409234192fcaaf8d3bb84edbb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
