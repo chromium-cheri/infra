@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60d49864_a584fce6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-01T01:01:20Z",
+      "side": 1,
+      "message": "Idempotent or just consistent across input and output?\nOh, I guess I could see how consistency is needed to be idempotent, but focusing on consistency could make this CL description more clear.",
+      "revId": "f7559b3b26e087cd416aae7e1d54995444085e6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
