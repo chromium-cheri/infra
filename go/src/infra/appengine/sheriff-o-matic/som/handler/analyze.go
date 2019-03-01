@@ -24,6 +24,7 @@ import (
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/gae/service/info"
 	tq "go.chromium.org/gae/service/taskqueue"
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
@@ -101,6 +102,7 @@ func GetAnalyzeHandler(ctx *router.Context) {
 	}
 
 	c = appengine.WithContext(c, r)
+	alertsSummary.Timestamp = messages.TimeToEpochTime(time.Now())
 	if err := putAlertsBigQuery(c, tree, alertsSummary); err != nil {
 		logging.Errorf(c, "error sending alerts to bigquery: %v", err)
 		// Not fatal, just log and continue.
@@ -119,96 +121,50 @@ func generateAlerts(ctx *router.Context, a *analyzer.Analyzer) (*messages.Alerts
 	c, w, p := ctx.Context, ctx.Writer, ctx.Params
 
 	tree := p.ByName("tree")
-
-	gkRules, err := getGatekeeperRules(c)
-	if err != nil {
-		logging.Errorf(c, "error getting gatekeeper rules: %v", err)
-		return nil, err
-	}
-
-	trees, err := getGatekeeperTrees(c)
-	if err != nil {
-		logging.Errorf(c, fmt.Sprintf("getting gatekeeper trees: %v", err))
-		return nil, err
-	}
-
-	treeCfgs, ok := trees[tree]
-	if !ok {
+	treeCfgs := getTrees()
+	if _, ok := treeCfgs[tree]; !ok {
 		errStatus(c, w, http.StatusNotFound, fmt.Sprintf("unrecognized tree: %s", tree))
+		return nil, fmt.Errorf("uncrecoginzed tree: %s", tree)
+	}
+
+	treeCfg := treeCfgs[tree]
+	logging.Infof(c, "analyzing tree %q with %d builders", treeCfg.TreeName, len(treeCfg.TreeBuilders))
+
+	builderIDs := []*bbpb.BuilderID{}
+	for _, builderCfg := range treeCfg.TreeBuilders {
+		for _, builder := range builderCfg.Builders {
+			builderIDs = append(builderIDs, &bbpb.BuilderID{
+				Project: builderCfg.Project,
+				Bucket:  builderCfg.Bucket,
+				Builder: builder,
+			})
+		}
+	}
+
+	builderAlerts, err := a.BuildBucketAlerts(c, builderIDs)
+	if err != nil {
+		errStatus(c, w, http.StatusInternalServerError, fmt.Sprintf("error creating alerts: %+v", err))
 		return nil, nil
 	}
 
-	a.Gatekeeper = gkRules
-
 	alerts := []messages.Alert{}
-	groupByCat := map[string]map[string]int{}
-
-	for _, treeCfg := range treeCfgs {
-		logging.Debugf(c, "Getting compressed master json for %d masters", len(treeCfg.Masters))
-
-		type res struct {
-			alerts []messages.Alert
-			err    error
-		}
-
-		resCh := make(chan res)
-		for masterLoc := range treeCfg.Masters {
-			masterLoc := masterLoc
-			go func() {
-				buildExtract, err := a.Milo.BuildExtract(c, &masterLoc)
-				r := res{err: err}
-				if err == nil {
-					r.alerts = a.MasterAlerts(c, &masterLoc, buildExtract)
-					r.alerts = append(r.alerts, a.BuilderAlerts(c, tree, &masterLoc, buildExtract)...)
-				}
-				resCh <- r
-			}()
-		}
-
-		var anyErr error
-		for i := 0; i < len(treeCfg.Masters); i++ {
-			r := <-resCh
-			alerts = append(alerts, r.alerts...)
-			if r.err != nil {
-				anyErr = r.err
+	for _, ba := range builderAlerts {
+		title := fmt.Sprintf("Step %q failing on %d builder(s)", ba.StepAtFault.Step.Name, len(ba.Builders))
+		startTime := messages.TimeToEpochTime(time.Now())
+		for _, b := range ba.Builders {
+			if b.StartTime > 0 && b.StartTime < startTime {
+				startTime = b.StartTime
 			}
 		}
-
-		if anyErr != nil {
-			// Some errors are tolerated so long as some analysis succeeded.
-			logging.Errorf(c, "error creating alerts: %v", anyErr)
-		}
-
-		groupsByCategory, err := mergeAlertsByReason(ctx, alerts)
-		if err != nil {
-			logging.Errorf(c, "error merging alerts by reason: %v", err)
-			return nil, err
-		}
-		for cat, groups := range groupsByCategory {
-			if _, ok := groupByCat[cat]; !ok {
-				groupByCat[cat] = map[string]int{}
-			}
-			for gID := range groups {
-				groupByCat[cat][gID]++
-			}
-		}
+		alerts = append(alerts, messages.Alert{
+			Title:     title,
+			Extension: ba,
+			StartTime: startTime,
+			Type:      messages.AlertBuildFailure,
+		})
 	}
 
-	// Update raw alert counts by category monitoring metrics.
-	alertCountByCategory := map[string]int{}
-	for _, a := range alerts {
-		cat := alertCategory(&a)
-		alertCountByCategory[cat]++
-	}
-
-	for cat, count := range alertCountByCategory {
-		alertCount.Set(c, int64(count), tree, cat)
-	}
-
-	// Update alert groups counts by category monitoring metrics.
-	for cat, groups := range groupByCat {
-		alertGroupCount.Set(c, int64(len(groups)), tree, cat)
-	}
+	logging.Infof(c, "%d alerts generated for tree %q", len(alerts), tree)
 
 	// Attach test result histories to test failure alerts.
 	for _, alert := range alerts {
@@ -222,6 +178,7 @@ func generateAlerts(ctx *router.Context, a *analyzer.Analyzer) (*messages.Alerts
 
 	logging.Debugf(c, "storing %d alerts for %s", len(alerts), tree)
 	alertsSummary := &messages.AlertsSummary{
+		Timestamp:         messages.TimeToEpochTime(time.Now()),
 		RevisionSummaries: map[string]messages.RevisionSummary{},
 		Alerts:            alerts,
 	}

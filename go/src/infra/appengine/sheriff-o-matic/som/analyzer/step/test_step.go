@@ -117,11 +117,6 @@ type testFailureAnalyzer struct {
 // server which corresponds to the failure.
 func (tfa *testFailureAnalyzer) Analyze(ctx context.Context, fs []*messages.BuildStep, tree string) ([]messages.ReasonRaw, []error) {
 	results := make([]messages.ReasonRaw, len(fs))
-	builderConfigs, err := te.LoadBuilderConfigs(ctx)
-	if err != nil {
-		return nil, []error{err}
-	}
-
 	for i, f := range fs {
 		rslt, err := testAnalyzeFailure(ctx, f, tfa.findit, tfa.trc)
 		if err != nil {
@@ -143,20 +138,6 @@ func (tfa *testFailureAnalyzer) Analyze(ctx context.Context, fs []*messages.Buil
 				} else {
 					failure.Tests[t].Artifacts = artifacts
 					logging.Infof(ctx, "added %d artifacts to %q", len(failure.Tests[t].Artifacts), r.TestName)
-				}
-			}
-
-			if false { // Re-enable once we figure out why responses are timing out.
-				config, ok := builderConfigs[f.Build.BuilderName]
-				if !ok {
-					logging.Warningf(ctx, "no config (out of %d) for %s", len(builderConfigs), f.Build.BuilderName)
-					continue
-				}
-				exps, err := getExpectationsForTest(ctx, r.TestName, config)
-				if err != nil {
-					logging.Errorf(ctx, "couldn't get test expectations for %+v: %v", r.TestName, err)
-				} else {
-					failure.Tests[t].Expectations = exps
 				}
 			}
 		}
