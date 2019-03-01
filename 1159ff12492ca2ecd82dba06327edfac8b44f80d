@@ -46,6 +46,30 @@
       "revId": "1159ff12492ca2ecd82dba06327edfac8b44f80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18080a82_7a7416be",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-01T23:29:10Z",
+      "side": 1,
+      "message": "Yeah, feel free to remove the border",
+      "parentUuid": "95684aaf_4c7eabcc",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "1159ff12492ca2ecd82dba06327edfac8b44f80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
