@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4b01dfc_cbcbb83e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-01T22:06:53Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this means, or how it relates to the skylab command usage. Does this mean the command won\u0027t return until the suite finishes?",
+      "revId": "92b36f677be0d7172e16627ab60935284e86840f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
