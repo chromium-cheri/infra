@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19748a60_5e5a6c71",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T23:34:03Z",
+      "side": 1,
+      "message": "lol oh man I hadn\u0027t considered this. Maybe break the json file into a separate CL and land it first? It can\u0027t hurt anything to have it sitting there.",
+      "revId": "044c952b77db54a379cbf5c7eb2bd6d90ec1dc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c5d1179_19bbcf21",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/tree-builders.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T23:34:03Z",
+      "side": 1,
+      "message": "As far as I can tell, as soon as this CL lands and deploys, all non-chromium trees break. So we\u0027ll need to make sure that this file contains specs for every tree before landing, whether or not it gets split into a separate CL.",
+      "revId": "044c952b77db54a379cbf5c7eb2bd6d90ec1dc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85b81949_7e7bc45e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/tree-builders.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T23:34:03Z",
+      "side": 1,
+      "message": "nit: inconsistent indentation",
+      "revId": "044c952b77db54a379cbf5c7eb2bd6d90ec1dc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e7330f_20404d1d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/tree-builders.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T23:34:03Z",
+      "side": 1,
+      "message": "nit: trailing whitespace",
+      "revId": "044c952b77db54a379cbf5c7eb2bd6d90ec1dc1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

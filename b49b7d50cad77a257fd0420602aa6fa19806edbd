@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "346e735c_9fe26d4b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T23:34:03Z",
+      "side": 1,
+      "message": "This approach SGTM.",
+      "parentUuid": "3f052cc8_3c1e4db7",
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3a1cf44_ee8249b4",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/client.go",
         "patchSetId": 2
@@ -131,6 +149,30 @@
     },
     {
       "key": {
+        "uuid": "04174699_3f9737f3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T23:34:03Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "3fac5aeb_bb83bc59",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 40
+      },
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3316750_f8454c9c",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/trees.go",
         "patchSetId": 2
@@ -163,6 +205,24 @@
       "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "060ba1b1_d9057134",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/trees.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T23:34:03Z",
+      "side": 1,
+      "message": "New file LGTM, modulo comments on it.",
+      "parentUuid": "50f9dcac_8360d36a",
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
