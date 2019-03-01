@@ -20,6 +20,8 @@ import (
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
+	"go.chromium.org/luci/common/tsmon/distribution"
+
 
 	"infra/appengine/qscheduler-swarming/app/eventlog"
 	"infra/qscheduler/qslib/protos/metrics"
@@ -84,6 +86,14 @@ var (
 		},
 		field.String("scheduler_id"),
 		field.String("type"),
+	)
+
+	distributionOperationsPerBatch = metric.NewCumulativeDistribution(
+		"qscheduler/state/batcher/operations",
+		"Number of operations handled within a batch.",
+		nil,
+		distribution.FixedWidthBucketer(1, 100),
+		field.String("scheduler_id"),
 	)
 )
 
@@ -155,4 +165,9 @@ func (e *metricsBuffer) recordStateMetrics(s *scheduler.Scheduler) {
 // recordProtoSize records a metric about a given proto's size.
 func recordProtoSize(ctx context.Context, bytes int, schedulerID string, protoType string) {
 	gaugeProtoSize.Set(ctx, int64(bytes), schedulerID, protoType)
+}
+
+// recordBatchSize records a metric about the number of requests handled within a batch.
+func recordBatchSize(ctx context.Context, numRequests int, schedulerID string) {
+	distributionOperationsPerBatch.Add(ctx, float64(numRequests), schedulerID)
 }
