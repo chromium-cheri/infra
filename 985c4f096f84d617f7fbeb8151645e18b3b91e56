@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da4631e5_bc419983",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_admin.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-01T01:35:04Z",
+      "side": 1,
+      "message": "Please don\u0027t do this (selecting different functions with parameters):\n\n func doStuff(doFoo, doBar) {\n   if doFoo {\n      // doFoo()\n      return \n   }\n   if doBar {\n     // doFoo()\n     return\n   }\n }\n\nshould just be\n\n func doFoo() {\n     // doFoo()\n }\n func doBar() {\n     // doBar()\n }",
+      "revId": "985c4f096f84d617f7fbeb8151645e18b3b91e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827d4abe_5e020214",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-01T01:35:04Z",
+      "side": 1,
+      "message": "You can move the \u0026 below.  I think the escape analysis is smart enough to stack allocate this, but it\u0027s clearer I think if the variable is a non-pointer here to indicate \"intent to stack allocate\" if that makes sense, rather than assigning a pointer which indicates intent to heap allocate.",
+      "range": {
+        "startLine": 65,
+        "startChar": 6,
+        "endLine": 65,
+        "endChar": 7
+      },
+      "revId": "985c4f096f84d617f7fbeb8151645e18b3b91e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
