@@ -7,14 +7,15 @@ This recipe is used to execute Dataflow workflows.
 
 If you want a workflow to run at regular intervals, you can configure a builder
 to run this recipe. Dataflow workflows run on an internal builder, so this step
-must be completed by a Google employee. See this change for an example:
-https://chrome-internal-review.googlesource.com/c/chrome/tools/build/+/412934
+must be completed by a Google employee. Steps:
+  1. Register builder in cr-buildbucket.cfg:  https://crrev.com/i/913671
+  2. Set it be triggerd on schedule https://crrev.com/i/913672
 
 Builders configured with the name matching "dataflow-workflow-.*" will be
 automatically monitored for failures.
 
-This recipe uses the dataflow-launcher service account. That account must have
-the permission to schedule a Dataflow job for your project.
+This recipe uses dataflow-launcher service account, it must have the permission
+to schedule a Dataflow job for your project.
 """
 
 from recipe_engine.config import Single
@@ -59,18 +60,21 @@ PROPERTIES = {
 }
 
 
-# Name of the credentials.
-# They are stored encrypted in assets/CREDS_NAME
+# The dataflow-launcher service account to be used with apache beam framework
+# can only come in the form of refresh token (the framework doesn't allow for
+# custom authentication mechanism, so we can't make use of ambient LUCI auth).
+# Thus, we store it encrypted with Google Cloud KMS in assets/dataflow-launcher
+# file, and when recipe runs it decrypts it using Cloud KMS. For this,
+# the (LUCI) task service account under which recipe is running must have been
+# granted decrypt rights in Cloud KMS.
 CREDS_NAME = 'dataflow-launcher'
-
-# Name of the cloudkms key used to decrypt the credentials.
+# Name of the Cloud KMS key used to decrypt the credentials.
 KMS_CRYPTO_KEY = (
     'projects/chops-kms/locations/global/keyRings/%s/cryptoKeys/default'
     % CREDS_NAME)
 
 
 def _install_creds(api):
-  assert api.runtime.is_luci
   cloudkms_dir = api.path['start_dir'].join('cloudkms')
   api.cipd.ensure(
       cloudkms_dir, {'infra/tools/luci/cloudkms/${platform}': 'latest'})
@@ -104,10 +108,7 @@ def RunSteps(api, workflow, job_name, gcp_project_id, num_workers, timeout):
   # sets
   env = {
     'PYTHONPATH': '',
-    'GOOGLE_APPLICATION_CREDENTIALS':
-      _install_creds(api)
-      if api.runtime.is_luci else
-      api.puppet_service_account.get_key_path('dataflow-launcher')
+    'GOOGLE_APPLICATION_CREDENTIALS': _install_creds(api),
   }
   with api.context(env=env):
     cmd = [python_path, workflow_path,
@@ -124,12 +125,8 @@ def RunSteps(api, workflow, job_name, gcp_project_id, num_workers, timeout):
 
 
 def GenTests(api):
-  yield api.test('legacy') + api.properties(
-      workflow='packages/dataflow/cq_attempts.py', job_name='cq-attempts',
-      gcp_project_id='chrome-infra-events', num_workers=5, timeout=60)
   yield (
       api.test('basic')
-      + api.runtime(is_luci=True, is_experimental=False)
       + api.properties(
           workflow='packages/dataflow/cq_attempts.py',
           job_name='cq-attempts',
