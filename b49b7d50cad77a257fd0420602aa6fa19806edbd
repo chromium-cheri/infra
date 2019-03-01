@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fe46027_10255c21",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T18:14:22Z",
+      "side": 1,
+      "message": "Are you expecting to follow up on this immediately? I don\u0027t know what other CLs you have in this stack.\n\nIf not following up immediately, probably better to go back to non-batch requests for now :(",
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3a1cf44_ee8249b4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 482,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T18:14:22Z",
+      "side": 1,
+      "message": "staging versions of other services",
+      "range": {
+        "startLine": 482,
+        "startChar": 62,
+        "endLine": 482,
+        "endChar": 72
+      },
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35c4a57_47401f58",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T18:14:22Z",
+      "side": 1,
+      "message": "I\u0027m pretty sure there is a buildbucket-staging or something like that. Dunno if it has enough data to be useful for som-staging though.",
+      "range": {
+        "startLine": 508,
+        "startChar": 0,
+        "endLine": 508,
+        "endChar": 40
+      },
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3316750_f8454c9c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/trees.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-01T18:14:22Z",
+      "side": 1,
+      "message": "This json blob uses a mixture of spaces and tabs.\n\nI\u0027d change two things about it:\n1) Make it a separate file, so it can still be read from HEAD without redeploying the app. Also so it can read configuration for non-public trees.\n2) Make it a dict of\n\n  trees: {\n    treename: {\n      project: {\n        bucket: [\n          list,\n          of,\n          builders\n        ],\n      },\n    },\n  }",
+      "revId": "b49b7d50cad77a257fd0420602aa6fa19806edbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
