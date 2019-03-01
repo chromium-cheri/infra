@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9f322033_05db8e92",
+        "filename": "appengine/findit/templates/flake/detection/rank_flakes.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-01T22:10:36Z",
+      "side": 1,
+      "message": "Make it bold",
+      "parentUuid": "9c1ee780_1a22ddca",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 25
+      },
+      "revId": "8f3efe811b431b831443096cec6590d8e44df1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6c99344_3f9f494e",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2cd969e6_4e511c58",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-01T22:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6c99344_3f9f494e",
+      "range": {
+        "startLine": 21,
+        "startChar": 62,
+        "endLine": 21,
+        "endChar": 91
+      },
+      "revId": "8f3efe811b431b831443096cec6590d8e44df1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9cc0d65_a9f910dd",
         "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
         "patchSetId": 2
@@ -59,6 +107,24 @@
       "writtenOn": "2019-03-01T21:30:13Z",
       "side": 1,
       "message": "does Flakiness Dashboard use \"(without patch)\" as a suffix?",
+      "revId": "8f3efe811b431b831443096cec6590d8e44df1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9abeea4_6bd111d8",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-01T22:10:36Z",
+      "side": 1,
+      "message": "Done. use canonical step name in this case.",
+      "parentUuid": "a9cc0d65_a9f910dd",
       "revId": "8f3efe811b431b831443096cec6590d8e44df1ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -79,6 +145,24 @@
       "revId": "8f3efe811b431b831443096cec6590d8e44df1ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9318ea91_12f46e61",
+        "filename": "appengine/findit/ui/elements/flake_detection/flake-occurrence.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-01T22:10:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdb5622e_6cc6ee1c",
+      "revId": "8f3efe811b431b831443096cec6590d8e44df1ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
