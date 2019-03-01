@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "874f6192_13be90d5",
+        "filename": "appengine/monorail/templates/tracker/approval-change-notification-email.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-01T21:04:33Z",
+      "side": 1,
+      "message": "You are welcome to keep the [#], but I am just wondering why it is here.  The ones that span lines avoid generating newlines in the output, but this one is a no op.",
+      "revId": "60104fd16cb8fd940f4507d9f508e617df75af7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
