@@ -22,6 +22,30 @@
       "revId": "1159ff12492ca2ecd82dba06327edfac8b44f80d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95684aaf_4c7eabcc",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comments/mr-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-01T23:23:55Z",
+      "side": 1,
+      "message": "IMO, it looks more consistent without it.",
+      "parentUuid": "2b5bca33_39259a96",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 43
+      },
+      "revId": "1159ff12492ca2ecd82dba06327edfac8b44f80d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
