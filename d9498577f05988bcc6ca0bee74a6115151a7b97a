@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e593e1ec_a4db5b54",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/admin.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-01T01:23:00Z",
+      "side": 1,
+      "message": "Can this be a separate RPC?",
+      "revId": "d9498577f05988bcc6ca0bee74a6115151a7b97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
