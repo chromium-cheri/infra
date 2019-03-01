@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4589e0c1_113f58c9",
+        "filename": "appengine/monorail/api/api_proto/project_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-01T01:38:05Z",
+      "side": 1,
+      "message": "This TODO could probably be deleted. The default grid X and Y could be something that the server knows about and the client could simply leave them off.  Likewise for the default sort directive.",
+      "revId": "f04ad7a2ebb8fa8fcf808a59e5329307e64d5d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41fa345e_ed7e6c8e",
+        "filename": "appengine/monorail/api/api_proto/project_objects.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-01T01:38:05Z",
+      "side": 1,
+      "message": "I think we need a TODO for default issue list columns.  Unlike the grid and sorting, the client will eventually decide which columns to show, the server will be giving whole issues.",
+      "revId": "f04ad7a2ebb8fa8fcf808a59e5329307e64d5d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a6c7a8c_3405a415",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-01T01:38:05Z",
+      "side": 1,
+      "message": "I\u0027d like to avoid importing any *_views modules into the API if possible.  Please refactor the logo URL computation into tracker_helpers, or add a TODO to do that in a follow-up CL.",
+      "revId": "f04ad7a2ebb8fa8fcf808a59e5329307e64d5d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "412b7d83_ef2a0c81",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-01T01:38:05Z",
+      "side": 1,
+      "message": "It would be better if this was just:\nif framework_bizobj.UserIsInProject(project, mc.auth.effective_ids):\nThat should work already.  In unit tests, you might need to make sure that effective_ids is Set() rather than None.",
+      "revId": "f04ad7a2ebb8fa8fcf808a59e5329307e64d5d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0160feb3_9e7c5db6",
+        "filename": "appengine/monorail/static_src/elements/mr-dropdown/mr-dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-01T01:38:05Z",
+      "side": 1,
+      "message": "Is this left over from another CL or a temporary local change?  It does not fit the description of this CL.",
+      "revId": "f04ad7a2ebb8fa8fcf808a59e5329307e64d5d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00c64f6c_e0eead58",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 2322,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-01T01:38:05Z",
+      "side": 1,
+      "message": "\u003e Do not use `len(SEQUENCE)` to determine if a sequence is empty.\n\u003e To disable, add: # pylint: disable\u003dlen-as-condition\n\nPlease Fix",
+      "parentUuid": "dea9c040_f083c880",
+      "revId": "f04ad7a2ebb8fa8fcf808a59e5329307e64d5d74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
