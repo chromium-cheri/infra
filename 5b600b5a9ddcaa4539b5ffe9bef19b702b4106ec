@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27cc3bb7_326635f6",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-01T21:53:07Z",
+      "side": 1,
+      "message": "This looks like it should be a op.Execute() method that does\n\n func (*op) Execute(ctx, args...) {\n    op.err \u003d op.operation(ctx, args...)\n }\n\nThe op itself should know how to mutate its own fields and not require its user to do that mutation.\n\nhttps://en.wikipedia.org/wiki/Law_of_Demeter",
+      "range": {
+        "startLine": 249,
+        "startChar": 4,
+        "endLine": 249,
+        "endChar": 45
+      },
+      "revId": "5b600b5a9ddcaa4539b5ffe9bef19b702b4106ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
