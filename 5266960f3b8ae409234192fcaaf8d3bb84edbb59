@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7965d306_8e57e400",
+        "filename": "appengine/monorail/static_src/elements/mr-comment-content/mr-description.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-03-01T19:37:59Z",
+      "side": 1,
+      "message": "Is it possible to use a \u003cchops-timestamp\u003e here so we don\u0027t have to export chops-timestamp-helpers?",
+      "revId": "5266960f3b8ae409234192fcaaf8d3bb84edbb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
