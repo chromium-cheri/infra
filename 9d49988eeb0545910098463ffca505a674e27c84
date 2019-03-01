@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "12b31e9f_4bfac2a9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-01T21:21:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0c34fc55_ddeaa09b",
+      "revId": "9d49988eeb0545910098463ffca505a674e27c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b62cc8b_82fe83ac",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 12
@@ -33,6 +51,24 @@
       "revId": "9d49988eeb0545910098463ffca505a674e27c84",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8b33cad_2dc0b656",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-01T21:21:06Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1b62cc8b_82fe83ac",
+      "revId": "9d49988eeb0545910098463ffca505a674e27c84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
