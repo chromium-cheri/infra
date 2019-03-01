@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fd529fd_c2f8e39d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-01T22:53:19Z",
+      "side": 1,
+      "message": "1) I think \"failed-only\" should be the default behavior, in rerun-by-tasks mode. Then, this flag would be changed to \"include-passed\".\n\n2) This flag should be irrelevant in rerun-by-id mode.",
+      "revId": "084d1931f5347b297d25bf441889fa05a062f9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f82cb6_3699c7d7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-01T22:53:19Z",
+      "side": 1,
+      "message": "question: is this swarming Failure or InternalFailure also aware of test failures? Or is it only aware of task-level failures (e.g. the task was interrupted, timed out, etc).",
+      "revId": "084d1931f5347b297d25bf441889fa05a062f9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
