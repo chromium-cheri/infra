@@ -52,6 +52,24 @@
       "revId": "5266960f3b8ae409234192fcaaf8d3bb84edbb59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6d71a5a7_d60c5670",
+        "filename": "appengine/monorail/static_src/elements/mr-comment-content/mr-description.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-01T22:04:37Z",
+      "side": 1,
+      "message": "I think it would be helpful long-term to have standard timestamp functions that are useable outside of needing a component. \n\nI think having the helpers as their own separate NPM module would feel a bit more standard since it allows services that don\u0027t use web components at all to get these standard time functions without having to include any web component dependencies. But it does add an extra tiny module and with tree shaking, I don\u0027t think it\u0027d make a big difference. \n\nAnother thing is the fact that chops-* is the prefix we use for our web components, so to avoid confusion, we\u0027d probably want to name a separate NPM module with a different name.",
+      "parentUuid": "326639e2_223176bb",
+      "revId": "5266960f3b8ae409234192fcaaf8d3bb84edbb59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
