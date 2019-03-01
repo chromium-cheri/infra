@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de4c83b6_86ea8a2e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-01T22:25:31Z",
+      "side": 1,
+      "message": "done in follow up",
+      "parentUuid": "50ebf54e_69aed691",
+      "range": {
+        "startLine": 113,
+        "startChar": 61,
+        "endLine": 113,
+        "endChar": 72
+      },
+      "revId": "db853e58c88a044bbfe69c9d6c465add17580d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fc66a82_3724d69f",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "ba51c222_671c3cc5",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-01T22:25:31Z",
+      "side": 1,
+      "message": "dropped the debug message to make it unnecessary.",
+      "parentUuid": "5fc66a82_3724d69f",
+      "range": {
+        "startLine": 121,
+        "startChar": 4,
+        "endLine": 121,
+        "endChar": 12
+      },
+      "revId": "db853e58c88a044bbfe69c9d6c465add17580d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ee0e6d9_419b0cd1",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "db853e58c88a044bbfe69c9d6c465add17580d21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc285236_75eb1d46",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-01T22:25:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ee0e6d9_419b0cd1",
+      "revId": "db853e58c88a044bbfe69c9d6c465add17580d21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
