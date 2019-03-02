@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "740771fb_dfef3362",
+        "filename": "recipes/recipe_modules/recipe_autoroller/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 434,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-02T03:09:34Z",
+      "side": 1,
+      "message": "gcp_kms probably should cache this",
+      "range": {
+        "startLine": 434,
+        "startChar": 0,
+        "endLine": 434,
+        "endChar": 60
+      },
+      "revId": "0fbeb77f6bf0861e390771581ad91a884f23924a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
