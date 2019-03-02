@@ -151,10 +151,16 @@ export class MrSearchBar extends PolymerElement {
               <option value="6">New issues</option>
               <option value="7">Issues to verify</option>
             </optgroup>
-            <optgroup label="Project queries" hidden$="[[!userDisplayName]]">
+            <optgroup label="Project queries" hidden\$="[[!userDisplayName]]">
+              <template is="dom-repeat" items="[[projectSavedQueries]]" as="query">
+                <option class="project-query" value\$="[[query.queryId]]">[[query.name]]</option>
+              </template>
               <option data-href\$="/p/[[projectName]]/adminViews">Manage project queries...</option>
             </optgroup>
-            <optgroup label="My saved queries" hidden$="[[!userDisplayName]]">
+            <optgroup label="My saved queries" hidden\$="[[!userDisplayName]]">
+              <template is="dom-repeat" items="[[userSavedQueries]]" as="query">
+                <option class="user-query" value\$="[[query.queryId]]">[[query.name]]</option>
+              </template>
               <option data-href\$="/u/[[userDisplayName]]/queries">Manage my saved queries...</option>
             </optgroup>
           </select>
@@ -185,8 +191,13 @@ export class MrSearchBar extends PolymerElement {
     // TODO(zhangtiff): Let's add
     return {
       projectName: String,
-      userDisplayName: String,
+      userDisplayName: {
+        type: String,
+        observer: '_userChanged',
+      },
       initialValue: String,
+      projectSavedQueries: Array,
+      userSavedQueries: Array,
       _searchMenuItems: {
         type: Array,
         computed: '_computeSearchMenuItems(projectName)',
@@ -214,6 +225,14 @@ export class MrSearchBar extends PolymerElement {
     if (option.dataset.href) {
       window.location.href = option.dataset.href;
     }
+  }
+
+  _userChanged(userDisplayName) {
+    const userSavedQueriesPromise = window.prpcClient.call('monorail.Users',
+      'GetSavedQueries', {});
+    userSavedQueriesPromise.then((resp) => {
+      this.userSavedQueries = resp.savedQueries;
+    });
   }
 }
 

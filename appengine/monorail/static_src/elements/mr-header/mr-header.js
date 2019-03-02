@@ -4,6 +4,7 @@
 
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
+import qs from 'qs';
 
 import '../mr-dropdown/mr-dropdown.js';
 import '../mr-dropdown/mr-account-dropdown.js';
@@ -87,19 +88,33 @@ export class MrHeader extends PolymerElement {
         }
       </style>
       <a href\$="/p/[[projectName]]/">
-        <i class="material-icons" title="Issues">home</i>
+        <template is="dom-if" if="[[presentationConfig.projectThumbnailUrl]]">
+          <img
+            class="project-logo"
+            src$="[[presentationConfig.projectThumbnailUrl]]"
+            title="Issues"
+          />
+        </template>
+        <template is="dom-if" if="[[!presentationConfig.projectThumbnailUrl]]">
+          <i class="material-icons" title="Issues">home</i>
+        </template>
       </a>
       <mr-dropdown
+        class="project-selector"
         text="[[projectName]]"
         items="[[_projectDropdownItems]]"
         menu-alignment="left"
+        title$="[[presentationConfig.projectSummary]]"
       ></mr-dropdown>
-      <a class="button emphasized" href\$="/p/[[projectName]]/issues/entry">
+      <a class="button emphasized new-issue-link" href\$="[[_newIssueLink]]">
         New issue
       </a>
       <mr-search-bar
         project-name="[[projectName]]"
         user-display-name="[[userDisplayName]]"
+        project-saved-queries="[[presentationConfig.savedQueries]]"
+        initial-value="[[_computeInitialSearch(
+          presentationConfig.defaultQuery, queryParams.q)]]"
       ></mr-search-bar>
 
       <div class="right-section">
@@ -136,12 +151,22 @@ export class MrHeader extends PolymerElement {
       },
       loginUrl: String,
       logoutUrl: String,
-      projectName: String,
+      projectName: {
+        type: String,
+        observer: '_projectChanged',
+      },
       userDisplayName: {
         type: String,
         observer: '_userChanged',
       },
       userProjects: Object,
+      presentationConfig: Object,
+      queryParams: Object,
+      _newIssueLink: {
+        type: String,
+        computed: `_computeNewIssueLink(projectName, loginUrl,
+          userDisplayName, presentationConfig.customIssueEntryUrl)`,
+      },
       _projectSettingsItems: {
         type: Array,
         computed: '_computeProjectSettingsItems(projectName, canAdministerProject)',
@@ -151,6 +176,23 @@ export class MrHeader extends PolymerElement {
         computed: '_computeProjectDropdownItems(userProjects, loginUrl)',
       },
     };
+  }
+
+  connectedCallback() {
+    super.connectedCallback();
+
+    // TODO(zhangtiff): Replace this with page.js integration.
+    // Note: Until we add page.js integration, this does not handle
+    // frontend route changes.  
+    this.queryParams = qs.parse(window.location.search);
+  }
+
+  _projectChanged(projectName) {
+    const presentationConfigPromise = window.prpcClient.call('monorail.Projects',
+      'GetPresentationConfig', {projectName});
+    presentationConfigPromise.then((presentationConfig) => {
+      this.presentationConfig = presentationConfig;
+    });
   }
 
   _userChanged(displayName) {
@@ -214,6 +256,21 @@ export class MrHeader extends PolymerElement {
       items.push({text: 'Administer', url: `/p/${projectName}/admin`});
     }
     return items;
+  }
+
+  _computeNewIssueLink(projectName, userDisplayName, customIssueEntryUrl) {
+    if (!userDisplayName) {
+      if (customIssueEntryUrl) {
+        return customIssueEntryUrl;
+      }
+      const continueUrl = `/p/${projectName}/issues/entry`;
+      return `/_ah/login?continue=${encodeURIComponent(continueUrl)}`;
+    }
+    return `/p/${projectName}/issues/entry`;
+  }
+
+  _computeInitialSearch(defaultQuery, q) {
+    return q ? q : defaultQuery;
   }
 }
 
