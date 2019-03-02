@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b5d9252_e131edba",
+        "filename": "appengine/findit/docs/flake_portal.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-02T00:30:29Z",
+      "side": 1,
+      "message": "Do you expect to have this in a separate line? If not, \"For types of flaky tests, see below.\" should be removed.\n\nhttps://chromium.googlesource.com/infra/infra/+/404b72c73e1251e994d7eb06586caa76e332790f/appengine/findit/docs/flake_portal.md#term-definitions",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 16
+      },
+      "revId": "404b72c73e1251e994d7eb06586caa76e332790f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32303e39_600c9b94",
+        "filename": "appengine/findit/docs/flake_portal.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-02T00:30:29Z",
+      "side": 1,
+      "message": "Should they be a second-level bullet points instead?",
+      "range": {
+        "startLine": 91,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 33
+      },
+      "revId": "404b72c73e1251e994d7eb06586caa76e332790f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a82919a5_de5989ff",
+        "filename": "appengine/findit/docs/flake_portal.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-02T00:30:29Z",
+      "side": 1,
+      "message": "what does it mean? does it refer to consistent pass/failure? \"made the test become flaky\"?",
+      "range": {
+        "startLine": 157,
+        "startChar": 1,
+        "endLine": 157,
+        "endChar": 11
+      },
+      "revId": "404b72c73e1251e994d7eb06586caa76e332790f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
