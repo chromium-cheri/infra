@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e08870e7_b09acc44",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-02T17:25:22Z",
+      "side": 1,
+      "message": "TODO: update this to *only* select by a single dut_id and explain why we\u0027ll never add multi-DUT queries.",
+      "range": {
+        "startLine": 470,
+        "startChar": 8,
+        "endLine": 470,
+        "endChar": 25
+      },
+      "revId": "244ceb41091b52e255471d1111ee823bd55d46c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fb16f4e3_b009d6fe",
         "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
         "patchSetId": 1
