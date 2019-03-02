@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a0ba01d_c39c0fe9",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-02T00:31:53Z",
+      "side": 0,
+      "message": "Is this related to cleaning up dead code path? (Is this no longer a good assert to keep?)",
+      "revId": "6ac3921ab7a13757f19f8ae8a5992768894d551e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
