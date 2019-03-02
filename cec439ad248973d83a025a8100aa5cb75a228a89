@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e06c5747_4a0dedd0",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-02T19:34:06Z",
+      "side": 1,
+      "message": "encrypt",
+      "range": {
+        "startLine": 76,
+        "startChar": 21,
+        "endLine": 76,
+        "endChar": 28
+      },
+      "revId": "cec439ad248973d83a025a8100aa5cb75a228a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e13a8ff_ad5f6aec",
+        "filename": "recipes/recipes/remote_execute_dataflow_workflow.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-02T19:34:06Z",
+      "side": 1,
+      "message": "decrypt",
+      "range": {
+        "startLine": 88,
+        "startChar": 21,
+        "endLine": 88,
+        "endChar": 28
+      },
+      "revId": "cec439ad248973d83a025a8100aa5cb75a228a89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
