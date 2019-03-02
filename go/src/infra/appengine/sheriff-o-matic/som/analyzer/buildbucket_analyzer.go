@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"infra/monitoring/messages"
+	"time"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/data/stringset"
@@ -66,13 +67,24 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 
 	ret := []messages.BuildFailure{}
 
+	// TODO: Replace all *ByStep maps below with *ByReason - in the simplest case, there
+	// will be only one Reason for a single step failure, and the logic will be mostly the
+	// same. But for test failures there may be a really large number of Reasons per step
+	// failure and for those we should do something smarter than one alert per Reason.
+
 	// Build up a list of build ranges per builder for each alertable step.
 	// The AlertedBuilder type represents a build range.
 	alertedBuildersByStep := map[string][]messages.AlertedBuilder{}
+
+	reasonsByStepName := map[string][]messages.ReasonRaw{}
+
 	for builderKey, recentBuilds := range buildsByBuilderID {
 		// Assumed: recentBuilds are sorted most recent first.  TODO: Verify this is true.
 		builderID := strToBuilderID(builderKey)
 		latestBuild := recentBuilds[0]
+		if latestBuild.Status == bbpb.Status_SUCCESS {
+			continue
+		}
 		latestStepFailures := stepSet(alertableStepFailures(latestBuild))
 
 		// buildsByFailingStep contains one key for each failing step in latestBuild.
@@ -84,7 +96,13 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 		// Note that runs of step failures may begin at different times.
 		for _, build := range recentBuilds {
 			allAttemptedSteps := stepSet(build.Steps)
-			stepFailures := stepSet(alertableStepFailures(build))
+			alertableFailures := alertableStepFailures(build)
+			for _, failure := range alertableFailures {
+				reasonsByStepName[failure.Name] = a.BuildBucketStepAnalyzers.ReasonsForFailure(ctx, failure, build)
+			}
+
+			// Make a stringset of the step names.
+			stepFailures := stepSet(alertableFailures)
 			// Now do some set calculations:
 			// - step failures that exist in latestStepFailures but not in stepFailures:
 			//   The previously examined build is where that step failure started. Stop looking
@@ -120,14 +138,19 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 		for stepName, builds := range buildsByFailingStep {
 			// check ret first to see if there's already a build failure for this step
 			// on some other builder. If so, just append this builder to it.
-			firstFailure, latestFailure := builds[len(builds)-1].Number, builds[0].Number
+			firstFailure, latestFailure := builds[len(builds)-1], builds[0]
 			if _, ok := alertedBuildersByStep[stepName]; !ok {
 				alertedBuildersByStep[stepName] = []messages.AlertedBuilder{}
 			}
 			alertedBuilder := messages.AlertedBuilder{
-				Name:          builderID.Builder, // TODO: add more buildbucket specifics to the AlertedBuilder type.
-				FirstFailure:  int64(firstFailure),
-				LatestFailure: int64(latestFailure),
+				Project: builderID.Project,
+				Bucket:  builderID.Bucket,
+				Name:    builderID.Builder,
+				URL:     fmt.Sprintf("https://ci.chromium.org/p/%s/builders/%s/%s", builderID.Project, builderID.Bucket, builderID.Builder),
+				// TODO: add more buildbucket specifics to the AlertedBuilder type.
+				FirstFailure:  int64(firstFailure.Number),
+				LatestFailure: int64(latestFailure.Number),
+				StartTime:     messages.TimeToEpochTime(time.Unix(firstFailure.StartTime.GetSeconds(), int64(firstFailure.StartTime.GetNanos()))),
 				// Commit positions etc...
 			}
 			alertedBuildersByStep[stepName] = append(alertedBuildersByStep[stepName], alertedBuilder)
@@ -145,6 +168,7 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 				},
 			},
 			Builders: alertedBuilders,
+			Reason: &messages.Reason{Raw:reasonsByStepName[stepName][0]},
 		})
 	}
 
