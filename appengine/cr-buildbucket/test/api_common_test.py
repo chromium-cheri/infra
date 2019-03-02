@@ -92,7 +92,7 @@ class ApiCommonTests(testing.AppengineTestCase):
     )
     build = test_util.build(
         status=common_pb2.INFRA_FAILURE,
-        output=dict(summary_markdown='bad'),
+        summary_markdown='bad',
         infra=dict(
             swarming=dict(
                 bot_dimensions=[
