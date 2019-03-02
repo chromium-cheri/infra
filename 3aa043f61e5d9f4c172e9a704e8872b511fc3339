@@ -555,6 +555,30 @@
     },
     {
       "key": {
+        "uuid": "ee942827_98cfcafe",
+        "filename": "appengine/findit/docs/flake_portal.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-02T03:15:15Z",
+      "side": 1,
+      "message": "Actually we only show 0 Score flakes if search for a particular one.\n\nWe\u0027ll filter out 0 score ones otherwise.\n\ncode: https://chromium.googlesource.com/infra/infra/+/refs/heads/master/appengine/findit/handlers/flake/detection/flake_detection_utils.py#380\n\nAnd I think that\u0027s expected.",
+      "parentUuid": "072c7ba2_5cc9518a",
+      "range": {
+        "startLine": 73,
+        "startChar": 38,
+        "endLine": 73,
+        "endChar": 57
+      },
+      "revId": "3aa043f61e5d9f4c172e9a704e8872b511fc3339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8d297fa_d56ce8b4",
         "filename": "appengine/findit/docs/flake_portal.md",
         "patchSetId": 7
