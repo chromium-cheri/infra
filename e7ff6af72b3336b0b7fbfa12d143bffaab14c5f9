@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b7768f8_3710e52d",
+        "filename": "appengine/monorail/static_src/elements/mr-header/mr-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-02T01:43:34Z",
+      "side": 1,
+      "message": "The customIssueEntryUrl needs to have XSRF token\u003d and continue\u003d parameters. See servlet_helpers.py ComputeIssueEntryURL().",
+      "revId": "e7ff6af72b3336b0b7fbfa12d143bffaab14c5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1191af3d_d9694386",
+        "filename": "appengine/monorail/static_src/elements/mr-header/mr-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-02T01:43:34Z",
+      "side": 1,
+      "message": "I think if (customIssueEntryUrl) needs to be the outermost if-statement.  Otherwise, every signed-in user gets /issue/entry.  A signed-in user should also get the custom URL if there is one.",
+      "revId": "e7ff6af72b3336b0b7fbfa12d143bffaab14c5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cb09980_fc977114",
+        "filename": "appengine/monorail/static_src/elements/mr-header/mr-search-bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-02T01:43:34Z",
+      "side": 1,
+      "message": "The default search scope should be 2 for \"Open issues\".  I.e., when there is no can\u003d URL parameter, it should select that one.  But, it will not always be the default, sometimes there will be a can\u003d parameter.",
+      "revId": "e7ff6af72b3336b0b7fbfa12d143bffaab14c5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
