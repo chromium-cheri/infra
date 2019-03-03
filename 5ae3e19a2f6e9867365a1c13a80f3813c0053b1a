@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8b42157_41d8e158",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-03T22:33:39Z",
+      "side": 1,
+      "message": "can we add a log after this \"user code exited with RC\"?",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 8
+      },
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e61c8178_3d526377",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-03T22:33:39Z",
+      "side": 1,
+      "message": "\u003e \"optionaly\" is a possible misspelling of \"optionally\".\n\nPlease Fix",
+      "parentUuid": "2dfb44ca_caf63dd6",
+      "range": {
+        "startLine": 262,
+        "startChar": 29,
+        "endLine": 262,
+        "endChar": 38
+      },
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4141bc01_35c3d245",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-03T22:33:39Z",
+      "side": 1,
+      "message": "maybe \u0027watchSubprocessOutput\u0027? To imply that it\u0027s ongoing for the length of the process.",
+      "range": {
+        "startLine": 264,
+        "startChar": 18,
+        "endLine": 264,
+        "endChar": 22
+      },
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8cece293_3ed8e2ce",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-03T22:33:39Z",
+      "side": 1,
+      "message": "can we somehow assert that stopBU is only called once? Otherwise the second call will block forever",
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6d2ffa9_c007e421",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-03T22:33:39Z",
+      "side": 1,
+      "message": "imo this is clearer without the defer:\n\n  func() {\n    err :\u003d bu.Run(buCtx)\n    if errors.Unwrap(err) \u003d\u003d context.Canceled {\n      err \u003d nil\n    }\n    errC \u003c- err\n  }\n\nUnless you\u0027re worried about bu.Run panic\u0027ing, in which case you should populate err at the top with an error like \"bu.Run panic\u0027d\".",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 3
+      },
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
