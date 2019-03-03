@@ -687,8 +687,8 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, eng *recipeEngine, en
 	//
 	// We'll set up our own cancellation function to help ensure that the process
 	// is properly terminated regardless of any encountered errors.
-	procCtx, procCancelFunc := context.WithCancel(ctx)
-	defer procCancelFunc()
+	procCtx, killSubprocess := context.WithCancel(ctx)
+	defer killSubprocess()
 
 	proc, err := eng.commandRun(procCtx, filepath.Join(c.TempDir, "rr"), env)
 	if err != nil {
@@ -717,31 +717,26 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, eng *recipeEngine, en
 		return
 	}
 
-	defer func() {
-		// Wait for the subprocess to die (do not leave it hanging around)
-		// and collect its return code.
-		waitErr := proc.Wait()
-		waitRC, hasRC := exitcode.Get(waitErr)
-		switch {
-		case hasRC:
-			rc = waitRC
-		case waitErr != nil:
-			waitErr = errors.Annotate(waitErr, "failed to Wait() for process").Err()
-			logAnnotatedErr(ctx, waitErr)
-			// Promote to function output error if we don't have one yet.
-			if err == nil {
-				err = waitErr
-			}
-		}
-	}()
-
 	// While the subprocess runs, continuously read its output.
 	execMetadata := annotation.ProbeExecution(proc.Args, proc.Env, proc.Dir)
 	if build, err = c.readSubprocessOutput(ctx, annoName, stdout, stderr, execMetadata, b); err != nil {
 		err = errors.Annotate(err, "failed to read subprocess output").Err()
-		// Reading failed. Cancel the subprocess.
-		procCancelFunc()
+		killSubprocess()
+		proc.Wait() // do not let the subprocess outlive this one.
+		return
 	}
+
+	// Wait for the subprocess to finish.
+	// Most likely it already finished because annotee exits when stdout/stderr
+	// are closed.
+	waitErr := proc.Wait()
+	switch waitRC, hasRC := exitcode.Get(waitErr); {
+	case hasRC:
+		rc = waitRC
+	case waitErr != nil:
+		err = errors.Annotate(waitErr, "failed to Wait() for process").Err()
+	}
+
 	return
 }
 
