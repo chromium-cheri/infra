@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "237a38a3_1f36ca5f",
+        "filename": "go/src/infra/tools/kitchen/cook_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-03T22:37:09Z",
+      "side": 1,
+      "message": "ah, I didn\u0027t know we could use \u0027context\u0027 now (I probably missed the memo). Good to know!",
+      "range": {
+        "startLine": 8,
+        "startChar": 2,
+        "endLine": 8,
+        "endChar": 9
+      },
+      "revId": "487b144e91dbdcabc777dfb42e6751b228e87521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
