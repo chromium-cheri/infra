@@ -1115,7 +1115,8 @@ class WorkEnvTest(unittest.TestCase):
 
     self.services.issue.DeltaUpdateIssueApproval.assert_called_once_with(
         self.mr.cnxn, 111L, config, issue, av_24, delta,
-        comment_content='please review', is_description=False, attachments=None)
+        comment_content='please review', is_description=False, attachments=None,
+        kept_attachments=None)
 
   @mock.patch(
       'features.send_notifications.PrepareAndSendApprovalChangeNotification')
@@ -1140,7 +1141,7 @@ class WorkEnvTest(unittest.TestCase):
     self.services.issue.DeltaUpdateIssueApproval.assert_called_once_with(
         self.mr.cnxn, 111L, config, issue, av_24, delta,
         comment_content='better response', is_description=True,
-        attachments=None)
+        attachments=None, kept_attachments=None)
 
   @mock.patch(
       'features.send_notifications.PrepareAndSendApprovalChangeNotification')
@@ -1170,7 +1171,36 @@ class WorkEnvTest(unittest.TestCase):
     self.services.issue.DeltaUpdateIssueApproval.assert_called_once_with(
         self.mr.cnxn, 111L, config, issue, av_24, delta,
         comment_content='please review', is_description=False,
-        attachments=attachments)
+        attachments=attachments, kept_attachments=None)
+
+  @mock.patch(
+      'features.send_notifications.PrepareAndSendApprovalChangeNotification')
+  def testUpdateIssueApproval_KeptAttachments(self, _mockPrepareAndSend):
+    """We can keep attachments from previous descriptions."""
+    self.services.issue.DeltaUpdateIssueApproval = mock.Mock()
+
+    self.SignIn()
+
+    config = fake.MakeTestConfig(789, [], [])
+    self.services.config.StoreConfig('cnxn', config)
+
+    av_24 = tracker_pb2.ApprovalValue(
+        approval_id=24, approver_ids=[111L],
+        status=tracker_pb2.ApprovalStatus.NOT_SET,set_on=1234, setter_id=999L)
+    issue = fake.MakeTestIssue(789, 1, 'summary', 'Available', 111L,
+                               issue_id=78901, approval_values=[av_24])
+    self.services.issue.TestAddIssue(issue)
+
+    delta = tracker_pb2.ApprovalDelta(
+        status=tracker_pb2.ApprovalStatus.REVIEW_REQUESTED, set_on=2345,
+        approver_ids_add=[222L])
+    self.work_env.UpdateIssueApproval(
+      78901, 24, delta, 'please review', False, kept_attachments=[1, 2, 3])
+
+    self.services.issue.DeltaUpdateIssueApproval.assert_called_once_with(
+        self.mr.cnxn, 111L, config, issue, av_24, delta,
+        comment_content='please review', is_description=False,
+        attachments=None, kept_attachments=[1, 2, 3])
 
   @mock.patch(
       'features.send_notifications.PrepareAndSendIssueChangeNotification')
@@ -1325,6 +1355,7 @@ class WorkEnvTest(unittest.TestCase):
     self.assertEqual('New summary', issue.summary)
     self.assertEqual([333L], issue.cc_ids)
     self.assertEqual([issue.issue_id], self.services.issue.enqueued_issues)
+
     comments = self.services.issue.GetCommentsForIssue('cnxn', issue.issue_id)
     comment_pb = comments[-1]
     self.assertEqual([], comment_pb.attachments)
@@ -1341,6 +1372,45 @@ class WorkEnvTest(unittest.TestCase):
     comments = self.services.issue.GetCommentsForIssue('cnxn', issue.issue_id)
     comment_pb = comments[-1]
     self.assertEqual(2, len(comment_pb.attachments))
+
+  @mock.patch(
+      'features.send_notifications.PrepareAndSendIssueChangeNotification')
+  def testUpdateIssue_KeptAttachments(self, fake_pasicn):
+    """We can attach files as we make a change."""
+    self.SignIn()
+    issue = fake.MakeTestIssue(789, 1, 'summary', 'Available', 111L)
+    self.services.issue.TestAddIssue(issue)
+    delta = tracker_pb2.IssueDelta(
+        owner_id=222L, summary='New summary', cc_ids_add=[333L])
+
+    attachments = []
+    with self.work_env as we:
+      we.UpdateIssue(issue, delta, 'Getting started', attachments=attachments)
+
+    self.assertEqual(222L, issue.owner_id)
+    self.assertEqual('New summary', issue.summary)
+    self.assertEqual([333L], issue.cc_ids)
+    self.assertEqual([issue.issue_id], self.services.issue.enqueued_issues)
+
+    comments = self.services.issue.GetCommentsForIssue('cnxn', issue.issue_id)
+    comment_pb = comments[-1]
+    self.assertEqual([], comment_pb.attachments)
+    fake_pasicn.assert_called_with(
+        issue.issue_id, 'testing-app.appspot.com', 111L, send_email=True,
+        old_owner_id=111L, comment_id=comment_pb.id)
+
+    self.services.issue.attachments_by_id = {
+        1: (tracker_pb2.Attachment(filename='foo.txt'), 789, 3),
+        2: (tracker_pb2.Attachment(filename='bar.txt'), 789, 3)}
+
+    with self.work_env as we:
+      we.UpdateIssue(issue, delta, 'Getting started', kept_attachments=[1, 2])
+    comments = self.services.issue.GetCommentsForIssue('cnxn', issue.issue_id)
+    comment_pb = comments[-1]
+    self.assertEqual(2, len(comment_pb.attachments))
+    self.assertEqual(
+        ['foo.txt', 'bar.txt'],
+        [a.filename for a in comment_pb.attachments])
 
   @mock.patch(
       'features.send_notifications.PrepareAndSendIssueChangeNotification')
