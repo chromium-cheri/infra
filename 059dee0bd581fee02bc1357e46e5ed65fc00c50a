@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52c71e79_63cfdcc0",
+        "filename": "appengine/findit/templates/flake/dashboard.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-04T22:22:45Z",
+      "side": 1,
+      "message": "After thinking more, let\u0027s use our own bug 937742.\nWe might need to workaround it, and reduce one external dependency.",
+      "range": {
+        "startLine": 211,
+        "startChar": 262,
+        "endLine": 211,
+        "endChar": 268
+      },
+      "revId": "059dee0bd581fee02bc1357e46e5ed65fc00c50a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
