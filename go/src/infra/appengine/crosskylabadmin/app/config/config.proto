@@ -124,6 +124,7 @@ message Inventory {
   // e.g. data/skylab/lab.textpb
   string lab_data_path = 8;
 
+
   // dut_info_cache_validty is the amount of time cached inventory information
   // about a DUT is valid after being refreshed.
   //

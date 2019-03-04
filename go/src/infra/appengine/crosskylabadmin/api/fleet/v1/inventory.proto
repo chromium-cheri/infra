@@ -480,15 +480,10 @@ message ListServersResponse {
 }
 
 message GetDutInfoRequest {
-  // id of the DUT to get info for.
+  // dut_id of the DUT to get info for.
   //
-  // One of id or hostname is required.
-  string id = 1;
-
-  // hostname of the DUT to get info for.
-  //
-  // One of id or hostname is required.
-  string hostname = 2;
+  // dut_id is required.
+  string dut_id = 1;
 }
 
 message GetDutInfoResponse {

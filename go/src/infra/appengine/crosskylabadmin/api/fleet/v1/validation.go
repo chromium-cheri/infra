@@ -113,8 +113,8 @@ func (r *AssignDutsToDronesRequest) Validate() error {
 
 // Validate returns an error if r is invalid.
 func (r *GetDutInfoRequest) Validate() error {
-	if r.Id == "" && r.Hostname == "" {
-		return errors.New("one of id or hostname is required")
+	if r.DutId == "" {
+		return errors.New("dut_id is required")
 	}
 	return nil
 }
