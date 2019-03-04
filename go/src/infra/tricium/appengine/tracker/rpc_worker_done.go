@@ -98,7 +98,7 @@ func getPlatforms(platforms int64) ([]tricium.Platform_Name, error) {
 }
 
 // Create and populate an AnalysisRun given the datastore entities.
-func createAnalysisResults(wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment) (*apibq.AnalysisRun, error) {
+func createAnalysisResults(wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment, selections []*track.CommentSelection) (*apibq.AnalysisRun, error) {
 	revisionNumber, err := strconv.Atoi(gerrit.PatchSetNumber(areq.GitRef))
 	if err != nil {
 		return nil, err
@@ -137,6 +137,7 @@ func createAnalysisResults(wres *track.WorkerRunResult, areq *track.AnalyzeReque
 			CreatedTime: ctime,
 			Analyzer:    comment.Analyzer,
 			Platforms:   p,
+			Selected:    selections[i].Included,
 		}
 		gcomments[i] = &cinfo
 	}
@@ -170,8 +171,8 @@ func flushResultsToBQ(c context.Context) error {
 }
 
 // Stream analyzer results to BigQuery for metrics and ad hoc analysis.
-func streamToBigQuery(c context.Context, wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment) error {
-	run, err := createAnalysisResults(wres, areq, ares, comments)
+func streamToBigQuery(c context.Context, wres *track.WorkerRunResult, areq *track.AnalyzeRequest, ares *track.AnalyzeRequestResult, comments []*track.Comment, selections []*track.CommentSelection) error {
+	run, err := createAnalysisResults(wres, areq, ares, comments, selections)
 	if err != nil {
 		return err
 	}
@@ -357,6 +358,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	}.Infof(c, "Updating state.")
 
 	request := &track.AnalyzeRequest{ID: req.RunId}
+	var selections []*track.CommentSelection
 
 	// Now that all prerequisite data was loaded, run the mutations in a transaction.
 	if err := ds.RunInTransaction(c, func(c context.Context) (err error) {
@@ -372,7 +374,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 				}
 				entities := make([]interface{}, 0, len(comments)*2)
 				// Ignore error which will (falsely) record all comments as included.
-				selections, _ := createCommentSelections(c, request, comments)
+				selections, _ = createCommentSelections(c, request, comments)
 				for i, comment := range comments {
 					commentKey := ds.KeyForObj(c, comment)
 					entities = append(entities, []interface{}{
@@ -493,7 +495,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	if err := ds.Get(c, result); err != nil {
 		return errors.Annotate(err, "failed to get AnalyzeRequestResult entity").Err()
 	}
-	if err := streamToBigQuery(c, workerRes, request, result, comments); err != nil {
+	if err := streamToBigQuery(c, workerRes, request, result, comments, selections); err != nil {
 		return err
 	}
 

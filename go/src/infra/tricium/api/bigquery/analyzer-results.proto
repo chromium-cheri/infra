@@ -29,6 +29,9 @@ message AnalysisRun {
 
     // Platforms this comment applies to.
     repeated tricium.Platform.Name platforms = 4;
+
+    // Has this comment been selected to be displayed on the review?
+    bool selected = 5;
   }
 
   // The revision information for the Gerrit change being analyzed by this
