@@ -9,10 +9,10 @@ from components import auth
 from components import auth_testing
 from testing_utils import testing
 
-from swarming import swarmbucket_api
+from legacy import api_common
+from legacy import swarmbucket_api
 from test import test_util
 from test.test_util import future
-import api_common
 import config
 import model
 import sequence
