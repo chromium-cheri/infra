@@ -22,6 +22,30 @@
       "revId": "4676eb282417a9128177f4797245a9e7cfed3167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ffd6c99_a51fd0c3",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-04T17:19:52Z",
+      "side": 1,
+      "message": "log.Infof automatically appends \\n? note that Join didn\u0027t do this either",
+      "parentUuid": "086643f2_3e74474f",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "4676eb282417a9128177f4797245a9e7cfed3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
