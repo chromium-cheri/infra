@@ -1,0 +1,261 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2eee92a_4bd9d5ef",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "nit: local imports at the very end of imports\n\nYou can pass a flag to goimports so it recognizes such imports",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0350b069_42d1fd85",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "nit: you can add backquotes to change the metavar name\n\nhttps://godoc.org/flag#PrintDefaults",
+      "range": {
+        "startLine": 30,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02b13b2b_a8904880",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "You should use a.GetErr()",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149c483f_cf5431b0",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "nit: add a prefix to identify where this message came from, if this command is used as part of a script or pipeline",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2fa2ddee_c0198ae3",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "The variable names here could be better.\n\n1. Prefer not including static type information in the names (e.g. don\u0027t call a map a map)\n2. Prefer including information that isn\u0027t obvious from the static type information in the variable name, e.g. dutToUpdate (if I have to guess what s and t mean, then it can probably be longer.  At least src and dst is less ambiguous).\n\nI don\u0027t think we should overdo the \"short variable names\" or it will become dogma instead of best practice.  Of course when single letters are enough or standard then it is preferred (e.g. k, v, ok, d for DUT)",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 8
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dad3e992_c7815911",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "I think this could use a doc comment since it\u0027s not trivially obvious what its exact behavior is, esp. with regard to overwriting existing keys or skipping them.  Also the fact that this mutates attrs.",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e529e2f_55f4ffa5",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/list_duplicates.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecb0bfab_0e6d1178",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ab458bf_4f116f61",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "This doesn\u0027t delete the DUT from Autotest (probably should mention that).",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca969f6_2af50bcf",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "nit: we use -dev for dev switches elsewhere.",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08fde46a_1f7dffe0",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "You have a couple of these \"map sets\".  I wonder if it\u0027s better to call them sets, e.g. hostnameSet() or stringSet(), because toHostnameMap() implies that you\u0027re mapping something to hostnames or mapping hostnames to something.  I find myself needing to check the function, when I should be able to tell what the function does just from the name.",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a05cc33c_62a16597",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "This function is non-obvious from the name.  Maybe, getDUTsInMap?  It\u0027d make more sense to change the return value to []*DUT, but I don\u0027t think that matters.\n\nThe function name shouldn\u0027t describe one particular application, e.g. you could call this function with a map of hostnames that are missing, in which case the function name doesn\u0027t make sense.\n\n duts :\u003d existingDUTs(lab, missingDUTs)",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70820700_181529f0",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T21:09:54Z",
+      "side": 1,
+      "message": "Emphasize that the tool is temporary.",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
