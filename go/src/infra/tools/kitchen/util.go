@@ -88,7 +88,14 @@ func printCommand(ctx context.Context, cmd *exec.Cmd) {
 		}
 	}
 
-	log.Infof(ctx, "env:\n%s", strings.Join(cmd.Env, "\n"))
+	// Log env.
+	msg := strings.Builder{}
+	msg.WriteString("env:")
+	for _, e := range cmd.Env {
+		msg.WriteString("\n\t")
+		msg.WriteString(e)
+	}
+	log.Infof(ctx, msg.String())
 }
 
 // nonCancelContext is a context.Context which deliberately ignores cancellation
