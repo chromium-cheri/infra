@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ee5aae2f_377b4674",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T22:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34319239_c534d6f9",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25659608_8833b2f3",
         "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-04T21:34:58Z",
       "side": 1,
       "message": "I wonder if we could think of a clearer name for this function ... FilterRequestChangedLines? FilterOutRenamedFiles? (Maybe those are both too long and not really clearer?)",
+      "range": {
+        "startLine": 406,
+        "startChar": 5,
+        "endLine": 406,
+        "endChar": 23
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "da4d258f_8fd21106",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T22:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25659608_8833b2f3",
       "range": {
         "startLine": 406,
         "startChar": 5,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "89794417_782c016c",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T22:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "65054733_74517890",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 43
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a12d11f4_dc427f1a",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-03-04T21:34:58Z",
       "side": 1,
       "message": "Default could also be false (as discussed) to avoid potentially sending extra comments if gerrit.FetchChangedLines intermittently fails.",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b264bbd9_c18828c2",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T22:43:10Z",
+      "side": 1,
+      "message": "I think we still want it to be true for non Gerrit reviews right?",
+      "parentUuid": "a12d11f4_dc427f1a",
       "range": {
         "startLine": 192,
         "startChar": 22,
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "eb76b1a2_bb77a3e2",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T22:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "db630586_fae086bb",
+      "range": {
+        "startLine": 203,
+        "startChar": 31,
+        "endLine": 203,
+        "endChar": 36
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c63da63_d93015a0",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 1
@@ -128,6 +248,24 @@
       "writtenOn": "2019-03-04T21:41:57Z",
       "side": 1,
       "message": "Note, It\u0027s nice to extract this function out -- I wonder, do you think it could also be the place where we filter out comments if there are too many? e.g. if the number of included comments here is above maxComments, then we loop through *again* and set them all to false? If we did that here, then the included field would accurately reflect this other case where we don\u0027t send comments to Gerrit.",
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09aaf386_5e97fd81",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T22:43:10Z",
+      "side": 1,
+      "message": "I agree. I\u0027d like to land that in a separate CL if that\u0027s OK with you.",
+      "parentUuid": "3c63da63_d93015a0",
       "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -155,6 +293,54 @@
       "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f99d378_09d578d9",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T22:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5423c2df_3c11118f",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 1
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd6a8db0_2204f188",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T22:43:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb82872_0dd07480",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 1
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
