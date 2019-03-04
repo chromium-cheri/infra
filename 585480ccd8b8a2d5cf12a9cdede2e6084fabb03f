@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e678ab47_adbf1497",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/add_account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-04T22:27:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "29a85264_8bdc711f",
+      "range": {
+        "startLine": 65,
+        "startChar": 20,
+        "endLine": 65,
+        "endChar": 28
+      },
+      "revId": "585480ccd8b8a2d5cf12a9cdede2e6084fabb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3ed4e1d_a1fefd55",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2019-03-04T22:23:07Z",
       "side": 1,
       "message": "This is a very unusual check.  The standard behavior is that flags should only be supplied once, and if flags are supplied multiple times, usually the last value takes precedence.\n\nI guess what I want to say is, please don\u0027t make everything a slice and check that they haven\u0027t been supplied more than once.  It\u0027s unconventional and adds more code.",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "585480ccd8b8a2d5cf12a9cdede2e6084fabb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c410580_cd30e65d",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-04T22:27:13Z",
+      "side": 1,
+      "message": "The rationale for using a slice here (and also in the previous CL) is to distinguish between a value and \"unspecified\".\n\nThe native golang flags library doesn\u0027t seem to have any way to do this (other than by using some default value that indicates unspecified; but then the default value is printed as part of the helptext, leaking the implementaiton to the commandline user.\n\nThe fact that this is a slice behind the scenes is transparent to the user.",
+      "parentUuid": "19678c32_dac6b266",
       "range": {
         "startLine": 61,
         "startChar": 10,
