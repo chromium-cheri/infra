@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "db47c793_a2b10da2",
+        "filename": "appengine/monorail/static_src/elements/mr-header/mr-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-04T21:55:23Z",
+      "side": 1,
+      "message": "(See below comment)",
+      "parentUuid": "6b7768f8_3710e52d",
+      "revId": "e7ff6af72b3336b0b7fbfa12d143bffaab14c5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1191af3d_d9694386",
         "filename": "appengine/monorail/static_src/elements/mr-header/mr-header.js",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "eff1c92b_974fdeba",
+        "filename": "appengine/monorail/static_src/elements/mr-header/mr-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-04T21:55:23Z",
+      "side": 1,
+      "message": "I looked into this and it seems like there\u0027s more information the frontend needs in order to compute this URL on its own. So I\u0027m using the EZT variable for now and leaving this as a TODO",
+      "parentUuid": "1191af3d_d9694386",
+      "revId": "e7ff6af72b3336b0b7fbfa12d143bffaab14c5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cb09980_fc977114",
         "filename": "appengine/monorail/static_src/elements/mr-header/mr-search-bar.js",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "e7ff6af72b3336b0b7fbfa12d143bffaab14c5f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e280f1b9_c9b49414",
+        "filename": "appengine/monorail/static_src/elements/mr-header/mr-search-bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-04T21:55:23Z",
+      "side": 1,
+      "message": "Thanks! I missed that. Added a default and the feature to read can from the querystring.",
+      "parentUuid": "9cb09980_fc977114",
+      "revId": "e7ff6af72b3336b0b7fbfa12d143bffaab14c5f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
