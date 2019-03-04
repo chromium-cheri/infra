@@ -1,0 +1,143 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34319239_c534d6f9",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:34:58Z",
+      "side": 1,
+      "message": "As far as I remember, this includes line numbers (after applying the patch)\nthat were modified or added, but not deleted. Moving lines is considered a\nseparate deletion and addition.\n\nI think the main point of this comment is that all lines in a moved file\nare considered \"changed\", so lines from moved files have to be separately\nfiltered out by FilterChangedLines - filtering out lines from those\nfiles also requires the file metadata from the request.\n\n\n... So this comment could be rephrased as \"which includes added and modified\nlines, and all lines in a moved or copied file\".",
+      "range": {
+        "startLine": 201,
+        "startChar": 0,
+        "endLine": 202,
+        "endChar": 61
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25659608_8833b2f3",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:34:58Z",
+      "side": 1,
+      "message": "I wonder if we could think of a clearer name for this function ... FilterRequestChangedLines? FilterOutRenamedFiles? (Maybe those are both too long and not really clearer?)",
+      "range": {
+        "startLine": 406,
+        "startChar": 5,
+        "endLine": 406,
+        "endChar": 23
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65054733_74517890",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:34:58Z",
+      "side": 1,
+      "message": "Optional: Could wrap to 80 columns.",
+      "range": {
+        "startLine": 182,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 43
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a12d11f4_dc427f1a",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:34:58Z",
+      "side": 1,
+      "message": "Default could also be false (as discussed) to avoid potentially sending extra comments if gerrit.FetchChangedLines intermittently fails.",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db630586_fae086bb",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:34:58Z",
+      "side": 1,
+      "message": "slice",
+      "range": {
+        "startLine": 203,
+        "startChar": 31,
+        "endLine": 203,
+        "endChar": 36
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb82872_0dd07480",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:34:58Z",
+      "side": 1,
+      "message": "We could potentially log a warning in this case.",
+      "parentUuid": "5423c2df_3c11118f",
+      "range": {
+        "startLine": 375,
+        "startChar": 0,
+        "endLine": 375,
+        "endChar": 1
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
