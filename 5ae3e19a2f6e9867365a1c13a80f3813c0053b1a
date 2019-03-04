@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b5bffe90_3a7edc08",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-04T01:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b42157_41d8e158",
+      "range": {
+        "startLine": 237,
+        "startChar": 2,
+        "endLine": 237,
+        "endChar": 8
+      },
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e61c8178_3d526377",
         "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
         "patchSetId": 4
@@ -46,6 +70,30 @@
       "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08a9ce6e_aae4f6ca",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-04T01:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e61c8178_3d526377",
+      "range": {
+        "startLine": 262,
+        "startChar": 29,
+        "endLine": 262,
+        "endChar": 38
+      },
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -72,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "a911bed5_276155d8",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-04T01:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4141bc01_35c3d245",
+      "range": {
+        "startLine": 264,
+        "startChar": 18,
+        "endLine": 264,
+        "endChar": 22
+      },
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8cece293_3ed8e2ce",
         "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
         "patchSetId": 4
@@ -86,6 +158,24 @@
       "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24a9af21_2c09e4a5",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-04T01:02:22Z",
+      "side": 1,
+      "message": "make it panic\n\nnote that there is only one callsite",
+      "parentUuid": "8cece293_3ed8e2ce",
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -109,6 +199,30 @@
       "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1aba553_fb1fdc27",
+        "filename": "go/src/infra/tools/kitchen/cook_logdog.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-04T01:02:22Z",
+      "side": 1,
+      "message": "you are right!",
+      "parentUuid": "c6d2ffa9_c007e421",
+      "range": {
+        "startLine": 293,
+        "startChar": 2,
+        "endLine": 293,
+        "endChar": 3
+      },
+      "revId": "5ae3e19a2f6e9867365a1c13a80f3813c0053b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
