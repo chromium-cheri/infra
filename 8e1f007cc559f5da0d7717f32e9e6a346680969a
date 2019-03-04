@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "413a2668_b76afef4",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T22:02:43Z",
+      "side": 1,
+      "message": "nit; lower case\n\nCheck qscheduler help to see how this gets printed and prefer keeping it as consistent as possible.",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "8e1f007cc559f5da0d7717f32e9e6a346680969a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a35662_970dab1a",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T22:02:43Z",
+      "side": 1,
+      "message": "More info here preferred.  The help string here should be the canonical documentation for this command.",
+      "range": {
+        "startLine": 26,
+        "startChar": 35,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "8e1f007cc559f5da0d7717f32e9e6a346680969a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54edb5bd_fbd08108",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T22:02:43Z",
+      "side": 1,
+      "message": "Why is this a slice?",
+      "range": {
+        "startLine": 31,
+        "startChar": 19,
+        "endLine": 31,
+        "endChar": 28
+      },
+      "revId": "8e1f007cc559f5da0d7717f32e9e6a346680969a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1fe22aa_4c060107",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T22:02:43Z",
+      "side": 1,
+      "message": "use a.GetErr()",
+      "range": {
+        "startLine": 63,
+        "startChar": 15,
+        "endLine": 63,
+        "endChar": 24
+      },
+      "revId": "8e1f007cc559f5da0d7717f32e9e6a346680969a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daaed769_161979b1",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-04T22:02:43Z",
+      "side": 1,
+      "message": "Prefer prefixing all stderr output so it is distinguishable if used in a script or pipeline from  errors for other commands.\n\nhttps://www.jstorimer.com/blogs/workingwithcode/7766119-when-to-use-stderr-instead-of-stdout",
+      "revId": "8e1f007cc559f5da0d7717f32e9e6a346680969a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
