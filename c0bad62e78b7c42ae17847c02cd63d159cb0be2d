@@ -22,6 +22,30 @@
       "revId": "c0bad62e78b7c42ae17847c02cd63d159cb0be2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702cf895_2cd1e32d",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-04T01:11:15Z",
+      "side": 1,
+      "message": "added logging (doesn\u0027t hurt), but don\u0027t understand why this could take a long time: we kill the subprocess the line above",
+      "parentUuid": "2cefda0b_d2644545",
+      "range": {
+        "startLine": 725,
+        "startChar": 2,
+        "endLine": 725,
+        "endChar": 6
+      },
+      "revId": "c0bad62e78b7c42ae17847c02cd63d159cb0be2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
