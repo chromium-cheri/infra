@@ -70,6 +70,30 @@
       "revId": "4676eb282417a9128177f4797245a9e7cfed3167",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79b82e46_d811312d",
+        "filename": "go/src/infra/tools/kitchen/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-04T18:27:54Z",
+      "side": 1,
+      "message": "i see now. Done",
+      "parentUuid": "457599dc_fe2bf444",
+      "range": {
+        "startLine": 94,
+        "startChar": 24,
+        "endLine": 94,
+        "endChar": 26
+      },
+      "revId": "4676eb282417a9128177f4797245a9e7cfed3167",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
