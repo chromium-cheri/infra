@@ -675,6 +675,30 @@
     },
     {
       "key": {
+        "uuid": "adb365ab_34a80a47",
+        "filename": "appengine/findit/docs/flake_portal.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-04T03:53:19Z",
+      "side": 1,
+      "message": "When a link to the flakes attached to a bug, the filter didn\u0027t set anything. There is a small inconsistency here. We can fix it later.\n\nOne quick thought is to add a tag \"flake_bug: ....\" to Flake. That can make it consistent on UI and also enable users to search by crbug id.",
+      "parentUuid": "107d10a9_9b22007b",
+      "range": {
+        "startLine": 73,
+        "startChar": 38,
+        "endLine": 73,
+        "endChar": 57
+      },
+      "revId": "3aa043f61e5d9f4c172e9a704e8872b511fc3339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8d297fa_d56ce8b4",
         "filename": "appengine/findit/docs/flake_portal.md",
         "patchSetId": 7
