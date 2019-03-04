@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41fb1a5b_eb4d248a",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:07:53Z",
+      "side": 1,
+      "message": "Bikeshedding: These could still potentially be put in a separate file; the rest of this file is mainly concerned with requests to Gerrit REST API, and these are \"utility functions\". But leaving these here is also alright.",
+      "revId": "09d057a7b6501bbf1bb2200fbb7edba519efaf38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31034957_3ca8f6a0",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:07:53Z",
+      "side": 1,
+      "message": "I\u0027m trying to think of what alternative names there could be -- Could also be URL, BuildURL, ConstructURL, URLForRevision... but none are strictly better than CreateURL, so I think this is good.",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "09d057a7b6501bbf1bb2200fbb7edba519efaf38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d62f968_32311e93",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:07:53Z",
+      "side": 1,
+      "message": "Nit: Missing space between functions",
+      "revId": "09d057a7b6501bbf1bb2200fbb7edba519efaf38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e383ea3_c795e632",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:07:53Z",
+      "side": 1,
+      "message": "-\u003e \"URL\", or maybe \"CreateURL\"",
+      "range": {
+        "startLine": 59,
+        "startChar": 9,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "09d057a7b6501bbf1bb2200fbb7edba519efaf38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
