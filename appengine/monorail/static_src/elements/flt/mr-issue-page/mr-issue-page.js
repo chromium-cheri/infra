@@ -16,12 +16,12 @@ import '../shared/mr-flt-styles.js';
 import '../mr-edit-description/mr-edit-description.js';
 
 /**
- * `<mr-approval-page>`
+ * `<mr-issue-page>`
  *
- * The main entry point for a given launch issue.
+ * The main entry point for a Monorail issue detail page.
  *
  */
-export class MrApprovalPage extends ReduxMixin(PolymerElement) {
+export class MrIssuePage extends ReduxMixin(PolymerElement) {
   static get template() {
     return html`
       <style include="mr-flt-styles">
@@ -166,7 +166,7 @@ export class MrApprovalPage extends ReduxMixin(PolymerElement) {
   }
 
   static get is() {
-    return 'mr-approval-page';
+    return 'mr-issue-page';
   }
 
   static get properties() {
@@ -330,4 +330,4 @@ export class MrApprovalPage extends ReduxMixin(PolymerElement) {
 
 }
 
-customElements.define(MrApprovalPage.is, MrApprovalPage);
+customElements.define(MrIssuePage.is, MrIssuePage);
