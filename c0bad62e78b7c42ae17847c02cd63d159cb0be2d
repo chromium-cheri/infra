@@ -46,6 +46,30 @@
       "revId": "c0bad62e78b7c42ae17847c02cd63d159cb0be2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bbf1fc77_2869ba54",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-04T06:05:49Z",
+      "side": 1,
+      "message": "Ah, sorry, I misread the diff",
+      "parentUuid": "702cf895_2cd1e32d",
+      "range": {
+        "startLine": 725,
+        "startChar": 2,
+        "endLine": 725,
+        "endChar": 6
+      },
+      "revId": "c0bad62e78b7c42ae17847c02cd63d159cb0be2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
