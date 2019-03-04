@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "69a253da_88a14958",
+        "filename": "go/src/infra/tricium/api/bigquery/analyzer-results.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-04T21:45:28Z",
+      "side": 1,
+      "message": "To potentially clarify this, you could add something like \"For example, comments outside of the changed lines are not included in the results posted to the Gerrit change.\"",
+      "revId": "376293067970dd0dce739f2f40491eeb785cafb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
