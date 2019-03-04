@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "87ea5a27_c3933b79",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T21:25:47Z",
+      "side": 1,
+      "message": "Agreed. done.",
+      "parentUuid": "41fb1a5b_eb4d248a",
+      "revId": "09d057a7b6501bbf1bb2200fbb7edba519efaf38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31034957_3ca8f6a0",
         "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-03-04T21:07:53Z",
       "side": 1,
       "message": "I\u0027m trying to think of what alternative names there could be -- Could also be URL, BuildURL, ConstructURL, URLForRevision... but none are strictly better than CreateURL, so I think this is good.",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "09d057a7b6501bbf1bb2200fbb7edba519efaf38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11704a54_efe14902",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-04T21:25:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31034957_3ca8f6a0",
       "range": {
         "startLine": 133,
         "startChar": 5,
