@@ -37,19 +37,14 @@ func (is *ServerImpl) GetDutInfo(ctx context.Context, req *fleet.GetDutInfoReque
 		return nil, status.Errorf(codes.InvalidArgument, err.Error())
 	}
 
-	var spec []byte
-	if req.Id != "" {
-		spec, err = dsinventory.GetSerializedDUTByID(ctx, req.Id)
-	} else {
-		spec, err = dsinventory.GetSerializedDUTByHostname(ctx, req.Hostname)
-	}
-
+	spec, err := dsinventory.GetSerializedDUT(ctx, req.DutId)
 	if err != nil {
 		if datastore.IsErrNoSuchEntity(err) {
 			return nil, status.Errorf(codes.NotFound, err.Error())
 		}
 		return nil, err
 	}
+
 	return &fleet.GetDutInfoResponse{Spec: spec}, nil
 }
 
