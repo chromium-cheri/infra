@@ -1,0 +1,64 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "027497a7_5ecdcf73",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-05T00:17:08Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 6 spaces but found 8.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "104d82b3_6eb50ffa",
+      "range": {
+        "startLine": 264,
+        "startChar": 0,
+        "endLine": 264,
+        "endChar": 8
+      },
+      "revId": "428feef7f7593fbd953d4e317ef55d1c072eea7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0eb32c7_86f34fef",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-05T00:17:08Z",
+      "side": 1,
+      "message": "\u003e Block must not be padded by blank lines.\n\u003e To disable, add: // eslint-disable-line padded-blocks\n\nPlease Fix",
+      "parentUuid": "fee70f07_94b61fc9",
+      "revId": "428feef7f7593fbd953d4e317ef55d1c072eea7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ddacd30_4026dae2",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-05T00:17:08Z",
+      "side": 1,
+      "message": "\u003e Block must not be padded by blank lines.\n\u003e To disable, add: // eslint-disable-line padded-blocks\n\nPlease Fix",
+      "parentUuid": "5ea130cd_5bd8ca54",
+      "revId": "428feef7f7593fbd953d4e317ef55d1c072eea7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
