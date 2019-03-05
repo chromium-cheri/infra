@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c676781d_3a6bc726",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2eee92a_4bd9d5ef",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0350b069_42d1fd85",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "067f2a02_3d751ffc",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Nice, Done.",
+      "parentUuid": "0350b069_42d1fd85",
+      "range": {
+        "startLine": 30,
+        "startChar": 50,
+        "endLine": 30,
+        "endChar": 59
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +124,48 @@
     },
     {
       "key": {
+        "uuid": "62f51b58_f050fcc4",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02b13b2b_a8904880",
+      "range": {
+        "startLine": 42,
+        "startChar": 14,
+        "endLine": 42,
+        "endChar": 22
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1471671_a04d419f",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "149c483f_cf5431b0",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fa2ddee_c0198ae3",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
         "patchSetId": 3
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "0a31f6a4_c9269bc0",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done, sort of.",
+      "parentUuid": "2fa2ddee_c0198ae3",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 8
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dad3e992_c7815911",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
         "patchSetId": 3
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "cb7425f4_7db88f92",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/import_servo_attributes.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done.\n\nStopped modifying attrs as a side-effect. That\u0027s dirty.",
+      "parentUuid": "dad3e992_c7815911",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e529e2f_55f4ffa5",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/list_duplicates.go",
         "patchSetId": 3
@@ -136,6 +262,24 @@
       "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b323de20_5aa0509e",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/list_duplicates.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e529e2f_55f4ffa5",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +306,30 @@
     },
     {
       "key": {
+        "uuid": "2d21310c_5eca4c13",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ecb0bfab_0e6d1178",
+      "range": {
+        "startLine": 20,
+        "startChar": 30,
+        "endLine": 20,
+        "endChar": 37
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ab458bf_4f116f61",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
         "patchSetId": 3
@@ -179,6 +347,24 @@
     },
     {
       "key": {
+        "uuid": "eb1e0648_a7fbabf3",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ab458bf_4f116f61",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ca969f6_2af50bcf",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
         "patchSetId": 3
@@ -193,6 +379,24 @@
       "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3457bbb8_a52b31fe",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Keping it -fromdev here because there are two dev environments here.\n-fromdev refers to the Autotest dev environemnt where we get the DUT from.\nCompare with -todev which says that DUT should be added to Skylab dev environment.",
+      "parentUuid": "8ca969f6_2af50bcf",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -219,6 +423,30 @@
     },
     {
       "key": {
+        "uuid": "baf95598_b1e809a5",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08fde46a_1f7dffe0",
+      "range": {
+        "startLine": 86,
+        "startChar": 5,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a05cc33c_62a16597",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
         "patchSetId": 3
@@ -242,6 +470,30 @@
     },
     {
       "key": {
+        "uuid": "899c0cba_0d48f161",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/migrate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a05cc33c_62a16597",
+      "range": {
+        "startLine": 94,
+        "startChar": 5,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70820700_181529f0",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/main.go",
         "patchSetId": 3
@@ -256,6 +508,24 @@
       "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65709b79_99780bff",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T18:00:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70820700_181529f0",
+      "revId": "6f4658b681aae301537e5e0120b9b8f280614f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
