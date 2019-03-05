@@ -21,6 +21,30 @@ import '../shared/mr-flt-styles.js';
 export class MrEditDescription extends ReduxMixin(PolymerElement) {
   static get template() {
     return html`
+      <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
+            rel="stylesheet">
+      <dom-module id="upload-theme" theme-for="vaadin-upload-file">
+        <!-- Custom styling to hide some unused controls and add some
+             extra affordances. -->
+        <template>
+          <style>
+            [part="start-button"], [part="status"], [part="progress"] {
+              display:none;
+            }
+            [part="row"]:hover {
+              background: #eee;
+            }
+            [part="clear-button"] {
+              cursor: pointer;
+              font-size: 100%;
+            }
+            [part="clear-button"]:before {
+              font-family: sans-serif;
+              content: 'X';
+            }
+          </style>
+        </template>
+      </dom-module>
       <style include="mr-flt-styles">
         chops-dialog {
           font-size: 85%;
@@ -28,6 +52,9 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
             width: 800px;
             max-width: 100%;
           };
+        }
+        .attachments {
+          margin: 0.5em 0;
         }
         .content {
           padding: 0.5em 0;
@@ -56,6 +83,27 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
           class="content"
           value="{{_displayedContent::input}}"
         ></textarea>
+        <h3 class="medium-heading">
+          Add attachments
+        </h3>
+        <div class="attachments">
+          <template is="dom-repeat" items="[[_attachments]]" as="attachment">
+            <label title$="[[option.docstring]]">
+              <chops-checkbox
+                type="checkbox"
+                checked="true"
+                on-checked-change="_keptAttachmentsChanged"
+                data-attachment-id\$="[[attachment.attachmentId]]"
+              />
+              <a href="[[attachment.viewUrl]]" target="_blank">
+                [[attachment.filename]]
+              </a>
+            </label>
+            <br>
+          </template>
+          <vaadin-upload files="{{_newAttachments}}" no-auto>
+          </vaadin-upload>
+        </div>
         <div class="edit-controls">
           <chops-checkbox
             id="sendEmail"
@@ -89,6 +137,7 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
       _boldLines: Array,
       _displayedContent: String,
       _displayedTitle: String,
+      _keptAttachments: Object,
     };
   }
 
@@ -106,9 +155,14 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
     };
   }
 
-  open(e) {
-    this.$.dialog.open();
-    this._fieldName = e.detail.fieldName;
+  _keptAttachmentsChanged(e) {
+    e.target.checked = e.detail.checked;
+    const attachmentId = Number.parseInt(e.target.dataset.attachmentId);
+    if (e.target.checked) {
+      this._keptAttachments.add(attachmentId);
+    } else {
+      this._keptAttachments.delete(attachmentId);
+    }
   }
 
   _computeDisplayed(comments, fieldName) {
@@ -119,6 +173,11 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
     for (const comment of comments.slice().reverse()) {
       if (this._isDescription(comment, fieldName)) {
         content = comment.content;
+        if (comment.attachments) {
+          this._keptAttachments = new Set(comment.attachments.map(
+            (attachment) => Number.parseInt(attachment.attachmentId)));
+          this.set('_attachments', comment.attachments);
+        }
         break;
       }
     }
@@ -173,6 +232,38 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
     this._sendEmail = e.detail.checked;
   }
 
+  _loadAttachments() {
+    if (!this._newAttachments || !this._newAttachments.length) return [];
+    return this._newAttachments.map(this._loadLocalFile.bind(this));
+  }
+
+  _loadLocalFile(f) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onloadend = () => {
+        resolve({filename: f.name, content: btoa(r.result)});
+      };
+      r.onerror = () => {
+        reject(r.error);
+      };
+
+      r.readAsBinaryString(f);
+    });
+  }
+
+  open(e) {
+    this.$.dialog.open();
+    this._fieldName = e.detail.fieldName;
+    this.reset();
+  }
+
+  reset() {
+    this._newAttachments = [];
+    this.shadowRoot.querySelectorAll('chops-checkbox').forEach((checkbox) => {
+      checkbox.checked = true;
+    });
+  }
+
   cancel() {
     this.$.dialog.close();
   }
@@ -180,6 +271,7 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
   save() {
     const commentContent = this._markupNewContent();
     const sendEmail = this._sendEmail;
+    const keptAttachments = Array.from(this._keptAttachments);
     const message = {
       issueRef: {
         projectName: this.projectName,
@@ -187,18 +279,29 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
       },
       isDescription: true,
       commentContent,
+      keptAttachments,
       sendEmail,
     };
-    if (!this._fieldName) {
-      actionCreator.updateIssue(this.dispatchAction.bind(this), message);
-    } else {
-      message.fieldRef = {
-        type: fieldTypes.APPROVAL_TYPE,
-        fieldName: this._fieldName,
-      };
-      actionCreator.updateApproval(this.dispatchAction.bind(this), message);
-    }
-    this.$.dialog.close();
+
+    const loads = this._loadAttachments();
+    Promise.all(loads).then((uploads) => {
+      if (uploads && uploads.length) {
+        message.uploads = uploads;
+      }
+
+      if (!this._fieldName) {
+        actionCreator.updateIssue(this.dispatchAction.bind(this), message);
+      } else {
+        message.fieldRef = {
+          type: fieldTypes.APPROVAL_TYPE,
+          fieldName: this._fieldName,
+        };
+        actionCreator.updateApproval(this.dispatchAction.bind(this), message);
+      }
+      this.$.dialog.close();
+    }).catch((reason) => {
+      console.error('loading file for attachment: ', reason);
+    });
   }
 }
 
