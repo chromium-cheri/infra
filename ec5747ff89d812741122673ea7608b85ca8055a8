@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5d0bf74_20ccf74a",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-05T01:30:20Z",
+      "side": 1,
+      "message": "Note: I believe this CSS might have actually been broken since the Polymer 3 upgrade because of a change to how templates are included in elements. \n\nI *think* this might be fixable by moving this \u003cdom-module\u003e outside of the Polymer element tree (ie: into the EZT template for this page). That change would also naturally allow reusing this style module without pasting it in two places if it works.",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "ec5747ff89d812741122673ea7608b85ca8055a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0626ce72_de7bc0b5",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-05T01:30:20Z",
+      "side": 1,
+      "message": "I believe this logic is duplicated with the attachment uploading logic for comments. Would it be possible to factor this out into a separate shared function? You could create a new file in the shared folder if needed.",
+      "range": {
+        "startLine": 235,
+        "startChar": 1,
+        "endLine": 252,
+        "endChar": 3
+      },
+      "revId": "ec5747ff89d812741122673ea7608b85ca8055a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0e1c0c5_723bf913",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-05T01:30:20Z",
+      "side": 1,
+      "message": "This assumes that all checkboxes\u0027 default value is true, which seems like it could be fragile if we added new checkboxes or new default values. Perhaps change this to either explicitly check send_email separately from the kept attachments or add a comment explaining this assumption.",
+      "range": {
+        "startLine": 262,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 7
+      },
+      "revId": "ec5747ff89d812741122673ea7608b85ca8055a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
