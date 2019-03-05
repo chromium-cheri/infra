@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a09a8b3_7c7a1cd2",
+        "filename": "go/src/infra/libs/skylab/inventory/infrastructure.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-05T20:21:29Z",
+      "side": 1,
+      "message": "put this check in sortInfrastructure?  So all callers can benefit from it.",
+      "revId": "d7c5b8c4e5d21b74ffcba42f7b435e55c3df84bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
