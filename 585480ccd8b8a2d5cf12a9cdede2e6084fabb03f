@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "ca1d4912_2bdeaf23",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-05T20:43:54Z",
+      "side": 1,
+      "message": "If a value is unspecified, then the mod-account call will not modify the existing value. That\u0027s why the ModAccountRequest proto doesn\u0027t pass in a config object, it passes is a bunch of value-wrappers (see e.g. line 105).\n\nThe zero value for this field is meaningful, so cannot function as a unspecified marker.\n\nThe same applies in the other CL in this stack for a boolean-valued DisablePreemption field.",
+      "parentUuid": "0f27f22d_9b118528",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "585480ccd8b8a2d5cf12a9cdede2e6084fabb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2560d43_4e3ca0d7",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
         "patchSetId": 1
