@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9f5abe9b_406d4fcd",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/dut-info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T16:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a243a2e2_9049cfed",
+      "revId": "5bc5a3b71c5ef797118273dd07e547b2504616ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe251d0_24d02d11",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/dut-info.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-04T23:47:52Z",
       "side": 1,
       "message": "maybe -proto-only ?\n\nBecause it looks like current behavior is that proto is always printed, despite this flag.",
+      "revId": "5bc5a3b71c5ef797118273dd07e547b2504616ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "534339c7_bda31998",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/dut-info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T16:31:45Z",
+      "side": 1,
+      "message": "Without -protobuf, as the LongDesc claims, some output format is printed. As a lazy option, I print some of the oft-used fields on the top, then dump the *remaining* proto as-is. But that is incidental. We might decide to print it as JSON, or we might decide to print it as ascii art.\n\nWith the the -protobuf flag, we\u0027re guaranteeing a text format proto.\n\nEDIT: I decided to use JSON-encoding for this option. So, named this -json instead.",
+      "parentUuid": "dbe251d0_24d02d11",
       "revId": "5bc5a3b71c5ef797118273dd07e547b2504616ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "5bc5a3b71c5ef797118273dd07e547b2504616ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "442dcd81_e29de23e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/dut-info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-05T16:31:45Z",
+      "side": 1,
+      "message": "I\u0027ve Niled out all the fields already printed. printProtoText doesn\u0027t print nil fields \u003d\u003e print only remaining data.",
+      "parentUuid": "f6f97332_e5fcfa47",
+      "revId": "5bc5a3b71c5ef797118273dd07e547b2504616ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
