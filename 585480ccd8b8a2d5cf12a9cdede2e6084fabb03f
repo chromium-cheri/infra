@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "cafd2b19_b06f6c73",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-05T23:53:53Z",
+      "side": 1,
+      "message": "Sure.  You could implement it directly on top of qscheduler.ModAccountRequest to avoid double pointer if you want.  You could also pass \u0026req.MaxFanout directly and use **wrappers.Int32Value.\n\nYou could also define a type nullableInt *int64 and then nullableInt32Value\u0027s argument would be *nullableInt.\n\nI don\u0027t have a strong preference about the implementation, just that the type should accurately reflect the intended purpose (representing a set or nullable flag rather than a slice).",
+      "parentUuid": "9b5c3188_2ff6ce16",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "585480ccd8b8a2d5cf12a9cdede2e6084fabb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2560d43_4e3ca0d7",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
         "patchSetId": 1
