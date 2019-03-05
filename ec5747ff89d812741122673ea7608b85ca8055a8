@@ -25,6 +25,52 @@
     },
     {
       "key": {
+        "uuid": "c5956502_60ec6554",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-05T17:08:38Z",
+      "side": 1,
+      "message": "These are IDs, so I think this should be named _keptAttachmentIds.",
+      "range": {
+        "startLine": 140,
+        "startChar": 6,
+        "endLine": 140,
+        "endChar": 22
+      },
+      "revId": "ec5747ff89d812741122673ea7608b85ca8055a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e0c34b2_e2b6e8c7",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-05T17:08:38Z",
+      "side": 1,
+      "message": "Why use this.set() instead of this._attachments \u003d ...?  And, why is _attachments not listed in properties()?  I thought mutating an array is unobservable, but completely changing the whole array is observable through the normal polymer setter that is triggered by \u003d assignment.",
+      "range": {
+        "startLine": 179,
+        "startChar": 15,
+        "endLine": 179,
+        "endChar": 18
+      },
+      "revId": "ec5747ff89d812741122673ea7608b85ca8055a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0626ce72_de7bc0b5",
         "filename": "appengine/monorail/static_src/elements/flt/mr-edit-description/mr-edit-description.js",
         "patchSetId": 4
