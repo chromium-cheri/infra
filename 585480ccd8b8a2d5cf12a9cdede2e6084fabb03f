@@ -215,6 +215,30 @@
     },
     {
       "key": {
+        "uuid": "9b5c3188_2ff6ce16",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-05T23:09:19Z",
+      "side": 1,
+      "message": "Ok, but then note that c.fanout would be of type *int, and nullableInt32Value\u0027s argument would need to be of type **int argument. Is this preferable?",
+      "parentUuid": "88bbf263_4e891562",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "585480ccd8b8a2d5cf12a9cdede2e6084fabb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e2560d43_4e3ca0d7",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
         "patchSetId": 1
