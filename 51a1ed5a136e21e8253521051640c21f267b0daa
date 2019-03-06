@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "945a5770_c6450916",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_view.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-06T21:31:27Z",
+      "side": 1,
+      "message": "Is this negative? Is age negative?",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "51a1ed5a136e21e8253521051640c21f267b0daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f54c4adb_35e606d3",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-06T21:31:27Z",
+      "side": 1,
+      "message": "The naming is somehow weird: w.ConfirmedTime() points to latestConfirmedTime, and latestConfirmedTime points to w.ConfirmedTime.",
+      "range": {
+        "startLine": 155,
+        "startChar": 10,
+        "endLine": 155,
+        "endChar": 29
+      },
+      "revId": "51a1ed5a136e21e8253521051640c21f267b0daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
