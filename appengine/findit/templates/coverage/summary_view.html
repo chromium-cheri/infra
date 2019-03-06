@@ -23,6 +23,54 @@
     .high-coverage {
       background-color: #D0FFD0;
     }
+    .color-sample {
+      width: 20px;
+      height: 20px;
+      border: 1px solid black;
+      margin: 10px 30px;
+      clear: both;
+    }
+    .legend {
+      font-size: 10px;
+    }
+
+    /* The Modal (background) */
+    .modal {
+      display: none; /* Hidden by default */
+      position: fixed; /* Stay in place */
+      z-index: 1; /* Sit on top */
+      left: 0;
+      top: 0;
+      width: 100%; /* Full width */
+      height: 100%; /* Full height */
+      overflow: auto; /* Enable scroll if needed */
+      background-color: rgb(0,0,0); /* Fallback color */
+      background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    }
+
+    /* Modal Content/Box */
+    .modal-content {
+      background-color: #fefefe;
+      margin: 15% auto; /* 15% from the top and centered */
+      padding: 20px;
+      border: 1px solid #888;
+      width: 80%; /* Could be more or less, depending on screen size */
+    }
+
+    /* The Close Button */
+    .close {
+      color: #aaa;
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .close:hover,
+    .close:focus {
+      color: black;
+      text-decoration: none;
+      cursor: pointer;
+    }
     tbody tr:hover td, tfoot tr:hover td {
       background-color: #F5F5F5;
       border-color: #E4E4E4 !important;
@@ -42,7 +90,12 @@
   </style>
   <script src="/bower_components/webcomponentsjs/webcomponents-lite.js"></script>
   <link rel="import" href="/ui/elements/cats-app.html">
+  <link rel="stylesheet" type="text/css" href="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/themes/smoothness/jquery-ui.css">
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+  <script src="/js/flot/jquery.flot.min.js"></script>
+  <script src="/js/flot/jquery.flot.time.min.js"></script>
+  <script src="/js/flot/jquery.flot.stack.min.js"></script>
   <script>
     function FilterComponents() {
       let filterString = $('#filter').val() || '';
@@ -74,10 +127,74 @@
         }
       });
     }
-    $(function() {
+
+      function showmodal() {
+        // Get the modal
+        var modal = document.getElementById('plot');
+        // Get the <span> element that closes the modal
+        var span = document.getElementsByClassName("close")[0];
+
+        var options = {
+          series: {
+              stack: true,
+              lines: {
+                  show: true,
+                  fill: true
+              }
+          },
+          xaxis: {
+              mode: "time",
+              tickSize: [3, "day"],
+              tickLength: 10,
+              color: "black",
+              axisLabel: "Date",
+              axisLabelUseCanvas: true,
+              axisLabelFontSizePixels: 12,
+              axisLabelFontFamily: 'Verdana, Arial',
+              axisLabelPadding: 10
+          },
+          yaxis: {
+              color: "black",
+              axisLabel: "Lines",
+              axisLabelUseCanvas: true,
+              axisLabelFontSizePixels: 12,
+              axisLabelFontFamily: 'Verdana, Arial',
+              axisLabelPadding: 3
+          },
+          grid: {
+            borderWidth: 2,
+            backgroundColor: { colors: ["#EDF5FF", "#ffffff"] }
+          }
+        };
+        var data1 = [[gd(2019, 1, 1), 1253236],  [gd(2019, 1, 2), 1227924],  [gd(2019, 1, 3), 1242777],  [gd(2019, 1, 4), 1262744],  [gd(2019, 1, 5), 1230240],  [gd(2019, 1, 6), 1258910],  [gd(2019, 1, 7), 1259973],  [gd(2019, 1, 8), 1273436],  [gd(2019, 1, 9), 1309798],  [gd(2019, 1, 10), 1323288],  [gd(2019, 1, 11), 1310893],  [gd(2019, 1, 12), 1295415],  [gd(2019, 1, 13), 1282061],  [gd(2019, 1, 14), 1267944],  [gd(2019, 1, 15), 1268396],  [gd(2019, 1, 16), 1281014],  [gd(2019, 1, 17), 1258028],  [gd(2019, 1, 18), 1278272],  [gd(2019, 1, 19), 1277223],  [gd(2019, 1, 20), 1312573],  [gd(2019, 1, 21), 1303895],  [gd(2019, 1, 22), 1322735],  [gd(2019, 1, 23), 1286923],  [gd(2019, 1, 24), 1294396],  [gd(2019, 1, 25), 1304749],  [gd(2019, 1, 26), 1289903],  [gd(2019, 1, 27), 1293634],  [gd(2019, 1, 28), 1275225],  [gd(2019, 1, 29), 1288642],  [gd(2019, 1, 30), 1290852]];
+        var data2 = [[gd(2019, 1, 1), 310580],  [gd(2019, 1, 2), 315475],  [gd(2019, 1, 3), 310617],  [gd(2019, 1, 4), 312813],  [gd(2019, 1, 5), 310058],  [gd(2019, 1, 6), 313063],  [gd(2019, 1, 7), 312688],  [gd(2019, 1, 8), 313615],  [gd(2019, 1, 9), 311260],  [gd(2019, 1, 10), 313011],  [gd(2019, 1, 11), 320736],  [gd(2019, 1, 12), 318227],  [gd(2019, 1, 13), 317333],  [gd(2019, 1, 14), 316539],  [gd(2019, 1, 15), 317600],  [gd(2019, 1, 16), 322660],  [gd(2019, 1, 17), 324797],  [gd(2019, 1, 18), 318795],  [gd(2019, 1, 19), 316450],  [gd(2019, 1, 20), 317135],  [gd(2019, 1, 21), 318193],  [gd(2019, 1, 22), 320502],  [gd(2019, 1, 23), 314415],  [gd(2019, 1, 24), 324921],  [gd(2019, 1, 25), 328755],  [gd(2019, 1, 26), 325702],  [gd(2019, 1, 27), 323072],  [gd(2019, 1, 28), 328767],  [gd(2019, 1, 29), 327855],  [gd(2019, 1, 30), 326230]];
+        var dataset = [
+         {label: 'covered', data: data1, color: '#0077FF'},
+         {label: 'uncovered', data: data2, color: '#DE000F'},
+        ];
+        function gd(year, month, day) {
+          return new Date(year, month - 1, day).getTime();
+        }
+        modal.style.display = "block";
+        $.plot($('#flot-placeholder'), dataset, options)
+
+        // When the user clicks on <span> (x), close the modal
+        span.onclick = function() {
+          modal.style.display = "none";
+        };
+
+        // When the user clicks anywhere outside of the modal, close it
+        window.onclick = function(event) {
+          if (event.target == modal) {
+            modal.style.display = "none";
+          }
+        };
+      }
+      $(function() {
       document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
       $('#filter').on('keyup', FilterComponents);
       $('#filter').on('change', FilterComponents);
+      $('.graphlink').click(showmodal);
     });
   </script>
 </head>
@@ -126,9 +243,23 @@
             {% else %}
             <th>Path</th>
             {% endif %}
-            <th>Line</th>
-            <th>Function</th>
-            <th>Region</th>
+            <th>Line Coverage
+                    <div class="legend">
+                    <table>
+                      <tr>
+                        <td class="legend">
+                        <div class="color-sample high-coverage">&nbsp;</div> &gt; 80%
+                        </td>
+                        <td class="legend">
+                        <div class="color-sample medium-coverage">&nbsp;</div> 65% - 80%
+                        </td>
+                        <td class="legend">
+                        <div class="color-sample low-coverage">&nbsp;</div> &lt; 65%
+                        </td>
+                      </tr>
+                    </table>
+                    </div>
+            </th>
           </tr>
         </thead>
 
@@ -154,15 +285,15 @@
                 <a href="/p/chromium/coverage/{{url_path}}?host={{host}}&project={{project}}&ref={{ref}}&revision={{revision}}&path={{datum.path}}&data_type={{real_data_type}}">{{datum.path}}</a>
               {% endif %}
             </td>
-            {% for name in ('line', 'function', 'region') %}
+            {% for name in ('line',) %}
               {% set found = False %}
               {% for metric in datum.summaries %}
                 {% if not found and metric.name == name %}
                   {% set found = True %}
                   {% set percentage = metric.covered*100.0/metric.total %}
-                  {% if percentage > 99.9999 %}
+                  {% if percentage >= 80 %}
                     {% set css_class = 'high-coverage' %}
-                  {% elif percentage > 79.9999 %}
+                  {% elif percentage >= 65 %}
                     {% set css_class = 'medium-coverage' %}
                   {% else %}
                     {% set css_class = 'low-coverage' %}
@@ -170,12 +301,13 @@
                   <td class="{{css_class}}">
                     {% set percent = metric.covered*100.0/metric.total %}
                     {% if percent > 99.999999 %}
-                      {{ '{0:.2f}%'.format(percent) }} ({{metric.covered}}/{{metric.total}})
+                      {{ '{0:.2f}%'.format(percent) }} ({{metric.display}})
                     {% elif percent > 9.999999 %}
-                      &nbsp;{{ '{0:.2f}%'.format(percent) }} ({{metric.covered}}/{{metric.total}})
+                      &nbsp;{{ '{0:.2f}%'.format(percent) }} ({{metric.display}})
                     {% else %}
-                      &nbsp;&nbsp;{{ '{0:.2f}%'.format(percent) }} ({{metric.covered}}/{{metric.total}})
+                      &nbsp;&nbsp;{{ '{0:.2f}%'.format(percent) }} ({{metric.display}})
                     {% endif %}
+                    <a href="#" class="graphlink">&Delta;</a>
                   </td>
                 {% endif %}
               {% endfor %}
@@ -188,27 +320,27 @@
         <tfoot>
           <tr>
             <td>TOTALS</td>
-            {% for name in ('line', 'function', 'region') %}
+            {% for name in ('line',) %}
               {% set found = False %}
               {% for metric in data.metadata.summaries %}
                 {% if not found and metric.name == name %}
                   {% set found = True %}
                   {% set percentage = metric.covered*100.0/metric.total %}
-                  {% if percentage > 99.9999 %}
+                  {% if percentage >= 80 %}
                     {% set css_class = 'high-coverage' %}
-                  {% elif percentage > 79.9999 %}
+                  {% elif percentage >= 65 %}
                     {% set css_class = 'medium-coverage' %}
                   {% else %}
                     {% set css_class = 'low-coverage' %}
                   {% endif %}
-                  <td class="{{css_class}}">
+                  <td class="{{css_class}} tooltip">
                     {% set percent = metric.covered*100.0/metric.total %}
                     {% if percent > 99.999999 %}
-                      {{ '{0:.2f}%'.format(percent) }} ({{metric.covered}}/{{metric.total}})
+                      {{ '{0:.2f}%'.format(percent) }} ({{metric.display}})
                     {% elif percent > 9.999999 %}
-                      &nbsp;{{ '{0:.2f}%'.format(percent) }} ({{metric.covered}}/{{metric.total}})
+                      &nbsp;{{ '{0:.2f}%'.format(percent) }} ({{metric.display}})
                     {% else %}
-                      &nbsp;&nbsp;{{ '{0:.2f}%'.format(percent) }} ({{metric.covered}}/{{metric.total}})
+                      &nbsp;&nbsp;{{ '{0:.2f}%'.format(percent) }} ({{metric.display}})
                     {% endif %}
                   </td>
                 {% endif %}
@@ -218,6 +350,14 @@
         </tfoot>
         {% endif %}
       </table>
+    </div>
+    <!-- The Modal -->
+    <div id="plot" class="modal">
+      <!-- Modal content -->
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="flot-placeholder" style="width:1200px;height:600px"></div>
+        </div>
     </div>
   </cats-app>
 </body>

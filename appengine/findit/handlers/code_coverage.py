@@ -64,6 +64,22 @@ _BLACKLISTED_DEPS = {
     ],
 }
 
+def _AbbreviateCount(n):
+  if n < 1000:
+    return str(n)
+  if n < 10000:
+    return str(round(n/1000.0, 2))+'k'
+  if n < 100000:
+    return str(round(n/1000.0, 1))+'k'
+  if n < 1000000:
+    return str(int(n/1000))+'k'
+  return str(round(n/1000000.0, 2))+'M'
+
+def _MakeDisplay(metric):
+  disp = '%s/%s' % (
+      _AbbreviateCount(metric['covered']).center(5),
+      _AbbreviateCount(metric['total']).center(5))
+  return disp
 
 def _GetValidatedData(gs_url):  # pragma: no cover.
   """Returns the json data from the given GS url after validation.
@@ -855,6 +871,15 @@ class ServeCodeCoverageData(BaseHandler):
             'commit_position': report.commit_position,
             'metadata': metadata,
         }
+        for d in data['metadata'].get('dirs', []):
+          for z in d['summaries']:
+            z['display'] = _MakeDisplay(z)
+        for f in data['metadata'].get('files', []):
+          for z in f['summaries']:
+            z['display'] = _MakeDisplay(z)
+        for z in data['metadata'].get('summaries', []):
+          z['display'] = _MakeDisplay(z)
+
 
         line_to_data = None
         if data_type == 'files':
