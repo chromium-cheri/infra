@@ -16,6 +16,24 @@
       "revId": "b1012484400646d5264fcdc1d071f3f9402074c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86c00f8c_cba9756e",
+        "filename": "appengine/findit/services/constants.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-06T21:31:00Z",
+      "side": 1,
+      "message": "Moved to git.py",
+      "parentUuid": "cadfe972_bb46b8a5",
+      "revId": "b1012484400646d5264fcdc1d071f3f9402074c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
