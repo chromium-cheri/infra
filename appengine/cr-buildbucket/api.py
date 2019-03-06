@@ -311,7 +311,7 @@ def update_build_async(req, _res, ctx, _mask):
       to_put.append(
           model.BuildOutputProperties(
               key=model.BuildOutputProperties.key_for(build.key),
-              properties=build_proto.output.properties,
+              properties=build_proto.output.properties.SerializeToString(),
           )
       )
 

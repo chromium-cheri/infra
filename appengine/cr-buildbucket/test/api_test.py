@@ -7,6 +7,7 @@ import os
 import datetime
 
 from google.appengine.ext import ndb
+from google.protobuf import struct_pb2
 from google.protobuf import text_format
 
 from components import auth
@@ -285,9 +286,7 @@ class UpdateBuildTests(BaseTestCase):
     expected.MergeFrom(build_steps.step_container)
 
     out_props = model.BuildOutputProperties.key_for(build.key).get()
-    self.assertEqual(
-        test_util.msg_to_dict(out_props.properties), expected_props
-    )
+    self.assertEqual(test_util.msg_to_dict(out_props.parse()), expected_props)
 
   def test_missing_token(self):
     build = build_pb2.Build(
