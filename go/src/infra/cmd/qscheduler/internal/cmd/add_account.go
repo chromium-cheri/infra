@@ -72,7 +72,7 @@ func (c *addAccountRun) Run(a subcommands.Application, args []string, env subcom
 
 	adminClient, err := newAdminClient(ctx, &c.authFlags, &c.envFlags)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Unable to create qsadmin client, due to error: %s\n", err.Error())
+		fmt.Fprintf(os.Stderr, "qscheduler: Unable to create qsadmin client, due to error: %s\n", err.Error())
 		return 1
 	}
 
@@ -88,10 +88,10 @@ func (c *addAccountRun) Run(a subcommands.Application, args []string, env subcom
 
 	_, err = adminClient.CreateAccount(ctx, req)
 	if err != nil {
-		fmt.Fprintf(os.Stderr, "Unable to add account, due to error: %s\n", err.Error())
+		fmt.Fprintf(os.Stderr, "qscheduler: Unable to add account, due to error: %s\n", err.Error())
 		return 1
 	}
 
-	fmt.Printf("Added account %s to scheduler %s.\n", accountID, poolID)
+	fmt.Printf("qscheduler: Added account %s to scheduler %s.\n", accountID, poolID)
 	return 0
 }
