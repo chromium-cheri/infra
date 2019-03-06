@@ -51,6 +51,7 @@ func getApplication() *cli.Application {
 			cmd.RerunTasks,
 			subcommands.Section("Internal use"),
 			cmd.InternalListDroneDuts,
+			cmd.InternalPrintDutDimensions,
 		},
 	}
 }
