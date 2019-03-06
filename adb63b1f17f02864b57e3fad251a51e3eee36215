@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "687d1da0_467e8220",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-06T22:58:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "266e31e1_a5d8a7f7",
+      "range": {
+        "startLine": 314,
+        "startChar": 55,
+        "endLine": 314,
+        "endChar": 72
+      },
+      "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2d6f2a0_e4fa6b9e",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8d33773a_714d0660",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-06T22:58:59Z",
+      "side": 1,
+      "message": "it is covered by existing tests. It is just infra.git requires it to be covered by model_test.py while it is actually covered by other files",
+      "parentUuid": "b2d6f2a0_e4fa6b9e",
+      "range": {
+        "startLine": 377,
+        "startChar": 20,
+        "endLine": 377,
+        "endChar": 38
+      },
+      "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfc5a495_fa55215f",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346fe235_fe34c285",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-06T22:58:59Z",
+      "side": 1,
+      "message": "not really, added `or \u0027\u0027` JIC",
+      "parentUuid": "bfc5a495_fa55215f",
+      "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e3423bb_ba2881ce",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-06T22:58:59Z",
+      "side": 1,
+      "message": "this is legacy API that we generally care less. I started doing this, but it make code complicated. Let\u0027s not do this",
+      "parentUuid": "88db65b5_7285b31c",
+      "range": {
+        "startLine": 380,
+        "startChar": 25,
+        "endLine": 380,
+        "endChar": 42
+      },
+      "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
