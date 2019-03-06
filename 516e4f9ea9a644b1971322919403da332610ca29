@@ -89,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "414508b2_a489d992",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T23:03:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8c73bd5_0f67509b",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dec5c65b_52c26cdb",
         "filename": "infra/config/generated/luci-logdog-dev.cfg",
         "patchSetId": 1
@@ -147,6 +171,30 @@
       "side": 1,
       "message": "sgtm.",
       "parentUuid": "9b301af3_ef81d26a",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1bffbf6_73fa9bc3",
+        "filename": "infra/config/generated/luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T23:03:34Z",
+      "side": 1,
+      "message": "Done in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/1506020",
+      "parentUuid": "89aa9d1a_7d58b06e",
       "range": {
         "startLine": 9,
         "startChar": 4,
