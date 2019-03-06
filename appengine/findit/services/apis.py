@@ -26,9 +26,10 @@ def AnalyzeDetectedFlakeOccurrence(flake, flake_occurrence, bug_id):
   analysis_request = FlakeAnalysisRequest.Create(test_name, False, bug_id)
   analysis_request.flake_key = flake.key
 
-  master_name = flake_occurrence.build_configuration.legacy_master_name
-  builder_name = flake_occurrence.build_configuration.luci_builder
-  build_number = flake_occurrence.build_configuration.legacy_build_number
+  build_configuration = flake_occurrence.GetBuildConfig()
+  master_name = build_configuration.legacy_master_name
+  builder_name = build_configuration.luci_builder
+  build_number = build_configuration.legacy_build_number
   step_ui_name = flake_occurrence.step_ui_name
   analysis_request.AddBuildStep(master_name, builder_name, build_number,
                                 step_ui_name, time_util.GetUTCNow())

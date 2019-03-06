@@ -58,8 +58,9 @@ class FlakeGroupByOccurrences(FlakeGroup):
   def _GenerateBuildsList(self, occurrences):
     occurrence_builds = []
     for occurrence in occurrences:
-      build_key = '{}@{}@{}'.format(occurrence.build_configuration.luci_project,
-                                    occurrence.build_configuration.luci_bucket,
+      build_configuration = occurrence.GetBuildConfig()
+      build_key = '{}@{}@{}'.format(build_configuration.luci_project,
+                                    build_configuration.luci_bucket,
                                     occurrence.build_id)
       occurrence_builds.append(build_key)
     return occurrence_builds

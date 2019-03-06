@@ -53,6 +53,7 @@ def _GetOccurrenceInformation(occurrence):
       occurrence_dict['time_detected'])
   occurrence_dict['flake_type'] = FLAKE_TYPE_DESCRIPTIONS.get(
       occurrence_dict['flake_type'], 'Unknown')
+  occurrence_dict['build_configuration'] = occurrence.GetBuildConfig().to_dict()
 
   return occurrence_dict
 
@@ -120,11 +121,11 @@ def _GetGroupedOccurrencesByBuilder(occurrences):
 
   for occurrence in occurrences:
     occurrence_dict = _GetOccurrenceInformation(occurrence)
+    build_config = occurrence.GetBuildConfig()
 
     # Currently occurrences of the same flake should have the same project and
     # bucket. No need to group by them or display them on the UI.
-    occurrences_dict[occurrence.build_configuration.luci_builder].append(
-        occurrence_dict)
+    occurrences_dict[build_config.luci_builder].append(occurrence_dict)
 
   return _ToList(occurrences_dict)
 

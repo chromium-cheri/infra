@@ -21,6 +21,7 @@ from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import test_name_util
 from libs import time_util
 from libs.cache_decorator import Cached
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import DEFAULT_COMPONENT
 from model.flake.flake import Flake
@@ -181,16 +182,23 @@ def _CreateFlakeOccurrenceFromRow(row, flake_type_enum):
     tags.append('suite::%s' % suite)
   tags.sort()
 
+  build = BuildWithFlakeOccurrence.Get(build_id)
+  if not build:
+    build = BuildWithFlakeOccurrence.Create(
+        build_id=build_id,
+        luci_project=luci_project,
+        luci_bucket=luci_bucket,
+        luci_builder=luci_builder,
+        legacy_master_name=legacy_master_name,
+        legacy_build_number=legacy_build_number)
+    build.checked_flake_type.append(flake_type_enum)
+    build.put()
+
   flake_occurrence = FlakeOccurrence.Create(
       flake_type=flake_type_enum,
       build_id=build_id,
       step_ui_name=step_ui_name,
       test_name=test_name,
-      luci_project=luci_project,
-      luci_bucket=luci_bucket,
-      luci_builder=luci_builder,
-      legacy_master_name=legacy_master_name,
-      legacy_build_number=legacy_build_number,
       time_happened=time_happened,
       gerrit_cl_id=gerrit_cl_id,
       parent_flake_key=flake_key,
@@ -262,11 +270,10 @@ def _NormalizePath(path):
 
 def _GetTestLocation(flake_occurrence):
   """Returns a TestLocation for the given FlakeOccurrence instance."""
+  build_configuration = flake_occurrence.GetBuildConfig()
   step_metadata = step_util.GetStepMetadata(
-      flake_occurrence.build_configuration.legacy_master_name,
-      flake_occurrence.build_configuration.luci_builder,
-      flake_occurrence.build_configuration.legacy_build_number,
-      flake_occurrence.step_ui_name)
+      build_configuration.legacy_master_name, build_configuration.luci_builder,
+      build_configuration.legacy_build_number, flake_occurrence.step_ui_name)
   task_ids = step_metadata.get('swarm_task_ids')
   for task_id in task_ids:
     test_path = swarmed_test_util.GetTestLocation(task_id,
