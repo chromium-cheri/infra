@@ -82,11 +82,11 @@ service Inventory {
   // AssignDutsToDrones assigns the given duts to drones.
   rpc AssignDutsToDrones(AssignDutsToDronesRequest) returns (AssignDutsToDronesResponse);
 
-  // ListServers lists the servers in the current environment.
-  rpc ListServers(ListServersRequest) returns (ListServersResponse);
-
   // ///////////////////////////////////////////////////////////////////////////
   // Inventory ReadOnly RPCs
+
+  // ListServers lists the servers in the current environment.
+  rpc ListServers(ListServersRequest) returns (ListServersResponse);
 
   // GetDutInfo returns inventory information about a single DUT.
   //
@@ -94,6 +94,11 @@ service Inventory {
   // updated asynchronously and guaranteed to be a relatively fresh snapshot of
   // the inventory data.
   rpc GetDutInfo(GetDutInfoRequest) returns (GetDutInfoResponse);
+
+  // ListDroneDuts returns the DUTs that are assigned to a drone.
+  //
+  // This RPC returns possibly cached data.
+  rpc ListDroneDuts(ListDroneDutsRequest) returns (ListDroneDutsResponse);
 
   // ///////////////////////////////////////////////////////////////////////////
   // RPCs used internally by the infrastructure. Not for end-user tools.
@@ -496,6 +501,22 @@ message GetDutInfoResponse {
   //
   // This is a serialized inventory.DeviceUnderTest protobuf.
   bytes spec = 1;
+}
+
+message ListDroneDutsRequest {
+  // hostname of the drone, fully qualified.
+  string hostname = 1;
+}
+
+message ListDroneDutsResponse {
+  message Dut {
+    // id of the DUT.
+    string id = 1;
+    // hostname of the DUT, unqualified.
+    string hostname = 2;
+  }
+  // duts assigned to the drone.
+  repeated Dut duts = 1;
 }
 
 message UpdateDutLabelsRequest {

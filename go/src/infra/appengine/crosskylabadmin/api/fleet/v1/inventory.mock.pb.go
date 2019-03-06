@@ -254,6 +254,26 @@ func (mr *MockInventoryClientMockRecorder) GetDutInfo(ctx, in interface{}, opts 
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDutInfo", reflect.TypeOf((*MockInventoryClient)(nil).GetDutInfo), varargs...)
 }
 
+// ListDroneDuts mocks base method
+func (m *MockInventoryClient) ListDroneDuts(ctx context.Context, in *ListDroneDutsRequest, opts ...grpc.CallOption) (*ListDroneDutsResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "ListDroneDuts", varargs...)
+	ret0, _ := ret[0].(*ListDroneDutsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListDroneDuts indicates an expected call of ListDroneDuts
+func (mr *MockInventoryClientMockRecorder) ListDroneDuts(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListDroneDuts", reflect.TypeOf((*MockInventoryClient)(nil).ListDroneDuts), varargs...)
+}
+
 // UpdateDutLabels mocks base method
 func (m *MockInventoryClient) UpdateDutLabels(ctx context.Context, in *UpdateDutLabelsRequest, opts ...grpc.CallOption) (*UpdateDutLabelsResponse, error) {
 	m.ctrl.T.Helper()
@@ -480,6 +500,21 @@ func (m *MockInventoryServer) GetDutInfo(arg0 context.Context, arg1 *GetDutInfoR
 func (mr *MockInventoryServerMockRecorder) GetDutInfo(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDutInfo", reflect.TypeOf((*MockInventoryServer)(nil).GetDutInfo), arg0, arg1)
+}
+
+// ListDroneDuts mocks base method
+func (m *MockInventoryServer) ListDroneDuts(arg0 context.Context, arg1 *ListDroneDutsRequest) (*ListDroneDutsResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "ListDroneDuts", arg0, arg1)
+	ret0, _ := ret[0].(*ListDroneDutsResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// ListDroneDuts indicates an expected call of ListDroneDuts
+func (mr *MockInventoryServerMockRecorder) ListDroneDuts(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "ListDroneDuts", reflect.TypeOf((*MockInventoryServer)(nil).ListDroneDuts), arg0, arg1)
 }
 
 // UpdateDutLabels mocks base method
