@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "2b28abf6_64cc4f31",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-description/mr-edit-description.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-06T21:57:52Z",
+      "side": 1,
+      "message": "Oh no. :( Since this CSS didn\u0027t work before, I think it\u0027s okay to either delete it or leave it for now. We can look into this later.",
+      "parentUuid": "3d6fe14c_2e957f31",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 19
+      },
+      "revId": "ec5747ff89d812741122673ea7608b85ca8055a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5956502_60ec6554",
         "filename": "appengine/monorail/static_src/elements/flt/mr-edit-description/mr-edit-description.js",
         "patchSetId": 4
