@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2b75761_0d2ff587",
+        "filename": "infra/config/data/infra_console_header.textpb",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T07:59:12Z",
+      "side": 1,
+      "message": "copied from existing cr-buildbucket.cfg as is",
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81a6012e_41eeb053",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T07:59:12Z",
+      "side": 1,
+      "message": "So I have this desire for dev and prod configs to share as much of code as possible, so our staging environment more closely resembles production.\n\nIn this particular case, reusing prod code results in following changes to cr-buildbucket-dev.cfg:\n  * Removing vintage \"allow_milo:1\".\n  * Adding vpython:native-python-wrapper tag.\n  * Adding named caches definitions.\n\nI think they are all desirable changes.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 8
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3e2da5f_b976a7d9",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T07:59:12Z",
+      "side": 1,
+      "message": "This is new. Should I use retry_config\u003dcq.RETRY_NONE to remove it or it is fine to have it?",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dec5c65b_52c26cdb",
+        "filename": "infra/config/generated/luci-logdog-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T07:59:12Z",
+      "side": 1,
+      "message": "of course we share the gs bucket between prod and dev instances :(",
+      "range": {
+        "startLine": 6,
+        "startChar": 20,
+        "endLine": 6,
+        "endChar": 40
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b301af3_ef81d26a",
+        "filename": "infra/config/generated/luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T07:59:12Z",
+      "side": 1,
+      "message": "This will not work. We\u0027ll either need to change lucicfg to emit expanded bucket names, or changes Scheduler to understand short bucket names (presumably at the same time it switches to v2 API).\n\nConsidering that the second approach, while more correct, is also more complicated, and I\u0027m sort of under pressure to release lucicfg, I\u0027ll do the first approach: make lucicfg emit \u0027luci.\u003cproject\u003e.\u003cbucket\u003e\u0027 here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c06e1226_f401dcf2",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T07:59:12Z",
+      "side": 1,
+      "message": "this will go away one we implement project-based authorization",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 10
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bcd90f36_1ed8d800",
+        "filename": "infra/config/main.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T07:59:12Z",
+      "side": 1,
+      "message": "this will too (not \u0027project-infra-tryjob-access\u0027 though... I\u0027m a bit sad there\u0027s no way to stuff it into luci.project(...) definition).",
+      "range": {
+        "startLine": 114,
+        "startChar": 16,
+        "endLine": 114,
+        "endChar": 37
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
