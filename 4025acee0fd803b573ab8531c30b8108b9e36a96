@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "9d59f2a8_c4752384",
+        "filename": "infra/config/lib/infra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T23:31:27Z",
+      "side": 1,
+      "message": "Replace the check with \u0027os.startswith(\u0027Mac\u0027) instead.\n\nThere are no \u0027assert\u0027 statement in starlark and using if ...: fail(...) is too wordy.",
+      "parentUuid": "8d92b0c5_9bc75c54",
+      "revId": "4025acee0fd803b573ab8531c30b8108b9e36a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72a94f27_2a60f76f",
         "filename": "infra/config/lib/infra.star",
         "patchSetId": 2
@@ -56,6 +74,30 @@
       "revId": "4025acee0fd803b573ab8531c30b8108b9e36a96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2c93b0b_55131669",
+        "filename": "infra/config/subprojects/infra.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T23:31:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13e3a8ee_cf8ff3a3",
+      "range": {
+        "startLine": 25,
+        "startChar": 53,
+        "endLine": 25,
+        "endChar": 54
+      },
+      "revId": "4025acee0fd803b573ab8531c30b8108b9e36a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
