@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c377828_d8899d5c",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/flags.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T21:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a8e3481_d221451f",
+      "range": {
+        "startLine": 19,
+        "startChar": 26,
+        "endLine": 19,
+        "endChar": 37
+      },
+      "revId": "5b5873874757a0ba7f03cb44ea6eb94c48c835fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c866fe2a_f3ea7a6f",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "5b5873874757a0ba7f03cb44ea6eb94c48c835fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f002c98_d6be1793",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T21:19:03Z",
+      "side": 1,
+      "message": "for followup",
+      "parentUuid": "c866fe2a_f3ea7a6f",
+      "range": {
+        "startLine": 76,
+        "startChar": 18,
+        "endLine": 76,
+        "endChar": 24
+      },
+      "revId": "5b5873874757a0ba7f03cb44ea6eb94c48c835fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3d110ae7_65b6822a",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T21:19:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5f93ab58_a52d6e3b",
+      "range": {
+        "startLine": 105,
+        "startChar": 17,
+        "endLine": 105,
+        "endChar": 23
+      },
+      "revId": "5b5873874757a0ba7f03cb44ea6eb94c48c835fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94804529_b9b73b35",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "5b5873874757a0ba7f03cb44ea6eb94c48c835fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45e4d61f_e66304fe",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T21:19:03Z",
+      "side": 1,
+      "message": "At the moment, I intend for this to go to stdout. (this command dooesn\u0027t have a defined parseable ouitput anyway) but eventually this may be subject to change.",
+      "parentUuid": "94804529_b9b73b35",
+      "range": {
+        "startLine": 109,
+        "startChar": 5,
+        "endLine": 109,
+        "endChar": 11
+      },
+      "revId": "5b5873874757a0ba7f03cb44ea6eb94c48c835fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
