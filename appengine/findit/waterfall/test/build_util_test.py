@@ -266,7 +266,7 @@ class BuildUtilTest(wf_testcase.WaterfallTestCase):
     mocked_revision.return_value = {'git_sha': expected_revision}
     target = IsolatedTarget.Create(87654321, '', '', master_name, builder_name,
                                    '', '', '', '', target_name, '',
-                                   expected_commit_position)
+                                   expected_commit_position, expected_revision)
     mocked_target.return_value = [target]
     self.assertEqual((expected_commit_position, expected_revision),
                      build_util.GetLatestCommitPositionAndRevision(
