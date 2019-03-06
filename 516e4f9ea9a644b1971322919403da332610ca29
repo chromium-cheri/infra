@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "f8c73bd5_0f67509b",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-06T08:26:03Z",
+      "side": 1,
+      "message": "RETRY_NONE\n\nI intentionally got rid of the default because I want to discourage flaky tests from making it into infra, AND if build failure is transient, i\u0027d much rather have us notice and fix the problem.",
+      "parentUuid": "e3e2da5f_b976a7d9",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 7
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dec5c65b_52c26cdb",
         "filename": "infra/config/generated/luci-logdog-dev.cfg",
         "patchSetId": 1
@@ -99,6 +123,30 @@
       "writtenOn": "2019-03-06T07:59:12Z",
       "side": 1,
       "message": "This will not work. We\u0027ll either need to change lucicfg to emit expanded bucket names, or changes Scheduler to understand short bucket names (presumably at the same time it switches to v2 API).\n\nConsidering that the second approach, while more correct, is also more complicated, and I\u0027m sort of under pressure to release lucicfg, I\u0027ll do the first approach: make lucicfg emit \u0027luci.\u003cproject\u003e.\u003cbucket\u003e\u0027 here.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "516e4f9ea9a644b1971322919403da332610ca29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "89aa9d1a_7d58b06e",
+        "filename": "infra/config/generated/luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-06T08:26:03Z",
+      "side": 1,
+      "message": "sgtm.",
+      "parentUuid": "9b301af3_ef81d26a",
       "range": {
         "startLine": 9,
         "startChar": 4,
