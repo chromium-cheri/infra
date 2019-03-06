@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "266e31e1_a5d8a7f7",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T22:37:22Z",
+      "side": 1,
+      "message": "can this be done outside the transaction?",
+      "range": {
+        "startLine": 314,
+        "startChar": 55,
+        "endLine": 314,
+        "endChar": 72
+      },
+      "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d6f2a0_e4fa6b9e",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T22:37:22Z",
+      "side": 1,
+      "message": "but is it really that hard to cover it by some of the existing tests?",
+      "range": {
+        "startLine": 377,
+        "startChar": 20,
+        "endLine": 377,
+        "endChar": 38
+      },
+      "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc5a495_fa55215f",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T22:37:22Z",
+      "side": 1,
+      "message": "can it be None?",
+      "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88db65b5_7285b31c",
+        "filename": "appengine/cr-buildbucket/service.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-06T22:37:22Z",
+      "side": 1,
+      "message": "again, it would\u0027ve been nicer if this happened before the transaction.",
+      "range": {
+        "startLine": 380,
+        "startChar": 25,
+        "endLine": 380,
+        "endChar": 42
+      },
+      "revId": "adb63b1f17f02864b57e3fad251a51e3eee36215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
