@@ -22,6 +22,30 @@
       "revId": "6f215e2f4af6232c1b8cfb38a89153f6f6821c02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30579a50_866a9ebb",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-06T17:14:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ac9ac34_bbd73dea",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 3
+      },
+      "revId": "6f215e2f4af6232c1b8cfb38a89153f6f6821c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
