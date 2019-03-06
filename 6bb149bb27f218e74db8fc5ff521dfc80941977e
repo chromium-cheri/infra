@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9f714757_3bb22dad",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-06T19:22:43Z",
+      "side": 1,
+      "message": "25. will update \nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/buildbucket/proto/build.proto?q\u003dbuild.proto\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d255",
+      "range": {
+        "startLine": 79,
+        "startChar": 54,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "6bb149bb27f218e74db8fc5ff521dfc80941977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88818d5f_c533e328",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-06T19:22:43Z",
+      "side": 1,
+      "message": "this is default, so unnecessary",
+      "revId": "6bb149bb27f218e74db8fc5ff521dfc80941977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
