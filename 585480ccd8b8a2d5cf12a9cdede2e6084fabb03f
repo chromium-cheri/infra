@@ -263,6 +263,30 @@
     },
     {
       "key": {
+        "uuid": "d032a6ce_6b216bf6",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T00:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cafd2b19_b06f6c73",
+      "range": {
+        "startLine": 61,
+        "startChar": 10,
+        "endLine": 61,
+        "endChar": 16
+      },
+      "revId": "585480ccd8b8a2d5cf12a9cdede2e6084fabb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2560d43_4e3ca0d7",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
         "patchSetId": 1
@@ -331,6 +355,30 @@
       "revId": "585480ccd8b8a2d5cf12a9cdede2e6084fabb03f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b8a5eff_166012b4",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod_account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T00:43:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f707175_f175e4e0",
+      "range": {
+        "startLine": 74,
+        "startChar": 15,
+        "endLine": 74,
+        "endChar": 24
+      },
+      "revId": "585480ccd8b8a2d5cf12a9cdede2e6084fabb03f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
