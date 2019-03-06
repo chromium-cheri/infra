@@ -18,6 +18,8 @@ STATE_COMPLETED = 'COMPLETED'
 STATE_NOT_STOP = (STATE_PENDING, STATE_RUNNING)
 STATE_NO_RESOURCE = 'NO_RESOURCE'
 
+# TODO (crbug.com/939052): Refactor utility code to allow using info of other
+# git repo.
 # The chromium git repository to pull revisions and blame info from.
 CHROMIUM_GIT_REPOSITORY_URL = (
     'https://chromium.googlesource.com/chromium/src.git')
