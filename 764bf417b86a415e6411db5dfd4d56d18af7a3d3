@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f91cc65_a01c3b81",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-06T02:24:38Z",
+      "side": 1,
+      "message": "Do we need to do the same checking like the first request?",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 12
+      },
+      "revId": "764bf417b86a415e6411db5dfd4d56d18af7a3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd95c11d_b0a9ef1e",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-06T02:24:38Z",
+      "side": 1,
+      "message": "Nit: indentation.",
+      "range": {
+        "startLine": 273,
+        "startChar": 33,
+        "endLine": 273,
+        "endChar": 36
+      },
+      "revId": "764bf417b86a415e6411db5dfd4d56d18af7a3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
