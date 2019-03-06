@@ -61,6 +61,13 @@ func (is *ServerImpl) GetDutInfo(ctx context.Context, req *fleet.GetDutInfoReque
 	return &fleet.GetDutInfoResponse{Spec: spec}, nil
 }
 
+func (is *ServerImpl) ListDroneDuts(ctx context.Context, req *fleet.ListDroneDutsRequest) (resp *fleet.ListDroneDutsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	return nil, status.Errorf(codes.Unimplemented, "not yet implemented")
+}
+
 // UpdateCachedInventory implements the method from fleet.InventoryServer interface.
 func (is *ServerImpl) UpdateCachedInventory(ctx context.Context, req *fleet.UpdateCachedInventoryRequest) (resp *fleet.UpdateCachedInventoryResponse, err error) {
 	defer func() {
