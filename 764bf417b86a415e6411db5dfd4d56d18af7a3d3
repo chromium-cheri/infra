@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ded6a828_9a4dee2d",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2019-03-06T19:24:30Z",
+      "side": 1,
+      "message": "I repeated the error check. The other checks are not meaningful, since this new request is just receiving more rows from the same job.\n\nAlthough I think the error check might be redundant as well, since it\u0027s also just returning errors from the same job.\n\nhttps://cloud.google.com/bigquery/docs/reference/rest/v2/jobs/getQueryResults",
+      "parentUuid": "3f91cc65_a01c3b81",
+      "range": {
+        "startLine": 268,
+        "startChar": 4,
+        "endLine": 268,
+        "endChar": 12
+      },
+      "revId": "764bf417b86a415e6411db5dfd4d56d18af7a3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd95c11d_b0a9ef1e",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "764bf417b86a415e6411db5dfd4d56d18af7a3d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bc67867_4f2cdd2e",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2019-03-06T19:24:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd95c11d_b0a9ef1e",
+      "range": {
+        "startLine": 273,
+        "startChar": 33,
+        "endLine": 273,
+        "endChar": 36
+      },
+      "revId": "764bf417b86a415e6411db5dfd4d56d18af7a3d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
