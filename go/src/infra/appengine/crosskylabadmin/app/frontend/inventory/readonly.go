@@ -79,3 +79,10 @@ func (is *ServerImpl) UpdateCachedInventory(ctx context.Context, req *fleet.Upda
 	}
 	return &fleet.UpdateCachedInventoryResponse{}, nil
 }
+
+func (is *ServerImpl) ListDroneDuts(ctx context.Context, req *fleet.ListDroneDutsRequest) (resp *fleet.ListDroneDutsResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	return nil, status.Errorf(codes.Unimplemented, "not yet implemented")
+}
