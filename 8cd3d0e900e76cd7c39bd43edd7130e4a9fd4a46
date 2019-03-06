@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d905e2b5_ff2ab6c2",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/add_account.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T21:24:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5833f370_90c7976b",
+      "range": {
+        "startLine": 75,
+        "startChar": 17,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "8cd3d0e900e76cd7c39bd43edd7130e4a9fd4a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75083ea9_670ff984",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/create.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "201b8bbf_42530f7a",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T21:24:53Z",
+      "side": 1,
+      "message": "The prefix doesn\u0027t seem neccesary for usage errors, becuase the usage line that is about to be printed already includes the idenity of the failing script (or at least, enough info to determine its identity).",
+      "parentUuid": "75083ea9_670ff984",
+      "range": {
+        "startLine": 50,
+        "startChar": 26,
+        "endLine": 50,
+        "endChar": 30
+      },
+      "revId": "8cd3d0e900e76cd7c39bd43edd7130e4a9fd4a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "297d5707_d0baf6fc",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/create.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "8cd3d0e900e76cd7c39bd43edd7130e4a9fd4a46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02144f8f_b62fd993",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/create.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T21:24:53Z",
+      "side": 1,
+      "message": "To be consistent with other success messages in subcommands in qscheduler, sending this to stdout for now.",
+      "parentUuid": "297d5707_d0baf6fc",
+      "range": {
+        "startLine": 90,
+        "startChar": 5,
+        "endLine": 90,
+        "endChar": 11
+      },
+      "revId": "8cd3d0e900e76cd7c39bd43edd7130e4a9fd4a46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
