@@ -22,6 +22,30 @@
       "revId": "cc198bb4b34bbef39bae4d7a4fbb8a146287804a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "386e6c6a_f92ba160",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/mod.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-06T21:19:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "18c0b776_56cc6273",
+      "range": {
+        "startLine": 86,
+        "startChar": 9,
+        "endLine": 86,
+        "endChar": 13
+      },
+      "revId": "cc198bb4b34bbef39bae4d7a4fbb8a146287804a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
