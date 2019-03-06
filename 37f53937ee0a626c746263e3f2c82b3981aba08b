@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "edb5e648_3051b579",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-06T00:28:34Z",
+      "side": 1,
+      "message": "Hm, right. It\u0027s not very meaningful for non-Gerrit reviews since no comments are posted and there\u0027s on concept of \"changed lines\", but right, true would be a reasonable value for non-Gerrit reviews.",
+      "parentUuid": "b264bbd9_c18828c2",
+      "range": {
+        "startLine": 192,
+        "startChar": 22,
+        "endLine": 192,
+        "endChar": 29
+      },
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "db630586_fae086bb",
         "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
         "patchSetId": 1
@@ -269,6 +293,24 @@
       "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5aecd64_bfb6d9a4",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-06T00:28:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "09aaf386_5e97fd81",
+      "revId": "37f53937ee0a626c746263e3f2c82b3981aba08b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

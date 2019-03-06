@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ac9ac34_bbd73dea",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-06T00:28:34Z",
+      "side": 1,
+      "message": "Optional: Another possible way would be:\n\n\t\tfor _, s :\u003d range selections {\n\t\t\ts.Included \u003d false\n\t\t}\n\nBoth ways are fine.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 208,
+        "endChar": 3
+      },
+      "revId": "6f215e2f4af6232c1b8cfb38a89153f6f6821c02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
