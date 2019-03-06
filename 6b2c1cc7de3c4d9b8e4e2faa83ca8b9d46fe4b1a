@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "605084cc_174906bb",
+        "filename": "go/src/infra/tricium/api/bigquery/analyzer-results.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-06T00:36:10Z",
+      "side": 1,
+      "message": "Extra quote character",
+      "range": {
+        "startLine": 35,
+        "startChar": 66,
+        "endLine": 35,
+        "endChar": 67
+      },
+      "revId": "6b2c1cc7de3c4d9b8e4e2faa83ca8b9d46fe4b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d266f1e3_c89b97a9",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-06T00:36:10Z",
+      "side": 1,
+      "message": "Optional: regular double-quote could also be used here for this string.",
+      "range": {
+        "startLine": 388,
+        "startChar": 25,
+        "endLine": 388,
+        "endChar": 26
+      },
+      "revId": "6b2c1cc7de3c4d9b8e4e2faa83ca8b9d46fe4b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47ae6f3c_7b0a7bc3",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 492,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-06T00:36:10Z",
+      "side": 1,
+      "message": "Note, this is an improvement that was mentioned outside review:\n\nPreviously a report-results request would be made even if there were no comments within the changed lines; adding this should reduce the number of requests.",
+      "range": {
+        "startLine": 492,
+        "startChar": 4,
+        "endLine": 492,
+        "endChar": 23
+      },
+      "revId": "6b2c1cc7de3c4d9b8e4e2faa83ca8b9d46fe4b1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
