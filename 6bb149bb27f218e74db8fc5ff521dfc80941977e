@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "55bb7711_6cd77a26",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-06T19:44:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b5467b4_c56e606d",
+      "range": {
+        "startLine": 79,
+        "startChar": 54,
+        "endLine": 79,
+        "endChar": 55
+      },
+      "revId": "6bb149bb27f218e74db8fc5ff521dfc80941977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88818d5f_c533e328",
         "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
         "patchSetId": 2
@@ -60,6 +84,24 @@
       "writtenOn": "2019-03-06T19:22:43Z",
       "side": 1,
       "message": "this is default, so unnecessary",
+      "revId": "6bb149bb27f218e74db8fc5ff521dfc80941977e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb0317d4_9bbd1a3e",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-06T19:44:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88818d5f_c533e328",
       "revId": "6bb149bb27f218e74db8fc5ff521dfc80941977e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
