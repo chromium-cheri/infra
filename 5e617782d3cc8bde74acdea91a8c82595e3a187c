@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e40a839_19cf17a3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-07T20:54:21Z",
+      "side": 1,
+      "message": "There is stutter here.\n\nThe first state refers to qscheduler state, the second to bot state. This is not obvious to the reader.\n\nAlso, you\u0027re encoding one of the fields in the metric name (state vs running).\nWhy not just qscheduler/state/bots\nI don\u0027t see the field `state` being special in any way. You\u0027re merely reporting bot counts split by various fields.",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ec184ce_91c848c6",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-07T20:54:21Z",
+      "side": 1,
+      "message": "description repeats what fields exist and will need to be updated repeatedly / become stale as fields change",
+      "range": {
+        "startLine": 93,
+        "startChar": 34,
+        "endLine": 93,
+        "endChar": 61
+      },
+      "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb01f34d_75857eeb",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-07T20:54:21Z",
+      "side": 1,
+      "message": "Instead of a bool `running`, use a string `state` with values [running, idle] so that you can expand this later if needed.",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13869473_3e29c04e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-07T20:54:21Z",
+      "side": 1,
+      "message": "I can see that. Instead tell me why this is a reasonable fill-in value (i.e., it\u0027s lower than all priorities, or something similar)",
+      "range": {
+        "startLine": 199,
+        "startChar": 55,
+        "endLine": 199,
+        "endChar": 58
+      },
+      "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
