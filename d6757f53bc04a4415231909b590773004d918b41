@@ -16,6 +16,24 @@
       "revId": "d6757f53bc04a4415231909b590773004d918b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b90d116e_af8eb72f",
+        "filename": "go/src/infra/tricium/functions/eslint/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-07T21:41:17Z",
+      "side": 1,
+      "message": "Currently, setup.py will exit and warn if you try to run it on other platforms besides linux-x64, because node is platform specific and we hard-code the platform to fetch.\n\n(The ESLint analyzer can still be tested on other platforms, if you run npm install yourself instead of running setup.py... but then uploading a new version to CIPD won\u0027t work.)\n\nBut I still didn\u0027t like having to list node-v8.12.0-linux-x64 here, which was necessary because if you run setup.py twice in a row, node/ already exists and so the new copy of node is not renamed... so I changed it to only fetch node if node is not already fetched.",
+      "parentUuid": "b77e225f_81e0d195",
+      "revId": "d6757f53bc04a4415231909b590773004d918b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
