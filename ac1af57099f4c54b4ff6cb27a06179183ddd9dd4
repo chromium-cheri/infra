@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1eda3161_b57dad51",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg/dronecfg.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-07T16:29:48Z",
+      "side": 1,
+      "message": "You should run this in a transaction.\n\nWe must guarantee that we never report the same DUT for two drones. This means that \n(a) we must update all drones in a transaction to faithfully snapshot a version of the drone-dut mapping\n(b) we must only ever query the drones directly via the datastore id (i.e. Hostname). e.g.: querying the list of drones and then getting the list of DUTs from them is not allowed.\n\nPlease also add this to the docstring(s) to capture the fleet-wide consistency requirements.",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "ac1af57099f4c54b4ff6cb27a06179183ddd9dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
