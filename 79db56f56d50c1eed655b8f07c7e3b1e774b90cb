@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f6c5b28_9cf5e29b",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/sanitize_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-07T16:12:26Z",
+      "side": 1,
+      "message": "nit: can you break this with ``. go doesn\u0027t specify a column width but does ask us to use our judgement.",
+      "revId": "79db56f56d50c1eed655b8f07c7e3b1e774b90cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
