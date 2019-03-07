@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a8ad609_bfe9b808",
+        "filename": "infra/config/project.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1179484
+      },
+      "writtenOn": "2019-03-07T08:11:02Z",
+      "side": 1,
+      "message": "Old project name is \"infra.git\", generated one is \"infra\". Is it OK to change it? What does this field even affect?\n\nAlso note that e.g. for WebRTC we have uppercase letters in the project name but lucicfg would force us to change it to lowercase due to being shared with LUCI buckets and such.\nhttps://webrtc.googlesource.com/src/+/infra/config/project.cfg",
+      "range": {
+        "startLine": 4,
+        "startChar": 7,
+        "endLine": 4,
+        "endChar": 16
+      },
+      "revId": "9b21cb533922b16b337fa0cda4a29365eb5ae901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
