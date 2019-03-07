@@ -22,6 +22,30 @@
       "revId": "92e50adcc12928811d2c6f3e1c9dd26af339b201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c06a806_b0066d54",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-07T22:48:08Z",
+      "side": 1,
+      "message": "not ready for that yet. Need to migrate old entities first",
+      "parentUuid": "e6994e59_3fb29808",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 10
+      },
+      "revId": "92e50adcc12928811d2c6f3e1c9dd26af339b201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
