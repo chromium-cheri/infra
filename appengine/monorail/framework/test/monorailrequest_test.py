@@ -217,6 +217,26 @@ class MonorailRequestUnitTest(unittest.TestCase):
     self.assertEquals('foo OR bar', mr.query)
     self.assertEquals(50, mr.num)
 
+  def testParseQueryParameters_ModeMissing(self):
+    mr = self._MRWithMockRequest(
+        '/p/proj/issues/list?q=foo+OR+bar&num=50')
+    self.assertEquals('list', mr.mode)
+
+  def testParseQueryParameters_ModeList(self):
+    mr = self._MRWithMockRequest(
+        '/p/proj/issues/list?q=foo+OR+bar&num=50&mode=')
+    self.assertEquals('list', mr.mode)
+
+  def testParseQueryParameters_ModeGrid(self):
+    mr = self._MRWithMockRequest(
+        '/p/proj/issues/list?q=foo+OR+bar&num=50&mode=grid')
+    self.assertEquals('grid', mr.mode)
+
+  def testParseQueryParameters_ModeChart(self):
+    mr = self._MRWithMockRequest(
+        '/p/proj/issues/list?q=foo+OR+bar&num=50&mode=chart')
+    self.assertEquals('chart', mr.mode)
+
   def testParseRequest_Scheme(self):
     mr = self._MRWithMockRequest('/p/proj/')
     self.assertEquals('http', mr.request.scheme)
