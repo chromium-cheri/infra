@@ -39,8 +39,6 @@ def main():
             'node/bin/node',
             'node/lib/node_modules/npm/bin/npm-cli.js',
             'install',
-            'eslint',
-            'eslint-config-google',
         ])
     except subprocess.CalledProcessError:
         print('Failed in installing eslint dependencies')
