@@ -16,6 +16,24 @@
       "revId": "8e58f1984655c425e9bd2dde09fc8c71d3a3a13e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e253bcc2_23b8f261",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/package-lock.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 2790,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-07T17:57:39Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "3e19a775_6d45cfac",
+      "revId": "8e58f1984655c425e9bd2dde09fc8c71d3a3a13e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
