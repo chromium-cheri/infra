@@ -29,6 +29,8 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
       debug=True)
 
   @mock.patch.object(completed_build_pubsub_ingestor,
+                     '_HandlePossibleFailuresInBuild')
+  @mock.patch.object(completed_build_pubsub_ingestor,
                      '_HandlePossibleCodeCoverageBuild')
   @mock.patch.object(FinditHttpClient, 'Post')
   def testSucessfulPushCIBuild(self, mock_post, *_):
@@ -61,7 +63,9 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
                     json.dumps({
                         'build': {
                             'project': 'chromium',
-                            'status': 'COMPLETED'
+                            'bucket': 'luci.chromium.ci',
+                            'status': 'COMPLETED',
+                            'parameters_json': '{"builder_name": "builder"}',
                         }
                     })),
         },
@@ -79,6 +83,8 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
     self.assertEqual(1, len(json.loads(response.body)['created_rows']))
 
   @mock.patch.object(completed_build_pubsub_ingestor,
+                     '_HandlePossibleFailuresInBuild')
+  @mock.patch.object(completed_build_pubsub_ingestor,
                      '_HandlePossibleCodeCoverageBuild')
   @mock.patch.object(FinditHttpClient, 'Post')
   def testPushNoBuild(self, mock_post, *_):
@@ -95,7 +101,10 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
                     json.dumps({
                         'build': {
                             'project': 'chromium',
-                            'status': 'COMPLETED'
+                            'bucket': 'luci.chromium.ci',
+                            'status': 'COMPLETED',
+                            'result': 'SUCCESS',
+                            'parameters_json': '{"builder_name": "builder"}',
                         }
                     })),
         },
@@ -104,6 +113,8 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
         '/index-isolated-builds?format=json', params=request_body, status=404)
     self.assertEqual(404, response.status_int)
 
+  @mock.patch.object(completed_build_pubsub_ingestor,
+                     '_HandlePossibleFailuresInBuild')
   @mock.patch.object(completed_build_pubsub_ingestor,
                      '_HandlePossibleCodeCoverageBuild')
   @mock.patch.object(FinditHttpClient, 'Post')
@@ -118,7 +129,9 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
                     json.dumps({
                         'build': {
                             'project': 'chromium',
-                            'status': 'PENDING'
+                            'bucket': 'luci.chromium.ci',
+                            'status': 'PENDING',
+                            'parameters_json': '{"builder_name": "builder"}',
                         }
                     })),
         },
@@ -128,6 +141,8 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
     self.assertFalse(mock_post.called)
     self.assertEqual(200, response.status_int)
 
+  @mock.patch.object(completed_build_pubsub_ingestor,
+                     '_HandlePossibleFailuresInBuild')
   @mock.patch.object(completed_build_pubsub_ingestor,
                      '_HandlePossibleCodeCoverageBuild')
   @mock.patch.object(FinditHttpClient, 'Post')
@@ -140,6 +155,8 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
     self.assertFalse(mock_post.called)
     self.assertEqual(200, response.status_int)
 
+  @mock.patch.object(completed_build_pubsub_ingestor,
+                     '_HandlePossibleFailuresInBuild')
   @mock.patch.object(completed_build_pubsub_ingestor,
                      '_HandlePossibleCodeCoverageBuild')
   @mock.patch.object(FinditHttpClient, 'Post')
@@ -171,7 +188,9 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
                     json.dumps({
                         'build': {
                             'project': 'chromium',
-                            'status': 'COMPLETED'
+                            'bucket': 'luci.chromium.ci',
+                            'status': 'COMPLETED',
+                            'parameters_json': '{"builder_name": "builder"}',
                         }
                     })),
         },
@@ -181,6 +200,8 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
     self.assertEqual(200, response.status_int)
     self.assertNotIn('created_rows', response.body)
 
+  @mock.patch.object(completed_build_pubsub_ingestor,
+                     '_HandlePossibleFailuresInBuild')
   @mock.patch.object(completed_build_pubsub_ingestor,
                      '_HandlePossibleCodeCoverageBuild')
   @mock.patch.object(FinditHttpClient, 'Post')
@@ -213,7 +234,9 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
                     json.dumps({
                         'build': {
                             'project': 'chromium',
-                            'status': 'COMPLETED'
+                            'bucket': 'luci.chromium.ci',
+                            'status': 'COMPLETED',
+                            'parameters_json': '{"builder_name": "builder"}',
                         }
                     })),
         },
@@ -223,6 +246,8 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
     self.assertEqual(200, response.status_int)
     self.assertNotIn('created_rows', response.body)
 
+  @mock.patch.object(completed_build_pubsub_ingestor,
+                     '_HandlePossibleFailuresInBuild')
   @mock.patch.object(completed_build_pubsub_ingestor,
                      '_HandlePossibleCodeCoverageBuild')
   @mock.patch.object(FinditHttpClient, 'Post')
@@ -265,7 +290,9 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
                     json.dumps({
                         'build': {
                             'project': 'chromium',
-                            'status': 'COMPLETED'
+                            'bucket': 'luci.chromium.ci',
+                            'status': 'COMPLETED',
+                            'parameters_json': '{"builder_name": "builder"}',
                         }
                     })),
         },
@@ -285,6 +312,8 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
     self.assertEqual('linux_chromium_compile_dbg_ng', entry.builder_name)
 
   @mock.patch.object(completed_build_pubsub_ingestor,
+                     '_HandlePossibleFailuresInBuild')
+  @mock.patch.object(completed_build_pubsub_ingestor,
                      '_HandlePossibleCodeCoverageBuild')
   @mock.patch.object(FinditHttpClient, 'Post')
   def testPushIgnoreV2Push(self, mock_post, *_):
@@ -299,7 +328,9 @@ class CompletedBuildPubsubIngestorTest(AppengineTestCase):
                     json.dumps({
                         'build': {
                             'project': 'chromium',
-                            'status': 'COMPLETED'
+                            'bucket': 'luci.chromium.ci',
+                            'status': 'COMPLETED',
+                            'parameters_json': '{"builder_name": "builder"}',
                         }
                     })),
         },
