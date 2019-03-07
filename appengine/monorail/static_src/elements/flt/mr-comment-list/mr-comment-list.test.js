@@ -3,16 +3,16 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
-import {MrComments} from './mr-comments.js';
+import {MrCommentList} from './mr-comment-list.js';
 import {flush} from '@polymer/polymer/lib/utils/flush.js';
 import {actionType} from '../../redux/redux-mixin.js';
 
 
 let element;
 
-suite('mr-comments', () => {
+suite('mr-comment-list', () => {
   setup(() => {
-    element = document.createElement('mr-comments');
+    element = document.createElement('mr-comment-list');
     document.body.appendChild(element);
     element.comments = [
       {
@@ -63,7 +63,7 @@ suite('mr-comments', () => {
   });
 
   test('initializes', () => {
-    assert.instanceOf(element, MrComments);
+    assert.instanceOf(element, MrCommentList);
   });
 
   test('scrolls to comment', () => {
