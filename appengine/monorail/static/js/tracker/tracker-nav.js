@@ -69,8 +69,31 @@ function TKR_getSearchColspecElement() {
  * @return {Element} artifact query form field, or undefined.
  */
 function TKR_getArtifactSearchField() {
-  let qq = document.getElementById('qq');
-  return qq ? qq.firstChild : undefined;
+  let element = document.querySelector('mr-header');
+
+  if (!element) return;
+  element = element.shadowRoot.querySelector('mr-search-bar');
+
+  if (!element) return;
+
+  return element.shadowRoot.querySelector('#searchq');
+}
+
+
+
+/**
+ * Get the can selector. This function
+ * @return {Element} can input element.
+ */
+function TKR_getArtifactCanField() {
+  let element = document.querySelector('mr-header');
+
+  if (!element) return;
+  element = element.shadowRoot.querySelector('mr-search-bar');
+
+  if (!element) return;
+
+  return element.shadowRoot.querySelector('#can');
 }
 
 
@@ -142,7 +165,7 @@ function TKR_filterTo(prefix, suffix) {
   }
 
   newQuery += prefix + op + suffix;
-  let url = 'list?can=' + $('can').value + '&q=' + newQuery;
+  let url = 'list?can=' + TKR_getArtifactCanField().value + '&q=' + newQuery;
   if ($('sort') && $('sort').value) url += '&sort=' + $('sort').value;
   url += '&colspec=' + TKR_getColspecElement().value;
   TKR_go(url);
@@ -174,7 +197,7 @@ function TKR_addSort(colname, descending) {
 
   let isHotlist = window.location.href.includes('/hotlists/');
   let url = isHotlist ? ($('hotlist_name').value + '?') : ('list?');
-  url += ('can='+ $('can').value + '&q=' +
+  url += ('can='+ TKR_getArtifactCanField().value + '&q=' +
       TKR_getArtifactSearchField().value);
   url += '&sort=' + specs.join('+');
   url += '&colspec=' + TKR_getColspecElement().value;
