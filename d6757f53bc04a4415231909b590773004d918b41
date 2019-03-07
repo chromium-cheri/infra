@@ -34,6 +34,24 @@
       "revId": "d6757f53bc04a4415231909b590773004d918b41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d8dffc81_57605051",
+        "filename": "go/src/infra/tricium/functions/eslint/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-07T21:41:56Z",
+      "side": 1,
+      "message": "Fair enough",
+      "parentUuid": "b90d116e_af8eb72f",
+      "revId": "d6757f53bc04a4415231909b590773004d918b41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
