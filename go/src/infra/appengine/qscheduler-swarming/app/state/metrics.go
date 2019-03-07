@@ -88,6 +88,14 @@ var (
 		field.Int("priority"),
 	)
 
+	gaugeBotState = metric.NewInt(
+		"qscheduler/state/bot_state",
+		"The number of bots in a given running/idle + priority state.",
+		nil,
+		field.Bool("running"),
+		field.Int("priority"),
+	)
+
 	gaugeProtoSize = metric.NewInt(
 		"qscheduler/store/proto_size",
 		"Size of a loaded store proto.",
@@ -171,8 +179,11 @@ func recordStateGaugeMetrics(ctx context.Context, s *scheduler.Scheduler, schedu
 	gaugeQueueSize.Set(ctx, int64(len(s.GetWaitingRequests())), schedulerID)
 
 	var runningPerPriority [scheduler.NumPriorities + 1]int64
+	var idleBots int64
 	for _, w := range s.GetWorkers() {
-		if !w.IsIdle() {
+		if w.IsIdle() {
+			idleBots++
+		} else {
 			priority := int(w.RunningPriority())
 			if priority < 0 {
 				priority = 0
@@ -185,8 +196,11 @@ func recordStateGaugeMetrics(ctx context.Context, s *scheduler.Scheduler, schedu
 	}
 	// TODO(akeshet): Include accurate information on priority of queued tasks, rather than arbitrary NumPriorities value.
 	gaugeTaskState.Set(ctx, int64(len(s.GetWaitingRequests())), schedulerID, false, scheduler.NumPriorities)
+	// Note: We are using NumPriorities as a filler value for idle bots.
+	gaugeBotState.Set(ctx, idleBots, schedulerID, false, scheduler.NumPriorities)
 	for priority, val := range runningPerPriority {
 		gaugeTaskState.Set(ctx, val, schedulerID, true, priority)
+		gaugeBotState.Set(ctx, val, schedulerID, true, priority)
 	}
 }
 
