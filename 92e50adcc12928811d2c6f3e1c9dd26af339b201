@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6994e59_3fb29808",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-07T22:47:12Z",
+      "side": 1,
+      "message": "should this be `self.is_luci_stored or ...`?",
+      "range": {
+        "startLine": 218,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 10
+      },
+      "revId": "92e50adcc12928811d2c6f3e1c9dd26af339b201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
