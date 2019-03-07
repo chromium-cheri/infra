@@ -22,6 +22,30 @@
       "revId": "9b21cb533922b16b337fa0cda4a29365eb5ae901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260e5230_b41918dc",
+        "filename": "infra/config/project.cfg",
+        "patchSetId": 4
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-07T17:46:32Z",
+      "side": 1,
+      "message": "\u003e Old project name is \"infra.git\", generated one is \"infra\". Is it OK to change it? What does this field even affect?\n\nAFAIK, nothing is using it, so it is safe to change it.",
+      "parentUuid": "7a8ad609_bfe9b808",
+      "range": {
+        "startLine": 4,
+        "startChar": 7,
+        "endLine": 4,
+        "endChar": 16
+      },
+      "revId": "9b21cb533922b16b337fa0cda4a29365eb5ae901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
