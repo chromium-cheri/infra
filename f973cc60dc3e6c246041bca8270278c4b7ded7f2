@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63bfeb89_f3021de2",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-07T23:19:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this level of splitting up reducers. I wonder if it might make sense to group user data together, for example, into a single reducer rather than splitting to this degree. But  I\u0027m not really sure what\u0027s more standard here. \n\nWould you be willing to comment on the tradeoffs of this approach so that I have a bit more context?",
+      "range": {
+        "startLine": 440,
+        "startChar": 0,
+        "endLine": 446,
+        "endChar": 3
+      },
+      "revId": "f973cc60dc3e6c246041bca8270278c4b7ded7f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
