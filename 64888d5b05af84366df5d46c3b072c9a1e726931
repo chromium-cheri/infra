@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "018835be_a8c91a81",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internal-print-dut-dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-07T16:14:37Z",
+      "side": 1,
+      "message": "is a lie, sir!",
+      "revId": "64888d5b05af84366df5d46c3b072c9a1e726931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d169633_1acbcc90",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internal-print-dut-dimensions.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-07T16:14:37Z",
+      "side": 1,
+      "message": "Doesn\u0027t golint complain about missing docstring?",
+      "range": {
+        "startLine": 92,
+        "startChar": 21,
+        "endLine": 92,
+        "endChar": 27
+      },
+      "revId": "64888d5b05af84366df5d46c3b072c9a1e726931",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
