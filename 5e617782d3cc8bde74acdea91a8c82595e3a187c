@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c1a79725_fc9df9da",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-07T22:58:33Z",
+      "side": 1,
+      "message": "Done. Also updated task_state to be consistent with this. That metric hasn\u0027t been pushed to prod yet so this is fine to do.",
+      "parentUuid": "3e40a839_19cf17a3",
+      "range": {
+        "startLine": 92,
+        "startChar": 14,
+        "endLine": 92,
+        "endChar": 29
+      },
+      "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ec184ce_91c848c6",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e89e9a_5bc6d70d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-07T22:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ec184ce_91c848c6",
+      "range": {
+        "startLine": 93,
+        "startChar": 34,
+        "endLine": 93,
+        "endChar": 61
+      },
+      "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9cceaee0_29fed570",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-07T22:58:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb01f34d_75857eeb",
+      "range": {
+        "startLine": 95,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 24
+      },
+      "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13869473_3e29c04e",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58cd0c9f_275951af",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-07T22:58:33Z",
+      "side": 1,
+      "message": "Dropped the comment, it doesn\u0027t add value.",
+      "parentUuid": "13869473_3e29c04e",
+      "range": {
+        "startLine": 199,
+        "startChar": 55,
+        "endLine": 199,
+        "endChar": 58
+      },
+      "revId": "5e617782d3cc8bde74acdea91a8c82595e3a187c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
