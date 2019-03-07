@@ -164,6 +164,30 @@
       "revId": "b2804b245c1fd7ebed66552350fecf2abf00eb47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e415e52_438c06ff",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_retried_builds.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-07T01:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b52c22bf_2f307f46",
+      "range": {
+        "startLine": 140,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 53
+      },
+      "revId": "b2804b245c1fd7ebed66552350fecf2abf00eb47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

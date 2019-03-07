@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55bede80_46b4a5a6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-07T01:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afc2ce93_ea887dcc",
+      "range": {
+        "startLine": 11,
+        "startChar": 27,
+        "endLine": 11,
+        "endChar": 34
+      },
+      "revId": "4d041642c85ee0f0b972d66f7238ef2a9b56d323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "887f66c6_aa413c03",
         "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retries_steps.sql",
         "patchSetId": 7
@@ -45,6 +69,30 @@
       "revId": "4d041642c85ee0f0b972d66f7238ef2a9b56d323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bd05423_61388204",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.cq_builds_with_retries_steps.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-07T01:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "887f66c6_aa413c03",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 37
+      },
+      "revId": "4d041642c85ee0f0b972d66f7238ef2a9b56d323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
