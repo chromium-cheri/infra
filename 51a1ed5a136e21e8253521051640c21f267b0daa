@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "18eb1582_33657111",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler_view.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-07T23:14:35Z",
+      "side": 1,
+      "message": "Oops, this was backwards indeed. Fixed here and below.",
+      "parentUuid": "945a5770_c6450916",
+      "range": {
+        "startLine": 50,
+        "startChar": 15,
+        "endLine": 50,
+        "endChar": 40
+      },
+      "revId": "51a1ed5a136e21e8253521051640c21f267b0daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f54c4adb_35e606d3",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "51a1ed5a136e21e8253521051640c21f267b0daa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51d40237_a93bd1ed",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/state.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-07T23:14:35Z",
+      "side": 1,
+      "message": "no, latestConfirmedTime() points to private members of worker or the request it is running.",
+      "parentUuid": "f54c4adb_35e606d3",
+      "range": {
+        "startLine": 155,
+        "startChar": 10,
+        "endLine": 155,
+        "endChar": 29
+      },
+      "revId": "51a1ed5a136e21e8253521051640c21f267b0daa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
