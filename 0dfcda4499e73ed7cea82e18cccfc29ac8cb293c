@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e1ea6ac_94268236",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/metrics/dut_utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-07T19:41:59Z",
+      "side": 1,
+      "message": "At first I assumed we would re-use the existing metric. I think I like this better though. We can always build Join queries if we really need to put them side by side.",
+      "revId": "0dfcda4499e73ed7cea82e18cccfc29ac8cb293c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e1e156bf_74ab1a99",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/metrics/dut_utilization.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-07T19:41:59Z",
+      "side": 1,
+      "message": "Wow, I was somehow unaware that you could use a struct as a map key in golang.",
+      "revId": "0dfcda4499e73ed7cea82e18cccfc29ac8cb293c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
