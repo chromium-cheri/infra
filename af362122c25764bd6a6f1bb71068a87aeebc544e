@@ -62,6 +62,30 @@
       "revId": "af362122c25764bd6a6f1bb71068a87aeebc544e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aab35ee4_a5499859",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-07T00:52:42Z",
+      "side": 1,
+      "message": "Meta-nit for Tiff:  This could be part of the chops UI checklist or some other chops style guide doc.  When I was first told this, I didn\u0027t see how it would make things line up.  It only made sense to me after I tried it with some designs that completely avoid borders.",
+      "parentUuid": "1b0d3846_2de46a7a",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "af362122c25764bd6a6f1bb71068a87aeebc544e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
