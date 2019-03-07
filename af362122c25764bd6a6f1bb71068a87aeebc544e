@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e80e9a5_200f4773",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-07T00:37:47Z",
+      "side": 1,
+      "message": "Nit: The new spam icon feels a little off center compared to the issue header text. Consider making this h1 element a flexbox and using align-items: center to help make the items feel a bit more aligned.",
+      "range": {
+        "startLine": 45,
+        "startChar": 8,
+        "endLine": 45,
+        "endChar": 12
+      },
+      "revId": "af362122c25764bd6a6f1bb71068a87aeebc544e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e6e5120_79981a04",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-07T00:37:47Z",
+      "side": 1,
+      "message": "Rather than pure red, consider using a color from the 2014 Material Design color palette: https://material.io/design/color/the-color-system.html#tools-for-picking-colors \n\nI think Red-500 ( #F44336 ) would be closest to red here though you could also consider going one shade darker to increase contrast for the white text.",
+      "revId": "af362122c25764bd6a6f1bb71068a87aeebc544e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0d3846_2de46a7a",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-07T00:37:47Z",
+      "side": 1,
+      "message": "Nit: I like to use powers of 2 (in px; 1px, 2px, 4px, 8px for example) for horizontal margins rather than ems. This naturally makes the margins between different elements on the page line up nicely/match, which can help create a clean, nicely aligned look. So this could be like 4px or 8px.",
+      "range": {
+        "startLine": 74,
+        "startChar": 10,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "af362122c25764bd6a6f1bb71068a87aeebc544e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
