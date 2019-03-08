@@ -46,6 +46,30 @@
       "revId": "e468b16f58fcaeab6992f18e6772e96671860388",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b236cefa_124fea97",
+        "filename": "infra/config/generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-08T20:21:25Z",
+      "side": 0,
+      "message": "oh, that was probably oversight when I set up CQ in the first place :(",
+      "parentUuid": "6fbe20f8_5a63cf5d",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 58,
+        "endChar": 5
+      },
+      "revId": "e468b16f58fcaeab6992f18e6772e96671860388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
