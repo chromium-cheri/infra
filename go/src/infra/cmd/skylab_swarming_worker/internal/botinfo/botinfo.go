@@ -48,10 +48,6 @@ func Marshal(bi *BotInfo) ([]byte, error) {
 // Unmarshal decodes BotInfo from the encoded data.
 func Unmarshal(data []byte, bi *BotInfo) error {
 	if err := json.Unmarshal(data, bi); err != nil {
-		// TODO(crbug/939879) Temporary attempt to parse from legacy format.
-		if ierr := unmarshalLegacy(data, bi); ierr == nil {
-			return nil
-		}
 		return err
 	}
 	if bi.ProvisionableLabels == nil {
