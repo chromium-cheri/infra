@@ -22,6 +22,29 @@
       "revId": "3d68741a400e3154a36550278c97f7adcd3dda77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b794bca5_10dd22fe",
+        "filename": "infra/config/luci-scheduler.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-08T21:06:44Z",
+      "side": 0,
+      "message": ":)",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 43
+      },
+      "revId": "3d68741a400e3154a36550278c97f7adcd3dda77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
