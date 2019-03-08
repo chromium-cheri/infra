@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95140f14_5475928f",
+        "filename": "appengine/monorail/static_src/elements/ezt-comments.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-08T23:33:17Z",
+      "side": 1,
+      "message": "Nit: I think Polymer should automatically parse JSON strings passed into properties with types like Object or Array, so you might be able to remove the extra JSON parsing step and pass the comment JSON directly to comments instead.",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "d5b1a47e209476e4e9209bd94131f918b396a67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dab7c353_e912b29d",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-08T23:33:17Z",
+      "side": 1,
+      "message": "Thanks for this logic change. I believe this would actually end up resolving https://bugs.chromium.org/p/monorail/issues/detail?id\u003d5048 so feel free to link that bug to this CL or to move this fix to a separate CL if you prefer.",
+      "revId": "d5b1a47e209476e4e9209bd94131f918b396a67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
