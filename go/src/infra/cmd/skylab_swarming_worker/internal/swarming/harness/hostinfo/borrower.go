@@ -23,8 +23,10 @@ type Borrower struct {
 // the HostInfo.  The returned Borrower should be closed to return any
 // relevant HostInfo changes back to the BotInfo.
 func BorrowBotInfo(hi *hostinfo.HostInfo, bi *botinfo.BotInfo) *Borrower {
-	for label, value := range bi.ProvisionableLabels {
-		hi.Labels = append(hi.Labels, fmt.Sprintf("%s:%s", label, value))
+	for label, values := range bi.ProvisionableLabels {
+		for _, value := range values {
+			hi.Labels = append(hi.Labels, fmt.Sprintf("%s:%s", label, value))
+		}
 	}
 	for attribute, value := range bi.ProvisionableAttributes {
 		hi.Attributes[attribute] = value
@@ -50,8 +52,10 @@ func (b *Borrower) Close() error {
 		if len(parts) != 2 {
 			continue
 		}
-		if _, ok := provisionableLabelKeys[parts[0]]; ok {
-			bi.ProvisionableLabels[parts[0]] = parts[1]
+		key := parts[0]
+		value := parts[1]
+		if _, ok := provisionableLabelKeys[key]; ok {
+			bi.ProvisionableLabels[key] = append(bi.ProvisionableLabels[key], value)
 		}
 	}
 	for attribute, value := range hi.Attributes {

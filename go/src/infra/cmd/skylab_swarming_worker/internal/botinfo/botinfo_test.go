@@ -15,8 +15,8 @@ func TestMarshalAndUnmarshal(t *testing.T) {
 	bi := BotInfo{
 		HostState: HostReady,
 		ProvisionableLabels: ProvisionableLabels{
-			"cros-version":        "lumpy-release/R00-0.0.0.0",
-			"firmware-ro-version": "Google_000",
+			"cros-version":        []string{"lumpy-release/R00-0.0.0.0"},
+			"firmware-ro-version": []string{"Google_000"},
 		},
 		ProvisionableAttributes: ProvisionableAttributes{
 			"job_repo_url": "http://127.0.0.1",
@@ -54,5 +54,44 @@ func TestUnmarshalInitializesBotInfo(t *testing.T) {
 	}
 	if !reflect.DeepEqual(bi, exp) {
 		t.Errorf("Got %v, expected %v", bi, exp)
+	}
+}
+
+// Test that Loading BotInfo works from legacy format.
+//
+// TODO(crbug/939879) Delete this test once all bots have migrated off of the
+// legacy format.
+func TestCompatibility(t *testing.T) {
+	t.Parallel()
+	expected := BotInfo{
+		HostState: HostReady,
+		ProvisionableLabels: ProvisionableLabels{
+			"cros-version":        []string{"lumpy-release/R00-0.0.0.0"},
+			"firmware-ro-version": []string{"Google_000"},
+		},
+		ProvisionableAttributes: ProvisionableAttributes{
+			"job_repo_url": "http://127.0.0.1",
+		},
+	}
+	data, err := marshalLegacy(&botInfoLegacy{
+		HostState: HostReady,
+		ProvisionableLabels: provisionableLabelsLegacy{
+			"cros-version":        "lumpy-release/R00-0.0.0.0",
+			"firmware-ro-version": "Google_000",
+		},
+		ProvisionableAttributes: ProvisionableAttributes{
+			"job_repo_url": "http://127.0.0.1",
+		},
+	})
+	if err != nil {
+		t.Fatalf("Error dumping dimensions: %s", err)
+	}
+	var got BotInfo
+	err = Unmarshal(data, &got)
+	if err != nil {
+		t.Fatalf("Error loading test file: %s", err)
+	}
+	if !reflect.DeepEqual(got, expected) {
+		t.Errorf("Got %#v, expected %v", got, expected)
 	}
 }
