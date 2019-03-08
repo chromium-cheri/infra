@@ -153,10 +153,6 @@ func (c *cookRun) runRecipe(ctx context.Context, env environ.Env) *build.BuildRu
 		return fail(errors.Annotate(err, "failed to prepare workdir").Err())
 	}
 
-	// Tell the recipe to write the result protobuf message to a file and read
-	// it below.
-	c.engine.outputResultJSONFile = filepath.Join(c.TempDir, "recipe-result.json")
-
 	// Run the recipe in the appropriate auth context by exporting it into the
 	// environ of the recipe engine.
 	recipeEnv := c.recipeAuth.ExportIntoEnv(env)
@@ -166,39 +162,6 @@ func (c *cookRun) runRecipe(ctx context.Context, env environ.Env) *build.BuildRu
 		return fail(errors.Annotate(err, "failed to run recipe").Err())
 	}
 	setAnnotationText(result.Annotations)
-
-	// Now read the recipe result file.
-	recipeResultFile, err := os.Open(c.engine.outputResultJSONFile)
-	if err != nil {
-		// The recipe result file must exist and be readable.
-		// If it is not, it is a fatal error.
-		return fail(errors.Annotate(err,
-			"could not read recipe result file at %q", c.engine.outputResultJSONFile).Err())
-	}
-	defer recipeResultFile.Close()
-
-	if c.RecipeResultByteLimit > 0 {
-		st, err := recipeResultFile.Stat()
-		if err != nil {
-			return fail(errors.Annotate(err,
-				"could not stat recipe result file at %q", c.engine.outputResultJSONFile).Err())
-		}
-
-		if sz := st.Size(); sz > int64(c.RecipeResultByteLimit) {
-			return fail(errors.Reason("recipe result file is %d bytes which is more than %d",
-				sz, c.RecipeResultByteLimit).Err())
-		}
-	}
-
-	result.RecipeResult = &recipe_engine.Result{}
-	err = (&jsonpb.Unmarshaler{
-		AllowUnknownFields: true,
-	}).Unmarshal(recipeResultFile, result.RecipeResult)
-	if err != nil {
-		return fail(errors.Annotate(err, "could not parse recipe result").Err())
-	}
-
-	// TODO(nodir): verify consistency between result.Build and result.RecipeResult.
 
 	if result.RecipeResult.GetFailure() != nil && result.RecipeResult.GetFailure().GetFailure() == nil {
 		// The recipe run has failed and the failure type is not step failure.
@@ -210,6 +173,35 @@ func (c *cookRun) runRecipe(ctx context.Context, env environ.Env) *build.BuildRu
 	}
 
 	return result
+}
+
+func (c *cookRun) readRecipeResult(path string) (*recipe_engine.Result, error) {
+	// Now read the recipe result file.
+	recipeResultFile, err := os.Open(c.engine.outputResultJSONFile)
+	if err != nil {
+		// The recipe result file must exist and be readable.
+		// If it is not, it is a fatal error.
+		return nil, errors.Annotate(err, "could not read recipe result file at %q", c.engine.outputResultJSONFile).Err()
+	}
+	defer recipeResultFile.Close()
+
+	if c.RecipeResultByteLimit > 0 {
+		st, err := recipeResultFile.Stat()
+		if err != nil {
+			return nil, errors.Annotate(err, "could not stat recipe result file at %q", c.engine.outputResultJSONFile).Err()
+		}
+
+		if sz := st.Size(); sz > int64(c.RecipeResultByteLimit) {
+			return nil, errors.Reason("recipe result file is %d bytes which is more than %d", sz, c.RecipeResultByteLimit).Err()
+		}
+	}
+
+	ret := &recipe_engine.Result{}
+	err = (&jsonpb.Unmarshaler{AllowUnknownFields: true}).Unmarshal(recipeResultFile, ret)
+	if err != nil {
+		return nil, errors.Annotate(err, "could not parse recipe result").Err()
+	}
+	return ret, nil
 }
 
 // pathModuleProperties returns properties for the "recipe_engine/path" module.
@@ -625,7 +617,7 @@ func (c *cookRun) newButler(ctx context.Context, out output.Output, env environ.
 //	- Hook its output streams up through an Annotee processor.
 //	- Wait for the subprocess to finish.
 //	- Shut down the Butler instance.
-// Writes res.RecipeExitCode and res.Annotations on success.
+// On success, sets res.RecipeExitCode, res.RecipeResult and res.Annotations.
 func (c *cookRun) runWithLogdogButler(ctx context.Context, env environ.Env, res *build.BuildRunResult) (err error) {
 	log.Infof(ctx, "Using LogDog URL: %s", &c.AnnotationURL)
 
@@ -689,6 +681,10 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, env environ.Env, res 
 	b.AddStreamServer(streamServer)
 	streamServer = nil
 
+	// Tell the recipe to write the result protobuf message to a file and read
+	// it below.
+	c.engine.outputResultJSONFile = filepath.Join(c.TempDir, "recipe-result.json")
+
 	// Start our bootstrapped subprocess.
 	//
 	// We need to consume all of its streams prior to waiting for completion (see
@@ -743,6 +739,26 @@ func (c *cookRun) runWithLogdogButler(ctx context.Context, env environ.Env, res 
 		res.RecipeExitCode = &build.OptionalInt32{Value: int32(waitRC)}
 	case waitErr != nil:
 		return errors.Annotate(waitErr, "failed to Wait() for process").Err()
+	}
+
+	// Read the recipe result file.
+	if res.RecipeResult, err = c.readRecipeResult(c.engine.outputResultJSONFile); err != nil {
+		return err
+	}
+
+	// Make a final UpdateBuild call.
+	if c.bu != nil {
+		// The final UpdateBuild call is critical.
+		// If it fails, it is fatal to the build.
+
+		req, err := c.bu.ParseAnnotations(ctx, res.Annotations)
+		if err != nil {
+			return errors.Annotate(err, "failed to parse final annotations").Err()
+		}
+
+		if err := c.bu.UpdateBuild(ctx, req); err != nil {
+			return errors.Annotate(err, "failed to send final build state to buildbucket").Err()
+		}
 	}
 
 	return nil
@@ -811,24 +827,8 @@ func (c *cookRun) watchSubprocessOutput(ctx context.Context, annStreamName types
 		}
 	}
 
-	// Read the final annotation.
-	final := annoteeProcessor.Finish().RootStep().Proto()
-
-	// Make a final UpdateBuild call.
-	if c.bu != nil {
-		// The final UpdateBuild call is critical.
-		// If it fails, it is fatal to the build.
-
-		req, err := c.bu.ParseAnnotations(ctx, final)
-		if err != nil {
-			return nil, errors.Annotate(err, "failed to parse final annotations").Err()
-		}
-
-		if err := c.bu.UpdateBuild(ctx, req); err != nil {
-			return nil, errors.Annotate(err, "failed to send final build state to buildbucket").Err()
-		}
-	}
-	return final, nil
+	// Return the final annotation.
+	return annoteeProcessor.Finish().RootStep().Proto(), nil
 }
 
 // newBuildUpdater creates a buildUpdater that uses system auth for RPCs.

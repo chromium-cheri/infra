@@ -112,7 +112,7 @@ func (b *buildUpdater) updateBuildBytes(ctx context.Context, annBytes []byte) er
 	return b.UpdateBuild(ctx, req)
 }
 
-// UpdateBuild updates a build on the buildbucket server.
+// UpdateBuild update a build on the buildbucket server.
 // Includes a build token in the request.
 func (b *buildUpdater) UpdateBuild(ctx context.Context, req *buildbucketpb.UpdateBuildRequest) error {
 	ctx = metadata.NewOutgoingContext(ctx, metadata.Pairs(buildbucket.BuildTokenHeader, b.buildToken))
@@ -120,7 +120,7 @@ func (b *buildUpdater) UpdateBuild(ctx context.Context, req *buildbucketpb.Updat
 	return err
 }
 
-// ParseAnnotations converts an annotation proto to a UpdateBuildRequest that
+// ParseRequest converts an annotation proto to a UpdateBuildRequest that
 // updates steps and output properties.
 func (b *buildUpdater) ParseAnnotations(ctx context.Context, ann *milo.Step) (*buildbucketpb.UpdateBuildRequest, error) {
 	steps, err := buildbucket.ConvertBuildSteps(ctx, ann.Substep, b.annAddr)
