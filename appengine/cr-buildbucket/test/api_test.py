@@ -30,6 +30,7 @@ import user
 import validation
 
 future = test_util.future
+future_exception = test_util.future_exception
 
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 
@@ -399,6 +400,31 @@ class ScheduleBuildTests(BaseTestCase):
         req,
         expected_code=prpc.StatusCode.PERMISSION_DENIED
     )
+
+  @mock.patch('creation.add_async', autospec=True)
+  def test_expected_exception(self, add_async):
+    add_async.return_value = future_exception(
+        errors.BuilderNotFoundError('404'))
+    req = rpc_pb2.ScheduleBuildRequest(
+        builder=dict(project='chromium', bucket='try', builder='linux'),
+        request_id='0',
+    )
+    self.call(
+        self.api.ScheduleBuild,
+        req,
+        expected_code=prpc.StatusCode.NOT_FOUND,
+        expected_details='404',
+    )
+
+  @mock.patch('creation.add_async', autospec=True)
+  def test_unexpected_exception(self, add_async):
+    add_async.return_value = future_exception(AssertionError('bad'))
+    req = rpc_pb2.ScheduleBuildRequest(
+        builder=dict(project='chromium', bucket='try', builder='linux'),
+        request_id='0',
+    )
+    with self.assertRaises(AssertionError):
+      self.call(self.api.ScheduleBuild, req)
 
 
 class BatchTests(BaseTestCase):

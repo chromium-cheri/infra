@@ -323,6 +323,16 @@ def update_build_async(req, _res, ctx, _mask):
   yield txn_async()
 
 
+def _schedule_exception_to_code(ex):
+  if isinstance(ex, errors.InvalidInputError):
+    return prpc.StatusCode.INVALID_ARGUMENT
+  if isinstance(ex, errors.NotFoundError):
+    return prpc.StatusCode.NOT_FOUND
+  if isinstance(ex, auth.AuthorizationError):
+    return prpc.StatusCode.PERMISSION_DENIED
+  return None
+
+
 @rpc_impl_async('ScheduleBuild')
 @ndb.tasklet
 def schedule_build_async(req, res, _ctx, mask):
@@ -334,7 +344,14 @@ def schedule_build_async(req, res, _ctx, mask):
     raise current_identity_cannot('schedule builds to bucket %s', bucket_id)
 
   build_req = creation.BuildRequest(schedule_build_request=req)
-  build = yield creation.add_async(build_req)
+  try:
+    build = yield creation.add_async(build_req)
+  except Exception as ex:
+    code = _schedule_exception_to_code(ex)
+    if code is not None:
+      raise StatusError(code, '%s', ex.message)
+    raise
+
   yield build_to_proto_async(build, res, mask)
 
 
@@ -388,14 +405,10 @@ def schedule_build_multi(batch):
   ]
   results = creation.add_many_async(build_requests).get_result()
   for rr, (build, ex) in zip(to_schedule, results):
-    if isinstance(ex, errors.InvalidInputError):
-      rr.response.error.code = prpc.StatusCode.INVALID_ARGUMENT.value
-      rr.response.error.message = ex.message
-    elif isinstance(ex, auth.AuthorizationError):
-      rr.response.error.code = prpc.StatusCode.PERMISSION_DENIED.value
+    if ex:
+      rr.response.error.code = _schedule_exception_to_code(ex).value
       rr.response.error.message = ex.message
     else:
-      assert not ex, ex
       # Since this is a new build, no other entities need to be loaded
       # and we use model.Build.proto directly.
       rr.response.schedule_build.MergeFrom(build.proto)
