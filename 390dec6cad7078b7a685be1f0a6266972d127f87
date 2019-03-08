@@ -208,6 +208,30 @@
     },
     {
       "key": {
+        "uuid": "5c2902d3_7a7cf427",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory_verification.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:00:56Z",
+      "side": 1,
+      "message": "(moving this comment to new patchset)\n\n\u003e The name of VerifyLabInventory is too general. We may have more thing to be verified in future.\n\nThose future things should also be done in VerifyLabInventory.  It doesn\u0027t make sense for callers to keeps calling new functions that we add.  It should look like\n\n func VerifyLabInventory (...) {\n    verifyLabInventoryLoad()\n    verifyLabInventoryOrder()\n    verifyLabInventorySomethingElse()\n }",
+      "parentUuid": "2dc648a6_dfe96db3",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 26
+      },
+      "revId": "390dec6cad7078b7a685be1f0a6266972d127f87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32172888_4396cefd",
         "filename": "go/src/infra/libs/skylab/inventory/inventory_verification.go",
         "patchSetId": 2

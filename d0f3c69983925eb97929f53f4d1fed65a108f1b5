@@ -88,6 +88,30 @@
     },
     {
       "key": {
+        "uuid": "210238af_6a41dc06",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:00:56Z",
+      "side": 1,
+      "message": "But you probably don\u0027t want to print anything at all, especially if this is going to be run in a builder.  If everything is okay, just return success and don\u0027t print anything.\n\nhttp://wiki.c2.com/?RuleOfSilence\nhttp://www.faqs.org/docs/artu/ch01s06.html#id2878450",
+      "parentUuid": "37707476_a15ebf87",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0eeaeb2_ddbee7a7",
         "filename": "go/src/infra/libs/skylab/inventory/verify.go",
         "patchSetId": 10
@@ -117,6 +141,167 @@
       "side": 1,
       "message": "https://chromium.googlesource.com/infra/infra/+/master/go/README.md#adding-a-dependency",
       "parentUuid": "a0eeaeb2_ddbee7a7",
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "653ddd87_bd68f2f5",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:00:56Z",
+      "side": 1,
+      "message": "filename is basically only used to print the error message, but the main purpose of this function doesn\u0027t really need to know the filename.  For example you can use this to check two strings without making a file in tests, so there is no filename.  If you call this function, you have to pass in a dummy filename.\n\nAlso, this function isn\u0027t really checking the Order, it\u0027s checking for any differences.  For example if there is an extra line that will also be check by this.  So the function should be called checkEqual or checkSame.",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "452b7570_96402170",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:00:56Z",
+      "side": 1,
+      "message": "Are you sure you need this?  Context: 3 already limits how much is shown, but it would be useful to see all of the differences instead of having to rerun this multiple times to see a few differences each time.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01fa33cd_7269396c",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:00:56Z",
+      "side": 1,
+      "message": "\u003e The name of VerifyLabInventory is too general. We may have more thing to be verified in future.\n\nThose future things should also be done in VerifyLabInventory.  It doesn\u0027t make sense for callers to keeps calling new functions that we add.  It should look like\n\n func VerifyLabInventory (...) {\n    verifyLabInventoryLoad()\n    verifyLabInventoryOrder()\n    verifyLabInventorySomethingElse()\n }",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ec896f_ab8ece2d",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:00:56Z",
+      "side": 1,
+      "message": "Can you just use LoadLab instead of this?  It\u0027s basically the exact same code.",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0eb7503_06c59900",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:00:56Z",
+      "side": 1,
+      "message": "Same comment about LoadInfrastructure.",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46eac0c5_b92d5fe0",
+        "filename": "go/src/infra/libs/skylab/inventory/verify_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:00:56Z",
+      "side": 1,
+      "message": "You should inline all of these.  It\u0027s important that you can see all of the important parts of a test without having to scroll up/down or check other parts of code.\n\nDuplication in test code is different from regular code.\n\nhttp://go/unit-test-practices#constants\nhttps://g3doc.corp.google.com/company/users/nlativy/notes/unit-testing.md?cl\u003dhead#never-sacrifice-clarity-to-reduce-cross-test-duplication",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42f159f_eeede368",
+        "filename": "go/src/infra/libs/skylab/inventory/verify_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:00:56Z",
+      "side": 1,
+      "message": "Try to keep all comments complete sentences.  Capitalize the first word and add a period at the end.",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 12
+      },
       "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
