@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9db6a0b9_5320e9e3",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-08T19:43:01Z",
+      "side": 1,
+      "message": "Good suggestion! I think that might not be a bad solution to this problem. The tricky thing is that the component could theoretically have any number of parents that need to be ready. \n\nI\u0027d imagine each parent passing down an isReady variable which is also based on whether their parent isReady. I think that\u0027d work, but it feels like it\u0027s adding a decent burden on the chain of components containing the comment to have to manage this logic and pass it around, so I\u0027m not super keen on jumping into that approach, but I do think it\u0027s not a bad option. \n\nI also think lit-element might eventually give us more to work with in the way of Lifecycle functions (https://lit-element.polymer-project.org/guide/lifecycle), so I think I\u0027d rather minimize how much code this touches until we migrate. WDYT?",
+      "parentUuid": "694cf3aa_7ef3bdef",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 30
+      },
+      "revId": "39759239f7c1e5fbcc45c48c4807bb3f6e55c4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d37480ba_18987daf",
         "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "39759239f7c1e5fbcc45c48c4807bb3f6e55c4d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9341f031_14125d6e",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-08T19:43:01Z",
+      "side": 1,
+      "message": "In theory at least, not all comment instances would necessarily have a parent, so we still want to scroll them into view even if there are no parents to receive the callback. \n\nTechnically, we don\u0027t have any comments without expandable parent elements, so this isn\u0027t really necessary for this specific case, but it\u0027s a more general point to make sure this function still works without relying on assumptions about how the element is structured within the DOM.",
+      "parentUuid": "d37480ba_18987daf",
+      "range": {
+        "startLine": 224,
+        "startChar": 8,
+        "endLine": 224,
+        "endChar": 27
+      },
+      "revId": "39759239f7c1e5fbcc45c48c4807bb3f6e55c4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
