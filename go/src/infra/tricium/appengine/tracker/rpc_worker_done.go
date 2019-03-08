@@ -158,9 +158,9 @@ func createAnalysisResults(wres *track.WorkerRunResult, areq *track.AnalyzeReque
 }
 
 var resultsLog = bqlog.Log{
-	QueueName: "analysis-results-queue", // See queue.yaml.
-	DatasetID: "analyzer",               // See setup_bigquery.sh.
-	TableID:   "results",                // See setup_bigquery.sh.
+	QueueName: common.BigQueryQueue, // See queue.yaml.
+	DatasetID: "analyzer",           // See setup_bigquery.sh.
+	TableID:   "results",            // See setup_bigquery.sh.
 }
 
 // flushResultsToBQ sends all buffered results to BigQuery.
