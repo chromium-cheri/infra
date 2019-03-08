@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23401176_a294fd18",
+        "filename": "infra/config/subprojects/luci-gae.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-08T20:40:24Z",
+      "side": 1,
+      "message": "luci_gae recipe looks at the builder name to figure out whether it is a presubmit or not: https://cs.chromium.org/chromium/infra/recipes/recipes/luci_gae.py?q\u003dluci_gae.py\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d21\n\nIt made be a bit sad.",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 35
+      },
+      "revId": "6fa97342b8030d0ed5f882e654e62d84db2685c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
