@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "062500b1_bc291bbe",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-dialog/chops-dialog.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-08T22:40:03Z",
+      "side": 0,
+      "message": "Ended up fixing this TODO while trying to figure out how to remove dom() from this.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 212,
+        "endChar": 41
+      },
+      "revId": "6b592374361509dd676dad3223dba43eb73edf28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
