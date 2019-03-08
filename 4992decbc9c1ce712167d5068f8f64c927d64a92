@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "320b3cd7_abda0fd4",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-03-08T23:48:50Z",
+      "side": 1,
+      "message": "I don\u0027t really like this API between puppet and this cron...\n\nCan\u0027t we use the facter tool on the machine? Doesn\u0027t that talk to puppet and know what the bot is supposed to be?",
+      "revId": "4992decbc9c1ce712167d5068f8f64c927d64a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6edde62b_d1a4fef4",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-03-08T23:48:50Z",
+      "side": 1,
+      "message": "What happens when it ends up being a down-grade? (If a bot moves from canary to stable.)\n\nDoes `apt-get install` handle that gracefully? Or does it error out or something?",
+      "revId": "4992decbc9c1ce712167d5068f8f64c927d64a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
