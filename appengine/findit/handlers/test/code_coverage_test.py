@@ -66,6 +66,7 @@ def _CreateSamplePostsubmitReport(manifest=None):
       project='chromium/src',
       ref='refs/heads/master',
       revision='aaaaa',
+      builder='linux-code-coverage',
       commit_position=100,
       commit_timestamp=datetime.datetime(2018, 1, 1),
       manifest=manifest,
@@ -86,6 +87,7 @@ def _CreateSampleDirectoryCoverageData():
       revision='aaaaa',
       data_type='dirs',
       path='//dir/',
+      builder='linux-code-coverage',
       data={
           'dirs': [],
           'path':
@@ -112,6 +114,7 @@ def _CreateSampleComponentCoverageData():
       revision='aaaaa',
       data_type='components',
       path='Component>Test',
+      builder='linux-code-coverage',
       data={
           'dirs': [{
               'path': '//dir/',
@@ -137,6 +140,7 @@ def _CreateSampleRootComponentCoverageData():
       revision='aaaaa',
       data_type='components',
       path='>>',
+      builder='linux-code-coverage',
       data={
           'dirs': [{
               'path': 'Component>Test',
@@ -159,6 +163,7 @@ def _CreateSampleFileCoverageData():
       ref='refs/heads/master',
       revision='aaaaa',
       path='//dir/test.cc',
+      builder='linux-code-coverage',
       data={
           'path': '//dir/test.cc',
           'revision': 'bbbbb',
