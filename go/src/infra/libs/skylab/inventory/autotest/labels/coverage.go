@@ -12,7 +12,6 @@ import (
 
 func init() {
 	converters = append(converters, boolTestCoverageHintsConverter)
-	converters = append(converters, otherTestCoverageHintsConverter)
 
 	reverters = append(reverters, boolTestCoverageHintsReverter)
 	reverters = append(reverters, otherTestCoverageHintsReverter)
@@ -50,17 +49,6 @@ func boolTestCoverageHintsConverter(ls *inventory.SchedulableLabels) []string {
 	}
 	if h.GetUsbDetect() {
 		labels = append(labels, "usb_detect")
-	}
-	return labels
-}
-
-func otherTestCoverageHintsConverter(ls *inventory.SchedulableLabels) []string {
-	var labels []string
-	h := ls.GetTestCoverageHints()
-	for _, v := range h.GetCtsSparse() {
-		const plen = 11 // len("CTS_SPARSE_")
-		lv := "sparse_coverage_" + strings.ToLower(v.String()[plen:])
-		labels = append(labels, lv)
 	}
 	return labels
 }
