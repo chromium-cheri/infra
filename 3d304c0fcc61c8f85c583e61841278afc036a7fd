@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45689140_918fff5a",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-08T00:00:25Z",
+      "side": 1,
+      "message": "this is a bit unfortunate; it would be nice (for cutting this proto up even more later) if this was actually a whole Build message, but with only the infra field populated. I suppose there\u0027s no way to do that without excessive copying?",
+      "range": {
+        "startLine": 379,
+        "startChar": 8,
+        "endLine": 379,
+        "endChar": 19
+      },
+      "revId": "3d304c0fcc61c8f85c583e61841278afc036a7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a92e9e96_c7573a2b",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-08T00:00:25Z",
+      "side": 1,
+      "message": "Should this be cached?",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 17
+      },
+      "revId": "3d304c0fcc61c8f85c583e61841278afc036a7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
