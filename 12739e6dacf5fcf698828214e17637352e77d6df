@@ -16,6 +16,24 @@
       "revId": "12739e6dacf5fcf698828214e17637352e77d6df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "024d1364_66ab79cd",
+        "filename": "infra/config/generated/luci-scheduler.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-08T01:47:58Z",
+      "side": 1,
+      "message": "yep, READER \u003d\u003d 0. Bad decisions were made :)",
+      "parentUuid": "8b71ebeb_28cdbb1f",
+      "revId": "12739e6dacf5fcf698828214e17637352e77d6df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
