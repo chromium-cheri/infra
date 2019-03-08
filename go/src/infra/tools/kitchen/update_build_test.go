@@ -11,10 +11,13 @@ import (
 
 	"github.com/golang/mock/gomock"
 	"github.com/golang/protobuf/proto"
+	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/metadata"
+	"google.golang.org/grpc/status"
 
 	"go.chromium.org/luci/buildbucket"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/proto/milo"
 	"go.chromium.org/luci/logdog/common/types"
 	"go.chromium.org/luci/lucictx"
@@ -119,6 +122,12 @@ func TestBuildUpdater(t *testing.T) {
 
 			Convey("first succeeded, second failed", func() {
 				So(run(nil, fmt.Errorf("fatal")), ShouldErrLike, "fatal")
+			})
+
+			Convey("first is fatal, second never occurs", func() {
+				err1 := status.Error(codes.InvalidArgument, "too large")
+				err2 := fmt.Errorf("should never happen")
+				So(errors.Unwrap(run(err1, err2)), ShouldEqual, err1)
 			})
 
 			Convey("done is closed", func() {
