@@ -10,6 +10,7 @@ from libs import analysis_status
 from libs import time_util
 from model.flake.analysis.flake_culprit import FlakeCulprit
 from model.flake.analysis.master_flake_analysis import MasterFlakeAnalysis
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake import TestLocation
@@ -55,16 +56,31 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
     legacy_build_number = 999
     time_happened = datetime(2018, 1, 1)
     gerrit_cl_id = 98765
-    occurrence = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+
+    for i in xrange(123, 128):
+      BuildWithFlakeOccurrence.Create(
+          build_id=i,
+          luci_project=luci_project,
+          luci_bucket=luci_bucket,
+          luci_builder='luci builder 2',
+          legacy_master_name=legacy_master_name,
+          legacy_build_number=legacy_build_number,
+          gerrit_cl_id=gerrit_cl_id).put()
+
+    BuildWithFlakeOccurrence.Create(
         build_id=build_id,
-        step_ui_name=step_ui_name,
-        test_name=test_name,
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id).put()
+
+    occurrence = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=build_id,
+        step_ui_name=step_ui_name,
+        test_name=test_name,
         time_happened=time_happened,
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake.key)
@@ -76,11 +92,6 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
         build_id=124,
         step_ui_name=step_ui_name,
         test_name=test_name,
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder='luci builder 2',
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 1, 2, 3),
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake.key)
@@ -92,11 +103,6 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
         build_id=125,
         step_ui_name=step_ui_name,
         test_name=test_name,
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder='luci builder 2',
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 1, 2, 2),
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake.key)
@@ -108,11 +114,6 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
         build_id=126,
         step_ui_name=step_ui_name,
         test_name=test_name,
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder='luci builder 2',
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 1, 2, 2),
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake.key)
@@ -124,11 +125,6 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
         build_id=127,
         step_ui_name=step_ui_name,
         test_name=test_name,
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder='luci builder 2',
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 1, 2, 2),
         gerrit_cl_id=-1,
         parent_flake_key=flake.key)
@@ -248,11 +244,14 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                     'test_name': test_name,
                     'tags': [],
                     'build_configuration': {
+                        'build_id': 124,
                         'luci_project': 'chromium',
                         'luci_bucket': 'try',
                         'luci_builder': 'luci builder 2',
                         'legacy_master_name': 'buildbot master',
-                        'legacy_build_number': 999
+                        'legacy_build_number': 999,
+                        'checked_flake_type': [],
+                        'gerrit_cl_id': gerrit_cl_id
                     },
                     'time_happened': '2018-01-02 03:00:00 UTC',
                     'time_detected': '2018-01-02 03:00:00 UTC',
@@ -265,11 +264,14 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                     'test_name': test_name,
                     'tags': [],
                     'build_configuration': {
+                        'build_id': 125,
                         'luci_project': 'chromium',
                         'luci_bucket': 'try',
                         'luci_builder': 'luci builder 2',
                         'legacy_master_name': 'buildbot master',
-                        'legacy_build_number': 999
+                        'legacy_build_number': 999,
+                        'checked_flake_type': [],
+                        'gerrit_cl_id': gerrit_cl_id
                     },
                     'time_happened': '2018-01-02 02:00:00 UTC',
                     'time_detected': '2018-01-02 02:00:00 UTC',
@@ -282,11 +284,14 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                     'test_name': test_name,
                     'tags': [],
                     'build_configuration': {
+                        'build_id': 127,
                         'luci_project': 'chromium',
                         'luci_bucket': 'try',
                         'luci_builder': 'luci builder 2',
                         'legacy_master_name': 'buildbot master',
-                        'legacy_build_number': 999
+                        'legacy_build_number': 999,
+                        'checked_flake_type': [],
+                        'gerrit_cl_id': gerrit_cl_id
                     },
                     'time_happened': '2018-01-02 02:00:00 UTC',
                     'time_detected': '2018-01-02 02:00:00 UTC',
@@ -299,11 +304,14 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                     'test_name': test_name,
                     'tags': [],
                     'build_configuration': {
+                        'build_id': 126,
                         'luci_project': 'chromium',
                         'luci_bucket': 'try',
                         'luci_builder': 'luci builder 2',
                         'legacy_master_name': 'buildbot master',
-                        'legacy_build_number': 999
+                        'legacy_build_number': 999,
+                        'checked_flake_type': [],
+                        'gerrit_cl_id': gerrit_cl_id
                     },
                     'time_happened': '2018-01-02 02:00:00 UTC',
                     'time_detected': '2018-01-02 02:00:00 UTC',
@@ -321,11 +329,14 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                                 'test_name': test_name,
                                 'tags': [],
                                 'build_configuration': {
+                                    'build_id': 123,
                                     'luci_project': 'chromium',
                                     'luci_bucket': 'try',
                                     'luci_builder': 'luci builder',
                                     'legacy_master_name': 'buildbot master',
-                                    'legacy_build_number': 999
+                                    'legacy_build_number': 999,
+                                    'checked_flake_type': [],
+                                    'gerrit_cl_id': gerrit_cl_id
                                 },
                                 'time_happened': '2018-01-01 00:00:00 UTC',
                                 'time_detected': '2018-01-01 00:00:00 UTC',
@@ -380,16 +391,19 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
     legacy_build_number = 999
     time_happened = datetime(2018, 1, 1)
     gerrit_cl_id = 98765
-    occurrence = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+    BuildWithFlakeOccurrence.Create(
         build_id=build_id,
-        step_ui_name=step_ui_name,
-        test_name=test_name,
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id).put()
+    occurrence = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=build_id,
+        step_ui_name=step_ui_name,
+        test_name=test_name,
         time_happened=time_happened,
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake.key)
@@ -456,11 +470,14 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                 'test_name': test_name,
                 'tags': [],
                 'build_configuration': {
+                    'build_id': build_id,
                     'luci_project': 'chromium',
                     'luci_bucket': 'try',
                     'luci_builder': 'luci builder',
                     'legacy_master_name': 'buildbot master',
-                    'legacy_build_number': 999
+                    'legacy_build_number': 999,
+                    'checked_flake_type': [],
+                    'gerrit_cl_id': gerrit_cl_id
                 },
                 'time_happened': '2018-01-01 00:00:00 UTC',
                 'time_detected': '2018-01-01 00:00:00 UTC',
@@ -495,16 +512,19 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
     legacy_build_number = 999
     time_happened = datetime(2018, 1, 1)
     gerrit_cl_id = 98765
-    occurrence = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+    BuildWithFlakeOccurrence.Create(
         build_id=build_id,
-        step_ui_name=step_ui_name,
-        test_name=test_name,
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id).put()
+    occurrence = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=build_id,
+        step_ui_name=step_ui_name,
+        test_name=test_name,
         time_happened=time_happened,
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake.key)
@@ -571,11 +591,14 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                 'test_name': test_name,
                 'tags': [],
                 'build_configuration': {
+                    'build_id': build_id,
                     'luci_project': 'chromium',
                     'luci_bucket': 'try',
                     'luci_builder': 'luci builder',
                     'legacy_master_name': 'buildbot master',
-                    'legacy_build_number': 999
+                    'legacy_build_number': 999,
+                    'checked_flake_type': [],
+                    'gerrit_cl_id': gerrit_cl_id
                 },
                 'time_happened': '2018-01-01 00:00:00 UTC',
                 'time_detected': '2018-01-01 00:00:00 UTC',

@@ -7,6 +7,7 @@ import textwrap
 
 from googleapiclient.errors import HttpError
 from libs import time_util
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
@@ -14,7 +15,6 @@ from model.flake.flake_type import FlakeType
 from monorail_api import Issue
 from services import flake_issue_util
 from services import monorail_util
-from services.issue_generator import FlakeDetectionGroupIssueGenerator
 from services.issue_generator import FlakyTestIssueGenerator
 from waterfall.test.wf_testcase import WaterfallTestCase
 
@@ -30,7 +30,6 @@ class TestIssueGenerator(FlakyTestIssueGenerator):
     self.step_name = step_name
     self.test_name = test_name
     self.test_label_name = test_label_name
-    #self._previous_tracking_bug_id = None
 
   def GetStepName(self):
     return self.step_name
@@ -90,6 +89,15 @@ class FlakeReportUtilTest(WaterfallTestCase):
 
   def _CreateFlakeOccurrence(self, build_id, step_ui_name, test_name,
                              gerrit_cl_id, parent_flake_key):
+    BuildWithFlakeOccurrence.Create(
+        build_id=build_id,
+        luci_project='chromium',
+        luci_bucket='try',
+        luci_builder='linux_chromium_rel_ng',
+        legacy_master_name='tryserver.chromium.linux',
+        legacy_build_number=999,
+        gerrit_cl_id=gerrit_cl_id).put()
+
     flake_occurrence = FlakeOccurrence.Create(
         flake_type=FlakeType.CQ_FALSE_REJECTION,
         build_id=build_id,
@@ -97,11 +105,6 @@ class FlakeReportUtilTest(WaterfallTestCase):
         test_name=test_name,
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=parent_flake_key,
-        luci_project='chromium',
-        luci_bucket='try',
-        luci_builder='linux_chromium_rel_ng',
-        legacy_master_name='tryserver.chromium.linux',
-        legacy_build_number=999,
         time_happened=datetime.datetime.utcnow())
     flake_occurrence.put()
     return flake_occurrence
