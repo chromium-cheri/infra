@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e3ebc079_cacf5181",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-08T22:34:27Z",
+      "side": 1,
+      "message": "Ack. We still need the timeout for expand-parent?\nWhat if we declare the listener on the ready callback, or on the connected callback?\nhttps://polymer-library.polymer-project.org/3.0/docs/devguide/events#listener-on-child-elements",
+      "parentUuid": "6cf8b73a_a3a728d3",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 30
+      },
+      "revId": "39759239f7c1e5fbcc45c48c4807bb3f6e55c4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d37480ba_18987daf",
         "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
         "patchSetId": 6
