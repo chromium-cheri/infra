@@ -1,11 +1,11 @@
 # Copyright 2018 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
-import mock
 
 from google.appengine.api import taskqueue
 
 from model.flake.analysis.flake_analysis_request import FlakeAnalysisRequest
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake_issue import FlakeIssue
@@ -33,16 +33,21 @@ class ApisTest(WaterfallTestCase):
     flake = Flake.Create(luci_project, step, test, 'l')
     flake_issue = FlakeIssue.Create(luci_project, bug_id)
     flake.flake_issue_key = flake_issue.key
-    occurrence = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+
+    BuildWithFlakeOccurrence.Create(
         build_id=111,
-        step_ui_name=step,
-        test_name=test,
         luci_project=luci_project,
         luci_bucket='try',
         luci_builder='tryserver.chromium.linux',
         legacy_master_name='linux_chromium_rel_ng',
         legacy_build_number=999,
+        gerrit_cl_id=98765).put()
+
+    occurrence = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=111,
+        step_ui_name=step,
+        test_name=test,
         time_happened=None,
         gerrit_cl_id=98765,
         parent_flake_key=None)

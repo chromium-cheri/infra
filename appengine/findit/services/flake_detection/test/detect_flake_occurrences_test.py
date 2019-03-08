@@ -10,6 +10,7 @@ import textwrap
 from dto.test_location import TestLocation as DTOTestLocation
 from libs import time_util
 from model.flake.detection.flake_occurrence import BuildConfiguration
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake import TAG_DELIMITER
@@ -186,6 +187,7 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
       side_effect=[None, DTOTestLocation(file='../../path/a.cc', line=2)])
   def testGetTestLocation(self, *_):
     occurrence = FlakeOccurrence(
+        build_id=123,
         build_configuration=BuildConfiguration(
             legacy_master_name='master',
             luci_builder='builder',
@@ -529,16 +531,19 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
     gerrit_cl_id = 98765
 
     # Flake's last_occurred_time and tags are empty, updated.
-    occurrence_1 = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+    BuildWithFlakeOccurrence.Create(
         build_id=123,
-        step_ui_name=step_ui_name,
-        test_name=test_name,
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id).put()
+    occurrence_1 = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=123,
+        step_ui_name=step_ui_name,
+        test_name=test_name,
         time_happened=datetime(2018, 1, 1, 1),
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake_key,
@@ -551,16 +556,19 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
     self.assertFalse(flake.archived)
 
     # Flake's last_occurred_time is earlier and tags are different, updated.
-    occurrence_2 = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+    BuildWithFlakeOccurrence.Create(
         build_id=124,
-        step_ui_name=step_ui_name,
-        test_name=test_name,
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id).put()
+    occurrence_2 = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=124,
+        step_ui_name=step_ui_name,
+        test_name=test_name,
         time_happened=datetime(2018, 1, 1, 2),
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake_key,
@@ -572,16 +580,19 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
     self.assertEqual(flake.tags, ['tag1::v1', 'tag2::v2'])
 
     # Flake's last_occurred_time is later and tags are the same, not updated.
-    occurrence_3 = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+    BuildWithFlakeOccurrence.Create(
         build_id=125,
-        step_ui_name=step_ui_name,
-        test_name=test_name,
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id).put()
+    occurrence_3 = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=125,
+        step_ui_name=step_ui_name,
+        test_name=test_name,
         time_happened=datetime(2018, 1, 1),
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake_key,
@@ -603,16 +614,19 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
         normalized_test_name='t',
         test_label_name='t')
     flake.put()
-    existing_occurrence = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_HIDDEN_FLAKE,
-        build_id=123,
-        step_ui_name='s',
-        test_name='t',
+    BuildWithFlakeOccurrence.Create(
+        build_id=126,
         luci_project='luci_project',
         luci_bucket='luci_bucket',
         luci_builder='luci_builder',
         legacy_master_name='legacy_master_name',
         legacy_build_number=123,
+        gerrit_cl_id=654321).put()
+    existing_occurrence = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_HIDDEN_FLAKE,
+        build_id=123,
+        step_ui_name='s',
+        test_name='t',
         time_happened=datetime(2018, 12, 19, 23),
         gerrit_cl_id=654321,
         parent_flake_key=flake.key,
@@ -639,16 +653,19 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
         normalized_test_name='t',
         test_label_name='t')
     flake.put()
-    existing_occurrence = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_HIDDEN_FLAKE,
+    BuildWithFlakeOccurrence.Create(
         build_id=123,
-        step_ui_name='s',
-        test_name='t',
         luci_project='luci_project',
         luci_bucket='luci_bucket',
         luci_builder='luci_builder',
         legacy_master_name='legacy_master_name',
         legacy_build_number=123,
+        gerrit_cl_id=654321).put()
+    existing_occurrence = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_HIDDEN_FLAKE,
+        build_id=123,
+        step_ui_name='s',
+        test_name='t',
         time_happened=datetime(2018, 12, 19, 20),
         gerrit_cl_id=654321,
         parent_flake_key=flake.key,
@@ -755,9 +772,9 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
         'legacy_master_name': 'tryserver.chromium.linux',
         'test_name': 'suite.test',
         'luci_project': 'chromium',
-        'legacy_build_number': 999
+        'legacy_build_number': 999,
+        'normalized_test_name': 'normalized_test_name',
+        'normalized_step_name': 'telemetry_gpu_integration_test'
     }
-    self.assertEqual(
-        'webgl_conformance_tests',
-        detect_flake_occurrences._GetTestSuiteForOccurrence(
-            row, 'normalized_test_name', 'telemetry_gpu_integration_test'))
+    self.assertEqual('webgl_conformance_tests',
+                     detect_flake_occurrences._GetTestSuiteForOccurrence(row))

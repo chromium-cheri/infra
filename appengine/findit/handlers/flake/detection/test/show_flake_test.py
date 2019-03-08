@@ -9,6 +9,7 @@ import webapp2
 
 from handlers.flake.detection import show_flake
 from libs import time_util
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake import TestLocation
@@ -78,16 +79,19 @@ class ShowFlakeTest(WaterfallTestCase):
     legacy_build_number = 999
     time_happened = datetime(2018, 1, 1)
     gerrit_cl_id = 98765
-    occurrence = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+    BuildWithFlakeOccurrence.Create(
         build_id=build_id,
-        step_ui_name=step_ui_name,
-        test_name=test_name,
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id).put()
+    occurrence = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=build_id,
+        step_ui_name=step_ui_name,
+        test_name=test_name,
         time_happened=time_happened,
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake.key)
@@ -185,11 +189,14 @@ class ShowFlakeTest(WaterfallTestCase):
                 'luci builder',
             'occurrences': [{
                 'build_configuration': {
+                    'build_id': build_id,
                     'legacy_build_number': 999,
                     'legacy_master_name': 'buildbot master',
                     'luci_bucket': 'try',
                     'luci_builder': 'luci builder',
-                    'luci_project': 'chromium'
+                    'luci_project': 'chromium',
+                    'checked_flake_type': [],
+                    'gerrit_cl_id': 98765
                 },
                 'tags': [],
                 'build_id': '123',

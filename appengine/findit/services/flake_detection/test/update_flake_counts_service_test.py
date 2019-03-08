@@ -6,6 +6,7 @@ from datetime import datetime
 import mock
 
 from libs import time_util
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake import FlakeCountsByType
@@ -37,16 +38,21 @@ class UpdateFlakeCountsTest(WaterfallTestCase):
     legacy_master_name = 'buildbot master'
     legacy_build_number = 999
 
+    for i in [1, 2, 3, 5, 6, 7]:
+      BuildWithFlakeOccurrence.Create(
+          build_id=i,
+          luci_project=luci_project,
+          luci_bucket=luci_bucket,
+          luci_builder=luci_builder,
+          legacy_master_name=legacy_master_name,
+          legacy_build_number=legacy_build_number,
+          gerrit_cl_id=98760 + i).put()
+
     occurrence1 = FlakeOccurrence.Create(
         flake_type=FlakeType.CQ_FALSE_REJECTION,
         build_id=1,
         step_ui_name=step_ui_name,
         test_name='t1',
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder=luci_builder,
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 9, 1),
         gerrit_cl_id=98761,
         parent_flake_key=flake1_key)
@@ -57,11 +63,6 @@ class UpdateFlakeCountsTest(WaterfallTestCase):
         build_id=2,
         step_ui_name=step_ui_name,
         test_name='t1',
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder=luci_builder,
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 8, 31),
         gerrit_cl_id=98761,
         parent_flake_key=flake1_key)
@@ -72,11 +73,6 @@ class UpdateFlakeCountsTest(WaterfallTestCase):
         build_id=3,
         step_ui_name=step_ui_name,
         test_name='t2',
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder=luci_builder,
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 7, 31),
         gerrit_cl_id=98763,
         parent_flake_key=flake1_key)
@@ -87,11 +83,6 @@ class UpdateFlakeCountsTest(WaterfallTestCase):
         build_id=5,
         step_ui_name=step_ui_name,
         test_name='t2',
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder=luci_builder,
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 8, 31),
         gerrit_cl_id=98761,
         parent_flake_key=flake1_key)
@@ -102,11 +93,6 @@ class UpdateFlakeCountsTest(WaterfallTestCase):
         build_id=6,
         step_ui_name=step_ui_name,
         test_name='t2',
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder=luci_builder,
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 8, 31),
         gerrit_cl_id=98766,
         parent_flake_key=flake1_key)
@@ -117,11 +103,6 @@ class UpdateFlakeCountsTest(WaterfallTestCase):
         build_id=7,
         step_ui_name=step_ui_name,
         test_name='t2',
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder=luci_builder,
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=datetime(2018, 8, 31),
         gerrit_cl_id=98767,
         parent_flake_key=flake1_key)
@@ -191,32 +172,38 @@ class UpdateFlakeCountsTest(WaterfallTestCase):
     legacy_master_name = 'buildbot master'
     legacy_build_number = 999
 
-    occurrence4 = FlakeOccurrence.Create(
-        flake_type=FlakeType.CQ_FALSE_REJECTION,
+    BuildWithFlakeOccurrence.Create(
         build_id=4,
-        step_ui_name=step_ui_name,
-        test_name='t1',
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=legacy_build_number,
+        gerrit_cl_id=98764).put()
+    occurrence4 = FlakeOccurrence.Create(
+        flake_type=FlakeType.CQ_FALSE_REJECTION,
+        build_id=4,
+        step_ui_name=step_ui_name,
+        test_name='t1',
         time_happened=datetime(2018, 8, 31),
         gerrit_cl_id=98764,
         parent_flake_key=flake3_key)
     occurrence4.put()
 
     for i in xrange(98760, 98790):
-      occurrence = FlakeOccurrence.Create(
-          flake_type=FlakeType.CQ_HIDDEN_FLAKE,
+      BuildWithFlakeOccurrence.Create(
           build_id=i,
-          step_ui_name=step_ui_name,
-          test_name='t1',
           luci_project=luci_project,
           luci_bucket=luci_bucket,
           luci_builder=luci_builder,
           legacy_master_name=legacy_master_name,
           legacy_build_number=i,
+          gerrit_cl_id=i).put()
+      occurrence = FlakeOccurrence.Create(
+          flake_type=FlakeType.CQ_HIDDEN_FLAKE,
+          build_id=i,
+          step_ui_name=step_ui_name,
+          test_name='t1',
           time_happened=datetime(2018, 8, 31),
           gerrit_cl_id=i,
           parent_flake_key=flake3_key)
@@ -258,31 +245,37 @@ class UpdateFlakeCountsTest(WaterfallTestCase):
     legacy_master_name = 'buildbot master'
 
     for i in xrange(98761, 98765):
-      occurrence = FlakeOccurrence.Create(
-          flake_type=FlakeType.CQ_HIDDEN_FLAKE,
+      BuildWithFlakeOccurrence.Create(
           build_id=i,
-          step_ui_name=step_ui_name,
-          test_name='t4',
           luci_project=luci_project,
           luci_bucket=luci_bucket,
           luci_builder=luci_builder,
           legacy_master_name=legacy_master_name,
           legacy_build_number=i,
+          gerrit_cl_id=i).put()
+      occurrence = FlakeOccurrence.Create(
+          flake_type=FlakeType.CQ_HIDDEN_FLAKE,
+          build_id=i,
+          step_ui_name=step_ui_name,
+          test_name='t4',
           time_happened=datetime(2018, 8, 31),
           gerrit_cl_id=i,
           parent_flake_key=flake4_key)
       occurrence.put()
 
-    occurrence10 = FlakeOccurrence.Create(
-        flake_type=FlakeType.CI_FAILED_STEP,
+    BuildWithFlakeOccurrence.Create(
         build_id=76543,
-        step_ui_name=step_ui_name,
-        test_name='t4',
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=76543,
+        gerrit_cl_id=-1).put()
+    occurrence10 = FlakeOccurrence.Create(
+        flake_type=FlakeType.CI_FAILED_STEP,
+        build_id=76543,
+        step_ui_name=step_ui_name,
+        test_name='t4',
         time_happened=datetime(2018, 8, 31),
         gerrit_cl_id=-1,
         parent_flake_key=flake4_key)

@@ -5,6 +5,7 @@
 import datetime
 
 from gae_libs.testcase import TestCase
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake_type import FlakeType
@@ -55,16 +56,21 @@ class FlakeOccurrenceTest(TestCase):
     time_happened = datetime.datetime(2018, 1, 1)
     gerrit_cl_id = 98765
 
-    cq_false_rejection_occurrence = FlakeOccurrence.Create(
-        FlakeType.CQ_FALSE_REJECTION,
+    build = BuildWithFlakeOccurrence.Create(
         build_id=build_id,
-        step_ui_name=step_ui_name,
-        test_name=test_name,
         luci_project=luci_project,
         luci_bucket=luci_bucket,
         luci_builder=luci_builder,
         legacy_master_name=legacy_master_name,
         legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id)
+    build.put()
+
+    cq_false_rejection_occurrence = FlakeOccurrence.Create(
+        FlakeType.CQ_FALSE_REJECTION,
+        build_id=build_id,
+        step_ui_name=step_ui_name,
+        test_name=test_name,
         time_happened=time_happened,
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake.key)
@@ -75,11 +81,6 @@ class FlakeOccurrenceTest(TestCase):
         build_id=build_id,
         step_ui_name=step_ui_name,
         test_name=test_name,
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder=luci_builder,
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number,
         time_happened=time_happened,
         gerrit_cl_id=gerrit_cl_id,
         parent_flake_key=flake.key)
@@ -91,3 +92,7 @@ class FlakeOccurrenceTest(TestCase):
     self.assertIn(retry_with_patch_occurrence, fetched_flake_occurrences)
     self.assertIsNotNone(fetched_flake_occurrences[0].time_detected)
     self.assertIsNotNone(fetched_flake_occurrences[1].time_detected)
+
+    build = fetched_flake_occurrences[0].GetBuildConfig()
+    self.assertIsNotNone(build)
+    self.assertEqual(legacy_build_number, build.legacy_build_number)

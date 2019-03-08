@@ -8,6 +8,60 @@ from google.appengine.ext.ndb import msgprop
 from model.flake.flake_type import FlakeType
 
 
+class BuildWithFlakeOccurrence(ndb.Model):
+  """A build in which flakes occurred."""
+
+  # The id of the gerrit cl this build is associated with.
+  # Will be -1 for ci builds since irrelevant.
+  gerrit_cl_id = ndb.IntegerProperty(required=True)
+
+  # Used to identify a build configuration.
+  luci_project = ndb.StringProperty(required=True)
+  luci_bucket = ndb.StringProperty(required=True)
+  luci_builder = ndb.StringProperty(required=True)
+
+  # Used to identify the flaky build.
+  build_id = ndb.IntegerProperty(required=True)
+
+  # Required for legacy reasons, such as:
+  # 1. Flake Analyzer to trigger flake analysis.
+  # 2. To obtain isolate_target_name/step_metadata of a step in a build.
+  # This should be removed once all builders are migrated to LUCI.
+  legacy_master_name = ndb.StringProperty(indexed=False, required=True)
+  legacy_build_number = ndb.IntegerProperty(indexed=False, required=True)
+
+  # Records the flake types the Flake Detector has checked.
+  # This field is used to deduplicate tasks of processing flakiness metadata
+  # of the filed - if a flake type has been successfully checked, other tasks
+  # for the same type should bail out.
+  checked_flake_type = msgprop.EnumProperty(FlakeType, repeated=True)
+
+  @classmethod
+  def _CreateKey(cls, build_id):
+    return ndb.Key(cls, build_id)
+
+  @classmethod
+  def Create(cls, build_id, luci_project, luci_bucket, luci_builder,
+             legacy_master_name, legacy_build_number, gerrit_cl_id):
+
+    build = cls(
+        id=build_id,
+        build_id=build_id,
+        luci_project=luci_project,
+        luci_bucket=luci_bucket,
+        luci_builder=luci_builder,
+        legacy_master_name=legacy_master_name,
+        legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id)
+    return build
+
+  @classmethod
+  def Get(cls, build_id):
+    return cls._CreateKey(build_id).get()
+
+
+# Build info needs to be stored separately. This class is being deprecated.
+# But keep this around so the old data doesn't break.
 class BuildConfiguration(ndb.Model):
   """Tracks the build configuration of a flake occurrence."""
 
@@ -31,7 +85,7 @@ class FlakeOccurrence(ndb.Model):
   flake_type = msgprop.EnumProperty(FlakeType, required=True)
 
   # Used to identify the flaky build.
-  build_id = ndb.IntegerProperty(indexed=False, required=True)
+  build_id = ndb.IntegerProperty(required=True)
 
   # Used to identify the original name of a step displayed in a given build.
   # step_ui_name may include hardware information, 'with patch' and
@@ -43,9 +97,9 @@ class FlakeOccurrence(ndb.Model):
   # For example: 'A/ColorSpaceTest.PRE_PRE_testNullTransform/137'.
   test_name = ndb.StringProperty(required=True)
 
+  # DEPRECATED, DO NOT USE.
   # Used to identify the build configuration.
-  build_configuration = ndb.StructuredProperty(
-      BuildConfiguration, required=True)
+  build_configuration = ndb.StructuredProperty(BuildConfiguration)
 
   # The time the flake occurrence happened (test start time).
   time_happened = ndb.DateTimeProperty(required=True)
@@ -71,16 +125,11 @@ class FlakeOccurrence(ndb.Model):
              build_id,
              step_ui_name,
              test_name,
-             luci_project,
-             luci_bucket,
-             luci_builder,
-             legacy_master_name,
-             legacy_build_number,
              time_happened,
              gerrit_cl_id,
              parent_flake_key,
              tags=None):
-    """Creates a cq false rejection flake occurrence.
+    """Creates a flake occurrence.
 
     Args:
       step_ui_name: The original displayed name of a step in a given build.
@@ -92,21 +141,22 @@ class FlakeOccurrence(ndb.Model):
     """
     flake_occurrence_id = cls.GetId(flake_type, build_id, step_ui_name,
                                     test_name)
-    build_configuration = BuildConfiguration(
-        luci_project=luci_project,
-        luci_bucket=luci_bucket,
-        luci_builder=luci_builder,
-        legacy_master_name=legacy_master_name,
-        legacy_build_number=legacy_build_number)
-
     return cls(
         flake_type=flake_type,
         build_id=build_id,
         step_ui_name=step_ui_name,
         test_name=test_name,
-        build_configuration=build_configuration,
         time_happened=time_happened,
         gerrit_cl_id=gerrit_cl_id,
         id=flake_occurrence_id,
         parent=parent_flake_key,
         tags=tags or [])
+
+  def GetBuildConfig(self):
+    """Gets build configuration of the occurrence.
+
+    First try to get it by querying BuildWithFlakeOccurrence using build_id,
+    Fall back to deprecated build_configuration for legacy occurrence data.
+    """
+    build_with_flake = BuildWithFlakeOccurrence.Get(self.build_id)
+    return build_with_flake if build_with_flake else self.build_configuration

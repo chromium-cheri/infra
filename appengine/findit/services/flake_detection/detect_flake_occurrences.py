@@ -21,6 +21,7 @@ from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
 from libs import test_name_util
 from libs import time_util
 from libs.cache_decorator import Cached
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import DEFAULT_COMPONENT
 from model.flake.flake import Flake
@@ -94,22 +95,26 @@ def _CreateFlakeFromRow(row):
   step_ui_name = row['step_ui_name']
   test_name = row['test_name']
 
-  normalized_step_name = Flake.NormalizeStepName(
-      step_name=step_ui_name,
-      master_name=legacy_master_name,
-      builder_name=luci_builder,
-      build_number=legacy_build_number)
-  normalized_test_name = Flake.NormalizeTestName(test_name, step_ui_name)
-  test_label_name = Flake.GetTestLabelName(test_name, step_ui_name)
+  row['normalized_step_name'] = row.get(
+      'normalized_step_name') or Flake.NormalizeStepName(
+          step_name=step_ui_name,
+          master_name=legacy_master_name,
+          builder_name=luci_builder,
+          build_number=legacy_build_number)
+  row['normalized_test_name'] = row.get(
+      'normalized_test_name') or Flake.NormalizeTestName(
+          test_name, step_ui_name)
+  row['test_label_name'] = row.get('test_label_name') or Flake.GetTestLabelName(
+      test_name, step_ui_name)
 
   return Flake.Create(
       luci_project=luci_project,
-      normalized_step_name=normalized_step_name,
-      normalized_test_name=normalized_test_name,
-      test_label_name=test_label_name)
+      normalized_step_name=row['normalized_step_name'],
+      normalized_test_name=row['normalized_test_name'],
+      test_label_name=row['test_label_name'])
 
 
-def _GetTestSuiteForOccurrence(row, normalized_test_name, normalized_step_name):
+def _GetTestSuiteForOccurrence(row):
   """ Gets test suite name from test_name or step_name
 
   Args:
@@ -119,7 +124,7 @@ def _GetTestSuiteForOccurrence(row, normalized_test_name, normalized_step_name):
   """
   step_ui_name = row['step_ui_name']
 
-  if normalized_step_name == 'telemetry_gpu_integration_test':
+  if row['normalized_step_name'] == 'telemetry_gpu_integration_test':
     # Special case for Telemetry-based GPU tests (identified by
     # telemetry_gpu_integration_test isolate). Suite not related to test
     # names but step names.
@@ -129,7 +134,53 @@ def _GetTestSuiteForOccurrence(row, normalized_test_name, normalized_step_name):
         build_number=row['legacy_build_number'],
         step_name=step_ui_name) or step_ui_name.split()[0]
 
-  return test_name_util.GetTestSuiteName(normalized_test_name, step_ui_name)
+  return test_name_util.GetTestSuiteName(row['normalized_test_name'],
+                                         step_ui_name)
+
+
+def _GetFlakeOccurrenceTags(row):
+  # Not add the original test name as a tag here, because all the tags will be
+  # merged into Flake model, and there might be 100s of parameterized tests
+  # which might lead to too large data for a single Flake entity.
+  tags = [
+      'gerrit_project::%s' % row['gerrit_project'],
+      'luci_project::%s' % row['luci_project'],
+      'bucket::%s' % row['luci_bucket'],
+      'master::%s' % row['legacy_master_name'],
+      'builder::%s' % row['luci_builder'],
+      'binary::%s' % row['normalized_step_name'],  # e.g. "tests"
+      # e.g. "flavored_tests"
+      'test_type::%s' % row['step_ui_name'].split(' ', 1)[0],
+      'step::%s' % row['step_ui_name'],  # e.g. "flavored_tests on Mac 10.13"
+      'flake::%s' % row['normalized_test_name'],
+  ]
+
+  suite = _GetTestSuiteForOccurrence(row)
+  if suite:
+    tags.append('suite::%s' % suite)
+  tags.sort()
+  return tags
+
+
+def _CreateBuildsFromRow(row):
+  """Creates a BuildWithFlakeOccurrence from a row fetched from BigQuery."""
+  luci_project = row['luci_project']
+  luci_builder = row['luci_builder']
+  legacy_master_name = row['legacy_master_name']
+  legacy_build_number = row['legacy_build_number']
+  build_id = row['build_id']
+  luci_bucket = row['luci_bucket']
+  gerrit_cl_id = row['gerrit_cl_id']
+
+  build = BuildWithFlakeOccurrence.Create(
+      build_id=build_id,
+      luci_project=luci_project,
+      luci_bucket=luci_bucket,
+      luci_builder=luci_builder,
+      legacy_master_name=legacy_master_name,
+      legacy_build_number=legacy_build_number,
+      gerrit_cl_id=gerrit_cl_id)
+  return build
 
 
 def _CreateFlakeOccurrenceFromRow(row, flake_type_enum):
@@ -141,12 +192,17 @@ def _CreateFlakeOccurrenceFromRow(row, flake_type_enum):
   legacy_master_name = row['legacy_master_name']
   legacy_build_number = row['legacy_build_number']
 
-  normalized_step_name = Flake.NormalizeStepName(
-      step_name=step_ui_name,
-      master_name=legacy_master_name,
-      builder_name=luci_builder,
-      build_number=legacy_build_number)
-  normalized_test_name = Flake.NormalizeTestName(test_name, step_ui_name)
+  row['normalized_step_name'] = row.get(
+      'normalized_step_name') or Flake.NormalizeStepName(
+          step_name=step_ui_name,
+          master_name=legacy_master_name,
+          builder_name=luci_builder,
+          build_number=legacy_build_number)
+  row['normalized_test_name'] = row.get(
+      'normalized_test_name') or Flake.NormalizeTestName(
+          test_name, step_ui_name)
+  normalized_step_name = row['normalized_step_name']
+  normalized_test_name = row['normalized_test_name']
 
   flake_id = Flake.GetId(
       luci_project=luci_project,
@@ -154,47 +210,19 @@ def _CreateFlakeOccurrenceFromRow(row, flake_type_enum):
       normalized_test_name=normalized_test_name)
   flake_key = ndb.Key(Flake, flake_id)
 
-  gerrit_project = row['gerrit_project']
   build_id = row['build_id']
-  luci_bucket = row['luci_bucket']
   time_happened = row['test_start_msec']
   gerrit_cl_id = row['gerrit_cl_id']
-
-  # Not add the original test name as a tag here, because all the tags will be
-  # merged into Flake model, and there might be 100s of parameterized tests
-  # which might lead to too large data for a single Flake entity.
-  tags = [
-      'gerrit_project::%s' % gerrit_project,
-      'luci_project::%s' % luci_project,
-      'bucket::%s' % luci_bucket,
-      'master::%s' % legacy_master_name,
-      'builder::%s' % luci_builder,
-      'binary::%s' % normalized_step_name,  # e.g. "tests"
-      'test_type::%s' % step_ui_name.split(' ', 1)[0],  # e.g. "flavored_tests"
-      'step::%s' % step_ui_name,  # e.g. "flavored_tests on Mac 10.13"
-      'flake::%s' % normalized_test_name,
-  ]
-
-  suite = _GetTestSuiteForOccurrence(row, normalized_test_name,
-                                     normalized_step_name)
-  if suite:
-    tags.append('suite::%s' % suite)
-  tags.sort()
 
   flake_occurrence = FlakeOccurrence.Create(
       flake_type=flake_type_enum,
       build_id=build_id,
       step_ui_name=step_ui_name,
       test_name=test_name,
-      luci_project=luci_project,
-      luci_bucket=luci_bucket,
-      luci_builder=luci_builder,
-      legacy_master_name=legacy_master_name,
-      legacy_build_number=legacy_build_number,
       time_happened=time_happened,
       gerrit_cl_id=gerrit_cl_id,
       parent_flake_key=flake_key,
-      tags=tags)
+      tags=_GetFlakeOccurrenceTags(row))
 
   return flake_occurrence
 
@@ -262,11 +290,10 @@ def _NormalizePath(path):
 
 def _GetTestLocation(flake_occurrence):
   """Returns a TestLocation for the given FlakeOccurrence instance."""
+  build_configuration = flake_occurrence.GetBuildConfig()
   step_metadata = step_util.GetStepMetadata(
-      flake_occurrence.build_configuration.legacy_master_name,
-      flake_occurrence.build_configuration.luci_builder,
-      flake_occurrence.build_configuration.legacy_build_number,
-      flake_occurrence.step_ui_name)
+      build_configuration.legacy_master_name, build_configuration.luci_builder,
+      build_configuration.legacy_build_number, flake_occurrence.step_ui_name)
   task_ids = step_metadata.get('swarm_task_ids')
   for task_id in task_ids:
     test_path = swarmed_test_util.GetTestLocation(task_id,
@@ -525,6 +552,9 @@ def QueryAndStoreFlakes(flake_type_enum):
   local_flakes = [_CreateFlakeFromRow(row) for row in rows]
   _StoreMultipleLocalEntities(local_flakes)
 
+  local_builds = [_CreateBuildsFromRow(row) for row in rows]
+  _StoreMultipleLocalEntities(local_builds)
+
   local_flake_occurrences = [
       _CreateFlakeOccurrenceFromRow(row, flake_type_enum) for row in rows
   ]
@@ -581,12 +611,22 @@ def StoreDetectedCIFlakes(master_name, builder_name, build_number, flaky_tests):
       'gerrit_cl_id': -1
   }
 
+  local_build = _CreateBuildsFromRow(row)
+  local_build.put()
+
   local_flakes = []
   local_flake_occurrences = []
   for step, step_flaky_tests in flaky_tests.iteritems():
     row['step_ui_name'] = step
+    row['normalized_step_name'] = Flake.NormalizeStepName(
+        step_name=step,
+        master_name=master_name,
+        builder_name=builder_name,
+        build_number=build_number)
     for flaky_test in step_flaky_tests:
       row['test_name'] = flaky_test
+      row['normalized_test_name'] = Flake.NormalizeTestName(flaky_test, step)
+      row['test_label_name'] = Flake.GetTestLabelName(flaky_test, step)
       local_flakes.append(_CreateFlakeFromRow(row))
       local_flake_occurrences.append(
           _CreateFlakeOccurrenceFromRow(row, FlakeType.CI_FAILED_STEP))

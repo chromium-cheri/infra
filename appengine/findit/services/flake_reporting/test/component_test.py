@@ -6,6 +6,7 @@ from datetime import timedelta
 import mock
 
 from libs import time_util
+from model.flake.detection.flake_occurrence import BuildWithFlakeOccurrence
 from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import Flake
 from model.flake.flake import FlakeCountsByType
@@ -69,16 +70,22 @@ def _CreateFlake(flake_data, with_component=True):
                                       '%Y-%W-%w')
     hour = occurrence_data[3]
     time_happened += timedelta(hours=hour)
-    occurrence = FlakeOccurrence.Create(
-        flake_type=occurrence_data[0],
-        build_id=123 + hour,
-        step_ui_name='step',
-        test_name=flake.normalized_test_name,
+    build_id = 123 + hour
+
+    BuildWithFlakeOccurrence.Create(
+        build_id=build_id,
         luci_project='chromium',
         luci_bucket='try',
         luci_builder='builder',
         legacy_master_name='master',
         legacy_build_number=42,
+        gerrit_cl_id=occurrence_data[1]).put()
+
+    occurrence = FlakeOccurrence.Create(
+        flake_type=occurrence_data[0],
+        build_id=build_id,
+        step_ui_name='step',
+        test_name=flake.normalized_test_name,
         time_happened=time_happened,
         gerrit_cl_id=occurrence_data[1],
         parent_flake_key=flake.key)
