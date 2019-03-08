@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50a3f658_798184b6",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-08T00:19:56Z",
+      "side": 1,
+      "message": "yes, entire message would need to be copied.\n\nnot sure why you find this unfortunate. This datstore property is concretely infra field.\nif we need to split Build.proto even further, we will add another specialized field.",
+      "parentUuid": "45689140_918fff5a",
+      "range": {
+        "startLine": 379,
+        "startChar": 8,
+        "endLine": 379,
+        "endChar": 19
+      },
+      "revId": "3d304c0fcc61c8f85c583e61841278afc036a7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a92e9e96_c7573a2b",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "3d304c0fcc61c8f85c583e61841278afc036a7fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd56774_17ec925a",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-08T00:19:56Z",
+      "side": 1,
+      "message": "currently there is no code that calls this twice for the same entity. I will increase complexity when it is justified",
+      "parentUuid": "a92e9e96_c7573a2b",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 17
+      },
+      "revId": "3d304c0fcc61c8f85c583e61841278afc036a7fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
