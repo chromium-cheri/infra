@@ -22,6 +22,30 @@
       "revId": "ac1af57099f4c54b4ff6cb27a06179183ddd9dd4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd7b2f4b_b46d2548",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg/dronecfg.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T22:41:52Z",
+      "side": 1,
+      "message": "Done for transaction.  I don\u0027t think b is worth mentioning.  Calling Get() multiple times implies that there is no transaction, and this package is specifically for drone configuration.",
+      "parentUuid": "1eda3161_b57dad51",
+      "range": {
+        "startLine": 53,
+        "startChar": 11,
+        "endLine": 53,
+        "endChar": 39
+      },
+      "revId": "ac1af57099f4c54b4ff6cb27a06179183ddd9dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
