@@ -55,12 +55,30 @@ def get_host_uptime():
   return uptime / 60
 
 
+def get_docker_canary():
+  """Checks /etc/docker_canary for canary-ness.
+
+  Returns:
+      True if canary, False if not.
+  """
+  try:
+    with open('/etc/docker_canary') as f:
+      if f.read().strip().lower() == 'true':
+        return True
+  except IOError:
+    pass
+  return False
+
+
 def update_docker(version='18.06.3~ce~3-0~ubuntu'):
   """Update the docker package prior to reboot.
 
   This will automatically keep the docker package up to date and running prior
   to reboot will ensure that no containers are running, so no disruptions. This
   will also remove older docker packages (docker-engine) automatically.
+
+  If the bot is a docker_canary, then the latest version of docker-ce will be
+  installed, otherwise the pinned version= version will be installed.
 
   Args:
       version: (str) The version of docker-ce to ensure is installed.
@@ -73,9 +91,14 @@ def update_docker(version='18.06.3~ce~3-0~ubuntu'):
     # We don't care enough to abort reboot here, only if install fails.
     logging.exception('Unable to apt-get update.')
 
+  if get_docker_canary():
+    package_with_version = 'docker-ce'
+  else:
+    package_with_version = 'docker-ce=%s' % version
+
   try:
     subprocess.check_call(['/usr/bin/apt-get', 'install', '-y',
-                           'docker-ce=%s' % version])
+                           package_with_version])
   except subprocess.CalledProcessError:
     logging.exception('Unable to install/upgrade docker-ce to %s.', version)
     return False
