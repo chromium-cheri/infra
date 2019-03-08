@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6cf8b73a_a3a728d3",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-08T21:14:24Z",
+      "side": 1,
+      "message": "Actually, I just did some quick tests, and I think this ready check wasn\u0027t actually doing anything. \n\nIt also seems like elements\u0027 parents tend to become ready before their children are ready, so I don\u0027t think having a parent isReady check wouldn\u0027t change much. connectedCallback seems to also finish for parents before children. I\u0027m not sure if there\u0027s a good lifecycle callback for this case.",
+      "parentUuid": "9db6a0b9_5320e9e3",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 30
+      },
+      "revId": "39759239f7c1e5fbcc45c48c4807bb3f6e55c4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d37480ba_18987daf",
         "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
         "patchSetId": 6
