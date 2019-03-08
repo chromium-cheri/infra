@@ -16,6 +16,24 @@
       "revId": "2a8a4c6f197e97946f65261dd929b3a1733c44e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "967fbb04_1b548e08",
+        "filename": "go/src/infra/qscheduler/qslib/protos/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-08T22:36:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5629c5fe_1ef982ef",
+      "revId": "2a8a4c6f197e97946f65261dd929b3a1733c44e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
