@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f614d33_85c7af4e",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-comment-table/mr-comment-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-08T05:17:11Z",
+      "side": 1,
+      "message": "This was renamed to avoid having this component name be too similar to the new mr-comment-list component.",
+      "revId": "013af78ba4494d75bfa2e5bb1a8637b6fab52c91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
