@@ -39,6 +39,7 @@ def builder(
       service_account=None,
 
       # Misc tweaks.
+      properties=None,
       build_numbers=None,
       schedule=None,
 
@@ -60,6 +61,7 @@ def builder(
       execution_timeout = 30 * time.minute,
       swarming_tags = ['vpython:native-python-wrapper'],
       service_account = service_account,
+      properties = properties,
       caches = caches,
       build_numbers = build_numbers,
       schedule = schedule,
@@ -67,15 +69,20 @@ def builder(
   )
 
 
+_OS_TO_CATEGORY = {
+    'Ubuntu': 'linux',
+    'Mac': 'mac',
+    'Windows': 'win',
+}
+
+
 def category_from_os(os):
-  """Given e.g. 'Ubuntu-16.10' returns e.g. 'linux'."""
-  if os.startswith('Ubuntu'):
-    return 'linux'
-  if os.startswith('Mac'):
-    return 'mac'
-  if os.startswith('Win'):
-    return 'win'
-  return os.lower()
+  """Given e.g. 'Ubuntu-16.10' returns e.g. 'linux|16.10'."""
+  # Win7 seems to be special.
+  if os == 'Windows':
+    return 'win|7'
+  os, _, ver = os.partition('-')
+  return _OS_TO_CATEGORY.get(os, os.lower()) + '|' + ver
 
 
 infra = struct(

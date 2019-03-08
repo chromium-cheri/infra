@@ -12,14 +12,12 @@ infra.recipe(name = 'infra_continuous')
 infra.recipe(name = 'infra_repo_trybot')
 infra.recipe(name = 'infra_wct_tester')
 
-
 luci.console_view(
     name = 'infra',
     repo = infra.REPO_URL,
     title = 'infra/infra repository console',
     header = '//data/infra_console_header.textpb',
 )
-
 
 luci.cq_group(
     name = 'infra cq',
