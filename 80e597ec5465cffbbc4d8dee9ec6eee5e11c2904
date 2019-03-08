@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ebc6260_eaeb019e",
+        "filename": "appengine/findit/findit_v2/handlers/build_completion_processor.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-03-08T01:26:55Z",
+      "side": 1,
+      "message": "Is the format of this request documented somewhere? (either code on buildbucket or actual doc) If so, we might want to link to it from here to help future debugging.",
+      "range": {
+        "startLine": 17,
+        "startChar": 36,
+        "endLine": 17,
+        "endChar": 40
+      },
+      "revId": "80e597ec5465cffbbc4d8dee9ec6eee5e11c2904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57729ec9_ad6348af",
+        "filename": "appengine/findit/findit_v2/services/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-03-08T01:26:55Z",
+      "side": 1,
+      "message": "unsupported?",
+      "range": {
+        "startLine": 21,
+        "startChar": 19,
+        "endLine": 21,
+        "endChar": 28
+      },
+      "revId": "80e597ec5465cffbbc4d8dee9ec6eee5e11c2904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c03114_f81316f7",
+        "filename": "appengine/findit/findit_v2/services/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-03-08T01:26:55Z",
+      "side": 1,
+      "message": "are not in?",
+      "range": {
+        "startLine": 23,
+        "startChar": 23,
+        "endLine": 23,
+        "endChar": 30
+      },
+      "revId": "80e597ec5465cffbbc4d8dee9ec6eee5e11c2904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
