@@ -361,6 +361,32 @@ def _GetStepLogViewUrl(build, full_step_name, log_type):
   return None
 
 
+def GetStepLogFromBuildObject(build,
+                              full_step_name,
+                              http_client,
+                              log_type='stdout'):
+  """Returns specific log of the specified step from build_pb2.Build object.
+
+  Args:
+    build(Build): build_pb2.Build object.
+    full_step_name(str): Full name of the step.
+    http_client(FinditHttpClient): Http_client to make the request.
+    log_type(str): Type of the log.
+
+  Returns:
+    Requested Log processed by _ParseStepLogIfAppropriate.
+  """
+  log_view_url = _GetStepLogViewUrl(build, full_step_name, log_type)
+  if not log_view_url:
+    logging.exception('Didn\'t retrieve log_view_url at build: %s for %s of %s.'
+                      % (build.id, log_type, full_step_name))
+    return None
+
+  data = logdog_util.GetLogFromViewUrl(log_view_url, http_client)
+
+  return _ParseStepLogIfAppropriate(data, log_type)
+
+
 def GetStepLogForLuciBuild(build_id,
                            full_step_name,
                            http_client,
@@ -382,16 +408,7 @@ def GetStepLogForLuciBuild(build_id,
     logging.exception('Error retrieving buildbucket build id: %s' % build_id)
     return None
 
-  log_view_url = _GetStepLogViewUrl(build, full_step_name, log_type)
-  if not log_view_url:
-    logging.exception(
-        'Didn\'t retrieve log_view_url at build: %s for %s of %s.' % (
-            build_id, log_type, full_step_name))
-    return None
-
-  data = logdog_util.GetLogFromViewUrl(log_view_url, http_client)
-
-  return _ParseStepLogIfAppropriate(data, log_type)
+  return GetStepLogFromBuildObject(build, full_step_name, http_client, log_type)
 
 
 def _CanonicalStepNameKeyGenerator(func, args, kwargs, namespace=None):
@@ -490,3 +507,16 @@ def StepIsSupportedForMaster(master_name, builder_name, build_number,
                                                build_number, step_name)
   return waterfall_config.StepIsSupportedForMaster(canonical_step_name,
                                                    master_name)
+
+
+def GetStepTimeStamps(build, full_step_name):
+  """Gets a step's start_time and end_time from Build.
+
+  Returns:
+    (start_time, end_time)
+  """
+  for step in build.steps or []:
+    if step.name == full_step_name:
+      return step.start_time.ToDatetime(), step.end_time.ToDatetime()
+
+  return None, None

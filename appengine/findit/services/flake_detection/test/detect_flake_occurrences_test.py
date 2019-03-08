@@ -7,6 +7,10 @@ import json
 import mock
 import textwrap
 
+from buildbucket_proto.build_pb2 import Build
+from buildbucket_proto.step_pb2 import Step
+
+from common.waterfall import buildbucket_client
 from dto.test_location import TestLocation as DTOTestLocation
 from libs import time_util
 from model.flake.detection.flake_occurrence import BuildConfiguration
@@ -778,3 +782,102 @@ class DetectFlakesOccurrencesTest(WaterfallTestCase):
     }
     self.assertEqual('webgl_conformance_tests',
                      detect_flake_occurrences._GetTestSuiteForOccurrence(row))
+
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  def testProcessBuildForFlakesBuildAlreadyChecked(self, mock_buildbucket):
+    flake_type = FlakeType.CQ_FALSE_REJECTION
+    build = BuildWithFlakeOccurrence.Create(
+        build_id=123,
+        luci_project='luci_project',
+        luci_bucket='luci_bucket',
+        luci_builder='luci_builder',
+        legacy_master_name='legacy_master_name',
+        legacy_build_number=123,
+        gerrit_cl_id=67890)
+    build.checked_flake_type.append(flake_type)
+    build.put()
+
+    detect_flake_occurrences.ProcessBuildForFlakes(123, flake_type)
+    self.assertFalse(mock_buildbucket.called)
+
+  @mock.patch.object(buildbucket_client, 'GetV2Build', return_value=None)
+  def testProcessBuildForFlakesFailedToGetBuild(self, _):
+    flake_type = FlakeType.CQ_FALSE_REJECTION
+    build = BuildWithFlakeOccurrence.Create(
+        build_id=123,
+        luci_project='luci_project',
+        luci_bucket='luci_bucket',
+        luci_builder='luci_builder',
+        legacy_master_name='legacy_master_name',
+        legacy_build_number=123,
+        gerrit_cl_id=67890)
+    build.put()
+
+    with self.assertRaises(AssertionError):
+      detect_flake_occurrences.ProcessBuildForFlakes(123, flake_type)
+
+  @mock.patch.object(detect_flake_occurrences, '_UpdateFlakeMetadata')
+  @mock.patch.object(Flake, 'NormalizeStepName', return_value='step1')
+  @mock.patch.object(Flake, 'NormalizeTestName', side_effect=['s1_t1', 's1_t2'])
+  @mock.patch.object(Flake, 'GetTestLabelName', side_effect=['s1_t1', 's1_t2'])
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  @mock.patch.object(step_util, 'GetStepLogFromBuildObject')
+  def testProcessBuildForFlakes(self, mock_metadata, mock_build, *_):
+    build_id = 123
+    start_time = datetime(2019, 3, 6)
+    end_time = datetime(2019, 3, 6, 0, 0, 10)
+    findit_step = Step()
+    findit_step.name = 'FindIt Flakiness'
+    step1 = Step()
+    step1.name = 'step1 (with patch)'
+    step1.start_time.FromDatetime(start_time)
+    step1.end_time.FromDatetime(end_time)
+    build = Build()
+    build.id = build_id
+    build.steps.extend([findit_step, step1])
+    mock_build.return_value = build
+
+    flakiness_metadata = {
+        'Failing With Patch Tests That Caused Build Failure': {
+            'step1 (with patch)': ['s1_t1', 's1_t2']
+        },
+        'Step Layer Flakiness': {}
+    }
+    mock_metadata.return_value = flakiness_metadata
+
+    flake_type = FlakeType.CQ_FALSE_REJECTION
+    luci_project = 'luci_project'
+    luci_bucket = 'luci_bucket'
+    luci_builder = 'luci_builder'
+    legacy_master_name = 'legacy_master_name'
+    legacy_build_number = 123
+    gerrit_cl_id = 67890
+    build = BuildWithFlakeOccurrence.Create(
+        build_id=build_id,
+        luci_project=luci_project,
+        luci_bucket=luci_bucket,
+        luci_builder=luci_builder,
+        legacy_master_name=legacy_master_name,
+        legacy_build_number=legacy_build_number,
+        gerrit_cl_id=gerrit_cl_id)
+    build.put()
+
+    # Flake object for s2_t1 exists.
+    flake1 = Flake.Create(
+        luci_project=luci_project,
+        normalized_step_name='step1',
+        normalized_test_name='st_t1',
+        test_label_name='s1_t1')
+    flake1.put()
+
+    detect_flake_occurrences.ProcessBuildForFlakes(build_id, flake_type)
+
+    flake2 = Flake.Get(luci_project, 'step1', 's1_t2')
+    self.assertIsNotNone(flake2)
+
+    occurrence_num = FlakeOccurrence.query(
+        FlakeOccurrence.build_id == build_id).count()
+    self.assertEqual(2, occurrence_num)
+
+    build = BuildWithFlakeOccurrence.Get(build_id)
+    self.assertTrue(flake_type in build.checked_flake_type)
