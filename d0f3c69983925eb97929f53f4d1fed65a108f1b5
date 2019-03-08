@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "bf3ba304_c697beda",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T19:53:34Z",
+      "side": 1,
+      "message": "Please use the same filename as other commands.  e.g. if the commands is internal-verify-inventory the file should be internal-verify-inventory.go",
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee4a3a9_2e1ff9f2",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T19:53:34Z",
+      "side": 1,
+      "message": "Since this is required and it\u0027s the main argument it should just be a positional argument instead of a flag.\n\nChange\n\n UsageLine: \"internal-verify-inventory DATA_DIR\",\n\nthen use the args []string in Run",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd07ca6_6a75d031",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T19:53:34Z",
+      "side": 1,
+      "message": "You probably don\u0027t need this.  This is used on the drones because they do a symlink dance when updating the inventory data.\n\nBut we\u0027re getting rid of the inventory data on drones.\n\nThe only place this will be used is in the CQ right?  The CQ won\u0027t be using symlinks.\n\n(I plan on deleting inventory.ReadSymlink once I get rid of the checkout on drones.)",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37707476_a15ebf87",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T19:53:34Z",
+      "side": 1,
+      "message": "You need to print to the a.GetOut() writer",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a0eeaeb2_ddbee7a7",
         "filename": "go/src/infra/libs/skylab/inventory/verify.go",
         "patchSetId": 10
@@ -13,6 +99,24 @@
       "writtenOn": "2019-03-08T03:57:10Z",
       "side": 1,
       "message": "One question: if nobody use this package before, will it be installed automatically? or I should deploy it manually before merging this CL?",
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d5b512_897cbbcd",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-08T19:53:34Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/infra/+/master/go/README.md#adding-a-dependency",
+      "parentUuid": "a0eeaeb2_ddbee7a7",
       "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
