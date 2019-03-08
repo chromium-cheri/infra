@@ -19,6 +19,7 @@ class CodeCoverageTest(WaterfallTestCase):
     project = 'chromium/src'
     ref = 'refs/heads/master'
     revision = '99999'
+    builder = 'linux-code-coverage'
     commit_position = 100
     commit_timestamp = datetime.datetime(2018, 1, 1)
 
@@ -52,6 +53,7 @@ class CodeCoverageTest(WaterfallTestCase):
         project=project,
         ref=ref,
         revision=revision,
+        builder=builder,
         commit_position=commit_position,
         commit_timestamp=commit_timestamp,
         manifest=manifest,
@@ -62,7 +64,7 @@ class CodeCoverageTest(WaterfallTestCase):
 
     # Test key.
     self.assertEqual(
-        'chromium.googlesource.com$chromium/src$refs/heads/master$99999',
+        'chromium.googlesource.com$chromium/src$refs/heads/master$99999$linux-code-coverage',
         report.key.id())
 
     # Test Create.
@@ -77,12 +79,14 @@ class CodeCoverageTest(WaterfallTestCase):
             server_host=server_host,
             project=project,
             ref=ref,
-            revision=revision))
+            revision=revision,
+            builder=builder))
 
   def testCreateAndGetPresubmitCoverageData(self):
     server_host = 'chromium-review.googlesource.com'
     change = 138000
     patchset = 4
+    builder='linux-coverage-rel'
     build_id = 123456789
     data = [
         {
@@ -109,12 +113,13 @@ class CodeCoverageTest(WaterfallTestCase):
         server_host=server_host,
         change=change,
         patchset=patchset,
+        builder=builder,
         build_id=build_id,
         data=data)
     coverage_data.put()
 
     # Test key.
-    self.assertEqual('chromium-review.googlesource.com$138000$4',
+    self.assertEqual('chromium-review.googlesource.com$138000$4$linux-coverage-rel',
                      coverage_data.key.id())
 
     # Test Create.
@@ -126,7 +131,7 @@ class CodeCoverageTest(WaterfallTestCase):
     self.assertEqual(
         coverage_data,
         PresubmitCoverageData.Get(
-            server_host=server_host, change=change, patchset=patchset))
+            server_host=server_host, change=change, patchset=patchset, builder=builder))
 
   def testCreateAndGetFileCoverageData(self):
     server_host = 'chromium.googlesource.com'
@@ -134,6 +139,7 @@ class CodeCoverageTest(WaterfallTestCase):
     ref = 'refs/heads/master'
     revision = '99999'
     path = '//dir/test.cc'
+    builder='linux-code-coverage'
     data = {
         'path': '//dir/test.cc',
         'lines': [{
@@ -152,13 +158,14 @@ class CodeCoverageTest(WaterfallTestCase):
         ref=ref,
         revision=revision,
         path=path,
+        builder=builder,
         data=data)
     file_coverage_data.put()
 
     # Test key.
     self.assertEqual(
         'chromium.googlesource.com$chromium/src$refs/heads/master$99999$'
-        '//dir/test.cc', file_coverage_data.key.id())
+        '//dir/test.cc$linux-code-coverage', file_coverage_data.key.id())
 
     # Test Create.
     fetched_file_coverage_data = FileCoverageData.query().fetch()
@@ -173,7 +180,8 @@ class CodeCoverageTest(WaterfallTestCase):
             project=project,
             ref=ref,
             revision=revision,
-            path=path))
+            path=path,
+            builder=builder))
 
   def testAndCreateAndGetDirectoryCoverageData(self):
     server_host = 'chromium.googlesource.com'
@@ -182,6 +190,7 @@ class CodeCoverageTest(WaterfallTestCase):
     revision = '99999'
     data_type = 'dirs'
     path = '//dir/'
+    builder='linux-code-coverage'
     data = {
         'dirs': [],
         'files': [],
@@ -209,13 +218,14 @@ class CodeCoverageTest(WaterfallTestCase):
         revision=revision,
         data_type=data_type,
         path=path,
+        builder=builder,
         data=data)
     dir_coverage_data.put()
 
     # Test key.
     self.assertEqual(
         'chromium.googlesource.com$chromium/src$refs/heads/master$99999$'
-        'dirs$//dir/', dir_coverage_data.key.id())
+        'dirs$//dir/$linux-code-coverage', dir_coverage_data.key.id())
 
     # Test Create.
     fetched_dir_coverage_data = SummaryCoverageData.query().fetch()
@@ -231,7 +241,8 @@ class CodeCoverageTest(WaterfallTestCase):
             ref=ref,
             revision=revision,
             data_type=data_type,
-            path=path))
+            path=path,
+            builder=builder))
 
   def testAndCreateAndGetComponentCoverageData(self):
     server_host = 'chromium.googlesource.com'
@@ -240,6 +251,7 @@ class CodeCoverageTest(WaterfallTestCase):
     revision = '99999'
     data_type = 'components'
     path = 'Test>Component'
+    builder = 'linux-code-coverage'
     data = {
         'dirs': [],
         'files': [],
@@ -267,13 +279,14 @@ class CodeCoverageTest(WaterfallTestCase):
         revision=revision,
         data_type=data_type,
         path=path,
+        builder=builder,
         data=data)
     component_coverage_data.put()
 
     # Test key.
     self.assertEqual(
         'chromium.googlesource.com$chromium/src$refs/heads/master$99999$'
-        'components$Test>Component', component_coverage_data.key.id())
+        'components$Test>Component$linux-code-coverage', component_coverage_data.key.id())
 
     # Test Create.
     fetched_component_coverage_data = SummaryCoverageData.query().fetch()
@@ -290,4 +303,5 @@ class CodeCoverageTest(WaterfallTestCase):
             ref=ref,
             revision=revision,
             data_type=data_type,
-            path=path))
+            path=path,
+            builder=builder))
