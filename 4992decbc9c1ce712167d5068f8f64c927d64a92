@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "cf2f96ba_7dff3de2",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-03-09T00:16:03Z",
+      "side": 1,
+      "message": "No because docker_canary is a parameter set during checkin on the master.  facts are collected information from the host.\n\n1) run puppet\n2) puppet gets facts\n3) puppet sends facts to maaster\n4) master determines catalog based on facts\n5) puppet applies custom catalog from master\n\nWe can\u0027t really set a fact using the nodes.yaml.  We could use that parameter in the same way to write the file using the module, then create a fact that reads the file... super wasteful.\n\nEven then, this code would still subprocess to \u0027facter -p\u0027 to get the facts, which would then just execute ruby code to read the file.\n\nLets keep the world greener and save that power.",
+      "parentUuid": "320b3cd7_abda0fd4",
+      "revId": "4992decbc9c1ce712167d5068f8f64c927d64a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6edde62b_d1a4fef4",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-08T23:48:50Z",
       "side": 1,
       "message": "What happens when it ends up being a down-grade? (If a bot moves from canary to stable.)\n\nDoes `apt-get install` handle that gracefully? Or does it error out or something?",
+      "revId": "4992decbc9c1ce712167d5068f8f64c927d64a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b060d048_0a7bba8e",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-03-09T00:16:03Z",
+      "side": 1,
+      "message": "It basically forces that version in the \u003d part, as long as it exists.  So yes, it would downgrade.",
+      "parentUuid": "6edde62b_d1a4fef4",
       "revId": "4992decbc9c1ce712167d5068f8f64c927d64a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
