@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "33d402fe_48f964d3",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-03-09T00:35:31Z",
+      "side": 1,
+      "message": "Darn. Ok new idea: add an arg like \"--canary\" to add_launch_arguments below, which you can use instead of this get_docker_canary() mumbojumbo. Then when puppet writes the contents of /usr/local/bin/(swarm|android|cros)_docker_cron.sh, it can add that arg if the machine\u0027s canary.\n\nIt\u0027ll take some plumbing to get that arg passed down through the call sites, but IMO it\u0027s much better to have the advertised as cmdline arg rather than some magical hidden file.",
+      "parentUuid": "cf2f96ba_7dff3de2",
+      "revId": "4992decbc9c1ce712167d5068f8f64c927d64a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6edde62b_d1a4fef4",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 1
@@ -69,6 +87,24 @@
       "revId": "4992decbc9c1ce712167d5068f8f64c927d64a92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c688b276_d3880df8",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-03-09T00:35:31Z",
+      "side": 1,
+      "message": "Okie doke, sgtm.",
+      "parentUuid": "b060d048_0a7bba8e",
+      "revId": "4992decbc9c1ce712167d5068f8f64c927d64a92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
