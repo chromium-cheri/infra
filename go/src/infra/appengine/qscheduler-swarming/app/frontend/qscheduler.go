@@ -92,3 +92,12 @@ func (s *BasicQSchedulerServer) NotifyTasks(ctx context.Context, r *swarming.Not
 	}
 	return result, nil
 }
+
+// DesiredCallbacks implements QSchedulerServer.
+func (s *BasicQSchedulerServer) DesiredCallbacks(ctx context.Context, r *swarming.DesiredCallbacksRequest) (resp *swarming.DesiredCallbacksResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	return nil, status.Errorf(codes.Unimplemented, "not yet implemented")
+}

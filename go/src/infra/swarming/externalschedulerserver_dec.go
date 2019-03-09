@@ -73,3 +73,20 @@ func (s *DecoratedExternalScheduler) NotifyTasks(c context.Context, req *NotifyT
 	}
 	return
 }
+
+func (s *DecoratedExternalScheduler) DesiredCallbacks(c context.Context, req *DesiredCallbacksRequest) (rsp *DesiredCallbacksResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(c, "DesiredCallbacks", req)
+		if err == nil {
+			c = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.DesiredCallbacks(c, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(c, "DesiredCallbacks", rsp, err)
+	}
+	return
+}
