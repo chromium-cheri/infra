@@ -196,13 +196,11 @@ class BuildRequest(_BuildRequestBase):
 def add_async(req):
   """Adds the build entity to the build bucket.
 
-  Does not check permissions.
+  Singular variant of add_many_async. See its docstring for details.
+  In particular, it documents types of exception this function may raise.
 
   Returns:
     A new Build.
-
-  Raises:
-    errors.InvalidInputError: if build creation parameters are invalid.
   """
   ((build, ex),) = yield add_many_async([req])
   if ex:
@@ -219,8 +217,8 @@ def add_many_async(build_request_list):
   Returns:
     A list of (new_build, exception) tuples in the same order.
     Exactly one item of a tuple will be non-None.
-    The exception can be either errors.InvalidInputError or
-    auth.AuthorizationError.
+    The exception can be either errors.InvalidInputError,
+    errors.BuilderNotFoundError or auth.AuthorizationError.
 
   Raises:
     Any exception that datastore operations can raise.
