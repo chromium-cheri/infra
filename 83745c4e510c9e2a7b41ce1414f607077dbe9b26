@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "792c6b0d_b3848e4b",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-09T00:32:33Z",
+      "side": 1,
+      "message": "this now makes me sad, we have two ways of catching errors :( Would it be hard to remove this from here?",
+      "range": {
+        "startLine": 111,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 50
+      },
+      "revId": "83745c4e510c9e2a7b41ce1414f607077dbe9b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7a8ada1_92110739",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-09T00:32:33Z",
+      "side": 1,
+      "message": "This will be None dereference if the exception is unrecognized... Should it be transformed to INTERNAL error?\n\nIf it is never supposed to happen, please add an assert that logs the exception type or stack trace. Otherwise debugging None dereferrence will be hard.",
+      "range": {
+        "startLine": 409,
+        "startChar": 62,
+        "endLine": 409,
+        "endChar": 68
+      },
+      "revId": "83745c4e510c9e2a7b41ce1414f607077dbe9b26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
