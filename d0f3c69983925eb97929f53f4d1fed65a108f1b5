@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6ee2313e_e7df0507",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bf3ba304_c697beda",
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fee4a3a9_2e1ff9f2",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
         "patchSetId": 10
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "61679cda_c0760b18",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fee4a3a9_2e1ff9f2",
+      "range": {
+        "startLine": 25,
+        "startChar": 33,
+        "endLine": 25,
+        "endChar": 40
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1bd07ca6_6a75d031",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
         "patchSetId": 10
@@ -62,6 +104,30 @@
       "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e696d9_c7d5f9e1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bd07ca6_6a75d031",
+      "range": {
+        "startLine": 44,
+        "startChar": 24,
+        "endLine": 44,
+        "endChar": 35
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "8ee9d3ea_c312748e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210238af_6a41dc06",
+      "range": {
+        "startLine": 57,
+        "startChar": 5,
+        "endLine": 57,
+        "endChar": 13
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0eeaeb2_ddbee7a7",
         "filename": "go/src/infra/libs/skylab/inventory/verify.go",
         "patchSetId": 10
@@ -147,6 +237,24 @@
     },
     {
       "key": {
+        "uuid": "a20a60e7_64e6854b",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Some one has added before. Anyway, thanks for the answer.",
+      "parentUuid": "e8d5b512_897cbbcd",
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "653ddd87_bd68f2f5",
         "filename": "go/src/infra/libs/skylab/inventory/verify.go",
         "patchSetId": 10
@@ -170,6 +278,30 @@
     },
     {
       "key": {
+        "uuid": "8805bc65_069b32c4",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "653ddd87_bd68f2f5",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 24
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "452b7570_96402170",
         "filename": "go/src/infra/libs/skylab/inventory/verify.go",
         "patchSetId": 10
@@ -181,6 +313,30 @@
       "writtenOn": "2019-03-08T22:00:56Z",
       "side": 1,
       "message": "Are you sure you need this?  Context: 3 already limits how much is shown, but it would be useful to see all of the differences instead of having to rerun this multiple times to see a few differences each time.",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2509341_310da7ce",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "This doesn\u0027t related to the context for each diff chunk.\n\nSuppose we had a very bad change to the inventory files which changes many many lines (i.e. we would have many many diff chunks), if we don\u0027t limit the output, it would flush the screen, or log files.",
+      "parentUuid": "452b7570_96402170",
       "range": {
         "startLine": 30,
         "startChar": 5,
@@ -216,6 +372,30 @@
     },
     {
       "key": {
+        "uuid": "2ea61546_bf51befd",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Ack.\n\nBut for this case, I still prefer to couple `load` and \u0027order` together, as we need to load first to check the order.",
+      "parentUuid": "01fa33cd_7269396c",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 35
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8ec896f_ab8ece2d",
         "filename": "go/src/infra/libs/skylab/inventory/verify.go",
         "patchSetId": 10
@@ -227,6 +407,30 @@
       "writtenOn": "2019-03-08T22:00:56Z",
       "side": 1,
       "message": "Can you just use LoadLab instead of this?  It\u0027s basically the exact same code.",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a31ecae5_2e08cb7b",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "The reason is, I need the inventory file content, i.e. `b`, in order to compare it with the string returned by `WriteLabToString`.",
+      "parentUuid": "e8ec896f_ab8ece2d",
       "range": {
         "startLine": 54,
         "startChar": 11,
@@ -262,6 +466,30 @@
     },
     {
       "key": {
+        "uuid": "0fe79cd0_bb85eff9",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Same answer :)",
+      "parentUuid": "f0eb7503_06c59900",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "46eac0c5_b92d5fe0",
         "filename": "go/src/infra/libs/skylab/inventory/verify_test.go",
         "patchSetId": 10
@@ -285,6 +513,30 @@
     },
     {
       "key": {
+        "uuid": "2c0a903a_421b9dd1",
+        "filename": "go/src/infra/libs/skylab/inventory/verify_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46eac0c5_b92d5fe0",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 2
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e42f159f_eeede368",
         "filename": "go/src/infra/libs/skylab/inventory/verify_test.go",
         "patchSetId": 10
@@ -305,6 +557,30 @@
       "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03a64c94_f9c37025",
+        "filename": "go/src/infra/libs/skylab/inventory/verify_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-09T00:54:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e42f159f_eeede368",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 12
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
