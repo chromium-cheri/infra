@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "6633c780_4fc1db28",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-09T00:30:57Z",
+      "side": 1,
+      "message": "I tried moving the listener to the ready callbacks for the parents, but the same problem still happens. I did change the timeout to a requestAnimationFrame, which feels slightly less hackish.",
+      "parentUuid": "e3ebc079_cacf5181",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 208,
+        "endChar": 30
+      },
+      "revId": "39759239f7c1e5fbcc45c48c4807bb3f6e55c4d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d37480ba_18987daf",
         "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
         "patchSetId": 6
