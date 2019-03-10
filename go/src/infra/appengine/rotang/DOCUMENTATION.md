@@ -243,7 +243,7 @@ Already scheduled shifts will be unaffected , you'll have to swap  with someone 
 
     What generator to use when scheduling new shifts.
     
-  * **FullDayEvent**
+  * **AllDayEvents**
     
     Enabling this option produces `AllDay` event in Google Calendar instead of the default DateTime events. 
   
