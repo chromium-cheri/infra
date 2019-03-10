@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "081c96af_81520807",
+        "filename": "infra/config/subprojects/gsubtreed.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-10T15:52:36Z",
+      "side": 1,
+      "message": "Actually, make it \"luci.builder.defaults.*\", it composes better (and there\u0027s more stuff I can imagine in the future under luci.\u003crule\u003e.* namespace). It will also better convey that this shit is somewhat magical (since it is accessed via an attribute of a function, so some magic is involved).",
+      "parentUuid": "98c267b3_5ab8447e",
+      "revId": "12ce6b30a852cfdd4ea0f357f1345ac88f33e7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00abf3df_210daa77",
         "filename": "infra/config/subprojects/gsubtreed.star",
         "patchSetId": 1
