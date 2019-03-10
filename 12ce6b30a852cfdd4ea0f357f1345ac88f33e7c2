@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "98c267b3_5ab8447e",
+        "filename": "infra/config/subprojects/gsubtreed.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-10T15:47:47Z",
+      "side": 1,
+      "message": "Do I understand correctly that vpython:native-python-wrapper tag is currently passed on almost all builders across all projects and you want me to teach lucicfg to always add it unless disabled via a flag to luci.builder(...)?\n\nIf so, I think mutating lucicfg by adding adhoc flags specific to some single migration would be a bad precedent. I don\u0027t envision lucicfg to be changing much after the initial deployment is done, so adding \"short lived\" flags may be complicated.\n\nI propose to introduce a slightly more general mechanism based on lucicfg.var to supply values passed to all rules in a *.star. The usage would be:\n\nIn main.star:\n\n  luci.defaults.builder.swarming_tags.set([\u0027vpython:native-python-wrapper\u0027])\n\nAn everything exec\u0027ed by main.star inherits this. Defaults tags are always joined with explicitly passed tags. I\u0027ll also add vars for other popular fields (execution timeout, service account, dimensions).\n\nWdyt?",
+      "parentUuid": "0bff3a5d_bb1ac04f",
+      "revId": "12ce6b30a852cfdd4ea0f357f1345ac88f33e7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00abf3df_210daa77",
         "filename": "infra/config/subprojects/gsubtreed.star",
         "patchSetId": 1
