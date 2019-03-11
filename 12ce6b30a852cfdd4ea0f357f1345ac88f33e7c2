@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "1e16a88a_9f4ae038",
+        "filename": "infra/config/subprojects/gsubtreed.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-11T18:08:56Z",
+      "side": 1,
+      "message": "luci.builder.defaults.* SGTM\n\nnative-python-wrapper is the only reason we still have swarming_tags. Ideally we don\u0027t expose it in starlark at all, but it would require some non-generic magic on starlark side :(",
+      "parentUuid": "081c96af_81520807",
+      "revId": "12ce6b30a852cfdd4ea0f357f1345ac88f33e7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "00abf3df_210daa77",
         "filename": "infra/config/subprojects/gsubtreed.star",
         "patchSetId": 1
