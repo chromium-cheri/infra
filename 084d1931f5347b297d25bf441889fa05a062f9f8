@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4938b4ce_5d761cb0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-11T22:45:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1fd529fd_c2f8e39d",
+      "revId": "084d1931f5347b297d25bf441889fa05a062f9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05f82cb6_3699c7d7",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-01T22:53:19Z",
       "side": 1,
       "message": "question: is this swarming Failure or InternalFailure also aware of test failures? Or is it only aware of task-level failures (e.g. the task was interrupted, timed out, etc).",
+      "revId": "084d1931f5347b297d25bf441889fa05a062f9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e800e3a0_f7f28ba8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-11T22:45:48Z",
+      "side": 1,
+      "message": "Add a comment here to indicate which kind of failure will be retried.",
+      "parentUuid": "05f82cb6_3699c7d7",
       "revId": "084d1931f5347b297d25bf441889fa05a062f9f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
