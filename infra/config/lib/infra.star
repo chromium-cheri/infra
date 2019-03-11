@@ -57,6 +57,7 @@ def builder(
       os,
       cpu=None,
       pool=None,
+      require_docker=False,
 
       # Swarming environ.
       service_account=None,
@@ -90,11 +91,15 @@ def builder(
   if os.startswith('Mac'):
     caches.append(infra.cache_osx_sdk)
 
+  dimensions = {'os': os, 'cpu': cpu or 'x86-64', 'pool': pool}
+  if require_docker:
+    dimensions['docker_installed'] = 'true'
+
   luci.builder(
       name = name,
       bucket = bucket,
       recipe = recipe,
-      dimensions = {'os': os, 'cpu': cpu or 'x86-64', 'pool': pool},
+      dimensions = dimensions,
       execution_timeout = 30 * time.minute,
       swarming_tags = ['vpython:native-python-wrapper'],
       service_account = service_account,
