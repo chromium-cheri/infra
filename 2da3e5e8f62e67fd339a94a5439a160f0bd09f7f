@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1958d73_04b0b689",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-03-11T22:31:55Z",
+      "side": 1,
+      "message": "Can you add a (probably mandatory) \"skip_update\" arg to reboot_host()? Then make this reboot call skip the update? (I think it\u0027d be the only callsite that skips the update.)\n\nThe reason for that is, if the engine is frozen, we probably don\u0027t want to go about trying to update it. (I\u0027ve seen it freeze a few times... it\u0027s weird.)",
+      "revId": "2da3e5e8f62e67fd339a94a5439a160f0bd09f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
