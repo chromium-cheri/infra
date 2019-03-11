@@ -22,6 +22,30 @@
       "revId": "ef2741d7670e18798538ddb000b317292ac567aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd5a190c_a6e5f07f",
+        "filename": "infra/config/subprojects/wpt.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-11T18:38:01Z",
+      "side": 1,
+      "message": "WPT builders aren\u0027t self-triggering. They are just two crons.",
+      "parentUuid": "c11ddb62_2b9de0d1",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "ef2741d7670e18798538ddb000b317292ac567aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
