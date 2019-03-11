@@ -16,6 +16,9 @@ package fleet
 
 import (
 	"errors"
+
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
 )
 
 // Validate returns an error if r is invalid.
@@ -123,6 +126,38 @@ func (r *GetDutInfoRequest) Validate() error {
 func (r *DutSelector) Validate() error {
 	if r.Id == "" && r.Hostname == "" && r.Model == "" {
 		return errors.New("dut_selector must not be empty")
+	}
+	return nil
+}
+
+// Validate returns an error if r is invalid.
+func (r *DeployDutRequest) Validate() error {
+	if r.NewSpecs == nil {
+		return status.Errorf(codes.InvalidArgument, "new_specs must be set")
+	}
+	return nil
+}
+
+// Validate returns an error if r is invalid.
+func (r *RedeployDutRequest) Validate() error {
+	if r.NewSpecs != nil && r.OldSpecs == nil {
+		return status.Errorf(codes.InvalidArgument, "old_specs must be set when new_specs is set")
+	}
+	return nil
+}
+
+// Validate returns an error if r is invalid.
+func (r *GetDeploymentStatusRequest) Validate() error {
+	if r.DeploymentId == "" {
+		return status.Errorf(codes.InvalidArgument, "deployment_id is required")
+	}
+	return nil
+}
+
+// Validate returns an error if r is invalid.
+func (r *DeleteDutRequest) Validate() error {
+	if r.DutId == "" {
+		return status.Errorf(codes.InvalidArgument, "dut_id is required")
 	}
 	return nil
 }
