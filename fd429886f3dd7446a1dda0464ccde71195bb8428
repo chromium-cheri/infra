@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5f01e4f_6ab69177",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-11T23:21:56Z",
+      "side": 1,
+      "message": "This isn\u0027t clear on whether the \"skylab create-suite\" command itself will wait for the suite to complete, or whether the swarming task that it creates will wait for the suite to complete. I believe it is the latter, but other readers may not find this obvious.\n\nThe name \"create-and-return\" adds to the confusion, because it sounds like it is referring to the behavior of the skylab subcommmand rather than a suite itself.\n\nNow that we are rewriting, this is a good opporunity to choose good names.\n\nI think \"-orphan\" would be a better name for this flag. That communicates that this creates a suite job with children, but that the parent job (suite job) doesn\u0027t wait for the children.",
+      "revId": "fd429886f3dd7446a1dda0464ccde71195bb8428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeeae02b_2df9ca07",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-11T23:21:56Z",
+      "side": 1,
+      "message": "Remind me, why does the trampoline even need this?",
+      "revId": "fd429886f3dd7446a1dda0464ccde71195bb8428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "312640b1_c95cd912",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-11T23:21:56Z",
+      "side": 1,
+      "message": "see commmit message comment. I think I prefer a different name, such as \"orphan\".\n\n\"Create a suite that doesn\u0027t wait for its child tests to finish. Internal or expert use only!\"",
+      "revId": "fd429886f3dd7446a1dda0464ccde71195bb8428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
