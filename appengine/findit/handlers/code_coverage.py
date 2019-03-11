@@ -64,6 +64,11 @@ _BLACKLISTED_DEPS = {
     ],
 }
 
+# A mapping from platform to builder name for postsubmit coverage data, this
+# conversion is needed because the data models are indexed by builder names
+# instead of platforms.
+_POSTSUBMIT_PLATFORM_TO_BUILDER_MAP = {'linux': 'linux-code-coverage'}
+
 
 def _GetValidatedData(gs_url):  # pragma: no cover.
   """Returns the json data from the given GS url after validation.
@@ -397,7 +402,8 @@ class FetchSourceFile(BaseHandler):
 class ProcessCodeCoverageData(BaseHandler):
   PERMISSION_LEVEL = Permission.APP_SELF
 
-  def _ProcessFullRepositoryData(self, commit, data, full_gs_dir, build_id):
+  def _ProcessFullRepositoryData(self, commit, data, full_gs_dir, builder,
+                                 build_id):
     # Load the commit log first so that we could fail fast before redo all.
     repo_url = 'https://%s/%s.git' % (commit.host, commit.project)
     change_log = CachedGitilesRepository(FinditHttpClient(),
@@ -413,6 +419,7 @@ class ProcessCodeCoverageData(BaseHandler):
         project=commit.project,
         ref=commit.ref,
         revision=commit.id,
+        builder=builder,
         commit_position=change_log.commit_position,
         commit_timestamp=change_log.committer.time,
         manifest=manifest,
@@ -480,6 +487,7 @@ class ProcessCodeCoverageData(BaseHandler):
                 ref=commit.ref,
                 revision=commit.id,
                 path=group_data['path'],
+                builder=builder,
                 data=group_data)
           else:
             coverage_data = SummaryCoverageData.Create(
@@ -489,6 +497,7 @@ class ProcessCodeCoverageData(BaseHandler):
                 revision=commit.id,
                 data_type=actual_data_type,
                 path=group_data['path'],
+                builder=builder,
                 data=group_data)
 
           entities.append(coverage_data)
@@ -505,6 +514,7 @@ class ProcessCodeCoverageData(BaseHandler):
             revision=commit.id,
             data_type='components',
             path='>>',
+            builder=builder,
             data={
                 'dirs': component_summaries,
                 'path': '>>'
@@ -619,7 +629,8 @@ class ProcessCodeCoverageData(BaseHandler):
     else:  # For a commit, we save the data by file and directory.
       assert build.input.gitiles_commit is not None, 'Expect a commit'
       self._ProcessFullRepositoryData(build.input.gitiles_commit, data,
-                                      full_gs_dir, build_id)
+                                      full_gs_dir, build.builder.builder,
+                                      build_id)
 
   def HandlePost(self):
     """Loads the data from GS bucket, and dumps them into ndb."""
@@ -736,6 +747,7 @@ class ServeCodeCoverageData(BaseHandler):
     revision = self.request.get('revision')
     path = self.request.get('path')
     data_type = self.request.get('data_type')
+    platform = self.request.get('platform', 'linux')
 
     if not data_type and path:
       if path.endswith('/'):
@@ -752,6 +764,7 @@ class ServeCodeCoverageData(BaseHandler):
     logging.info('revision=%s', revision)
     logging.info('data_type=%s', data_type)
     logging.info('path=%s', path)
+    logging.info('platform=%s', platform)
 
     if change and patchset:
       logging.info('Servicing coverage data for presubmit')
@@ -803,12 +816,17 @@ class ServeCodeCoverageData(BaseHandler):
       logging.info('Servicing coverage data for postsubmit')
       template = None
 
+      if platform not in _POSTSUBMIT_PLATFORM_TO_BUILDER_MAP:
+        return BaseHandler.CreateError(
+            'Platform: %s is not supported' % platform, 404)
+      builder = _POSTSUBMIT_PLATFORM_TO_BUILDER_MAP[platform]
+
       if not revision:
         query = PostsubmitReport.query(
             PostsubmitReport.gitiles_commit.server_host == host,
-            PostsubmitReport.gitiles_commit.project == project).order(
-                -PostsubmitReport.commit_position).order(
-                    -PostsubmitReport.commit_timestamp)
+            PostsubmitReport.gitiles_commit.project == project, PostsubmitReport
+            .builder == builder).order(-PostsubmitReport.commit_position).order(
+                -PostsubmitReport.commit_timestamp)
         entities, _, _ = query.fetch_page(100)
 
         # TODO(crbug.com/926237): Move the conversion to client side and use
@@ -830,7 +848,11 @@ class ServeCodeCoverageData(BaseHandler):
         data_type = 'project'
       else:
         report = PostsubmitReport.Get(
-            server_host=host, project=project, ref=ref, revision=revision)
+            server_host=host,
+            project=project,
+            ref=ref,
+            revision=revision,
+            builder=builder)
         if not report:
           return BaseHandler.CreateError('Report record not found', 404)
 
@@ -853,7 +875,8 @@ class ServeCodeCoverageData(BaseHandler):
               project=project,
               ref=ref,
               revision=revision,
-              path=path)
+              path=path,
+              builder=builder)
         else:
           entity = SummaryCoverageData.Get(
               server_host=host,
@@ -861,7 +884,8 @@ class ServeCodeCoverageData(BaseHandler):
               ref=ref,
               revision=revision,
               data_type=data_type,
-              path=path)
+              path=path,
+              builder=builder)
 
         if not entity:
           return BaseHandler.CreateError('Requested path does not exist', 404)
