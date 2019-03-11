@@ -16,6 +16,24 @@
       "revId": "51c2f5aedc541ad54fc652c08a389f2b2dfae96b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40864d32_8d758be5",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-11T16:44:27Z",
+      "side": 1,
+      "message": "The data models are extensible for supporting multiple build configs per platforms, as regarding the handlers, it should be a trivial change that doesn\u0027t touch the data models, so for now, let\u0027s stick with YAGNI.",
+      "parentUuid": "00c387d1_90b9b76a",
+      "revId": "51c2f5aedc541ad54fc652c08a389f2b2dfae96b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
