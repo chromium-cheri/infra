@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a527df8_e83b5df9",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-status.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-11T21:26:46Z",
+      "side": 1,
+      "message": "\u003e Line 58 exceeds the maximum line length of 80.\n\u003e To disable, add: // eslint-disable-line max-len\n\nPlease Fix",
+      "parentUuid": "29340774_b861d14f",
+      "revId": "fcf113b51f33836d74eef801c53359423c3c26fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
