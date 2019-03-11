@@ -67,12 +67,19 @@ infra.recipe(name = 'goma_hello_world')
 infra.recipe(name = 'gerrit_hello_world')
 infra.recipe(name = 'gsutil_hello_world')
 
+luci.recipe(
+    name = 'run_docker',
+    cipd_package = 'infra/recipe_bundles/chromium.googlesource.com/chromium/tools/build',
+)
+
 
 def ci_builder(
       name,
       os,
       recipe='infra_continuous',
       manual=False,
+      require_docker=False,
+      properties=None,
   ):
   infra.builder(
       name = name,
@@ -80,10 +87,12 @@ def ci_builder(
       recipe = recipe,
       os = os,
       cpu = 'x86-64',
+      require_docker = require_docker,
       pool = 'Chrome',  # no point in creating a dedicated pool on -dev
       service_account = 'adhoc-testing@luci-token-server-dev.iam.gserviceaccount.com',
       schedule = 'triggered' if manual else None,
       triggered_by = [] if manual else ['infra-gitiles-trigger'],
+      properties=properties,
   )
 
 
@@ -91,6 +100,24 @@ def ci_builder(
 ci_builder(name = 'infra-continuous-trusty-64', os = 'Ubuntu-14.04')
 ci_builder(name = 'infra-continuous-win-64', os = 'Windows-7-SP1')
 ci_builder(name = 'infra-continuous-win10-64', os = 'Windows-10')
+
+ci_builder(
+    name = 'infra-continuous-package-apps',
+    os = 'Ubuntu-14',
+    recipe='run_docker',
+    require_docker=True,
+    properties=dict(
+      image = 'infra_dev_env',
+      inherit_luci_context =True,
+      cmd_args = [
+        # The image bakes in this command and buildbucket files.
+        # They will be checked in when ready.
+        'apack',
+        'pack',
+        '/source/infra/appengine/cr-buildbucket/default.apack',
+      ]
+    ),
+)
 
 # Triggered manually via Scheduler UI.
 ci_builder(
