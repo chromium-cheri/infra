@@ -349,6 +349,30 @@
     },
     {
       "key": {
+        "uuid": "b040c87e_3c862513",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-11T19:16:33Z",
+      "side": 1,
+      "message": "But what is better in this case?  If there are multiple issues, having to run the pre-CQ multiple times to see all of the errors because we throw away most of it, or being able to see everything at once?  There are already ways for the user to limit how much to see, for example\n\n verify-command some_file | head -n 50\n\nBut since you\u0027re limiting it in this function, the user doesn\u0027t have any option to control it.  If you just print everything, the user can control how it is limited elsewhere, for example either in the CQ going to a log service or in the shell using head or less.",
+      "parentUuid": "a2509341_310da7ce",
+      "range": {
+        "startLine": 30,
+        "startChar": 5,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "01fa33cd_7269396c",
         "filename": "go/src/infra/libs/skylab/inventory/verify.go",
         "patchSetId": 10
@@ -443,6 +467,30 @@
     },
     {
       "key": {
+        "uuid": "5709e8e6_d62ffdd8",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-11T19:16:33Z",
+      "side": 1,
+      "message": "I see, in that case you can just add a new function?\n\n func readLabFile(...) {\n\tfullPathName :\u003d filepath.Join(dataDir, labFilename)\n\tb, err :\u003d ioutil.ReadFile(fullPathName)\n\tif err !\u003d nil {\n\t\treturn nil, errors.Annotate(err, \"load lab inventory %s\", dataDir).Err()\n\t}\n        return b, nil\n }\n\nMake LoadLab use readLabFile, and you can also reuse readLabFile here instead of duplicating that code.",
+      "parentUuid": "a31ecae5_2e08cb7b",
+      "range": {
+        "startLine": 54,
+        "startChar": 11,
+        "endLine": 54,
+        "endChar": 28
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0eb7503_06c59900",
         "filename": "go/src/infra/libs/skylab/inventory/verify.go",
         "patchSetId": 10
@@ -487,6 +535,30 @@
       "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8713ec6a_85823eef",
+        "filename": "go/src/infra/libs/skylab/inventory/verify.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-11T19:16:33Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0fe79cd0_bb85eff9",
+      "range": {
+        "startLine": 77,
+        "startChar": 11,
+        "endLine": 77,
+        "endChar": 39
+      },
+      "revId": "d0f3c69983925eb97929f53f4d1fed65a108f1b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
