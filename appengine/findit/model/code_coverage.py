@@ -56,6 +56,9 @@ class PostsubmitReport(ndb.Model):
   # Timestamp when the commit was committed.
   commit_timestamp = ndb.DateTimeProperty(indexed=True, required=True)
 
+  # Name of the luci builder that generates the data.
+  builder = ndb.StringProperty(indexed=True, required=True)
+
   # Manifest of all the code checkouts when the coverage report is generated.
   # In descending order by the length of the relative path in the root checkout.
   manifest = ndb.LocalStructuredProperty(
@@ -75,8 +78,9 @@ class PostsubmitReport(ndb.Model):
   visible = ndb.BooleanProperty(indexed=True, default=False, required=True)
 
   @classmethod
-  def _CreateKey(cls, server_host, project, ref, revision):
-    return ndb.Key(cls, '%s$%s$%s$%s' % (server_host, project, ref, revision))
+  def _CreateKey(cls, server_host, project, ref, revision, builder):
+    return ndb.Key(
+        cls, '%s$%s$%s$%s$%s' % (server_host, project, ref, revision, builder))
 
   @classmethod
   def Create(cls,
@@ -84,18 +88,20 @@ class PostsubmitReport(ndb.Model):
              project,
              ref,
              revision,
+             builder,
              commit_timestamp,
              manifest,
              summary_metrics,
              build_id,
              visible,
              commit_position=None):
-    key = cls._CreateKey(server_host, project, ref, revision)
+    key = cls._CreateKey(server_host, project, ref, revision, builder)
     gitiles_commit = GitilesCommit(
         server_host=server_host, project=project, ref=ref, revision=revision)
     return cls(
         key=key,
         gitiles_commit=gitiles_commit,
+        builder=builder,
         commit_position=commit_position,
         commit_timestamp=commit_timestamp,
         manifest=manifest,
@@ -104,8 +110,14 @@ class PostsubmitReport(ndb.Model):
         visible=visible)
 
   @classmethod
-  def Get(cls, server_host, project, ref, revision):
-    return cls._CreateKey(server_host, project, ref, revision).get()
+  def Get(cls, server_host, project, ref, revision, builder):
+    entity = cls._CreateKey(server_host, project, ref, revision, builder).get()
+    if entity:
+      return entity
+
+    # TODO(crbug.com/939443): Remove following code once data are backfilled.
+    ndb.Key(cls, '%s$%s$%s$%s' % (server_host, project, ref, revision))
+    return legacy_key.get()
 
 
 class CLPatchset(ndb.Model):
@@ -172,26 +184,43 @@ class FileCoverageData(ndb.Model):
   # Source absoluate file path.
   path = ndb.StringProperty(indexed=True, required=True)
 
+  # Name of the luci builder that generates the data.
+  builder = ndb.StringProperty(indexed=True, required=True)
+
   # Coverage data for a single file.
   data = ndb.JsonProperty(indexed=False, compressed=True, required=True)
 
   @classmethod
-  def _CreateKey(cls, server_host, project, ref, revision, path):
+  def _CreateKey(cls, server_host, project, ref, revision, path, builder):
     return ndb.Key(
-        cls, '%s$%s$%s$%s$%s' % (server_host, project, ref, revision, path))
+        cls, '%s$%s$%s$%s$%s$%s' % (server_host, project, ref, revision, path,
+                                    builder))
 
   @classmethod
-  def Create(cls, server_host, project, ref, revision, path, data):
+  def Create(cls, server_host, project, ref, revision, path, builder, data):
     assert path.startswith('//'), 'File path must start with "//"'
 
-    key = cls._CreateKey(server_host, project, ref, revision, path)
+    key = cls._CreateKey(server_host, project, ref, revision, path, builder)
     gitiles_commit = GitilesCommit(
         server_host=server_host, project=project, ref=ref, revision=revision)
-    return cls(key=key, gitiles_commit=gitiles_commit, path=path, data=data)
+    return cls(
+        key=key,
+        gitiles_commit=gitiles_commit,
+        path=path,
+        builder=builder,
+        data=data)
 
   @classmethod
-  def Get(cls, server_host, project, ref, revision, path):
-    return cls._CreateKey(server_host, project, ref, revision, path).get()
+  def Get(cls, server_host, project, ref, revision, path, builder):
+    entity = cls._CreateKey(server_host, project, ref, revision, path,
+                            builder).get()
+    if entity:
+      return entity
+
+    # TODO(crbug.com/939443): Remove following code once data are backfilled.
+    legacy_key = ndb.Key(
+        cls, '%s$%s$%s$%s$%s' % (server_host, project, ref, revision, path))
+    return legacy_key.get()
 
 
 class SummaryCoverageData(ndb.Model):
@@ -210,21 +239,27 @@ class SummaryCoverageData(ndb.Model):
   # >> or Blink>Fonts for components.
   path = ndb.StringProperty(indexed=True, required=True)
 
+  # Name of the luci builder that generates the data.
+  builder = ndb.StringProperty(indexed=True, required=True)
+
   # Coverage data for a directory or a component.
   data = ndb.JsonProperty(indexed=False, compressed=True, required=True)
 
   @classmethod
-  def _CreateKey(cls, server_host, project, ref, revision, data_type, path):
+  def _CreateKey(cls, server_host, project, ref, revision, data_type, path,
+                 builder):
     return ndb.Key(
-        cls, '%s$%s$%s$%s$%s$%s' % (server_host, project, ref, revision,
-                                    data_type, path))
+        cls, '%s$%s$%s$%s$%s$%s$%s' % (server_host, project, ref, revision,
+                                       data_type, path, builder))
 
   @classmethod
-  def Create(cls, server_host, project, ref, revision, data_type, path, data):
+  def Create(cls, server_host, project, ref, revision, data_type, path, builder,
+             data):
     if data_type == 'dirs':
       assert path.startswith('//'), 'Directory path must start with //'
 
-    key = cls._CreateKey(server_host, project, ref, revision, data_type, path)
+    key = cls._CreateKey(server_host, project, ref, revision, data_type, path,
+                         builder)
     gitiles_commit = GitilesCommit(
         server_host=server_host, project=project, ref=ref, revision=revision)
     return cls(
@@ -232,9 +267,18 @@ class SummaryCoverageData(ndb.Model):
         gitiles_commit=gitiles_commit,
         data_type=data_type,
         path=path,
+        builder=builder,
         data=data)
 
   @classmethod
-  def Get(cls, server_host, project, ref, revision, data_type, path):
-    return cls._CreateKey(server_host, project, ref, revision, data_type,
-                          path).get()
+  def Get(cls, server_host, project, ref, revision, data_type, path, builder):
+    entity = cls._CreateKey(server_host, project, ref, revision, data_type,
+                            path, builder).get()
+    if entity:
+      return entity
+
+    # TODO(crbug.com/939443): Remove following code once data are backfilled.
+    legacy_key = ndb.Key(
+        cls, '%s$%s$%s$%s$%s$%s' % (server_host, project, ref, revision,
+                                    data_type, path))
+    return legacy_key.get()
