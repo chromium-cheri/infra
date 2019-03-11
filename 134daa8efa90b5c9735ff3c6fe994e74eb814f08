@@ -22,6 +22,30 @@
       "revId": "134daa8efa90b5c9735ff3c6fe994e74eb814f08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48a3218_00d929a7",
+        "filename": "recipes/recipes/recipe_autoroller.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-11T23:31:23Z",
+      "side": 1,
+      "message": "luci_config. I\u0027ll go through another refactor here to get rid of this dependency entirely.",
+      "parentUuid": "df81753e_0490c736",
+      "range": {
+        "startLine": 36,
+        "startChar": 36,
+        "endLine": 36,
+        "endChar": 52
+      },
+      "revId": "134daa8efa90b5c9735ff3c6fe994e74eb814f08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
