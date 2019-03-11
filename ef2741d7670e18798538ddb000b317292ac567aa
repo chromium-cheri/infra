@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c11ddb62_2b9de0d1",
+        "filename": "infra/config/subprojects/wpt.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-11T06:40:17Z",
+      "side": 1,
+      "message": "so I guess this CL hasn\u0027t solved self-triggering builder here, right?",
+      "range": {
+        "startLine": 22,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 0
+      },
+      "revId": "ef2741d7670e18798538ddb000b317292ac567aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
