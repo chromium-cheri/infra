@@ -16,6 +16,24 @@
       "revId": "ee7e797477d3bd26f70a8e79846297995030520c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6955a04_2b672e12",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 21
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-11T20:13:22Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "c2ff751c_824f6a23",
+      "revId": "ee7e797477d3bd26f70a8e79846297995030520c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

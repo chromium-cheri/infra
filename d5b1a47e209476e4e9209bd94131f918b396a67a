@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b02066b_56f202b0",
+        "filename": "appengine/monorail/static_src/elements/ezt-comments.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-11T20:13:22Z",
+      "side": 1,
+      "message": "Great, thanks!",
+      "parentUuid": "95140f14_5475928f",
+      "range": {
+        "startLine": 51,
+        "startChar": 6,
+        "endLine": 51,
+        "endChar": 26
+      },
+      "revId": "d5b1a47e209476e4e9209bd94131f918b396a67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab7c353_e912b29d",
         "filename": "appengine/monorail/static_src/elements/flt/mr-issue-details/mr-issue-details.js",
         "patchSetId": 20
