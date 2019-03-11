@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2ff751c_824f6a23",
+        "filename": "appengine/monorail/templates/tracker/issue-detail-page.ezt",
+        "patchSetId": 21
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-11T16:50:22Z",
+      "side": 0,
+      "message": "This visually hidden h3 is here because of a request from users who use screen readers who wanted a clearly identified section heading.  Could we still keep it, or integrated into ezt-comments?",
+      "revId": "ee7e797477d3bd26f70a8e79846297995030520c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

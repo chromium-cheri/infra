@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9296e76d_de23342c",
+        "filename": "appengine/monorail/static_src/elements/ezt-comments.js",
+        "patchSetId": 21
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-11T16:50:22Z",
+      "side": 1,
+      "message": "I noticed that when the comments initially appear, they already have URLs and email addresses autolinked.  Would it be faster to first show purely black text and do all autolinking afterwards?",
+      "revId": "d9cc3e15b600fc5875976eb004ade432168fdbab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a987babe_5a228903",
+        "filename": "appengine/monorail/tracker/issuedetail.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-11T16:50:22Z",
+      "side": 1,
+      "message": "These lines are reversed.",
+      "range": {
+        "startLine": 107,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 73
+      },
+      "revId": "d9cc3e15b600fc5875976eb004ade432168fdbab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
