@@ -1,6 +1,15 @@
 {
   "trees": [
     {
+      "tree_name": "chromeos",
+      "tree_builders": [
+        {
+          "project": "chromeos",
+          "bucket": "postsubmit"
+        }
+      ]
+    },
+    {
       "tree_name": "chromium",
       "tree_builders": [
         {

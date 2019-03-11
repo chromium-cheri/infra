@@ -107,6 +107,7 @@ type Analyzer struct {
 	Now func() time.Time
 
 	StepAnalyzers step.BuildStepAnalyzers
+	BuildBucketStepAnalyzers step.BuildBucketStepAnalyzers
 
 	// Mock these out in tests.
 	Milo        client.Milo
