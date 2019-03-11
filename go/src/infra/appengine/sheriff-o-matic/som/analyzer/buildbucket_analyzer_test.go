@@ -4,6 +4,8 @@ import (
 	"sort"
 	"testing"
 
+	"infra/appengine/sheriff-o-matic/som/analyzer/step"
+
 	. "github.com/smartystreets/goconvey/convey"
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 	"golang.org/x/net/context"
@@ -68,6 +70,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 			err: nil,
 		}
 		ctx := context.Background()
+		a.BuildBucketStepAnalyzers = step.DefaultBuildBucketStepAnalyzers(nil, nil)
+
 		failures, err := a.BuildBucketAlerts(ctx, []*bbpb.BuilderID{builderID})
 		So(err, ShouldBeNil)
 		So(failures, ShouldNotBeEmpty)
@@ -128,6 +132,7 @@ func TestBuildBucketAlerts(t *testing.T) {
 			err: nil,
 		}
 		ctx := context.Background()
+		a.BuildBucketStepAnalyzers = step.DefaultBuildBucketStepAnalyzers(nil, nil)
 		failures, err := a.BuildBucketAlerts(ctx, []*bbpb.BuilderID{
 			{Project: "chromium", Bucket: "ci", Builder: "linux-rel"},
 		},
@@ -193,6 +198,7 @@ func TestBuildBucketAlerts(t *testing.T) {
 			err: nil,
 		}
 		ctx := context.Background()
+		a.BuildBucketStepAnalyzers = step.DefaultBuildBucketStepAnalyzers(nil, nil)
 		failures, err := a.BuildBucketAlerts(ctx, []*bbpb.BuilderID{
 			{Project: "chromium", Bucket: "ci", Builder: "linux-rel"},
 		},
@@ -287,6 +293,7 @@ func TestBuildBucketAlerts(t *testing.T) {
 			err: nil,
 		}
 		ctx := context.Background()
+		a.BuildBucketStepAnalyzers = step.DefaultBuildBucketStepAnalyzers(nil, nil)
 		failures, err := a.BuildBucketAlerts(ctx, []*bbpb.BuilderID{
 			{Project: "chromium", Bucket: "ci", Builder: "linux-rel"},
 		},
@@ -456,6 +463,7 @@ func TestBuildBucketAlerts(t *testing.T) {
 			err: nil,
 		}
 		ctx := context.Background()
+		a.BuildBucketStepAnalyzers = step.DefaultBuildBucketStepAnalyzers(nil, nil)
 		failures, err := a.BuildBucketAlerts(ctx, []*bbpb.BuilderID{
 			{Project: "chromium", Bucket: "ci", Builder: "a-rel"},
 			{Project: "chromium", Bucket: "ci", Builder: "b-rel"},

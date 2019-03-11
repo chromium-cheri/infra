@@ -67,9 +67,19 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 
 	ret := []messages.BuildFailure{}
 
+	// TODO: Make sure alert keys work the same as analyzer.go's. 
+
+	// TODO: Replace all *ByStep maps below with *ByReason - in the simplest case, there
+	// will be only one Reason for a single step failure, and the logic will be mostly the
+	// same. But for test failures there may be a really large number of Reasons per step
+	// failure and for those we should do something smarter than one alert per Reason.
+
 	// Build up a list of build ranges per builder for each alertable step.
 	// The AlertedBuilder type represents a build range.
 	alertedBuildersByStep := map[string][]messages.AlertedBuilder{}
+
+	reasonsByStepName := map[string][]messages.ReasonRaw{}
+
 	for builderKey, recentBuilds := range buildsByBuilderID {
 		// Assumed: recentBuilds are sorted most recent first.  TODO: Verify this is true.
 		builderID := strToBuilderID(builderKey)
@@ -88,7 +98,17 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 		// Note that runs of step failures may begin at different times.
 		for _, build := range recentBuilds {
 			allAttemptedSteps := stepSet(build.Steps)
-			stepFailures := stepSet(alertableStepFailures(build))
+			alertableFailures := alertableStepFailures(build)
+			for _, failure := range alertableFailures {
+				// ReasonsForFailure can make blocking network calls. So this should probably
+				// go into a worker pool too, somehow.
+				reasons := a.BuildBucketStepAnalyzers.ReasonsForFailure(ctx, failure, build)
+				logging.Debugf(ctx, "failure %q had %d reasons", failure.Name, len(reasons))
+				reasonsByStepName[failure.Name] = reasons
+			}
+
+			// Make a stringset of the step names.
+			stepFailures := stepSet(alertableFailures)
 			// Now do some set calculations:
 			// - step failures that exist in latestStepFailures but not in stepFailures:
 			//   The previously examined build is where that step failure started. Stop looking
@@ -147,14 +167,24 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 	// Now group up the alerted builder ranges into individual alerts, one per step.
 	// Each will contain the list of builder ranges where the step has been failing.
 	for stepName, alertedBuilders := range alertedBuildersByStep {
-		ret = append(ret, messages.BuildFailure{
+		// This assumes there is one set of reasons that applies to all isntances
+		// of stepName failures. Obviously this isn't always true, and we should
+		// do more advanced grouping for test failures within a step, once we have
+		// better and more reliable test result data.
+		reasons := reasonsByStepName[stepName]
+
+		bf := messages.BuildFailure{
 			StepAtFault: &messages.BuildStep{
 				Step: &messages.Step{
 					Name: stepName,
 				},
 			},
 			Builders: alertedBuilders,
-		})
+		}
+		if len(reasons) > 0 {
+			bf.Reason = &messages.Reason{Raw:reasons[0]}
+		}
+		ret = append(ret, bf)
 	}
 
 	return ret, err
