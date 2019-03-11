@@ -91,6 +91,24 @@
     },
     {
       "key": {
+        "uuid": "dc017e9d_17d027b3",
+        "filename": "infra/config/subprojects/gsubtreed.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-11T18:27:13Z",
+      "side": 1,
+      "message": "I\u0027ll land my long stack of CLs first (Andrii reviewed most of them already), and then refactor the code to use luci.builder.defaults.* in a single CL. It will be less trouble than rebasing a ton of CLs and pushing them through the review again.",
+      "parentUuid": "1e16a88a_9f4ae038",
+      "revId": "12ce6b30a852cfdd4ea0f357f1345ac88f33e7c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00abf3df_210daa77",
         "filename": "infra/config/subprojects/gsubtreed.star",
         "patchSetId": 1
