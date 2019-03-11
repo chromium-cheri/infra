@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "44179dc3_50635252",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-03-11T22:41:42Z",
+      "side": 1,
+      "message": "nit: Also add a code comment saying something like:\n# Skip any engine update since we don\u0027t want to upgrade it when frozen.",
+      "revId": "653ac77b7d59c491e8fbf4c519443180372b14f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
