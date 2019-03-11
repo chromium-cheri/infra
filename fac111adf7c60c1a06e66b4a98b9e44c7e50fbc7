@@ -22,6 +22,30 @@
       "revId": "fac111adf7c60c1a06e66b4a98b9e44c7e50fbc7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18ca86d_b213ce28",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internal-verify-inventory.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1258805
+      },
+      "writtenOn": "2019-03-11T21:59:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "87dfab71_1d896f8f",
+      "range": {
+        "startLine": 44,
+        "startChar": 22,
+        "endLine": 44,
+        "endChar": 31
+      },
+      "revId": "fac111adf7c60c1a06e66b4a98b9e44c7e50fbc7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
