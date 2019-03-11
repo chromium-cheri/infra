@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00c387d1_90b9b76a",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-03-11T15:15:44Z",
+      "side": 1,
+      "message": "Have we decided that we\u0027ll only support one build configuration per platform? Otherwise this mapping should point to a list of builders.",
+      "revId": "51c2f5aedc541ad54fc652c08a389f2b2dfae96b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
