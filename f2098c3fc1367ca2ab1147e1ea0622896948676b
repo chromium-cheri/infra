@@ -22,6 +22,30 @@
       "revId": "f2098c3fc1367ca2ab1147e1ea0622896948676b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91741c9f_bccce22f",
+        "filename": "go/src/infra/tricium/appengine/frontend/queue.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-12T19:40:38Z",
+      "side": 1,
+      "message": "Oh! Thanks Vadim, I missed that! Is there a reason why there should be a separate cron job for each table?\n\nThat is, would it still be reasonable to have one flush task that flushes for all bqlog.Log (which each have their own queue?)",
+      "parentUuid": "2d496bb4_777e46a9",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "f2098c3fc1367ca2ab1147e1ea0622896948676b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
