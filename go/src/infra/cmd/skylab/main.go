@@ -40,6 +40,7 @@ func getApplication() *cli.Application {
 			cmd.DutInfo,
 			cmd.Inventory,
 			subcommands.Section("Inventory Operations"),
+			cmd.AddDuts,
 			cmd.AssignDuts,
 			cmd.RemoveDuts,
 			subcommands.Section("Pool Operations"),
