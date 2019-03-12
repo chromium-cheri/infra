@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5ac17e16_afa5b330",
+        "filename": "appengine/findit/backend_main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T06:19:17Z",
+      "side": 1,
+      "message": "This might be an opportunity to rework the interfaces a little bit, I just checked this file, the class name is still class DetectCQFalseRejectionFlakes.\n\nNow that hidden flakes works totally different from other types of flakes, it might be more clear to have two different interfaces (handlers etc.) instead of putting everything to QueryAndStoreFlakes and use if switches to control the behaviors.",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9eb6943e_1517e9f3",
         "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
         "patchSetId": 1
@@ -16,6 +39,29 @@
       "range": {
         "startLine": 14,
         "startChar": 6,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b12eb195_7099568f",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T06:19:17Z",
+      "side": 1,
+      "message": "DetectFlakesFromFlakinessMetadata?",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
         "endLine": 14,
         "endChar": 27
       },
@@ -87,6 +133,52 @@
         "startChar": 65,
         "endLine": 561,
         "endChar": 71
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26872781_7cf4fd27",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T06:19:17Z",
+      "side": 1,
+      "message": "Some comments could be used to explain why cq hidden flake is processed differently from other types of flakes.",
+      "range": {
+        "startLine": 572,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 50
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80697b75_67cea772",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T06:19:17Z",
+      "side": 1,
+      "message": "Why is this named CQFlakes? Isn\u0027t this now only used to detect hidden flakes?",
+      "range": {
+        "startLine": 587,
+        "startChar": 4,
+        "endLine": 587,
+        "endChar": 25
       },
       "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
