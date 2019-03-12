@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7c645fc4_5f29428a",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-12T19:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ced1da97_bf18ae6b",
+      "range": {
+        "startLine": 144,
+        "startChar": 39,
+        "endLine": 144,
+        "endChar": 60
+      },
+      "revId": "0cc79c3d8797b70807d65f6c8ff8f736fc3a0379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "84119a6c_6ffac562",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "38bd7c33_21f2cb68",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-12T19:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "84119a6c_6ffac562",
+      "range": {
+        "startLine": 156,
+        "startChar": 22,
+        "endLine": 156,
+        "endChar": 27
+      },
+      "revId": "0cc79c3d8797b70807d65f6c8ff8f736fc3a0379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e6b4db3_3b6c30c9",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "0cc79c3d8797b70807d65f6c8ff8f736fc3a0379",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "095cba86_de878bd8",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-12T19:14:06Z",
+      "side": 1,
+      "message": "given that the main problem with bb lately is performance, i\u0027d rather save on time, not space",
+      "parentUuid": "7e6b4db3_3b6c30c9",
+      "range": {
+        "startLine": 167,
+        "startChar": 31,
+        "endLine": 167,
+        "endChar": 43
+      },
+      "revId": "0cc79c3d8797b70807d65f6c8ff8f736fc3a0379",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
