@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d618c5d5_9faf263d",
+        "filename": "appengine/monorail/static_src/elements/ezt-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-12T21:10:25Z",
+      "side": 1,
+      "message": "Do some comments also have the first description included as part of commentList? I know ListComments does this, but I don\u0027t know if the old EZT servlet code does.",
+      "range": {
+        "startLine": 127,
+        "startChar": 25,
+        "endLine": 127,
+        "endChar": 48
+      },
+      "revId": "3b753fc952c6dd1f0a843a48ceb8cf42e0d7090a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
