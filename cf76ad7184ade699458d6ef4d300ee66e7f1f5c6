@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79660ad1_163cf448",
+        "filename": "appengine/monorail/tracker/issuebulkedit.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-03-12T18:53:25Z",
+      "side": 0,
+      "message": "At this point, parsed.labels includes Enum Field types.\nMoving this before ShiftEnumFieldsIntoLabels.",
+      "range": {
+        "startLine": 385,
+        "startChar": 5,
+        "endLine": 387,
+        "endChar": 35
+      },
+      "revId": "cf76ad7184ade699458d6ef4d300ee66e7f1f5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
