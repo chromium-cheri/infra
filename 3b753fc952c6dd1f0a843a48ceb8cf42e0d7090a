@@ -22,6 +22,30 @@
       "revId": "3b753fc952c6dd1f0a843a48ceb8cf42e0d7090a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b88000b_c6584855",
+        "filename": "appengine/monorail/static_src/elements/ezt-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-12T22:01:30Z",
+      "side": 1,
+      "message": "commentList is initially set to all comments except the first one:\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/tracker/issuedetail.py?l\u003d379",
+      "parentUuid": "d618c5d5_9faf263d",
+      "range": {
+        "startLine": 127,
+        "startChar": 25,
+        "endLine": 127,
+        "endChar": 48
+      },
+      "revId": "3b753fc952c6dd1f0a843a48ceb8cf42e0d7090a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
