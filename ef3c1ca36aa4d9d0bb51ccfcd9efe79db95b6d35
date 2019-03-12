@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "1d325ff4_2f34e9e0",
+        "filename": "appengine/monorail/templates/tracker/issue-bulk-edit-page.ezt",
+        "patchSetId": 7
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-12T23:09:36Z",
+      "side": 1,
+      "message": "The var declaration could be outside the loop.",
+      "revId": "ef3c1ca36aa4d9d0bb51ccfcd9efe79db95b6d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "21fc623e_bd655759",
         "filename": "appengine/monorail/testing/fake.py",
         "patchSetId": 7
@@ -22,6 +39,23 @@
       "revId": "ef3c1ca36aa4d9d0bb51ccfcd9efe79db95b6d35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e09c1e69_ef1cf224",
+        "filename": "appengine/monorail/tracker/issuebulkedit.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-12T23:09:36Z",
+      "side": 1,
+      "message": "Could these lines be inside this block of code\n if mr.errors.AnyErrors():\nback where they were around line 392?",
+      "revId": "ef3c1ca36aa4d9d0bb51ccfcd9efe79db95b6d35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
