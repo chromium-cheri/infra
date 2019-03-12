@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "de21eeaa_ca156e5a",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T06:25:16Z",
+      "side": 1,
+      "message": "The wording here and many other places in this CL is confusing. Take following log for example, \u0027Failing With Patch Tests That Caused Build Failure\u0027 they\u0027re just test failures, NOT necessarily flakes.\n\nhttps://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket.appspot.com/8919231622172366960/+/steps/FindIt_Flakiness/0/logs/step_metadata/0",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 23
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9530dd03_2b7d012d",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 1
@@ -111,6 +134,23 @@
         "endLine": 689,
         "endChar": 45
       },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca00f5f_08f2dadb",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T06:25:16Z",
+      "side": 1,
+      "message": "Please add comments for this public method.",
       "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
