@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7329c079_f9116d16",
+        "filename": "appengine/findit/backend_main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ac17e16_afa5b330",
+      "range": {
+        "startLine": 19,
+        "startChar": 37,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9eb6943e_1517e9f3",
         "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
         "patchSetId": 1
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "7ae138f0_f6ba3a31",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb6943e_1517e9f3",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bc5ec71b_8c31484d",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:01:16Z",
+      "side": 1,
+      "message": "Since Flakiness Metadata is within the build, and params here include build info instead of the flakiness metadata, i\u0027ll keep the name as it is.",
+      "parentUuid": "b12eb195_7099568f",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2837b62a_716cd7b3",
         "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5455fe5b_a3611234",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:01:16Z",
+      "side": 1,
+      "message": "checking removed",
+      "parentUuid": "2837b62a_716cd7b3",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 78
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ea87413d_346b83f8",
         "filename": "appengine/findit/queue.yaml",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2019-03-12T05:44:34Z",
       "side": 1,
       "message": "how do we decide that we don\u0027t want to retry?",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a0c2cd5_4c0a5dfd",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:01:16Z",
+      "side": 1,
+      "message": "before I\u0027m relying checking the build\u0027s checked type, since we\u0027ll have multiple tasks trying to detect flakes in the same build, it doesn\u0027t seem necessary to retry.\n\nNow changed the approach and there\u0027s no duplicated tasks, so added retries",
+      "parentUuid": "ea87413d_346b83f8",
       "range": {
         "startLine": 59,
         "startChar": 4,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "319bdd4e_7f9bffeb",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:01:16Z",
+      "side": 1,
+      "message": "changed to dto",
+      "parentUuid": "b5447064_532999f5",
+      "range": {
+        "startLine": 561,
+        "startChar": 65,
+        "endLine": 561,
+        "endChar": 71
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26872781_7cf4fd27",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 1
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "95ae78ce_ce59c296",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26872781_7cf4fd27",
+      "range": {
+        "startLine": 572,
+        "startChar": 2,
+        "endLine": 572,
+        "endChar": 50
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80697b75_67cea772",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 1
@@ -183,6 +351,30 @@
       "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d4e7575_e17baeed",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:01:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80697b75_67cea772",
+      "range": {
+        "startLine": 587,
+        "startChar": 4,
+        "endLine": 587,
+        "endChar": 25
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
