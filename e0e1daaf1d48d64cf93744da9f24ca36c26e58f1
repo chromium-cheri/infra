@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9eb6943e_1517e9f3",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:44:34Z",
+      "side": 1,
+      "message": "add a short description for this purpose of this handler at the top of this file?",
+      "range": {
+        "startLine": 14,
+        "startChar": 6,
+        "endLine": 14,
+        "endChar": 27
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2837b62a_716cd7b3",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:44:34Z",
+      "side": 1,
+      "message": "should it be an assertion or a bailout?",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 78
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea87413d_346b83f8",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:44:34Z",
+      "side": 1,
+      "message": "how do we decide that we don\u0027t want to retry?",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5447064_532999f5",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:44:34Z",
+      "side": 1,
+      "message": "add tailing \",\"?",
+      "range": {
+        "startLine": 561,
+        "startChar": 65,
+        "endLine": 561,
+        "endChar": 71
+      },
+      "revId": "e0e1daaf1d48d64cf93744da9f24ca36c26e58f1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
