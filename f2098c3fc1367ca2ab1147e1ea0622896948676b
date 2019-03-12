@@ -46,6 +46,30 @@
       "revId": "f2098c3fc1367ca2ab1147e1ea0622896948676b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b01f0dc_74d02710",
+        "filename": "go/src/infra/tricium/appengine/frontend/queue.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-12T19:46:29Z",
+      "side": 1,
+      "message": "yeah, single cron is fine (especially if you parallelize flushes using goroutines)",
+      "parentUuid": "91741c9f_bccce22f",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "f2098c3fc1367ca2ab1147e1ea0622896948676b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
