@@ -242,7 +242,9 @@ def _ParseIssueRequestFields(post_data):
   field_val_strs = {}
   field_val_strs_remove = {}
   for key in post_data.keys():
+    logging.info(key)
     if key.startswith(_CUSTOM_FIELD_NAME_PREFIX):
+      logging.info('ppppppppppppppppppppppppppppppp')
       val_strs = [v for v in post_data.getall(key) if v]
       if val_strs:
         field_id = int(key[len(_CUSTOM_FIELD_NAME_PREFIX):])
@@ -250,7 +252,7 @@ def _ParseIssueRequestFields(post_data):
           field_val_strs_remove[field_id] = val_strs
         else:
           field_val_strs[field_id] = val_strs
-
+  logging.info(lkj)
   fields_clear = []
   op_prefix = 'op_' + _CUSTOM_FIELD_NAME_PREFIX
   for op_key in post_data.keys():

@@ -104,7 +104,7 @@
              [define widget_id]custom_[fields.field_id][end]
              [define multi][if-any fields.field_def.is_multivalued_bool]multi[end][end]
              [include "issue-bulk-operator-part.ezt" widget_id multi]
-             [include "field-value-widgets.ezt" False "" fields.field_def.is_required_bool]
+             [include "field-value-widgets.ezt" False "" fields.field_def.is_required_bool ""]
              <div class="fielderror" style="display:none" id="error_custom_[fields.field_id]"></div>
            </td>
          <tr>
@@ -116,6 +116,25 @@
        </tr>
      [end]
    </tbody>
+
+   [if-any offer_phase_fields]
+     [for issue_phases]
+       [for fields]
+         [if-any fields.is_phase_field]
+           <tr><th>[issue_phases].[fields.field_name]:</th>
+             <td colspan="2">
+	       [define widget_id]custom_[issue_phases]_[fields.field_id][end]
+	       [define multi][if-any fields.field_def.is_multivalued_bool]multi[end][end]
+               [include "issue-bulk-operator-part.ezt" widget_id multi]
+               [include "field-value-widgets.ezt" False "" fields.field_def.is_required_bool "_"issue_phases]
+               <div class="fielderror" style="display:none" id="error_custom_[issue_phases]_[fields.field_id]"></div>
+             </td>
+           </tr>
+         [end]
+       [end]
+     [end]
+   </tr>
+   [end]
 
    <tr><th>Labels:</th>
        <td colspan="2" class="labelediting">

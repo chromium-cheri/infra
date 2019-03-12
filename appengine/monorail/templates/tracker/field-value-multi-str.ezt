@@ -1,6 +1,6 @@
 [if-any fields.values]
   [for fields.values]
-    <input name="custom_[fields.field_id]" value="[fields.values.val]"
+    <input name="custom_[fields.field_id][is arg2 ""][else]_arg2[end]" value="[fields.values.val]"
            [# TODO(jrobbins): string validation]
            [if-index fields.values first]
              [is arg0 "hidden"][else]
@@ -17,7 +17,7 @@
     [end]
   [end]
 [else]
-  <input name="custom_[fields.field_id]" value=""
+  <input name="custom_[fields.field_id][is arg2 ""][else]_arg2[end]" value=""
          [# TODO(jrobbins): string validation]
          [is arg0 "hidden"][else]
            [if-any arg1]required="required"[end]

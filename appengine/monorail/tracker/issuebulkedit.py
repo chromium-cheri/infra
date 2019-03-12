@@ -11,6 +11,7 @@ Summary of classes:
 """
 
 import httplib
+import itertools
 import logging
 import time
 
@@ -116,8 +117,16 @@ class IssueBulkEdit(servlet.Servlet):
         permissions.CREATE_ISSUE,
         permissions.DELETE_ISSUE)
 
+    issue_phase_names = list(set(
+        itertools.chain.from_iterable(
+            [[phase.name for phase in issue.phases] for issue in issues])))
+
     return {
         'issue_tab_mode': 'issueBulkEdit',
+        'issue_phases': issue_phase_names,
+        'offer_phase_fields': ezt.boolean(
+            issue_phase_names and
+            any([fd.is_phase_field for fd in config.field_defs])),
         'issues': issue_views,
         'local_ids_str': ','.join([str(issue.local_id) for issue in issues]),
         'num_issues': len(issue_views),
