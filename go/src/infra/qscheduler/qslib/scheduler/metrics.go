@@ -70,10 +70,11 @@ func eventCommon(request *TaskRequest, w *Worker, s *state, t time.Time) *metric
 }
 
 // eventEnqueued returns a TaskEvent for ENQUEUED events.
-func eventEnqueued(request *TaskRequest, s *state, t time.Time, details *metrics.TaskEvent_EnqueuedDetails) *metrics.TaskEvent {
+func eventEnqueued(request *TaskRequest, s *state, t time.Time, isCallback bool, details *metrics.TaskEvent_EnqueuedDetails) *metrics.TaskEvent {
 	e := eventCommon(request, nil, s, t)
 	e.EventType = metrics.TaskEvent_SWARMING_ENQUEUED
 	e.Category = metrics.TaskEvent_CATEGORY_SWARMING
+	e.IsCallback = isCallback
 	e.Details = &metrics.TaskEvent_EnqueuedDetails_{EnqueuedDetails: details}
 	return e
 }
@@ -106,10 +107,11 @@ func eventReprioritized(request *TaskRequest, w *Worker, s *state, t time.Time, 
 }
 
 // eventCompleted returns a TaskEvent for COMPLETED events.
-func eventCompleted(request *TaskRequest, w *Worker, s *state, t time.Time, details *metrics.TaskEvent_CompletedDetails) *metrics.TaskEvent {
+func eventCompleted(request *TaskRequest, w *Worker, s *state, t time.Time, isCallback bool, details *metrics.TaskEvent_CompletedDetails) *metrics.TaskEvent {
 	e := eventCommon(request, w, s, t)
 	e.EventType = metrics.TaskEvent_SWARMING_COMPLETED
 	e.Category = metrics.TaskEvent_CATEGORY_SWARMING
+	e.IsCallback = isCallback
 	e.Details = &metrics.TaskEvent_CompletedDetails_{CompletedDetails: details}
 	return e
 }

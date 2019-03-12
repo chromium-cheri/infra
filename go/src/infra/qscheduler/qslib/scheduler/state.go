@@ -157,7 +157,7 @@ func (w *Worker) ConfirmedTime() time.Time {
 
 // addRequest enqueues a new task request with the given time, (or if the task
 // exists already, notifies that the task was idle at the given time).
-func (s *state) addRequest(ctx context.Context, r *TaskRequest, t time.Time, tags []string, e EventSink) {
+func (s *state) addRequest(ctx context.Context, r *TaskRequest, t time.Time, tags []string, isCallback bool, e EventSink) {
 	if r.ID == "" {
 		panic("empty request id")
 	}
@@ -166,7 +166,7 @@ func (s *state) addRequest(ctx context.Context, r *TaskRequest, t time.Time, tag
 	knownRequest, alreadyKnown := s.getRequest(rid)
 	if !alreadyKnown {
 		// Request is not already known. Add it.
-		s.addNewRequest(ctx, r, t, tags, e)
+		s.addNewRequest(ctx, r, t, tags, isCallback, e)
 		return
 	}
 
@@ -184,15 +184,15 @@ func (s *state) addRequest(ctx context.Context, r *TaskRequest, t time.Time, tag
 		// This notification is newer than the known state of request.
 		// Respect it.
 		s.deleteWorker(wid)
-		s.addNewRequest(ctx, r, t, tags, e)
+		s.addNewRequest(ctx, r, t, tags, isCallback, e)
 	}
 }
 
 // addNewRequest immediately adds the given request to the queue.
-func (s *state) addNewRequest(ctx context.Context, r *TaskRequest, t time.Time, tags []string, e EventSink) {
+func (s *state) addNewRequest(ctx context.Context, r *TaskRequest, t time.Time, tags []string, isCallback bool, e EventSink) {
 	r.confirm(t)
 	s.queuedRequests[r.ID] = r
-	e.AddEvent(eventEnqueued(r, s, t,
+	e.AddEvent(eventEnqueued(r, s, t, isCallback,
 		&metrics.TaskEvent_EnqueuedDetails{Tags: tags}))
 }
 
@@ -234,7 +234,7 @@ func (s *state) markIdle(workerID WorkerID, labels stringset.Set, t time.Time, e
 	// Our worker wasn't previously idle. Remove the previous request it was
 	// running.
 	previousRequest := w.runningTask.request
-	e.AddEvent(eventCompleted(previousRequest, w, s, t,
+	e.AddEvent(eventCompleted(previousRequest, w, s, t, false,
 		&metrics.TaskEvent_CompletedDetails{Reason: metrics.TaskEvent_CompletedDetails_BOT_IDLE}))
 	s.deleteRequest(previousRequest.ID)
 }
