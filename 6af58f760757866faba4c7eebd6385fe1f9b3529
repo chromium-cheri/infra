@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dda6a75_6faaa5cf",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-12T00:27:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "6a6bba67_bb9f0f5b",
+      "revId": "6af58f760757866faba4c7eebd6385fe1f9b3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8d58b298_4e635d03",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-launch-overview/mr-phase.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-12T00:27:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fa44871_f852b0c6",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 5
+      },
+      "revId": "6af58f760757866faba4c7eebd6385fe1f9b3529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
