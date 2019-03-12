@@ -125,7 +125,6 @@ function TKR_buildKeystrokeHelp() {
   TKR_createKeysHelpItem(row2, 'c', null, 'compose a new issue');
   let row3 = TKR_createChild(keysTable, 'tr');
   TKR_createKeysHelpItem(row3, 'Shift-O', null, 'open issue in new tab');
-  TKR_createKeysHelpItem(row3, 'p', 'n', 'prev/next comment');
   TKR_createKeysHelpItem(row3, 's', null, 'star the current issue');
   let row4 = TKR_createChild(keysTable, 'tr');
   TKR_createKeysHelpItem(row4, 'x', null, 'select the current issue');
