@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2d496bb4_777e46a9",
+        "filename": "go/src/infra/tricium/appengine/frontend/queue.yaml",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-12T19:29:52Z",
+      "side": 1,
+      "message": "There should be one pull queue per table, see QueueName https://godoc.org/go.chromium.org/luci/appengine/bqlog#Log\n\nIt is not a \"queue of tasks to perform\", it is literally a buffer of rows to push to a BQ table. Need separate buffers for different tables.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "f2098c3fc1367ca2ab1147e1ea0622896948676b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
