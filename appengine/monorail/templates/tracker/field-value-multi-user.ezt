@@ -1,6 +1,6 @@
 [if-any fields.values]
   [for fields.values]
-    <input type="text" name="custom_[fields.field_id]" value="[fields.values.val]"
+    <input type="text" name="custom_[fields.field_id][is arg2 ""][else]_arg2[end]" value="[fields.values.val]"
            [# TODO(jrobbins): include fields.min_value and fields.max_value attrs]
            [if-index fields.values first]
              [is arg0 "hidden"][else]
@@ -17,7 +17,7 @@
         [end]
   [end]
 [else]
-  <input type="text" name="custom_[fields.field_id]" value=""
+  <input type="text" name="custom_[fields.field_id][is arg2 ""][else]_arg2[end]" value=""
          [is arg0 "hidden"][else]
            [if-any arg1]required="required"[end]
          [end]

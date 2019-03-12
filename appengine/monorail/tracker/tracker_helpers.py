@@ -250,7 +250,6 @@ def _ParseIssueRequestFields(post_data):
           field_val_strs_remove[field_id] = val_strs
         else:
           field_val_strs[field_id] = val_strs
-
   fields_clear = []
   op_prefix = 'op_' + _CUSTOM_FIELD_NAME_PREFIX
   for op_key in post_data.keys():
