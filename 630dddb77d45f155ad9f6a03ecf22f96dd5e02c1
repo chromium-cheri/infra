@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fa2f495_67f94563",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:34:23Z",
+      "side": 1,
+      "message": "not needed",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 35
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a231e3ea_9ddf6899",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:34:23Z",
+      "side": 1,
+      "message": "nit: add tailing \u0027,\u0027",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "099712a3_90233e02",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:34:23Z",
+      "side": 1,
+      "message": "what\u0027s this?",
+      "range": {
+        "startLine": 654,
+        "startChar": 35,
+        "endLine": 654,
+        "endChar": 43
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9530dd03_2b7d012d",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:34:23Z",
+      "side": 1,
+      "message": "move to before the http request to buildbucket",
+      "range": {
+        "startLine": 680,
+        "startChar": 2,
+        "endLine": 683,
+        "endChar": 62
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d361bf_5a4414b4",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:34:23Z",
+      "side": 1,
+      "message": "do we really need to name it \"WithFlakeOccurrence\"? Does it include flake-specific info for the build?",
+      "range": {
+        "startLine": 689,
+        "startChar": 21,
+        "endLine": 689,
+        "endChar": 45
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ee3ff78_64d7bacc",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:34:23Z",
+      "side": 1,
+      "message": "What if some flakes were already processed? please check #645 above.",
+      "range": {
+        "startLine": 738,
+        "startChar": 2,
+        "endLine": 738,
+        "endChar": 46
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e14895b9_7d221d26",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:34:23Z",
+      "side": 1,
+      "message": "should it be log name instead?",
+      "range": {
+        "startLine": 367,
+        "startChar": 30,
+        "endLine": 367,
+        "endChar": 38
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2017087d_304129c0",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-12T05:34:23Z",
+      "side": 1,
+      "message": "add the proto definition instead? build_pb2.Build is not readable to human IMHO.",
+      "range": {
+        "startLine": 371,
+        "startChar": 18,
+        "endLine": 371,
+        "endChar": 33
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
