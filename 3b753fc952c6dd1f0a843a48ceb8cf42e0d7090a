@@ -46,6 +46,30 @@
       "revId": "3b753fc952c6dd1f0a843a48ceb8cf42e0d7090a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e1a3c0f_322f9555",
+        "filename": "appengine/monorail/static_src/elements/ezt-comments.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-12T22:05:39Z",
+      "side": 1,
+      "message": "Great, thanks for showing me this. Not super important but would it make sense to have the server return the full comment list with descriptions instead of having the server cut the description then having the frontend add it back? It seems like descriptionList could potentially become replaced with frontend processing.",
+      "parentUuid": "1b88000b_c6584855",
+      "range": {
+        "startLine": 127,
+        "startChar": 25,
+        "endLine": 127,
+        "endChar": 48
+      },
+      "revId": "3b753fc952c6dd1f0a843a48ceb8cf42e0d7090a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
