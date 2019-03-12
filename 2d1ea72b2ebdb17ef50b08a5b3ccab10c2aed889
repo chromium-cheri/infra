@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33db3988_708e12f5",
+        "filename": "appengine/findit/findit_v2/services/detection/api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:17:25Z",
+      "side": 1,
+      "message": "Thinking if it\u0027ll be easier to only pass in the failed compile steps for compile failure analysis?",
+      "range": {
+        "startLine": 40,
+        "startChar": 43,
+        "endLine": 40,
+        "endChar": 55
+      },
+      "revId": "2d1ea72b2ebdb17ef50b08a5b3ccab10c2aed889",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
