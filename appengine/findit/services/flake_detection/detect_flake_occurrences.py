@@ -12,11 +12,15 @@ import os
 import re
 
 from google.appengine.api import memcache
+from google.appengine.api import taskqueue
 from google.appengine.ext import ndb
 from google.protobuf.field_mask_pb2 import FieldMask
 
+from common import constants
 from common.findit_http_client import FinditHttpClient
 from common.waterfall import buildbucket_client
+from dto.detect_flakes_from_build_param import DetectFlakesFromBuildParam
+from dto.detect_flakes_from_build_param import FlakeBuild
 from gae_libs import appengine_util
 from gae_libs.caches import CompressedMemCache
 from gae_libs.gitiles.cached_gitiles_repository import CachedGitilesRepository
@@ -27,8 +31,9 @@ from model.flake.detection.flake_occurrence import FlakeOccurrence
 from model.flake.flake import DEFAULT_COMPONENT
 from model.flake.flake import Flake
 from model.flake.flake import TestLocation
-from model.flake import flake_type
+from model.flake.flake_type import DESCRIPTION_TO_FLAKE_TYPE
 from model.flake.flake_type import FlakeType
+from model.flake.flake_type import FLAKE_TYPE_DESCRIPTIONS
 from model.wf_build import WfBuild
 from services import bigquery_helper
 from services import monitoring
@@ -40,11 +45,11 @@ _MAP_FLAKY_TESTS_QUERY_PATH = {
     FlakeType.CQ_FALSE_REJECTION:
         os.path.realpath(
             os.path.join(__file__, os.path.pardir,
-                         'flaky_tests.cq_false_rejection.sql')),
+                         'flaky_tests.cq_retried_builds.sql')),
     FlakeType.RETRY_WITH_PATCH:
         os.path.realpath(
             os.path.join(__file__, os.path.pardir,
-                         'flaky_tests.retry_with_patch.sql')),
+                         'flaky_tests.cq_builds_with_retried_steps.sql')),
     FlakeType.CQ_HIDDEN_FLAKE:
         os.path.realpath(
             os.path.join(__file__, os.path.pardir,
@@ -92,6 +97,9 @@ _FLAKE_TYPE_TO_FLAKINESS_METADATA_CATEGORY = {
     FlakeType.RETRY_WITH_PATCH:
         'Step Layer Flakiness',
 }
+
+_DETECT_FLAKES_IN_BUILD_TASK_URL = (
+    '/flake/detection/task/detect-flakes-from-build')
 
 
 def _CreateFlakeFromRow(row):
@@ -501,22 +509,9 @@ def _GetCQHiddenFlakeQueryStartTime():
           last_query_time <= last_query_time_right_bourndary else (None, None))
 
 
-def QueryAndStoreFlakes(flake_type_enum):
-  """Runs the query to fetch flake occurrences and store them."""
-
-  parameters = None
-  if flake_type_enum == FlakeType.CQ_HIDDEN_FLAKE:
-    start_time_string, end_time_string = _GetCQHiddenFlakeQueryStartTime()
-    if not start_time_string:
-      # Only runs this query every 2 hours.
-      return
-    parameters = [('hidden_flake_query_start_time', 'TIMESTAMP',
-                   start_time_string),
-                  ('hidden_flake_query_end_time', 'TIMESTAMP', end_time_string)]
-
+def _ExecuteQuery(flake_type_enum, parameters=None):
   path = _MAP_FLAKY_TESTS_QUERY_PATH[flake_type_enum]
-  flake_type_desc = flake_type.FLAKE_TYPE_DESCRIPTIONS.get(
-      flake_type_enum, 'N/A')
+  flake_type_desc = FLAKE_TYPE_DESCRIPTIONS.get(flake_type_enum, 'N/A')
   with open(path) as f:
     query = f.read()
   success, rows = bigquery_helper.ExecuteQuery(
@@ -526,10 +521,75 @@ def QueryAndStoreFlakes(flake_type_enum):
     logging.error('Failed executing the query to detect %s flakes.',
                   flake_type_desc)
     monitoring.OnFlakeDetectionQueryFailed(flake_type=flake_type_desc)
+    return None
+
+  logging.info('Fetched %d rows for %s from BigQuery.', len(rows),
+               flake_type_desc)
+  return rows
+
+
+def _EnqueueDetectFlakeByBuildTasks(row, flake_type_enum):
+  """Enqueues a task to detect a type of flakes for the build in the row."""
+  target = appengine_util.GetTargetNameForModule(
+      constants.FLAKE_DETECTION_BACKEND)
+
+  build_id = row['build_id']
+  flake_type_desc = FLAKE_TYPE_DESCRIPTIONS.get(flake_type_enum)
+  params = DetectFlakesFromBuildParam(
+      flake_build=FlakeBuild(
+          build_id=build_id,
+          luci_project=row['luci_project'],
+          luci_bucket=row['luci_bucket'],
+          luci_builder=row['luci_builder'],
+          legacy_master_name=row['legacy_master_name'],
+          legacy_build_number=row['legacy_build_number'],
+          gerrit_cl_id=row['gerrit_cl_id']),
+      flake_type_desc=flake_type_desc).ToSerializable()
+
+  try:
+    taskqueue.add(
+        name='detect-flake-{}-{}'.format(build_id, flake_type_desc),
+        url=_DETECT_FLAKES_IN_BUILD_TASK_URL,
+        params=params,
+        target=target,
+        queue_name=constants.FLAKE_DETECTION_MULTITASK_QUEUE)
+  except (taskqueue.TombstonedTaskError, taskqueue.TaskAlreadyExistsError):
+    logging.info('%s flakes of build %s was already checked.', flake_type_desc,
+                 build_id)
+
+
+def QueryAndStoreFlakes(flake_type_enum):
+  """Runs the query to fetch flake related data and use it to detect flakes
+     for cq false rejections and cq retry with patch."""
+  rows = _ExecuteQuery(flake_type_enum)
+  if not rows:
     return
 
-  logging.info('Fetched %d %s flake occurrences from BigQuery.', len(rows),
-               flake_type_desc)
+  for row in rows:
+    _EnqueueDetectFlakeByBuildTasks(row, flake_type_enum)
+
+
+def QueryAndStoreHiddenFlakes(flake_type_enum=FlakeType.CQ_HIDDEN_FLAKE):
+  """Runs the query to fetch hidden flake occurrences and store them.
+
+  Currently only supports hidden flakes on CQ, later we could use the same
+  approach for hidden flakes on CI.
+
+  Hidden flakes are not listed in each build's flakiness metadata since
+  there should be many of them in many builds.
+  Use a query to directly query hidden flakes from bigquery.
+  """
+  start_time_string, end_time_string = _GetCQHiddenFlakeQueryStartTime()
+  if not start_time_string:
+    # Only runs this query every 2 hours.
+    return
+  parameters = [('hidden_flake_query_start_time', 'TIMESTAMP',
+                 start_time_string),
+                ('hidden_flake_query_end_time', 'TIMESTAMP', end_time_string)]
+
+  rows = _ExecuteQuery(flake_type_enum, parameters)
+  if rows is None:
+    return
 
   local_flakes = [_CreateFlakeFromRow(row) for row in rows]
   _StoreMultipleLocalEntities(local_flakes)
@@ -544,6 +604,7 @@ def QueryAndStoreFlakes(flake_type_enum):
     # Updates memecache for the new last_cq_hidden_flake_query_time.
     _CacheLastCQHiddenFlakeQueryTime(time_util.GetUTCNow())
 
+  flake_type_desc = FLAKE_TYPE_DESCRIPTIONS.get(flake_type_enum, 'N/A')
   monitoring.OnFlakeDetectionDetectNewOccurrences(
       flake_type=flake_type_desc, num_occurrences=len(new_occurrences))
 
@@ -571,7 +632,7 @@ def StoreDetectedCIFlakes(master_name, builder_name, build_number, flaky_tests):
   luci_project, luci_bucket = build_util.GetBuilderInfoForLUCIBuild(
       build.build_id)
 
-  if not luci_project or not luci_bucket:
+  if not luci_project or not luci_bucket:  # pragma: no branch.
     logging.debug(
         'Could not get luci_project or luci_bucket from'
         ' build %s/%s/%d.', master_name, builder_name, build_number)
@@ -605,8 +666,7 @@ def StoreDetectedCIFlakes(master_name, builder_name, build_number, flaky_tests):
   new_occurrences = _StoreMultipleLocalEntities(local_flake_occurrences)
   _UpdateFlakeMetadata(new_occurrences)
 
-  flake_type_desc = flake_type.FLAKE_TYPE_DESCRIPTIONS.get(
-      FlakeType.CI_FAILED_STEP, 'N/A')
+  flake_type_desc = FLAKE_TYPE_DESCRIPTIONS.get(FlakeType.CI_FAILED_STEP, 'N/A')
   monitoring.OnFlakeDetectionDetectNewOccurrences(
       flake_type=flake_type_desc, num_occurrences=len(new_occurrences))
 
@@ -639,7 +699,7 @@ def GetFlakesFromCQBuild(build_id, build_pb, flake_type_enum):
   flake_category = _FLAKE_TYPE_TO_FLAKINESS_METADATA_CATEGORY.get(
       flake_type_enum)
   assert flake_category, '{} is not covered by flakiness metadata.'.format(
-      flake_type.FLAKE_TYPE_DESCRIPTIONS.get(flake_type_enum))
+      FLAKE_TYPE_DESCRIPTIONS.get(flake_type_enum))
 
   http_client = FinditHttpClient()
   flakiness_metadata = step_util.GetStepLogFromBuildObject(
@@ -659,8 +719,7 @@ def ProcessBuildForFlakes(task_param):
   """
   build_info = task_param.flake_build
   build_id = build_info.build_id
-  flake_type_enum = flake_type.DESCRIPTION_TO_FLAKE_TYPE.get(
-      task_param.flake_type_desc)
+  flake_type_enum = DESCRIPTION_TO_FLAKE_TYPE.get(task_param.flake_type_desc)
 
   luci_project = build_info.luci_project
   luci_builder = build_info.luci_builder

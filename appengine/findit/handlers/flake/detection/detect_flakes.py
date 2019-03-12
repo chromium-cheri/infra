@@ -13,7 +13,7 @@ from services import flake_issue_util
 from services.flake_detection import detect_flake_occurrences
 
 
-class DetectCQFalseRejectionFlakesCronJob(BaseHandler):
+class DetectFlakesCronJob(BaseHandler):
   PERMISSION_LEVEL = Permission.APP_SELF
 
   def HandleGet(self):
@@ -31,13 +31,13 @@ class DetectCQFalseRejectionFlakesCronJob(BaseHandler):
     return {'return_code': 200}
 
 
-class DetectCQFalseRejectionFlakes(BaseHandler):
+class FlakeDetectionAndAutoAction(BaseHandler):
   PERMISSION_LEVEL = Permission.APP_SELF
 
   def HandleGet(self):
     detect_flake_occurrences.QueryAndStoreFlakes(FlakeType.CQ_FALSE_REJECTION)
     detect_flake_occurrences.QueryAndStoreFlakes(FlakeType.RETRY_WITH_PATCH)
-    detect_flake_occurrences.QueryAndStoreFlakes(FlakeType.CQ_HIDDEN_FLAKE)
+    detect_flake_occurrences.QueryAndStoreHiddenFlakes()
     flake_tuples_to_report = flake_issue_util.GetFlakesWithEnoughOccurrences()
     flake_groups_without_bug, flake_groups_with_bug = (
         flake_issue_util.GetFlakeGroupsForActionsOnBugs(flake_tuples_to_report))
