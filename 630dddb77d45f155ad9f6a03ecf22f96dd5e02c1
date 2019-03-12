@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "570af7e8_83a631c3",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T21:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fa2f495_67f94563",
+      "range": {
+        "startLine": 91,
+        "startChar": 34,
+        "endLine": 91,
+        "endChar": 35
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a231e3ea_9ddf6899",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "402a3438_bf674097",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T21:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a231e3ea_9ddf6899",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 30
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,54 @@
     },
     {
       "key": {
+        "uuid": "18067604_bc2c3304",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T21:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "099712a3_90233e02",
+      "range": {
+        "startLine": 654,
+        "startChar": 35,
+        "endLine": 654,
+        "endChar": 43
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5b6447a2_4629834e",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T21:59:54Z",
+      "side": 1,
+      "message": "There\u0027s no way to decide if test failures that caused build failures are flaky or consistent within the build.\n\nBut on Findit side, we can detect failed builds with a successful build for the equivalent patch, and so the test failures in the failed builds are flakes.",
+      "parentUuid": "de21eeaa_ca156e5a",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 23
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9530dd03_2b7d012d",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "934bbeb3_7ecd5904",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T21:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9530dd03_2b7d012d",
+      "range": {
+        "startLine": 680,
+        "startChar": 2,
+        "endLine": 683,
+        "endChar": 62
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +277,48 @@
     },
     {
       "key": {
+        "uuid": "b9a2efbf_9fa569eb",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T21:59:54Z",
+      "side": 1,
+      "message": "Change reverted",
+      "parentUuid": "27d361bf_5a4414b4",
+      "range": {
+        "startLine": 689,
+        "startChar": 21,
+        "endLine": 689,
+        "endChar": 45
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4dff2571_338e0f80",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T21:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ca00f5f_08f2dadb",
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ee3ff78_64d7bacc",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 1
@@ -168,6 +330,30 @@
       "writtenOn": "2019-03-12T05:34:23Z",
       "side": 1,
       "message": "What if some flakes were already processed? please check #645 above.",
+      "range": {
+        "startLine": 738,
+        "startChar": 2,
+        "endLine": 738,
+        "endChar": 46
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff69f4c0_041ad3e8",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T21:59:54Z",
+      "side": 1,
+      "message": "It should be covered at #692. #645 is for CI flakes so I don\u0027t understand...",
+      "parentUuid": "2ee3ff78_64d7bacc",
       "range": {
         "startLine": 738,
         "startChar": 2,
@@ -200,6 +386,30 @@
       "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee4290e2_5956e4e7",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T21:59:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e14895b9_7d221d26",
+      "range": {
+        "startLine": 367,
+        "startChar": 30,
+        "endLine": 367,
+        "endChar": 38
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
