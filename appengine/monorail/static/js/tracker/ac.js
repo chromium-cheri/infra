@@ -231,7 +231,7 @@ function ac_keyevent_(event) {
   let source = event.target || event.srcElement;
   if (source.shadowRoot) {
     // Find the element within the shadowDOM.
-    source = event.path[0];
+    source = event.composedPath()[0];
   }
   if (('INPUT' == source.tagName && source.type.match(/^text|email$/i))
        || 'TEXTAREA' == source.tagName) {
