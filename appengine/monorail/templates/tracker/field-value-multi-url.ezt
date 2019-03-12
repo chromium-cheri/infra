@@ -1,6 +1,6 @@
 [if-any fields.values]
   [for fields.values]
-    <input type="text" name="custom_[fields.field_id]" value="[fields.values.val]"
+    <input type="text" name="custom_[fields.field_id][is arg2 ""][else]_[arg2][end]" value="[fields.values.val]"
     [if-index fields.values first]
       [is arg0 "hidden"][else]
         [if-any arg1]required="required"[end]
@@ -15,7 +15,7 @@
     [end]
   [end]
 [else]
-  <input name="custom_[fields.field_id]" value=""
+  <input name="custom_[fields.field_id][is arg2 ""][else]_[arg2][end]" value=""
          [is arg0 "hidden"][else]
            [if-any arg1]required="required"[end]
          [end]

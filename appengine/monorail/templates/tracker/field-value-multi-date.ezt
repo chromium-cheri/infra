@@ -1,6 +1,6 @@
 [if-any fields.values]
   [for fields.values]
-    <input type="date" name="custom_[fields.field_id]" value="[fields.values.val]"
+    <input type="date" name="custom_[fields.field_id][is arg2 ""][else]_[arg2][end]" value="[fields.values.val]"
            [if-any fields.field_def.min_value]min="[fields.field_def.min_value]"[end]
            [if-any fields.field_def.max_value]max="[fields.field_def.max_value]"[end]
            [if-index fields.values first]
@@ -20,7 +20,7 @@
     [end]
   [end]
 [else]
-    <input type="date" name="custom_[fields.field_id]" value=""
+    <input type="date" name="custom_[fields.field_id][is arg2 ""][else]_[arg2][end]" value=""
            [if-any fields.field_def.min_value]min="[fields.field_def.min_value]"[end]
            [if-any fields.field_def.max_value]max="[fields.field_def.max_value]"[end]
            [is arg0 "hidden"][else]
