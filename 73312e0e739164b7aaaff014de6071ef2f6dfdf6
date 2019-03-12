@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3f13fbbd_d4146eec",
+        "filename": "go/src/infra/tricium/appengine/tracker/rpc_worker_done.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-12T18:12:11Z",
+      "side": 0,
+      "message": "Even though resultsLog itself is only related to the analyzer.results table and rows are only added here, this needed to be moved to common in order to move flashResultsToBQ over there.\n\nIn the next change, there will be another bqlog.Log there with rows inserted in the frontend service.",
+      "revId": "73312e0e739164b7aaaff014de6071ef2f6dfdf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
