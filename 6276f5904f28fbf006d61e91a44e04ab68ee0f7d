@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2aad9909_30f7b523",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T05:08:19Z",
+      "side": 1,
+      "message": "Should there be a newline above Change-Id?",
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9f4d276_47a9fb41",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T05:08:19Z",
+      "side": 1,
+      "message": "Make it inline?",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 46
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31ba4bed_6c7a140e",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T05:08:19Z",
+      "side": 1,
+      "message": "What\u0027 the use case of indexing by build id? Here and below.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1ead17a_dfa6db68",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T05:08:19Z",
+      "side": 1,
+      "message": "Unnecessary newline?",
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f655e92_93b9bb9f",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T05:08:19Z",
+      "side": 1,
+      "message": "It seems error-prone for a function to modify its input and reply on the side effect, I\u0027d suggest passing these around as separate parameters and keep the input intact.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 29
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f702b671_d32c3aa1",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-12T05:08:19Z",
+      "side": 1,
+      "message": "Build?",
+      "range": {
+        "startLine": 165,
+        "startChar": 11,
+        "endLine": 165,
+        "endChar": 17
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
