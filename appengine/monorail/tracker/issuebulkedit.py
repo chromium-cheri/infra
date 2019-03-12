@@ -192,6 +192,9 @@ class IssueBulkEdit(servlet.Servlet):
     field_vals_remove = field_helpers.ParseFieldValues(
         mr.cnxn, self.services.user, parsed.fields.vals_remove, config)
 
+    field_helpers.ValidateCustomFields(
+        mr, self.services, field_vals, config, mr.errors)
+
     # Treat status '' as no change and explicit 'clear' as clearing the status.
     status = parsed.status
     if status == '':
