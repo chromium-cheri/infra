@@ -14,6 +14,7 @@ class WindowsSDKApi(recipe_api.RecipeApi):
     super(WindowsSDKApi, self).__init__(*args, **kwargs)
 
     self._sdk_properties = sdk_properties
+    self._sdk_dir = None
 
   @contextmanager
   def __call__(self, path=None, version=None, enabled=True):
@@ -30,11 +31,11 @@ class WindowsSDKApi(recipe_api.RecipeApi):
         StepFailure or InfraFailure.
     """
     if enabled:
-      sdk_dir = self._ensure_sdk(
+      self._sdk_dir = self._ensure_sdk(
           path or self.m.path['start_dir'].join('cipd', 'windows_sdk'),
           version or self._sdk_properties['version'])
       try:
-        with self.m.context(**self._sdk_env(sdk_dir)):
+        with self.m.context(**self._sdk_env(self._sdk_dir)):
           yield
       finally:
         if self.m.platform.is_win:
@@ -44,6 +45,10 @@ class WindowsSDKApi(recipe_api.RecipeApi):
                       ['taskkill.exe', '/f', '/t', '/im', 'mspdbsrv.exe'])
     else:
       yield
+
+  @property
+  def sdk_root(self):
+    return self._sdk_dir.join('win_sdk')
 
   def _ensure_sdk(self, sdk_dir, sdk_version):
     """Ensures the Windows SDK CIPD package is installed.
