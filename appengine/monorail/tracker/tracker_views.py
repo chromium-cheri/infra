@@ -522,6 +522,7 @@ class FieldValueView(object):
     self.field_docstring = fd.docstring
     self.field_docstring_short = template_helpers.FitUnsafeText(
         fd.docstring, 60)
+    self.is_phase_field = ezt.boolean(fd.is_phase_field)
 
     self.values = values
     self.derived_values = derived_values

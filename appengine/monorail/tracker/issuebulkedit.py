@@ -11,6 +11,7 @@ Summary of classes:
 """
 
 import httplib
+import itertools
 import logging
 import time
 
@@ -116,6 +117,10 @@ class IssueBulkEdit(servlet.Servlet):
         permissions.CREATE_ISSUE,
         permissions.DELETE_ISSUE)
 
+    issue_phase_names = list(set(
+        itertools.chain.from_iterable(
+            [[phase.name for phase in issue.phases] for issue in issues])))
+
     return {
         'issue_tab_mode': 'issueBulkEdit',
         'issues': issue_views,
@@ -138,6 +143,10 @@ class IssueBulkEdit(servlet.Servlet):
         'restrict_to_known': ezt.boolean(config.restrict_to_known),
         'page_perms': page_perms,
         'statuses_offer_merge': config.statuses_offer_merge,
+        'issue_phases': issue_phase_names,
+        'offer_phase_fields': ezt.boolean(
+            issue_phase_names and
+            any([fd.is_phase_field for fd in config.field_defs])),
         }
 
   def ProcessFormData(self, mr, post_data):
