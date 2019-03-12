@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2600063f_13259304",
+        "filename": "infra/tools/dockerbuild/wheel.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-12T19:46:09Z",
+      "side": 1,
+      "message": "The bug suggested adding v5.2.0, are we also adding the latest version just because it might be useful?",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 28
+      },
+      "revId": "2e8be3de5bca7eb64fc3dff634194dd581bb1f98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
