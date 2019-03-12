@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6e5a030e_1e366f2f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internal-verify-inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-12T00:21:54Z",
+      "side": 1,
+      "message": "You can return a UsageError in innerRun and use PrintError instead of Fprintf to get free usage printing.\n\nSee\n\nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/cmd/skylab/internal/cmd/dut-info.go#75",
+      "revId": "bef434df29f5c0d4f6c980d7b26963930bef1e63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
