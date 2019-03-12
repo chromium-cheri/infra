@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "08ee5804_9b0e8ed8",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9f4d276_47a9fb41",
+      "range": {
+        "startLine": 124,
+        "startChar": 4,
+        "endLine": 124,
+        "endChar": 46
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31ba4bed_6c7a140e",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 3
@@ -76,6 +100,30 @@
       "writtenOn": "2019-03-12T05:08:19Z",
       "side": 1,
       "message": "What\u0027 the use case of indexing by build id? Here and below.",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "606574cb_24be047d",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "build_id is the id of flake builds.",
+      "parentUuid": "31ba4bed_6c7a140e",
       "range": {
         "startLine": 24,
         "startChar": 2,
@@ -111,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "00f5805b_d7d6bfa9",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Done. See new patch of https://chromium-review.googlesource.com/c/infra/infra/+/1512732",
+      "parentUuid": "dcf9eba0_1014103b",
+      "range": {
+        "startLine": 35,
+        "startChar": 19,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b1ead17a_dfa6db68",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 3
@@ -125,6 +197,24 @@
       "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4b12b43_580df976",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ead17a_dfa6db68",
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +241,30 @@
     },
     {
       "key": {
+        "uuid": "5baae3d5_1c082437",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f83c336b_72df9314",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df170234_5c61f507",
         "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
         "patchSetId": 3
@@ -171,6 +285,30 @@
       "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94f55c0_5c0baeda",
+        "filename": "appengine/findit/model/flake/detection/flake_occurrence.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df170234_5c61f507",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 53
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +335,30 @@
     },
     {
       "key": {
+        "uuid": "252ec6dd_16311e3c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Was think using this for creating flake and occurrnece. But I can do it in another way.",
+      "parentUuid": "3f655e92_93b9bb9f",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 29
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d52e0703_3219e922",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 3
@@ -208,6 +370,30 @@
       "writtenOn": "2019-03-12T05:20:56Z",
       "side": 1,
       "message": "what\u0027s this? No need to covert to use the isolate target name?",
+      "range": {
+        "startLine": 98,
+        "startChar": 32,
+        "endLine": 99,
+        "endChar": 29
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88cc01b5_bf4cca9c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Same above and below",
+      "parentUuid": "d52e0703_3219e922",
       "range": {
         "startLine": 98,
         "startChar": 32,
@@ -289,6 +475,30 @@
     },
     {
       "key": {
+        "uuid": "3d609960_17a1e021",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb3d5353_9e62db3d",
+      "range": {
+        "startLine": 152,
+        "startChar": 6,
+        "endLine": 152,
+        "endChar": 29
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f702b671_d32c3aa1",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 3
@@ -332,6 +542,54 @@
       "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a575cb5_17f057f5",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f702b671_d32c3aa1",
+      "range": {
+        "startLine": 165,
+        "startChar": 11,
+        "endLine": 165,
+        "endChar": 17
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6aed5e2_6460b289",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-12T22:02:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2c377b3_969bcaa8",
+      "range": {
+        "startLine": 165,
+        "startChar": 11,
+        "endLine": 165,
+        "endChar": 17
+      },
+      "revId": "6276f5904f28fbf006d61e91a44e04ab68ee0f7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
