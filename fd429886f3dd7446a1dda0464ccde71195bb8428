@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "53949d59_220c72f0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-12T16:00:00Z",
+      "side": 1,
+      "message": "Right, it\u0027s the latter. Ack.",
+      "parentUuid": "d5f01e4f_6ab69177",
+      "revId": "fd429886f3dd7446a1dda0464ccde71195bb8428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aeeae02b_2df9ca07",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-11T23:21:56Z",
       "side": 1,
       "message": "Remind me, why does the trampoline even need this?",
+      "revId": "fd429886f3dd7446a1dda0464ccde71195bb8428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0825147b_efb8cb52",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-12T16:00:00Z",
+      "side": 1,
+      "message": "builder needs this, so that we don\u0027t cherry-pick everything to old branch. so trampoline also needs this as it\u0027s called by builder.",
+      "parentUuid": "aeeae02b_2df9ca07",
       "revId": "fd429886f3dd7446a1dda0464ccde71195bb8428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "fd429886f3dd7446a1dda0464ccde71195bb8428",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7ff474d_4bd66403",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-12T16:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "312640b1_c95cd912",
+      "revId": "fd429886f3dd7446a1dda0464ccde71195bb8428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
