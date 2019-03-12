@@ -22,13 +22,13 @@ import (
 
 // Task queue names.
 const (
-	AnalyzeQueue         = "analyze-queue"
-	DriverQueue          = "driver-queue"
-	GerritReporterQueue  = "gerrit-reporter-queue"
-	LauncherQueue        = "launcher-queue"
-	PollProjectQueue     = "poll-project-queue"
-	TrackerQueue         = "tracker-queue"
-	AnalysisResultsQueue = "analysis-results-queue"
+	AnalyzeQueue        = "analyze-queue"
+	BigQueryQueue       = "bigquery-queue"
+	DriverQueue         = "driver-queue"
+	GerritReporterQueue = "gerrit-reporter-queue"
+	LauncherQueue       = "launcher-queue"
+	PollProjectQueue    = "poll-project-queue"
+	TrackerQueue        = "tracker-queue"
 )
 
 // AppID returns the current App ID.

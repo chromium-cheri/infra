@@ -33,7 +33,7 @@ func Context() context.Context {
 	tq.GetTestable(ctx).CreateQueue(common.LauncherQueue)
 	tq.GetTestable(ctx).CreateQueue(common.PollProjectQueue)
 	tq.GetTestable(ctx).CreateQueue(common.TrackerQueue)
-	tq.GetTestable(ctx).CreatePullQueue(common.AnalysisResultsQueue)
+	tq.GetTestable(ctx).CreatePullQueue(common.BigQueryQueue)
 	ds.GetTestable(ctx).Consistent(true)
 	return ctx
 }
