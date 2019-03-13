@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5c13620_1c8cd36c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-13T12:56:34Z",
+      "side": 1,
+      "message": "there are no other users of this API https://pantheon.corp.google.com/logs/viewer?project\u003dcr-buildbucket\u0026minLogLevel\u003d0\u0026expandAll\u003dfalse\u0026timestamp\u003d2019-03-13T12:50:09.542000000Z\u0026customFacets\u003d\u0026limitCustomFacetWidth\u003dtrue\u0026dateRangeStart\u003d2019-03-06T13:50:09.793Z\u0026dateRangeEnd\u003d2019-03-13T12:50:09.793Z\u0026interval\u003dP7D\u0026resource\u003dgae_app%2Fmodule_id%2Fdefault\u0026logName\u003dprojects%2Fcr-buildbucket%2Flogs%2Fappengine.googleapis.com%252Frequest_log\u0026scrollTimestamp\u003d2019-03-13T12:49:12.622082000Z\u0026filters\u003dpath:PermittedActions\u0026advancedFilter\u003dresource.type%3D%22gae_app%22%0Aresource.labels.module_id%3D%22default%22%0AlogName%3D%22projects%2Fcr-buildbucket%2Flogs%2Fappengine.googleapis.com%252Frequest_log%22%0AprotoPayload.resource:%22PermittedActions%22%0AprotoPayload.userAgent!%3D%22pRPC%20Client%201.0%20AppEngine-Google;%20(%2Bhttp:%2F%2Fcode.google.com%2Fappengine;%20appid:%20s~luci-milo)%22",
+      "range": {
+        "startLine": 13,
+        "startChar": 47,
+        "endLine": 13,
+        "endChar": 51
+      },
+      "revId": "8a826eedb47f8a818416a430948e04a5e1e66f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d6565ae5_06de51d9",
+        "filename": "appengine/cr-buildbucket/user.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-13T12:56:34Z",
+      "side": 1,
+      "message": "nit: move up too?",
+      "revId": "8a826eedb47f8a818416a430948e04a5e1e66f66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
