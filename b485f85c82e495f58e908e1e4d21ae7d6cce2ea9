@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96863daa_8a055322",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T04:30:04Z",
+      "side": 1,
+      "message": "What kind of builds?",
+      "range": {
+        "startLine": 4,
+        "startChar": 33,
+        "endLine": 4,
+        "endChar": 40
+      },
+      "revId": "b485f85c82e495f58e908e1e4d21ae7d6cce2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "014763ad_dbc7a50e",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T04:30:04Z",
+      "side": 1,
+      "message": "what type it is?",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "b485f85c82e495f58e908e1e4d21ae7d6cce2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef42c908_8087368b",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T04:30:04Z",
+      "side": 1,
+      "message": "Should we add an backoff here?",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "b485f85c82e495f58e908e1e4d21ae7d6cce2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aded04a8_6a941c0d",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T04:30:04Z",
+      "side": 1,
+      "message": "One quick optimization is to use memcache to set a field for 24 hours so that we don\u0027t have to call taskqueue.add API at all. I believe a memcache.get call is less expensive than taskqueue.add",
+      "range": {
+        "startLine": 550,
+        "startChar": 4,
+        "endLine": 555,
+        "endChar": 61
+      },
+      "revId": "b485f85c82e495f58e908e1e4d21ae7d6cce2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
