@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "cb135e03_0ae19278",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T18:34:40Z",
+      "side": 1,
+      "message": "Done. Old url will be kept and removed separately.",
+      "parentUuid": "be878be9_3ca031ab",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afd8a7b4_1e1af0ad",
         "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-13T16:38:10Z",
       "side": 1,
       "message": "I think this can be removed.",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e43e55cf_c4f90ad7",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T18:34:40Z",
+      "side": 1,
+      "message": "I\u0027d keep it to point out this task will not detect all flakes",
+      "parentUuid": "afd8a7b4_1e1af0ad",
       "range": {
         "startLine": 4,
         "startChar": 11,
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "bf18a335_0d46d43b",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T18:34:40Z",
+      "side": 1,
+      "message": "Don\u0027t have a strong preference. But slightly leaning towards separating them.\n\nSince there are 2 votes, change made.",
+      "parentUuid": "b32b903b_26950a3f",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d231691_407a007b",
         "filename": "appengine/findit/queue.yaml",
         "patchSetId": 3
@@ -135,6 +207,30 @@
     },
     {
       "key": {
+        "uuid": "f8c1602e_adc3535b",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T18:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0037712b_244af526",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 7
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "983470d0_f7fe3d2f",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 3
@@ -158,6 +254,30 @@
     },
     {
       "key": {
+        "uuid": "0207ad4c_1306cce6",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T18:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "983470d0_f7fe3d2f",
+      "range": {
+        "startLine": 549,
+        "startChar": 4,
+        "endLine": 549,
+        "endChar": 45
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "858e2866_b96bb561",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 3
@@ -178,6 +298,30 @@
       "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f5b9ade_effc794a",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T18:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "858e2866_b96bb561",
+      "range": {
+        "startLine": 573,
+        "startChar": 9,
+        "endLine": 573,
+        "endChar": 52
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -228,6 +372,30 @@
     },
     {
       "key": {
+        "uuid": "d058bc16_1e87ebd2",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T18:34:40Z",
+      "side": 1,
+      "message": "Yuke, I\u0027m assuming you counted flakes for browser_tests? for the build you\u0027re using, there are 73 isolated_targets. So I think 30 could be underestimated.",
+      "parentUuid": "0097ccdb_2e59e99c",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 45
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "757cad11_1be617eb",
         "filename": "appengine/findit/services/flake_detection/test/detect_flake_occurrences_test.py",
         "patchSetId": 3
@@ -243,6 +411,42 @@
       "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "913d2e19_0a9da0c6",
+        "filename": "appengine/findit/services/flake_detection/test/detect_flake_occurrences_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T18:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "757cad11_1be617eb",
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a88776f7_09057731",
+        "filename": "appengine/findit/services/flake_detection/test/detect_flake_occurrences_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T18:34:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8466035_2d09f984",
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
