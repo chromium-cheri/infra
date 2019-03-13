@@ -235,6 +235,9 @@ class UserTest(testing.AppengineTestCase):
 class GetOrCreateCachedFutureTest(testing.AppengineTestCase):
   maxDiff = None
 
+  # TODO(vadimsh): Check that switching identities within single request works
+  # as expected.
+
   def test_unfinished_future_in_different_context(self):
     # This test essentially asserts ndb behavior that we assume in
     # user._get_or_create_cached_future.
@@ -251,7 +254,8 @@ class GetOrCreateCachedFutureTest(testing.AppengineTestCase):
 
     def compute_cached_async(x):
       log.append('compute_cached_async(%r)' % x)
-      return user._get_or_create_cached_future(x, lambda: compute_async(x))
+      return user._get_or_create_cached_future(
+          auth.Anonymous, x, lambda: compute_async(x))
 
     # Now call compute_cached_async a few tiems, but stop on the first result,
     # and exit the current ndb context leaving remaining futures unfinished.
