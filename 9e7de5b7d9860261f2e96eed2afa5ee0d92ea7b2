@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53208f33_c30d94b8",
+        "filename": "go/src/infra/qscheduler/qslib/protos/metrics/metrics.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-13T17:03:57Z",
+      "side": 1,
+      "message": "Is it a bit mask? From EventType it looks like, in thie case I found it useful to specify it explicitly with suffix _MASK",
+      "revId": "9e7de5b7d9860261f2e96eed2afa5ee0d92ea7b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
