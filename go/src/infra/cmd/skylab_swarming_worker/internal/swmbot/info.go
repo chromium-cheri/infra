@@ -80,10 +80,16 @@ func (b *Info) LuciferConfig() lucifer.Config {
 func (b *Info) ResultsDir() string {
 	// TODO(pprabhu): Reflect the requesting swarming server URL in the resultdir.
 	// This will truly disambiguate results between different swarming servers.
-	return filepath.Join(b.AutotestPath, "results", fmt.Sprintf("swarming-%s", b.Task.RunID))
+	return filepath.Join(b.AutotestPath, "results", b.Task.ResultsSubdir())
 }
 
 // TaskRunURL returns the URL for the current Swarming task execution.
 func (b *Info) TaskRunURL() string {
 	return fmt.Sprintf("https://chromeos-swarming.appspot.com/task?id=%s", b.Task.RunID)
+}
+
+// ResultsSubdir returns the path suffix of the results directory corresponding
+// to this task run.
+func (t *Task) ResultsSubdir() string {
+	return filepath.Join(fmt.Sprintf("swarming-%s0", t.RunID[:len(t.RunID)-1]), t.RunID[len(t.RunID)-1:])
 }

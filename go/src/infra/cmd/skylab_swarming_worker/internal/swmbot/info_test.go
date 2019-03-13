@@ -5,6 +5,7 @@
 package swmbot
 
 import (
+	"path/filepath"
 	"testing"
 
 	"github.com/kylelemons/godebug/pretty"
@@ -25,5 +26,16 @@ func TestInfo_LuciferConfig(t *testing.T) {
 	}
 	if diff := pretty.Compare(want, got); diff != "" {
 		t.Errorf("LuciferConfig() differs -want +got:\n %s", diff)
+	}
+}
+
+func TestTask_ResultsSubdir(t *testing.T) {
+	t.Parallel()
+	task := &Task{
+		RunID: "3e4391423c3a431a",
+	}
+	want := filepath.Join("swarming-3e4391423c3a4310", "a")
+	if task.ResultsSubdir() != want {
+		t.Errorf("Wront task.ResultsSubdir(). want %s, got %s", want, task.ResultsSubdir())
 	}
 }
