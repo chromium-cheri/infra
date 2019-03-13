@@ -40,7 +40,7 @@ func (*mockConfigProvider) GetServiceConfig(c context.Context) (*tricium.Service
 		Platforms: []*tricium.Platform_Details{
 			{
 				Name:       tricium.Platform_UBUNTU,
-				Dimensions: []string{"pool:Chrome", "os:Ubuntu14.04"},
+				Dimensions: []string{"os:Ubuntu14.04"},
 				HasRuntime: true,
 			},
 		},
