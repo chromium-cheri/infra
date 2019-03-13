@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "612f9dcd_67389bd5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-03-13T04:35:29Z",
+      "side": 1,
+      "message": "What I want here is to have all the tests pass before something is committed to the infra/rotang repo. I presume that\u0027d be CQ.\n\nNot sure what the post commit builders would do here , this project is an Appengine Go project. This gives it\u0027s \u0027built\u0027 during gcloud deploy.",
+      "parentUuid": "675a499b_4374d996",
+      "revId": "b0e6fdb918e120ef9868854c6494f70764acd26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "03b1f7ca_d4d1e135",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2019-03-13T03:33:49Z",
       "side": 1,
       "message": "tl;dr I recommend you use \"greenness\" of infra/infra repo by checking a few relevant builders. for GAE deployment, that\u0027d be just infra trusty tester.\n\n\nWhy can\u0027t it be done from infra/infra repo? I mean where is the fundamental difference?\n\nThe extra work of setting up and maintaining \"greenness\" for the new repo isn\u0027t 0.\nGranted, lucicfg (see .star files nearby) makes it a bit easier, but it\u0027s still work. You likely won\u0027t be able to magically re-use existing builders/recipes, the easiest way would be to fork infra/infra repo into infra/rotang, but even then you\u0027d need to modify recipe specifying what to actually do during build (assuming you want to run tests).",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 71
+      },
+      "revId": "b0e6fdb918e120ef9868854c6494f70764acd26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7199811_2f27cb75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-03-13T04:35:29Z",
+      "side": 1,
+      "message": "I\u0027m more than happy to be wrong here, if we can do this in infra/infra that\u0027d be great. \n\nThe problems as I see it. \n\n- A commit to infra could be for anything in the infra repo.\n- Filtering for a specific folder would not catch changes to dependencies.\n- Spinnaker does not natively support googlesource.com, this gives we\u0027d like to mirror the repo to source.developers.google.com.\n\nAll of this I\u0027m sure we can sort out, but for now we\u0027d like to set something up without having to change code etc.",
+      "parentUuid": "03b1f7ca_d4d1e135",
       "range": {
         "startLine": 20,
         "startChar": 0,
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "2576fdcb_823bd54e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-03-13T04:35:29Z",
+      "side": 1,
+      "message": "Darn , was hoping for magic there.\n\nThis is the thing that should fail if i try to review and submit my own change right, that\u0027s pretty much what I\u0027d want from this.",
+      "parentUuid": "fd32a1d0_d068604b",
+      "revId": "b0e6fdb918e120ef9868854c6494f70764acd26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2ce6a627_2c7b3136",
         "filename": "/COMMIT_MSG",
         "patchSetId": 2
@@ -70,6 +130,24 @@
       "writtenOn": "2019-03-13T03:33:49Z",
       "side": 1,
       "message": "it\u0027s OK to land. You\u0027d suddenly break stuff by defining new builders.",
+      "revId": "b0e6fdb918e120ef9868854c6494f70764acd26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda40ba9_e9c9cd8a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-03-13T04:35:29Z",
+      "side": 1,
+      "message": "I see there\u0027s something called cr-buildbucket-dev.cfg .. \n\nIf I put the builders in there while checking if things actually work, would that somehow minimize the things I break?",
+      "parentUuid": "2ce6a627_2c7b3136",
       "revId": "b0e6fdb918e120ef9868854c6494f70764acd26a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "a42e018d_74714798",
+        "filename": "infra/config/commit-queue.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-03-13T04:35:29Z",
+      "side": 1,
+      "message": "Shame on me for believing in magic. \n\nDoes this mean I\u0027ll have to create builders and recipes from scratch?",
+      "parentUuid": "dd0867e4_58e7646d",
+      "range": {
+        "startLine": 313,
+        "startChar": 8,
+        "endLine": 313,
+        "endChar": 41
+      },
+      "revId": "b0e6fdb918e120ef9868854c6494f70764acd26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11d55fbb_094f2dc5",
         "filename": "infra/config/commit-queue.cfg",
         "patchSetId": 2
@@ -110,6 +212,30 @@
       "writtenOn": "2019-03-13T03:33:49Z",
       "side": 1,
       "message": "how is this going to work for infra/rotang repo? The recipe is very much for infra and its counterpart infra_internal repos.",
+      "range": {
+        "startLine": 316,
+        "startChar": 0,
+        "endLine": 318,
+        "endChar": 7
+      },
+      "revId": "b0e6fdb918e120ef9868854c6494f70764acd26a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11d210ca_9e188f48",
+        "filename": "infra/config/commit-queue.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-03-13T04:35:29Z",
+      "side": 1,
+      "message": "Just me being optimistic. :)\n\nSo I\u0027d need to create new builders.",
+      "parentUuid": "11d55fbb_094f2dc5",
       "range": {
         "startLine": 316,
         "startChar": 0,
