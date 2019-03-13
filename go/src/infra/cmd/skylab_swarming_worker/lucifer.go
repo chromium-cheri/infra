@@ -51,8 +51,8 @@ func runLuciferCommand(i *harness.Info, w io.Writer, cmd *exec.Cmd) (*luciferRes
 
 func resultsURL(b *swmbot.Info) string {
 	return fmt.Sprintf(
-		"https://stainless.corp.google.com/browse/chromeos-autotest-results/swarming-%s/",
-		b.Task.RunID)
+		"https://stainless.corp.google.com/browse/chromeos-autotest-results/%s/",
+		b.Task.ResultsSubdir())
 }
 
 // hostStateUpdates maps Events to the target runtime state of the
