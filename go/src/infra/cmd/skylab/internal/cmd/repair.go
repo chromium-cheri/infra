@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/skylab/internal/site"
+	"infra/cmd/skylab/internal/worker"
 )
 
 // Repair subcommand: Repair hosts.
@@ -66,15 +67,11 @@ func (c *repairRun) innerRun(a subcommands.Application, args []string, env subco
 }
 
 func createRepairTask(ctx context.Context, s *swarming.Service, e site.Environment, host string) (taskID string, err error) {
-	log := generateAnnotationURL(e)
+	c := worker.Command{TaskName: "admin_repair"}
 	slices := []*swarming.SwarmingRpcsTaskSlice{{
 		ExpirationSecs: 600,
 		Properties: &swarming.SwarmingRpcsTaskProperties{
-			Command: []string{
-				"/opt/infra-tools/skylab_swarming_worker",
-				"-task-name", "admin_repair",
-				"-logdog-annotation-url", log,
-			},
+			Command: c.Finalize(worker.Env(e)),
 			Dimensions: []*swarming.SwarmingRpcsStringPair{
 				{Key: "pool", Value: "ChromeOSSkylab"},
 				{Key: "dut_name", Value: host},
@@ -86,7 +83,7 @@ func createRepairTask(ctx context.Context, s *swarming.Service, e site.Environme
 	r := &swarming.SwarmingRpcsNewTaskRequest{
 		Name: "admin_repair",
 		Tags: []string{
-			fmt.Sprintf("log_location:%s", log),
+			fmt.Sprintf("log_location:%s", c.LogdogAnnotationURL),
 			fmt.Sprintf("luci_project:%s", e.LUCIProject),
 			"pool:ChromeOSSkylab",
 			"skylab-tool:repair",
