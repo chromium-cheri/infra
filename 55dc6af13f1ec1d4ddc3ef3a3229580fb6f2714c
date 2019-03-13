@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be878be9_3ca031ab",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-13T16:38:10Z",
+      "side": 1,
+      "message": "Change this accordingly?",
+      "range": {
+        "startLine": 30,
+        "startChar": 35,
+        "endLine": 30,
+        "endChar": 67
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afd8a7b4_1e1af0ad",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-13T16:38:10Z",
+      "side": 1,
+      "message": "I think this can be removed.",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 21
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32b903b_26950a3f",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-13T16:38:10Z",
+      "side": 1,
+      "message": "Can this file be folded into handlers/flake/detection/detect_flakes.py? It seems more readable to put all the flake detection handlers closer to each other.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "858e2866_b96bb561",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 573,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-13T16:38:10Z",
+      "side": 1,
+      "message": "explicitly assert?",
+      "range": {
+        "startLine": 573,
+        "startChar": 9,
+        "endLine": 573,
+        "endChar": 52
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0097ccdb_2e59e99c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-13T16:38:10Z",
+      "side": 1,
+      "message": "It\u0027s actually not many of them, I\u0027d say 30 for each build, here is the log of browser_tests for a random build from linux-rel: https://logs.chromium.org/logs/chromium/buildbucket/cr-buildbucket.appspot.com/8919088130325402048/+/steps/browser_tests__with_patch_/0/stdout\n\nIf you search for \"retrying\", you can see that there are 10 shards, and each shard usually retries \u003c\u003d 4 tests.\n\nSo, I\u0027d say this might be a viable solution that worths exploring a little bit, if we can detect hidden flake the same way as other flakes, that will make the design much cleaner, however, one downside is that it will increase our dependency on recipes.",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 45
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
