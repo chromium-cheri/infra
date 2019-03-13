@@ -71,6 +71,93 @@
     },
     {
       "key": {
+        "uuid": "77788ba3_eba0bac0",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:54:19Z",
+      "side": 1,
+      "message": "This seems a good idea",
+      "parentUuid": "b32b903b_26950a3f",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 48
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d231691_407a007b",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:54:19Z",
+      "side": 1,
+      "message": "add a comment to explain what\u0027s the difference between this queue and the one above and when to use which one",
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0037712b_244af526",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 545,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:54:19Z",
+      "side": 1,
+      "message": "Add a comment to explain why we use a cache here.",
+      "range": {
+        "startLine": 545,
+        "startChar": 1,
+        "endLine": 545,
+        "endChar": 7
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "983470d0_f7fe3d2f",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:54:19Z",
+      "side": 1,
+      "message": "Not needed. The default key generator can take care of the encoding.\nBut you can double check.",
+      "range": {
+        "startLine": 549,
+        "startChar": 4,
+        "endLine": 549,
+        "endChar": 45
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "858e2866_b96bb561",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 3
@@ -111,6 +198,48 @@
         "endLine": 590,
         "endChar": 45
       },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3b79127_bf6feb49",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:54:19Z",
+      "side": 1,
+      "message": "I agree that we should revisit this solution for hidden flakes too.",
+      "parentUuid": "0097ccdb_2e59e99c",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 45
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "757cad11_1be617eb",
+        "filename": "appengine/findit/services/flake_detection/test/detect_flake_occurrences_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:54:19Z",
+      "side": 1,
+      "message": "\u003e Unused import logging.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "c8466035_2d09f984",
       "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
