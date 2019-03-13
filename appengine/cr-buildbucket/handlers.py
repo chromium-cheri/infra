@@ -63,7 +63,7 @@ class ViewBuildHandler(auth.AuthenticatingHandler):  # pragma: no cover
     try:
       build_id = int(build_id)
     except ValueError as ex:
-      self.response.write(ex.message)
+      self.response.write('invalid build id')
       self.abort(400)
 
     build = model.Build.get_by_id(build_id)
