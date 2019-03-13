@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66cf9278_736ec9a8",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-03-13T21:55:12Z",
+      "side": 1,
+      "message": "Should anything inside of \u003cb\u003e tags also be able to be auto-linked?",
+      "revId": "fc8bb1504aed116adf3945c620df18091e2e997e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
