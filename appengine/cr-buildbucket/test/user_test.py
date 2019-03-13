@@ -251,7 +251,8 @@ class GetOrCreateCachedFutureTest(testing.AppengineTestCase):
 
     def compute_cached_async(x):
       log.append('compute_cached_async(%r)' % x)
-      return user._get_or_create_cached_future(x, lambda: compute_async(x))
+      return user._get_or_create_cached_future(
+          auth.Anonymous, x, lambda: compute_async(x))
 
     # Now call compute_cached_async a few tiems, but stop on the first result,
     # and exit the current ndb context leaving remaining futures unfinished.
