@@ -5,7 +5,7 @@
 from libs.structured_object import StructuredObject
 
 
-class DetectFlakesFromBuildParam(StructuredObject):
+class DetectFlakesFromFlakyCQBuildParam(StructuredObject):
   """Inputs of a task to detect a type of flakes from a build."""
   build_id = int
   flake_type_desc = basestring
