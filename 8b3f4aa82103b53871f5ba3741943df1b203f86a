@@ -70,6 +70,30 @@
       "revId": "8b3f4aa82103b53871f5ba3741943df1b203f86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1ef0bdd_8054555e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-13T18:38:50Z",
+      "side": 1,
+      "message": "this isn\u0027t being used as a proto. The nil/true/false distinction is examined only by AddEvent below.",
+      "parentUuid": "c9da3ab3_05f72d6f",
+      "range": {
+        "startLine": 128,
+        "startChar": 13,
+        "endLine": 128,
+        "endChar": 14
+      },
+      "revId": "8b3f4aa82103b53871f5ba3741943df1b203f86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
