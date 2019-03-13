@@ -205,6 +205,7 @@ class CombineEventsToAttempt(beam.CombineFn):
           attempt.invalid_test_results_failures += 1
         if fail_type == self.FAIL_TYPE_PATCH:
           attempt.patch_failures += 1
+
     return attempt.as_bigquery_row()
 
 
