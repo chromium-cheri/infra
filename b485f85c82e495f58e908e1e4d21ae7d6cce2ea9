@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "ef404ace_1bf92476",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T06:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96863daa_8a055322",
+      "range": {
+        "startLine": 4,
+        "startChar": 33,
+        "endLine": 4,
+        "endChar": 40
+      },
+      "revId": "b485f85c82e495f58e908e1e4d21ae7d6cce2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a46ba70d_95166ac8",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes_from_build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T06:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "014763ad_dbc7a50e",
+      "range": {
+        "startLine": 4,
+        "startChar": 11,
+        "endLine": 4,
+        "endChar": 27
+      },
+      "revId": "b485f85c82e495f58e908e1e4d21ae7d6cce2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef42c908_8087368b",
         "filename": "appengine/findit/queue.yaml",
         "patchSetId": 2
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5240b370_09b058b4",
+        "filename": "appengine/findit/queue.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T06:47:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef42c908_8087368b",
+      "range": {
+        "startLine": 59,
+        "startChar": 4,
+        "endLine": 59,
+        "endChar": 23
+      },
+      "revId": "b485f85c82e495f58e908e1e4d21ae7d6cce2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aded04a8_6a941c0d",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "b485f85c82e495f58e908e1e4d21ae7d6cce2ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7df2507c_2c48b9c2",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-13T06:47:50Z",
+      "side": 1,
+      "message": "Good point! Yeah I was kind of hesitant to make this change with the concern that the deduplicate should be very frequent.",
+      "parentUuid": "aded04a8_6a941c0d",
+      "range": {
+        "startLine": 550,
+        "startChar": 4,
+        "endLine": 555,
+        "endChar": 61
+      },
+      "revId": "b485f85c82e495f58e908e1e4d21ae7d6cce2ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
