@@ -46,6 +46,30 @@
       "revId": "8b3f4aa82103b53871f5ba3741943df1b203f86a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c9da3ab3_05f72d6f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/metrics.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-13T17:38:56Z",
+      "side": 1,
+      "message": "In proto3, there\u0027s no difference.",
+      "parentUuid": "42a1aa66_ac38caa5",
+      "range": {
+        "startLine": 128,
+        "startChar": 13,
+        "endLine": 128,
+        "endChar": 14
+      },
+      "revId": "8b3f4aa82103b53871f5ba3741943df1b203f86a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
