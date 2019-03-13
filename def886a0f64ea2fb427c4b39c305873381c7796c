@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7efcb8b3_7e5025b2",
+        "filename": "appengine/findit/model/flake/flake_type.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:45:44Z",
+      "side": 1,
+      "message": "nit: add a tailing \u0027,\u0027",
+      "range": {
+        "startLine": 40,
+        "startChar": 32,
+        "endLine": 40,
+        "endChar": 46
+      },
+      "revId": "def886a0f64ea2fb427c4b39c305873381c7796c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc03799f_e3061a0c",
+        "filename": "appengine/findit/services/flake_detection/test/detect_flake_occurrences_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 800,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:45:44Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 799,
+        "startChar": 4,
+        "endLine": 800,
+        "endChar": 29
+      },
+      "revId": "def886a0f64ea2fb427c4b39c305873381c7796c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cc025a7_82692dac",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:45:44Z",
+      "side": 1,
+      "message": "what processing it is? Unclear to the user of this function.",
+      "range": {
+        "startLine": 378,
+        "startChar": 18,
+        "endLine": 378,
+        "endChar": 34
+      },
+      "revId": "def886a0f64ea2fb427c4b39c305873381c7796c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

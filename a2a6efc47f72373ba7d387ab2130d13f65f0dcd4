@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "12d6110b_41985f6f",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T17:45:44Z",
+      "side": 1,
+      "message": "If I\u0027m a user of this function, I don\u0027t know what it returns, and I don\u0027t expect to read the internal function to figure out.\n\nThe new docstring is better, but it is still unclear to user of this function.",
+      "parentUuid": "08547e76_6b9e9c78",
+      "range": {
+        "startLine": 379,
+        "startChar": 31,
+        "endLine": 379,
+        "endChar": 57
+      },
+      "revId": "a2a6efc47f72373ba7d387ab2130d13f65f0dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "715b39b8_7ff84f5f",
         "filename": "appengine/findit/services/step_util.py",
         "patchSetId": 3
