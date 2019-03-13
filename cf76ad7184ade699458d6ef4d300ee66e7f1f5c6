@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7deeec2_eb083abe",
+        "filename": "appengine/monorail/templates/tracker/issue-entry-page.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-03-13T21:42:01Z",
+      "side": 0,
+      "message": "Temporarily disable adding phase field values here and in template-detail-page.\nThis structure no longer makes sense with the new field value views that supporting separate views for each given phase.\n\nI will add back phase field editing in the next CL with the views separated by phases.\nsee: https://chromium-review.googlesource.com/c/infra/infra/+/1516934/2/appengine/monorail/templates/tracker/issue-bulk-edit-page.ezt",
+      "range": {
+        "startLine": 210,
+        "startChar": 4,
+        "endLine": 210,
+        "endChar": 33
+      },
+      "revId": "cf76ad7184ade699458d6ef4d300ee66e7f1f5c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
