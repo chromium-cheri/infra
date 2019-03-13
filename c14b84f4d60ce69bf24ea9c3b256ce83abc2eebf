@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42420ea3_26b82ada",
+        "filename": "go/src/infra/cmd/skylab/internal/worker/worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-13T18:35:51Z",
+      "side": 1,
+      "message": "Is there any other intended way to set this and AdminService?\n\nIf not, I\u0027d suggest making them unexported and making Env the only way to set them.",
+      "revId": "c14b84f4d60ce69bf24ea9c3b256ce83abc2eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9111092_b0f4aa0a",
+        "filename": "go/src/infra/cmd/skylab/internal/worker/worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-13T18:35:51Z",
+      "side": 1,
+      "message": "it\u0027s only idempotent of the Options are idempotent, which you have no control over. Suggest dropping the claim.\n\n(in fact,  I think Env is not idempotent)",
+      "revId": "c14b84f4d60ce69bf24ea9c3b256ce83abc2eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96e73b05_dfc721c9",
+        "filename": "go/src/infra/cmd/skylab/internal/worker/worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-13T18:35:51Z",
+      "side": 1,
+      "message": "drop \"in Finalize\"",
+      "revId": "c14b84f4d60ce69bf24ea9c3b256ce83abc2eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
