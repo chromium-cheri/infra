@@ -492,9 +492,9 @@ class BuildBucketApi(remote.Service):
         canary=model.CANARY_PREFERENCE_TO_TRINARY[
             (build.canary_preference or model.CanaryPreference.AUTO)],
         properties=build.proto.input.properties,
-        tags=build.proto.tags,
         gerrit_changes=build.proto.input.gerrit_changes[:],
     )
+    build.tags_to_protos(sbr.tags)
     if build.input_properties_bytes:  # pragma: no branch
       sbr.properties.ParseFromString(build.input_properties_bytes)
     if build.proto.input.HasField('gitiles_commit'):  # pragma: no branch

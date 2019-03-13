@@ -34,6 +34,13 @@ RE_BUILDSET_GITILES_COMMIT = re.compile(
 # patch/gerrit/chromium-review.googlesource.com/677784/5
 RE_BUILDSET_GERRIT_CL = re.compile(r'^patch/gerrit/([^/]+)/(\d+)/(\d+)$')
 
+# Tags keys hidden in v2 responses.
+HIDDEN_TAG_KEYS = {
+    BUILDER_KEY,
+    BUILD_ADDRESS_KEY,
+    'gitiles_ref',
+}
+
 
 def builder_tag(builder):  # pragma: no cover
   return unparse(BUILDER_KEY, builder)
