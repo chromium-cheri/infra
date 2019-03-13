@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "dc359702_35e21f9a",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T04:19:06Z",
+      "side": 1,
+      "message": "I agree with Yuke\u0027s comment. The assumption here is that the given CQ build is a flaky CQ build -- a failed CQ build with a matching successful CQ build.\n\nIt seems helpful to call it out in the docstring, and you may even rename the function to GetFlakesFromFlakyCQBuild.",
+      "parentUuid": "5b6447a2_4629834e",
+      "range": {
+        "startLine": 654,
+        "startChar": 4,
+        "endLine": 654,
+        "endChar": 23
+      },
+      "revId": "630dddb77d45f155ad9f6a03ecf22f96dd5e02c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9530dd03_2b7d012d",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 1

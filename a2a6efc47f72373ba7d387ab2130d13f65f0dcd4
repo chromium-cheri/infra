@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adefe21d_9f98a375",
+        "filename": "appengine/findit/dto/detect_flakes_from_build_param.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T04:19:06Z",
+      "side": 1,
+      "message": "As we always need to query buildbucket for the build metadata, these information can be retrieved from buildbucket v2 API, right? Maybe we can just pass over the build id and flake type around?",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 27
+      },
+      "revId": "a2a6efc47f72373ba7d387ab2130d13f65f0dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b697f105_7871bb99",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 625,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T04:19:06Z",
+      "side": 1,
+      "message": "This is not human-readable code. How about \"buildbucket build.proto\"?",
+      "range": {
+        "startLine": 625,
+        "startChar": 14,
+        "endLine": 625,
+        "endChar": 29
+      },
+      "revId": "a2a6efc47f72373ba7d387ab2130d13f65f0dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee16b3dc_4c42074d",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 379,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T04:19:06Z",
+      "side": 1,
+      "message": "Function GetStepLogFromBuildObject is public, but here we refer to an internal function.",
+      "range": {
+        "startLine": 379,
+        "startChar": 31,
+        "endLine": 379,
+        "endChar": 57
+      },
+      "revId": "a2a6efc47f72373ba7d387ab2130d13f65f0dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "715b39b8_7ff84f5f",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 514,
+      "author": {
+        "id": 1002882
+      },
+      "writtenOn": "2019-03-13T04:19:06Z",
+      "side": 1,
+      "message": "StartAndEndTime",
+      "range": {
+        "startLine": 514,
+        "startChar": 11,
+        "endLine": 514,
+        "endChar": 21
+      },
+      "revId": "a2a6efc47f72373ba7d387ab2130d13f65f0dcd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
