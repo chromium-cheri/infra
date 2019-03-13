@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4237537d_6359aee3",
+        "filename": "go/src/infra/tricium/appengine/common/bigquery.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-13T00:53:17Z",
+      "side": 1,
+      "message": "I don\u0027t really see value in this function versus inlining it at the only call site.",
+      "revId": "5e0c59b168afa68bc66f60b9f4e6eeb63e9e2d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
