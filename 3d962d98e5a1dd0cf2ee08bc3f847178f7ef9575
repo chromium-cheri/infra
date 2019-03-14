@@ -115,6 +115,30 @@
       "revId": "3d962d98e5a1dd0cf2ee08bc3f847178f7ef9575",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b1a8fc9_26a4d805",
+        "filename": "appengine/monorail/templates/framework/polymer-footer.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-14T20:57:29Z",
+      "side": 1,
+      "message": "I think this part of this CL can be dropped.  This code was already added in master-footer-shared.ezt.  We will need to make this part of polymer code eventually, maybe as part of a whole redo of autocomplete, but it doesn\u0027t seem like that would fit in this CL.",
+      "parentUuid": "3271c98f_95332b57",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 3
+      },
+      "revId": "3d962d98e5a1dd0cf2ee08bc3f847178f7ef9575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
