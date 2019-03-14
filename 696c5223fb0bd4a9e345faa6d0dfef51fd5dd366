@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5ea1c676_b59b8fa0",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 752,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-14T17:28:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be8f8ae7_3f66440e",
+      "range": {
+        "startLine": 752,
+        "startChar": 16,
+        "endLine": 752,
+        "endChar": 58
+      },
+      "revId": "696c5223fb0bd4a9e345faa6d0dfef51fd5dd366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b676dac_c7cd602f",
         "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "696c5223fb0bd4a9e345faa6d0dfef51fd5dd366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bce6601d_57d1d53e",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-14T17:28:21Z",
+      "side": 1,
+      "message": "Used patch_project and patch_patch_issue in input.properties as fall back",
+      "parentUuid": "8b676dac_c7cd602f",
+      "range": {
+        "startLine": 753,
+        "startChar": 2,
+        "endLine": 754,
+        "endChar": 59
+      },
+      "revId": "696c5223fb0bd4a9e345faa6d0dfef51fd5dd366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
