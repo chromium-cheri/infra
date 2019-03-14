@@ -1,0 +1,64 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64402f57_f0d03eb2",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-14T00:18:10Z",
+      "side": 1,
+      "message": "\u003e Expected space(s) after \"catch\".\n\u003e To disable, add: // eslint-disable-line keyword-spacing\n\nPlease Fix",
+      "parentUuid": "e13ed685_81473555",
+      "revId": "2d2dd9f35f1b18a73722df52ea78f4ca58e21e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e7cdf3_8e440c1a",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-14T00:18:10Z",
+      "side": 1,
+      "message": "\u003e Multiple spaces found before \u0027await\u0027.\n\u003e To disable, add: // eslint-disable-line no-multi-spaces\n\nPlease Fix",
+      "parentUuid": "7744b423_0fe4ff87",
+      "revId": "2d2dd9f35f1b18a73722df52ea78f4ca58e21e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfd4ed6b_f8c3c3b6",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-14T00:18:10Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 8 spaces but found 10.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "63243389_9a2f5650",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 10
+      },
+      "revId": "2d2dd9f35f1b18a73722df52ea78f4ca58e21e4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
