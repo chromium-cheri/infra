@@ -24,6 +24,7 @@ import (
 const (
 	AnalyzeQueue         = "analyze-queue"
 	AnalysisResultsQueue = "analysis-results-queue"
+	EventsFeedbackQueue  = "events-feedback-queue"
 	DriverQueue          = "driver-queue"
 	GerritReporterQueue  = "gerrit-reporter-queue"
 	LauncherQueue        = "launcher-queue"

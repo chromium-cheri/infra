@@ -34,3 +34,5 @@ queue:
 # Pull queues
 - name: analysis-results-queue
   mode: pull
+- name: events-feedback-queue
+  mode: pull
