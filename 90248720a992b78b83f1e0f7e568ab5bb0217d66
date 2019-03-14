@@ -22,6 +22,30 @@
       "revId": "90248720a992b78b83f1e0f7e568ab5bb0217d66",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4e24104_e6c2e267",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-14T22:22:22Z",
+      "side": 0,
+      "message": "i actually rely on the magical metadata for this migration. We start writing the property without compressed\u003dTrue. Old code, when reading it, won\u0027t see the flag and won\u0027t attempt to decompress at ds level. Also step_container_bytes_zipped is not set, so it won\u0027t attempt to decompress with zlib.\n\nwill double check though",
+      "parentUuid": "5f446fab_715a8e2d",
+      "range": {
+        "startLine": 442,
+        "startChar": 6,
+        "endLine": 442,
+        "endChar": 22
+      },
+      "revId": "90248720a992b78b83f1e0f7e568ab5bb0217d66",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
