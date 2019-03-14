@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e457c83_b2db0684",
+        "filename": "infra/config/lib/build.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-14T08:46:41Z",
+      "side": 1,
+      "message": "not for this CL\n\nwhile these configs are in development, we can define conventions. Did you consider using dict() for dimensions and props?\n\n  dimensions \u003d dict(\n      os \u003d os or \u0027Ubuntu-14.04\u0027,\n      pool \u003d \u0027luci.flex.try\u0027\n  )\n\n*potentially* subjectively, looks more consistent with other calls",
+      "range": {
+        "startLine": 44,
+        "startChar": 19,
+        "endLine": 44,
+        "endChar": 20
+      },
+      "revId": "dafd973d8e0cddbb7017ed88addcf5b8aae2516f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
