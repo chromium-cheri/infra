@@ -420,6 +420,30 @@
     },
     {
       "key": {
+        "uuid": "adfe6a81_ab61d88c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-14T18:09:43Z",
+      "side": 1,
+      "message": "Yes, absolutely.",
+      "parentUuid": "1a2dc12c_4694bc74",
+      "range": {
+        "startLine": 590,
+        "startChar": 2,
+        "endLine": 590,
+        "endChar": 45
+      },
+      "revId": "55dc6af13f1ec1d4ddc3ef3a3229580fb6f2714c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "757cad11_1be617eb",
         "filename": "appengine/findit/services/flake_detection/test/detect_flake_occurrences_test.py",
         "patchSetId": 3
