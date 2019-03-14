@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffda32d5_6b6c8fd1",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-03-14T17:48:21Z",
+      "side": 1,
+      "message": "This will no longer be true.",
+      "range": {
+        "startLine": 92,
+        "startChar": 102,
+        "endLine": 92,
+        "endChar": 128
+      },
+      "revId": "57b66a89ddfd256dd7a27c0be254adc6a1ba6fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
