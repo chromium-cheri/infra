@@ -1,0 +1,120 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b7d28bea_54f4355d",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-14T20:23:58Z",
+      "side": 1,
+      "message": "Nit: Perhaps add a TODO to move this restriction computation to a shared selector. Not super important, but I think something we\u0027ll eventually want to do to avoid having multiple different ways of computing whether an issue is restricted.",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 213,
+        "endChar": 9
+      },
+      "revId": "3d962d98e5a1dd0cf2ee08bc3f847178f7ef9575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2dd8004_bb8baa8f",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-14T20:23:58Z",
+      "side": 1,
+      "message": "Consider adding a divider between Deleting/flagging an issue as spam and moving an issue. Deleting and flagging as spam feel like riskier actions than moving and copying, so I think it;d be useful to separate them in the UI.",
+      "range": {
+        "startLine": 214,
+        "startChar": 6,
+        "endLine": 219,
+        "endChar": 7
+      },
+      "revId": "3d962d98e5a1dd0cf2ee08bc3f847178f7ef9575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3f41701_3bee8bb8",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-move-copy-issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-14T20:23:58Z",
+      "side": 1,
+      "message": "\u003e \u0027actionType\u0027 is defined but never used.\n\u003e To disable, add: // eslint-disable-line no-unused-vars\n\nPlease Fix",
+      "parentUuid": "8647d6d4_bbb5feaf",
+      "range": {
+        "startLine": 8,
+        "startChar": 20,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "3d962d98e5a1dd0cf2ee08bc3f847178f7ef9575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13561a04_331e2f29",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-move-copy-issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-14T20:23:58Z",
+      "side": 1,
+      "message": "Can this use page instead of window.location.replace?",
+      "range": {
+        "startLine": 123,
+        "startChar": 6,
+        "endLine": 123,
+        "endChar": 79
+      },
+      "revId": "3d962d98e5a1dd0cf2ee08bc3f847178f7ef9575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3271c98f_95332b57",
+        "filename": "appengine/monorail/templates/framework/polymer-footer.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-14T20:23:58Z",
+      "side": 1,
+      "message": "Is this change necessary? I\u0027d like to avoid using inline EZT scripts and runOnLoad for Polymer pages as much as we can since our goal is to ecentually delete this code. \n\nSince the Polymer code already knows the projectName, can we find a way to use this set these options from the Polymer code? Or if it will require more refactoring, adding a TODO is fine.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 3
+      },
+      "revId": "3d962d98e5a1dd0cf2ee08bc3f847178f7ef9575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
