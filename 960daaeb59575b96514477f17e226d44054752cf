@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cab8000_3d157731",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-14T19:20:58Z",
+      "side": 1,
+      "message": "nit: Move this log into IsFlakeIssueActionable, as there may be other criteria that make it non-actionable",
+      "revId": "960daaeb59575b96514477f17e226d44054752cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d82547f_bda0cbcf",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-14T19:20:58Z",
+      "side": 1,
+      "message": "Comment seems incomplete",
+      "range": {
+        "startLine": 187,
+        "startChar": 4,
+        "endLine": 187,
+        "endChar": 31
+      },
+      "revId": "960daaeb59575b96514477f17e226d44054752cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce0077cf_a9ef6080",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-14T19:20:58Z",
+      "side": 1,
+      "message": "if the flake is archived, should analysis still point to it? Also remind me again what \"archived\" means? It seems if the code reached here this still a recent enough flake to be relevant, shouldn\u0027t it be surfaced?",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 307,
+        "endChar": 70
+      },
+      "revId": "960daaeb59575b96514477f17e226d44054752cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
