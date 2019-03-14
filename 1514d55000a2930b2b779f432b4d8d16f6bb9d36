@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5f52379_f384949b",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-14T00:33:02Z",
+      "side": 1,
+      "message": "This should just be Info.Task.RunURL instead of Info.TaskRunURL...",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "1514d55000a2930b2b779f432b4d8d16f6bb9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd35dd4_12c49316",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-14T00:33:02Z",
+      "side": 1,
+      "message": "This doesn\u0027t work for dev...",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "1514d55000a2930b2b779f432b4d8d16f6bb9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60c7a290_54fb11cb",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-14T00:33:02Z",
+      "side": 1,
+      "message": "I think this method could be private?  \n\nI also feel it *might* be better as a function (that takes a runID string) than a method; ResultsSubdirPrefix doesn\u0027t feel like a meaningful \"attribute\" of a task.\n\nWhat *would* make sense is adding RequestID(), RunNumber() methods to Task since those are obvious properties of a task.\n\nEdit: I see this method is used elsewhere.  I\u0027d say just move resultsURL to Task.StainlessURL() or something, it makes more sense/convenient.",
+      "revId": "1514d55000a2930b2b779f432b4d8d16f6bb9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
