@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9268e73f_234f762d",
+        "filename": "appengine/monorail/static_src/elements/mr-code-font-toggle/mr-code-font-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-14T21:51:11Z",
+      "side": 1,
+      "message": "Although it\u0027s a bit more verbose/a bit redundant, I\u0027d probably prefer this to be user.currentUser() just because I got a bit confused at what this what when I first read it.\n\nAlternatively, WDY about having selectors prefixed like \"selectCurrent\" or \"getCurrent\", so that it\u0027s easy to tell that a function being called is a selector? I feel like once we have a lot of different action creators and selectors (and maybe other functions) per file, this would be useful.",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "33492ca8373fc05e098cf46ee6d2371cebe44aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
