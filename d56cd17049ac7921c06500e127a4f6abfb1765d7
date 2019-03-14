@@ -93,6 +93,30 @@
       "revId": "d56cd17049ac7921c06500e127a4f6abfb1765d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c54cb5e2_61cd2a9c",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-14T22:28:20Z",
+      "side": 1,
+      "message": "Oh, I didn\u0027t notice validation.py.\n\nI think serializing and compressing everything twice will essentially double CPU load for UpdateBuilds with large number of steps (a significant portion of them). Please refactor it to avoid doing the work twice. E.g. wrap rpc_pb2.UpdateBuildRequest into something that have \"compressed_steps\" field (or something) and pass it to validate_build_update_request and later to write_steps.",
+      "parentUuid": "d04da088_b5a4e6b1",
+      "range": {
+        "startLine": 461,
+        "startChar": 6,
+        "endLine": 461,
+        "endChar": 54
+      },
+      "revId": "d56cd17049ac7921c06500e127a4f6abfb1765d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
