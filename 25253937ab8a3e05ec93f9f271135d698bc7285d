@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "efa215e7_3df6ce4f",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-03-14T04:39:30Z",
+      "side": 1,
+      "message": "Sam, my intern last summer, pointed out that dispatching action creators incurs more overhead and clutters the Redux devtools extension more than calling the thunk directly:\nactionCreator.fetchIssuePermissions(message)(dispatch);\nHowever, sometimes you might want to dispatch the thunk, like if there\u0027s another middleware that you want to handle the thunk.\nThe elements might also want to call the thunk directly.\nJust something to keep in mind.",
+      "revId": "25253937ab8a3e05ec93f9f271135d698bc7285d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37032fdb_fe3b44df",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-03-14T04:39:30Z",
+      "side": 1,
+      "message": "I can\u0027t tell if you might want to await these thunks when you call them, either serially or in parallel. It might depend on whether you might want to do more stuff in this action creator after those fetches finish. V2spa habitually awaits action creators for metrics that measure action creator durations if nothing else, which isn\u0027t an issue here yet, but just for context.",
+      "revId": "25253937ab8a3e05ec93f9f271135d698bc7285d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
