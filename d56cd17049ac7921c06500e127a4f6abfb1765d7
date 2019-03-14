@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7404dc32_ce6527e7",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 445,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-14T22:05:56Z",
+      "side": 1,
+      "message": "do you need it indexed?",
+      "range": {
+        "startLine": 445,
+        "startChar": 51,
+        "endLine": 445,
+        "endChar": 53
+      },
+      "revId": "d56cd17049ac7921c06500e127a4f6abfb1765d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc79afec_e3db6b1a",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-14T22:05:56Z",
+      "side": 1,
+      "message": "is it OK to just crash with assert later if this is still \u003e MAX_STEPS_LEN? Can we report this as INVALID_ARGUMENT from UpdateBuild instead?",
+      "range": {
+        "startLine": 461,
+        "startChar": 6,
+        "endLine": 461,
+        "endChar": 54
+      },
+      "revId": "d56cd17049ac7921c06500e127a4f6abfb1765d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
