@@ -22,6 +22,30 @@
       "revId": "29299a0346145149aae0eabde5975bf2b9bef829",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5df8e2e2_4018542f",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-14T04:04:43Z",
+      "side": 1,
+      "message": "Good point! Added bucket name.",
+      "parentUuid": "151f3214_f8fd62ad",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 9
+      },
+      "revId": "29299a0346145149aae0eabde5975bf2b9bef829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
