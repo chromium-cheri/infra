@@ -460,13 +460,12 @@ class UpdateBuildRequestTests(BaseTestCase):
     msg = rpc_pb2.UpdateBuildRequest(
         build=build_pb2.Build(
             steps=[
-                step_pb2.Step(name='foo', status=common_pb2.SCHEDULED),
-                step_pb2.Step(name='bar', status=common_pb2.SCHEDULED),
+                step_pb2.Step(name='x' * 1000, status=common_pb2.SCHEDULED),
             ]
         ),
         update_mask=field_mask_pb2.FieldMask(paths=['build.steps']),
     )
-    self.assert_invalid(msg, r'too big to accept \(20 > 13 bytes\)')
+    self.assert_invalid(msg, r'too big to accept')
 
 
 class ValidateStepsTests(BaseTestCase):

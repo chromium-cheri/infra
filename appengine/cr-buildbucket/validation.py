@@ -12,6 +12,7 @@ value.
 import contextlib
 import re
 import threading
+import zlib
 
 from proto import build_pb2
 from proto import common_pb2
@@ -277,12 +278,15 @@ def validate_update_build_request(req):
 
   with _enter('build'):
     with _enter('steps'):
-      size = build_pb2.Build(steps=req.build.steps).ByteSize()
-      if size > model.BuildSteps.MAX_STEPS_LEN:
-        _err(
-            'too big to accept (%d > %d bytes)', size,
-            model.BuildSteps.MAX_STEPS_LEN
-        )
+      # Check step size.
+      step_container = build_pb2.Build(steps=req.build.steps)
+      size = step_container.ByteSize()
+      limit = MAX_STEPS_LEN
+      if size > limit:
+        compressed_size = len(zlib.compress(step_container.SerializeToString()))
+        if compressed_size > limit:  # pragma: no branch
+          _err('too big to accept')
+
       validate_steps(req.build.steps)
 
 
