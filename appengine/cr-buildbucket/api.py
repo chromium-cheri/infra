@@ -310,10 +310,8 @@ def update_build_async(req, _res, ctx, _mask):
     to_put = [build]
 
     if 'build.steps' in update_paths:
-      build_steps = model.BuildSteps(
-          key=model.BuildSteps.key_for(build.key),
-          step_container=build_pb2.Build(steps=build_proto.steps),
-      )
+      build_steps = model.BuildSteps(key=model.BuildSteps.key_for(build.key))
+      build_steps.write_steps(build_proto)
       to_put.append(build_steps)
 
     if 'build.output.properties' in update_paths:
