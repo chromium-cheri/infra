@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39c65ba4_e5b081ff",
+        "filename": "go/src/infra/tricium/api/bigquery/event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-15T18:56:35Z",
+      "side": 1,
+      "message": "I don\u0027t understand?",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abc88ccc_40f58403",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-15T18:56:35Z",
+      "side": 1,
+      "message": "No need to rename, since it did it in the proto",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e89275e8_e381798f",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-15T18:56:35Z",
+      "side": 1,
+      "message": "Why add a row for this?",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c2f4ecf_67812077",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-15T18:56:35Z",
+      "side": 1,
+      "message": "Could it be something deterministic instead? Like when the task completed, or better the timestamp of the robot comment as per gerrit.",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
