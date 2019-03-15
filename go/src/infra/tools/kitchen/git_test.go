@@ -61,6 +61,9 @@ func TestGitConfig(t *testing.T) {
 [url "https://host-b/a/"]
   insteadOf = https://host-b/a/
   insteadOf = https://host-b/
+
+[protocol]
+  version = 2
 `)
 
 		cfg.IsWindows = true
@@ -100,6 +103,9 @@ func TestGitConfig(t *testing.T) {
 [url "https://host-b/a/"]
   insteadOf = https://host-b/a/
   insteadOf = https://host-b/
+
+[protocol]
+  version = 2
 `)
 	})
 }
