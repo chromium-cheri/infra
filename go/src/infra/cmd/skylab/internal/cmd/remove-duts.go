@@ -7,11 +7,13 @@ package cmd
 import (
 	"errors"
 	"fmt"
+	"io"
 	"text/tabwriter"
 
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/grpc/prpc"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
@@ -20,7 +22,7 @@ import (
 
 // RemoveDuts subcommand: RemoveDuts a DUT from a drone.
 var RemoveDuts = &subcommands.Command{
-	UsageLine: "remove-duts [-drone DRONE] [DUT...]",
+	UsageLine: "remove-duts [-drone DRONE] [-delete] [DUT...]",
 	ShortDesc: "remove DUTs from a drone",
 	LongDesc: `Remove DUTs from a drone
 
@@ -30,7 +32,8 @@ If -drone is given, check that the DUTs are currently assigned to that
 drone.  Otherwise, the DUTs are removed from whichever drone they are
 currently assigned to.
 
-Removing DUTs from a drone stops the DUTs from being able to run tasks.`,
+Removing DUTs from a drone stops the DUTs from being able to run tasks.
+Setting -delete deletes the DUTs from the inventory entirely.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &removeDutsRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
@@ -39,6 +42,7 @@ Removing DUTs from a drone stops the DUTs from being able to run tasks.`,
 		c.Flags.StringVar(&c.reason, "reason", "", `Reason the DUT is being removed from drone.
 Please include a bug reference, especially if the DUT should be added
 back in the future.`)
+		c.Flags.BoolVar(&c.delete, "delete", false, "Delete DUT from inventory.")
 		return c
 	},
 }
@@ -48,6 +52,7 @@ type removeDutsRun struct {
 	authFlags authcli.Flags
 	envFlags  envFlags
 	server    string
+	delete    bool
 	reason    string
 }
 
@@ -86,23 +91,62 @@ func (c *removeDutsRun) innerRun(a subcommands.Application, args []string, env s
 		Options: site.DefaultPRPCOptions,
 	})
 
-	resp, err := ic.RemoveDutsFromDrones(ctx, req)
+	removalResp, err := ic.RemoveDutsFromDrones(ctx, req)
 	if err != nil {
 		return err
 	}
 
-	if len(resp.Removed) == 0 {
-		fmt.Fprintln(a.GetErr(), "No DUTs removed")
+	deleteResp := &fleet.DeleteDutsResponse{}
+	if c.delete {
+		deleteResp, err = ic.DeleteDuts(ctx, &fleet.DeleteDutsRequest{Hostnames: c.Flags.Args()})
+		if err != nil {
+			return err
+		}
+	}
+
+	if removalResp.Url == "" && deleteResp.ChangeUrl == "" {
+		fmt.Fprintln(a.GetOut(), "No DUTs modified\n")
 		return nil
 	}
 
-	t := tabwriter.NewWriter(a.GetOut(), 0, 0, 2, ' ', 0)
-	fmt.Fprintln(t, resp.Url)
-	fmt.Fprintln(t, "DUT ID\tRemoved from drone\t")
-	for _, r := range resp.Removed {
-		fmt.Fprintf(t, "%s\t%s\t\n", r.DutId, r.DroneHostname)
+	w := a.GetOut()
+	if removalResp.Url != "" {
+		fmt.Fprintf(w, "DUT removal from drone: %s\n", removalResp.Url)
 	}
-	t.Flush()
+	if deleteResp.ChangeUrl != "" {
+		fmt.Fprintf(w, "DUT deletion: %s\n", deleteResp.ChangeUrl)
+	}
+	printRemovals(w, removalResp, deleteResp)
+	return nil
+}
 
+// printRemovals prints a table of DUT removal actions.
+//
+// This function prints the name of the drone a DUT was remoed from, if any and
+// whether the DUT was deleted from inventory.
+func printRemovals(w io.Writer, removalResp *fleet.RemoveDutsFromDronesResponse, deleteResp *fleet.DeleteDutsResponse) (err error) {
+	t := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+	defer func() {
+		err = t.Flush()
+	}()
+
+	deletedIDs := stringset.NewFromSlice(deleteResp.GetIds()...)
+	allIDs := stringset.NewFromSlice(deleteResp.GetIds()...)
+	oldDrones := make(map[string]string)
+	for _, r := range removalResp.Removed {
+		allIDs.Add(r.DutId)
+		oldDrones[r.DutId] = r.DroneHostname
+	}
+
+	fmt.Fprintln(t, "DUT ID\tRemoved from drone\tDeleted?")
+	for id := range allIDs {
+		fmt.Fprintf(t, "%s\t%s", id, oldDrones[id])
+		if deletedIDs.Has(id) {
+			fmt.Fprintf(t, "\tyes")
+		} else {
+			fmt.Fprintf(t, "\tno")
+		}
+		fmt.Fprintf(t, "\n")
+	}
 	return nil
 }
