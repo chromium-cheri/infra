@@ -16,6 +16,24 @@
       "revId": "33565f28d58edae2eaaf8261e1efa242ae30efa1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6c3a3430_f7c53576",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg/dronecfg.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-15T17:16:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "63f51053_060f512d",
+      "revId": "33565f28d58edae2eaaf8261e1efa242ae30efa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
