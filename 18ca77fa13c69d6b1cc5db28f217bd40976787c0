@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77ef32e1_3df34a41",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-15T20:49:12Z",
+      "side": 1,
+      "message": "Do all these changes belong in this CL?",
+      "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b359579f_472a495e",
+        "filename": "appengine/monorail/static_src/elements/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-15T20:49:12Z",
+      "side": 1,
+      "message": "Is there a reason to break the tags across lines like this?  Is this whole thing in white-space:pre?",
+      "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8124f171_4ec7db02",
+        "filename": "appengine/monorail/static_src/elements/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-15T20:49:12Z",
+      "side": 1,
+      "message": "Thanks for putting this in, I realize now that it was missing from the EZT help dialog.\nIs there a good way to word it so that is mnemonic?  E.g., \"reply to the current issue\".",
+      "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6143b601_731f9a8a",
+        "filename": "appengine/monorail/static_src/elements/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-15T20:49:12Z",
+      "side": 1,
+      "message": "Could this also be done with a \".key-name + .keyname::before\" CSS selector?  Would that be better?",
+      "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
