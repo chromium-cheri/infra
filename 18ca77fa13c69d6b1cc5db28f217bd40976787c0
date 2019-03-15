@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2ae88155_df40b1b0",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment-list.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-15T21:42:13Z",
+      "side": 1,
+      "message": "It\u0027s sort of related-ish. Basically I wanted to make the \"Make changes\" header link to #makechanges so people could use that link if they wanted, then I wanted to make sure other headers matched. \n\nI realized the comment section header wasn\u0027t on the old EZT pages, so I removed it, which lead to adding a top border to this comment toggle button, which was previously provided by the header.",
+      "parentUuid": "77ef32e1_3df34a41",
+      "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b359579f_472a495e",
         "filename": "appengine/monorail/static_src/elements/mr-keystrokes/mr-keystrokes.js",
         "patchSetId": 8
@@ -33,6 +51,24 @@
       "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7406997_f651302b",
+        "filename": "appengine/monorail/static_src/elements/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-15T21:42:13Z",
+      "side": 1,
+      "message": "Reformatted. This was done to prevent adding an extra space before the : symbol. But upon further consideration, I don\u0027t think it\u0027s a bad thin for the : to have a space before it.",
+      "parentUuid": "b359579f_472a495e",
+      "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c7889954_14d21ffd",
+        "filename": "appengine/monorail/static_src/elements/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-15T21:42:13Z",
+      "side": 1,
+      "message": "I do like that better! Changed.",
+      "parentUuid": "8124f171_4ec7db02",
+      "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6143b601_731f9a8a",
         "filename": "appengine/monorail/static_src/elements/mr-keystrokes/mr-keystrokes.js",
         "patchSetId": 8
@@ -67,6 +121,24 @@
       "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65965e1d_5c194028",
+        "filename": "appengine/monorail/static_src/elements/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-15T21:42:13Z",
+      "side": 1,
+      "message": "I tried that and it worked. I think the code seems cleaner to me. \n\nThough one thing that does feel a little weird about doing it this way is that now if you highlight the row of keys, it ignores the \"/\" between. I believe screenreaders would also end up missing the /, which might make reading the key names confusing to screenreader users. So considering those things, I decided to leave this as is. But thanks for teaching me a new CSS trick!",
+      "parentUuid": "6143b601_731f9a8a",
+      "revId": "18ca77fa13c69d6b1cc5db28f217bd40976787c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
