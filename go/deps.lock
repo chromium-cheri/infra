@@ -381,7 +381,7 @@ imports:
   subpackages:
   - gold-client/cmd/goldctl
 - name: go.starlark.net
-  version: f223ef841ec3b3a4c05ab6f9acadcad5a380ab6a
+  version: 1174b2613e8224c5fe76d0fc8eb8de4a1384a89f
   repo: https://chromium.googlesource.com/external/github.com/google/starlark-go.git
 - name: golang.org/x/build
   version: c5eff76d06a9a7a3b32e19217352e43d1835ea31
