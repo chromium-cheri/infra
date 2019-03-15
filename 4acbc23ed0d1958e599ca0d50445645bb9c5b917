@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f0ab89aa_c51af20a",
+        "filename": "go/src/infra/tricium/api/bigquery/event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-15T21:38:17Z",
+      "side": 1,
+      "message": "If the Type is COMMENT_POST then the Comments field contains a list of the Comment messages for comments that were posted to Gerrit. Does that sound clearer?",
+      "parentUuid": "39c65ba4_e5b081ff",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "abc88ccc_40f58403",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
         "patchSetId": 3
@@ -36,6 +60,24 @@
       "writtenOn": "2019-03-15T18:56:35Z",
       "side": 1,
       "message": "No need to rename, since it did it in the proto",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a495a2_8ede98ea",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-15T21:38:17Z",
+      "side": 1,
+      "message": "True, although explicitly listing the name means that it\u0027s clear where the name `apibq` comes from in the code below, even though it doesn\u0027t match the package directory name.\n\nListing it explicitly here is consistent with listing the package name \"tricium\" for \"infra/tricium/api/v1\" explicitly, which we\u0027ve done currently in some but not all of the files.\n\n(I\u0027m also OK with not writing it explicitly here, though, if you think that\u0027s better.)",
+      "parentUuid": "abc88ccc_40f58403",
       "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "0d4c775b_a1b4a2e7",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-15T21:38:17Z",
+      "side": 1,
+      "message": "My thinking was: I want to know the *proportion* of not useful reports to comments for each category and analyzer. Just the raw number of reports isn\u0027t as useful.\n\nNow technically we are collecting the comments already in the analyzer.results table, although it would be much easier to get the proportion for each category if all the data is together in one table.\n\nAlthough \"posting comments\" isn\u0027t a user feedback event, it is still some kind of event. Maybe it isn\u0027t right to call the table \"feedback\" if this event is included?",
+      "parentUuid": "e89275e8_e381798f",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c2f4ecf_67812077",
         "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
         "patchSetId": 3
@@ -70,6 +130,24 @@
       "writtenOn": "2019-03-15T18:56:35Z",
       "side": 1,
       "message": "Could it be something deterministic instead? Like when the task completed, or better the timestamp of the robot comment as per gerrit.",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "878dbf14_92d74c53",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-15T21:38:17Z",
+      "side": 1,
+      "message": "Some choices that are available here:\n\n1. We could use the time that one of the comments was stored (either earliest comment or first comment in the slice), since we have the track.Comment entities available. At this point the comments haven\u0027t quite been sent yet so the time received by Gerrit is not available.\n2. We could also use the time that the AnalyzeRequest was received.\n\nFor the other event type (Not useful report) we could also use the time that the comment was stored in datastore, or perhaps the time that the the not useful request was received.\n\nAlthough, it would be nice if the semantics of \"time\" for all of the rows were the same -- either the comment stored time or the current time according to the server when the row is prepared to be sent (current semantics).",
+      "parentUuid": "4c2f4ecf_67812077",
       "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
