@@ -22,6 +22,30 @@
       "revId": "33492ca8373fc05e098cf46ee6d2371cebe44aa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5cf0de0_b6a2ef84",
+        "filename": "appengine/monorail/static_src/elements/mr-code-font-toggle/mr-code-font-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-03-15T00:47:44Z",
+      "side": 1,
+      "message": "Done. I think in the future when we have other users, it might be `user.user(state[, username])` or `user.getUser(state[, username])`.\n\nPersonally, I like to start with verbs for mutators (action creators) and compound nouns for accessors (selectors). But I recognize this is just a stylistic preference. See:\nhttps://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CodingGuidelines/Articles/NamingMethods.html\n\n\"Get\" is also a little confusing here if we want to rename the action creators to match the API calls, because the API calls are `GetUser(), GetMemberships(), GetUserPrefs()`, but those action creators mutate the state. Maybe the API should be `User.User(), User.Memberships(), User.Prefs()` and the action creators should be `user.fetchUser(), user.fetchMemberships(), user.fetchPrefs()`.",
+      "parentUuid": "9268e73f_234f762d",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "33492ca8373fc05e098cf46ee6d2371cebe44aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
