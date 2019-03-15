@@ -46,6 +46,30 @@
       "revId": "33492ca8373fc05e098cf46ee6d2371cebe44aa9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "10656678_6020b8b9",
+        "filename": "appengine/monorail/static_src/elements/mr-code-font-toggle/mr-code-font-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-15T18:56:58Z",
+      "side": 1,
+      "message": "Good point on get. I\u0027m sort of on the fence about whether getters should be prefixed myself. I\u0027m fine to stick with not using a prefix.",
+      "parentUuid": "f5cf0de0_b6a2ef84",
+      "range": {
+        "startLine": 50,
+        "startChar": 13,
+        "endLine": 50,
+        "endChar": 32
+      },
+      "revId": "33492ca8373fc05e098cf46ee6d2371cebe44aa9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
