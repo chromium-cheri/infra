@@ -22,9 +22,10 @@ import (
 
 // Task queue names.
 const (
-	AnalyzeQueue         = "analyze-queue"
 	AnalysisResultsQueue = "analysis-results-queue"
+	AnalyzeQueue         = "analyze-queue"
 	DriverQueue          = "driver-queue"
+	EventsFeedbackQueue  = "events-feedback-queue"
 	GerritReporterQueue  = "gerrit-reporter-queue"
 	LauncherQueue        = "launcher-queue"
 	PollProjectQueue     = "poll-project-queue"

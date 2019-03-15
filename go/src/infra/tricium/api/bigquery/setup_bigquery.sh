@@ -29,24 +29,19 @@ fi
 APPID=$1
 SERVICEACCT=${APPID//:/.}
 
-# Configuration:
-DATASET_DESC="Tricium server statistics"
-DATASET=analyzer
-TABLE=results
-TABLE_PROTO_MSG=analyzer.results.AnalysisRun
-
-
 echo "- Make sure the BigQuery API is enabled for the project:"
 # It is enabled by default for new projects, but it wasn't for older projects.
 gcloud services enable --project ${APPID} bigquery-json.googleapis.com
 
 
-# TODO(cmumford): The stock role "roles/bigquery.dataEditor" grants too much
-# rights. Create a new custom role with only access
+# TODO(qyearsley): The stock role "roles/bigquery.dataEditor" grants
+# more permissions than necessary. Ideally we should also create a custom
+# role here programatically. The new role may only need access to
 # "bigquery.tables.updateData".
-#echo "- Create a BQ write-only role account:"
+# Creating such a role using the gcloud command involves defining the role in a
+# separate yaml file; see:
+# https://cloud.google.com/iam/docs/creating-custom-roles#iam-custom-roles-create-gcloud
 # https://cloud.google.com/iam/docs/understanding-custom-roles
-
 
 # https://cloud.google.com/iam/docs/granting-roles-to-service-accounts
 # https://cloud.google.com/bigquery/docs/access-control
@@ -56,34 +51,60 @@ gcloud projects add-iam-policy-binding ${APPID} \
     --role roles/bigquery.dataEditor
 
 
-echo "- Create the dataset:"
+# Configuration:
+DATASET_DESC="Tricium server statistics"
+DATASET=events
+TABLE=feedback
+TABLE_PROTO_MSG=apibq.Event
+
+
+
+echo "- Create the datasets:"
 echo ""
 echo "  Warning: On first 'bq' invocation, it'll try to find out default"
 echo "    credentials and will ask to select a default app; just press enter to"
 echo "    not select a default."
 
 # Optional: --default_table_expiration 63244800
-if ! (bq --location=US mk --dataset --description "${DATASET_DESC}" \
-  ${APPID}:${DATASET}); then
+if ! (bq --location=US mk --dataset --description "Analysis result statistics" \
+  ${APPID}:analyzer); then
   echo ""
   echo "Dataset creation failed. Assuming the dataset already exists. At worst"
-  echo "the following command will fail."
+  echo "the following command(s) will fail."
+fi
+if ! (bq --location=US mk --dataset --description "Events and user actions" \
+  ${APPID}:events); then
+  echo ""
+  echo "Dataset creation failed. Assuming the dataset already exists. At worst"
+  echo "the following command(s) will fail."
 fi
 
 
-echo "- Populate the BigQuery schema:"
+echo "- Populate the BigQuery schema for the tables:"
 echo ""
-echo "  Warning: On first 'bqschemaupdater' invocation, it'll request default"
-echo "    credentials which is stored independently than 'bq'."
-if ! (bqschemaupdater -force -message ${TABLE_PROTO_MSG} \
-  -table ${APPID}.${DATASET}.${TABLE}); then
+echo "  Warning: On first 'bqschemaupdater' run, it will request default"
+echo "    credentials, which are stored independently from 'bq' permissions."
+if ! (bqschemaupdater -force -message apibq.AnalysisRun \
+  -table ${APPID}.analyzer.results); then
   echo ""
   echo ""
   echo "Oh no! You may need to restart from scratch. You can do so with:"
   echo ""
-  echo "  bq rm ${APPID}:${DATASET}.${TABLE}"
+  echo "  bq rm ${APPID}:analyzer.results"
   echo ""
   echo "and run this script again."
   exit 1
 fi
+if ! (bqschemaupdater -force -message apibq.Event \
+  -table ${APPID}.events.feedback); then
+  echo ""
+  echo ""
+  echo "Oh no! You may need to restart from scratch. You can do so with:"
+  echo ""
+  echo "  bq rm ${APPID}:events.feedback"
+  echo ""
+  echo "and run this script again."
+  exit 1
+fi
+
 cd -

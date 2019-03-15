@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/golang/protobuf/jsonpb"
 	. "github.com/smartystreets/goconvey/convey"
 	ds "go.chromium.org/gae/service/datastore"
 
@@ -41,7 +42,18 @@ func TestReportNotUseful(t *testing.T) {
 			Parent: ds.KeyForObj(ctx, function),
 		}
 		So(ds.Put(ctx, worker), ShouldBeNil)
-		comment := &track.Comment{UUID: commentID, Parent: ds.KeyForObj(ctx, worker), Platforms: 1}
+		json, err := (&jsonpb.Marshaler{}).MarshalToString(&tricium.Data_Comment{
+			Path:      "dir/file.txt",
+			Message:   "comment message",
+			StartLine: 4,
+		})
+		So(err, ShouldBeNil)
+		comment := &track.Comment{
+			UUID:      commentID,
+			Comment:   []byte(json),
+			Parent:    ds.KeyForObj(ctx, worker),
+			Platforms: 1,
+		}
 		So(ds.Put(ctx, comment), ShouldBeNil)
 		feedback := &track.CommentFeedback{ID: 1, Parent: ds.KeyForObj(ctx, comment)}
 		So(ds.Put(ctx, feedback), ShouldBeNil)
