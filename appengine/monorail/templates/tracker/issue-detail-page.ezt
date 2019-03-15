@@ -146,6 +146,7 @@
 
 <script type="text/javascript" nonce="[nonce]">
 runOnLoad(function() {
+  window.__tsMonClient.recordIssueDetailTiming();
   $('ezt-comments').initialize();
 
   $('mr-flipper-slot').appendChild(document.createElement('mr-flipper'));
