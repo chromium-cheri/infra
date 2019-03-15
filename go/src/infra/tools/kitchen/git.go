@@ -54,7 +54,9 @@ var gitConfigTempl = template.Must(template.New(".gitconfig").Parse(`# Autogener
 [url "https://{{.}}/a/"]
   insteadOf = https://{{.}}/a/
   insteadOf = https://{{.}}/
-{{end -}}
+{{end}}
+[protocol]
+  version = 2
 `))
 
 // gitConfig is used to setup .gitconfig used by Kitchen subprocesses.
