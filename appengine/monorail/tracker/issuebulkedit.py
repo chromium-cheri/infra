@@ -11,6 +11,7 @@ Summary of classes:
 """
 
 import httplib
+import itertools
 import logging
 import time
 
@@ -92,8 +93,11 @@ class IssueBulkEdit(servlet.Servlet):
           if lab.lower().startswith('type-')}
       type_label_set &= new_type_set
 
+    issue_phases = list(
+        itertools.chain.from_iterable(issue.phases for issue in issues))
+
     field_views = tracker_views.MakeAllFieldValueViews(
-        config, type_label_set, [], [], {})
+        config, type_label_set, [], [], {}, phases=issue_phases)
     # Explicitly set all field views to not required. We do not want to force
     # users to have to set it for issues missing required fields.
     # See https://bugs.chromium.org/p/monorail/issues/detail?id=500 for more
@@ -138,6 +142,11 @@ class IssueBulkEdit(servlet.Servlet):
         'restrict_to_known': ezt.boolean(config.restrict_to_known),
         'page_perms': page_perms,
         'statuses_offer_merge': config.statuses_offer_merge,
+        'issue_phase_names': list(
+            {phase.name.lower() for phase in issue_phases}),
+        'offer_phase_fields': ezt.boolean(
+            issue_phases and
+            any([fd.is_phase_field for fd in config.field_defs])),
         }
 
   def ProcessFormData(self, mr, post_data):

@@ -104,7 +104,12 @@ _EXAMPLE_ISSUE_RESTRICTIONS = [
 ParsedComponents = collections.namedtuple(
     'ParsedComponents', 'entered_str, paths, paths_remove')
 ParsedFields = collections.namedtuple(
-    'ParsedFields', 'vals, vals_remove, fields_clear')
+    'ParsedFields',
+    'vals, vals_remove, fields_clear, '
+    'phase_vals, phase_vals_remove, phase_fields_clear')
+ParsedPhaseFields = collections.namedtuple(
+    'ParsedPhaseField',
+    'phase_name, vals')
 ParsedUsers = collections.namedtuple(
     'ParsedUsers', 'owner_username, owner_id, cc_usernames, '
     'cc_usernames_remove, cc_ids, cc_ids_remove')
@@ -241,25 +246,48 @@ def _ParseIssueRequestFields(post_data):
   """Iterate over post_data and return custom field values found in it."""
   field_val_strs = {}
   field_val_strs_remove = {}
+  phase_field_val_strs = collections.defaultdict(list)
+  phase_field_val_strs_remove = collections.defaultdict(list)
   for key in post_data.keys():
     if key.startswith(_CUSTOM_FIELD_NAME_PREFIX):
       val_strs = [v for v in post_data.getall(key) if v]
       if val_strs:
         field_id = int(key[len(_CUSTOM_FIELD_NAME_PREFIX):])
+        # Check if key represents <field_id>_<phase_name>
+        phase_name = None
+        if '_' in field_id:
+          field_id, phase_name = field_id.split('_', 1)
         if post_data.get('op_' + key) == 'remove':
-          field_val_strs_remove[field_id] = val_strs
+          if phase_name:
+            phase_field_val_strs_remove[field_id].append(
+                ParsedPhaseFields(phase_name, val_strs))
+          else:
+            field_val_strs_remove[field_id] = val_strs
         else:
-          field_val_strs[field_id] = val_strs
+          if phase_name:
+            phase_field_val_strs[field_id].append(
+                ParsedPhaseFields(phase_name, val_strs))
+          else:
+            field_val_strs[field_id] = val_strs
 
   fields_clear = []
+  phase_fields_clear = collections.defaultdict(list)
   op_prefix = 'op_' + _CUSTOM_FIELD_NAME_PREFIX
   for op_key in post_data.keys():
     if op_key.startswith(op_prefix):
       if post_data.get(op_key) == 'clear':
         field_id = int(op_key[len(op_prefix):])
-        fields_clear.append(field_id)
+        # Check if key represents <field_id>_<phase_name>
+        if '_' in field_id:
+          field_id, phase_name = field_id.split('_', 1)
+          phase_fields_clear[field_id].append(phase_name)
+        else:
+          fields_clear.append(field_id)
 
-  return ParsedFields(field_val_strs, field_val_strs_remove, fields_clear)
+  return ParsedFields(
+      field_val_strs, field_val_strs_remove, fields_clear,
+      phase_field_val_strs, phase_field_val_strs_remove,
+      phase_fields_clear)
 
 
 def _ParseIssueRequestAttachments(post_data):
