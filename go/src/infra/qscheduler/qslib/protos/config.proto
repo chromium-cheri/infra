@@ -24,6 +24,12 @@ message SchedulerConfig {
   bool disable_preemption = 2;
 
   reserved 3;
+
+  // BotExpirySecs is the time after which a bot will no longer be considered
+  // idle, if the scheduler doesn't receive any assignment requests for it.
+  //
+  // If unspecified or 0, defaults to 300 seconds.
+  int32 bot_expiry_secs = 4;
 }
 
 // AccountConfig represents per-quota-account configuration information, such
