@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63f51053_060f512d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/dronecfg/dronecfg.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-15T15:50:06Z",
+      "side": 1,
+      "message": "This imposes a limit of 1 QPS updates (which is fine) and 25MB gross data size across all updated entities in the group (which should also be fine).",
+      "revId": "33565f28d58edae2eaaf8261e1efa242ae30efa1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
