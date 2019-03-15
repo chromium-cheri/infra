@@ -499,20 +499,21 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
   }
 
   _filterStatuses(status, statuses, hasApproverPrivileges) {
-    const currentStatusIsRestricted =
-      APPROVER_RESTRICTED_STATUSES.has(status);
     return statuses.filter((s) => {
-      const includeCurrentStatus = s.status === status;
-      // These statuses should only be set by approvers.
-      // Non-approvers can't change statuses when they're set to an
-      // approvers-only status.
-      if (!hasApproverPrivileges &&
-          (APPROVER_RESTRICTED_STATUSES.has(s.status) ||
-          currentStatusIsRestricted)
-      ) {
-        return includeCurrentStatus;
+      if (s.status === status) {
+        // The current status should always appear as an option.
+        return true;
       }
-      return includeCurrentStatus || s.status !== 'NotSet';
+
+      if (!hasApproverPrivileges
+          && APPROVER_RESTRICTED_STATUSES.has(s.status)) {
+        // If you are not an approver and and this status is restricted,
+        // you can't change to this status.
+        return false;
+      }
+
+      // No one can set statuses to NotSet, not even approvers.
+      return s.status !== 'NotSet';
     });
   }
 
