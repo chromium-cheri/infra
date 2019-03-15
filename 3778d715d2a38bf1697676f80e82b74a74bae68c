@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ab17755_397613ad",
+        "filename": "appengine/monorail/framework/table_view_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-15T18:19:50Z",
+      "side": 1,
+      "message": "Nit: you could avoid constructing a python list by removing the outer set of square brackets.  You could also avoid more list construction by changing the inner [] to ().",
+      "revId": "3778d715d2a38bf1697676f80e82b74a74bae68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215b80f5_5c1f1ee2",
+        "filename": "appengine/monorail/framework/table_view_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-15T18:19:50Z",
+      "side": 1,
+      "message": "Calling set.union() constructs a new Set() object on every iteration of this loop, and then it needs to be garbage collected.  It would be more efficient to keep the existing \"not in ... and not in ...\" condition.  Or, you could make a combined set outside the loop and then also add to the combined set whenever an item is added to unshown_set.",
+      "revId": "3778d715d2a38bf1697676f80e82b74a74bae68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "205f958d_0adcc32f",
+        "filename": "appengine/monorail/framework/test/table_view_helpers_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-15T18:19:50Z",
+      "side": 1,
+      "message": "Nit: extra blank line.",
+      "revId": "3778d715d2a38bf1697676f80e82b74a74bae68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad7c295e_4266a598",
+        "filename": "appengine/monorail/framework/test/table_view_helpers_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-15T18:19:50Z",
+      "side": 1,
+      "message": "Still needed?",
+      "revId": "3778d715d2a38bf1697676f80e82b74a74bae68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d6d65e_0bf203ab",
+        "filename": "appengine/monorail/framework/test/table_view_helpers_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-15T18:19:50Z",
+      "side": 1,
+      "message": "The unshown column names are sorted, so you should be able to test that they are in the correct order.  if you want to organize your expect results logically instead of alphabetically, you could call sorted() on the expected result right here.",
+      "revId": "3778d715d2a38bf1697676f80e82b74a74bae68c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
