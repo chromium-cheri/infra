@@ -17,7 +17,9 @@ package fakes
 import (
 	"context"
 	"fmt"
+	"infra/libs/skylab/inventory"
 
+	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes/empty"
 	"go.chromium.org/luci/common/proto/gerrit"
 	"google.golang.org/grpc"
@@ -132,4 +134,24 @@ func (gc *GerritClient) AbandonChange(ctx context.Context, in *gerrit.AbandonCha
 		}
 	}
 	return nil, fmt.Errorf("No change for %+v", in)
+}
+
+// assertLabInventoryChange verifies that the CL uploaded to gerrit contains the
+// inventory of duts provided.
+func (gc *Gerrit.Client) GetFinalSubmittedInventory() (*InventoryData, error) {
+	p := "data/skylab/lab.textpb"
+	changes := fg.Changes
+	So(changes, ShouldHaveLength, 1)
+	change := changes[0]
+	So(change.Files, ShouldContainKey, p)
+	var actualLab inventory.Lab
+	err := inventory.LoadLabFromString(change.Files[p], &actualLab)
+	So(err, ShouldBeNil)
+	var expectedLab inventory.Lab
+	err = inventory.LoadLabFromString(string(inventoryBytesFromDUTs(duts)), &expectedLab)
+	So(err, ShouldBeNil)
+	if !proto.Equal(&actualLab, &expectedLab) {
+		prettyPrintLabDiff(c, &expectedLab, &actualLab)
+		So(proto.Equal(&actualLab, &expectedLab), ShouldBeTrue)
+	}
 }
