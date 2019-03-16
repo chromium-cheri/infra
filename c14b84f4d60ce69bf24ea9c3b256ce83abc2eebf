@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "cc30de60_6ca7b080",
+        "filename": "go/src/infra/cmd/skylab/internal/worker/worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-16T00:48:34Z",
+      "side": 1,
+      "message": "Sure, but this still isn\u0027t idempotent by that definition, unless o are.\n\nAnd if you have\n\nc :\u003d Command{}\n\nc.Finalize(env)\nc.Finalize(env)\n\nThe second call will change the values within c.",
+      "parentUuid": "252d9933_0564d9cc",
+      "revId": "c14b84f4d60ce69bf24ea9c3b256ce83abc2eebf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "96e73b05_dfc721c9",
         "filename": "go/src/infra/cmd/skylab/internal/worker/worker.go",
         "patchSetId": 1
