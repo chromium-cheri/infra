@@ -18,6 +18,7 @@ import (
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/fakes"
+	"infra/libs/skylab/inventory"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -76,5 +77,22 @@ func TestDeleteDuts(t *testing.T) {
 			So(resp, ShouldNotBeNil)
 			So(stringset.NewFromSlice(resp.GetIds()...), ShouldResemble, stringset.NewFromSlice("dut_id_1", "dut_id_2"))
 		})
+	})
+}
+
+func TestDeployDut(t *testing.T) {
+	Convey("With no DUTs and one drone in the inventory", t, func() {
+		tf, validate := newTestFixture(t)
+		defer validate()
+
+		err := tf.FakeGitiles.SetInventory(config.Get(tf.C).Inventory, fakes.InventoryData{
+			Infrastructure: inventoryBytesFromServers([]testInventoryServer{
+				{
+					hostname:    "fake-drone.google.com",
+					environment: inventory.Environment_ENVIRONMENT_STAGING,
+				},
+			}),
+		})
+		So(err, ShouldBeNil)
 	})
 }
