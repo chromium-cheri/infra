@@ -116,6 +116,7 @@ export class MrDropdown extends PolymerElement {
             </a>
           </template>
         </template>
+        <slot></slot>
       </div>
     `;
   }

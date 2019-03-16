@@ -5,6 +5,10 @@
 import {fieldTypes} from '../shared/field-types.js';
 import {createSelector} from 'reselect';
 
+const RESTRICT_VIEW_PREFIX = 'restrict-view-';
+const RESTRICT_EDIT_PREFIX = 'restrict-editissue-';
+const RESTRICT_COMMENT_PREFIX = 'restrict-addissuecomment-';
+
 // TODO(zhangtiff): Eventually Monorail's Redux state will store
 // multiple issues, and this selector will have to find the viewed
 // issue based on a viewed issue ref.
@@ -29,6 +33,48 @@ const issueType = createSelector(
       return typeFieldValue.value;
     }
     return;
+  }
+);
+const issueRestrictions = createSelector(
+  viewedIssue,
+  (issue) => {
+    if (!issue || !issue.labelRefs) return;
+
+    const restrictionSets = {
+      'view': {},
+      'edit': {},
+      'comment': {},
+    };
+
+    issue.labelRefs.forEach((labelRef) => {
+      const label = labelRef.label;
+      const lowerCaseLabel = label.toLowerCase();
+
+      if (lowerCaseLabel.startsWith(RESTRICT_VIEW_PREFIX)) {
+        restrictionSets['view'][
+          label.substr(RESTRICT_VIEW_PREFIX.length)] = true;
+      } else if (lowerCaseLabel.startsWith(RESTRICT_EDIT_PREFIX)) {
+        restrictionSets['edit'][
+          label.substr(RESTRICT_EDIT_PREFIX.length)] = true;
+      } else if (lowerCaseLabel.startsWith(RESTRICT_COMMENT_PREFIX)) {
+        restrictionSets['comment'][
+          label.substr(RESTRICT_COMMENT_PREFIX.length)] = true;
+      }
+    });
+
+    return {
+      'view': Object.keys(restrictionSets['view']),
+      'edit': Object.keys(restrictionSets['edit']),
+      'comment': Object.keys(restrictionSets['comment']),
+    };
+  }
+);
+const issueIsRestricted = createSelector(
+  issueRestrictions,
+  (restrictions) => {
+    if (!restrictions) return;
+    return restrictions['view'].length && restrictions['edit'].length &&
+      restrictions['comment'].length;
   }
 );
 const issueIsOpen = createSelector(
@@ -136,6 +182,8 @@ export const selectors = Object.freeze({
   fieldDefs,
   issueFieldValues,
   issueType,
+  issueRestrictions,
+  issueIsRestricted,
   issueIsOpen,
   issueFieldValueMap,
   componentsMap,

@@ -33,3 +33,10 @@ function _loadLocalFile(f) {
     r.readAsBinaryString(f);
   });
 }
+
+// TODO(zhangtiff): Make this more grammatically correct for
+// more than two items.
+export function arrayToEnglish(arr) {
+  if (!arr) return '';
+  return arr.join(' and ');
+}
