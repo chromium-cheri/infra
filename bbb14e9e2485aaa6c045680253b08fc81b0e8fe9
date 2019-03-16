@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5a00438_86a21f2e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-16T00:41:33Z",
+      "side": 1,
+      "message": "should this be len(removedDUTs) instead? \n\nfor instance if the req specified nonexistant or duplicate entries",
+      "revId": "bbb14e9e2485aaa6c045680253b08fc81b0e8fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e131d37_5d8bc952",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-16T00:41:33Z",
+      "side": 1,
+      "message": "you\u0027re modifying removedIDs (declared outside this scope) within retryable function f. If f gets retried, that will lead to duplicate entries in removedIDs.",
+      "revId": "bbb14e9e2485aaa6c045680253b08fc81b0e8fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
