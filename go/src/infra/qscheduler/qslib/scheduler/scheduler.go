@@ -212,6 +212,8 @@ func (s *Scheduler) UpdateTime(ctx context.Context, t time.Time) {
 	}
 
 	state.lastUpdateTime = t
+
+	s.expireWorkers()
 }
 
 // MarkIdle marks the given worker as idle, and with the given provisionable,
@@ -270,4 +272,21 @@ func (s *Scheduler) GetBalances() map[AccountID]Balance {
 func (s *Scheduler) DeleteAccount(aid AccountID) {
 	delete(s.config.AccountConfigs, string(aid))
 	delete(s.state.balances, aid)
+}
+
+// expireWorkers deletes idle workers that haven't been heard from recently.
+func (s *Scheduler) expireWorkers() {
+	expirySeconds := float64(s.config.BotExpirySecs)
+	if expirySeconds == 0 {
+		expirySeconds = 300
+	}
+	for wid, w := range s.state.workers {
+		if !w.IsIdle() {
+			continue
+		}
+		elapsed := s.state.lastUpdateTime.Sub(w.ConfirmedTime()).Seconds()
+		if elapsed > expirySeconds {
+			delete(s.state.workers, wid)
+		}
+	}
 }
