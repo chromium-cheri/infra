@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b165434f_3aecaf87",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-17T17:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a00438_86a21f2e",
+      "revId": "bbb14e9e2485aaa6c045680253b08fc81b0e8fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e131d37_5d8bc952",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
         "patchSetId": 1
@@ -30,6 +48,24 @@
       "writtenOn": "2019-03-16T00:41:33Z",
       "side": 1,
       "message": "you\u0027re modifying removedIDs (declared outside this scope) within retryable function f. If f gets retried, that will lead to duplicate entries in removedIDs.",
+      "revId": "bbb14e9e2485aaa6c045680253b08fc81b0e8fe9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac5aa3ae_652a1cc2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-17T17:32:58Z",
+      "side": 1,
+      "message": "This is a common pattern across the RPC implementations here.\n\nAll real work is done before updating captured variables. There can be no error (hence no retry) beyond this point.",
+      "parentUuid": "1e131d37_5d8bc952",
       "revId": "bbb14e9e2485aaa6c045680253b08fc81b0e8fe9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
