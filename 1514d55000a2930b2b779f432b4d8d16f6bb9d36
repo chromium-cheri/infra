@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b80bc216_958aab83",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-17T18:16:15Z",
+      "side": 1,
+      "message": "Ack, but not added in this CL, so not being fixed in this CL either.",
+      "parentUuid": "c5f52379_f384949b",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 25
+      },
+      "revId": "1514d55000a2930b2b779f432b4d8d16f6bb9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cd35dd4_12c49316",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-14T00:33:02Z",
       "side": 1,
       "message": "This doesn\u0027t work for dev...",
+      "range": {
+        "startLine": 88,
+        "startChar": 29,
+        "endLine": 88,
+        "endChar": 46
+      },
+      "revId": "1514d55000a2930b2b779f432b4d8d16f6bb9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866dfc6e_6e58430b",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-17T18:16:15Z",
+      "side": 1,
+      "message": "Hmm...\nActually there\u0027s some non-zero work needed here to properly support prod and dev.\nOur -dev environment overwrites GS logs on top of prod (both Autotest and Skylab).\n\nNot fixing here.",
+      "parentUuid": "1cd35dd4_12c49316",
       "range": {
         "startLine": 88,
         "startChar": 29,
@@ -62,6 +110,24 @@
       "revId": "1514d55000a2930b2b779f432b4d8d16f6bb9d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f90bba_ae7f86a1",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-17T18:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c7a290_54fb11cb",
+      "revId": "1514d55000a2930b2b779f432b4d8d16f6bb9d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
