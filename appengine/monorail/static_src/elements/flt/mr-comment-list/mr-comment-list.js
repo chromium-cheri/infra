@@ -10,7 +10,7 @@ import './mr-comment.js';
 import {ReduxMixin} from '../../redux/redux-mixin.js';
 import '../shared/mr-flt-styles.js';
 
-const ISSUE_EDIT_PERMISSION = 'editissue';
+const ADD_ISSUE_COMMENT_PERMISSION = 'addissuecomment';
 
 /**
  * `<mr-comment-list>`
@@ -128,7 +128,7 @@ export class MrCommentList extends ReduxMixin(PolymerElement) {
   }
 
   _shouldOfferEdit(issuePermissions) {
-    return (issuePermissions || []).includes(ISSUE_EDIT_PERMISSION);
+    return (issuePermissions || []).includes(ADD_ISSUE_COMMENT_PERMISSION);
   }
 
   _computeCommentHidden(commentsHidden, commentsHiddenCount, index) {
