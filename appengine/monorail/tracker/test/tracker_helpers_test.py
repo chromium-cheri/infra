@@ -614,6 +614,22 @@ class HelpersTest(unittest.TestCase):
 
   # MakeViewsForUsersInIssuesTest is tested in MakeViewsForUsersInIssuesTest.
 
+  def testFormatIssueListURL_JumpedToIssue(self):
+    """If we jumped to issue 123, the list is can=1&q=id-123."""
+    config = tracker_pb2.ProjectIssueConfig()
+    path = '/p/proj/issues/detail?id=123&q=123'
+    mr = testing_helpers.MakeMonorailRequest(
+        path=path, headers={'Host': 'code.google.com'})
+    mr.ComputeColSpec(config)
+
+    absolute_base_url = 'http://code.google.com'
+
+    url_1 = tracker_helpers.FormatIssueListURL(mr, config)
+    self.assertEquals(
+        '%s/p/proj/issues/list?can=1&%s&q=id%%3D123' % (
+            absolute_base_url, self.default_colspec_param),
+        url_1)
+
   def testFormatIssueListURL_NoCurrentState(self):
     config = tracker_pb2.ProjectIssueConfig()
     path = '/p/proj/issues/detail?id=123'
