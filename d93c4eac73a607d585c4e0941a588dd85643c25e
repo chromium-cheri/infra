@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9234d30d_0198e812",
+        "filename": "appengine/monorail/tracker/issuebulkedit.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-18T19:17:38Z",
+      "side": 1,
+      "message": "Why a set rather than just a single int?  Can one issue have multiple distinct phases with the same name?",
+      "revId": "d93c4eac73a607d585c4e0941a588dd85643c25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
