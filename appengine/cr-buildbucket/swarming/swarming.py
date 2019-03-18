@@ -342,13 +342,14 @@ def _buildbucket_property_legacy(build):
   https://chromium.googlesource.com/chromium/tools/build/+/82373bb503dca5f91cd0988d49df38394fdf8b0b/scripts/master/buildbucket/integration.py#329
   """
   # TODO(crbug.com/859231): remove this function.
+  created_ts = api_common.proto_to_timestamp(build.proto.create_time)
   return {
       'hostname': app_identity.get_default_version_hostname(),
       'build': {
           'project': build.project,
           'bucket': api_common.format_luci_bucket(build.bucket_id),
           'created_by': build.created_by.to_bytes(),
-          'created_ts': utils.datetime_to_timestamp(build.create_time),
+          'created_ts': created_ts,
           'id': str(build.key.id()),
           'tags': build.tags,
       },
@@ -447,7 +448,7 @@ def _create_task_def_async(builder_cfg, build, fake_build):
   integration. See
   https://chromium.googlesource.com/chromium/tools/build/+/eff4ceb/scripts/master/buildbucket/README.md#Build-parameters
 
-  Sets build.swarming_hostname and build.canary attributes.
+  Mutates build.proto.infra.swarming and build.canary.
 
   Raises:
     errors.InvalidInputError if build.parameters are invalid.
@@ -491,10 +492,8 @@ def _create_task_def_async(builder_cfg, build, fake_build):
   build.proto.infra.buildbucket.service_config_revision = task_template_rev
   build.proto.infra.buildbucket.canary = build.canary
 
-  build.swarming_hostname = builder_cfg.swarming_host
+  assert builder_cfg.swarming_host
   build.proto.infra.swarming.hostname = builder_cfg.swarming_host
-  if not build.swarming_hostname:  # pragma: no cover
-    raise Error('swarming hostname is not configured')
   h = hashlib.sha256('%s/%s' % (build.bucket_id, builder_cfg.name)).hexdigest()
   task_template_params = {
       'builder_hash': h,
@@ -505,7 +504,7 @@ def _create_task_def_async(builder_cfg, build, fake_build):
       'cache_dir': _CACHE_DIR,
       'hostname': app_identity.get_default_version_hostname(),
       'project': build.project,
-      'swarming_hostname': build.swarming_hostname,
+      'swarming_hostname': build.proto.infra.swarming.hostname,
   }
   extra_swarming_tags = []
   extra_cipd_packages = []
@@ -853,7 +852,7 @@ def _setup_swarming_request_pubsub(task, build):
       {
           'build_id': build.key.id(),
           'created_ts': utils.datetime_to_timestamp(utils.utcnow()),
-          'swarming_hostname': build.swarming_hostname,
+          'swarming_hostname': build.proto.infra.swarming.hostname,
       },
       sort_keys=True,
   )
@@ -910,7 +909,7 @@ def _prepare_task_def_async(build, builder_cfg, settings, fake_build):
   If configured, generates a build number and updates the build.
   Creates a swarming task definition.
 
-  Sets build attributes: swarming_hostname, canary and url.
+  Sets build.proto.infra.swarming.hostname, canary and url.
   May add "build_address" tag.
 
   Returns a task_def dict.
@@ -957,10 +956,10 @@ def create_task_async(build):
 
   task_def = yield _prepare_task_def_async(build, builder_cfg, settings, False)
 
-  assert build.swarming_hostname
+  sw = build.proto.infra.swarming
   res = yield _call_api_async(
       impersonate=True,
-      hostname=build.swarming_hostname,
+      hostname=sw.hostname,
       path='tasks/new',
       method='POST',
       payload=task_def,
@@ -981,13 +980,8 @@ def create_task_async(build):
   task_id = res['task_id']
   logging.info('Created a swarming task %s', task_id)
 
-  build.swarming_task_id = task_id
-  build.proto.infra.swarming.task_id = task_id
+  sw.task_id = task_id
 
-  build.tags.extend([
-      'swarming_hostname:%s' % build.swarming_hostname,
-      'swarming_task_id:%s' % task_id,
-  ])
   task_req = res.get('request', {})
   for t in task_req.get('tags', []):
     key, value = buildtags.parse(t)
@@ -996,15 +990,8 @@ def create_task_async(build):
       build.proto.infra.logdog.hostname = host
       build.proto.infra.logdog.project = project
       build.proto.infra.logdog.prefix = prefix
-    build.tags.append(buildtags.unparse(buildtags.SWARMING_TAG_KEY, t))
-  task_slices = task_req.get('task_slices') or [{}]
-  for d in task_slices[0].get('properties', {}).get('dimensions', []):
-    dt = buildtags.unparse(d['key'], d['value'])
-    build.tags.append(buildtags.unparse(buildtags.SWARMING_DIMENSION_KEY, dt))
 
-  build.proto.infra.swarming.task_service_account = task_req.get(
-      'service_account', ''
-  )
+  sw.task_service_account = task_req.get('service_account', '')
 
   # Mark the build as leased.
   exp = sum(int(t['expiration_secs']) for t in task_def['task_slices'])
@@ -1022,10 +1009,8 @@ def create_task_async(build):
 
 def _generate_build_url(milo_hostname, build):
   if not milo_hostname:
-    return (
-        'https://%s/task?id=%s' %
-        (build.swarming_hostname, build.swarming_task_id)
-    )
+    sw = build.proto.infra.swarming
+    return 'https://%s/task?id=%s' % (sw.hostname, sw.task_id)
 
   return 'https://%s/b/%d' % (milo_hostname, build.key.id())
 
@@ -1165,19 +1150,16 @@ def _sync_build_in_memory(
     return False
 
   now = utils.utcnow()
-
   old_status = build.proto.status
-  build.result_details = {}
+  bp = build.proto
+  sw = bp.infra.swarming
 
-  build.proto.infra.swarming.ClearField('bot_dimensions')
+  sw.ClearField('bot_dimensions')
   for d in (task_result or {}).get('bot_dimensions', []):
     assert isinstance(d['value'], list)
     for v in d['value']:
-      build.proto.infra.swarming.bot_dimensions.add(key=d['key'], value=v)
-  build.proto.infra.swarming.bot_dimensions.sort(key=lambda d: (d.key, d.value))
-
-  # error message to include in result_details. Used only if build is complete.
-  errmsg = ''
+      sw.bot_dimensions.add(key=d['key'], value=v)
+  sw.bot_dimensions.sort(key=lambda d: (d.key, d.value))
 
   terminal_states = {
       'EXPIRED',
@@ -1190,77 +1172,79 @@ def _sync_build_in_memory(
   }
   state = (task_result or {}).get('state')
   if build_run_result_error:
-    build.proto.status = common_pb2.INFRA_FAILURE
-    errmsg = '%s returned by the swarming task is bad: %s.' % (
-        _BUILD_RUN_RESULT_FILENAME, build_run_result_error
+    bp.status = common_pb2.INFRA_FAILURE
+    bp.output.summary_markdown = (
+        '%s returned by the swarming task is bad: %s.' %
+        (_BUILD_RUN_RESULT_FILENAME, build_run_result_error)
     )
   elif state is None:
-    build.proto.status = common_pb2.INFRA_FAILURE
-    errmsg = (
+    bp.status = common_pb2.INFRA_FAILURE
+    bp.output.summary_markdown = (
         'Swarming task %s on %s unexpectedly disappeared' %
-        (build.swarming_task_id, build.swarming_hostname)
+        (sw.task_id, sw.hostname)
     )
   elif state == 'PENDING':
-    if build.proto.status == common_pb2.STARTED:  # pragma: no cover
+    if bp.status == common_pb2.STARTED:  # pragma: no cover
       # Most probably, race between PubSub push handler and Cron job.
       # With swarming, a build cannot go from STARTED back to PENDING,
       # so ignore this.
       return False
-    build.proto.status = common_pb2.SCHEDULED
+    bp.status = common_pb2.SCHEDULED
   elif state == 'RUNNING':
-    build.proto.status = common_pb2.STARTED
+    bp.status = common_pb2.STARTED
   elif state in terminal_states:
     if state in ('CANCELED', 'KILLED'):
-      build.proto.status = common_pb2.CANCELED
+      bp.status = common_pb2.CANCELED
     elif state in ('EXPIRED', 'NO_RESOURCE'):
       # Task did not start.
-      build.proto.status = common_pb2.INFRA_FAILURE
-      build.proto.infra_failure_reason.resource_exhaustion = True
+      bp.status = common_pb2.INFRA_FAILURE
+      bp.infra_failure_reason.resource_exhaustion = True
     elif state == 'TIMED_OUT':
       # Task started, but timed out.
-      build.proto.status = common_pb2.INFRA_FAILURE
+      bp.status = common_pb2.INFRA_FAILURE
     elif state == 'BOT_DIED' or task_result.get('internal_failure'):
-      build.proto.status = common_pb2.INFRA_FAILURE
+      bp.status = common_pb2.INFRA_FAILURE
     elif build_run_result is None:
       # There must be a build_run_result, otherwise it is an infra failure.
-      build.proto.status = common_pb2.INFRA_FAILURE
+      bp.status = common_pb2.INFRA_FAILURE
     elif task_result.get('failure'):
       if build_run_result.get('infraFailure'):
-        build.proto.status = common_pb2.INFRA_FAILURE
+        bp.status = common_pb2.INFRA_FAILURE
       else:
-        build.proto.status = common_pb2.FAILURE
+        bp.status = common_pb2.FAILURE
     else:
       assert state == 'COMPLETED'
-      build.proto.status = common_pb2.SUCCESS
+      bp.status = common_pb2.SUCCESS
   else:  # pragma: no cover
     assert False, 'Unexpected task state: %s' % state
 
-  if build.proto.status == old_status:  # pragma: no cover
+  if bp.status == old_status:  # pragma: no cover
     return False
   build.status_changed_time = now
   logging.info(
-      'Build %s status: %s -> %s', build.key.id(), old_status,
-      build.proto.status
+      'Build %s status: %s -> %s', build.key.id(), old_status, bp.status
   )
 
   def ts(key):
     v = (task_result or {}).get(key)
     return _parse_ts(v) if v else None
 
-  if build.proto.status == common_pb2.STARTED:
-    build.start_time = ts('started_ts') or now
+  if bp.status == common_pb2.STARTED:
+    bp.start_time.FromDatetime(ts('started_ts') or now)
   elif build.is_ended:  # pragma: no branch
     logging.info('Build %s result: %s', build.key.id(), build.result)
     build.clear_lease()
-    build.start_time = ts('started_ts') or build.start_time
-    build.complete_time = ts('completed_ts') or ts('abandoned_ts') or now
+
+    started_ts = ts('started_ts')
+    if started_ts:
+      bp.start_time.FromDatetime(started_ts)
+    bp.end_time.FromDatetime(ts('completed_ts') or ts('abandoned_ts') or now)
     if build_run_result:
       ann = build_run_result.get('annotations') or {}
-      build.result_details['ui'] = {
-          'info': '\n'.join(ann.get('text', [])),
+      # TODO(nodir): remove this as soon as Milo switches to buildbucket v2 API.
+      build.result_details = {
+          'ui': {'info': '\n'.join(ann.get('text', []))},
       }
-    if errmsg:
-      build.result_details['error'] = {'message': errmsg}
   return True
 
 
@@ -1436,15 +1420,16 @@ class SubNotify(webapp2.RequestHandler):
       )
 
     # Ensure the loaded build is associated with the task.
-    if build.swarming_hostname != hostname:
+    sw = build.proto.infra.swarming
+    if hostname != sw.hostname:
       self.stop(
-          'swarming_hostname %s of build %s does not match %s',
-          build.swarming_hostname, build_id, hostname
+          'swarming_hostname %s of build %s does not match %s', sw.hostname,
+          build_id, hostname
       )
-    if build.swarming_task_id != task_id:
+    if task_id != sw.task_id:
       self.stop(
-          'swarming_task_id %s of build %s does not match %s',
-          build.swarming_task_id, build_id, task_id
+          'swarming_task_id %s of build %s does not match %s', sw.task_id,
+          build_id, task_id
       )
     assert build.parameters
 
@@ -1490,13 +1475,16 @@ class CronUpdateBuilds(webapp2.RequestHandler):
 
   @ndb.tasklet
   def update_build_async(self, build):
-    result = yield _load_task_result_async(
-        build.swarming_hostname, build.swarming_task_id
-    )
+    sw = build.proto.infra.swarming
+    if not sw.hostname:
+      return
+    assert sw.task_id
+
+    result = yield _load_task_result_async(sw.hostname, sw.task_id)
     if not result:
       logging.error(
-          'Task %s/%s referenced by build %s is not found',
-          build.swarming_hostname, build.swarming_task_id, build.key.id()
+          'Task %s/%s referenced by build %s is not found', sw.hostname,
+          sw.task_id, build.key.id()
       )
     yield _sync_build_async(
         build.key.id(), result, build.bucket_id,
@@ -1505,14 +1493,7 @@ class CronUpdateBuilds(webapp2.RequestHandler):
 
   @decorators.require_cronjob
   def get(self):  # pragma: no cover
-    q = model.Build.query(
-        model.Build.swarming_task_id != None,
-        # We cannot have a second negation filter, so use IN.
-        # This will result in two datastore queries, which is fine.
-        model.Build.status_legacy.IN([
-            model.BuildStatus.SCHEDULED, model.BuildStatus.STARTED
-        ])
-    )
+    q = model.Build.query(model.Build.incomplete == True)
     q.map_async(self.update_build_async).get_result()
 
 

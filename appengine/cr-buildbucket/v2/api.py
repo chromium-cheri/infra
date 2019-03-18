@@ -144,6 +144,16 @@ def builds_to_protos_async(builds, build_mask=None):
   )
 
 
+@ndb.tasklet
+def build_to_proto_async(build, build_mask=None):
+  """Converts a model.Build instance to a build_pb2.Build message.
+
+  A singular shortcut for builds_to_protos_async.
+  """
+  protos = yield builds_to_protos_async([build_v1], mask)
+  raise ndb.Return(protos[0])
+
+
 def build_predicate_to_search_query(predicate):
   """Converts a rpc_pb2.BuildPredicate to search.Query.
 
@@ -199,7 +209,7 @@ def get_build_async(req, _ctx, mask):
   logging.info('Build id: %s', req.id)
 
   if req.id:
-    build_v1 = yield service.get_async(req.id)
+    build = yield service.get_async(req.id)
   else:
     tag = buildtags.build_address_tag(
         # TODO(crbug.com/851036): migrate build_address to use short buckets.
@@ -210,11 +220,11 @@ def get_build_async(req, _ctx, mask):
     found, _ = yield search.search_async(
         search.Query(bucket_ids=[bucket_id_string(req.builder)], tags=[tag])
     )
-    build_v1 = found[0] if found else None
+    build = found[0] if found else None
 
-  if not build_v1:
+  if not build:
     raise not_found()
-  raise ndb.Return((yield builds_to_protos_async([build_v1], mask))[0])
+  raise ndb.Return((yield build_to_proto_async(build, mask)))
 
 
 @rpc_impl_async('SearchBuilds')
@@ -320,8 +330,8 @@ def schedule_build_async(req, _ctx, mask):
     raise current_identity_cannot('schedule builds to bucket %s', bucket_id)
 
   build_req = creation.BuildRequest(schedule_build_request=req)
-  build_v1 = yield creation.add_async(build_req)
-  raise ndb.Return((yield builds_to_protos_async([build_v1], mask))[0])
+  build = yield creation.add_async(build_req)
+  raise ndb.Return((yield build_to_proto_async(build, mask)))
 
 
 # A pair of request and response.
@@ -382,6 +392,23 @@ def schedule_build_multi(batch):
       # Since this is a new build, no other entities need to be loaded
       # and we use model.Build.proto directly.
       rr.response.schedule_build.MergeFrom(build.proto)
+
+
+@rpc_impl_async('CancelBuild')
+@ndb.tasklet
+def cancel_build_async(req, _ctx, mask):
+  """Schedules one build."""
+
+  try:
+    build = yield service.cancel_async(req.id)
+  except errors.BuildNotFoundError:
+    raise not_found('build %d not found', req.id)
+  except errors.BuildIsCompletedError:
+    raise StatusError(
+        prpc.StatusCode.FailedPrecondition, 'build %d ended', req.id
+    )
+
+  raise ndb.Return((yield build_to_proto_async(build, mask)))
 
 
 # Maps an rpc_pb2.BatchRequest.Request field name to an async function

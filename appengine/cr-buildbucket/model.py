@@ -8,6 +8,7 @@ import random
 
 from components import auth
 from components import datastore_utils
+from components import utils
 from google.appengine.ext import ndb
 from google.appengine.ext.ndb import msgprop
 from google.protobuf import struct_pb2
@@ -163,7 +164,6 @@ class Build(ndb.Model):
   #
   # These properties are derived from "proto" properties.
   # They are used to index builds.
-  # TODO(crbug.com/917851): make them computed.
 
   status_v2 = ndb.ComputedProperty(lambda self: self.proto.status)
 
@@ -173,6 +173,9 @@ class Build(ndb.Model):
 
   incomplete = ndb.ComputedProperty(lambda self: not self.is_ended)
 
+  # ID of the LUCI project to which this build belongs.
+  project = ndb.ComputedProperty(lambda self: self.proto.builder.project)
+
   # A container of builds, defines a security domain.
   # Format: "<project_id>/<bucket_name>".
   # "luci.<project_id>." prefix is stripped from bucket name,
@@ -181,8 +184,14 @@ class Build(ndb.Model):
       lambda self: config.format_bucket_id(
           self.proto.builder.project, self.proto.builder.bucket))
 
-  # ID of the LUCI project to which this build belongs.
-  project = ndb.ComputedProperty(lambda self: self.proto.builder.project)
+  # TODO(nodir): add builder_id property for fast search by builder.
+
+  # Value of proto.create_time.
+  # Making this property computed is not-entirely trivial because
+  # ComputedProperty saves it as int, as opposed to datetime.datetime.
+  # TODO(nodir): remove usages of create_time indices, rely on build id ordering
+  # instead.
+  create_time = ndb.DateTimeProperty()
 
   # Superset of proto.tags. May contain auto-added tags.
   # A list of colon-separated key-value pairs.
@@ -190,13 +199,18 @@ class Build(ndb.Model):
 
   # If True, the build won't affect monitoring and won't be surfaced in
   # search results unless explicitly requested.
+  # TODO(nodir): make it computed from proto.
   experimental = ndb.BooleanProperty()
 
-  swarming_task_id = ndb.StringProperty()
+  # Value of proto.created_by.
+  # Making this property computed is not-entirely trivial because
+  # ComputedProperty saves it as string, but IdentityProperty stores it
+  # as a blob property.
+  created_by = auth.IdentityProperty()
 
   @property
   def is_luci(self):  # pragma: no cover
-    return bool(self.swarming_hostname)
+    return self.proto.infra.HasField('swarming')
 
   @property
   def is_ended(self):  # pragma: no cover
@@ -249,66 +263,47 @@ class Build(ndb.Model):
   never_leased = ndb.BooleanProperty()
 
   # == Properties redundant with "proto" =======================================
-  #
-  # TODO(crbug.com/917851): delete these properties or move to "derived".
-
-  update_time = ndb.DateTimeProperty(auto_now=True)
-  create_time = ndb.DateTimeProperty(auto_now_add=True)
-  created_by = auth.IdentityProperty()
-
-  # when the build started. Unknown for old builds.
-  start_time = ndb.DateTimeProperty()
 
   # True if canary build infrastructure is used to run this build.
   # It may be None only in SCHEDULED state. Otherwise it must be True or False.
   # If canary_preference is CANARY, this field value does not have to be True,
   # e.g. if the build infrastructure does not have a canary.
+  # TODO(nodir): make it computed from proto.infra.buildbucket.canary.
   canary = ndb.BooleanProperty()
 
-  complete_time = ndb.DateTimeProperty()
-
-  swarming_hostname = ndb.StringProperty()
+  # ============================================================================
 
   def _pre_put_hook(self):
     """Checks Build invariants before putting."""
     super(Build, self)._pre_put_hook()
     config.validate_project_id(self.proto.builder.project)
     config.validate_bucket_name(self.proto.builder.bucket)
+
+    self.update_v1_status_fields()
+    self.proto.update_time.FromDatetime(utils.utcnow())
+
     is_started = self.proto.status == common_pb2.STARTED
     is_ended = self.is_ended
     is_leased = self.lease_key is not None
     assert not (is_ended and is_leased)
     assert (self.lease_expiration_date is not None) == is_leased
     assert (self.leasee is not None) == is_leased
-    # no cover due to a bug in coverage (https://stackoverflow.com/a/35325514)
 
     tag_delm = buildtags.DELIMITER
-    assert (not self.tags or
-            all(tag_delm in t for t in self.tags))  # pragma: no cover
-    assert self.create_time
-    assert (self.complete_time is not None) == is_ended
-    assert not is_started or self.start_time
-    assert not self.start_time or self.start_time >= self.create_time
-    assert not self.complete_time or self.complete_time >= self.create_time
-    assert (
-        not self.complete_time or not self.start_time or
-        self.complete_time >= self.start_time
-    )
+    assert not self.tags or all(tag_delm in t for t in self.tags)
 
+    assert self.proto.HasField('create_time')
+    assert self.proto.HasField('end_time') == is_ended
+    assert not is_started or self.proto.HasField('start_time')
+
+    def _ts_less(ts1, ts2):
+      return ts1.seconds and ts2.seconds and ts1.ToDatetime() < ts2.ToDatetime()
+
+    assert not _ts_less(self.proto.start_time, self.proto.create_time)
+    assert not _ts_less(self.proto.end_time, self.proto.create_time)
+    assert not _ts_less(self.proto.end_time, self.proto.start_time)
     self.experimental = bool(self.experimental)
     self.tags = sorted(set(self.tags))
-
-    self.update_v1_status_fields()
-    if self.proto:  # pragma: no branch
-      # TODO(crbug.com/917851): once all entities have proto property,
-      # update proto fields directly and remove this code.
-      # This code updates only fields that are changed after creation.
-      # Fields immutable after creation must be set already.
-      self.proto.update_time.FromDatetime(self.update_time)
-      if self.start_time:  # pragma: no branch
-        self.proto.start_time.FromDatetime(self.start_time)
-      if self.complete_time:  # pragma: no branch
-        self.proto.end_time.FromDatetime(self.complete_time)
 
   def update_v1_status_fields(self):
     """Updates V1 status fields."""

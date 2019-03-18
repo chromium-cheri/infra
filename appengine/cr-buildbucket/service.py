@@ -261,9 +261,10 @@ def start(build_id, lease_key, url, canary):
 
     _check_lease(build, lease_key)
 
-    build.start_time = utils.utcnow()
+    now = utils.utcnow()
+    build.proto.start_time.FromDatetime(now)
     build.proto.status = common_pb2.STARTED
-    build.status_changed_time = build.start_time
+    build.status_changed_time = now
     build.url = url
     build.canary = canary
     _fut_results(build.put_async(), events.on_build_starting_async(build))
@@ -402,9 +403,10 @@ def _complete(
       )
     _check_lease(build, lease_key)
 
+    now = utils.utcnow()
     build.proto.status = status
-    build.status_changed_time = utils.utcnow()
-    build.complete_time = utils.utcnow()
+    build.status_changed_time = now
+    build.proto.end_time.FromDatetime(now)
     if url is not None:  # pragma: no branch
       build.url = url
     build.result_details = result_details
@@ -483,60 +485,65 @@ def fail(
   )
 
 
-def cancel(build_id, human_reason=None, result_details=None):
+@ndb.tasklet
+def cancel_async(build_id, summary_markdown='', result_details=None):
   """Cancels build. Does not require a lease key.
-
-  The current user has to have a permission to cancel a build in the
-  bucket.
 
   Args:
     build_id: id of the build to cancel.
-    human_reason (basestring): explanation of cancelation for a human.
+    summary_markdown (basestring): human-readable explanation.
     result_details (dict): build result description.
 
   Returns:
     Canceled Build.
+
+  Raises:
+    errors.BuildNotFoundError if the build does not exist.
+    auth.AuthorizationError if the user may not cancel the build.
+    errors.BuildIsCompletedError if the build ended.
   """
 
-  @ndb.transactional
+  @ndb.transactional_tasklet
   def txn():
     identity_str = auth.get_current_identity().to_bytes()
 
-    build = model.Build.get_by_id(build_id)
+    build = yield model.Build.get_by_id_async(build_id)
     if build is None:
       raise errors.BuildNotFoundError()
-    if not user.can_cancel_build_async(build).get_result():
+    if not (yield user.can_cancel_build_async(build)):
       raise user.current_identity_cannot('cancel build %s', build.key.id())
-    if build.proto.status == common_pb2.CANCELED:
-      return False, build
+
+    bp = build.proto
+    sw = bp.infra.swarming
+    if bp.status == common_pb2.CANCELED:
+      raise ndb.Return(False, build)
     if build.is_ended:
       raise errors.BuildIsCompletedError('Cannot cancel a completed build')
     now = utils.utcnow()
-    build.proto.status = common_pb2.CANCELED
+    bp.status = common_pb2.CANCELED
+    bp.output.summary_markdown = summary_markdown
+    bp.cancel_reason.canceled_by = identity_str
+    bp.end_time.FromDatetime(now)
     build.status_changed_time = now
     build.result_details = result_details
-    build.proto.cancel_reason.message = human_reason or ''
-    build.proto.cancel_reason.canceled_by = identity_str
-    build.complete_time = now
     build.clear_lease()
     futs = [
         build.put_async(),
         events.on_build_completing_async(build),
         _put_output_properties_async(build.key, result_details),
     ]
-    if build.swarming_hostname and build.swarming_task_id:  # pragma: no branch
-      futs.append(
-          swarming.cancel_task_transactionally_async(
-              build.swarming_hostname, build.swarming_task_id
-          )
-      )
-    _fut_results(*futs)
-    return True, build
 
-  updated, build = txn()
+    if sw.hostname and sw.task_id:  # pragma: no branch
+      futs.append(
+          swarming.cancel_task_transactionally_async(sw.hostname, sw.task_id)
+      )
+    yield futs
+    raise ndb.Return(True, build)
+
+  updated, build = yield txn()
   if updated:
     events.on_build_completed(build)
-  return build
+  raise ndb.Return(build)
 
 
 def delete_many_builds(bucket_id, status, tags=None, created_by=None):
@@ -573,11 +580,11 @@ def _task_delete_many_builds(bucket_id, status, tags=None, created_by=None):
     if not build or build.status_legacy != status:  # pragma: no cover
       raise ndb.Return(False)
     futs = [key.delete_async()]
-    if build.swarming_hostname and build.swarming_task_id:  # pragma: no branch
+
+    sw = build.proto.infra.swarming
+    if sw.hostname and sw.task_id:  # pragma: no branch
       futs.append(
-          swarming.cancel_task_transactionally_async(
-              build.swarming_hostname, build.swarming_task_id
-          )
+          swarming.cancel_task_transactionally_async(sw.hostname, sw.task_id)
       )
     yield futs
     raise ndb.Return(True)
