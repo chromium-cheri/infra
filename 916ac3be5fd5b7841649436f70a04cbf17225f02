@@ -25,6 +25,54 @@
     },
     {
       "key": {
+        "uuid": "4e820699_d49da444",
+        "filename": "go/src/infra/tricium/api/bigquery/event.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-18T22:44:51Z",
+      "side": 1,
+      "message": "Feedback might be good -- one reason why I was leaning towards \"Event\" was if I want to include \"post comment\" events, which aren\u0027t really feedback.\n\nWhat do you think might be a good name for the dataset and table? In the initial iteration I used dataset \"events\", table \"feedback\" -- maybe I could keep those names, but just rename the row message to something like \"Feedback\" or \"FeedbackEvent\"?\n\nRetroaction is a nice name and I like the word; it\u0027s not a very familiar word, so I had to look it up when I saw it, but maybe that\u0027s OK?",
+      "parentUuid": "c1fc270d_401257f5",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "916ac3be5fd5b7841649436f70a04cbf17225f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a1f3952_dc76ca66",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-18T22:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29078899_daa6d399",
+      "range": {
+        "startLine": 39,
+        "startChar": 12,
+        "endLine": 39,
+        "endChar": 27
+      },
+      "revId": "916ac3be5fd5b7841649436f70a04cbf17225f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64a4e4a4_de6dfc00",
         "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
         "patchSetId": 5
@@ -37,6 +85,30 @@
       "side": 1,
       "message": "All comments in shellcheck are off-by-one. :(",
       "parentUuid": "f26d1a36_5d57a0e6",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 1
+      },
+      "revId": "916ac3be5fd5b7841649436f70a04cbf17225f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4caed59a_e35aabfb",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-18T22:44:51Z",
+      "side": 1,
+      "message": "Indeed, filed https://crbug.com/943278",
+      "parentUuid": "64a4e4a4_de6dfc00",
       "range": {
         "startLine": 55,
         "startChar": 0,
@@ -73,6 +145,54 @@
     },
     {
       "key": {
+        "uuid": "7c745798_c323a7bf",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-18T22:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d4bef8_a8cc0df8",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 71,
+        "endChar": 3
+      },
+      "revId": "916ac3be5fd5b7841649436f70a04cbf17225f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c96e4a7a_acc37e44",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-18T22:44:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afdb4ac4_85e1ea46",
+      "range": {
+        "startLine": 99,
+        "startChar": 9,
+        "endLine": 100,
+        "endChar": 10
+      },
+      "revId": "916ac3be5fd5b7841649436f70a04cbf17225f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aee99332_a2dcee8d",
         "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
         "patchSetId": 5
@@ -84,6 +204,24 @@
       "writtenOn": "2019-03-18T13:40:36Z",
       "side": 1,
       "message": "Looking at events.proto, it should be when the event was created. So I really think we should read the value back from Gerrit so it matches perfectly.",
+      "revId": "916ac3be5fd5b7841649436f70a04cbf17225f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aaa2ade_e39c9286",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-18T22:44:51Z",
+      "side": 1,
+      "message": "If we fetch the times of the comments from Gerrit, that adds an extra request to Gerrit for each comment post, which I think would add up to a large-ish increase in the number of requests to Gerrit.\n\nMaybe using the time that the Comment was stored in datastore (which we already have) would be better?",
+      "parentUuid": "aee99332_a2dcee8d",
       "revId": "916ac3be5fd5b7841649436f70a04cbf17225f02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

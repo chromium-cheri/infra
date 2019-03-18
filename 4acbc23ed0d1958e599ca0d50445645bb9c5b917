@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "04f08b14_ffcf4928",
+        "filename": "go/src/infra/tricium/api/bigquery/event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-18T22:44:51Z",
+      "side": 1,
+      "message": "When someone replies to a robot comment, no rows would be sent to BigQuery; Tricium doesn\u0027t know about any user comments on Gerrit. \"Comment post\" rows would be sent in the rpc_report_results handler, triggered in rpc_worker_done when a task is done.",
+      "parentUuid": "5edcd7c4_fa414107",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f3ddf50_4272b55c",
         "filename": "go/src/infra/tricium/appengine/common/common.go",
         "patchSetId": 3
@@ -291,6 +315,24 @@
     },
     {
       "key": {
+        "uuid": "d9d5778f_2692ab97",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-18T22:44:51Z",
+      "side": 1,
+      "message": "Is there any other potential issue with sending events on posting of comments in order to get the ratio of not useful reports to posts?",
+      "parentUuid": "79994adb_df8df312",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c2f4ecf_67812077",
         "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
         "patchSetId": 3
@@ -374,6 +416,24 @@
       "side": 1,
       "message": "The goal here is to have a consistent row for partitioning, it doesn\u0027t necessarily need to make sense for analysis.",
       "parentUuid": "890ffd63_c9a589dc",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcb52874_23543a48",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-18T22:44:51Z",
+      "side": 1,
+      "message": "Do you mean that for the sake of partitioning, it would be good to have the \"not useful\" feedback rows in the same partition as the \"post comment\" row for the same comment?",
+      "parentUuid": "8c7eb06a_ac4de862",
       "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
