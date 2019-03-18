@@ -16,6 +16,24 @@
       "revId": "d93c4eac73a607d585c4e0941a588dd85643c25e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a7d666_b9fb3f4f",
+        "filename": "appengine/monorail/tracker/issuebulkedit.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-03-18T19:31:16Z",
+      "side": 1,
+      "message": "No, one issue cannot have two phases with the same name.\n\nHowever, Issue2ApprovalValue and Template2ApprovalValue both references phases in SQL table IssuePhaseDef (name, phase_id, rank).\nwhen a template\u0027s phases get modified, new phase rows are added to IssuePhaseDef and Template2ApprovalValue rows are updated to reference the new IssueDefPhase rows.\n\nIssues created before the template update would have Issue2ApprovalValue referencing the old phase rows. Issues created after the template update would have Issue2ApprovalValue ref-ing the new phase rows. So a bulk update to Stable.M-Target needs to update all of the following:\n\nPhase(name\u003dStable, phase_id\u003d2, rank\u003d2)\n\u003ctemplate updated where stable gate was moved to later in the process\u003e\nPhase(name\u003dstable, phase_id\u003d3, rank\u003d5)",
+      "parentUuid": "9234d30d_0198e812",
+      "revId": "d93c4eac73a607d585c4e0941a588dd85643c25e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
