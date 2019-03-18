@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "34f80637_4885adc5",
+        "filename": "appengine/monorail/tracker/test/tracker_helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 628,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-18T23:26:55Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nPlease Fix",
+      "parentUuid": "127352e8_1ba4345a",
+      "revId": "cbc3d5bbcfcff46d5b7a026f54a0da85a734c8fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
