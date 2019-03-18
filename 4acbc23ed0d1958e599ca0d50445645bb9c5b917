@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "5edcd7c4_fa414107",
+        "filename": "go/src/infra/tricium/api/bigquery/event.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-18T13:40:36Z",
+      "side": 1,
+      "message": "I have a concern with this design: when a user attach a new comment to a tricium report, would the row be re-sent to BigQuery?",
+      "parentUuid": "f0ab89aa_c51af20a",
+      "range": {
+        "startLine": 31,
+        "startChar": 23,
+        "endLine": 32,
+        "endChar": 9
+      },
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5f3ddf50_4272b55c",
         "filename": "go/src/infra/tricium/appengine/common/common.go",
         "patchSetId": 3
@@ -128,6 +152,24 @@
       "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7dd738f9_9e7af19d",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-18T13:40:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "parentUuid": "f0a495a2_8ede98ea",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -314,6 +356,24 @@
       "side": 1,
       "message": "I do think that track.Comment.CreationTime might be a good option for COMMENT_POST, although for \"not useful\" feedback, it doesn\u0027t make as much sense to use the comment creation time; for consistency I\u0027m sort of leaning towards using TimestampNow for both...",
       "parentUuid": "b71e76b7_74b329d7",
+      "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c7eb06a_ac4de862",
+        "filename": "go/src/infra/tricium/appengine/gerrit/rpc_report_results.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-18T13:40:36Z",
+      "side": 1,
+      "message": "The goal here is to have a consistent row for partitioning, it doesn\u0027t necessarily need to make sense for analysis.",
+      "parentUuid": "890ffd63_c9a589dc",
       "revId": "4acbc23ed0d1958e599ca0d50445645bb9c5b917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
