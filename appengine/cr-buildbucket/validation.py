@@ -310,6 +310,10 @@ def validate_update_build_request(req, build_steps=None):
             common_pb2.Status.Name(req.build.status)
         )
 
+    if 'build.output.properties' in update_paths:
+      with _enter('output', 'properties'):
+        validate_struct(req.build.output.properties)
+
     if ('build.summary_markdown' in update_paths and
         len(req.build.summary_markdown) > MAX_SUMMARY_MARKDOWN_SIZE):
       with _enter('summary_markdown'):
