@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "131ce3fd_6b919a0e",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-18T17:40:50Z",
+      "side": 1,
+      "message": "You should also check for zero value.",
+      "revId": "310b5c2af14f5fdb29475e581c920917830342a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
