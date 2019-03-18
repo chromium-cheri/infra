@@ -22,6 +22,86 @@
       "revId": "1dcfc18fb5057ca37979fbe4fc035928bcda19ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8d5d49b_ea2ccbbe",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-18T19:13:14Z",
+      "side": 1,
+      "message": "Prefer not using defer for this.  The flush is part of the main logic, isn\u0027t resource cleanup, and the error returned should be handled explicitly/in line with the main logic.  Also, there\u0027s only one place where this function exits, so you may as well inline it and not eat the large cost of a defer (if there are multiple exit points, then the defer can help dedup)",
+      "revId": "1dcfc18fb5057ca37979fbe4fc035928bcda19ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf524bb8_4c379451",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-18T19:13:14Z",
+      "side": 1,
+      "message": "Should this be removalResp?",
+      "range": {
+        "startLine": 134,
+        "startChar": 34,
+        "endLine": 134,
+        "endChar": 44
+      },
+      "revId": "1dcfc18fb5057ca37979fbe4fc035928bcda19ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7bedf34_d0192770",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-18T19:13:14Z",
+      "side": 1,
+      "message": "A map is overkill for this use case?  A simple slice should suffice since the order of this and allIDs stays the same.\n\nEdit: actually it\u0027s not clear to me why you need to use a set for allIDs.",
+      "range": {
+        "startLine": 135,
+        "startChar": 1,
+        "endLine": 135,
+        "endChar": 37
+      },
+      "revId": "1dcfc18fb5057ca37979fbe4fc035928bcda19ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc36c795_1deff1ee",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-18T19:13:14Z",
+      "side": 1,
+      "message": "I think this would be simpler if you handled removal and deletion as two separate steps for reporting.  I think that\u0027s also more clear for the end user with respect to the semantics; semantically, this is a remove followed by delete, and trying to abstract that separation away is very leaky.  The moment you have a successful remove followed by a delete error the illusion of an atomic remove-and-delete breaks.\n\nSpeaking of which, you should probably report the removals before trying and possibly failing to delete.",
+      "revId": "1dcfc18fb5057ca37979fbe4fc035928bcda19ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
