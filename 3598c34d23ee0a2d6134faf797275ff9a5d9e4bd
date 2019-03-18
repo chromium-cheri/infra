@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a687391_965b34dc",
+        "filename": "infra/services/cros_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-03-18T19:01:16Z",
+      "side": 1,
+      "message": "What happens if you just enable it on lo0?",
+      "revId": "3598c34d23ee0a2d6134faf797275ff9a5d9e4bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
