@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "066ccc91_bb1e45d6",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T16:59:27Z",
+      "side": 0,
+      "message": "nit: do this in parallel?\n\nsettings, builder_cfg \u003d yield (_get_settings_async(), ...)",
+      "range": {
+        "startLine": 882,
+        "startChar": 0,
+        "endLine": 883,
+        "endChar": 47
+      },
+      "revId": "f5270a8af44fc30e199aa7fb913fd53c07dfa711",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
