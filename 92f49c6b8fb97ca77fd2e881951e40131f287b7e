@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f1fcfbe1_e822f164",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T23:09:43Z",
+      "side": 1,
+      "message": "no empty line between functions",
+      "parentUuid": "6029f740_68d4e03b",
+      "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "286f063f_5b1828f0",
         "filename": "go/src/infra/tools/kitchen/update_build.go",
         "patchSetId": 4
@@ -108,6 +126,30 @@
     },
     {
       "key": {
+        "uuid": "759a9ee1_5ef74984",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T23:09:43Z",
+      "side": 1,
+      "message": "clock.Tag to mark the particular sleep timer, and then in SetTimerCallback advance time when encountering this particular timer:\n\n1. https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/appengine/bqlog/bqlog.go?type\u003dcs\u0026q\u003dclock.Tag\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d371\n2. https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/appengine/bqlog/bqlog_test.go?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d344",
+      "parentUuid": "eed6d69a_515e9f07",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "522189e3_d3cedb48",
         "filename": "go/src/infra/tools/kitchen/update_build.go",
         "patchSetId": 4
@@ -148,6 +190,53 @@
         "startChar": 2,
         "endLine": 106,
         "endChar": 17
+      },
+      "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa012e76_cc236c41",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T23:09:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "4f0ceadb_6f6c5db3",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e23610d7_f628fc37",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T23:09:43Z",
+      "side": 1,
+      "message": "this should be reset on success, probably",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 15
       },
       "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
