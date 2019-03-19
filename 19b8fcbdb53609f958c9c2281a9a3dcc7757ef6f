@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "212d46d8_727d4ba6",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T23:31:43Z",
+      "side": 1,
+      "message": "why context.WithTimeout? It have no meaning in tests (which are \u003c\u003c time.Second). If you want to verify how context timeouts work use clock.WithTimeout. If you just need \u0027cancel\u0027, use context.WithCancel.",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "19b8fcbdb53609f958c9c2281a9a3dcc7757ef6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "811f5694_62200cd0",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T23:31:43Z",
+      "side": 1,
+      "message": "Checking the tag is important here. Timer callbacks can be called from multiple goroutines concurrently (including from internal ones used by \u0027clock\u0027!), calling clk.Add(...) from all of them will move time \"too fast\". The best approach is to pick the \"main clock\" (where explicit Sleeps are happening) and advance time only there.",
+      "revId": "19b8fcbdb53609f958c9c2281a9a3dcc7757ef6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
