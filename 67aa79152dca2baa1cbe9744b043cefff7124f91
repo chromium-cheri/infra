@@ -1,0 +1,531 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0f6c422_688946e3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Prefer keeping the URL on a single line so it\u0027s easier to open.",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1260d5c9_cda21cda",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Kind of a weird name, I would expect nowait or async or some such.  Alternatively reverse the logic and call it tail, follow.  If you forgot to use the tail flag, there would be a tail-task command that just tails the logs of any running task (which would be a generally useful command).",
+      "range": {
+        "startLine": 56,
+        "startChar": 30,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44792899_1d0e4e53",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Kind of confusing that this flag has the inverse meaning from the others.  The other flags mean \"do this extra step\", while this flag mean \"don\u0027t do this extra step\".",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "141af5a4_26ea15b5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Use PrintError helper",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a48a588_8f712aec",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "I wish this block could be better.  Consider adding a getSpecsFile helper\n\n specs, err :\u003d getSpecs(c.newSpecsFile)\n\nwhich defaults to user input if the arg is empty string.\n\nWDYT?",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48250b71_e60df02e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "doesn\u0027t need to be a pointer.  Escape analysis should put it on the stack either way, but I prefer assigning non-pointers to local vars to emphasize \"This value lives in this stack frame, if you pass a pointer to it, it may escape to the heap\".",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 8
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ede7258_3d55052b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Prefer the if on a separate line since it\u0027s conventional to do that if a function returns a value and an error.",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84a83808_67670097",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "this function waits for the deployment task to complete \nAND \nreports the final status after task completion.\n\nThis should be two functions.  I was confused why the reportDeploymentStatus named function needed the InventoryClient because it should just be printing stuff right?",
+      "range": {
+        "startLine": 134,
+        "startChar": 25,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dbb65fc_f7d5fead",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Why declared up here?",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 7
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10523a95_df675f99",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Along with reporterDeploymentStatus, it is not at all clear from the name what printDeploymentStatus is supposed to do, limited to just the context in this function.  Presumably it prints deployment status, but then the rest of the printing in this function doesn\u0027t use printDeploymentStatus, so what\u0027s the catch?",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 32
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15209a93_55f571e1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Checking c.orphan every loop is unnecessary.  You could\n\n if c.orphan {\n    goto finalReport\n }\n for ... {}\n finalReport:\n if ds.GetStatus() !\u003d ...\n\n\n1. Go has goto for a reason.\n2. Modern hate for goto is misplaced; the original goto is harmful paper dates back before structured programming (e.g. using goto for everything, without functions, if, else, for loop, while)\n3. Go prohibits doing most crazy goto stuff, so it\u0027s no more or less prone to abuse than a really long if block.",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efed3350_79d153e6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Document the return string somehow.",
+      "range": {
+        "startLine": 175,
+        "startChar": 66,
+        "endLine": 175,
+        "endChar": 71
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27494a7d_d49b46ed",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "The Specs in oldSpecs is redundant given the static type.  Variable names should include info not in the static type info. old, new is pretty descriptive already in the context of this function.\n\nSame for serializedOldSpecs",
+      "range": {
+        "startLine": 176,
+        "startChar": 71,
+        "endLine": 176,
+        "endChar": 76
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0379933_8c3835ab",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "This function doesn\u0027t seem very useful.  It\u0027s not adding any extra abstraction, it\u0027s a function called getDeploymentStatus that... calls GetDeploymentStatus.",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6d6b21a_530ba9cb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "I don\u0027t feel like this function is adding much value.  In any case, it should probably live next to getDutInfo rather than here.",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d3b3385_954f76f4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "This is unnecessary, just replace return nil with return tw.Flush()",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9ca5ca8_696897bd",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "I\u0027m not sure the Session type is doing anything useful.  It\u0027s not providing a meaningful unit of abstraction.  What is a Session anyway?\n\nIt seems to me that GetDeviceSpecs could just be a function that takes a textEditor (or inputFunc suggested elsewhere) as an argument.  All Session is doing currently is just passing that extra argument to GetDeviceSpecs.",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c5a7931_ecbf6237",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "Why are we using CommonDeviceSpecs everywhere?  How are we handling or going to handle device-specific fields?",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 40,
+        "endChar": 69
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0bc53ae_a3013b67",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "I\u0027d like to see tests for the commenting functions specifically.",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2130091c_a599ad2b",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "avoid el variable name",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "520515af_b2e8d1c5",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "nit: I think this is overkill for a test double, you can define an editor that just always returns a constant []byte, representing a user editing the file into a final state.",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4af68016_aed7243d",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "This is unnecessary, you can just define a method on the function type.\n\n type inputFunc func([]byte) ([]byte, error)\n func (f inputFunc) InteractiveInput(initial []byte) ([]byte, error) {\n     return f(initial)\n }\n var externalEditor inputFunc \u003d runEditorSession\n\nMore to the point, I think the textEditor interface is overkill, it can just be inputFunc as defined above.  If hypothetically you really need some concrete type to satisfy inputFunc, you can just use a method expression\n\n var someEditor inputFunc \u003d someEditorObject.InteractiveInput",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "403f8f05_bdaaffa7",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "861a90d5_c9cf62f7",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "I would say nano.\n\nFor the lowest common denominator, the user should always be able to make do with arrow keys.  Getting stuck in Vim for someone who does not know Vim is very frustrating.\n\nAlso this comment should say why we chose nano to avoid future bikeshedding.  This is about foolproof user experience, not editor wars.",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 48
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4835526f_8ebd88b1",
+        "filename": "go/src/infra/cmd/skylab/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T19:49:15Z",
+      "side": 1,
+      "message": "alphabetical order within section",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
