@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e822d81_8a1dc335",
+        "filename": "go/src/infra/tools/kitchen/git.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T06:25:15Z",
+      "side": 1,
+      "message": "has\n\nalso, since this a common package, not just git specific, add Git to func name. I don\u0027t have great ideas,\n* canGitSpeakV2\n* shouldEnableGitProtocolV2",
+      "range": {
+        "startLine": 101,
+        "startChar": 5,
+        "endLine": 101,
+        "endChar": 9
+      },
+      "revId": "395e44cbffc33b14fc69f78ac1c046c96ab13f0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
