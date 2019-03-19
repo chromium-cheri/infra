@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d4f35f7_35133928",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-19T22:33:06Z",
+      "side": 1,
+      "message": "Nit space?",
+      "range": {
+        "startLine": 17,
+        "startChar": 12,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d1aee2e_66097f1b",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-19T22:33:06Z",
+      "side": 1,
+      "message": "Nit: executable",
+      "range": {
+        "startLine": 44,
+        "startChar": 38,
+        "endLine": 44,
+        "endChar": 39
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
