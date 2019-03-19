@@ -380,6 +380,10 @@ func (ac *AuthContext) ReportServiceAccount() {
 
 func (ac *AuthContext) writeGitConfig() error {
 	var cfg gitConfig
+	gitProtocolVersion := 0
+	if shouldEnableGitProtocolV2() {
+		gitProtocolVersion = 2
+	}
 	if !ac.anonymous {
 		cfg = gitConfig{
 			IsWindows:           runtime.GOOS == "windows",
@@ -387,6 +391,7 @@ func (ac *AuthContext) writeGitConfig() error {
 			UserName:            strings.Split(ac.email, "@")[0],
 			UseCredentialHelper: true,
 			KnownGerritHosts:    ac.KnownGerritHosts,
+			GitProtocolVersion:  gitProtocolVersion,
 		}
 	} else {
 		cfg = gitConfig{
@@ -395,6 +400,7 @@ func (ac *AuthContext) writeGitConfig() error {
 			UserName:            "anonymous",
 			UseCredentialHelper: false, // fetch will be anonymous, push will fail
 			KnownGerritHosts:    nil,   // don't force non-anonymous fetch for public hosts
+			GitProtocolVersion:  gitProtocolVersion,
 		}
 	}
 	return cfg.Write(filepath.Join(ac.gitHome, ".gitconfig"))
