@@ -54,6 +54,10 @@ var gitConfigTempl = template.Must(template.New(".gitconfig").Parse(`# Autogener
 [url "https://{{.}}/a/"]
   insteadOf = https://{{.}}/a/
   insteadOf = https://{{.}}/
+{{end}}
+{{- if .GitProtocolVersion}}
+[protocol]
+  version = {{.GitProtocolVersion}}
 {{end -}}
 `))
 
@@ -70,6 +74,7 @@ type gitConfig struct {
 	UserName            string   // value of user.name
 	UseCredentialHelper bool     // if true, use git-credential-luci helper for auth
 	KnownGerritHosts    []string // hosts to use '/a/' paths on to force auth
+	GitProtocolVersion  int      // protocol.version config if positive.
 }
 
 // Write actually writes the config to 'path'.

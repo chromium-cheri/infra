@@ -532,6 +532,7 @@ func (c *cookRun) setupAuth(ctx context.Context, enableGitAuth, enableDevShell, 
 		EnableDockerAuth:   enableDockerAuth,
 		EnableFirebaseAuth: enableFirebaseAuth,
 		KnownGerritHosts:   c.KnownGerritHost,
+		GitProtocolVersion: c.GitProtocolVersion,
 	}
 	switch {
 	case c.SystemAccount != "":

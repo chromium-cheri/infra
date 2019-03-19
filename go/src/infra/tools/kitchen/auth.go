@@ -106,6 +106,8 @@ type AuthContext struct {
 	// be able to force authenticated access to them.
 	KnownGerritHosts []string
 
+	GitProtocolVersion int
+
 	ctx           context.Context     // stores modified LUCI_CONTEXT
 	exported      lucictx.Exported    // exported LUCI_CONTEXT on disk
 	authenticator *auth.Authenticator // used by Kitchen itself
@@ -387,6 +389,7 @@ func (ac *AuthContext) writeGitConfig() error {
 			UserName:            strings.Split(ac.email, "@")[0],
 			UseCredentialHelper: true,
 			KnownGerritHosts:    ac.KnownGerritHosts,
+			GitProtocolVersion:  ac.GitProtocolVersion,
 		}
 	} else {
 		cfg = gitConfig{
@@ -395,6 +398,7 @@ func (ac *AuthContext) writeGitConfig() error {
 			UserName:            "anonymous",
 			UseCredentialHelper: false, // fetch will be anonymous, push will fail
 			KnownGerritHosts:    nil,   // don't force non-anonymous fetch for public hosts
+			GitProtocolVersion:  ac.GitProtocolVersion,
 		}
 	}
 	return cfg.Write(filepath.Join(ac.gitHome, ".gitconfig"))

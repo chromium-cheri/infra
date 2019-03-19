@@ -37,7 +37,8 @@ type CookFlags struct {
 
 	SystemAccount string `json:"system_account"`
 
-	KnownGerritHost stringlistflag.Flag `json:"known_gerrit_host"`
+	KnownGerritHost    stringlistflag.Flag `json:"known_gerrit_host"`
+	GitProtocolVersion int                 `json:"git_protocol_version"`
 
 	// Buildbucket flags.
 	BuildbucketBuildID  int64  `json:"buildbucket_build_id"`
@@ -128,6 +129,13 @@ func (c *CookFlags) Register(fs *flag.FlagSet) {
 			"hosts are accessed anonymously, and the anonymous access has very low quota. Kitchen "+
 			"needs to know all such hostnames in advance to be able to force authenticated access "+
 			"to them.")
+
+	fs.IntVar(
+		&c.GitProtocolVersion,
+		"git-protocol-version",
+		0,
+		"If positive, git is configured to have given number in protocol.version")
+
 	fs.StringVar(
 		&c.BuildbucketHostname,
 		"buildbucket-hostname",
