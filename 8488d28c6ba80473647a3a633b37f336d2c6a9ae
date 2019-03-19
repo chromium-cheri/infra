@@ -22,6 +22,30 @@
       "revId": "8488d28c6ba80473647a3a633b37f336d2c6a9ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ffe2665_d2a58455",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-19T18:06:26Z",
+      "side": 1,
+      "message": "I forgot that this function now assumes that requests are valid. Moved fetching configs above.",
+      "parentUuid": "384ff1f7_0e28c597",
+      "range": {
+        "startLine": 364,
+        "startChar": 18,
+        "endLine": 364,
+        "endChar": 60
+      },
+      "revId": "8488d28c6ba80473647a3a633b37f336d2c6a9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
