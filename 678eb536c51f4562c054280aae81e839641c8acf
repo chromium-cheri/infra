@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbb4724d_283c3b25",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T21:36:20Z",
+      "side": 1,
+      "message": "The way you handle print errors is inconsistent between this and printRemovals.  While I personally prefer exposing print errors, it\u0027s better to be consistent.\n\nprintDeletions could use bufio.Writer and bufio.Writer.Flush to simplify the error handling.  It\u0027s slightly better to use a buffered writer anyway, since otherwise you\u0027re making separate write syscalls for every single print in printDeletions.",
+      "range": {
+        "startLine": 121,
+        "startChar": 74,
+        "endLine": 121,
+        "endChar": 79
+      },
+      "revId": "678eb536c51f4562c054280aae81e839641c8acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81aa5f33_8fd35e9a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-19T21:36:20Z",
+      "side": 1,
+      "message": "I think you want to use w for this.",
+      "range": {
+        "startLine": 123,
+        "startChar": 13,
+        "endLine": 123,
+        "endChar": 14
+      },
+      "revId": "678eb536c51f4562c054280aae81e839641c8acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
