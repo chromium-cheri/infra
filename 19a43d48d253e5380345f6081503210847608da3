@@ -2,6 +2,69 @@
   "comments": [
     {
       "key": {
+        "uuid": "88fcb591_77d5a0b3",
+        "filename": "appengine/.eslintrc.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "Special note about this: By using sourceType: \"module\", that means eslint might complain about \"use strict\" in (non-module) scripts, because it will assume that everything is a module (where \"strict mode\" is implied).\n\nIf this is an issue, it might be necessary to disable any warnings about use of strict mode.",
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "005b79c3_b8e0d73b",
+        "filename": "appengine/PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "blacklist could be written as one word, so this variable could just be `blacklist`",
+      "range": {
+        "startLine": 256,
+        "startChar": 4,
+        "endLine": 256,
+        "endChar": 14
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "474e79cf_81e3bc5d",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "Nit: (c) is unnecessary in copyright header.",
+      "range": {
+        "startLine": 1,
+        "startChar": 11,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0d4f35f7_35133928",
         "filename": "appengine/js_checker.py",
         "patchSetId": 1
@@ -25,6 +88,29 @@
     },
     {
       "key": {
+        "uuid": "1c9d9169_e85b1a0d",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "If possible, it\u0027s advised to avoid using shell\u003dTrue; see https://docs.python.org/2/library/subprocess.html#frequently-used-arguments\n\nIs shell\u003dTrue necessary? Would it work to change this to the following?\n\n  process \u003d subprocess.Popen([cipd_node] + cmd_parts)",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 40
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d1aee2e_66097f1b",
         "filename": "appengine/js_checker.py",
         "patchSetId": 1
@@ -41,6 +127,167 @@
         "startChar": 38,
         "endLine": 44,
         "endChar": 39
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "535cf988_2c20db7e",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "Nit: Returns",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 13
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1ef6ab_1e350a6c",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "For consistency: \"ESLint\" with capitalized L",
+      "range": {
+        "startLine": 55,
+        "startChar": 11,
+        "endLine": 55,
+        "endChar": 17
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b393b73b_ff242614",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": ".json",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 16
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31536676_36d5d669",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "Nit: \"Checks\"",
+      "range": {
+        "startLine": 79,
+        "startChar": 7,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ee7eae7_c493d7db",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "Hm, I think it might be preferable to keep the URL on one line even if it makes the line really long.\n\nIf that\u0027s totally unacceptable, you could use an URL shortener, e.g. goo.gl gives https://goo.gl/Ld1CqR for this URL. It\u0027s opaque but at least it keeps the lines short and can be directly copied/pasted or clicked.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 36
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39663385_45c34b6b",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "Nit: For a consistent line breaking style, you could change use the four-space indent, e.g.:\n\n    affected_files \u003d self.input_api.AffectedFiles(\n        file_filter\u003dself.file_filter, include_deletes\u003dFalse)\n    affected_js_files \u003d filter\n        lambda f: f.LocalPath().endswith(\u0027.js\u0027), affected_files)",
+      "range": {
+        "startLine": 86,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 76
+      },
+      "revId": "19a43d48d253e5380345f6081503210847608da3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e833fa44_e7d79d57",
+        "filename": "appengine/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-19T22:35:45Z",
+      "side": 1,
+      "message": "Update",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 43
       },
       "revId": "19a43d48d253e5380345f6081503210847608da3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
