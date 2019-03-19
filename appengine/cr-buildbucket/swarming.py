@@ -890,7 +890,7 @@ def _prepare_task_def_async(build, builder_cfg, settings, fake_build):
   """Prepares a swarming task definition.
 
   Validates the new build.
-  If configured, generates a build number and updates the build.
+  Mutates build.
   Creates a swarming task definition.
 
   Sets build.proto.infra.swarming.hostname, canary and url.
@@ -903,6 +903,7 @@ def _prepare_task_def_async(build, builder_cfg, settings, fake_build):
     )
 
   build.url = _generate_build_url(settings.milo_hostname, build)
+  build.proto.infra.swarming.task_service_account = builder_cfg.service_account
 
   if build.experimental is None:
     build.experimental = (builder_cfg.experimental == project_config_pb2.YES)
@@ -912,6 +913,16 @@ def _prepare_task_def_async(build, builder_cfg, settings, fake_build):
   build.proto.input.experimental = build.experimental
 
   task_def = yield _create_task_def_async(builder_cfg, build, fake_build)
+
+  for t in task_def.get('tags', []):  # pragma: no branch
+    key, value = buildtags.parse(t)
+    if key == 'log_location':
+      host, project, prefix, _ = logdog.parse_url(value)
+      build.proto.infra.logdog.hostname = host
+      build.proto.infra.logdog.project = project
+      build.proto.infra.logdog.prefix = prefix
+      break
+
   raise ndb.Return(task_def)
 
 
@@ -952,32 +963,7 @@ def create_task_async(build):
 
   task_id = res['task_id']
   logging.info('Created a swarming task %s', task_id)
-
   sw.task_id = task_id
-
-  task_req = res.get('request', {})
-  for t in task_req.get('tags', []):
-    key, value = buildtags.parse(t)
-    if key == 'log_location':
-      host, project, prefix, _ = logdog.parse_url(value)
-      build.proto.infra.logdog.hostname = host
-      build.proto.infra.logdog.project = project
-      build.proto.infra.logdog.prefix = prefix
-
-  sw.task_service_account = task_req.get('service_account', '')
-
-  # Mark the build as leased.
-  exp = sum(int(t['expiration_secs']) for t in task_def['task_slices'])
-  # This is not exactly true but #closeenough.
-  exp += int(
-      task_def['task_slices'][-1]['properties']['execution_timeout_secs']
-  )
-  # Adding an hour definitely helps with the #closeenough.
-  exp += 24 * 60 * 60
-  build.lease_expiration_date = utils.utcnow() + datetime.timedelta(seconds=exp)
-  build.regenerate_lease_key()
-  build.leasee = user.self_identity()
-  build.never_leased = False
 
 
 def _generate_build_url(milo_hostname, build):
