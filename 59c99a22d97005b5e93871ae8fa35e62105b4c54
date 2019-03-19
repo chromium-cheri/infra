@@ -1,0 +1,199 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b48b1e3_3c25d886",
+        "filename": "packages/dataflow/new_cq_attempts.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T20:50:00Z",
+      "side": 1,
+      "message": "nit: 2 empty lines",
+      "revId": "59c99a22d97005b5e93871ae8fa35e62105b4c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e1a5208_677833d8",
+        "filename": "packages/dataflow/new_cq_attempts.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T20:50:00Z",
+      "side": 1,
+      "message": "curious, does it really have to be string?",
+      "range": {
+        "startLine": 19,
+        "startChar": 14,
+        "endLine": 19,
+        "endChar": 24
+      },
+      "revId": "59c99a22d97005b5e93871ae8fa35e62105b4c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3938077f_b8b7bc13",
+        "filename": "packages/dataflow/new_cq_attempts.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T20:50:00Z",
+      "side": 1,
+      "message": "nit: under_scores instead of CamelCase.",
+      "range": {
+        "startLine": 31,
+        "startChar": 4,
+        "endLine": 31,
+        "endChar": 30
+      },
+      "revId": "59c99a22d97005b5e93871ae8fa35e62105b4c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcc1536f_fdbd436c",
+        "filename": "packages/dataflow/new_cq_attempts.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T20:50:00Z",
+      "side": 1,
+      "message": "how is this possible? and why is silent skip preferable here?",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "59c99a22d97005b5e93871ae8fa35e62105b4c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad51e577_41dfaa6b",
+        "filename": "packages/dataflow/new_cq_attempts.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T20:50:00Z",
+      "side": 1,
+      "message": "here and elsewhere, Buildbucket as the name of the service, unless you mean \"build\u0027s bucket\"",
+      "range": {
+        "startLine": 94,
+        "startChar": 14,
+        "endLine": 94,
+        "endChar": 15
+      },
+      "revId": "59c99a22d97005b5e93871ae8fa35e62105b4c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e836762_4a7b772b",
+        "filename": "packages/dataflow/new_cq_attempts.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T20:50:00Z",
+      "side": 1,
+      "message": "() here, but on L115.",
+      "range": {
+        "startLine": 111,
+        "startChar": 19,
+        "endLine": 111,
+        "endChar": 20
+      },
+      "revId": "59c99a22d97005b5e93871ae8fa35e62105b4c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bbf461f_fc402ab3",
+        "filename": "packages/dataflow/new_cq_attempts.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T20:50:00Z",
+      "side": 1,
+      "message": "So, should there be a TODO to delete this?",
+      "revId": "59c99a22d97005b5e93871ae8fa35e62105b4c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb855ef3_0a7fb447",
+        "filename": "packages/dataflow/new_cq_attempts.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T20:50:00Z",
+      "side": 1,
+      "message": "nitty nit: add space.",
+      "range": {
+        "startLine": 120,
+        "startChar": 3,
+        "endLine": 120,
+        "endChar": 4
+      },
+      "revId": "59c99a22d97005b5e93871ae8fa35e62105b4c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecfd7d98_577fb7d2",
+        "filename": "packages/dataflow/test/new_cq_attempts_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-19T20:50:00Z",
+      "side": 1,
+      "message": "nit: move these after apache_beam, as local package imports.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 36
+      },
+      "revId": "59c99a22d97005b5e93871ae8fa35e62105b4c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
