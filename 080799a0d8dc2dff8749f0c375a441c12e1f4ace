@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7ed7501_0348b5da",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T17:03:30Z",
+      "side": 0,
+      "message": "I assume there are no crons that scan builds based on these fields?",
+      "range": {
+        "startLine": 966,
+        "startChar": 0,
+        "endLine": 969,
+        "endChar": 28
+      },
+      "revId": "080799a0d8dc2dff8749f0c375a441c12e1f4ace",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
