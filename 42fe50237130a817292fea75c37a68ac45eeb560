@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "421b8a7b_0b25b59a",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-19T18:56:18Z",
+      "side": 1,
+      "message": "Nit: please remove.",
+      "range": {
+        "startLine": 214,
+        "startChar": 3,
+        "endLine": 215,
+        "endChar": 59
+      },
+      "revId": "42fe50237130a817292fea75c37a68ac45eeb560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a74da929_45b840d6",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-19T18:56:18Z",
+      "side": 1,
+      "message": "This seems to be debugging code? Please delete.",
+      "range": {
+        "startLine": 218,
+        "startChar": 2,
+        "endLine": 218,
+        "endChar": 76
+      },
+      "revId": "42fe50237130a817292fea75c37a68ac45eeb560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
