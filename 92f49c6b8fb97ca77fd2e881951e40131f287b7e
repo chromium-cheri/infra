@@ -150,6 +150,30 @@
     },
     {
       "key": {
+        "uuid": "60b453be_1ea779ef",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-19T23:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "759a9ee1_5ef74984",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "522189e3_d3cedb48",
         "filename": "go/src/infra/tools/kitchen/update_build.go",
         "patchSetId": 4
@@ -241,6 +265,30 @@
       "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3532e60e_60de0410",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-19T23:23:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e23610d7_f628fc37",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 15
+      },
+      "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
