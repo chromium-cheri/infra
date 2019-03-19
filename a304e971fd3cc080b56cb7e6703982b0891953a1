@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4280d91_983856b2",
+        "filename": "appengine/monorail/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-19T21:43:26Z",
+      "side": 1,
+      "message": "As a hack, I temporarily copied our source code into node_modules.",
+      "parentUuid": "ead8351d_54800bf9",
+      "range": {
+        "startLine": 29,
+        "startChar": 4,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "a304e971fd3cc080b56cb7e6703982b0891953a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30766f32_7d5f50ba",
         "filename": "crdx/packages/prpc-client/prpc-client.js",
         "patchSetId": 1
