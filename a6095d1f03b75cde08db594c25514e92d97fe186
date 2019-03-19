@@ -22,6 +22,30 @@
       "revId": "a6095d1f03b75cde08db594c25514e92d97fe186",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80281915_8454060c",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-19T23:41:29Z",
+      "side": 1,
+      "message": "let\u0027s remove it https://chromium-review.googlesource.com/c/infra/infra/+/1531662",
+      "parentUuid": "1da00961_f6156aa7",
+      "range": {
+        "startLine": 1187,
+        "startChar": 27,
+        "endLine": 1187,
+        "endChar": 52
+      },
+      "revId": "a6095d1f03b75cde08db594c25514e92d97fe186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
