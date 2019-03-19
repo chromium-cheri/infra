@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7c90174_49aa3165",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T21:06:33Z",
+      "side": 1,
+      "message": "this doesn\u0027t look like gofmt output...",
+      "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "286f063f_5b1828f0",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T21:06:33Z",
+      "side": 1,
+      "message": "why not clock.Sleep? it will be interruptable. Otherwise after many retries kitchen will get stuck in non-interruptable sleep here.",
+      "range": {
+        "startLine": 96,
+        "startChar": 4,
+        "endLine": 96,
+        "endChar": 12
+      },
+      "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522189e3_d3cedb48",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T21:06:33Z",
+      "side": 1,
+      "message": "any reason we don\u0027t use a channel here?",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 17
+      },
+      "revId": "92f49c6b8fb97ca77fd2e881951e40131f287b7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
