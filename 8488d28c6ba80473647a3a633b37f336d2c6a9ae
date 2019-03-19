@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "384ff1f7_0e28c597",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T17:13:40Z",
+      "side": 1,
+      "message": "We are doing this twice now. Can the result of the previous \u0027get\u0027 be reused?",
+      "range": {
+        "startLine": 364,
+        "startChar": 18,
+        "endLine": 364,
+        "endChar": 60
+      },
+      "revId": "8488d28c6ba80473647a3a633b37f336d2c6a9ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
