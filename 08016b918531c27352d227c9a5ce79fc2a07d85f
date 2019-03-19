@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29597a17_65ffda03",
+        "filename": "go/src/infra/tricium/api/bigquery/event.proto",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-19T00:55:17Z",
+      "side": 1,
+      "message": "Please update",
+      "range": {
+        "startLine": 12,
+        "startChar": 3,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "08016b918531c27352d227c9a5ce79fc2a07d85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e668105d_3d117657",
+        "filename": "go/src/infra/tricium/appengine/frontend/queue.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-19T00:55:17Z",
+      "side": 1,
+      "message": "I guess I would I liked a \u0027bigquery-\u0027 prefix to make this clearer but it\u0027s not a big deal.",
+      "revId": "08016b918531c27352d227c9a5ce79fc2a07d85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c559949c_0adc00fb",
+        "filename": "go/src/infra/tricium/appengine/frontend/rpc_report.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-19T00:55:17Z",
+      "side": 1,
+      "message": "Ugh it just clicked now. I think the flaw here is incrementCount(), which edits the CommentFeedback entity but doesn\u0027t store the timestamp when it was done. I consider this is an oversight, I think we should save when the increment is done, so basically keep the count, but also a list of time.Time.\n\nSo using time.Now() makes sense here for now, even if it\u0027s not reproducible, because there\u0027s no state stored on the server nor in the DB. Sorry for the trouble.",
+      "revId": "08016b918531c27352d227c9a5ce79fc2a07d85f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
