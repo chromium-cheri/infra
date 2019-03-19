@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1da00961_f6156aa7",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1187,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-19T23:36:15Z",
+      "side": 1,
+      "message": "3 months from now this comment will just evoke \"WTF\" feeling\n\nPlease expand it more. \"Once all Swarming builds were marked as leased. At some point leases were removed, but in-flight builds still had them. So we remove them here.\" Or at least add TODO to remove this line after some particular date.",
+      "range": {
+        "startLine": 1187,
+        "startChar": 27,
+        "endLine": 1187,
+        "endChar": 52
+      },
+      "revId": "a6095d1f03b75cde08db594c25514e92d97fe186",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
