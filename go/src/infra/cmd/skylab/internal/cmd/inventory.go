@@ -219,6 +219,7 @@ func isSuites(b *fleet.BotSummary) bool {
 	return false
 }
 
+// TODO: print the result like go/chrome-bug/927893
 func printInventory(w io.Writer, r *inventoryReport) error {
 	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
 	fmt.Fprintln(tw, "Inventory by location")
