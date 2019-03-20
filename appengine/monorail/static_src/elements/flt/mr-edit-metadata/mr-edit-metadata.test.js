@@ -92,7 +92,10 @@ suite('mr-edit-metadata', () => {
       'chromium:1234');
     assert.deepEqual(element.getDelta(), {
       status: 'Duplicate',
-      mergedInto: 'chromium:1234',
+      mergedIntoRef: {
+        projectName: 'chromium',
+        localId: 1234,
+      },
     });
   });
 
@@ -129,7 +132,7 @@ suite('mr-edit-metadata', () => {
     element.shadowRoot.querySelector(
       '#testFieldInput').setValue('test value');
     assert.deepEqual(element.getDelta(), {
-      fieldValuesAdded: [
+      fieldValsAdd: [
         {
           fieldRef: {
             fieldName: 'testField',
@@ -191,7 +194,7 @@ suite('mr-edit-metadata', () => {
     element.shadowRoot.querySelector(
       '#enumFieldInput').setValue(['one', 'two']);
     assert.deepEqual(element.getDelta(), {
-      fieldValuesAdded: [
+      fieldValsAdd: [
         {
           fieldRef: {
             fieldName: 'enumField',
