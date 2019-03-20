@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "103d609c_477de960",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-20T00:18:09Z",
+      "side": 1,
+      "message": "its sole purpose is to guarantee that a test won\u0027t hang because of a bug in the tests. These tests are non-trivial",
+      "parentUuid": "212d46d8_727d4ba6",
+      "range": {
+        "startLine": 62,
+        "startChar": 17,
+        "endLine": 62,
+        "endChar": 71
+      },
+      "revId": "19b8fcbdb53609f958c9c2281a9a3dcc7757ef6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "811f5694_62200cd0",
         "filename": "go/src/infra/tools/kitchen/update_build_test.go",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "19b8fcbdb53609f958c9c2281a9a3dcc7757ef6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "454d253c_2969e2ce",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-20T00:18:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "811f5694_62200cd0",
+      "revId": "19b8fcbdb53609f958c9c2281a9a3dcc7757ef6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
