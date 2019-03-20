@@ -17,8 +17,12 @@ package config
 
 import (
 	"net/http"
+	"net/mail"
+	"regexp"
+	"time"
 
 	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/config"
@@ -106,11 +110,56 @@ func validateConfig(c *validation.Context, configSet, path string, content []byt
 			c.Errorf("duplicate id %q", ac.Id)
 		}
 		c.Exit()
-		// TODO(crbug/849469) - add extra validation for assigner
-		// configs, e.g., validate the assigner ID and rotation names.
 	}
 
 	return nil
+}
+
+func validateAssigner(c *validation.Context, ac *Assigner) {
+	// to make URLs short and simple when they are made with assigner ids.
+	re := regexp.MustCompile("^[[:alnum:]]([[:alnum:]]|[-._])*")
+	if !re.MatchString(ac.Id) {
+		c.Errorf("invalid id %q", ac.Id)
+	}
+
+	// owners should be all valid email addresses.
+	for i, owner := range ac.Owners {
+		c.Enter("owner #%d", i+1)
+		if _, err := mail.ParseAddress(owner); err != nil {
+			c.Errorf("invalid email address %q", owner)
+		}
+		c.Exit()
+	}
+
+	if ac.Interval == nil {
+		c.Errorf("missing interval")
+	} else {
+		d, err := ptypes.Duration(ac.Interval)
+		if err != nil {
+			c.Errorf("invalid interval: %s", err)
+		} else if d < time.Minute {
+			c.Errorf("too short interval %+v", ac.Interval)
+		}
+	}
+
+	if ac.IssueQuery == nil {
+		c.Errorf("missing issue_query")
+	} else {
+		// TODO(crbug/849469) - add extra validation to check if
+		// the text query and projects are valid in Monorail.
+		if ac.IssueQuery.Q == "" {
+			c.Errorf("empty issue_query.q")
+		}
+		if len(ac.IssueQuery.ProjectNames) == 0 {
+			c.Errorf("empty issue_query.projects")
+		}
+	}
+
+	if len(ac.Rotations) == 0 {
+		// TODO(crbug/849469) - add extra validation to check if
+		// the projects are valid in RotaNG.
+		c.Errorf("empty rotations")
+	}
 }
 
 // IsEqual returns whether the IssueQuery objects are equal.
