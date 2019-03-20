@@ -1,0 +1,428 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b8870e4_93d3b0b7",
+        "filename": "go/src/infra/appengine/arquebus/app/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "strictly speaking, doesn\u0027t have to be alerts. I\u0027d just say \"open tickets\".\nI think I\u0027d be great to use Arquebus for bug triage rotations, too.",
+      "range": {
+        "startLine": 3,
+        "startChar": 47,
+        "endLine": 3,
+        "endChar": 54
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc5cd0e7_b2b0e1e6",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "nit: stored\n(or pointed to)",
+      "range": {
+        "startLine": 43,
+        "startChar": 26,
+        "endLine": 43,
+        "endChar": 33
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f658754_2d9b3774",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "seen :\u003d stringset.New(len(cfg.Assigners))\n..\n  if !seen.Add(id) {\n    // dupe!",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 29
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2c60046_df89f77e",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "better:\nfor i, ac :\u003d cfg.Assigners{\n  c.Enter(\"assigners #%d\", i+1)\n  if !seen.Add(ac.AssignerId){\n    c.Errorf(\"duplicate id %q\", ac.AssignerId)\n  }\n  validateAssigner(c, ac)\n  c.Exit()\n}\n\n... validateAssigner(...){\n  // TODO\n}",
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeebd8c0_09535059",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "FYI: at least my team has different opinions on defining methods on proto-generated fields. I personally don\u0027t mind.\nHowever, consider moving this to separate file if you will have more such methods in the future, else adding doc line here saying IssueQuery is proto-generated struct.",
+      "range": {
+        "startLine": 118,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 1
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1a710b5_7e143d58",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "nit: change one empty line to a comment // IssueQuery is monorail ....",
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cda7282b_44940ddd",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "docuument or paste a link to monorail documentation.",
+      "range": {
+        "startLine": 28,
+        "startChar": 9,
+        "endLine": 28,
+        "endChar": 10
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2bd478c_81b1bfb1",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "typo\n\nbut also consider\n// The unique ID of this Assigner.\n//\n// Will be used in URLs of UI, so keep short.\n\n(am I right about UIs? if so, consider limiting allow chars by regexp ideally to something like [a-z1-9] in addition to either \u0027_\u0027 or \u0027-\u0027, but not both :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 24,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a166aed_2b2c2ed2",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "why not just id?",
+      "range": {
+        "startLine": 35,
+        "startChar": 9,
+        "endLine": 35,
+        "endChar": 20
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0d070cb_b58107c0",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "between end of previous and start of next run.",
+      "range": {
+        "startLine": 40,
+        "startChar": 39,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bddb3f04_7998a425",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "Presumably, rotation comes from some namespace, what\u0027s that namespace? Rotang app?",
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e177a49c_f675ddae",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "// if multiple, Assigner ...",
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3311ed76_19113560",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "nit: trooper hasn\u0027t been defined yet.\nalso it\u0027s not clear what \"the first\" is. I think you meant:\n\n\"iterates rotations in this order until it finds one currently active, then assigns open tickets to the first among currently on-call people (aka troopers)\"\n\nright?",
+      "range": {
+        "startLine": 49,
+        "startChar": 65,
+        "endLine": 49,
+        "endChar": 72
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d214bc4_5f2aebb9",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "\"a given Assigner\" is redundant, consider instead:\nno assignments would be performed.",
+      "range": {
+        "startLine": 52,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 14
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f02089a_26a7de82",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 56,
+        "startChar": 30,
+        "endLine": 56,
+        "endChar": 59
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012f3a96_9d77d4e0",
+        "filename": "go/src/infra/appengine/arquebus/app/devcfg/services/dev/config-template.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "nit: this file is fine, but if you can use instead @example.com addresses that\u0027d be nice.",
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb803fd_88734b3d",
+        "filename": "go/src/infra/appengine/arquebus/app/frontend/frontend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "del empty line",
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8f8ddbe_5dd3a831",
+        "filename": "go/src/infra/appengine/arquebus/app/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "helper\n\nshorter yet just as informative",
+      "range": {
+        "startLine": 15,
+        "startChar": 27,
+        "endLine": 15,
+        "endChar": 56
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a4c884_76a4e8e8",
+        "filename": "go/src/infra/appengine/arquebus/app/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "pedantic nit: strictly speaking, unit tests are parts of other packages.",
+      "range": {
+        "startLine": 16,
+        "startChar": 36,
+        "endLine": 16,
+        "endChar": 15
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "93bcba58_69c8609f",
+        "filename": "go/src/infra/appengine/arquebus/app/util/util.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T01:27:08Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 15,
+        "startChar": 66,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "0f88cf9115eab022c9f8fa4c7f91447c2492303c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
