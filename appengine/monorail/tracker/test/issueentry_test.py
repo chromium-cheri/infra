@@ -144,8 +144,6 @@ class IssueEntryTest(unittest.TestCase):
     self.assertEqual(page_data['initial_status'], 'New')
     self.assertTrue(page_data['clear_summary_on_click'])
     self.assertTrue(page_data['must_edit_summary'])
-    self.assertEqual(page_data['approval_subfields_present'],
-                     ezt.boolean(False))
     self.assertEqual(page_data['labels'], ['NotEnum-Not-Masked'])
 
   def testGatherPageData_Approvals(self):
@@ -183,9 +181,6 @@ class IssueEntryTest(unittest.TestCase):
                           tracker_pb2.Phase(phase_id=1, name='Canary', rank=4))
     self.assertEqual(page_data['prechecked_approvals'], ['24_phase_0'])
     self.assertEqual(page_data['required_approval_ids'], [24])
-    self.assertEqual(page_data['approval_subfields_present'],
-                     ezt.boolean(False))
-    self.assertEqual(page_data['phase_fields_present'], ezt.boolean(False))
 
     # phase fields row shown when config contains phase fields.
     config.field_defs.append(tracker_bizobj.MakeFieldDef(
@@ -195,8 +190,6 @@ class IssueEntryTest(unittest.TestCase):
         'no_action', 'doc', False, is_phase_field=True))
     self.services.config.StoreConfig(mr.cnxn, config)
     page_data = self.servlet.GatherPageData(mr)
-    self.assertEqual(page_data['phase_fields_present'],
-                     ezt.boolean(True))
 
     # approval subfields in config shown when chosen
     # template has the parent approval.
@@ -209,19 +202,14 @@ class IssueEntryTest(unittest.TestCase):
             approval_id=24))
     self.services.config.StoreConfig(mr.cnxn, config)
     page_data = self.servlet.GatherPageData(mr)
-    self.assertEqual(page_data['approval_subfields_present'],
-                     ezt.boolean(True))
 
     # approval subfields in config hidden when chosen template does not contain
     # its parent approval
     template = tracker_pb2.TemplateDef()
     self.services.template.GetTemplateByName.return_value = template
     page_data = self.servlet.GatherPageData(mr)
-    self.assertEqual(page_data['approval_subfields_present'],
-                     ezt.boolean(False))
     self.assertEqual(page_data['approvals'], [])
     # phase fields row hidden when template has no phases
-    self.assertEqual(page_data['phase_fields_present'], ezt.boolean(False))
 
   def testGatherPageData_DefaultOwnerAvailability(self):
     user = self.services.user.TestAddUser('user@invalid', 100)
