@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f74d7233_f887aaed",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-20T18:43:19Z",
+      "side": 1,
+      "message": "Fine :-/\n\nI\u0027ll make a new CL that just removes non-LUCI bits.",
+      "parentUuid": "c6fb8ef3_5113fbe3",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "a036621bdaf173041ecca01f954a62214ed4988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9edf44b9_699ea51c",
         "filename": "recipes/recipe_modules/tarballs/__init__.py",
         "patchSetId": 2
