@@ -87,3 +87,125 @@ if ! (bqschemaupdater -force -message ${TABLE_PROTO_MSG} \
   exit 1
 fi
 cd -
+
+echo "- Create BigQuery views:"
+echo ""
+echo " - analyzer.analyzer_efficacy"
+QUERY='SELECT
+  EVERY.analyzer,
+  SUM(EVERY.num_comments) AS total_comments,
+  SUM(LAST.num_comments) AS final_comments,
+  IF(SUM(EVERY.num_comments) > 0, 1-(SUM(LAST.num_comments)/SUM(EVERY.num_comments)), NULL) AS efficacy
+FROM
+  (
+    # Unique comments for all patchsets in all revisions.
+    SELECT
+      project,
+      revision,
+      analyzer,
+      SUM(num_included_comments) AS num_comments
+    FROM
+      (
+        SELECT
+          gerrit_revision.project,
+          SPLIT(gerrit_revision.git_ref, "/")[OFFSET(3)] as revision,
+          c.comment.path,
+          c.analyzer,
+          c.comment.category,
+          c.comment.start_line,
+          c.comment.end_line,
+          c.comment.start_char,
+          c.comment.end_char,
+          COUNTIF(c.selected=TRUE) AS num_included_comments
+        FROM
+          `tricium-prod.analyzer.results`, UNNEST(comments) AS c
+        GROUP BY
+          project, revision, path, analyzer, category, start_line, end_line, start_char, end_char
+      )
+    GROUP BY
+      project, revision, analyzer
+  ) AS EVERY JOIN (
+    # All comments for the last patchset in all revisions.
+    SELECT
+      project,
+      SPLIT(gerrit_revision.git_ref, "/")[OFFSET(3)] AS revision,
+      LAST.patchset,
+      c.analyzer,
+      COUNTIF(c.selected=TRUE) AS num_comments
+    FROM `tricium-prod.analyzer.results`, UNNEST(comments) AS c JOIN
+      (
+        SELECT
+          gerrit_revision.project,
+          SPLIT(gerrit_revision.git_ref, "/")[OFFSET(3)] as revision,
+          MAX(revision_number) AS patchset
+        FROM
+          `tricium-prod.analyzer.results`
+        GROUP BY
+          project, revision
+      ) AS LAST ON
+        gerrit_revision.project = LAST.project AND
+        SPLIT(gerrit_revision.git_ref, "/")[OFFSET(3)] = LAST.revision AND
+        revision_number = LAST.patchset
+    GROUP BY
+      project, revision, patchset, analyzer
+  ) AS LAST ON
+    EVERY.project = LAST.project AND
+    EVERY.analyzer = LAST.analyzer
+GROUP BY
+  analyzer'
+DESC="Overall analyzer efficacy for all selected comments."
+if !(bq mk --use_legacy_sql=false --view "${QUERY}" \
+  --description "${DESC}" \
+  --project_id ${APPID} analyzer.analyzer_efficacy); then
+  echo ""
+  echo "The view already exists. You can delete it with:"
+  echo ""
+  echo "  bq rm ${APPID}:analyzer.analyzer_efficacy"
+  echo ""
+  echo "and run this script again."
+  # Don't fail here.
+fi
+
+echo ""
+echo " - analyzer.comment_latency"
+QUERY='SELECT
+  c.analyzer,
+  requested_time,
+  c.created_time,
+  TIMESTAMP_DIFF(c.created_time, requested_time, SECOND) AS latency
+FROM
+  `tricium-prod.analyzer.results`, UNNEST(comments) AS c'
+DESC="Latency for all comments."
+if !(bq mk --use_legacy_sql=false --view "${QUERY}" \
+  --description "${DESC}" \
+  --project_id ${APPID} analyzer.comment_latency); then
+  echo ""
+  echo "The view already exists. You can delete it with:"
+  echo ""
+  echo "  bq rm ${APPID}:analyzer.comment_latency"
+  echo ""
+  echo "and run this script again."
+  # Don't fail here.
+fi
+
+echo ""
+echo " - analyzer.comment_selection"
+QUERY='SELECT
+  c.analyzer,
+  c.created_time
+FROM
+  `tricium-prod.analyzer.results`, UNNEST(comments) AS c
+WHERE
+  c.selected = TRUE'
+DESC="The creation time and analyzer name for all selected comments"
+if !(bq mk --use_legacy_sql=false --view "${QUERY}" \
+  --description "${DESC}" \
+  --project_id ${APPID} analyzer.comment_selection); then
+  echo ""
+  echo "The view already exists. You can delete it with:"
+  echo ""
+  echo "  bq rm ${APPID}:analyzer.comment_selection"
+  echo ""
+  echo "and run this script again."
+  # Don't fail here.
+fi
