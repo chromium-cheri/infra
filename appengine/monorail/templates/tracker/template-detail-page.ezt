@@ -171,26 +171,31 @@
      </tr>
   [end]
 
-  [if-any approval_subfields_present]
-    <tr id="subfield-row">
-      <th>Approval subfields:</th>
-      <td colspan="2">
-        [for fields]
-          [if-any fields.field_def.is_approval_subfield]
-            [fields.field_def.parent_approval_name]-[fields.field_name]:
-            [if-any allow_edit]
-              [include "field-value-widgets.ezt" False "tmpl" False ""]
-            [else]
-              [for fields.values]
-                [fields.values.val]
-              [end]
-            [end]
-          <br>
+  [for fields]
+    [if-any fields.field_def.is_approval_subfield]
+      <tr id="subfield-row">
+        <th>[fields.field_def.parent_approval_name] [fields.field_name]:</th>
+        <td colspan="2">
+          [if-any allow_edit]
+            [include "field-value-widgets.ezt" False "tmpl" False ""]
+          [else]
+            [for fields.values][fields.values.val][end]
           [end]
-        [end]
-      <td>
-    </tr>
-  [end]
+        </td>
+      </tr>
+  [end][end]
+
+  [for existing_phase_names]
+    [for fields]
+      [is fields.phase_name existing_phase_names]
+      <tr>
+        <th>[existing_phase_names].[fields.field_name]:</th>
+        <td colspan="2">
+          [include "field-value-widgets.ezt" False "" fields.field_def.is_required_bool existing_phase_names]
+          <div class="fielderror" style="display:none" id="error_custom_[existing_phase_names]_[fields.field_id]"></div>
+        </td>
+      </tr>
+  [end][end][end]
 
   [if-any allow_edit]
     <tr>
