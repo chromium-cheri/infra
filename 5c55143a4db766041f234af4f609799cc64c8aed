@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3e735620_ac465e8c",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-20T01:42:39Z",
+      "side": 1,
+      "message": "I find it cleaner to tag inline right inside corresponding clock.Sleep(...) call...",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 39
+      },
+      "revId": "5c55143a4db766041f234af4f609799cc64c8aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
