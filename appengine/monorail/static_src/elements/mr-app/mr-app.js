@@ -73,7 +73,7 @@ export class MrApp extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      formsToCheck: state.formsToCheck,
+      dirtyForms: state.dirtyForms,
       prevContext: state.prevContext,
     };
   }
@@ -104,18 +104,10 @@ export class MrApp extends ReduxMixin(PolymerElement) {
 
       // Check if there were forms with unsaved data before loading the next
       // page.
-      const isDirty = this.formsToCheck.some((form) => {
-        if (Object.keys(form.getDelta()).length !== 0) {
-          return true;
-        }
-        if (form.getCommentContent()) {
-          return true;
-        }
-        return false;
-      });
+      const isDirty = Object.values(this.dirtyForms).some(Boolean);
       if (!isDirty || confirm('Discard your changes?')) {
         // Clear the forms to be checked, since we're navigating away.
-        this.dispatchAction({type: actionType.CLEAR_FORMS_TO_CHECK});
+        this.dispatchAction({type: actionType.CLEAR_DIRTY_FORMS});
       } else {
         Object.assign(ctx, this._currentContext);
         // Set ctx.handled to false, so we don't push the state to browser's
