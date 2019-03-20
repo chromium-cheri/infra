@@ -217,7 +217,7 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
             Editing approval: [[phaseName]] &gt; [[fieldName]]
           </h4>
           <mr-edit-metadata
-            id="metadataForm"
+            id="metadataForm[[fieldName]]"
             approvers="[[approvers]]"
             field-defs="[[fieldDefs]]"
             statuses="[[_availableStatuses]]"
@@ -351,13 +351,15 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
   }
 
   reset(issue) {
-    const form = this.shadowRoot.querySelector('#metadataForm');
+    const form = this.shadowRoot.querySelector(
+      `#metadataForm${this.fieldName}`);
     if (!form) return;
     form.reset();
   }
 
   save() {
-    const form = this.shadowRoot.querySelector('#metadataForm');
+    const form = this.shadowRoot.querySelector(
+      `#metadataForm${this.fieldName}`);
     const loads = loadAttachments(form.newAttachments);
 
     const commentContent = form.getCommentContent();
