@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "5f59727d_24b272cc",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T08:54:12Z",
+      "side": 1,
+      "message": "my expectation is that you\u0027ll actually do this soonish and as a result cover this whole function with a test or two.",
+      "range": {
+        "startLine": 109,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 64
+      },
+      "revId": "8a85ce4ae0641d3b219771a9b09c86d3d38042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "db3e539c_98cf6509",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 4
