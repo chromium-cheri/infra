@@ -1,0 +1,58 @@
+// Copyright 2019 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+package arquebus.config;
+
+import "google/protobuf/duration.proto";
+
+option go_package = "config";
+
+// Config is the service-wide configuration data for Arquebus
+message Config {
+    // AccessGroup is the luci-auth group who has access to admin pages and
+    // APIs.
+    string access_group = 1;
+
+    // The endpoint for Monorail APIs.
+    string monorail_hostname = 2;
+
+    // A list of Assigner config(s).
+    repeated Assigner assigners = 3;
+}
+
+
+message IssueQuery {
+  string q = 1;
+  repeated string project_names = 2;
+}
+
+// Assigner contains specifications for an Assigner job.
+message Assigner {
+  // The unique ID of a gi:qven assigner.
+  string assigner_id = 1;
+
+  // The owner of a given assigner.
+  repeated string owners = 2;
+
+  // A duration that should be elapsed after an assigner run, but before
+  // the next one.
+  google.protobuf.Duration interval = 3;
+
+  // IssueQuery describes the search criteria to look for issues to assign.
+  IssueQuery issue_query = 4;
+
+  // The name of a rotation to assign open tickets to.
+  // If more than one trooper rotations are given, Assigner iterates the
+  // given rotations in the specified order, and picks the first trooper.
+  repeated string rotations = 5;
+
+  // If DryRun is set, a given Assigner doesn't assign issues to the given
+  // rotation.
+  bool dry_run = 6;
+
+  // A description shown on UI for a given Assigner object.
+  string description = 7;
+}
