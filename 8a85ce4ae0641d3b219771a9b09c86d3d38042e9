@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e9978594_8f091e77",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T08:53:04Z",
+      "side": 1,
+      "message": "note that error will already contain \"assigner\" because of prior Enter() call will be part of it.",
+      "range": {
+        "startLine": 106,
+        "startChar": 23,
+        "endLine": 106,
+        "endChar": 31
+      },
+      "revId": "8a85ce4ae0641d3b219771a9b09c86d3d38042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db3e539c_98cf6509",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T08:53:04Z",
+      "side": 1,
+      "message": "nit: sorry, my bad in expressing myself. I wanted to say stick as a comment (e.g. as first line of the function) but not actual function doc.",
+      "range": {
+        "startLine": 116,
+        "startChar": 61,
+        "endLine": 117,
+        "endChar": 26
+      },
+      "revId": "8a85ce4ae0641d3b219771a9b09c86d3d38042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "deef3514_4aad8413",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T08:53:04Z",
+      "side": 1,
+      "message": "now it\u0027s confusing again whether duration is:\n * between end of previous and start of next run.\n * between start of previous and start of next run.",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "8a85ce4ae0641d3b219771a9b09c86d3d38042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e850bcde_a5f6dfa2",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T08:53:04Z",
+      "side": 1,
+      "message": "assigns",
+      "range": {
+        "startLine": 55,
+        "startChar": 69,
+        "endLine": 55,
+        "endChar": 75
+      },
+      "revId": "8a85ce4ae0641d3b219771a9b09c86d3d38042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "329e5e4c_8231a6f0",
+        "filename": "go/src/infra/appengine/arquebus/app/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T08:53:04Z",
+      "side": 1,
+      "message": "nit: lowercase\ni\u0027m yet to see upper case one; I think it\u0027s customarily lowercase, such that default case sensitive grep would find this doc line.",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "8a85ce4ae0641d3b219771a9b09c86d3d38042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
