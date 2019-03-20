@@ -141,6 +141,10 @@ type Assigner struct {
 	// An email list of the owners of the Assigner.
 	Owners []string `protobuf:"bytes,2,rep,name=owners,proto3" json:"owners,omitempty"`
 	// The duration between each Assigner run.
+	//
+	// The assigner is scheduled to run every a given interval, specified in this
+	// field. Effectively, this is the interval between the start of two
+	// consecutive schedules.
 	Interval *duration.Duration `protobuf:"bytes,3,opt,name=interval,proto3" json:"interval,omitempty"`
 	// IssueQuery describes the search criteria to look for issues to assign.
 	IssueQuery *IssueQuery `protobuf:"bytes,4,opt,name=issue_query,json=issueQuery,proto3" json:"issue_query,omitempty"`
@@ -148,7 +152,7 @@ type Assigner struct {
 	//
 	// All the values should be the name of a rotation in RotaNG. If multiple
 	// rotations are specified, Assigner iterates the rotations in the order
-	// until it finds a currently available trooper/oncaller, and then assign
+	// until it finds a currently available trooper/oncaller, and then assigns
 	// open issues to the trooper/oncaller.
 	Rotations []string `protobuf:"bytes,5,rep,name=rotations,proto3" json:"rotations,omitempty"`
 	// If DryRun is set, Assigner doesn't update the found issues.
