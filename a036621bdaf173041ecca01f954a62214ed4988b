@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6fb8ef3_5113fbe3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T04:41:49Z",
+      "side": 1,
+      "message": "this is about builders and I agree.\n\nbut it doesn\u0027t mean there must be 2 recipes, one recipe is fine.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 0
+      },
+      "revId": "a036621bdaf173041ecca01f954a62214ed4988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9edf44b9_699ea51c",
+        "filename": "recipes/recipe_modules/tarballs/__init__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T04:41:49Z",
+      "side": 1,
+      "message": ":( this slows simulation and shouldn\u0027t be happening in new code.",
+      "revId": "a036621bdaf173041ecca01f954a62214ed4988b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
