@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13a93aef_db7cdf94",
+        "filename": "appengine/cr-buildbucket/test/bbutil_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-20T19:38:52Z",
+      "side": 1,
+      "message": "how would it escape \u0027\\\u0027 itself?",
+      "range": {
+        "startLine": 14,
+        "startChar": 11,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "7ce9ff9c036be2ebb65e268802b154e91199de6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
