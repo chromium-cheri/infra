@@ -132,7 +132,7 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
           Editing phase: [[phaseName]]
         </h3>
         <mr-edit-metadata
-          id="metadataForm"
+          id="metadataForm[[phaseName]]"
           field-defs="[[fieldDefs]]"
           field-values="[[fieldValues]]"
           phase-name="[[phaseName]]"
@@ -231,14 +231,16 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
 
   cancel() {
     this.$.editPhase.close();
+    this.reset();
   }
 
   reset() {
-    this.$.metadataForm.reset();
+    this.shadowRoot.querySelector(`#metadataForm${this.phaseName}`).reset();
   }
 
   save() {
-    const form = this.shadowRoot.querySelector('#metadataForm');
+    const form = this.shadowRoot.querySelector(
+      `#metadataForm${this.phaseName}`);
     const delta = form.getDelta();
 
     if (delta.fieldValsAdd) {
