@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "72778d1b_838d9aa4",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T22:13:17Z",
+      "side": 1,
+      "message": "\"schedules\" is new confusing thing, and 3 extra lines IMO can be shortened to my prior proposal:\n\n// The duration between starts of consecutive Assigner runs.",
+      "parentUuid": "37d956c4_ca544708",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 46,
+        "endChar": 0
+      },
+      "revId": "8a85ce4ae0641d3b219771a9b09c86d3d38042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e850bcde_a5f6dfa2",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 4
@@ -272,6 +296,30 @@
       "side": 1,
       "message": "golint likes an uppercase.\n: app/frontend/frontend.go:15:1: package comment should be of the form \"Package frontend ...\"\n\nIn fact, all others, too.\n$ grep \"// Package\" * -r\nchromium_build_stats/app/app.go:// Package app implements chromium-build-stats.appspot.com services.\ncr-audit-commits/app/doc.go:// Package crauditcommits implements cr-audit-commits.appspot.com services.\ncrosskylabadmin/app/frontend/internal/datastore/botsummary/botsummary.go:// Package botsummary implements datastore bot summary access.\ncrosskylabadmin/api/fleet/v1/tasker.mock.pb.go:// Package fleet is a generated GoMock package.\ndepot_tools_metri\n....",
       "parentUuid": "329e5e4c_8231a6f0",
+      "range": {
+        "startLine": 15,
+        "startChar": 3,
+        "endLine": 15,
+        "endChar": 4
+      },
+      "revId": "8a85ce4ae0641d3b219771a9b09c86d3d38042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0849e402_592612ff",
+        "filename": "go/src/infra/appengine/arquebus/app/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-20T22:13:17Z",
+      "side": 1,
+      "message": "oh, i was outdated then! This is new. So, I have to use \"grep -i\" from now on...",
+      "parentUuid": "17d60c2f_de7551ed",
       "range": {
         "startLine": 15,
         "startChar": 3,
