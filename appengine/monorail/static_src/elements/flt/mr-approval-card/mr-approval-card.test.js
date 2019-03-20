@@ -135,6 +135,7 @@ suite('mr-approval-card', () => {
 
     element.statusEnum = 'APPROVED';
 
+    console.log(element._availableStatuses);
     assert.equal(element._availableStatuses.length, 5);
     assert.equal(element._availableStatuses[0].status, 'NeedsReview');
     assert.equal(element._availableStatuses[1].status, 'ReviewRequested');

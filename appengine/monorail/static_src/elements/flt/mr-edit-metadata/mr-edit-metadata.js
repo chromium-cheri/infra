@@ -10,10 +10,13 @@ import '@vaadin/vaadin-upload/vaadin-upload.js';
 import '@vaadin/vaadin-upload/theme/lumo/vaadin-upload.js';
 import '../../chops/chops-checkbox/chops-checkbox.js';
 import '../../mr-error/mr-error.js';
+import {displayNameToUserRef, componentStringToRef, labelStringToRef,
+  issueStringToRef, statusStringToEnum} from '../../shared/converters.js';
+import {loadAttachments} from '../../shared/helpers.js';
 import '../shared/mr-flt-styles.js';
 import {MetadataMixin} from '../shared/metadata-mixin.js';
 import {selectors} from '../../redux/selectors.js';
-import {actionType} from '../../redux/redux-mixin.js';
+import {actionType, actionCreator} from '../../redux/redux-mixin.js';
 import './mr-edit-field.js';
 import './mr-edit-status.js';
 
@@ -480,49 +483,78 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
     this.shadowRoot.querySelector('#commentText').focus();
   }
 
+  upload(message) {
+    message.sendEmail = this.sendEmail;
+
+    const comment = this.getComment();
+    if (comment) {
+      message.commentContent = comment;
+    }
+
+    const deltaKey = this.isApproval ? 'approvalDelta' : 'delta';
+    message[deltaKey] = this.getDelta(message, deltaKey);
+
+    const loads = loadAttachments(this.newAttachments);
+    Promise.all(loads).then((uploads) => {
+      if (uploads && uploads.length) {
+        message.uploads = uploads;
+      }
+
+      if (message.commentContent || message.delta || message.uploads) {
+        const method = this.isApproval
+          ? actionCreator.updateApproval
+          : actionCreator.updateIssue;
+        this.dispatchAction(method(message));
+      }
+    }).catch((reason) => {
+      console.error('loading file for attachment: ', reason);
+    });
+  }
+
+  getComment() {
+    if (!this.isConnected) return '';
+
+    const commentContent = this.shadowRoot.querySelector('#commentText').value;
+    return commentContent;
+  }
+
   getDelta() {
-    if (!this.isConnected) {
-      return {};
-    }
+    if (!this.isConnected || !this._canEditIssue) return {};
 
-    const result = {};
     const root = this.shadowRoot;
-
-    const commentContent = root.querySelector('#commentText').value;
-    if (commentContent) {
-      result['comment'] = commentContent;
-    }
-
-    if (!this._canEditIssue) {
-      return result;
-    }
-
-    const statusInput = root.querySelector('#statusInput');
-    if (statusInput) {
-      Object.assign(result, statusInput.getDelta());
-    }
+    const delta = {};
 
     if (this.isApproval) {
+      const statusInput = root.querySelector('#statusInput');
+      if (statusInput) {
+        Object.assign(delta, statusInput.getDelta(this.projectName));
+        delta.status = statusStringToEnum(delta.status);
+      }
       if (this.hasApproverPrivileges) {
         const approversInput = root.querySelector('#approversInput');
         const approversAdded = approversInput.getValuesAdded();
         if (approversAdded && approversAdded.length) {
-          result['approversAdded'] = approversAdded;
+          delta.approverRefsAdd = approversAdded.map(displayNameToUserRef);
         }
         const approversRemoved = approversInput.getValuesRemoved();
         if (approversRemoved && approversRemoved.length) {
-          result['approversRemoved'] = approversRemoved;
+          delta.approverRefsRemove = approversRemoved.map(
+            displayNameToUserRef);
         }
       }
     } else {
       // TODO(zhangtiff): Consider representing baked-in fields such as owner,
       // cc, and status similarly to custom fields to reduce repeated code.
+      const statusInput = root.querySelector('#statusInput');
+      if (statusInput) {
+        Object.assign(delta, statusInput.getDelta(this.projectName));
+      }
 
       const summaryInput = root.querySelector('#summaryInput');
       if (summaryInput) {
         const newSummary = summaryInput.value;
         if (newSummary !== this.summary) {
-          result['summary'] = newSummary;
+          delta.summary = newSummary;
         }
       }
 
@@ -530,24 +562,26 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
       if (ownerInput) {
         const newOwner = ownerInput.getValue();
         if (newOwner !== this.ownerName) {
-          result['owner'] = newOwner;
+          delta.owner = displayNameToUserRef(newOwner);
         }
       }
 
-      this._addListChangesToDelta(result, 'labelsInput',
-        'labelsAdded', 'labelsRemoved');
+      this._addListChangesToDelta(delta, 'labelsInput',
+        'labelRefsAdd', 'labelRefsRemove', labelStringToRef);
 
-      this._addListChangesToDelta(result, 'ccInput',
-        'ccAdded', 'ccRemoved');
+      this._addListChangesToDelta(delta, 'ccInput',
+        'ccRefsAdd', 'ccRefsRemove', displayNameToUserRef);
 
-      this._addListChangesToDelta(result, 'componentsInput',
-        'componentsAdded', 'componentsRemoved');
+      this._addListChangesToDelta(delta, 'componentsInput',
+        'componentRefsAdd', 'componentsRefsRemove', componentStringToRef);
 
-      this._addListChangesToDelta(result, 'blockedOnInput',
-        'blockedOnAdded', 'blockedOnRemoved');
+      this._addListChangesToDelta(delta, 'blockedOnInput',
+        'blockedOnRefsAdd', 'blockedOnRefsRemove',
+        issueStringToRef.bind(this.projectName));
 
-      this._addListChangesToDelta(result, 'blockingInput',
-        'blockingAdded', 'blockingRemoved');
+      this._addListChangesToDelta(delta, 'blockingInput',
+        'blockingRefsAdd', 'blockingRefsRemove',
+        issueStringToRef.bind(this.projectName));
     }
 
     let fieldValuesAdded = [];
@@ -583,13 +617,13 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
     });
 
     if (fieldValuesAdded.length) {
-      result['fieldValuesAdded'] = fieldValuesAdded;
+      delta.fieldValsAdd = fieldValuesAdded;
     }
     if (fieldValuesRemoved.length) {
-      result['fieldValuesRemoved'] = fieldValuesRemoved;
+      delta.fieldValsRemove = fieldValuesRemoved;
     }
 
-    return result;
+    return delta;
   }
 
   toggleNicheFields() {

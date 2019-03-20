@@ -5,6 +5,7 @@
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
+import {issueStringToRef} from '../../shared/converters.js';
 import '../shared/mr-flt-styles.js';
 import './mr-edit-field.js';
 
@@ -117,7 +118,7 @@ export class MrEditStatus extends PolymerElement {
     };
   }
 
-  getDelta() {
+  getDelta(projectName) {
     const result = {};
     const root = this.shadowRoot;
 
@@ -130,12 +131,13 @@ export class MrEditStatus extends PolymerElement {
     }
 
     if (this.status === 'Duplicate' && !this._showMergedInto) {
-      result['mergedInto'] = '';
+      result['mergedIntoRef'] = {};
     } else if (this._showMergedInto) {
       const newMergedInto = root.querySelector(
         '#mergedIntoInput').getValue();
       if (newMergedInto !== this.mergedInto) {
-        result['mergedInto'] = newMergedInto;
+        result['mergedIntoRef'] = issueStringToRef(
+          projectName, newMergedInto);
       }
     }
 

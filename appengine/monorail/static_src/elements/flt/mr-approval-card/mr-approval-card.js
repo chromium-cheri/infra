@@ -10,6 +10,7 @@ import '@polymer/iron-collapse/iron-collapse.js';
 import {selectors} from '../../redux/selectors.js';
 import {ReduxMixin, actionCreator} from '../../redux/redux-mixin.js';
 import * as user from '../../redux/user.js';
+import {statusEnumToString} from '../../shared/converters.js';
 import {fieldTypes} from '../../shared/field-types.js';
 import '../../mr-comment-content/mr-description.js';
 import '../mr-comment-list/mr-comment-list.js';
@@ -20,28 +21,6 @@ import '../shared/mr-flt-styles.js';
 
 const APPROVER_RESTRICTED_STATUSES = new Set(
   ['NA', 'Approved', 'NotApproved']);
-
-const STATUS_ENUM_TO_TEXT = {
-  '': 'NotSet',
-  'NEEDS_REVIEW': 'NeedsReview',
-  'NA': 'NA',
-  'REVIEW_REQUESTED': 'ReviewRequested',
-  'REVIEW_STARTED': 'ReviewStarted',
-  'NEED_INFO': 'NeedInfo',
-  'APPROVED': 'Approved',
-  'NOT_APPROVED': 'NotApproved',
-};
-
-const TEXT_TO_STATUS_ENUM = {
-  'NotSet': 'NOT_SET',
-  'NeedsReview': 'NEEDS_REVIEW',
-  'NA': 'NA',
-  'ReviewRequested': 'REVIEW_REQUESTED',
-  'ReviewStarted': 'REVIEW_STARTED',
-  'NeedInfo': 'NEED_INFO',
-  'Approved': 'APPROVED',
-  'NotApproved': 'NOT_APPROVED',
-};
 
 const STATUS_CLASS_MAP = {
   'NotSet': 'status-notset',
@@ -357,33 +336,18 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
   }
 
   save() {
-    const form = this.$.metadataForm;
-    const data = form.getDelta();
-    const sendEmail = form.sendEmail;
-    const loads = loadAttachments(form.newAttachments);
-    const delta = this._generateDelta(data);
-
-    Promise.all(loads).then((uploads) => {
-      if (data.comment || Object.keys(delta).length > 0 ||
-          uploads.length > 0) {
-        this.dispatchAction(actionCreator.updateApproval({
-          issueRef: {
-            projectName: this.projectName,
-            localId: this.issueId,
-          },
-          fieldRef: {
-            type: fieldTypes.APPROVAL_TYPE,
-            fieldName: this.fieldName,
-          },
-          commentContent: data.comment,
-          approvalDelta: delta,
-          uploads: uploads,
-          sendEmail: sendEmail,
-        }));
-      }
-    }).catch((reason) => {
-      console.error('loading file for attachment: ', reason);
-    });
+    const form = this.shadowRoot.querySelector('#metadataForm');
+    const message = {
+      issueRef: {
+        projectName: this.projectName,
+        localId: this.issueId,
+      },
+      fieldRef: {
+        type: fieldTypes.APPROVAL_TYPE,
+        fieldName: this.fieldName,
+      },
+    };
+    form.upload(message);
   }
 
   toggleCard(evt) {
@@ -396,39 +360,6 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
     if (evt && evt.detail && evt.detail.callback) {
       evt.detail.callback();
     }
-  }
-
-  _generateDelta(data) {
-    let delta = {};
-
-    if (data.status) {
-      delta['status'] = TEXT_TO_STATUS_ENUM[data.status];
-    }
-
-    const approversAdded = data.approversAdded || [];
-    const approversRemoved = data.approversRemoved || [];
-
-    if (approversAdded.length > 0) {
-      delta['approverRefsAdd'] = this._displayNamesToUserRefs(
-        approversAdded);
-    }
-
-    if (approversRemoved.length > 0) {
-      delta['approverRefsRemove'] = this._displayNamesToUserRefs(
-        approversRemoved);
-    }
-
-    const fieldValuesAdded = data.fieldValuesAdded || [];
-    const fieldValuesRemoved = data.fieldValuesRemoved || [];
-
-    if (fieldValuesAdded.length) {
-      delta['fieldValsAdd'] = data.fieldValuesAdded;
-    }
-
-    if (fieldValuesRemoved.length) {
-      delta['fieldValsRemove'] = data.fieldValuesRemoved;
-    }
-    return delta;
   }
 
   _displayNamesToUserRefs(list) {
@@ -447,7 +378,7 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
   }
 
   _computeStatus(statusEnum) {
-    return STATUS_ENUM_TO_TEXT[statusEnum || ''];
+    return statusEnumToString(statusEnum);
   }
 
   _computeStatusIcon(cl) {

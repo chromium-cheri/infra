@@ -92,7 +92,10 @@ suite('mr-edit-metadata', () => {
       'chromium:1234');
     assert.deepEqual(element.getDelta(), {
       status: 'Duplicate',
-      mergedInto: 'chromium:1234',
+      mergedIntoRef: {
+        projectName: 'chromium',
+        localId: 1234,
+      },
     });
   });
 
@@ -129,7 +132,7 @@ suite('mr-edit-metadata', () => {
     element.shadowRoot.querySelector(
       '#testFieldInput').setValue('test value');
     assert.deepEqual(element.getDelta(), {
-      fieldValuesAdded: [
+      fieldValsAdd: [
         {
           fieldRef: {
             fieldName: 'testField',
@@ -139,6 +142,15 @@ suite('mr-edit-metadata', () => {
         },
       ],
     });
+  });
+
+  test('we can get comment content', () => {
+    element.shadowRoot.querySelector('#commentText').value = 'test value';
+    assert.equal(element.getComment(), 'test value');
+  });
+
+  test('comment content is empty if not changed', () => {
+    assert.equal(element.getComment(), '');
   });
 
   test('_optionsForField computes options for fieldDef', () => {
@@ -191,7 +203,7 @@ suite('mr-edit-metadata', () => {
     element.shadowRoot.querySelector(
       '#enumFieldInput').setValue(['one', 'two']);
     assert.deepEqual(element.getDelta(), {
-      fieldValuesAdded: [
+      fieldValsAdd: [
         {
           fieldRef: {
             fieldName: 'enumField',
