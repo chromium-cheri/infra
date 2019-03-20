@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b66b09_f623b589",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-20T19:43:54Z",
+      "side": 1,
+      "message": "Can you put the subquery upfront with the WITH statement?",
+      "revId": "7d7b81b185cd2b561b62d8e8817152a55c6f5cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14e48d26_c917ed5f",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-20T19:43:54Z",
+      "side": 1,
+      "message": "The fact that you put every in uppercase makes it look like it\u0027s a keyword but that\u0027s a name. I find it confusing personally.",
+      "range": {
+        "startLine": 127,
+        "startChar": 7,
+        "endLine": 127,
+        "endChar": 17
+      },
+      "revId": "7d7b81b185cd2b561b62d8e8817152a55c6f5cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37576fa5_a5167df6",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-20T19:43:54Z",
+      "side": 1,
+      "message": "I\u0027d recommend to include an ORDER BY, since it\u0027s going to be needed anyway.",
+      "revId": "7d7b81b185cd2b561b62d8e8817152a55c6f5cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78d4bfd7_9f1938aa",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 3
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-20T19:43:54Z",
+      "side": 1,
+      "message": "I\u0027d say ORDER BY too.",
+      "revId": "7d7b81b185cd2b561b62d8e8817152a55c6f5cdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
