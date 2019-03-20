@@ -22,6 +22,30 @@
       "revId": "8c5837380e87735c45b25b418a4921afaf589dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b885dc98_260c6ace",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-03-20T18:59:37Z",
+      "side": 1,
+      "message": "(Also: other instances where tricium-prod appears above and below)",
+      "parentUuid": "150f84e9_06069713",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 16
+      },
+      "revId": "8c5837380e87735c45b25b418a4921afaf589dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
