@@ -27,6 +27,7 @@ DEPS = [
   'recipe_engine/runtime',
   'recipe_engine/step',
   'omahaproxy',
+  'tarballs',
 ]
 
 # Sometimes a revision will be bad because the checkout will fail, causing
@@ -43,29 +44,6 @@ def gsutil_upload(api, source, bucket, dest, args):
   api.gsutil.upload(source, bucket, dest, args, name=str('upload ' + dest))
 
 
-def published_full_tarball(version, ls_result):
-  return 'chromium-%s.tar.xz' % version in ls_result
-
-
-def published_lite_tarball(version, ls_result):
-  return 'chromium-%s-lite.tar.xz' % version in ls_result
-
-
-def published_test_tarball(version, ls_result):
-  return 'chromium-%s-testdata.tar.xz' % version in ls_result
-
-
-def published_nacl_tarball(version, ls_result):
-  return 'chromium-%s-nacl.tar.xz' % version in ls_result
-
-
-def published_all_tarballs(version, ls_result):
-  return (published_full_tarball(version, ls_result) and
-          published_lite_tarball(version, ls_result) and
-          published_test_tarball(version, ls_result) and
-          published_nacl_tarball(version, ls_result))
-
-
 @recipe_api.composite_step
 def export_tarball(api, args, source, destination):
   try:
@@ -78,7 +56,7 @@ def export_tarball(api, args, source, destination):
     gsutil_upload(
         api,
         api.path.join(temp_dir, source),
-        'chromium-browser-official',
+        api.tarballs.GS_BUCKET,
         destination,
         args=['-a', 'public-read'])
 
@@ -91,7 +69,7 @@ def export_tarball(api, args, source, destination):
     gsutil_upload(
         api,
         api.raw_io.input(hashes_result.raw_io.output),
-        'chromium-browser-official',
+        api.tarballs.GS_BUCKET,
         destination + '.hashes',
         args=['-a', 'public-read'])
   finally:
@@ -173,8 +151,8 @@ def export_lite_tarball(api, version):
          '--verbose',
          '--progress',
          '--src-dir', dest_dir],
-        'chromium-%s.tar.xz' % version,
-        'chromium-%s-lite.tar.xz' % version)
+        api.tarballs.full_tarball(version),
+        api.tarballs.lite_tarball(version))
 
 
 @recipe_api.composite_step
@@ -197,14 +175,12 @@ def export_nacl_tarball(api, version):
          '--verbose',
          '--progress',
          '--src-dir', dest_dir],
-        'chromium-%s.tar.xz' % version,
-        'chromium-%s-nacl.tar.xz' % version)
+        api.tarballs.full_tarball(version),
+        api.tarballs.nacl_tarball(version))
 
 
 def RunSteps(api):
   if 'version' not in api.properties:
-    ls_result = api.gsutil(['ls', 'gs://chromium-browser-official/'],
-                           stdout=api.raw_io.output()).stdout
     missing_releases = set()
     # TODO(phajdan.jr): find better solution than hardcoding version number.
     # We do that currently (carryover from a solution this recipe is replacing)
@@ -215,25 +191,19 @@ def RunSteps(api):
       if release['channel'] not in ('stable', 'beta', 'dev', 'canary'):
         continue
       version = release['version']
-      if not published_all_tarballs(version, ls_result):
+      if not api.tarballs.published_all_tarballs(version):
         missing_releases.add(version)
     for version in missing_releases:
       if version not in BLACKLISTED_VERSIONS:
-        if api.runtime.is_luci:
-          api.scheduler.emit_trigger(
-              api.scheduler.BuildbucketTrigger(properties={'version': version}),
-              project='infra',
-              jobs=['publish_tarball'])
-        else:
-          # TODO(tandrii, thomasanderson): remove post LUCI migration.
-          api.trigger({'buildername': 'publish_tarball', 'version': version})
+        api.scheduler.emit_trigger(
+            api.scheduler.BuildbucketTrigger(properties={'version': version}),
+            project='infra',
+            jobs=['publish_tarball'])
     return
 
   version = api.properties['version']
 
-  ls_result = api.gsutil(['ls', 'gs://chromium-browser-official/'],
-                         stdout=api.raw_io.output()).stdout
-  if published_all_tarballs(version, ls_result):
+  if api.tarballs.published_all_tarballs(version):
     return
 
   api.gclient.set_config('chromium')
@@ -304,7 +274,7 @@ def RunSteps(api):
       api.file.rmtree('rmtree temp dir', temp_dir)
 
   with api.step.defer_results():
-    if not published_full_tarball(version, ls_result):
+    if not api.tarballs.published_full_tarball(version):
       export_tarball(
           api,
           # Verbose output helps avoid a buildbot timeout when no output
@@ -314,24 +284,17 @@ def RunSteps(api):
            '--verbose',
            '--progress',
            '--src-dir', api.path['checkout']],
-          'chromium-%s.tar.xz' % version,
-          'chromium-%s.tar.xz' % version)
+          api.tarballs.full_tarball(version),
+          api.tarballs.full_tarball(version))
 
       # Trigger a tarball build now that the full tarball has been uploaded.
-      if api.runtime.is_luci:
-        api.scheduler.emit_trigger(
-            api.scheduler.BuildbucketTrigger(properties={'version': version}),
-            project='infra',
-            jobs=['Build From Tarball'],
-        )
-      else:
-        # TODO(tandrii, thomasanderson): remove post LUCI migration.
-        api.trigger({
-            'builder_name': 'Build From Tarball',
-            'properties': {'version': version},
-        })
+      api.scheduler.emit_trigger(
+          api.scheduler.BuildbucketTrigger(properties={'version': version}),
+          project='infra',
+          jobs=['Build From Tarball'],
+      )
 
-    if not published_test_tarball(version, ls_result):
+    if not api.tarballs.published_test_tarball(version):
       export_tarball(
           api,
           # Verbose output helps avoid a buildbot timeout when no output
@@ -341,64 +304,43 @@ def RunSteps(api):
            '--verbose',
            '--progress',
            '--src-dir', api.path['checkout']],
-          'chromium-%s.tar.xz' % version,
-          'chromium-%s-testdata.tar.xz' % version)
+          api.tarballs.full_tarball(version),
+          api.tarballs.test_tarball(version))
 
-    if not published_lite_tarball(version, ls_result):
+    if not api.tarballs.published_lite_tarball(version):
       export_lite_tarball(api, version)
 
-    if not published_nacl_tarball(version, ls_result):
+    if not api.tarballs.published_nacl_tarball(version):
       export_nacl_tarball(api, version)
 
 
 def GenTests(api):
-  # TODO(tandrii, thomasanderson): remove this test post LUCI migration.
-  yield (
-    api.test('basic.legacy') +
-    api.properties.generic(version='69.0.3493.0') +
-    api.platform('linux', 64) +
-    api.step_data('gsutil ls', stdout=api.raw_io.output('')) +
-    api.path.exists(api.path['checkout'].join(
-        'third_party', 'node', 'node_modules.tar.gz.sha1'))
-  )
-
   yield (
     api.test('basic') +
     api.runtime(is_luci=True, is_experimental=False) +
     api.properties.generic(version='69.0.3493.0') +
     api.platform('linux', 64) +
-    api.step_data('gsutil ls', stdout=api.raw_io.output('')) +
+    api.tarballs.available_versions([]) +
     api.path.exists(api.path['checkout'].join(
         'third_party', 'node', 'node_modules.tar.gz.sha1'))
   )
 
   yield (
     api.test('dupe') +
+    api.runtime(is_luci=True, is_experimental=False) +
     api.properties.generic(version='69.0.3493.0') +
     api.platform('linux', 64) +
-    api.step_data('gsutil ls', stdout=api.raw_io.output(
-        'gs://chromium-browser-official/chromium-69.0.3493.0.tar.xz\n'
-        'gs://chromium-browser-official/chromium-69.0.3493.0-lite.tar.xz\n'
-        'gs://chromium-browser-official/chromium-69.0.3493.0-testdata.tar.xz\n'
-        'gs://chromium-browser-official/chromium-69.0.3493.0-nacl.tar.xz\n'
-    ))
+    api.tarballs.available_versions(['69.0.3493.0'])
   )
 
   yield (
     api.test('clang-no-fuchsia') +
+    api.runtime(is_luci=True, is_experimental=False) +
     api.properties.generic(version='71.0.3551.0') +
     api.platform('linux', 64) +
-    api.step_data('gsutil ls', stdout=api.raw_io.output('')) +
+    api.tarballs.available_versions([]) +
     api.path.exists(api.path['checkout'].join(
         'third_party', 'node', 'node_modules.tar.gz.sha1'))
-  )
-
-  # TODO(tandrii, thomasanderson): remove this test post LUCI migration.
-  yield (
-    api.test('trigger.legacy') +
-    api.properties.generic() +
-    api.platform('linux', 64) +
-    api.step_data('gsutil ls', stdout=api.raw_io.output(''))
   )
 
   yield (
@@ -406,5 +348,5 @@ def GenTests(api):
     api.runtime(is_luci=True, is_experimental=False) +
     api.properties.generic() +
     api.platform('linux', 64) +
-    api.step_data('gsutil ls', stdout=api.raw_io.output(''))
+    api.tarballs.available_versions([])
   )

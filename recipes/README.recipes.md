@@ -11,6 +11,7 @@
   * [recipe_autoroller](#recipe_modules-recipe_autoroller)
   * [support_3pp](#recipe_modules-support_3pp) &mdash; Allows uniform cross-compiliation, version tracking and archival for third-party software packages (libs+tools) for distribution via CIPD.
   * [sync_submodules](#recipe_modules-sync_submodules)
+  * [tarballs](#recipe_modules-tarballs)
   * [third_party_packages](#recipe_modules-third_party_packages)
   * [windows_sdk](#recipe_modules-windows_sdk)
 
@@ -581,6 +582,31 @@ Args:
   deps_path_prefix: path prefix used to filter out DEPS. DEPS with the
       prefix are included.
   disable_path_prefix: disable filtering out DEPS by path prefix.
+### *recipe_modules* / [tarballs](/recipes/recipe_modules/tarballs)
+
+[DEPS](/recipes/recipe_modules/tarballs/__init__.py#5): [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io]
+
+#### **class [TarballsApi](/recipes/recipe_modules/tarballs/api.py#8)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+
+API for querying artifacts produced by publish_tarball recipe.
+
+&emsp; **@staticmethod**<br>&mdash; **def [full\_tarball](/recipes/recipe_modules/tarballs/api.py#26)(version):**
+
+&emsp; **@staticmethod**<br>&mdash; **def [lite\_tarball](/recipes/recipe_modules/tarballs/api.py#30)(version):**
+
+&emsp; **@staticmethod**<br>&mdash; **def [nacl\_tarball](/recipes/recipe_modules/tarballs/api.py#38)(version):**
+
+&mdash; **def [published\_all\_tarballs](/recipes/recipe_modules/tarballs/api.py#42)(self, version):**
+
+&mdash; **def [published\_full\_tarball](/recipes/recipe_modules/tarballs/api.py#48)(self, version):**
+
+&mdash; **def [published\_lite\_tarball](/recipes/recipe_modules/tarballs/api.py#51)(self, version):**
+
+&mdash; **def [published\_nacl\_tarball](/recipes/recipe_modules/tarballs/api.py#57)(self, version):**
+
+&mdash; **def [published\_test\_tarball](/recipes/recipe_modules/tarballs/api.py#54)(self, version):**
+
+&emsp; **@staticmethod**<br>&mdash; **def [test\_tarball](/recipes/recipe_modules/tarballs/api.py#34)(version):**
 ### *recipe_modules* / [third\_party\_packages](/recipes/recipe_modules/third_party_packages)
 
 [DEPS](/recipes/recipe_modules/third_party_packages/__init__.py#5): [depot\_tools/cipd][depot_tools/recipe_modules/cipd], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/gitiles][depot_tools/recipe_modules/gitiles], [windows\_sdk](#recipe_modules-windows_sdk), [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/step][recipe_engine/recipe_modules/step], [recipe\_engine/url][recipe_engine/recipe_modules/url]
@@ -887,29 +913,19 @@ Pushes a trivial CL to Gerrit to verify git authentication works on LUCI.
 &mdash; **def [RunSteps](/recipes/recipes/master_manager_config.py#20)(api):**
 ### *recipes* / [publish\_tarball](/recipes/recipes/publish_tarball.py)
 
-[DEPS](/recipes/recipes/publish_tarball.py#11): [build/chromium][build/recipe_modules/chromium], [build/trigger][build/recipe_modules/trigger], [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [omahaproxy](#recipe_modules-omahaproxy), [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime], [recipe\_engine/scheduler][recipe_engine/recipe_modules/scheduler], [recipe\_engine/step][recipe_engine/recipe_modules/step]
+[DEPS](/recipes/recipes/publish_tarball.py#11): [build/chromium][build/recipe_modules/chromium], [build/trigger][build/recipe_modules/trigger], [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/depot\_tools][depot_tools/recipe_modules/depot_tools], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/gsutil][depot_tools/recipe_modules/gsutil], [omahaproxy](#recipe_modules-omahaproxy), [tarballs](#recipe_modules-tarballs), [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/platform][recipe_engine/recipe_modules/platform], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime], [recipe\_engine/scheduler][recipe_engine/recipe_modules/scheduler], [recipe\_engine/step][recipe_engine/recipe_modules/step]
 
-&mdash; **def [RunSteps](/recipes/recipes/publish_tarball.py#204)(api):**
+&mdash; **def [RunSteps](/recipes/recipes/publish_tarball.py#182)(api):**
 
-&emsp; **@contextlib.contextmanager**<br>&mdash; **def [copytree\_checkout](/recipes/recipes/publish_tarball.py#101)(api):**
+&emsp; **@contextlib.contextmanager**<br>&mdash; **def [copytree\_checkout](/recipes/recipes/publish_tarball.py#79)(api):**
 
-&emsp; **@recipe_api.composite_step**<br>&mdash; **def [export\_lite\_tarball](/recipes/recipes/publish_tarball.py#112)(api, version):**
+&emsp; **@recipe_api.composite_step**<br>&mdash; **def [export\_lite\_tarball](/recipes/recipes/publish_tarball.py#90)(api, version):**
 
-&emsp; **@recipe_api.composite_step**<br>&mdash; **def [export\_nacl\_tarball](/recipes/recipes/publish_tarball.py#180)(api, version):**
+&emsp; **@recipe_api.composite_step**<br>&mdash; **def [export\_nacl\_tarball](/recipes/recipes/publish_tarball.py#158)(api, version):**
 
-&emsp; **@recipe_api.composite_step**<br>&mdash; **def [export\_tarball](/recipes/recipes/publish_tarball.py#69)(api, args, source, destination):**
+&emsp; **@recipe_api.composite_step**<br>&mdash; **def [export\_tarball](/recipes/recipes/publish_tarball.py#47)(api, args, source, destination):**
 
-&mdash; **def [gsutil\_upload](/recipes/recipes/publish_tarball.py#42)(api, source, bucket, dest, args):**
-
-&mdash; **def [published\_all\_tarballs](/recipes/recipes/publish_tarball.py#62)(version, ls_result):**
-
-&mdash; **def [published\_full\_tarball](/recipes/recipes/publish_tarball.py#46)(version, ls_result):**
-
-&mdash; **def [published\_lite\_tarball](/recipes/recipes/publish_tarball.py#50)(version, ls_result):**
-
-&mdash; **def [published\_nacl\_tarball](/recipes/recipes/publish_tarball.py#58)(version, ls_result):**
-
-&mdash; **def [published\_test\_tarball](/recipes/recipes/publish_tarball.py#54)(version, ls_result):**
+&mdash; **def [gsutil\_upload](/recipes/recipes/publish_tarball.py#43)(api, source, bucket, dest, args):**
 ### *recipes* / [recipe\_autoroller](/recipes/recipes/recipe_autoroller.py)
 
 [DEPS](/recipes/recipes/recipe_autoroller.py#7): [recipe\_autoroller](#recipe_modules-recipe_autoroller), [recipe\_engine/json][recipe_engine/recipe_modules/json], [recipe\_engine/properties][recipe_engine/recipe_modules/properties], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime], [recipe\_engine/time][recipe_engine/recipe_modules/time]
