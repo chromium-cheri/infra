@@ -1,4 +1,4 @@
-# Organization of the code.
+[[#]] Organization of the code.
 
 This document describes the structure of the RotaNG code.
 
