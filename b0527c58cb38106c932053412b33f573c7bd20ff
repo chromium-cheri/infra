@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b9ed68b_0e1531d2",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-20T19:27:03Z",
+      "side": 1,
+      "message": "trailing ws",
+      "range": {
+        "startLine": 79,
+        "startChar": 29,
+        "endLine": 79,
+        "endChar": 30
+      },
+      "revId": "b0527c58cb38106c932053412b33f573c7bd20ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
