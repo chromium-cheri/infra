@@ -46,6 +46,30 @@
       "revId": "8c5837380e87735c45b25b418a4921afaf589dbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b0e78e5_9be2e67b",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 2
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1115884
+      },
+      "writtenOn": "2019-03-20T19:38:12Z",
+      "side": 1,
+      "message": "Thx for catching. fixed.",
+      "parentUuid": "b885dc98_260c6ace",
+      "range": {
+        "startLine": 177,
+        "startChar": 3,
+        "endLine": 177,
+        "endChar": 16
+      },
+      "revId": "8c5837380e87735c45b25b418a4921afaf589dbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
