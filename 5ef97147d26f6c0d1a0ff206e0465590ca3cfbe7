@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a383429_44dbeaef",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-20T18:45:51Z",
+      "side": 1,
+      "message": "Thanks for refactoring this into an action creator! \n\nMentioned in my main comment on this CL, but this seems to not fetching ListTemplates and GetConfig in the demo. I\u0027m not sure why - I did a brief scan, and your logic seems fine/I don\u0027t notice any obvious bugs, but there might be something somewhere.",
+      "range": {
+        "startLine": 255,
+        "startChar": 4,
+        "endLine": 255,
+        "endChar": 52
+      },
+      "revId": "5ef97147d26f6c0d1a0ff206e0465590ca3cfbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82571e7f_b0000e45",
+        "filename": "appengine/monorail/static_src/elements/redux/user.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-20T18:45:51Z",
+      "side": 1,
+      "message": "Thanks for adding comments for state shape. This will be really helpful in the future.",
+      "revId": "5ef97147d26f6c0d1a0ff206e0465590ca3cfbe7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
