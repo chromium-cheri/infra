@@ -65,7 +65,13 @@ func (tsi *TrackerServerImpl) RefreshBots(ctx context.Context, req *fleet.Refres
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get bots from Swarming").Err()
 	}
-	utilization.ReportMetrics(ctx, bots)
+	if len(req.Selectors) == 0 {
+		// This is a somewhat hacky hook for reporting DUT utilization metrics. We
+		// only want to report metrics when the refreshed bots are not filtered, so
+		// that the metrics correspond to the whole DUT fleet.
+		utilization.ReportMetrics(ctx, bots)
+	}
+
 	bsm, err := botInfoToSummary(bots)
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to extract bot summary from bot info").Err()
