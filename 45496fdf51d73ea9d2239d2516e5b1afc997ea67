@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d92e6a16_c5a9d418",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-21T23:42:54Z",
+      "side": 1,
+      "message": "identity.to_bytes()",
+      "range": {
+        "startLine": 328,
+        "startChar": 34,
+        "endLine": 328,
+        "endChar": 61
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91abc00b_258ab9d8",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-21T23:42:54Z",
+      "side": 1,
+      "message": "these comments likely need an update now",
+      "range": {
+        "startLine": 933,
+        "startChar": 10,
+        "endLine": 940,
+        "endChar": 44
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad3a779a_9a82b5ac",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-21T23:42:54Z",
+      "side": 1,
+      "message": "There\u0027s a problem here. This transaction runs pretty soon after the build entity is created (since task queue delay is usually very small). So there\u0027s higher-than-usual chance that this transaction will fail with a contention error. It means the entire task queue task will be retried, which means we\u0027ll create ANOTHER Swarming task.\n\nNot sure how important that would be. Maybe not at all (if CreateTask RPC is slow). Also there\u0027s no reliable solution (until Swarming provides some way to call CreateTask idempotently).\n\nAnother related problem is that \u0027x-build-token\u0027 (or whatever its name) will be same for both Swarming tasks. So if we end up in the state when there are two Swarming tasks running for single build, UpdateBuild won\u0027t be able to tell them apart (I assume it uses x-build-token exclusively). We should either change UpdateBuild to also accept Swarming task_id (if not already), or put some new generated field into x-build-token, and make sure each Swarming incarnation of the build will get new build token (and make Build entity track the \"correct\" one).\n\nI see there\u0027s a best effort cancelation below, but I think we should make protection against dups too (in case the cancelation fails or the task manages to start before it is canceled).",
+      "range": {
+        "startLine": 981,
+        "startChar": 14,
+        "endLine": 981,
+        "endChar": 19
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c15c911_0fa7c78d",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-21T23:42:54Z",
+      "side": 1,
+      "message": "can we add a monitoring counter for this code path? It is pretty important. Or promote the warning below to an error, so it is picked up by ereporter.",
+      "range": {
+        "startLine": 983,
+        "startChar": 7,
+        "endLine": 983,
+        "endChar": 18
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
