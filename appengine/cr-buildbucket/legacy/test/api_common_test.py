@@ -20,6 +20,8 @@ import model
 
 class ApiCommonTests(testing.AppengineTestCase):
 
+  maxDiff = None
+
   def setUp(self):
     super(ApiCommonTests, self).setUp()
     self.patch(
@@ -64,6 +66,7 @@ class ApiCommonTests(testing.AppengineTestCase):
             },
         },
         'error': {'message': 'bad'},
+        'ui': {'info': 'bad'},
     }
     expected = {
         'project': 'chromium',

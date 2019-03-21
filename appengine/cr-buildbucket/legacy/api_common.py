@@ -169,6 +169,8 @@ def build_to_message(build, build_output_properties, include_lease_key=False):
     result_details['properties'] = _properties_to_dict(
         build_output_properties.parse()
     )
+  if build.proto.summary_markdown:
+    result_details['ui'] = {'info': build.proto.summary_markdown}
 
   bp = build.proto
   infra = build.parse_infra()
