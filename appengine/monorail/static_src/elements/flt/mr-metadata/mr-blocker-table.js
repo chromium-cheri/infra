@@ -5,12 +5,12 @@
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
-import '../../mr-bug-link/mr-bug-link.js';
+import '../../links/mr-issue-link/mr-issue-link.js';
 import {selectors} from '../../redux/selectors.js';
 import {ReduxMixin} from '../../redux/redux-mixin.js';
 import '../../shared/mr-shared-styles.js';
 
-export class MrIssueTable extends ReduxMixin(PolymerElement) {
+export class MrBlockerTable extends ReduxMixin(PolymerElement) {
   static get template() {
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
@@ -83,7 +83,7 @@ export class MrIssueTable extends ReduxMixin(PolymerElement) {
             <template is="dom-repeat" items="[[row.cells]]" as="cell">
               <td>
                 <template is="dom-if" if="[[_isIssue(cell)]]">
-                  <mr-bug-link project-name="[[cell.projectName]]" issue="[[cell.issue]]" is-closed="[[cell.isClosed]]"></mr-bug-link>
+                  <mr-issue-link project-name="[[cell.projectName]]" issue="[[cell.issue]]" is-closed="[[cell.isClosed]]"></mr-issue-link>
                 </template>
                 <template is="dom-if" if="[[_isText(cell)]]">
                   [[cell.content]]
@@ -97,7 +97,7 @@ export class MrIssueTable extends ReduxMixin(PolymerElement) {
   }
 
   static get is() {
-    return 'mr-issue-table';
+    return 'mr-blocker-table';
   }
 
   static get properties() {
@@ -211,4 +211,4 @@ export class MrIssueTable extends ReduxMixin(PolymerElement) {
   }
 }
 
-customElements.define(MrIssueTable.is, MrIssueTable);
+customElements.define(MrBlockerTable.is, MrBlockerTable);
