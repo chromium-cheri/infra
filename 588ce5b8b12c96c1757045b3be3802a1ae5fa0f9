@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "5f90b123_1149dc8b",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T01:54:09Z",
+      "side": 1,
+      "message": "\u003e devcfg template \n\nWell, you can, it\u0027s not hard. Just open file with this template while you are running a test and feed it to validator.",
+      "parentUuid": "0fda3858_bb975d82",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aabfb820_621b7616",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 6
