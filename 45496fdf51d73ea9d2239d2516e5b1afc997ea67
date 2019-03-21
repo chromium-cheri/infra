@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "115c576d_7c59ca63",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-21T23:53:25Z",
+      "side": 1,
+      "message": "Actually, we can best-effort memcache new_task_id (and other inputs for the transaction, if there are more). Then failed \u0027txn\u0027 will be mostly OK. On a retry, we\u0027ll check the memcache and use new_task_id from there.\n\n(We still can make dup tasks if something fails midway in Swarming though).",
+      "parentUuid": "ad3a779a_9a82b5ac",
+      "range": {
+        "startLine": 981,
+        "startChar": 14,
+        "endLine": 981,
+        "endChar": 19
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c15c911_0fa7c78d",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
