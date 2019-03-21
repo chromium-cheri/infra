@@ -16,6 +16,24 @@
       "revId": "4ed4b7fa9c591f9657a16b99c79e83a8d8a695e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5175c724_ffa19598",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/metrics/utilization/utilization.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-21T16:07:02Z",
+      "side": 1,
+      "message": "I\u0027d rather not add that kind of logic here. There shouldn\u0027t be any DUTs in that pool. If there are, we should detect and remove those elsewhere.",
+      "parentUuid": "54ee5875_bacfec17",
+      "revId": "4ed4b7fa9c591f9657a16b99c79e83a8d8a695e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
