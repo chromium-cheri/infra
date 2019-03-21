@@ -6,12 +6,12 @@ import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
 /**
- * `<mr-bug-link>`
+ * `<mr-issue-link>`
  *
- * Displays a link to a bug.
+ * Displays a link to an issue.
  *
  */
-export class MrBugLink extends PolymerElement {
+export class MrIssueLink extends PolymerElement {
   static get template() {
     return html`
       <style>
@@ -28,7 +28,7 @@ export class MrBugLink extends PolymerElement {
   }
 
   static get is() {
-    return 'mr-bug-link';
+    return 'mr-issue-link';
   }
 
   static get properties() {
@@ -69,4 +69,4 @@ export class MrBugLink extends PolymerElement {
     return `Issue ${projectNamePart}${issue.localId}`;
   }
 }
-customElements.define(MrBugLink.is, MrBugLink);
+customElements.define(MrIssueLink.is, MrIssueLink);
