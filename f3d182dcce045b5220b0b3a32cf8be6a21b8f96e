@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c8d6b12_e65fe645",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-21T20:02:24Z",
+      "side": 1,
+      "message": "nit: add docstring",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 51
+      },
+      "revId": "f3d182dcce045b5220b0b3a32cf8be6a21b8f96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c34fa0a_b351cc78",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-21T20:02:24Z",
+      "side": 1,
+      "message": "nit: how about just return culprit_flake_issue.GetMostUpdatedIssue()?",
+      "range": {
+        "startLine": 29,
+        "startChar": 37,
+        "endLine": 30,
+        "endChar": 41
+      },
+      "revId": "f3d182dcce045b5220b0b3a32cf8be6a21b8f96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3e44be_7e3ce864",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-21T20:02:24Z",
+      "side": 1,
+      "message": "nit: returns",
+      "range": {
+        "startLine": 36,
+        "startChar": 47,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "f3d182dcce045b5220b0b3a32cf8be6a21b8f96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3662c444_cd3f1f31",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-21T20:02:24Z",
+      "side": 1,
+      "message": "nit: add the culprit too in the log?",
+      "range": {
+        "startLine": 215,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 28
+      },
+      "revId": "f3d182dcce045b5220b0b3a32cf8be6a21b8f96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a940aa5_d29e10bb",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-21T20:02:24Z",
+      "side": 1,
+      "message": "is this expected? IIRC all analyses should have flakes associated now, is that not the case? If so this is fine as-is.",
+      "range": {
+        "startLine": 296,
+        "startChar": 35,
+        "endLine": 296,
+        "endChar": 66
+      },
+      "revId": "f3d182dcce045b5220b0b3a32cf8be6a21b8f96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
