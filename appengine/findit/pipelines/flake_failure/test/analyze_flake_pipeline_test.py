@@ -18,11 +18,19 @@ from model.flake.analysis.flake_culprit import FlakeCulprit
 from model.flake.analysis.data_point import DataPoint
 from model.flake.analysis.master_flake_analysis import MasterFlakeAnalysis
 from pipelines.delay_pipeline import DelayPipeline
+from pipelines.flake_failure.analyze_flake_pipeline import (
+    _OnAnalysisCompletedInput)
+from pipelines.flake_failure.analyze_flake_pipeline import (
+    _OnAnalysisCompletedPipeline)
 from pipelines.flake_failure.analyze_flake_pipeline import AnalyzeFlakeInput
 from pipelines.flake_failure.analyze_flake_pipeline import (
     AnalyzeFlakePipeline)
 from pipelines.flake_failure.analyze_flake_pipeline import (
     RecursiveAnalyzeFlakePipeline)
+from pipelines.flake_failure.analyze_recent_flakiness_pipeline import (
+    AnalyzeRecentFlakinessInput)
+from pipelines.flake_failure.analyze_recent_flakiness_pipeline import (
+    AnalyzeRecentFlakinessPipeline)
 from pipelines.flake_failure.create_and_submit_revert_pipeline import (
     CreateAndSubmitRevertInput)
 from pipelines.flake_failure.create_and_submit_revert_pipeline import (
@@ -61,9 +69,7 @@ from waterfall.test.wf_testcase import WaterfallTestCase
 class AnalyzeFlakePipelineTest(WaterfallTestCase):
   app_module = pipeline_handlers._APP
 
-  @mock.patch.object(flake_analysis_actions, 'OnCulpritIdentified')
-  def testAnalyzeFlakePipelineAnalysisFinishedNoFindings(
-      self, mocked_culprit_identified):
+  def testAnalyzeFlakePipelineAnalysisFinishedNoFindings(self):
     analysis = MasterFlakeAnalysis.Create('m', 'b', 123, 's', 't')
     analysis.Save()
 
@@ -78,11 +84,6 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
         retries=0,
         step_metadata=None)
 
-    expected_report_event_input = ReportEventInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
-    self.MockGeneratorPipeline(ReportAnalysisEventPipeline,
-                               expected_report_event_input, None)
-
     pipeline_job = AnalyzeFlakePipeline(analyze_flake_input)
     pipeline_job.start()
     self.execute_queued_tasks()
@@ -90,15 +91,54 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     self.assertIsNone(analysis.culprit_urlsafe_key)
     self.assertEqual(analysis_status.COMPLETED, analysis.status)
     self.assertEqual(result_status.NOT_FOUND_UNTRIAGED, analysis.result_status)
-    mocked_culprit_identified.assert_not_called()
 
+  def testAnalyzeFlakePipelineAnalysisFinished(self):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+    step_name = 's'
+    test_name = 't'
+
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.Save()
+
+    commit_position_parameters = NextCommitPositionOutput(
+        next_commit_id=None, culprit_commit_id=None)
+
+    analyze_flake_input = AnalyzeFlakeInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        analyze_commit_position_parameters=commit_position_parameters,
+        commit_position_range=IntRange(lower=None, upper=None),
+        dimensions=ListOfBasestring.FromSerializable([]),
+        manually_triggered=False,
+        rerun=False,
+        retries=0,
+        step_metadata=None)
+
+    expected_analysis_completed_pipeline_input = _OnAnalysisCompletedInput(
+        analysis_urlsafe_key=analysis.key.urlsafe(),
+        commit_position_parameters=commit_position_parameters,
+        rerun=False)
+
+    self.MockGeneratorPipeline(_OnAnalysisCompletedPipeline,
+                               expected_analysis_completed_pipeline_input, None)
+
+    pipeline_job = AnalyzeFlakePipeline(analyze_flake_input)
+    pipeline_job.start()
+    self.execute_queued_tasks()
+
+  @mock.patch.object(
+      flake_analysis_util,
+      'FlakyAtMostRecentlyAnalyzedCommit',
+      return_value=True)
   @mock.patch.object(
       flake_analysis_util, 'ShouldTakeAutoAction', return_value=True)
   @mock.patch.object(flake_analysis_util, 'UpdateCulprit')
   @mock.patch.object(confidence_score_util, 'CalculateCulpritConfidenceScore')
   @mock.patch.object(flake_analysis_actions, 'OnCulpritIdentified')
-  def testAnalyzeFlakePipelineAnalysisFinishedWithCulprit(
-      self, mocked_culprit_identified, mocked_confidence, mocked_culprit, _):
+  def testOnCulpritIdentifiedPipelineWithCulpritStillFlaky(
+      self, mocked_culprit_identified, mocked_confidence, mocked_culprit, *_):
     master_name = 'm'
     builder_name = 'b'
     build_number = 123
@@ -128,20 +168,17 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     mocked_confidence.return_value = confidence_score
     mocked_culprit.return_value = culprit
 
-    analyze_flake_input = AnalyzeFlakeInput(
+    analysis_completed_input = _OnAnalysisCompletedInput(
         analysis_urlsafe_key=analysis.key.urlsafe(),
-        analyze_commit_position_parameters=NextCommitPositionOutput(
+        commit_position_parameters=NextCommitPositionOutput(
             next_commit_id=None,
             culprit_commit_id=CommitID(
                 commit_position=culprit_commit_position,
                 revision=culprit_revision)),
-        commit_position_range=IntRange(lower=None, upper=None),
-        dimensions=ListOfBasestring.FromSerializable([]),
-        manually_triggered=False,
-        rerun=False,
-        retries=0,
-        step_metadata=None)
+        rerun=False)
 
+    expected_analyze_recent_flakiness_input = AnalyzeRecentFlakinessInput(
+        analysis_urlsafe_key=analysis.key.urlsafe())
     expected_create_and_submit_revert_input = CreateAndSubmitRevertInput(
         analysis_urlsafe_key=analysis.key.urlsafe(), build_key=build_key)
     expected_notify_culprit_input = NotifyCulpritInput(
@@ -149,6 +186,8 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     expected_report_event_input = ReportEventInput(
         analysis_urlsafe_key=analysis.key.urlsafe())
 
+    self.MockGeneratorPipeline(AnalyzeRecentFlakinessPipeline,
+                               expected_analyze_recent_flakiness_input, None)
     self.MockGeneratorPipeline(CreateAndSubmitRevertPipeline,
                                expected_create_and_submit_revert_input, True)
     self.MockGeneratorPipeline(NotifyCulpritPipeline,
@@ -156,24 +195,21 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     self.MockGeneratorPipeline(ReportAnalysisEventPipeline,
                                expected_report_event_input, None)
 
-    pipeline_job = AnalyzeFlakePipeline(analyze_flake_input)
+    pipeline_job = _OnAnalysisCompletedPipeline(analysis_completed_input)
     pipeline_job.start()
     self.execute_queued_tasks()
 
     self.assertIsNotNone(analysis.culprit_urlsafe_key)
     self.assertTrue(mocked_culprit.called)
     self.assertEqual(confidence_score, analysis.confidence_in_culprit)
-    self.assertEqual(analysis_status.COMPLETED, analysis.status)
-    self.assertEqual(result_status.FOUND_UNTRIAGED, analysis.result_status)
     mocked_culprit_identified.assert_called_once_with(analysis.key.urlsafe())
 
   @mock.patch.object(
       flake_analysis_util, 'ShouldTakeAutoAction', return_value=False)
   @mock.patch.object(flake_analysis_util, 'UpdateCulprit')
   @mock.patch.object(confidence_score_util, 'CalculateCulpritConfidenceScore')
-  @mock.patch.object(flake_analysis_actions, 'OnCulpritIdentified')
-  def testAnalyzeFlakePipelineAnalysisFinishedWithCulpritNoAutoAction(
-      self, mocked_culprit_identified, mocked_confidence, mocked_culprit, _):
+  def testOnFlakeAnalysisCompletedPipelineNoAutoAction(self, mocked_confidence,
+                                                       mocked_culprit, _):
     master_name = 'm'
     builder_name = 'b'
     build_number = 123
@@ -202,30 +238,23 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     mocked_confidence.return_value = confidence_score
     mocked_culprit.return_value = culprit
 
-    analyze_flake_input = AnalyzeFlakeInput(
+    analysis_completed_input = _OnAnalysisCompletedInput(
         analysis_urlsafe_key=analysis.key.urlsafe(),
-        analyze_commit_position_parameters=NextCommitPositionOutput(
+        commit_position_parameters=NextCommitPositionOutput(
             next_commit_id=None,
             culprit_commit_id=CommitID(
                 commit_position=culprit_commit_position,
                 revision=culprit_revision)),
-        commit_position_range=IntRange(lower=None, upper=None),
-        dimensions=ListOfBasestring.FromSerializable([]),
-        manually_triggered=False,
-        rerun=True,
-        retries=0,
-        step_metadata=None)
+        rerun=True)
 
-    pipeline_job = AnalyzeFlakePipeline(analyze_flake_input)
+    pipeline_job = _OnAnalysisCompletedPipeline(analysis_completed_input)
     pipeline_job.start()
     self.execute_queued_tasks()
 
     self.assertIsNotNone(analysis.culprit_urlsafe_key)
     self.assertTrue(mocked_culprit.called)
     self.assertEqual(confidence_score, analysis.confidence_in_culprit)
-    self.assertEqual(analysis_status.COMPLETED, analysis.status)
     self.assertEqual(result_status.FOUND_UNTRIAGED, analysis.result_status)
-    mocked_culprit_identified.assert_called_once_with(analysis.key.urlsafe())
 
   @mock.patch.object(
       flake_analysis_util, 'CanStartAnalysisImmediately', return_value=True)
