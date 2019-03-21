@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ea68b78_da23c499",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 620,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-21T21:43:14Z",
+      "side": 1,
+      "message": "Optional but, out of curiosity, did you find that deboucing caused a noticeable performance improvement in this case?",
+      "range": {
+        "startLine": 620,
+        "startChar": 4,
+        "endLine": 620,
+        "endChar": 49
+      },
+      "revId": "3f8764ef8fec0f4368d0064c5cf471dedfc96cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
