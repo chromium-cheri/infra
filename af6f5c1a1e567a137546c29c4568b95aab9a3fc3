@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ac0422b_3cb16df0",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T19:44:17Z",
+      "side": 1,
+      "message": "1) this will match \"-\"\n2) use `` string to avoid the need to escape \\ (it\u0027s like Python\u0027s r\"string\")",
+      "range": {
+        "startLine": 41,
+        "startChar": 19,
+        "endLine": 41,
+        "endChar": 43
+      },
+      "revId": "af6f5c1a1e567a137546c29c4568b95aab9a3fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0d79ab_63359e40",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T19:44:17Z",
+      "side": 1,
+      "message": "minor: i typically use #%d here because it\u0027s possible this assigner has empty ID. However, either way this be wrong config, so whatever.",
+      "range": {
+        "startLine": 112,
+        "startChar": 19,
+        "endLine": 112,
+        "endChar": 30
+      },
+      "revId": "af6f5c1a1e567a137546c29c4568b95aab9a3fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6de5d0a8_16d29eb3",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T19:44:17Z",
+      "side": 1,
+      "message": "replace with ioutil.ReadFile call\nhttps://golang.org/pkg/io/ioutil/#ReadFile",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 1
+      },
+      "revId": "af6f5c1a1e567a137546c29c4568b95aab9a3fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "076f126a_b0fd21ac",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T19:44:17Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to validate developer config sample, just to make sure it doesn\u0027t bitrot.\nBut, for tests of specific errors having to understand where config comes, then fishing out relevant file is PITA. Instead, just inline config right here, like:\n\ncfg :\u003d `\n  assigner {\n    id: \"a\"\n  }\n  assigner {\n    id: \"a\"\n  }\n`\nSo(validate(cfg), ShouldErrLike, \"duplicate id\")",
+      "revId": "af6f5c1a1e567a137546c29c4568b95aab9a3fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e417a2a6_82bf9cdd",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T19:44:17Z",
+      "side": 1,
+      "message": "as you\u0027ve realized to ensure there is exactly 1 error, you\u0027d need to copy-paste minimal correct config (whether to new file OR inline here as I suggested). This is annoying, and later on if you decide to add a new required field, you\u0027d need to modify O(tests) configs :(\n\nSo, maybe you\u0027ll find what I did for similar validation in CQ useful:\n\n1. Split validation of already parsed protobuf into separate func.\n2. Set up valid trivial proto struct\n3. In each error-test, do:\n  modify valid trivial proto struct s.t. exactly 1 desired error is produced.\n\nThis way test cases are small, don\u0027t require copy-pasta, easy to maintain.",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 88,
+        "endChar": 0
+      },
+      "revId": "af6f5c1a1e567a137546c29c4568b95aab9a3fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "509ee022_1d05191a",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T19:44:17Z",
+      "side": 1,
+      "message": "result :\u003d validate(...)",
+      "range": {
+        "startLine": 90,
+        "startChar": 3,
+        "endLine": 91,
+        "endChar": 31
+      },
+      "revId": "af6f5c1a1e567a137546c29c4568b95aab9a3fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "769d7bd3_6636f9d1",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T19:44:17Z",
+      "side": 1,
+      "message": "there is no need to verify this, it\u0027s not important (and even if it was, definitely not every time) -- what you really want to test here is that user gets the error messages you intended.",
+      "revId": "af6f5c1a1e567a137546c29c4568b95aab9a3fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9c4c7ba_0ffc0924",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T19:44:17Z",
+      "side": 1,
+      "message": "p was defined high above, at this point i have no idea what it is.\nbut instead of renaming it, do this:\n\nSo(result, ShouldErrLike, \"(assigner ): invalid id\")    \n\nalso I see no reason to test exact equality of errors, it only makes changes more difficult later.\n\n\n(side note, see here \"(assigner )\" is kinda weird, #%d might have been less confusing.",
+      "revId": "af6f5c1a1e567a137546c29c4568b95aab9a3fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd648146_898810ef",
+        "filename": "go/src/infra/appengine/arquebus/app/config/samples/dup_ids.cfg",
+        "patchSetId": 12
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-21T19:44:17Z",
+      "side": 1,
+      "message": "pretty sure this part you don\u0027t need :)",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 10
+      },
+      "revId": "af6f5c1a1e567a137546c29c4568b95aab9a3fc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
