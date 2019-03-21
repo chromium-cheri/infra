@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "540cff66_5293399f",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T09:49:58Z",
+      "side": 1,
+      "message": "The behaviour of file.Stat() seems odd. os.Stat() and follows a symlink and returns the file stat of the destination file, whereas file.Stat().Size() doens\u0027t seem so.\n\n```\n  # this follows the symlink.\n  file :\u003d os.Open(\"my_sym_file\")\n\n  # however, why Size() 0?\n  fmt.Println(\"%d\", file.Stat().Size())\n  \n  # of course, this reads data from the destination file, because os.Open() follows the link?\n  file.Read(....)\n```",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "9af73b2f84795f84a91a1ecbe4460249437f8e76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
