@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "0fda3858_bb975d82",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "I wanted to have a unit test which validates a devcfg template against the rules.\nthere doesn\u0027t seem to be any luci apps performing validation with a committed devcfg template.\n\nI will add a unit test.",
+      "parentUuid": "c8f43884_8fc72b79",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aabfb820_621b7616",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 6
@@ -50,6 +68,24 @@
       "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132ca402_b0544abc",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "oooops. :D",
+      "parentUuid": "aabfb820_621b7616",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "3c1fd87b_b60e5dd8",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done. I will try the vim-go",
+      "parentUuid": "3e275d2c_e8b6837c",
+      "range": {
+        "startLine": 118,
+        "startChar": 45,
+        "endLine": 118,
+        "endChar": 47
+      },
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2a9210a2_ffd16736",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 6
@@ -99,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "b9e357bb_86fd04ab",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a9210a2_ffd16736",
+      "range": {
+        "startLine": 120,
+        "startChar": 53,
+        "endLine": 120,
+        "endChar": 56
+      },
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "622d2607_9575aa16",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 6
@@ -113,6 +197,24 @@
       "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f99c35_37054b4d",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "622d2607_9575aa16",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -139,6 +241,30 @@
     },
     {
       "key": {
+        "uuid": "9e9b98b0_ad326299",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24173c0d_95fd131b",
+      "range": {
+        "startLine": 127,
+        "startChar": 2,
+        "endLine": 127,
+        "endChar": 27
+      },
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99e4dd62_3a42280c",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 6
@@ -153,6 +279,24 @@
       "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "062b2483_ae21707e",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99e4dd62_3a42280c",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -173,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "086c68b2_87fed19c",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a59512c_2a73ebef",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0537ea76_ccf6131b",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 6
@@ -187,6 +349,24 @@
       "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0f89f3b_271be220",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0537ea76_ccf6131b",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +390,30 @@
       "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c541ba5_60756695",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Good to know. I didn\u0027t expect that the validation would keep the issue_query of all configs valid continuously. My intent was to help config writers ensure that they spelled valid rotation names.\n\nHowever, it sounds reasonable that it\u0027s better to have all validations idempotent.",
+      "parentUuid": "31824b16_ddecb87c",
+      "range": {
+        "startLine": 148,
+        "startChar": 2,
+        "endLine": 149,
+        "endChar": 55
+      },
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -253,6 +457,48 @@
     },
     {
       "key": {
+        "uuid": "0cf58dda_e5ad38b2",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e3566ef_7cb7957d",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68d4833d_9af23492",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "969e5b02_097d4e14",
+      "range": {
+        "startLine": 151,
+        "startChar": 19,
+        "endLine": 151,
+        "endChar": 30
+      },
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0b1d413_4f147315",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 6
@@ -270,6 +516,24 @@
     },
     {
       "key": {
+        "uuid": "e7754bd8_3caf9635",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0b1d413_4f147315",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7172bc8a_978fbd06",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 6
@@ -284,6 +548,24 @@
       "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fdf222a_8d833226",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T01:37:27Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "7172bc8a_978fbd06",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
