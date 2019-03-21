@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1b6f6187_0aa6bf14",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T09:38:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60c7d206_79d63d00",
+      "revId": "c8bdb839ef971a491269da9cf9c98658dd832220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf3d6438_4e06fced",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 7
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "7e962f65_6775442e",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T09:38:19Z",
+      "side": 1,
+      "message": "Good point. Done",
+      "parentUuid": "cf3d6438_4e06fced",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 122,
+        "endChar": 30
+      },
+      "revId": "c8bdb839ef971a491269da9cf9c98658dd832220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8acd3240_7ba1301f",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 7
@@ -56,6 +98,24 @@
       "revId": "c8bdb839ef971a491269da9cf9c98658dd832220",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35b63e13_9cb23635",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T09:38:19Z",
+      "side": 1,
+      "message": "Added a more human friendly description instead.",
+      "parentUuid": "8acd3240_7ba1301f",
+      "revId": "c8bdb839ef971a491269da9cf9c98658dd832220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

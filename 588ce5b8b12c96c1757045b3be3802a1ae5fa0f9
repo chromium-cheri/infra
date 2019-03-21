@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5d3627cb_da6a58b3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-21T09:38:19Z",
+      "side": 1,
+      "message": "Done with \"Arquebus:\". [] characters are ignored in gmail and group searches.",
+      "parentUuid": "bfd4c9df_39949ec1",
+      "revId": "588ce5b8b12c96c1757045b3be3802a1ae5fa0f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8f43884_8fc72b79",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.go",
         "patchSetId": 6
