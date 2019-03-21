@@ -134,6 +134,7 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
         </h3>
         <mr-edit-metadata
           id="metadataForm"
+          class="edit-actions-right"
           field-defs="[[fieldDefs]]"
           field-values="[[fieldValues]]"
           phase-name="[[phaseName]]"
