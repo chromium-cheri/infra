@@ -105,6 +105,11 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
           cursor: pointer;
           text-decoration: underline;
         }
+        .derived {
+          font-style: italic;
+          text-decoration-line: underline;
+          text-decoration-style: dotted;
+        }
         .discard-button {
           margin-right: 16px;
         }
@@ -324,6 +329,36 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
               </span>
             </button>
 
+            <template is="dom-if" if="[[presubmitResponse.derivedCcs]]">
+              <label for="derived-ccs">Derived CCs:</label>
+              <div id="derived-ccs">
+                <template
+                  is="dom-repeat"
+                  items="[[presubmitResponse.derivedCcs]]"
+                >
+                  <span
+                    title="[[item.why]]"
+                    class="derived"
+                  >[[item.value]]</span>
+                </template>
+              </div>
+            </template>
+
+            <template is="dom-if" if="[[presubmitResponse.derivedLabels]]">
+              <label for="derived-labels">Derived Labels:</label>
+              <div id="derived-labels">
+                <template
+                  is="dom-repeat"
+                  items="[[presubmitResponse.derivedLabels]]"
+                >
+                  <span
+                    title="[[item.why]]"
+                    class="derived"
+                  >[[item.value]]</span>
+                </template>
+              </div>
+            </template>
+
             <span></span>
             <chops-checkbox
               id="sendEmail"
@@ -432,6 +467,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
         value: true,
       },
       newAttachments: Array,
+      presubmitResponse: Object,
       _nicheFieldCount: {
         type: Boolean,
         computed: '_computeNicheFieldCount(fieldDefs)',
@@ -454,6 +490,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
+      presubmitResponse: state.presubmitResponse,
       projectConfig: project.project(state).config,
       projectName: state.projectName,
       fieldValueMap: selectors.issueFieldValueMap(state),
@@ -629,6 +666,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
           name: this.formName,
           isDirty: !isEmptyObject(delta) || Boolean(commentContent),
         });
+        this.dispatchEvent(new CustomEvent('change', {detail: {delta}}));
       });
   }
 
