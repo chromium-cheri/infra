@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0f4f2e4_075d9593",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-blocker-table.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-22T17:40:48Z",
+      "side": 1,
+      "message": "In the python code and SQL we call these \"Related issues\".  So, using the word \"Related\" might help keep that clear.",
+      "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
