@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "39db656d_4ba8090f",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-22T19:32:52Z",
+      "side": 1,
+      "message": "Readability and testing, the main AnalyzeFlakePipeline is very long and has a lot of nested ifs etc making it hard to read and maintain.",
+      "parentUuid": "7332e6f3_9c6c7d6e",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3c96ae8_c57331c3",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "be4b5164_053ad870",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-22T19:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd4874f5_2b2a5b99",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 1
+      },
+      "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e87c122_27796ee8",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 2
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "baf06bb5_83eda4e2",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-22T19:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e87c122_27796ee8",
+      "range": {
+        "startLine": 147,
+        "startChar": 23,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3bdc4c4_690f1e89",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 2
@@ -105,6 +177,30 @@
       "writtenOn": "2019-03-22T00:12:54Z",
       "side": 1,
       "message": "move this before #153?",
+      "range": {
+        "startLine": 156,
+        "startChar": 0,
+        "endLine": 159,
+        "endChar": 12
+      },
+      "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73bae0e4_430ff767",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-22T19:32:52Z",
+      "side": 1,
+      "message": "OnCulpritIdentified takes care of bug deduplication, which we still want even if the latest commit is stable",
+      "parentUuid": "c3bdc4c4_690f1e89",
       "range": {
         "startLine": 156,
         "startChar": 0,
@@ -137,6 +233,30 @@
       "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c627a068_c3fcf481",
+        "filename": "appengine/findit/services/flake_failure/flake_analysis_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-22T19:32:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0baa4b3_96554a2c",
+      "range": {
+        "startLine": 203,
+        "startChar": 6,
+        "endLine": 203,
+        "endChar": 66
+      },
+      "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
