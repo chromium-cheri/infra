@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/server/router"
 
+	"infra/appengine/arquebus/app/backend"
 	"infra/appengine/arquebus/app/config"
 	"infra/appengine/arquebus/app/frontend"
 )
@@ -39,6 +40,7 @@ func init() {
 	m := standard.Base().Extend(config.Middleware)
 
 	standard.InstallHandlers(r)
+	backend.InstallHandlers(r, m)
 	frontend.InstallHandlers(r, m)
 
 	config.SetupValidation()
