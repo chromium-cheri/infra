@@ -434,6 +434,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
       projectConfig: project.project(state).config,
       projectName: state.projectName,
       fieldValueMap: selectors.issueFieldValueMap(state),
+      issueType: selectors.issueType(state),
       issuePermissions: state.issuePermissions,
     };
   }

@@ -222,6 +222,7 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
       updateIssueError: state.requests.updateIssue.error,
       fieldDefs: project.fieldDefsForPhases(state),
       fieldValueMap: selectors.issueFieldValueMap(state),
+      issueType: selectors.issueType(state),
     };
   }
 

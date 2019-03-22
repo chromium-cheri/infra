@@ -8,6 +8,7 @@ export const MetadataMixin = (superClass) => {
   return class extends ReduxMixin(superClass) {
     static get properties() {
       return {
+        issueType: String,
         fieldDefs: Array,
         fieldGroups: {
           type: Array,
@@ -18,23 +19,29 @@ export const MetadataMixin = (superClass) => {
               groupName: 'Feature Team',
               fieldNames: ['PM', 'Tech Lead', 'Tech-Lead', 'TechLead', 'TL',
                 'Team', 'UX', 'TE'],
+              applicableType: 'FLT-Launch',
             },
             {
               groupName: 'Docs',
               fieldNames: ['PRD', 'DD', 'Design Doc', 'Design-Doc',
                 'DesignDoc', 'Mocks', 'Test Plan', 'Test-Plan', 'TestPlan',
                 'Metrics'],
+              applicableType: 'FLT-Launch',
             },
           ],
         },
+        _filteredGroups: {
+          type: Array,
+          computed: '_filterGroups(fieldGroups, issueType)',
+        },
         _fieldGroupMap: {
           type: Object,
-          computed: '_computeFieldGroupMap(fieldGroups)',
+          computed: '_computeFieldGroupMap(_filteredGroups)',
           value: () => {},
         },
         _fieldDefsWithGroups: {
           type: Array,
-          computed: '_computeFieldDefsWithGroups(fieldDefs, fieldGroups)',
+          computed: '_computeFieldDefsWithGroups(fieldDefs, _filteredGroups)',
         },
         _fieldDefsWithoutGroup: {
           type: Array,
@@ -42,6 +49,9 @@ export const MetadataMixin = (superClass) => {
         },
       };
     }
+
+    // TODO(zhangtiff): Figure out a better way to have element mixins pass
+    // Redux state into mixed in classes after LitElement upgrade.
 
     _valuesForField(fieldValueMap, fieldName, phaseName) {
       if (!fieldValueMap) return [];
@@ -55,6 +65,14 @@ export const MetadataMixin = (superClass) => {
         key.push(phaseName);
       }
       return key.join(' ');
+    }
+
+    _filterGroups(fieldGroups, issueType) {
+      return fieldGroups.filter((group) => {
+        if (!group.applicableType) return true;
+        return issueType && group.applicableType.toLowerCase()
+          === issueType.toLowerCase();
+      });
     }
 
     _computeFieldGroupMap(fieldGroups) {

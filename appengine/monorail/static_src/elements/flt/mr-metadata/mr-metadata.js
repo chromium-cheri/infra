@@ -399,6 +399,7 @@ export class MrMetadata extends MetadataMixin(PolymerElement) {
       blockerReferences: state.blockerReferences,
       issueHotlists: state.issueHotlists,
       fieldValueMap: selectors.issueFieldValueMap(state),
+      issueType: selectors.issueType(state),
     };
   }
 
