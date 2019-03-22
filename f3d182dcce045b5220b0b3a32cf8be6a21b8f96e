@@ -234,6 +234,30 @@
       "revId": "f3d182dcce045b5220b0b3a32cf8be6a21b8f96e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0c82a38_53ac44e6",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-22T20:30:19Z",
+      "side": 1,
+      "message": "I won\u0027t have time to take it, but wondering if manually-triggered analyses should have flakes, as it\u0027s possible to trigger an analysis against something that isn\u0027t actually flaky. I also added this comment to the bug.",
+      "parentUuid": "f0df8a99_cf42b3a7",
+      "range": {
+        "startLine": 296,
+        "startChar": 35,
+        "endLine": 296,
+        "endChar": 66
+      },
+      "revId": "f3d182dcce045b5220b0b3a32cf8be6a21b8f96e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
