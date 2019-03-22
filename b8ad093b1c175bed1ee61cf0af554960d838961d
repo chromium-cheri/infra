@@ -16,6 +16,29 @@
       "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6570e441_b5a9f851",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-22T17:52:48Z",
+      "side": 1,
+      "message": "Could you move the dialog to mr-issue-page, so that the gray background also covers the page header?",
+      "range": {
+        "startLine": 208,
+        "startChar": 7,
+        "endLine": 208,
+        "endChar": 46
+      },
+      "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
