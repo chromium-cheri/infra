@@ -34,6 +34,7 @@ export class MrError extends PolymerElement {
         }
         i.material-icons {
           color: #B71C1C;
+          margin-right: 4px;
         }
       </style>
       <i class="material-icons">close</i>
