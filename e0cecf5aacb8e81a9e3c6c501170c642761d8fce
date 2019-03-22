@@ -1,0 +1,52 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f3a01a5_c24746cc",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-22T00:13:45Z",
+      "side": 1,
+      "message": "This is reasonable, adding a space after the !",
+      "parentUuid": "95394e58_71500911",
+      "range": {
+        "startLine": 159,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 5
+      },
+      "revId": "e0cecf5aacb8e81a9e3c6c501170c642761d8fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "85642c47_37f55b27",
+        "filename": "go/src/infra/tricium/api/bigquery/setup_bigquery.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-03-22T00:13:45Z",
+      "side": 1,
+      "message": "Here it\u0027s about ${APPID}, it\u0027s also reasonable.",
+      "parentUuid": "784d8c6d_b27bbb0b",
+      "range": {
+        "startLine": 161,
+        "startChar": 15,
+        "endLine": 162,
+        "endChar": 16
+      },
+      "revId": "e0cecf5aacb8e81a9e3c6c501170c642761d8fce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
