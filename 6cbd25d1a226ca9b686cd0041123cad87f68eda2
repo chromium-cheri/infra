@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd0770ba_232f4dc7",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-22T04:44:53Z",
+      "side": 1,
+      "message": "This whole function should be replaced with the one on L44 onwards. Creating context.Background is cheap.\nCallsites will be simpler, just \"validate(content)\".",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7d0ce43_5647100a",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-22T04:44:53Z",
+      "side": 1,
+      "message": "you already have this constant `configFile`",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dedf243d_16c6a98d",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-22T04:44:53Z",
+      "side": 1,
+      "message": "should not be necessary.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f926eca_13e51699",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-22T04:44:53Z",
+      "side": 1,
+      "message": "not useful.",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc052e2e_18d6aeb6",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-22T04:44:53Z",
+      "side": 1,
+      "message": "reduce copy-pasta with another func to take cfg and run validate on []byte(cfg.String).",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4236a3_d63bf5e7",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-22T04:44:53Z",
+      "side": 1,
+      "message": "and \"UPPERcase\"",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6f5a912_25957c24",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-22T04:44:53Z",
+      "side": 1,
+      "message": "this is fine for this test, but for the future, consider how frustrating it is to debug this. Suppose this line fails. How would you know which id it corresponds to?\n\nin such case, I hvae no better way than copy-pasting oneliners like:\n\nSo(validate(createConfig(\"a-\")), ShouldErrLike, \"invalid id\")\nSo(validate(createConfig(\"b-\")), ShouldErrLike, \"invalid id\")\nSo(validate(createConfig(\"-\")), ShouldErrLike, \"invalid id\")\nand so on.\n\nnote: using Go\u0027s builtin testing framework in this case is a bit more convenient because you can log a case first, but for consistency I\u0027m using Goconvey everywhere.",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82e14a3a_ece25cd2",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-22T04:44:53Z",
+      "side": 1,
+      "message": "FYI: ChOps Go style doesn\u0027t mandate 80chars limit. Hence, in this case, **I** keep it all on one line, but it\u0027s just **my preference**.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 4
+      },
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
