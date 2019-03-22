@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1a205513_6f879812",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-22T07:11:42Z",
+      "side": 1,
+      "message": "Do you mean that the following lines should be moved out of this helper method, and each test can repeat these lines? Surely it\u0027s not a big deal, but I don\u0027t think it will make the callsites any simpler. As you said, creating context.Background is cheap.\n\n\u003e\u003e just \"validate(content)\"\nyes, the current one is already doing it.",
+      "parentUuid": "fd0770ba_232f4dc7",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7d0ce43_5647100a",
         "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
         "patchSetId": 14
@@ -33,6 +51,24 @@
       "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d09a190c_0599b30f",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-22T07:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e7d0ce43_5647100a",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "bdda61b9_7caa1439",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-22T07:11:42Z",
+      "side": 1,
+      "message": "Do you mean that it can be moved out of this function and reused in all tests?\nr.ValidateConfig() won\u0027t invoke config.validateConfig() without this.",
+      "parentUuid": "dedf243d_16c6a98d",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 29
+      },
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8f926eca_13e51699",
         "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
         "patchSetId": 14
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "06ee0242_628bc07e",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-22T07:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f926eca_13e51699",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc052e2e_18d6aeb6",
         "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
         "patchSetId": 14
@@ -90,6 +168,24 @@
       "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483b1127_9190fea7",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-22T07:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc052e2e_18d6aeb6",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "e9752450_c889a508",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-22T07:11:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a4236a3_d63bf5e7",
+      "range": {
+        "startLine": 87,
+        "startChar": 10,
+        "endLine": 87,
+        "endChar": 14
+      },
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6f5a912_25957c24",
         "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
         "patchSetId": 14
@@ -133,6 +253,24 @@
     },
     {
       "key": {
+        "uuid": "932aa44b_0e64ee9f",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-22T07:11:42Z",
+      "side": 1,
+      "message": "Done. Please take a look. Thanks!",
+      "parentUuid": "d6f5a912_25957c24",
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82e14a3a_ece25cd2",
         "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
         "patchSetId": 14
@@ -144,6 +282,30 @@
       "writtenOn": "2019-03-22T04:44:53Z",
       "side": 1,
       "message": "FYI: ChOps Go style doesn\u0027t mandate 80chars limit. Hence, in this case, **I** keep it all on one line, but it\u0027s just **my preference**.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 4
+      },
+      "revId": "6cbd25d1a226ca9b686cd0041123cad87f68eda2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bce7a7ac_fd2c2138",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-22T07:11:42Z",
+      "side": 1,
+      "message": "My chromebook screen and vim settings are optimised for 80 cols, and that\u0027s why I wanted to keep all lines within 80 cols. Well, but I see your points. please take a look",
+      "parentUuid": "82e14a3a_ece25cd2",
       "range": {
         "startLine": 117,
         "startChar": 0,
