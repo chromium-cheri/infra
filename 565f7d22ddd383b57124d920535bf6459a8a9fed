@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "31dc6539_27d7b026",
+        "filename": "appengine/monorail/static_src/elements/mr-warning/mr-warning.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-22T23:03:58Z",
+      "side": 1,
+      "message": "Nit: Consider adding a margin-right of 4px or so here since the warning icon is close to the text. mr-error didn\u0027t have this before, so we probably want it for that as well. (the warning icon seems to be a bit bigger than the error one, which makes this feel more noticeable)",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 9
+      },
+      "revId": "565f7d22ddd383b57124d920535bf6459a8a9fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
