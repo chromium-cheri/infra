@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "30b06c88_76893a17",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-22T19:44:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d92e6a16_c5a9d418",
+      "range": {
+        "startLine": 328,
+        "startChar": 34,
+        "endLine": 328,
+        "endChar": 61
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91abc00b_258ab9d8",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f21f8b_ff11b3f6",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-22T19:44:04Z",
+      "side": 1,
+      "message": "thank you! done. removed max_attempts",
+      "parentUuid": "91abc00b_258ab9d8",
+      "range": {
+        "startLine": 933,
+        "startChar": 10,
+        "endLine": 940,
+        "endChar": 44
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "02ada8f3_d65383bb",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-22T19:44:04Z",
+      "side": 1,
+      "message": "i like guarantees. included generated task key into token message and persisted the key in datastore",
+      "parentUuid": "115c576d_7c59ca63",
+      "range": {
+        "startLine": 981,
+        "startChar": 14,
+        "endLine": 981,
+        "endChar": 19
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c15c911_0fa7c78d",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -115,6 +187,30 @@
       "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9890ad0e_6fbe3a0b",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 983,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-22T19:44:04Z",
+      "side": 1,
+      "message": "let\u0027s start with a ereporter",
+      "parentUuid": "4c15c911_0fa7c78d",
+      "range": {
+        "startLine": 983,
+        "startChar": 7,
+        "endLine": 983,
+        "endChar": 18
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
