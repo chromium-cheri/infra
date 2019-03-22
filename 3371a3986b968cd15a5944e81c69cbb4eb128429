@@ -16,6 +16,24 @@
       "revId": "3371a3986b968cd15a5944e81c69cbb4eb128429",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "128b5cce_5bfd9467",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-22T17:21:03Z",
+      "side": 1,
+      "message": "Done. Chose Discard because IMO Cancel worked better for modals than inline forms, but it was a pretty arbitrary call.",
+      "parentUuid": "0f4618bb_18f0b742",
+      "revId": "3371a3986b968cd15a5944e81c69cbb4eb128429",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
