@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ef3a49ec_3772d21c",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-22T16:45:48Z",
+      "side": 1,
+      "message": "The presubmit API response can also include warnings and errors.  Those should be displayed here.",
+      "revId": "f0088ad035814ddf35f10b588303b4cbe6c28633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
