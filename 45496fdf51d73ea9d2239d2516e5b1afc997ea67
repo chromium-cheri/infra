@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "130bc9af_2dee9039",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 940,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-22T21:14:47Z",
+      "side": 1,
+      "message": "max_attempts\u003d1 is still useful, if Swarming crashes with HTTP 500 after creating the task, we want each such task to have its own \u0027task_key\u0027 token. So better if Buildbucket retries the whole thing, instead of just \u0027tasks/new\u0027 RPC.",
+      "parentUuid": "c3f21f8b_ff11b3f6",
+      "range": {
+        "startLine": 933,
+        "startChar": 10,
+        "endLine": 940,
+        "endChar": 44
+      },
+      "revId": "45496fdf51d73ea9d2239d2516e5b1afc997ea67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad3a779a_9a82b5ac",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
