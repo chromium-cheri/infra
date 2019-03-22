@@ -39,6 +39,75 @@
       "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866cdb67_e14c5437",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-22T17:57:22Z",
+      "side": 1,
+      "message": "This is has not been declared as a property.",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 10
+      },
+      "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a3b81d4_b5b46b3e",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-22T17:57:22Z",
+      "side": 1,
+      "message": "Neither have these.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 46
+      },
+      "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dace7e9e_74f4b0a5",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-22T17:57:22Z",
+      "side": 1,
+      "message": "Maybe it\u0027s also worth it to use shadowRoot?",
+      "range": {
+        "startLine": 334,
+        "startChar": 9,
+        "endLine": 334,
+        "endChar": 10
+      },
+      "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
