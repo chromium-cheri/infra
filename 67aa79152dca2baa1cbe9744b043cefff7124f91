@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b8797175_e6270bb4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0f6c422_688946e3",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1260d5c9_cda21cda",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "6eab37f5_c7ea1557",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "- I first had `-tail` but then decided that I wanted the default to be true (and `-tail false` feels like a weird pattern, so I avoid default true bool flags)\n- This is named `-orphan` to be consistent with `skylab create-suite`\n\nBut I think I\u0027ll just go back to `-tail` with default false. I anyway haven\u0027t figured out how to tail logdog logs, so the this option is only of limited use.",
+      "parentUuid": "1260d5c9_cda21cda",
+      "range": {
+        "startLine": 56,
+        "startChar": 30,
+        "endLine": 56,
+        "endChar": 36
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "44792899_1d0e4e53",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2019-03-19T19:49:15Z",
       "side": 1,
       "message": "Kind of confusing that this flag has the inverse meaning from the others.  The other flags mean \"do this extra step\", while this flag mean \"don\u0027t do this extra step\".",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9be810a9_99db1bc6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "It\u0027s either than or have a mix of boolean flag defaults (the first two would default to false and this one to true). I find a flag named `-skip-image-download` less confusing than having to read through mixed default behaviour.",
+      "parentUuid": "44792899_1d0e4e53",
       "range": {
         "startLine": 60,
         "startChar": 21,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "e1692939_8b44b08c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "141af5a4_26ea15b5",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 82,
+        "endChar": 13
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a48a588_8f712aec",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0f4bff8_535508a5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done.\nSlightly more complicated, since it also needed oldSpecs, but I still think it\u0027s cleaner factored out.",
+      "parentUuid": "8a48a588_8f712aec",
+      "range": {
+        "startLine": 111,
+        "startChar": 2,
+        "endLine": 111,
+        "endChar": 41
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "103eec42_dce4ff1d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48250b71_e60df02e",
+      "range": {
+        "startLine": 113,
+        "startChar": 7,
+        "endLine": 113,
+        "endChar": 8
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0ede7258_3d55052b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -154,6 +292,30 @@
       "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5ad3f1_121503a7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ede7258_3d55052b",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 22
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "0dc2fa6c_27228ba0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Split, renamed.",
+      "parentUuid": "84a83808_67670097",
+      "range": {
+        "startLine": 134,
+        "startChar": 25,
+        "endLine": 135,
+        "endChar": 63
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0dbb65fc_f7d5fead",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -200,6 +386,30 @@
       "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfdc8021_f82d2d4e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0dbb65fc_f7d5fead",
+      "range": {
+        "startLine": 137,
+        "startChar": 5,
+        "endLine": 137,
+        "endChar": 7
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +436,30 @@
     },
     {
       "key": {
+        "uuid": "6de26d51_0418ad4a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "reportDeploymentStatus() has been renamed to tailDeployment() and as expected, tailDeployment() doesn\u0027t printDeploymentStatus(), merely prints updates as the attempt progresses.\n\nReally, tailDeployment() wants to tail the logdog logs for the deployment task, but I haven\u0027t yet figured out how to do that.",
+      "parentUuid": "10523a95_df675f99",
+      "range": {
+        "startLine": 143,
+        "startChar": 11,
+        "endLine": 143,
+        "endChar": 32
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15209a93_55f571e1",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -237,6 +471,30 @@
       "writtenOn": "2019-03-19T19:49:15Z",
       "side": 1,
       "message": "Checking c.orphan every loop is unnecessary.  You could\n\n if c.orphan {\n    goto finalReport\n }\n for ... {}\n finalReport:\n if ds.GetStatus() !\u003d ...\n\n\n1. Go has goto for a reason.\n2. Modern hate for goto is misplaced; the original goto is harmful paper dates back before structured programming (e.g. using goto for everything, without functions, if, else, for loop, while)\n3. Go prohibits doing most crazy goto stuff, so it\u0027s no more or less prone to abuse than a really long if block.",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0239a6a5_18002163",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Obsolete.",
+      "parentUuid": "15209a93_55f571e1",
       "range": {
         "startLine": 147,
         "startChar": 6,
@@ -272,6 +530,30 @@
     },
     {
       "key": {
+        "uuid": "69650453_24ac4031",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efed3350_79d153e6",
+      "range": {
+        "startLine": 175,
+        "startChar": 66,
+        "endLine": 175,
+        "endChar": 71
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27494a7d_d49b46ed",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -295,6 +577,30 @@
     },
     {
       "key": {
+        "uuid": "6839f3f2_ddb941c8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27494a7d_d49b46ed",
+      "range": {
+        "startLine": 176,
+        "startChar": 71,
+        "endLine": 176,
+        "endChar": 76
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0379933_8c3835ab",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -312,6 +618,24 @@
     },
     {
       "key": {
+        "uuid": "23b5a61d_b320f744",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0379933_8c3835ab",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6d6b21a_530ba9cb",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -323,6 +647,24 @@
       "writtenOn": "2019-03-19T19:49:15Z",
       "side": 1,
       "message": "I don\u0027t feel like this function is adding much value.  In any case, it should probably live next to getDutInfo rather than here.",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b7d9ab5_863fb761",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Keeping it, and keeping it here.\n\n- It reduces clutter from the top-level logic in innerRun (that\u0027s the value it adds)\n- It\u0027s only needed in update-dut (not in dut-info), so keeping it here.\n\nIdeally, subcommands will be split into sub-packages, and this function will belong in the update-dut package, not the dut-info package.",
+      "parentUuid": "e6d6b21a_530ba9cb",
       "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -346,6 +688,24 @@
     },
     {
       "key": {
+        "uuid": "79fbd3e3_8c04d715",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d3b3385_954f76f4",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9ca5ca8_696897bd",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
         "patchSetId": 2
@@ -357,6 +717,24 @@
       "writtenOn": "2019-03-19T19:49:15Z",
       "side": 1,
       "message": "I\u0027m not sure the Session type is doing anything useful.  It\u0027s not providing a meaningful unit of abstraction.  What is a Session anyway?\n\nIt seems to me that GetDeviceSpecs could just be a function that takes a textEditor (or inputFunc suggested elsewhere) as an argument.  All Session is doing currently is just passing that extra argument to GetDeviceSpecs.",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ba575be_3c7a433a",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "A userinput.Session wraps all user interaction that leads to getting input from user interactively.\nThere are two reasons this type makes sense to me:\n- It separates setting a textEditor (which is a dependency for getting user input) from (initial, helpText) which are arguments to a single attempt at getting user input. A free function would mix these two types of arguments.\n- I intend to report errors back to user, and reopen the text editor after a prompt with partially filled in input, so that the user may fix their errors (CL was becoming too big to implement here). Hence the name \"Session\".\n\nI\u0027ll keep this.",
+      "parentUuid": "a9ca5ca8_696897bd",
       "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -386,6 +764,30 @@
     },
     {
       "key": {
+        "uuid": "9398e601_3d99cc2b",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "There are no device-specific fields yet. Your question is a good one for RPC design (which we may have to deprecate and revise in the future), but not that relevant for the tool, where I\u0027d rather not design for an unknown future.",
+      "parentUuid": "7c5a7931_ecbf6237",
+      "range": {
+        "startLine": 40,
+        "startChar": 52,
+        "endLine": 40,
+        "endChar": 69
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0bc53ae_a3013b67",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
         "patchSetId": 2
@@ -400,6 +802,24 @@
       "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7249607_baf98293",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0bc53ae_a3013b67",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -426,6 +846,30 @@
     },
     {
       "key": {
+        "uuid": "8bbb7b9c_f654d598",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2130091c_a599ad2b",
+      "range": {
+        "startLine": 115,
+        "startChar": 8,
+        "endLine": 115,
+        "endChar": 9
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "520515af_b2e8d1c5",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
         "patchSetId": 2
@@ -443,6 +887,24 @@
     },
     {
       "key": {
+        "uuid": "bed3d26f_46afea2b",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Nack.\nI actually think that a search-and-replace editor is easier to read in a unittest than looking at two walls of text and visually diffing them. The test is modifying a particular entry (like the user would) and making sure that the modification gets correctly parsed. This editor is the clearest way to say that.",
+      "parentUuid": "520515af_b2e8d1c5",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4af68016_aed7243d",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
         "patchSetId": 2
@@ -454,6 +916,30 @@
       "writtenOn": "2019-03-19T19:49:15Z",
       "side": 1,
       "message": "This is unnecessary, you can just define a method on the function type.\n\n type inputFunc func([]byte) ([]byte, error)\n func (f inputFunc) InteractiveInput(initial []byte) ([]byte, error) {\n     return f(initial)\n }\n var externalEditor inputFunc \u003d runEditorSession\n\nMore to the point, I think the textEditor interface is overkill, it can just be inputFunc as defined above.  If hypothetically you really need some concrete type to satisfy inputFunc, you can just use a method expression\n\n var someEditor inputFunc \u003d someEditorObject.InteractiveInput",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a721eeb9_9d45927e",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "- I definitely dislike the version that defines a method on function type. It is no easier to read than the one here, and the performance gain from one less indirection before opening a text editor for user interaction is not negligible.\n\n- I\u0027ll replace with a simple function type.",
+      "parentUuid": "4af68016_aed7243d",
       "range": {
         "startLine": 15,
         "startChar": 0,
@@ -489,6 +975,30 @@
     },
     {
       "key": {
+        "uuid": "7c1f1c02_23fc0d3e",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "403f8f05_bdaaffa7",
+      "range": {
+        "startLine": 26,
+        "startChar": 5,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "861a90d5_c9cf62f7",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
         "patchSetId": 2
@@ -512,6 +1022,30 @@
     },
     {
       "key": {
+        "uuid": "4c2d0f5c_925efa03",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "861a90d5_c9cf62f7",
+      "range": {
+        "startLine": 62,
+        "startChar": 3,
+        "endLine": 62,
+        "endChar": 48
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4835526f_8ebd88b1",
         "filename": "go/src/infra/cmd/skylab/main.go",
         "patchSetId": 2
@@ -526,6 +1060,24 @@
       "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be277a3d_38dc6d9c",
+        "filename": "go/src/infra/cmd/skylab/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-22T16:50:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4835526f_8ebd88b1",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
