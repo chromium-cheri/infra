@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d36e535c_51e75701",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-blocker-table.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-23T05:01:08Z",
+      "side": 1,
+      "message": "Thanks for the tip! I renamed blockerReferences across the frontend code as well.",
+      "parentUuid": "a0f4f2e4_075d9593",
+      "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6570e441_b5a9f851",
         "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a502aa9_1006a06f",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-23T05:01:08Z",
+      "side": 1,
+      "message": "I actually hadn\u0027t noticed the header wassn\u0027t covered because it was partially greyed out, hah. Thanks for noticing this! Yes, done.",
+      "parentUuid": "6570e441_b5a9f851",
+      "range": {
+        "startLine": 208,
+        "startChar": 7,
+        "endLine": 208,
+        "endChar": 46
+      },
+      "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "dd6daa07_48b17469",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-23T05:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866cdb67_e14c5437",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 10
+      },
+      "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a3b81d4_b5b46b3e",
         "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
         "patchSetId": 4
@@ -85,6 +151,30 @@
       "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db8862d_c4955085",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-23T05:01:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a3b81d4_b5b46b3e",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 311,
+        "endChar": 46
+      },
+      "revId": "b8ad093b1c175bed1ee61cf0af554960d838961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
