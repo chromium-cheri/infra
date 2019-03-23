@@ -1490,6 +1490,7 @@ class IssuesServicerTest(unittest.TestCase):
     self.services.config.CreateComponentDef(
         self.cnxn, self.project.project_id, 'Foo', 'Foo Docstring', False,
         [], [], 0, 111L, [])
+    self.issue_1.owner_id = 0
     issue_ref = common_pb2.IssueRef(project_name='proj', local_id=1)
     issue_delta = issue_objects_pb2.IssueDelta(
         comp_refs_add=[common_pb2.ComponentRef(path='Foo')])
