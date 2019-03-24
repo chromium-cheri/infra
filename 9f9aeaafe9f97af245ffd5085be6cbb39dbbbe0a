@@ -22,6 +22,30 @@
       "revId": "9f9aeaafe9f97af245ffd5085be6cbb39dbbbe0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10e5a2d_8dda0bd2",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-24T19:59:41Z",
+      "side": 1,
+      "message": "fieldValueMap was shared this way before as well. This was mostly an artifact of the Polymer 3.0 migration. Polymer-Redux changed their API, which made it a bit harder to pass properties from mixins to classes. \n\nI added a TODO in MetadataMixin, but I think you are right that this is confusing enough that it\u0027s worth fixing sooner rather than later. So I went ahead and moved this (and fieldValueMap) to MetadataMixin.",
+      "parentUuid": "41962b7d_602174fd",
+      "range": {
+        "startLine": 437,
+        "startChar": 6,
+        "endLine": 437,
+        "endChar": 15
+      },
+      "revId": "9f9aeaafe9f97af245ffd5085be6cbb39dbbbe0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
