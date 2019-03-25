@@ -268,7 +268,7 @@ class NewBuild(object):
     bp = b.proto
 
     sync_task = None
-    if self.builder_cfg:
+    if self.builder_cfg:  # pragma: no branch
       # This is a LUCI builder.
       try:
         sync_task = yield swarming.create_sync_task_async(b, self.builder_cfg)
@@ -340,7 +340,11 @@ def add_many_async(build_requests):
   new_builds = []
   for r in build_requests:
     builder = r.schedule_build_request.builder.builder
+    bucket_cfg = bucket_cfgs[r.bucket_id]
     builder_cfg = builder_cfgs[r.bucket_id].get(builder)
+    if bucket_cfg.HasField('swarming') and not builder_cfg:
+      raise errors.BuilderNotFoundError(
+          'builder "%s" not found in bucket "%s"' % (builder, r.bucket_id))
     new_builds.append(NewBuild(r, builder_cfg))
 
   # Check memcache.
