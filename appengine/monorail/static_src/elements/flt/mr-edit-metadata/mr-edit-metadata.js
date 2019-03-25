@@ -386,47 +386,67 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
             </chops-button>
           </div>
 
-          <template is="dom-if" if="[[_hasDerivedValues(presubmitResponse)]]">
-            <span></span>
-            <div class="presubmit-derived-header">
-              Filter rules and components will add
-            </div>
-          </template>
+          <template is="dom-if" if="[[!isApproval]]">
+            <template is="dom-if" if="[[_hasDerivedValues(presubmitResponse)]]">
+              <span></span>
+              <div class="presubmit-derived-header">
+                Filter rules and components will add
+              </div>
+            </template>
 
-          <template is="dom-if" if="[[presubmitResponse.derivedCcs]]">
-            <label
-              for="derived-ccs"
-              class="presubmit-derived-header"
-            >CCs:</label>
-            <div id="derived-ccs">
-              <template
-                is="dom-repeat"
-                items="[[presubmitResponse.derivedCcs]]"
-              >
-                <span
-                  title="[[item.why]]"
-                  class="presubmit-derived"
-                >[[item.value]]</span>
-              </template>
-            </div>
-          </template>
+            <template is="dom-if" if="[[presubmitResponse.derivedCcs]]">
+              <label
+                for="derived-ccs"
+                class="presubmit-derived-header"
+              >CCs:</label>
+              <div id="derived-ccs">
+                <template
+                  is="dom-repeat"
+                  items="[[presubmitResponse.derivedCcs]]"
+                >
+                  <span
+                    title="[[item.why]]"
+                    class="presubmit-derived"
+                  >[[item.value]]</span>
+                </template>
+              </div>
+            </template>
 
-          <template is="dom-if" if="[[presubmitResponse.derivedLabels]]">
-            <label
-              for="derived-labels"
-              class="presubmit-derived-header"
-            >Labels:</label>
-            <div id="derived-labels">
-              <template
-                is="dom-repeat"
-                items="[[presubmitResponse.derivedLabels]]"
-              >
-                <span
-                  title="[[item.why]]"
-                  class="presubmit-derived"
-                >[[item.value]]</span>
-              </template>
-            </div>
+            <template is="dom-if" if="[[presubmitResponse.derivedLabels]]">
+              <label
+                for="derived-labels"
+                class="presubmit-derived-header"
+              >Labels:</label>
+              <div id="derived-labels">
+                <template
+                  is="dom-repeat"
+                  items="[[presubmitResponse.derivedLabels]]"
+                >
+                  <span
+                    title="[[item.why]]"
+                    class="presubmit-derived"
+                  >[[item.value]]</span>
+                </template>
+              </div>
+            </template>
+
+            <template is="dom-if" if="[[presubmitResponse.derivedOwners]]">
+              <label
+                for="derived-owner"
+                class="presubmit-derived-header"
+              >Owner:</label>
+              <div id="derived-owner">
+                <template
+                  is="dom-repeat"
+                  items="[[presubmitResponse.derivedOwners]]"
+                >
+                  <span
+                    title="[[item.why]]"
+                    class="presubmit-derived"
+                  >[[item.value]]</span>
+                </template>
+              </div>
+            </template>
           </template>
         </div>
       </form>
