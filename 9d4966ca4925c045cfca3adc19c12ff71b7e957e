@@ -22,6 +22,30 @@
       "revId": "9d4966ca4925c045cfca3adc19c12ff71b7e957e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84fc1e3a_0b14b91b",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-25T22:26:08Z",
+      "side": 1,
+      "message": "I think it makes sense to show the derived owner somewhere in the owner field, but if we make it pre-filled, then there\u0027s no way to differentiate an explicitly set owner from a derived one if they\u0027re the same person. \n\nIt feels a bit weird but one idea: What if we made the derived owner the placeholder text for the owner input?\n\nI\u0027m also okay with just leaving this however the old UI did it.",
+      "parentUuid": "b6453577_2996f62a",
+      "range": {
+        "startLine": 441,
+        "startChar": 27,
+        "endLine": 441,
+        "endChar": 58
+      },
+      "revId": "9d4966ca4925c045cfca3adc19c12ff71b7e957e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
