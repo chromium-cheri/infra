@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85d11460_b58d9132",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-25T01:51:50Z",
+      "side": 1,
+      "message": "inline.",
+      "range": {
+        "startLine": 42,
+        "startChar": 1,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "5ed5c1593cb2b4a4c978417da25023291e2d4f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f75061c4_02a83444",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-25T01:51:50Z",
+      "side": 1,
+      "message": "nit: this is scoped to this func, imo define this const right here, or don\u0027t even bother.",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "5ed5c1593cb2b4a4c978417da25023291e2d4f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acfaab84_d7242e29",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-25T01:51:50Z",
+      "side": 1,
+      "message": "(I missed this part before, sorry)\nNote first that validation.Rules is a global instance of RuleSet, so modifying it in this may affect other tests and vise versa.\n\nSo, please change SetupValidation to accept \u0026 modify validation.Ruleset. When you call it from prod code, pass global validation.Rules, but here (in tests) pass a new RuleSet instance.\n\nFinally, to keep tests readable, you\u0027d not want to pass around rules instance every time to validation func, two possibilities:\n * move L52..L57 into your validate func\n * (my preferred) an often used and more efficient alternative is to move validation func as is after L57, then validate would have access to closure variable, ie:\n\nt.Parallel()\nrules :\u003d validation.RuleSet{..}\nrules.RegisterVar(...)\nSetupValidation(\u0026rules)\nvalidation :\u003d func(cfg * Config){\n  ...\n  rules.Validate(...)\n  ...\n}",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "5ed5c1593cb2b4a4c978417da25023291e2d4f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63718ee0_347c8ab9",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-25T01:51:50Z",
+      "side": 1,
+      "message": "cfg here is a func, cfg above is a \u0026Config{}, so at least name it differently, though MO using createConfig doesn\u0027t make code below unreadably long, either.",
+      "range": {
+        "startLine": 81,
+        "startChar": 3,
+        "endLine": 81,
+        "endChar": 6
+      },
+      "revId": "5ed5c1593cb2b4a4c978417da25023291e2d4f26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
