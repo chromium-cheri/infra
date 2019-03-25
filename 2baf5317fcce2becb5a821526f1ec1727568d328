@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "80adf017_51c7ed66",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-25T18:02:24Z",
+      "side": 1,
+      "message": "Why not surface file upload errors to the user here, using this.error?",
+      "revId": "2baf5317fcce2becb5a821526f1ec1727568d328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35953530_8e220155",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-upload/mr-upload.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-25T18:02:24Z",
+      "side": 1,
+      "message": "If you catch the error here, will it still surface to the other places you\u0027re catching it?",
+      "range": {
+        "startLine": 198,
+        "startChar": 0,
+        "endLine": 198,
+        "endChar": 17
+      },
+      "revId": "2baf5317fcce2becb5a821526f1ec1727568d328",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
