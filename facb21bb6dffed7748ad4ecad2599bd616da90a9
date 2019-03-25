@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8002e08c_ebc23ad7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-25T18:51:43Z",
+      "side": 1,
+      "message": "increase?",
+      "range": {
+        "startLine": 7,
+        "startChar": 63,
+        "endLine": 7,
+        "endChar": 71
+      },
+      "revId": "facb21bb6dffed7748ad4ecad2599bd616da90a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d06dd6f_29ca39df",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-25T18:51:43Z",
+      "side": 1,
+      "message": "Maybe for another CL, but would it make sense to look this to the .edit-actions div?",
+      "range": {
+        "startLine": 336,
+        "startChar": 12,
+        "endLine": 336,
+        "endChar": 27
+      },
+      "revId": "facb21bb6dffed7748ad4ecad2599bd616da90a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
