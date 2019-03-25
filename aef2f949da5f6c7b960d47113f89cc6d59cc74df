@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "b2ddf0eb_a63caa7f",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-25T23:14:49Z",
+      "side": 1,
+      "message": "I changed it back, but note analyze_flake_pipeline is getting huge and has a lot of deep nesting which is generally best to stay away from for readability, you will have to consider another refactor in the future.",
+      "parentUuid": "632b2d47_01cf6da3",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3c96ae8_c57331c3",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 2
