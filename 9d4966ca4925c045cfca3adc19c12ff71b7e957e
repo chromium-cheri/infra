@@ -46,6 +46,30 @@
       "revId": "9d4966ca4925c045cfca3adc19c12ff71b7e957e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574f9f73_d1cde909",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-25T23:18:01Z",
+      "side": 1,
+      "message": "I like using the placeholder text for the owner input, but then we lose the reason why it was added.\nI thought about using a small warning next to owners explaining why, that could also be used for the owner\u0027s availability.\n\nPTAL: https://21804-89d96b5-ehmald-monorail-presubmit-ow-dot-monorail-staging.appspot.com/p/chromium/issues/approval?id\u003d899530",
+      "parentUuid": "84fc1e3a_0b14b91b",
+      "range": {
+        "startLine": 441,
+        "startChar": 27,
+        "endLine": 441,
+        "endChar": 58
+      },
+      "revId": "9d4966ca4925c045cfca3adc19c12ff71b7e957e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
