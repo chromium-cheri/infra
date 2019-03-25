@@ -22,6 +22,30 @@
       "revId": "c7cae8e89e04a26853d33aeea5972e5f0ec82f55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ce6e80_30522de8",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-25T23:08:48Z",
+      "side": 1,
+      "message": "not sure what exactly did you mean, but changed this impl anyway. PTAL",
+      "parentUuid": "c5952f89_22ec67af",
+      "range": {
+        "startLine": 345,
+        "startChar": 7,
+        "endLine": 345,
+        "endChar": 38
+      },
+      "revId": "c7cae8e89e04a26853d33aeea5972e5f0ec82f55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
