@@ -756,6 +756,49 @@ def _GetNameToPathSeparator(path, data_type):
   return path_parts
 
 
+def _SplitLineIntoRegions(line, uncovered_blocks):
+  """Returns a list of regions for a line of code.
+
+  The structure of the output is as follows:
+  [
+    {
+      'covered': True/False # Whether this region is actually covered.
+      'text': string # The source text for this region.
+    }
+  ]
+
+  The regions in the output list are in the order they appear in the line.
+  For example, the following loop reconstructs the entire line:
+
+  text = ''
+  for region in _SplitLineIntoRegions(line, uncovered_blocks):
+    text += region['text']
+  assert text == line
+  """
+  if not uncovered_blocks:
+    return [{'covered': True, 'text': line}]
+
+  regions = []
+  region_start = 0
+  for block in uncovered_blocks:
+    # Convert from 1-indexed to 0-indexed.
+    first = block[u'first'] - 1
+    last = block[u'last'] - 1
+    # Generate the covered region that precedes this uncovered region.
+    regions.append({
+        'covered': True,
+        'text': line[region_start:first]
+        })
+    regions.append({
+        'covered': False,
+        # `last` is inclusive but slice syntax is exclusive for the end.
+        'text': line[first:last+1]
+        })
+    region_start = last + 1
+
+  return regions
+
+
 class ServeCodeCoverageData(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
@@ -955,9 +998,21 @@ class ServeCodeCoverageData(BaseHandler):
               line_to_data[i + 1]['line'] = unicode(line, 'utf8')
               line_to_data[i + 1]['count'] = -1
 
+            uncovered_blocks = {}
+            if 'uncovered_blocks' in metadata:
+              for line_data in metadata['uncovered_blocks']:
+                uncovered_blocks[line_data['line']] = line_data['ranges']
+
             for line in metadata['lines']:
               for i in range(line['first'], line['last'] + 1):
                 line_to_data[i]['count'] = line['count']
+                if i in uncovered_blocks:
+                  text = line_to_data[i]['line']
+                  regions = _SplitLineIntoRegions(text, uncovered_blocks[i])
+                  line_to_data[i]['regions'] = regions
+                  line_to_data[i]['is_partial'] = True
+                else:
+                  line_to_data[i]['is_partial'] = False
 
           line_to_data = list(line_to_data.iteritems())
           line_to_data.sort(key=lambda x: x[0])
