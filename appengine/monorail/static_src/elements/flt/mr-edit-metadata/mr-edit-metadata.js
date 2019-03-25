@@ -69,23 +69,38 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
             padding: 0.25em 4px;
           }
         }
-        :host(.edit-actions-right) .edit-actions {
+        :host(.edit-actions-right) .edit-actions,
+        :host(.edit-actions-right) .edit-actions .buttons-container {
           flex-direction: row-reverse;
           text-align: right;
+        }
+        .edit-actions chops-checkbox {
+          margin-right: 16px;
+        }
+        .edit-actions {
+          width: 100%;
+          margin: 0.5em 0;
+          text-align: left;
+          display: flex;
+          flex-direction: row;
+          justify-content: space-between;
+          align-items: center;
+        }
+        .edit-actions .buttons-container {
+          display: flex;
+        }
+        .edit-actions chops-button {
+          flex-grow: 0;
+          flex-shrink: 0;
+        }
+        .edit-actions .emphasized {
+          margin-left: 0;
         }
         vaadin-upload {
           margin-bottom: 1em;
         }
         input {
           @apply --mr-edit-field-styles;
-        }
-        label {
-          font-weight: bold;
-          word-wrap: break-word;
-          text-align: right;
-        }
-        label.checkbox {
-          text-align: left;
         }
         textarea {
           width: 100%;
@@ -123,21 +138,6 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
         .discard-button {
           margin-right: 16px;
           margin-left: 16px;
-        }
-        .edit-actions {
-          width: 100%;
-          margin: 0.5em 0;
-          text-align: left;
-          display: flex;
-          flex-direction: row;
-          justify-content: flex-start;
-        }
-        .edit-actions chops-button {
-          flex-grow: 0;
-          flex-shrink: 0;
-        }
-        .edit-actions .emphasized {
-          margin-left: 0;
         }
         .group {
           width: 100%;
@@ -331,13 +331,6 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                 Hide niche fields ([[_nicheFieldCount]] currently shown)
               </span>
             </button>
-
-            <span></span>
-            <chops-checkbox
-              id="sendEmail"
-              on-checked-change="_sendEmailChecked"
-              checked="[[sendEmail]]"
-            >Send email</chops-checkbox>
           </template>
 
           <template is="dom-if" if="[[_hasErrorsOrWarnings(presubmitResponse)]]">
@@ -356,16 +349,24 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
 
           <span></span>
           <div class="edit-actions">
-            <chops-button on-click="save" class="emphasized" disabled="[[disabled]]">
-              Save changes
-            </chops-button>
-            <chops-button
-              on-click="discard"
-              class="de-emphasized discard-button"
-              disabled="[[disabled]]"
-            >
-              Discard
-            </chops-button>
+            <div class="buttons-container">
+              <chops-button on-click="save" class="emphasized" disabled="[[disabled]]">
+                Save changes
+              </chops-button>
+              <chops-button
+                on-click="discard"
+                class="de-emphasized discard-button"
+                disabled="[[disabled]]"
+              >
+                Discard
+              </chops-button>
+            </div>
+
+            <chops-checkbox
+              id="sendEmail"
+              on-checked-change="_sendEmailChecked"
+              checked="[[sendEmail]]"
+            >Send email</chops-checkbox>
           </div>
 
           <template is="dom-if" if="[[_hasDerivedValues(presubmitResponse)]]">
