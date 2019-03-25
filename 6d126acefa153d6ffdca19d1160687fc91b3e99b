@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1de92240_36e6cc21",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 386,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-25T19:41:35Z",
+      "side": 1,
+      "message": "If you\u0027re catching this on form.getAttachments(), you don\u0027t need this, right?",
+      "range": {
+        "startLine": 386,
+        "startChar": 0,
+        "endLine": 386,
+        "endChar": 17
+      },
+      "revId": "6d126acefa153d6ffdca19d1160687fc91b3e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36ad8c04_b0948990",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-25T19:41:35Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 17
+      },
+      "revId": "6d126acefa153d6ffdca19d1160687fc91b3e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
