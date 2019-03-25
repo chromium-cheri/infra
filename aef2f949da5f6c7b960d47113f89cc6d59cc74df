@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "d122c6ec_4b74f826",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-25T16:23:46Z",
+      "side": 1,
+      "message": "Refactoring the logic into service functions will be a huge change unrelated to the scope of this one, which is to add check recent flakiness. This is an intermediate refactor that\u0027s still necessary, because adding check recent flakiness will then need to check for its outcome which we can\u0027t do outside a pipeline because it too is a pipeline, e.g. we can\u0027t do\n\nstill_flaky \u003d yield CheckRecentFlakinessPipeline()\nif still_flaky:\n  ...\n\nat least not in the same pipeline, hence the need for this and _PerformAutoActionsPipeline() to actually do the check. (I can see why we want to move away from pipelines in general...)",
+      "parentUuid": "1039ed81_66f26464",
+      "range": {
+        "startLine": 67,
+        "startChar": 6,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c3c96ae8_c57331c3",
         "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
         "patchSetId": 2
@@ -117,6 +141,30 @@
       "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6682239c_83419439",
+        "filename": "appengine/findit/pipelines/flake_failure/analyze_flake_pipeline.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-03-25T16:23:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a849405c_923ead7d",
+      "range": {
+        "startLine": 79,
+        "startChar": 22,
+        "endLine": 79,
+        "endChar": 67
+      },
+      "revId": "aef2f949da5f6c7b960d47113f89cc6d59cc74df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
