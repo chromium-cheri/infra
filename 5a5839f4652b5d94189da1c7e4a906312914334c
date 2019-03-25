@@ -1,0 +1,114 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8bb533a_ce1dcde8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "This separate declaration is unnecessary?",
+      "range": {
+        "startLine": 144,
+        "startChar": 2,
+        "endLine": 144,
+        "endChar": 15
+      },
+      "revId": "5a5839f4652b5d94189da1c7e4a906312914334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33116d9c_fab31f81",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "\u003e \"deployement\" is a possible misspelling of \"deployment\".\n\nPlease Fix\n\nAlso clarify: deployment task ID",
+      "parentUuid": "b62920e1_31c113fc",
+      "range": {
+        "startLine": 185,
+        "startChar": 29,
+        "endLine": 185,
+        "endChar": 40
+      },
+      "revId": "5a5839f4652b5d94189da1c7e4a906312914334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8539a773_b6a86a47",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "Just use FindString?",
+      "range": {
+        "startLine": 138,
+        "startChar": 31,
+        "endLine": 138,
+        "endChar": 42
+      },
+      "revId": "5a5839f4652b5d94189da1c7e4a906312914334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99567fbd_6f9d774f",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "What\u0027s a cutset?  Usually call these patterns, e.g. commentPattern",
+      "range": {
+        "startLine": 143,
+        "startChar": 20,
+        "endLine": 143,
+        "endChar": 26
+      },
+      "revId": "5a5839f4652b5d94189da1c7e4a906312914334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6daea29a_8c3925a8",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "5a5839f4652b5d94189da1c7e4a906312914334c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

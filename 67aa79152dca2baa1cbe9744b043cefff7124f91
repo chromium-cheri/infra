@@ -131,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "2584b7ce_17d6a36b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "Ack  we can revisit\n\nIMO something like -install-os\u003dtrue -install-firmware\u003dfalse -image-download\u003dtrue is easier to understand if all of the flags have the same \"polarity\", regardless of the default value of those flags.\n\nBut it shouldn\u0027t be too difficult to change in the future.",
+      "parentUuid": "9be810a9_99db1bc6",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 38
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "141af5a4_26ea15b5",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -507,6 +531,30 @@
     },
     {
       "key": {
+        "uuid": "156971c6_8dc06fc9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0239a6a5_18002163",
+      "range": {
+        "startLine": 147,
+        "startChar": 6,
+        "endLine": 147,
+        "endChar": 14
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "efed3350_79d153e6",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -671,6 +719,24 @@
     },
     {
       "key": {
+        "uuid": "8debf9fd_d05b518b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "Ack  One last attempt at convincing you \u003d)  It\u0027s only saving one line and IMO it\u0027s not significantly less readable inlined.  IMO having to reference another function trumps that extra  d.GetCommon() line.",
+      "parentUuid": "5b7d9ab5_863fb761",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d3b3385_954f76f4",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
@@ -738,6 +804,24 @@
       "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aa8d9f3_418805ce",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "3ba575be_3c7a433a",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -905,6 +989,24 @@
     },
     {
       "key": {
+        "uuid": "ab53a147_5fd3b8d9",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bed3d26f_46afea2b",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4af68016_aed7243d",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
         "patchSetId": 2
@@ -949,6 +1051,30 @@
       "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd4f8913_39d62b98",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/editor.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-25T21:26:51Z",
+      "side": 1,
+      "message": "Ack\n\n\u003e I definitely dislike the version that defines a method on function type.\n\nFor what it\u0027s worth, it\u0027s a standard pattern, see https://golang.org/pkg/net/http/#HandlerFunc\n\n\u003e It is no easier to read than the one here\n\nI think it may just be unfamiliarity.\n\n\u003e performance gain from one less indirection before opening a text editor for user interaction is not negligible\n\nOne extra function call is very much negligible compared to starting a whole process.",
+      "parentUuid": "a721eeb9_9d45927e",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 1
+      },
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
