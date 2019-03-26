@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e03f5fc8_940e57a7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-26T01:29:12Z",
+      "side": 1,
+      "message": "Please add a test to exercise the newly added logic.",
+      "revId": "f11cb7c780aadb7e9414c718ac69707b459d3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b816962a_c10a8ff4",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 765,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-26T01:29:12Z",
+      "side": 1,
+      "message": "How about |is_covered|?",
+      "range": {
+        "startLine": 765,
+        "startChar": 7,
+        "endLine": 765,
+        "endChar": 14
+      },
+      "revId": "f11cb7c780aadb7e9414c718ac69707b459d3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d52544f_f542ce03",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-26T01:29:12Z",
+      "side": 1,
+      "message": "is \u0027first\u0027 0 or 1 based?",
+      "range": {
+        "startLine": 784,
+        "startChar": 20,
+        "endLine": 784,
+        "endChar": 27
+      },
+      "revId": "f11cb7c780aadb7e9414c718ac69707b459d3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e20a619_6275371c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-26T01:29:12Z",
+      "side": 1,
+      "message": "I think \u0027u\u0027 is not necessary.",
+      "range": {
+        "startLine": 784,
+        "startChar": 18,
+        "endLine": 784,
+        "endChar": 19
+      },
+      "revId": "f11cb7c780aadb7e9414c718ac69707b459d3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e6517d2_2fcefe65",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-26T01:29:12Z",
+      "side": 1,
+      "message": "The formatting doesn\u0027t look consistent, have you run \u0027make format\u0027?",
+      "range": {
+        "startLine": 789,
+        "startChar": 21,
+        "endLine": 789,
+        "endChar": 39
+      },
+      "revId": "f11cb7c780aadb7e9414c718ac69707b459d3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdace19d_5541e0ef",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-26T01:29:12Z",
+      "side": 1,
+      "message": "It\u0027s not your fault, do you mind changing this to line_num to make it more descriptive?",
+      "range": {
+        "startLine": 1017,
+        "startChar": 19,
+        "endLine": 1017,
+        "endChar": 20
+      },
+      "revId": "f11cb7c780aadb7e9414c718ac69707b459d3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d30581d1_33c36881",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-26T01:29:12Z",
+      "side": 1,
+      "message": "How about |is_partially_covered|?",
+      "range": {
+        "startLine": 1021,
+        "startChar": 35,
+        "endLine": 1021,
+        "endChar": 45
+      },
+      "revId": "f11cb7c780aadb7e9414c718ac69707b459d3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
