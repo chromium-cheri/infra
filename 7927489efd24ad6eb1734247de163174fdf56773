@@ -769,6 +769,30 @@
     },
     {
       "key": {
+        "uuid": "ee24487c_8281f0cc",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T09:23:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce8bb617_e0c31880",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25d657e7_644844bf",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
         "patchSetId": 7
@@ -792,6 +816,30 @@
     },
     {
       "key": {
+        "uuid": "2f3dd008_0f97a420",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T09:23:50Z",
+      "side": 1,
+      "message": "Nice idea. Thanks!",
+      "parentUuid": "25d657e7_644844bf",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55a4eeb5_753c4e5f",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
         "patchSetId": 7
@@ -803,6 +851,24 @@
       "writtenOn": "2019-03-26T02:17:06Z",
       "side": 1,
       "message": "FYI: try flipping s/ShouldBeNil/ShouldNotBeNil\nand see if it\u0027s easy to debug \"With a new revision\" tests case which is now failing. \n\nSince saveAndGet is called twice in \"With a new revision\", it\u0027s not at all clear which one is actually failing.\nThe good news is that this isn\u0027t actually expected even when tests are failing for other reasons, so you can just replace these with panic: if err :\u003d ...; err !\u003d nil { panic(err)}\nwhich in case of failure would produce useful stacktrace.\n\nOTH, in other situations, if this assertion is expected to fail, I try to either:\n* return this error from helper func\n* pass along  (cc Convey.Context) C and then use it as \n  cc.So(...)\nwhich will preserve the stack (I hope)",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "92d80531_b2307105",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T09:23:50Z",
+      "side": 1,
+      "message": "\u003e\u003e Since saveAndGet is called twice in \"With a new revision\", it\u0027s not at all clear which one is actually failing. ... you can just replace these with panic: if err :\u003d ...; err !\u003d nil { panic(err)} which in case of failure would produce useful stacktrace.\n\nThe printed stackstace message contains the line number of each of the function call in the call stack. Engineers can find which one is actually failing by looking at the line number of a parent call. You may find that it is not informative enough such that engineers cannot find which one is failing by looking at the stacktrace message only, and need to open and jump to the specific line to see which one is failing.\n\nWell, it seems true for any panic() as well. Even with panic(), a printed stacktrace message doesn\u0027t include the param values passed, to the function, on each call stack. In other words, engineers won\u0027t be able to identify which is failing between the two saveAndGetAll() calls just by looking at printed stacktrace messages.\n\n\n\u003e\u003e if this assertion is expected to fail, I try to either:\n\u003e\u003e * return this error from helper func\n\u003e\u003e * pass along  (cc Convey.Context) C and then use it as \n\u003e\u003e  cc.So(...)\n\nI don\u0027t think it will produce a much more useful stackdriver than the one printed by the current implementation. Even if cc.So(...) was invoked within each test case, engineers will still need to look at the line number to identify which SaveAndGetAll() failed between the two calls. i.e,., engineers won\u0027t be able to find any more useful info from the stacktrace message other than the call names and line number.\n\nI agree that moving the So(), which ensures that GetAllUsers() doesn\u0027t fail, from SaveAndGetAll() into each test case will reduce the amount of messages shown, by decreasing the depth of the call stack by 1. I\u0027d also agree that it\u0027s worth reducing the call stack depth for easier debugging. However, in this unit test, it\u0027s just one level difference, and I don\u0027t believe that the amount of stacktrace messages produces are much different for debugging purposes.",
+      "parentUuid": "55a4eeb5_753c4e5f",
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -823,6 +889,24 @@
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c45e3a12_929b9658",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T09:23:50Z",
+      "side": 1,
+      "message": "* https://cloud.google.com/datastore/docs/concepts/indexes\n\n\u003e\u003e There are two types of indexes:\n\u003e\u003e\n\u003e\u003e Built-in indexes\n\u003e\u003e By default, a Datastore mode database automatically predefines an index for each property of \u003e\u003e each entity kind. These single property indexes are suitable for simple types of queries.\n\nWithout CatchupIndexes(), GetAllAssigners() always return an empty list of *Assigner entities.",
+      "parentUuid": "bd327ec3_98257755",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
