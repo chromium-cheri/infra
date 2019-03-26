@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "fd245b55_5c2c6af3",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6ec7f004_7b4e96d6",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc0b0444_67ec576b",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 7
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "d4003023_92b1e150",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0b0444_67ec576b",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 4
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11baf8a1_06a73e98",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -73,6 +115,24 @@
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f76179ee_f8e5ecef",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Good point! Updated.",
+      "parentUuid": "11baf8a1_06a73e98",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -99,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "2175712a_fcf3512d",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Added additional information. please take a look.",
+      "parentUuid": "41ffdede_1148c929",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9ec988d_2febf4c1",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -113,6 +197,24 @@
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38a2c0d4_f2364aff",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done with keeping the current implementation.",
+      "parentUuid": "f9ec988d_2febf4c1",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -162,6 +264,54 @@
     },
     {
       "key": {
+        "uuid": "dded64ea_de9a9341",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39956ae0_f8a32d40",
+      "range": {
+        "startLine": 86,
+        "startChar": 61,
+        "endLine": 86,
+        "endChar": 67
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6875ce8_3e35c088",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f760ee9_c772b7d9",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb76e04_f574ef03",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -182,6 +332,30 @@
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bffbe8dd_92ecec89",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb76e04_f574ef03",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -208,6 +382,30 @@
     },
     {
       "key": {
+        "uuid": "31be11c6_1ed58954",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5123f4fb_493991c7",
+      "range": {
+        "startLine": 117,
+        "startChar": 59,
+        "endLine": 117,
+        "endChar": 76
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "36824c36_6cc35de3",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -222,6 +420,24 @@
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa09a815_4aedff68",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Just to provide more context,\nThere are two kinds defined in Arquebus.\n\n* Assigner\n* Task\n\nAll Task entities are created with an Assigner entity as an ancestor, and the status of a Task entity moves from Scheduled to Succeeded/Cancelled/Failed.\n\nThe purpose of postponing the removal of an Assigner entity is to avoid having to cancel a running TQ worker instance. If an Assigner is removed while a Task is being proceeded, then the Task entity will become an orphan.\n\nNote that the process of a Task execution includes sending multiple RPCs to Monorail synchronously. Monorail doesn\u0027t support a vectorized issue update API, and, therefore, UpdateIssue() prpc call needs to be invoked iteratively for all the open tickets found by the prior ListIssues().",
+      "parentUuid": "36824c36_6cc35de3",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +464,30 @@
     },
     {
       "key": {
+        "uuid": "9bb80090_c848dc97",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "334e5b8d_f8800794",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b451281c_67e99f55",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -259,6 +499,30 @@
       "writtenOn": "2019-03-26T02:17:06Z",
       "side": 1,
       "message": "FYI: on top of L83 comment, currently, this will be printed after every new commit to infradata/config repo AND for every assigner in config. This is noisy, and IMO, not particularly useful. I\u0027d use Debug here.\n\nOTH, if you bring back your prior approach, this is a useful comment, and it\u0027ll fire IFF there is actual change.",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 5
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2625246c_b0edb5ee",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b451281c_67e99f55",
       "range": {
         "startLine": 143,
         "startChar": 4,
@@ -294,6 +558,30 @@
     },
     {
       "key": {
+        "uuid": "77b5f667_a8adff51",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39518b39_6ccea9b5",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 24
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3b9aa03f_2c45a44b",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -311,6 +599,24 @@
     },
     {
       "key": {
+        "uuid": "61ce851a_23e697ad",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b9aa03f_2c45a44b",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32ce8339_77a59f11",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -325,6 +631,24 @@
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38483e0c_3216038d",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "32ce8339_77a59f11",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -351,6 +675,30 @@
     },
     {
       "key": {
+        "uuid": "043a28d6_a1fe77e5",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6d8d465_d3987118",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2eba076_8e4132b8",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -371,6 +719,30 @@
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b56798f_c27ee4e7",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-26T04:58:48Z",
+      "side": 1,
+      "message": "I\u0027d like to keep GetAllAssigners(), because it is used in GetLiveAssigners() and UpdateAssigners(), backend.GetAllAssigners(), and all other unit test modules that need to retrieve all assigner data entities.\n\nIt will make code look simpler without introducing extra complexity.",
+      "parentUuid": "b2eba076_8e4132b8",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 16
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
