@@ -5,6 +5,7 @@
 import logging
 
 from common import constants
+from gae_libs import appengine_util
 from libs import email_util
 from libs import time_util
 from model.flake.analysis.flake_analysis_request import FlakeAnalysisRequest
@@ -215,6 +216,9 @@ def ScheduleAnalysisForFlake(request,
     None if the user has no permission to.
   """
   # TODO(crbug.com/853325): Refactor rerun logic.
+
+  if appengine_util.IsStaging():
+    logging.info('Gets request')
 
   assert len(request.build_steps), 'At least 1 build step is needed!'
 
