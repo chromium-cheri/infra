@@ -52,29 +52,39 @@
       background-color: #F0F0F0;
     }
     .covered-code {
-      background-color: #AAF2AA;
+      background-color: #E3F1F1;
     }
     .covered-code:hover {
       background-color: #F0F0F0;
     }
     .uncovered-code {
-      background-color: #EF9B9B;
+      background-color: #F8D2AA;
     }
     .uncovered-code:hover {
       background-color: #F0F0F0;
     }
+    .partial-code {
+      background: linear-gradient(to right bottom, #E3F1F1 50%, #F8D2AA 50%);
+    }
     .covered-count {
-      color: GREEN;
+      color: BLUE;
       text-align: right;
     }
     .covered-count:hover {
       background-color: #F0F0F0;
     }
     .uncovered-count {
-      color: RED;
+      color: DARKORANGE;
       text-align: right;
     }
     .uncovered-count:hover {
+      background-color: #F0F0F0;
+    }
+    .partial-count {
+      color: FUCHSIA;
+      text-align: right;
+    }
+    .partial-count:hover {
       background-color: #F0F0F0;
     }
   </style>
@@ -114,11 +124,28 @@
       <tbody id="report-data-container">
       {% for num, info in data.line_to_data %}
         <tr id="{{num}}" class="highlight-row">
-          <td><a href="#{{num}}"><pre>{{num}}</pre></a></td>
           {% if info.count == 0 %}
-          <td class="uncovered-count"><pre>0</pre></td>
-          <td class="uncovered-code"><pre>{{info.line}}</pre></td>
+            <td class="uncovered-code"><a href="#{{num}}"><pre>{{num}}</pre></a></td>
+            <td class="uncovered-count"><pre>0</pre></td>
+            <td ><pre class="uncovered-code">{{info.line}}</pre></td>
+          {% elif info.is_partial %}
+            <td class="partial-code"><a href="#{{num}}"><pre>{{num}}</pre></a></td>
+            <td class="partial-count" title="Partially covered line">
+              <pre>P</pre>
+            </td>
+            <td>
+              <pre>
+                {%- for region in info.regions -%}
+                  {%- if region.covered -%}
+                    <span class=>{{region.text}}</span>
+                  {%- else -%}
+                    <span class="uncovered-code">{{region.text}}</span>
+                  {%- endif -%}
+                {%- endfor -%}
+              </pre>
+            </td>
           {% elif info.count > 0 %}
+            <td class="covered-code"><a href="#{{num}}"><pre>{{num}}</pre></a></td>
             <td class="covered-count" title="{{info.count}}">
               {% if info.count >= 1000000000000 %}
               <pre>{{'{0:.1f}'.format(info.count/1000000000000.0)}}T</pre>
@@ -132,10 +159,11 @@
               <pre>{{info.count}}</pre>
               {% endif %}
             </td>
-          <td class="covered-code"><pre>{{info.line}}</pre></td>
+            <td><pre>{{info.line}}</pre></td>
           {% else %}
-          <td></td>
-          <td class="incoverable-code"><pre>{{info.line}}</pre></td>
+            <td class="covered-code"><a href="#{{num}}"><pre>{{num}}</pre></a></td>
+            <td></td>
+            <td><pre>{{info.line}}</pre></td>
           {% endif %}
         </tr>
       {% endfor %}
