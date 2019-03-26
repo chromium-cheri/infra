@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c378f592_132ee6be",
+        "filename": "appengine/monorail/static_src/elements/flt/dialogs/mr-edit-description.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-26T00:22:44Z",
+      "side": 1,
+      "message": "Why put this on its own function?\nIt looks good to me either way.",
+      "range": {
+        "startLine": 258,
+        "startChar": 28,
+        "endLine": 258,
+        "endChar": 49
+      },
+      "revId": "33619a9314c66487abf10ee6739061e5704307f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e28e86b_c6660fb6",
+        "filename": "appengine/monorail/static_src/elements/flt/dialogs/mr-edit-description.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-26T00:22:44Z",
+      "side": 1,
+      "message": "Nit: Maybe these are too many spaces for the error message?",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 8
+      },
+      "revId": "33619a9314c66487abf10ee6739061e5704307f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d6b56a_39b8a8c9",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-03-26T00:22:44Z",
+      "side": 1,
+      "message": "\u003e Trailing spaces not allowed.\n\u003e To disable, add: // eslint-disable-line no-trailing-spaces\n\nPlease Fix",
+      "parentUuid": "6b4836f9_07af4ae9",
+      "revId": "33619a9314c66487abf10ee6739061e5704307f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
