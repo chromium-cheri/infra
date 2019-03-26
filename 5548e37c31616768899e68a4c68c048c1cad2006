@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d087c3bd_ae2387ad",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "Remove from CL.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1995abb6_1d154f11",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/tree-builders.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "Should be in a different CL.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61060459_f3d08a88",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/package-lock.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "Don\u0027t think this file should be changed.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba8e22c0_49324dfc",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "Remove debug logging.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d669bae1_912f6fde",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "Delete or reinstate.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4370e71_9c615545",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "These assistive log messages should be logging.Debugf",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fab35314_d1941fd3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "and if master is nil?\n\nWhy are we even using messages.MasterLocation? It\u0027s entirely predicated on master urls and computes the name from that; it would be better to use like a MasterPolyfill which takes a name (like is available in the build input properties) and uses that to compute a fake master url if/when necessary.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b59e241_8d380560",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "This stanza seems misplaced.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53720cad_ec865843",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "This will need to be inside a loop and maybe a worker pool.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12dd202d_1985238a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/mocks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T16:23:34Z",
+      "side": 1,
+      "message": "These are more like Fakes rather than Mocks",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
