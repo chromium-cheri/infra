@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cdd2d1be_c0bd8431",
+        "filename": "appengine/js_checker.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-26T22:11:54Z",
+      "side": 1,
+      "message": "can you use PresubmitPromptWarning here instead of PresubmitError?",
+      "range": {
+        "startLine": 78,
+        "startChar": 28,
+        "endLine": 78,
+        "endChar": 42
+      },
+      "revId": "55e2edc7d41e02f603546504579973d36a9969d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e9b998d_0cae995b",
         "filename": "appengine/js_checker.py",
         "patchSetId": 8
