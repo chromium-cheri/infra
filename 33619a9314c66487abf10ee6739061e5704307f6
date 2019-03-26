@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d571fe47_94007bad",
+        "filename": "appengine/monorail/static_src/elements/flt/dialogs/mr-edit-description.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-26T00:32:56Z",
+      "side": 1,
+      "message": "This is an artifact of how the code was set up back when that function did more work. :) Removed.",
+      "parentUuid": "c378f592_132ee6be",
+      "range": {
+        "startLine": 258,
+        "startChar": 28,
+        "endLine": 258,
+        "endChar": 49
+      },
+      "revId": "33619a9314c66487abf10ee6739061e5704307f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e28e86b_c6660fb6",
         "filename": "appengine/monorail/static_src/elements/flt/dialogs/mr-edit-description.js",
         "patchSetId": 7
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8b0a787f_faa2d75d",
+        "filename": "appengine/monorail/static_src/elements/flt/dialogs/mr-edit-description.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-26T00:32:56Z",
+      "side": 1,
+      "message": "Reformatted.",
+      "parentUuid": "0e28e86b_c6660fb6",
+      "range": {
+        "startLine": 276,
+        "startChar": 0,
+        "endLine": 276,
+        "endChar": 8
+      },
+      "revId": "33619a9314c66487abf10ee6739061e5704307f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1d6b56a_39b8a8c9",
         "filename": "appengine/monorail/static_src/elements/flt/mr-approval-card/mr-approval-card.js",
         "patchSetId": 7
@@ -63,6 +111,24 @@
       "revId": "33619a9314c66487abf10ee6739061e5704307f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa86b611_4f20fb83",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-26T00:32:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1d6b56a_39b8a8c9",
+      "revId": "33619a9314c66487abf10ee6739061e5704307f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
