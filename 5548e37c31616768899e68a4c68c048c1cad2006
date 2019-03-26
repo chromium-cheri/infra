@@ -155,6 +155,80 @@
     },
     {
       "key": {
+        "uuid": "f6a80abc_03a19447",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T21:01:06Z",
+      "side": 1,
+      "message": "In the buildbot analyzer, the equivalent analyzers are in the order [basic, compile, test, bot]. Since the ReasonsForFailures function early-exits as soon as it gets a reason, order here matters. (See also comment below.)",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36bef3f3_df89f494",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T21:01:06Z",
+      "side": 1,
+      "message": "The buildbot version of this method has this same log formatting, and it results in messages like \"Got errors while analyzing with \u0026{0xc009034380 0xc00fce3c80}:\"\n\nI think you want \"%#v\"? I\u0027m not super good with go format placeholders.",
+      "range": {
+        "startLine": 48,
+        "startChar": 56,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eaf8060_ec48c342",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T21:01:06Z",
+      "side": 1,
+      "message": "The buildbot ReasonsForFailure method doesn\u0027t early-exit, it returns a list of all reasons returned by all analyzers.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb0f4973_8eb644ef",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-26T21:01:06Z",
+      "side": 1,
+      "message": "Why can\u0027t this just call compile_step.compileAnalyzeFailure?",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "12dd202d_1985238a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/mocks.go",
         "patchSetId": 6
