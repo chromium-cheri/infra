@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4f5b0d8_86c065b2",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "I don\u0027t see this being used. Why add it now?",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a36101ce_43809244",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "remove, always nil.",
+      "range": {
+        "startLine": 87,
+        "startChar": 74,
+        "endLine": 87,
+        "endChar": 81
+      },
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "906f5a7a_1d4cf5fb",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "I\u0027d replace with a comment since asserts for whatever reason aren\u0027t common in Go.\n// a.ID and cfg.Id must match already, no need to assign.",
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fc40379_93141273",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "why do you need handling nil configs? It\u0027s reasonable and common requirements that passed Assigners aren\u0027t nil.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 16
+      },
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bc68b9c_e3570c52",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/model.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "ah, i see. ACK.",
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

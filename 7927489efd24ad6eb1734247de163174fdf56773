@@ -441,6 +441,24 @@
     },
     {
       "key": {
+        "uuid": "fd81ea1d_7aa439a2",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "(feel free ping me in chat so we can discuss this with lower latency if necessary)\n\nI see. Current design is OK then, but qq when will \"removed\" entities and their Task entities actually be purged from datastore?\n  UPDATE: read your status proto. LGTM for a future cronjob doing the pruning.\n\nAlso, from this perspective Drained has nothing to do with Removed, and may deserve its own boolean flag (like your original design), the idea being that removed is about the state of the whole entity, while drained is only about not scheduling new TQ tasks. \n\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\nFYI \u0026 FTR: alternative design I had in mind is deleting all the tasks entities and the Assigner entity in a single transaction[see caveat] instead of marking Assigner removed. The TQ worker would then just bail if task entity it\u0027s working with is no longer exists.\nThis is simpler, but **the caveat** is that transaction has a limit on the number of Task entities that can be deleted at once. So, this design would need pruning old Task entities which may or may not be something you want.\n\nThe biggest downside of this design, however, is that if a bad CL accidentally removes some Assigner from config, all its execution history (ie Task entities) will be removed, so reverting bad config CL would result in effectively fresh new Assigner. Given what Assigner does, I don\u0027t think is too bad.",
+      "parentUuid": "fa09a815_4aedff68",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "334e5b8d_f8800794",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -532,6 +550,30 @@
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12c28e93_f53cd856",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "i don\u0027t see any changes. what did you mean by Done?\n\nto be clear this is up to you.",
+      "parentUuid": "2625246c_b0edb5ee",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 5
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -699,6 +741,30 @@
     },
     {
       "key": {
+        "uuid": "63bc8a60_8ca3875e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "not done.",
+      "parentUuid": "043a28d6_a1fe77e5",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2eba076_8e4132b8",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 7
@@ -743,6 +809,30 @@
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7f13ed36_e91f7ebd",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "i meant inline 4 lines into 1.",
+      "parentUuid": "8b56798f_c27ee4e7",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 16
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -875,6 +965,24 @@
     },
     {
       "key": {
+        "uuid": "25600483_29310cff",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "\u003e The printed stackstace message contains the line number of each of the function call in the call stack. \n\nOMG! TIL!\nYou are using \"go test\", and I was using \"goconvey\" web UI which hides stack traces. Go test output would have saved me so much time. Sorry for wasting your time.",
+      "parentUuid": "92d80531_b2307105",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd327ec3_98257755",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
         "patchSetId": 7
@@ -904,6 +1012,24 @@
       "side": 1,
       "message": "* https://cloud.google.com/datastore/docs/concepts/indexes\n\n\u003e\u003e There are two types of indexes:\n\u003e\u003e\n\u003e\u003e Built-in indexes\n\u003e\u003e By default, a Datastore mode database automatically predefines an index for each property of \u003e\u003e each entity kind. These single property indexes are suitable for simple types of queries.\n\nWithout CatchupIndexes(), GetAllAssigners() always return an empty list of *Assigner entities.",
       "parentUuid": "bd327ec3_98257755",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c1d8e800_25cdc4b4",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T20:29:30Z",
+      "side": 1,
+      "message": "So, I bugged Robbie about it and we went on a 30 minute exploration of luci/gae and datastore guts...\n\ntl;dr I was wrong in my assumption that your ~GetAll query is served from the primary **consistent** index. So, keep as is. Sorry.",
+      "parentUuid": "c45e3a12_929b9658",
       "revId": "7927489efd24ad6eb1734247de163174fdf56773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
