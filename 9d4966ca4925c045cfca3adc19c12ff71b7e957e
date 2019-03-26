@@ -70,6 +70,30 @@
       "revId": "9d4966ca4925c045cfca3adc19c12ff71b7e957e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2418bb08_f342d688",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 441,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-26T17:12:42Z",
+      "side": 1,
+      "message": "I think that does help. Good point on the reason being missing though. I like the idea of showing an icon explaining why. \n\nPerhaps an info icon of some sort might make more sense than warning though? Since I think it\u0027s not really message that a user would have to be worried about.",
+      "parentUuid": "574f9f73_d1cde909",
+      "range": {
+        "startLine": 441,
+        "startChar": 27,
+        "endLine": 441,
+        "endChar": 58
+      },
+      "revId": "9d4966ca4925c045cfca3adc19c12ff71b7e957e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
