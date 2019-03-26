@@ -1,0 +1,456 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "add1f0fa_4ba0342f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "**the most important question for you** why do you need removed status?",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec7f004_7b4e96d6",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "nit: installs\n(also below)\nGodoc typically use 3rd person form as in \"\u003cfunc name\u003e does\"",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc0b0444_67ec576b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "nit: prefix with TODO, so it stands from a regular comment.",
+      "range": {
+        "startLine": 28,
+        "startChar": 3,
+        "endLine": 28,
+        "endChar": 4
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11baf8a1_06a73e98",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "note: sooner or later your service may end up with an API. In this case, it may be useful to have this enum declared in Proto instead and then use protobuf\u0027s enum type in place of AssignerStatus.",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ffdede_1148c929",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "it seems drained and removed are kinda the same then...",
+      "range": {
+        "startLine": 35,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 49
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9ec988d_2febf4c1",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "with described field semantics, if somebody lands commit in infradata/config on unrelated file, this attribute doesn\u0027t need to change.\nI guess that\u0027s what you\u0027ve been thinking about before when you actually compared for equality of Assigner attributes with two methods: fromConfig and isUpdated . I think that\u0027d make sense to bring back. Sorry not groking it at first.\n\nHowever, current version is fine, too, assuming you don\u0027t mind the churn of updating configRevision all the time. This may have an advantage in that when someone debugs this app, it\u0027ll be obvious if configRevision is too far behind the HEAD (e.g., somebody assumed LUCI scheduler was broken because configRevision was too stale (scheduler uses the former approach))",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39956ae0_f8a32d40",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "valid config.",
+      "range": {
+        "startLine": 86,
+        "startChar": 61,
+        "endLine": 86,
+        "endChar": 67
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f760ee9_c772b7d9",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "doesn\u0027t need to public. Only called by UpdateAssigners below.",
+      "range": {
+        "startLine": 86,
+        "startChar": 3,
+        "endLine": 86,
+        "endChar": 18
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb76e04_f574ef03",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "config is already assumed valid, so no need for error handling.\na.Interval, _ :\u003d ptypes.Duration(cfg.Interval)\n\n(and if you are really paranoid, you can replace \n  return false, err\nwith\n  panic(err) // config must be valid\n)",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 102,
+        "endChar": 22
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5123f4fb_493991c7",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "on presumed valid configs.",
+      "range": {
+        "startLine": 117,
+        "startChar": 59,
+        "endLine": 117,
+        "endChar": 76
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36824c36_6cc35de3",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "why? Why not remove them entirely?",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "334e5b8d_f8800794",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "updated",
+      "range": {
+        "startLine": 121,
+        "startChar": 7,
+        "endLine": 121,
+        "endChar": 13
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b451281c_67e99f55",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "FYI: on top of L83 comment, currently, this will be printed after every new commit to infradata/config repo AND for every assigner in config. This is noisy, and IMO, not particularly useful. I\u0027d use Debug here.\n\nOTH, if you bring back your prior approach, this is a useful comment, and it\u0027ll fire IFF there is actual change.",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 146,
+        "endChar": 5
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39518b39_6ccea9b5",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "i\u0027d move to L137 for \"reader\u0027s cognitive locality of reference\" (ie check if exists, if so, delete from the map)",
+      "range": {
+        "startLine": 148,
+        "startChar": 3,
+        "endLine": 148,
+        "endChar": 24
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b9aa03f_2c45a44b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "i\u0027d set {id: ac.id} here (see also comment L95)",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32ce8339_77a59f11",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "create on the heap up front:\nae :\u003d \u0026Assinger{...",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d8d465_d3987118",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "return ae, datastore.Get(c, \u0026ae)",
+      "range": {
+        "startLine": 176,
+        "startChar": 1,
+        "endLine": 179,
+        "endChar": 16
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2eba076_8e4132b8",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "also inline.",
+      "range": {
+        "startLine": 186,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 16
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce8bb617_e0c31880",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "valid",
+      "range": {
+        "startLine": 21,
+        "startChar": 12,
+        "endLine": 21,
+        "endChar": 13
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25d657e7_644844bf",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "saveAndGetAll\nbut you are saving just one config, so it\u0027s a bit weird...\nbut, you can change order of args to \n\nsaveAndGetAll(c context, rev string, cfg... *config.Assigner)\nthen you can use as :\n\nsaveAndGetAll(c, rev, createConfig(\"a1\"), createConfig(\"a2\"))\n\nand it\u0027ll reduce 4 lines below to just 1 :)",
+      "range": {
+        "startLine": 34,
+        "startChar": 5,
+        "endLine": 34,
+        "endChar": 15
+      },
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a4eeb5_753c4e5f",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "FYI: try flipping s/ShouldBeNil/ShouldNotBeNil\nand see if it\u0027s easy to debug \"With a new revision\" tests case which is now failing. \n\nSince saveAndGet is called twice in \"With a new revision\", it\u0027s not at all clear which one is actually failing.\nThe good news is that this isn\u0027t actually expected even when tests are failing for other reasons, so you can just replace these with panic: if err :\u003d ...; err !\u003d nil { panic(err)}\nwhich in case of failure would produce useful stacktrace.\n\nOTH, in other situations, if this assertion is expected to fail, I try to either:\n* return this error from helper func\n* pass along  (cc Convey.Context) C and then use it as \n  cc.So(...)\nwhich will preserve the stack (I hope)",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bd327ec3_98257755",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-26T02:17:06Z",
+      "side": 1,
+      "message": "you are no longer relying on indexes.",
+      "revId": "7927489efd24ad6eb1734247de163174fdf56773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
