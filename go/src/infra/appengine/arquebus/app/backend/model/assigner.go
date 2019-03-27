@@ -112,6 +112,7 @@ func UpdateAssigners(c context.Context, cfgs []*config.Assigner, rev string) err
 	}
 
 	aesToSave := make([]*Assigner, 0, len(aes)+len(cfgMap))
+	aesToDelete := make([]*Assigner, 0, len(aes))
 	for _, ae := range aes {
 		if ac, ok := cfgMap[ae.ID]; ok == true {
 			delete(cfgMap, ae.ID)
@@ -126,9 +127,7 @@ func UpdateAssigners(c context.Context, cfgs []*config.Assigner, rev string) err
 			}
 		} else {
 			// The config for the assigner has been removed.
-			ae.Status = AssignerStatus_REMOVED
-			ae.ConfigRevision = rev
-			aesToSave = append(aesToSave, ae)
+			aesToDelete = append(aesToDelete, ae)
 			logging.Infof(
 				c, "Remove Assigner %s (rev %s)", ae.ID, rev,
 			)
@@ -153,7 +152,22 @@ func UpdateAssigners(c context.Context, cfgs []*config.Assigner, rev string) err
 		}
 	}
 
-	return datastore.Put(c, aesToSave)
+	f := func(c context.Context) error {
+		if err := datastore.Delete(c, aesToDelete); err != nil {
+			return err
+		}
+		if err := datastore.Put(c, aesToSave); err != nil {
+			return err
+		}
+		return nil
+	}
+
+	if datastore.CurrentTransaction(c) != nil {
+		return f(c)
+	}
+	return datastore.RunInTransaction(c, f, &datastore.TransactionOptions{
+		XG: true,
+	})
 }
 
 // GetAssigner returns the Assigner entity matching with a given id.
@@ -173,22 +187,6 @@ func GetAllAssigners(c context.Context) ([]*Assigner, error) {
 		return nil, err
 	}
 	return aes, nil
-}
-
-// GetLiveAssigners returns all that are not marked as removed.
-func GetLiveAssigners(c context.Context) ([]*Assigner, error) {
-	all, err := GetAllAssigners(c)
-	if err != nil {
-		return nil, err
-	}
-	live := make([]*Assigner, 0, len(all))
-	for _, ae := range all {
-		if ae.Status != AssignerStatus_REMOVED {
-			live = append(live, ae)
-		}
-	}
-
-	return live, nil
 }
 
 // GenAssignerKey generates a datastore key for a given assigner object.
