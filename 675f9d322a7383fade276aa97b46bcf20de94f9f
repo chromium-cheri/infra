@@ -22,6 +22,30 @@
       "revId": "675f9d322a7383fade276aa97b46bcf20de94f9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d45bb6c0_6431523b",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-03-27T19:58:19Z",
+      "side": 1,
+      "message": "I added a short log at the calling side. We can change it later if needed.",
+      "parentUuid": "91addd76_8bf85a3f",
+      "range": {
+        "startLine": 653,
+        "startChar": 22,
+        "endLine": 653,
+        "endChar": 31
+      },
+      "revId": "675f9d322a7383fade276aa97b46bcf20de94f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
