@@ -155,6 +155,23 @@
     },
     {
       "key": {
+        "uuid": "b154b448_c7380232",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-27T17:52:06Z",
+      "side": 1,
+      "message": "Overall comment: I feel like, no matter our data source, the idea of \"steps\" is invariant here. So it should be possible (and preferred, imo) to build an emulation layer and then just completely re-use the existing step analyzers.\n\nLarger changes like this can come if/when I re-do SoM\u0027s underlying data model.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6a80abc_03a19447",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
         "patchSetId": 6
