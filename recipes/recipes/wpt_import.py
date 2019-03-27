@@ -61,6 +61,8 @@ def RunSteps(api):
       '/creds/json/wpt-import.json',
       '--auto-update',
       '--auto-file-bugs',
+      # TODO(crbug.com/946619): Temporary verbose logging to aid debugging
+      '--verbose',
     ]
 
     try:
