@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91addd76_8bf85a3f",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-03-27T19:30:40Z",
+      "side": 1,
+      "message": "I am wondering if we should log something every time we bypass some functionality because of running on staging. That way if we try to debug something on staging.\n\nOne possible way to do this would be to have \u0027IsStaging\u0027 check the current call stack and log it whenever it is about to return true.",
+      "range": {
+        "startLine": 653,
+        "startChar": 22,
+        "endLine": 653,
+        "endChar": 31
+      },
+      "revId": "675f9d322a7383fade276aa97b46bcf20de94f9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
