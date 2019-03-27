@@ -16,6 +16,24 @@
       "revId": "7e710b182fad283c004af02251c58396c6c28a3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69eb9f19_ff4390a6",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-03-27T14:44:06Z",
+      "side": 1,
+      "message": "\u003e If you want to use this script to build ninja, you also need to add -stdlib\u003dlibc++ (not the default until mmacosx-version-min\u003d10.9) and -std\u003dc++11 (iirc...else libc++ is slower than libstdc++ 4.2 as far as I remember), else I think the binary will be slower.\n\u003e \n\u003e You will also need to pass mmacosx-version-min to LDFLAGS I think.\n\u003e \n\nHmm, can I change to mmacosx-version-min\u003d10.7 here?\nUsing older version than this requires some additional setup.\nI got error like:\nclang: error: invalid deployment target for -stdlib\u003dlibc++ (requires OS X 10.7 or later)\n\n\u003e \n\u003e On linux, you will need to use the linux sysroot we use.\n\u003e \n\nUsing default sysroot is not enough?\n\n\u003e \n\u003e On windows, you need to use clang-cl as compiler, else the resulting ninja will be slower than the current one iirc.\n\nLet me try to introduce clang-cl in different CL.",
+      "parentUuid": "ffc32611_9c0632c1",
+      "revId": "7e710b182fad283c004af02251c58396c6c28a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
