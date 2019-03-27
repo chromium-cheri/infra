@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f0b540d_0b120af6",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-03-27T17:32:59Z",
+      "side": 0,
+      "message": "See lines 324-327 above for why checking this here is unnecessary.",
+      "revId": "8a765f7721cce219a9bba7037d73cddb1e08c884",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
