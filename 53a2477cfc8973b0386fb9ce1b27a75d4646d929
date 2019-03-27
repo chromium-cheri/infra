@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de7996fa_d8705674",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-27T00:58:56Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "b4f5b0d8_86c065b2",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 15
+      },
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a36101ce_43809244",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 11
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5afb2140_3f0c470b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-27T00:58:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a36101ce_43809244",
+      "range": {
+        "startLine": 87,
+        "startChar": 74,
+        "endLine": 87,
+        "endChar": 81
+      },
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "906f5a7a_1d4cf5fb",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 11
@@ -59,6 +107,24 @@
       "writtenOn": "2019-03-26T20:29:30Z",
       "side": 1,
       "message": "I\u0027d replace with a comment since asserts for whatever reason aren\u0027t common in Go.\n// a.ID and cfg.Id must match already, no need to assign.",
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71207e12_56162b13",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-27T00:58:56Z",
+      "side": 1,
+      "message": "What about adding a check?\n\n```\nif a.Id !\u003d cfg.Id || a.ConfigRevision \u003d\u003d rev {\n  return false\n}\n```",
+      "parentUuid": "906f5a7a_1d4cf5fb",
       "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "2095d658_70be87ec",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-27T00:58:56Z",
+      "side": 1,
+      "message": "I had to add this to avoid an invalid access memory error because of the following change.\n: change SaveAndGet() to SaveAndGetAll()\n\nin the unit test, there is the following code.\n\n```\n// create\n... :\u003d SaveAndGetAll(c, rev1, createConfig(\"a\"))\n// remove\n... :\u003d SaveAndGetAll(c, rev2)\n```\n\nInvoking SaveAndGetAll() without any Assigner config object result in []*config.Assigner{nil} passed to cfgs param to UpdateAssigners(), and then ac.Id will raise an invalid access memory error because ac is nil.\n\nPlease let me know if there is an alternative way to avoid the memory access error.",
+      "parentUuid": "7fc40379_93141273",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 16
+      },
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b72b9e06_0b37da2c",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 11
@@ -102,6 +192,24 @@
       "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80d39920_e3f6a068",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-27T00:58:56Z",
+      "side": 1,
+      "message": "That\u0027s a good point. Updated.",
+      "parentUuid": "b72b9e06_0b37da2c",
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
