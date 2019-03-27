@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5397856b_cc3c58a3",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/tq.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T16:36:33Z",
+      "side": 1,
+      "message": "9",
+      "range": {
+        "startLine": 1,
+        "startChar": 16,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "45ce25c1b4f129495b862c64696b127bb686ef09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07c22c45_295f5fa8",
+        "filename": "go/src/infra/appengine/arquebus/app/cron/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T16:36:33Z",
+      "side": 1,
+      "message": "this is OK, but orefer standalone funcs instead, the number of args is the same and you don\u0027t need to convert router.Context to requestContext, e.g.,:\n\nfunc http500(c router.Context, err error, msg, args ...)",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "45ce25c1b4f129495b862c64696b127bb686ef09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54f0a21e_32745349",
+        "filename": "go/src/infra/appengine/arquebus/app/cron/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T16:36:33Z",
+      "side": 1,
+      "message": "why is task queue needed as opposed to just calling validating \u0026 updating configs right here?",
+      "range": {
+        "startLine": 53,
+        "startChar": 1,
+        "endLine": 63,
+        "endChar": 8
+      },
+      "revId": "45ce25c1b4f129495b862c64696b127bb686ef09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f615c4ac_376dbcbe",
+        "filename": "go/src/infra/appengine/arquebus/app/cron/cron.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T16:36:33Z",
+      "side": 1,
+      "message": "same question as above, why can\u0027t actual run be scheduled here?\nyou\u0027ve already loaded all assigners, you might as well call scheduleAssignerTaskHandler here.",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 8
+      },
+      "revId": "45ce25c1b4f129495b862c64696b127bb686ef09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
