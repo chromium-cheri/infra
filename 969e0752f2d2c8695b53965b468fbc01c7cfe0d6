@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a232bc05_22dbb43e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-27T06:26:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6403b2f6_43c38583",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 23
+      },
+      "revId": "969e0752f2d2c8695b53965b468fbc01c7cfe0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d658d6b_e0401005",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
         "patchSetId": 12
@@ -39,6 +63,24 @@
       "revId": "969e0752f2d2c8695b53965b468fbc01c7cfe0d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4e8e860_521d1192",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-27T06:26:01Z",
+      "side": 1,
+      "message": "Removed. :D",
+      "parentUuid": "7d658d6b_e0401005",
+      "revId": "969e0752f2d2c8695b53965b468fbc01c7cfe0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
