@@ -30,10 +30,18 @@ class NinjaApi(util.ModuleShim):
     self.m.file.rmtree('rmtree workdir', workdir)
 
     def install(target_dir, _tag):
+      env = {}
+      if self.m.platform.is_mac:
+        env = {
+          'CXXFLAGS': '-mmacosx-version-min=10.9',
+          'LDFLAGS': '-mmacosx-version-min=10.9'
+        }
+
       with self.m.windows_sdk(enabled=self.m.platform.is_win):
-        self.m.python('bootstrap',
-                      workdir.join('checkout', 'configure.py'),
-                      ['--bootstrap'])
+        with self.m.context(env=env):
+          self.m.python('bootstrap',
+                        workdir.join('checkout', 'configure.py'),
+                        ['--bootstrap'])
       ninja = 'ninja' + ('.exe' if self.m.platform.is_win else '')
       self.m.file.copy(
         'install ninja', workdir.join('checkout', ninja), target_dir)
