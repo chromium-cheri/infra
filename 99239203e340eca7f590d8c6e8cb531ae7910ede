@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7499b099_c497ebfb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-27T23:57:14Z",
+      "side": 1,
+      "message": "how to make sure only this json is outputted to stdout?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 35
+      },
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
