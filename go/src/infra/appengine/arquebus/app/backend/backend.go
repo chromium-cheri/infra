@@ -18,14 +18,38 @@ package backend
 import (
 	"context"
 
+	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/server/router"
 
 	"infra/appengine/arquebus/app/backend/model"
 )
 
+var (
+	dispatcher = tq.Dispatcher{BaseURL: "/internal/tq/"}
+)
+
+// Dispatcher returns the dispatcher instance to be used by all other
+// modules to interact with the backend module.
+func Dispatcher() *tq.Dispatcher {
+	return &dispatcher
+}
+
 // InstallHandlers installs TaskQueue handlers into a given task queue.
 func InstallHandlers(r *router.Router, m router.MiddlewareChain) {
-	// TODO(crbug/849469): Add TQ handlers.
+	dispatcher.RegisterTask(
+		&UpdateAssignersTask{}, updateAssignersTaskHandler,
+		"update-assigners", nil,
+	)
+	dispatcher.RegisterTask(
+		&ScheduleAssignerTask{}, scheduleAssignerTaskHandler,
+		"schedule-assigners", nil,
+	)
+	dispatcher.RegisterTask(
+		&RunAssignerTask{}, runAssignerTaskHandler,
+		"run-assigners", nil,
+	)
+	dispatcher.InstallRoutes(r, m)
 }
 
 // GetAllAssigners returns all assigners.
@@ -41,4 +65,22 @@ func GetLiveAssigners(c context.Context) ([]*model.Assigner, error) {
 // GetAssigner returns the Assigner matching with a given ID.
 func GetAssigner(c context.Context, aid string) (*model.Assigner, error) {
 	return model.GetAssigner(c, aid)
+}
+
+//////////////////////////////////////////////////////////////////////////////
+//
+// TaskQueue handlers
+func updateAssignersTaskHandler(c context.Context, tqTask proto.Message) error {
+	// TODO(crbug/849469): implement this
+	return nil
+}
+
+func scheduleAssignerTaskHandler(c context.Context, tqTask proto.Message) error {
+	// TODO(crbug/849469): implement this
+	return nil
+}
+
+func runAssignerTaskHandler(c context.Context, tqTask proto.Message) error {
+	// TODO(crbug/849469): implement this
+	return nil
 }
