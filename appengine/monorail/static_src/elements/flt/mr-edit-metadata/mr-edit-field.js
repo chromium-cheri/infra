@@ -108,6 +108,7 @@ export class MrEditField extends PolymerElement {
                 data-ac-type$="[[_acType]]"
                 autocomplete$="[[_computeDomAutocomplete(_acType)]]"
                 on-keyup="_onChange"
+                on-blur="_postProcess"
               />
             </template>
             <chops-button on-click="_addEntry" class="de-emphasized">
@@ -208,6 +209,8 @@ export class MrEditField extends PolymerElement {
       v = [v];
     }
     if (this.multi && this._fieldIsBasic) {
+      this._multiInputs = v.concat(['']);
+      flush();
       this.shadowRoot.querySelectorAll('.multi').forEach((input, i) => {
         if (i < v.length) {
           input.value = v[i];
@@ -263,10 +266,7 @@ export class MrEditField extends PolymerElement {
       });
     } else {
       this.shadowRoot.querySelectorAll('.multi').forEach((input) => {
-        const val = input.value.trim();
-        if (val.length) {
-          valueList.push(val);
-        }
+        valueList.push(...input.value.split(/[,;\s+]/).filter(Boolean));
       });
     }
     return valueList;
@@ -339,6 +339,11 @@ export class MrEditField extends PolymerElement {
   }
 
   _onChange() {
+    this.dispatchEvent(new CustomEvent('change'));
+  }
+
+  _postProcess() {
+    this.setValue(this.getValues());
     this.dispatchEvent(new CustomEvent('change'));
   }
 }
