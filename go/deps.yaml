@@ -508,3 +508,6 @@ import:
   version: master
   subpackages:
   - simplelru
+- package: github.com/mgutz/ansi
+  repo: https://chromium.googlesource.com/external/github.com/mgutz/ansi.git
+  version: master
