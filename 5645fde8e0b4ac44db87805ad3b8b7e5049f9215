@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a3f49bb7_28b42c62",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1291295
+      },
+      "writtenOn": "2019-03-27T20:42:25Z",
+      "side": 1,
+      "message": "Doesn\u0027t quite work:\n```\njoshuaseaton@joshuaseaton2:~$ ./gsutil cat gs://fuchsia-build/builds/100087/jiri.snapshot\n[E 2019-03-27 13:28:08] original error: googleapi: got HTTP response code 403 with body: \u003c?xml version\u003d\u00271.0\u0027 encoding\u003d\u0027UTF-8\u0027?\u003e\u003cError\u003e\u003cCode\u003eAccessDenied\u003c/Code\u003e\u003cMessage\u003eAccess denied.\u003c/Message\u003e\u003c/Error\u003e\n```\n\nAny idea why?",
+      "revId": "5645fde8e0b4ac44db87805ad3b8b7e5049f9215",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
