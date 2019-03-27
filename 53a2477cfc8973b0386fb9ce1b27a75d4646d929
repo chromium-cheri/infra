@@ -131,6 +131,24 @@
     },
     {
       "key": {
+        "uuid": "c18c5a50_fbf0bf1f",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T04:07:13Z",
+      "side": 1,
+      "message": "i think this is worse than now. Just remove, it\u0027s a private function and it assumes ids must match.",
+      "parentUuid": "71207e12_56162b13",
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7fc40379_93141273",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 11
@@ -175,6 +193,30 @@
       "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "113909f9_7dbba8c1",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T04:07:13Z",
+      "side": 1,
+      "message": "Adding nil check here to accommodate test is bad. Tests should not pass nil if production code isn\u0027t passing nil.\n\nNow, speaking of tests, SaveAndGetAll(c, rev2) should result in cfg initialized with []*config.Assigner{} (ie empty slice). https://play.golang.com/p/a5x4TIKwczt",
+      "parentUuid": "2095d658_70be87ec",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 16
+      },
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {

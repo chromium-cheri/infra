@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6403b2f6_43c38583",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T04:07:13Z",
+      "side": 1,
+      "message": "nit: strictly speaking, it\u0027s not replication delay, but simply delay of updating the index (whether index is replicated or not, isn\u0027t important).",
+      "range": {
+        "startLine": 143,
+        "startChar": 12,
+        "endLine": 143,
+        "endChar": 23
+      },
+      "revId": "969e0752f2d2c8695b53965b468fbc01c7cfe0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d658d6b_e0401005",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T04:07:13Z",
+      "side": 1,
+      "message": "ah, here is nil. Just don\u0027t pass it.",
+      "revId": "969e0752f2d2c8695b53965b468fbc01c7cfe0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
