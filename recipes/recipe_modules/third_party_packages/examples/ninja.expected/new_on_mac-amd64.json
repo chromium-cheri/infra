@@ -150,6 +150,10 @@
       "--bootstrap"
     ],
     "cwd": "[START_DIR]/ninja/checkout",
+    "env": {
+      "CXXFLAGS": "-mmacosx-version-min=10.7 -stdlib=libc++",
+      "LDFLAGS": "-mmacosx-version-min=10.7"
+    },
     "name": "bootstrap"
   },
   {
