@@ -145,9 +145,9 @@ export class MrRelatedIssuesTable extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      issueId: state.issueId,
-      projectName: state.projectName,
-      issuePermissions: state.issuePermissions,
+      issueId: issue.issueId(state),
+      projectName: issue.projectName(state),
+      issuePermissions: issue.permissions(state),
       sortedBlockedOn: issue.sortedBlockedOn(state),
     };
   }

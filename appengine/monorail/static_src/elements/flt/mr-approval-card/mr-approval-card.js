@@ -337,13 +337,13 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
     return {
       fieldDefsByApprovalName: project.fieldDefsByApprovalName(state),
       user: user.user(state),
-      issue: state.issue,
-      issueId: state.issueId,
+      issue: issue.issue(state),
+      issueId: issue.issueId(state),
       projectConfig: project.project(state).config,
-      projectName: state.projectName,
-      comments: state.comments,
-      updatingApproval: state.requests.updateApproval.requesting,
-      updateApprovalError: state.requests.updateApproval.error,
+      projectName: issue.projectName(state),
+      comments: issue.comments(state),
+      updatingApproval: issue.updatingApproval(state),
+      updateApprovalError: issue.updateApprovalError(state),
     };
   }
 

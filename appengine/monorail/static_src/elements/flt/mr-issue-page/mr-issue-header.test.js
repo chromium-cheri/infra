@@ -5,6 +5,7 @@
 import {assert} from 'chai';
 import {MrIssueHeader} from './mr-issue-header.js';
 import {store, actionType} from '../../redux/redux-mixin.js';
+import * as issue from '../../redux/issue.js';
 import {flush} from '@polymer/polymer/lib/utils/flush.js';
 import {ISSUE_EDIT_PERMISSION,
   ISSUE_FLAGSPAM_PERMISSION} from '../../shared/permissions.js';
@@ -32,21 +33,21 @@ suite('mr-issue-header', () => {
   });
 
   test('updating issue id changes header', function() {
-    assert.equal(store.getState().issueId, 0);
+    assert.equal(issue.issueId(store.getState()), 0);
 
     store.dispatch({
       type: actionType.UPDATE_ISSUE_REF,
       issueId: 1,
     });
 
-    assert.equal(store.getState().issueId, 1);
+    assert.equal(issue.issueId(store.getState()), 1);
 
     store.dispatch({
       type: actionType.FETCH_ISSUE_SUCCESS,
       issue: {summary: 'test'},
     });
 
-    assert.deepEqual(store.getState().issue, {summary: 'test'});
+    assert.deepEqual(issue.issue(store.getState()).summary, 'test');
 
     // TODO(zhangtiff): Figure out how to properly test
     // state changes propagating to the element. As is, state

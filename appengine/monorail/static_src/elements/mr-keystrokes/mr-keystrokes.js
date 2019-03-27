@@ -211,10 +211,10 @@ export class MrKeystrokes extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      issuePermissions: state.issuePermissions,
-      _isStarred: state.isStarred,
-      _fetchingIsStarred: state.requests.fetchIsStarred.requesting,
-      _starringIssue: state.requests.starIssue.requesting,
+      issuePermissions: issue.permissions(state),
+      _isStarred: issue.isStarred(state),
+      _fetchingIsStarred: issue.fetchingIsStarred(state),
+      _starringIssue: issue.starringIssue(state),
     };
   }
 

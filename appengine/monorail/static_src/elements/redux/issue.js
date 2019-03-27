@@ -13,6 +13,31 @@ import * as project from './project.js';
 // Actions
 
 /* State Shape
+{
+  issueRef: {
+    issueId: Number,
+    projectName: String,
+  },
+  issue: {
+    ...issue: Object,
+    approvalValues: Array,
+    comments: Array,
+    commentsLoaded: Boolean,
+    commentReferences: Map,
+    hotlists: Array,
+    isStarred: Boolean,
+    loaded: Boolean,
+    permissions: Array,
+    presubmitResponse: Object,
+    relatedIssues: Map,
+    starCount: Number,
+  }
+  requests: {
+    fetch: Object,
+    fetchHotlists: Object,
+    fetchPrefs: Object,
+  },
+}
 */
 
 // Reducers
@@ -25,12 +50,31 @@ const RESTRICT_COMMENT_PREFIX = 'restrict-addissuecomment-';
 // TODO(zhangtiff): Eventually Monorail's Redux state will store
 // multiple issues, and this selector will have to find the viewed
 // issue based on a viewed issue ref.
-export const issue = (state) => state.issue;
+export const issueRef = (state) => state.issue.issueRef;
+export const issueId = createSelector(issueRef, (issueRef) => issueRef.issueId);
+export const projectName = createSelector(
+  issueRef, (issueRef) => issueRef.projectName);
 
-export const fieldValues = createSelector(
-  issue,
-  (issue) => issue && issue.fieldValues
-);
+export const issue = (state) => state.issue.issue;
+export const fieldValues = createSelector(issue, (issue) => issue.fieldValues);
+export const phases = createSelector(issue, (issue) => issue.phases);
+
+export const approvalValues = createSelector(
+  issue, (issue) => issue.approvalValues);
+export const comments = createSelector(issue, (issue) => issue.comments);
+export const commentsLoaded = createSelector(
+  issue, (issue) => issue.commentsLoaded);
+export const commentReferences = createSelector(
+  issue, (issue) => issue.commentReferences);
+export const hotlists = createSelector(issue, (issue) => issue.hotlists);
+export const isStarred = createSelector(issue, (issue) => issue.isStarred);
+export const loaded = createSelector(issue, (issue) => issue.loaded);
+export const permissions = createSelector(issue, (issue) => issue.permissions);
+export const presubmitResponse = createSelector(
+  issue, (issue) => issue.presubmitResponse);
+export const relatedIssues = createSelector(
+  issue, (issue) => issue.relatedIssues);
+export const starCount = createSelector(issue, (issue) => issue.starCount);
 
 export const type = createSelector(
   fieldValues,
@@ -96,21 +140,13 @@ export const isRestricted = createSelector(
 );
 
 export const isOpen = createSelector(
-  issue,
-  (issue) => issue && issue.statusRef && issue.statusRef.meansOpen || false
-);
+  issue, (issue) => issue.statusRef && issue.statusRef.meansOpen || false);
 
 const blockingIssueRefs = createSelector(
-  issue,
-  (issue) => issue && issue.blockingIssueRefs || []
-);
+  issue, (issue) => issue.blockingIssueRefs || []);
 
 const blockedOnIssueRefs = createSelector(
-  issue,
-  (issue) => issue && issue.blockedOnIssueRefs || []
-);
-
-export const relatedIssues = (state) => state.relatedIssues;
+  issue, (issue) => issue.blockedOnIssueRefs || []);
 
 export const blockingIssues = createSelector(
   blockingIssueRefs, relatedIssues,
@@ -136,7 +172,7 @@ export const blockedOnIssues = createSelector(
 
 export const mergedInto = createSelector(
   issue, relatedIssues,
-  (issue, relatedIssues) => issue && issue.mergedIntoRef
+  (issue, relatedIssues) => issue.mergedIntoRef
     && relatedIssues.get(issueRefToString(issue.mergedIntoRef))
 );
 
@@ -208,6 +244,34 @@ export const fieldDefs = createSelector(
     });
   }
 );
+
+export const requests = (state) => state.issue.requests;
+
+export const convertingIssue = createSelector(
+  requests, (requests) => requests.convertIssue.requesting);
+export const convertIssueError = createSelector(
+  requests, (requests) => requests.convertIssue.error);
+
+export const fetchingIssue = createSelector(
+  requests, (requests) => requests.fetchIssue.requesting);
+export const fetchIssueError = createSelector(
+  requests, (requests) => requests.fetchIssue.error);
+
+export const fetchingIsStarred = createSelector(
+  requests, (requests) => requests.fetchIsStarred.requesting);
+
+export const updatingApproval = createSelector(
+  requests, (requests) => requests.updateApproval.requesting);
+export const updateApprovalError = createSelector(
+  requests, (requests) => requests.updateApproval.error);
+
+export const updatingIssue = createSelector(
+  requests, (requests) => requests.updateIssue.requesting);
+export const updateIssueError = createSelector(
+  requests, (requests) => requests.updateIssue.error);
+
+export const starringIssue = createSelector(
+  requests, (requests) => requests.starIssue.requesting);
 
 // Action Creators
 export const fetchCommentReferences = (comments, projectName) => {

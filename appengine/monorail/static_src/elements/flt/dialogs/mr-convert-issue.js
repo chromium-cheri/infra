@@ -113,11 +113,11 @@ export class MrConvertIssue extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      convertingIssue: state.requests.convertIssue.requesting,
-      convertIssueError: state.requests.convertIssue.error,
-      issueId: state.issueId,
-      issuePermissions: state.issuePermissions,
-      projectName: state.projectName,
+      convertingIssue: issue.convertingIssue(state),
+      convertIssueError: issue.convertIssueError(state),
+      issueId: issue.issueId(state),
+      issuePermissions: issue.permissions(state),
+      projectName: issue.projectName(state),
       projectTemplates: project.project(state).templates,
     };
   }

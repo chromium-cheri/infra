@@ -88,12 +88,12 @@ export class MrEditIssue extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      issue: state.issue,
-      issueId: state.issueId,
-      projectName: state.projectName,
+      issue: issue.issue(state),
+      issueId: issue.issueId(state),
+      projectName: issue.projectName(state),
       projectConfig: project.project(state).config,
-      updatingIssue: state.requests.updateIssue.requesting,
-      updateIssueError: state.requests.updateIssue.error,
+      updatingIssue: issue.updatingIssue(state),
+      updateIssueError: issue.updateIssueError(state),
       focusId: state.focusId,
       _fieldDefs: issue.fieldDefs(state),
     };

@@ -125,9 +125,9 @@ export class MrUpdateIssueHotlists extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      issueId: state.issueId,
-      projectName: state.projectName,
-      issueHotlists: state.issueHotlists,
+      issueId: issue.issueId(state),
+      projectName: issue.projectName(state),
+      issueHotlists: issue.hotlists(state),
       user: user.user(state),
       userHotlists: user.user(state).hotlists,
     };

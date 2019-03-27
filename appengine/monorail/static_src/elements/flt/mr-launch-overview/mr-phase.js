@@ -217,11 +217,11 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
   static mapStateToProps(state, element) {
     const superProps = super.mapStateToProps(state, element);
     return Object.assign(superProps, {
-      issue: state.issue,
-      issueId: state.issueId,
-      projectName: state.projectName,
-      updatingIssue: state.requests.updateIssue.requesting,
-      updateIssueError: state.requests.updateIssue.error,
+      issue: issue.issue(state),
+      issueId: issue.issueId(state),
+      projectName: issue.projectName(state),
+      updatingIssue: issue.updatingIssue(state),
+      updateIssueError: issue.updateIssueError(state),
       fieldDefs: project.fieldDefsForPhases(state),
     });
   }

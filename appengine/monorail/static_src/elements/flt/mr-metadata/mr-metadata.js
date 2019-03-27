@@ -8,6 +8,7 @@ import {PolymerElement, html} from '@polymer/polymer';
 import '../../chops/chops-timestamp/chops-timestamp.js';
 import '../../links/mr-issue-link/mr-issue-link.js';
 import '../../links/mr-user-link/mr-user-link.js';
+import * as issue from '../../redux/issue.js';
 import {MetadataMixin} from '../shared/metadata-mixin.js';
 import '../../shared/mr-shared-styles.js';
 import './mr-field-values.js';
@@ -232,9 +233,9 @@ export class MrMetadata extends MetadataMixin(PolymerElement) {
   static mapStateToProps(state, element) {
     const superProps = super.mapStateToProps(state, element);
     return Object.assign(superProps, {
-      projectName: state.projectName,
-      issueId: state.issueId,
-      relatedIssues: state.relatedIssues,
+      projectName: issue.projectName(state),
+      issueId: issue.issueId(state),
+      relatedIssues: issue.relatedIssues(state),
     });
   }
 

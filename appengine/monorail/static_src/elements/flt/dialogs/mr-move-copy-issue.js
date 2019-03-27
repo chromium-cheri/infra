@@ -7,6 +7,7 @@ import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
 import {ReduxMixin} from '../../redux/redux-mixin.js';
+import * as issue from '../../redux/issue.js';
 import '../../chops/chops-button/chops-button.js';
 import '../../chops/chops-dialog/chops-dialog.js';
 import '../../shared/mr-shared-styles.js';
@@ -79,8 +80,8 @@ export class MrMoveCopyIssue extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      issueId: state.issueId,
-      projectName: state.projectName,
+      issueId: issue.issueId(state),
+      projectName: issue.projectName(state),
     };
   }
 

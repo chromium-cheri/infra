@@ -70,21 +70,6 @@ export const actionType = {
   UPDATE_APPROVAL_FAILURE: 'UPDATE_APPROVAL_FAILURE',
 };
 
-// Helpers for the reducers.
-const updateIssueApproval = (issue, approval) => {
-  if (!issue.approvalValues) return issue;
-  const newApprovals = issue.approvalValues.map((item, i) => {
-    if (item.fieldRef.fieldName === approval.fieldRef.fieldName) {
-      // PhaseRef isn't populated on the response so we want to make sure
-      // it doesn't overwrite the original phaseRef with {}.
-      const a = {...approval, phaseRef: item.phaseRef};
-      return a;
-    }
-    return item;
-  });
-  return {...issue, approvalValues: newApprovals};
-}
-
 const issueIdReducer = createReducer(0, {
   [actionType.UPDATE_ISSUE_REF]: (state, action) => action.issueId || state,
 });
@@ -93,32 +78,30 @@ const projectNameReducer = createReducer('', {
   [actionType.UPDATE_ISSUE_REF]: (state, action) => action.projectName || state,
 });
 
-const issueReducer = createReducer({}, {
-  [actionType.FETCH_ISSUE_SUCCESS]: (_state, action) => action.issue,
-  [actionType.STAR_ISSUE_SUCCESS]: (state, action) => {
-    return {...state, starCount: action.starCount};
-  },
-  [actionType.CONVERT_ISSUE_SUCCESS]: (_state, action) => action.issue,
-  [actionType.UPDATE_ISSUE_SUCCESS]: (_state, action) => action.issue,
+const approvalValuesReducer = createReducer([], {
   [actionType.UPDATE_APPROVAL_SUCCESS]: (state, action) => {
-    return updateIssueApproval(state, action.approval);
+    return state.map((item, i) => {
+      if (item.fieldRef.fieldName === action.approval.fieldRef.fieldName) {
+        // PhaseRef isn't populated on the response so we want to make sure
+        // it doesn't overwrite the original phaseRef with {}.
+        return {...action.approval, phaseRef: item.phaseRef};
+      }
+      return item;
+    });
   },
 });
 
-const issueLoadedReducer = createReducer(false, {
-  [actionType.FETCH_ISSUE_SUCCESS]: (_state, _action) => true,
-});
-
-const commentsLoadedReducer = createReducer(false, {
-  [actionType.FETCH_COMMENTS_SUCCESS]: (_state, _action) => true,
-});
-
-const issueHotlistsReducer = createReducer([], {
-  [actionType.FETCH_ISSUE_HOTLISTS_SUCCESS]: (_, action) => action.hotlists,
+const issueRefReducer = combineReducers({
+  issueId: issueIdReducer,
+  projectName: projectNameReducer,
 });
 
 const commentsReducer = createReducer([], {
   [actionType.FETCH_COMMENTS_SUCCESS]: (_state, action) => action.comments,
+});
+
+const commentsLoadedReducer = createReducer(false, {
+  [actionType.FETCH_COMMENTS_SUCCESS]: (_state, _action) => true,
 });
 
 const commentReferencesReducer = createReducer(new Map(), {
@@ -128,10 +111,8 @@ const commentReferencesReducer = createReducer(new Map(), {
   },
 });
 
-const relatedIssuesReducer = createReducer(new Map(), {
-  [actionType.FETCH_RELATED_ISSUES_SUCCESS]: (_state, action) => {
-    return action.relatedIssues;
-  },
+const hotlistsReducer = createReducer([], {
+  [actionType.FETCH_ISSUE_HOTLISTS_SUCCESS]: (_, action) => action.hotlists,
 });
 
 const isStarredReducer = createReducer(false, {
@@ -139,35 +120,58 @@ const isStarredReducer = createReducer(false, {
   [actionType.FETCH_IS_STARRED_SUCCESS]: (_state, action) => !!action.isStarred,
 });
 
-const presubmitResponseReducer = createReducer({}, {
-  [actionType.PRESUBMIT_ISSUE_SUCCESS]: (state, action) => {
-    return action.presubmitResponse;
-  },
+const loadedReducer = createReducer(false, {
+  [actionType.FETCH_ISSUE_SUCCESS]: (_state, _action) => true,
 });
 
-const issuePermissionsReducer = createReducer([], {
+const permissionsReducer = createReducer([], {
   [actionType.FETCH_ISSUE_PERMISSIONS_SUCCESS]: (_state, action) => {
     return action.permissions;
   },
 });
 
-const dirtyFormsReducer = createReducer([], {
-  [actionType.REPORT_DIRTY_FORM]: (state, action) => {
-    const newState = [...state];
-    const index = state.indexOf(action.name);
-    if (action.isDirty && index === -1) {
-      newState.push(action.name);
-    } else if (!action.isDirty && index !== -1) {
-      newState.splice(index, 1);
-    }
-    return newState;
+const presubmitResponseReducer = createReducer({}, {
+  [actionType.PRESUBMIT_ISSUE_SUCCESS]: (_state, action) => {
+    return action.presubmitResponse;
   },
-  [actionType.CLEAR_DIRTY_FORMS]: () => [],
 });
 
-const focusIdReducer = createReducer(null, {
-  [actionType.SET_FOCUS_ID]: (_state, action) => action.focusId,
+const relatedIssuesReducer = createReducer(new Map(), {
+  [actionType.FETCH_RELATED_ISSUES_SUCCESS]: (_state, action) => {
+    return action.relatedIssues;
+  },
 });
+
+const starCountReducer = createReducer(0, {
+  [actionType.STAR_ISSUE_SUCCESS]: (_state, action) => action.starCount,
+});
+
+const issueExtraFieldsReducer = combineReducers({
+  approvalValues: approvalValuesReducer,
+  comments: commentsReducer,
+  commentsLoaded: commentsLoadedReducer,
+  commentReferences: commentReferencesReducer,
+  hotlists: hotlistsReducer,
+  isStarred: isStarredReducer,
+  loaded: loadedReducer,
+  permissions: permissionsReducer,
+  presubmitResponse: presubmitResponseReducer,
+  relatedIssues: relatedIssuesReducer,
+  starCount: starCountReducer,
+});
+
+const issueReducer = (state, action) => {
+  switch (action.type) {
+    case actionType.CONVERT_ISSUE_SUCCESS:
+    case actionType.FETCH_ISSUE_SUCCESS:
+    case actionType.UPDATE_ISSUE_SUCCESS:
+      // We want the newly fetched issue to override any of the
+      // defaults from issueExtraFieldsReducer(), so reverse the order.
+      return {...issueExtraFieldsReducer(undefined, action), ...action.issue};
+    default:
+      return {...state, ...issueExtraFieldsReducer(state, action)};
+  }
+};
 
 const requestsReducer = combineReducers({
   // Request for getting an issue.
@@ -233,33 +237,38 @@ const requestsReducer = combineReducers({
     actionType.UPDATE_APPROVAL_FAILURE),
 });
 
+const dirtyFormsReducer = createReducer([], {
+  [actionType.REPORT_DIRTY_FORM]: (state, action) => {
+    const newState = [...state];
+    const index = state.indexOf(action.name);
+    if (action.isDirty && index === -1) {
+      newState.push(action.name);
+    } else if (!action.isDirty && index !== -1) {
+      newState.splice(index, 1);
+    }
+    return newState;
+  },
+  [actionType.CLEAR_DIRTY_FORMS]: () => [],
+});
+
+const focusIdReducer = createReducer(null, {
+  [actionType.SET_FOCUS_ID]: (_state, action) => action.focusId,
+});
+
 const reducer = combineReducers({
+  issue: combineReducers({
+    issueRef: issueRefReducer,
+    issue: issueReducer,
+    requests: requestsReducer,
+  }),
   project: project.reducer,
   user: user.reducer,
-
-  // TODO(zhangtiff): Combine these into viewedIssueRef for consistency.
-  issueId: issueIdReducer,
-  projectName: projectNameReducer,
-
-  issue: issueReducer,
-  issueLoaded: issueLoadedReducer,
-  issueHotlists: issueHotlistsReducer,
-  comments: commentsReducer,
-  commentsLoaded: commentsLoadedReducer,
-  commentReferences: commentReferencesReducer,
-  relatedIssues: relatedIssuesReducer,
-  isStarred: isStarredReducer,
-  issuePermissions: issuePermissionsReducer,
-
-  presubmitResponse: presubmitResponseReducer,
 
   // Forms to be checked for user changes before leaving the page.
   dirtyForms: dirtyFormsReducer,
 
   // The ID of the element to be focused, as given by the hash part of the URL.
   focusId: focusIdReducer,
-
-  requests: requestsReducer,
 });
 
 function rootReducer(state, action) {

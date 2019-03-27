@@ -128,9 +128,9 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      comments: state.comments,
-      issueId: state.issueId,
-      projectName: state.projectName,
+      comments: issue.comments(state),
+      issueId: issue.issueId(state),
+      projectName: issue.projectName(state),
     };
   }
 

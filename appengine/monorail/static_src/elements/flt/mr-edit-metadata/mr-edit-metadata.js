@@ -17,6 +17,7 @@ import {displayNameToUserRef, labelStringToRef, componentStringToRef,
 import {isEmptyObject} from '../../shared/helpers.js';
 import '../../shared/mr-shared-styles.js';
 import {MetadataMixin} from '../shared/metadata-mixin.js';
+import * as issue from '../../redux/issue.js';
 import * as project from '../../redux/project.js';
 import {actionType} from '../../redux/redux-mixin.js';
 import './mr-edit-field.js';
@@ -523,10 +524,10 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
   static mapStateToProps(state, element) {
     const superProps = super.mapStateToProps(state, element);
     return Object.assign(superProps, {
-      presubmitResponse: state.presubmitResponse,
+      presubmitResponse: issue.presubmitResponse(state),
       projectConfig: project.project(state).config,
-      projectName: state.projectName,
-      issuePermissions: state.issuePermissions,
+      projectName: issue.projectName(state),
+      issuePermissions: issue.permissions(state),
     });
   }
 
