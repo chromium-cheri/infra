@@ -329,6 +329,24 @@
       "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "20cb92f2_3943271c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/model.proto",
+        "patchSetId": 11
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T07:37:21Z",
+      "side": 1,
+      "message": "yes, i confirm.",
+      "parentUuid": "7db250df_9c99e937",
+      "revId": "53a2477cfc8973b0386fb9ce1b27a75d4646d929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
