@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "144505e8_7adbe6b6",
+        "filename": "appengine/monorail/static_src/elements/flt/dialogs/mr-convert-issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-27T20:11:11Z",
+      "side": 1,
+      "message": "It was this way before your change, so I don\u0027t think this needs to change here, but eventually I think we can combine this Id and projectName into a single \"viewedIssueRef\" object or something like that since Monorail always requires both pieces of data to reference a given issue.",
+      "range": {
+        "startLine": 118,
+        "startChar": 6,
+        "endLine": 118,
+        "endChar": 36
+      },
+      "revId": "489d39c97736db38b1005a055f51e364af88fef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6cb43647_670846d9",
+        "filename": "appengine/monorail/static_src/elements/redux/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-27T20:11:11Z",
+      "side": 1,
+      "message": "Nit: issue.issue feels a bit confusing. Would it be possible to change this issue.viewedIssue or something similar for now? (Though it\u0027s not a big deal because eventually this should store multiple issues.)",
+      "range": {
+        "startLine": 58,
+        "startChar": 32,
+        "endLine": 58,
+        "endChar": 49
+      },
+      "revId": "489d39c97736db38b1005a055f51e364af88fef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
