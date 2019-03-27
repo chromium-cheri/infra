@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "55828a53_8cca55f1",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-27T19:42:54Z",
+      "side": 1,
+      "message": "Seems unnecessary to mention the later parts because it\u0027s a feature of the language itself.",
+      "range": {
+        "startLine": 793,
+        "startChar": 29,
+        "endLine": 793,
+        "endChar": 71
+      },
+      "revId": "1a062f7cc1cfde70cdfd40692f8002ff24c85a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b12cbcab_cfc1a54b",
         "filename": "appengine/findit/handlers/test/code_coverage_test.py",
         "patchSetId": 4
@@ -13,6 +36,24 @@
       "writtenOn": "2019-03-27T01:09:17Z",
       "side": 1,
       "message": "This is what the formatting tool did with this code. Is this actually our style?",
+      "revId": "1a062f7cc1cfde70cdfd40692f8002ff24c85a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67da7ee8_9e1a5c04",
+        "filename": "appengine/findit/handlers/test/code_coverage_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-27T19:42:54Z",
+      "side": 1,
+      "message": "Though the formatting tool is NOT perfect, it does enforce consistency, which makes the code easier to maintain.\n\nCan you try to add commas to the end of the |\u0027last\u0027: num| and see if the styling would look better after formatting.",
+      "parentUuid": "b12cbcab_cfc1a54b",
       "revId": "1a062f7cc1cfde70cdfd40692f8002ff24c85a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
