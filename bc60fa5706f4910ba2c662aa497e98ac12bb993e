@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21cf2b47_27956aae",
+        "filename": "go/deps.lock",
+        "patchSetId": 8
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-27T22:32:14Z",
+      "side": 1,
+      "message": "this comment doesn\u0027t exist, that\u0027s the reason deps.py install fails: https://chromium.googlesource.com/external/github.com/mattn/go-colorable.git/+/3a70a971f94a22f2fa562ffcc7a0eb45f5daf045",
+      "range": {
+        "startLine": 265,
+        "startChar": 11,
+        "endLine": 265,
+        "endChar": 51
+      },
+      "revId": "bc60fa5706f4910ba2c662aa497e98ac12bb993e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
