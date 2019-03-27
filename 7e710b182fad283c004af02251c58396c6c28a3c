@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffc32611_9c0632c1",
+        "filename": "recipes/recipe_modules/third_party_packages/ninja.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2019-03-27T14:21:09Z",
+      "side": 1,
+      "message": "If you want to use this script to build ninja, you also need to add -stdlib\u003dlibc++ (not the default until mmacosx-version-min\u003d10.9) and -std\u003dc++11 (iirc...else libc++ is slower than libstdc++ 4.2 as far as I remember), else I think the binary will be slower.\n\nYou will also need to pass mmacosx-version-min to LDFLAGS I think.\n\n\nOn linux, you will need to use the linux sysroot we use.\n\n\nOn windows, you need to use clang-cl as compiler, else the resulting ninja will be slower than the current one iirc.",
+      "revId": "7e710b182fad283c004af02251c58396c6c28a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
