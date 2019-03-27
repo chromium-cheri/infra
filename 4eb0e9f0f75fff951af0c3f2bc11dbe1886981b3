@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "662d2f34_c6ac9a94",
+        "filename": "infra/config/lib/recipes.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T22:35:18Z",
+      "side": 1,
+      "message": "I wanted to say not needed, but then remembered my thinking, maybe add it here as a comment?\n\n# normally, this builder will be triggered on specific commit in this git_repo,\n# and hence additional git_repo property is redundant. However,\n# if one uses LUCI scheduler trigger now feature, there will be no associated commit\n# and hence we need git_repo property.",
+      "revId": "4eb0e9f0f75fff951af0c3f2bc11dbe1886981b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
