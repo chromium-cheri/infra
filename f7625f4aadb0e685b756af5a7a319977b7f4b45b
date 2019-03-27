@@ -22,6 +22,30 @@
       "revId": "f7625f4aadb0e685b756af5a7a319977b7f4b45b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d3b2cf9_df0635df",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-03-27T21:23:18Z",
+      "side": 1,
+      "message": "OK, now I use whatever scheme and host is used for the page request.",
+      "parentUuid": "d2e45dbf_c6ce188d",
+      "range": {
+        "startLine": 641,
+        "startChar": 29,
+        "endLine": 641,
+        "endChar": 38
+      },
+      "revId": "f7625f4aadb0e685b756af5a7a319977b7f4b45b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
