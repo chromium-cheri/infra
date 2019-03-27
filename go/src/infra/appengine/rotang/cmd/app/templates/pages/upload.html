@@ -2,11 +2,19 @@
 <html>
   <head>
     <link rel="stylesheet" href="/css/style.css" type="text/css">
+    <script>
+    (function(i,s,o,g,r,a,m){i['CrDXObject']=r;i[r]=i[r]||function(){
+    (i[r].q=i[r].q||[]).push(arguments)},a=s.createElement(o),
+    m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+    })(window,document,'script','https://storage.googleapis.com/crdx-feedback.appspot.com/feedback.js','crdx');
+
+    crdx('setFeedbackButtonLink', 'https://bugs.chromium.org/p/chromium/issues/entry?components=Infra%3EProdTech%3ERotation');
+    </script>
   </head>
   <title>Legacy upload</title>
   <body>
   <script src="/static/dist/bundle.js"></script>
-  <nav-bar page="upload"></nav-bar>
+  <nav-bar page="upload" logoutURL="{{.LogoutURL}}"></nav-bar>
     <form action="upload" method="POST" enctype="multipart/form-data">
       Upload File: <input type="file" name="file" multiple ><br>
       <input type="submit" name="submit" value="Submit">
