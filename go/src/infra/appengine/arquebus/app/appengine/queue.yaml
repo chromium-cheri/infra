@@ -1,0 +1,9 @@
+queue:
+- name: update-assigners
+  rate: 6/h
+
+- name: schedule-assigners
+  rate: 20/m
+
+- name: run-assigners
+  rate: 20/m
