@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f12bba0d_b73c0e62",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T17:20:56Z",
+      "side": 1,
+      "message": "btw, just \"ok\"",
+      "range": {
+        "startLine": 117,
+        "startChar": 30,
+        "endLine": 117,
+        "endChar": 41
+      },
+      "revId": "4517eb8f0aa06a16541c8373caba2aa456986634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "839593dd_d6226aed",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T17:20:56Z",
+      "side": 1,
+      "message": "1. updating *all* jobs in one transaction isn\u0027t useful, and the limit on number of entity groups within one XG transaction is very small (~25 I think). Instead, you run a transaction per Assigner.\n\n2. Transaction in which you only read or only write an instance isn\u0027t useful at all, since just read or just write are atomic already.\n\nFor deletes, where you don\u0027t actually care about current state of the Assigner, you can just go straight ahead and delete the entity **if it doesn\u0027t have child entities in the same entity group**\n (i.e., if your Task entities belong to Assigner entity\u0027s group, you\u0027d get orphan Task entities by deleting just Assigner entity, which might be difficult to remove later on -- at least I don\u0027t know how)\n\nFor *seemingly* new items, you need a transaction just in case two UpdateAssigners calls are running concurrently (very rare, but possible). Within transaction you\u0027d do:\n    read\n    if still not found, ds.Put,\n    else update()\n\nFor *seemingly* updated items, you obviously need a transaction, since you don\u0027t want to overwrite state completely, pretty much same code as above:\n    read\n    if found, update()\n    else ds.Put // new! rare, but possible.\n\n\nAll take together, it\u0027s better to use map of existing assigners, say aesMap.\nThen you iterate configured assigners, ensuring for each datastore has up-to-date Assigner entity:\n\nfor _, ac :\u003d range cfgs {\n  if a, known :\u003d aesMap[ac.Id]; known {\n    delete(aesMap, ac.Id)\n    // optimization for common case when no updates are necessary.\n    if !a.updateIfChanged() {\n      continue\n    }\n  }\n  ds.RunInTransaction(c, func(c) {\n     a :\u003d Assigner{Id: ae.Id}\n     switch err :\u003d ds.Get(c, \u0026a);{\n     case err \u003d\u003d ds.ErrorNotExists: // new.\n       a.updateIfChanged(ac)  // will return True\n       return ds.Put(c, \u0026a)\n     case err !\u003d nil:\n       return err // likely transient flake\n     default:// updated\n       if a.updateIfChanged(ac){\n         return ds.Put(c, \u0026a)\n       }\n       return nil\n   })\n })\n}\n// TODO delete all items remaining in the aesMap",
+      "range": {
+        "startLine": 155,
+        "startChar": 1,
+        "endLine": 164,
+        "endChar": 0
+      },
+      "revId": "4517eb8f0aa06a16541c8373caba2aa456986634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "408880a4_cfe117a0",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T17:20:56Z",
+      "side": 1,
+      "message": "remove. Since you abstract out all DS ops in the model package, it\u0027s reasonable to require that this function isn\u0027t run inside a transaction.",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 167,
+        "endChar": 2
+      },
+      "revId": "4517eb8f0aa06a16541c8373caba2aa456986634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "763c5cf9_4a932512",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/model.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-27T17:20:56Z",
+      "side": 1,
+      "message": "suggestion: \nas mentioned on prior CL, since we are getting rid of removed status, bringing back boolean drained into the Assigner struct is now preferred (vs having this enum)",
+      "revId": "4517eb8f0aa06a16541c8373caba2aa456986634",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
