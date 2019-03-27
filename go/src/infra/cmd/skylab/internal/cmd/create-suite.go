@@ -113,11 +113,7 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 		"skylab-tool:create-suite",
 		"luci_project:"+e.LUCIProject,
 		"build:"+c.image,
-		"suite:"+suiteName,
-		"board:"+c.board,
-		"model:"+c.model,
-		"pool:"+c.pool,
-		"priority:"+c.priority)
+		"suite:"+suiteName)
 
 	s, err := newSwarmingService(ctx, c.authFlags, e)
 	if err != nil {

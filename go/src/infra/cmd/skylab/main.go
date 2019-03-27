@@ -54,6 +54,7 @@ func getApplication() *cli.Application {
 			cmd.InternalListDroneDuts,
 			cmd.InternalPrintDutDimensions,
 			cmd.InternalVerifyInventory,
+			cmd.WaitSuite,
 		},
 	}
 }
