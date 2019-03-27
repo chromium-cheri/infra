@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a06c5d56_90f2139f",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-field.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-27T20:55:26Z",
+      "side": 1,
+      "message": "Neat: I\u0027ve not seem this trick before, but it seems like a simple way to get all the truthy values from a list.",
+      "range": {
+        "startLine": 269,
+        "startChar": 62,
+        "endLine": 269,
+        "endChar": 69
+      },
+      "revId": "be8ff07451f3052394986bcde39a258649810edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
