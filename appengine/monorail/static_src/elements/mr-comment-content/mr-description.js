@@ -20,6 +20,9 @@ export class MrDescription extends PolymerElement {
   static get template() {
     return html`
       <style>
+        :host {
+          contain: content;
+        }
         .select-container {
           width: 100%;
           float: left;

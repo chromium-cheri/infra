@@ -37,6 +37,7 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
     return html`
       <style>
         :host {
+          contain: content;
           width: 100%;
           margin-top: 0;
           font-size: 16px;
@@ -283,7 +284,7 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
   }
 
   _computeIssueOptions(issuePermissions, isSpam, isRestricted,
-      projectTemplates) {
+    projectTemplates) {
     // We create two edit Arrays for the top and bottom half of the menu,
     // to be separated by a separator in the UI.
     const editOptions = [];

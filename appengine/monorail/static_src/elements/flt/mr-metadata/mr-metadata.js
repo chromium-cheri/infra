@@ -25,6 +25,7 @@ export class MrMetadata extends MetadataMixin(PolymerElement) {
             rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           display: table;
           table-layout: fixed;
           width: 100%;

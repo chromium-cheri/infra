@@ -34,6 +34,7 @@ export class MrComment extends ReduxMixin(PolymerElement) {
     return html`
       <style>
         :host {
+          contain: content;
           display: block;
           margin: 1.5em 0 0 0;
         }

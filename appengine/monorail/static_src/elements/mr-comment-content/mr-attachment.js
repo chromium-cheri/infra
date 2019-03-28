@@ -20,6 +20,9 @@ export class MrAttachment extends ReduxMixin(PolymerElement) {
   static get template() {
     return html`
       <style include="mr-shared-styles">
+        :host {
+          contain: content;
+        }
         .attachment-view {
           margin-left: .7em;
         }
@@ -138,15 +141,15 @@ export class MrAttachment extends ReduxMixin(PolymerElement) {
 
   _bytesOrKbOrMb(numBytes) {
     if (numBytes < 1024) {
-      return `${numBytes} bytes`;  // e.g., 128 bytes
+      return `${numBytes} bytes`; // e.g., 128 bytes
     } else if (numBytes < 99 * 1024) {
-      return `${(numBytes / 1024).toFixed(1)} KB`;  // e.g. 23.4 KB
+      return `${(numBytes / 1024).toFixed(1)} KB`; // e.g. 23.4 KB
     } else if (numBytes < 1024 * 1024) {
-      return `${(numBytes / 1024).toFixed(0)} KB`;  // e.g., 219 KB
+      return `${(numBytes / 1024).toFixed(0)} KB`; // e.g., 219 KB
     } else if (numBytes < 99 * 1024 * 1024) {
-      return `${(numBytes / 1024 / 1024).toFixed(1)} MB`;  // e.g., 21.9 MB
+      return `${(numBytes / 1024 / 1024).toFixed(1)} MB`; // e.g., 21.9 MB
     } else {
-      return `${(numBytes / 1024 / 1024).toFixed(0)} MB`;  // e.g., 100 MB
+      return `${(numBytes / 1024 / 1024).toFixed(0)} MB`; // e.g., 100 MB
     }
   }
 

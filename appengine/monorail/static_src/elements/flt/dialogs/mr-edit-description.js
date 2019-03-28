@@ -27,6 +27,9 @@ export class MrEditDescription extends ReduxMixin(PolymerElement) {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
             rel="stylesheet">
       <style include="mr-shared-styles">
+        :host {
+          contain: content;
+        }
         chops-dialog {
           --chops-dialog-theme: {
             width: 800px;

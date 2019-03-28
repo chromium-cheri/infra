@@ -25,6 +25,7 @@ export class MrEditField extends PolymerElement {
             rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           display: block;
         }
         :host([hidden]) {

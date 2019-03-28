@@ -37,6 +37,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
             rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           display: block;
           font-size: 12px;
           --mr-edit-field-styles: {
@@ -494,7 +495,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
         type: Object,
         observer: '_onPresubmitResponse',
       },
-      fieldValueMap: Object,  // Set by MetadataMixin.
+      fieldValueMap: Object, // Set by MetadataMixin.
       _hasDerivedValues: Boolean,
       _hasErrorsOrWarnings: Boolean,
       _ownerIcon: String,
@@ -808,7 +809,6 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
       this._ownerIcon = 'info';
     }
   }
-
 }
 
 customElements.define(MrEditMetadata.is, MrEditMetadata);

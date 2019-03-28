@@ -17,6 +17,7 @@ export class MrError extends PolymerElement {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <style>
         :host {
+          contain: content;
           display: flex;
           align-items: center;
           flex-direction: row;

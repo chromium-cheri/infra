@@ -18,6 +18,7 @@ export class MrAccountDropdown extends PolymerElement {
     return html`
       <style>
         :host {
+          contain: content;
           position: relative;
           display: inline-block;
           height: 100%;

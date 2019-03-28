@@ -36,6 +36,7 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
     return html`
       <style include="mr-shared-styles">
         :host([issue-closed]) .metadata-container {
+          contain: content;
           background: var(--monorail-metadata-closed-bg);
         }
         .container-issue {

@@ -85,6 +85,7 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
             rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           width: 100%;
           background-color: white;
           font-size: 12px;
@@ -368,7 +369,7 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
     if (approvalDelta.status) {
       approvalDelta.status = TEXT_TO_STATUS_ENUM[approvalDelta.status];
     }
-  
+
     const uploads = await form.getAttachments();
     if (commentContent || Object.keys(approvalDelta).length > 0 ||
         uploads.length > 0) {

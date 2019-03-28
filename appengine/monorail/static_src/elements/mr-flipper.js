@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 export default class MrFlipper extends HTMLElement {
-
   static is() {
     return 'mr-flipper';
   }

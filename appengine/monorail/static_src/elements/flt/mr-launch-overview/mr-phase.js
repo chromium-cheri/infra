@@ -44,6 +44,7 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           display: block;
         }
         chops-dialog {

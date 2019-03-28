@@ -19,6 +19,7 @@ export class MrUpload extends PolymerElement {
             rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           display: block;
           width: 100%;
           padding: 0.25em 4px;

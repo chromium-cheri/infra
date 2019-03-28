@@ -28,6 +28,7 @@ export class MrHeader extends PolymerElement {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           color: var(--chops-header-text-color);
           box-sizing: border-box;
           background: hsl(221, 67%, 92%);

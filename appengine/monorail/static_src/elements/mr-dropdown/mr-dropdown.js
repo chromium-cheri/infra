@@ -17,6 +17,7 @@ export class MrDropdown extends PolymerElement {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <style>
         :host {
+          contain: content;
           position: relative;
           display: inline-block;
           height: 100%;

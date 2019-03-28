@@ -22,6 +22,7 @@ export class MrEditStatus extends PolymerElement {
     return html`
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           width: 100%;
         }
         select {

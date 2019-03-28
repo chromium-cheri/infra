@@ -22,6 +22,7 @@ export class MrIssueDetails extends ReduxMixin(PolymerElement) {
     return html`
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           font-size: 12px;
           background-color: white;
           padding: 0;

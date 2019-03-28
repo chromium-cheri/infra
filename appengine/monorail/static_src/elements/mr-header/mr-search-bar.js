@@ -20,6 +20,7 @@ export class MrSearchBar extends PolymerElement {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <style>
         :host {
+          contain: content;
           --mr-search-bar-background: white;
           --mr-search-bar-border-radius: 4px;
           --mr-search-bar-border: var(--chops-accessible-border);
