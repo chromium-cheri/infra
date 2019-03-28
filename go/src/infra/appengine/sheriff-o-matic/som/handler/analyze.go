@@ -33,6 +33,8 @@ import (
 	"go.chromium.org/luci/server/router"
 
 	"cloud.google.com/go/bigquery"
+
+	"go.opencensus.io/trace"
 )
 
 const (
@@ -87,6 +89,8 @@ func WithAnalyzer(ctx context.Context, a *analyzer.Analyzer) context.Context {
 // This is usually hit by appengine cron rather than manually.
 func GetAnalyzeHandler(ctx *router.Context) {
 	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
+	c, span := trace.StartSpan(c, "som/GetAnalyzeHandler")
+	defer span.End()
 
 	tree := p.ByName("tree")
 	a, ok := c.Value(analyzerCtxKey).(*analyzer.Analyzer)
@@ -203,6 +207,8 @@ func generateBuildBucketAlerts(ctx *router.Context, a *analyzer.Analyzer) (*mess
 
 func generateAlerts(ctx *router.Context, a *analyzer.Analyzer) (*messages.AlertsSummary, error) {
 	c, w, p := ctx.Context, ctx.Writer, ctx.Params
+	c, span := trace.StartSpan(c, "som/generateAlerts")
+	defer span.End()
 
 	tree := p.ByName("tree")
 
@@ -331,6 +337,9 @@ func alertCategory(a *messages.Alert) string {
 }
 
 func attachTestResults(c context.Context, alert *messages.Alert, trc client.TestResults) error {
+	c, span := trace.StartSpan(c, "som/attachTestResults")
+	defer span.End()
+
 	bf, ok := alert.Extension.(messages.BuildFailure)
 	if !ok {
 		return fmt.Errorf("couldn't cast to a BuildFailure: %+v", bf)
@@ -419,6 +428,8 @@ type groupCounts map[string]map[string]int
 // FIXME: Move the regression range logic into package regrange
 func mergeAlertsByReason(ctx *router.Context, alerts []messages.Alert) (groupCounts, error) {
 	c, p := ctx.Context, ctx.Params
+	c, span := trace.StartSpan(c, "som/mergeAlertsByReason")
+	defer span.End()
 
 	tree := p.ByName("tree")
 
@@ -569,6 +580,9 @@ func enqueueLogDiffTask(ctx context.Context, alerts []messages.Alert) error {
 }
 
 func storeAlertsSummary(c context.Context, a *analyzer.Analyzer, tree string, alertsSummary *messages.AlertsSummary) error {
+	c, span := trace.StartSpan(c, "som/storeAlertsSummary")
+	defer span.End()
+
 	sort.Sort(messages.Alerts(alertsSummary.Alerts))
 	sort.Stable(bySeverity(alertsSummary.Alerts))
 
@@ -592,6 +606,9 @@ func storeAlertsSummary(c context.Context, a *analyzer.Analyzer, tree string, al
 }
 
 func putAlertsBigQuery(c context.Context, tree string, alertsSummary *messages.AlertsSummary) error {
+	c, span := trace.StartSpan(c, "som/putAlertsBigQuery")
+	defer span.End()
+
 	client, err := bigquery.NewClient(c, info.AppID(c))
 	if err != nil {
 		return err
