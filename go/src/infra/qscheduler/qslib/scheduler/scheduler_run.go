@@ -185,6 +185,14 @@ func (run *schedulerRun) matchIdleBots(priority Priority, mf matcher, events Eve
 			if run.fanout.getRemaining(match.request) <= 0 && priority != FreeBucket {
 				continue
 			}
+			// Enforce DisableFreeTasks at the FreeBucket priority.
+			if priority == FreeBucket {
+				if account, ok := run.scheduler.config.AccountConfigs[string(match.request.AccountID)]; ok {
+					if account.DisableFreeTasks {
+						continue
+					}
+				}
+			}
 
 			m := &Assignment{
 				Type:      AssignmentIdleWorker,

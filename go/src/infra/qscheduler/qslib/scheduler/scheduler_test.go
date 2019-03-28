@@ -25,6 +25,8 @@ import (
 
 	. "github.com/smartystreets/goconvey/convey"
 
+	"infra/qscheduler/qslib/protos"
+
 	"go.chromium.org/luci/common/data/stringset"
 )
 
@@ -124,6 +126,47 @@ func TestSchedulerPreempt(t *testing.T) {
 				})
 			})
 		})
+	})
+}
+
+// TestDisableFreeTasks tests that the DisableFreeTasks account config behaves
+// as expected.
+func TestDisableFreeTasks(t *testing.T) {
+	Convey("Given a state", t, func() {
+		ctx := context.Background()
+		tm0 := time.Unix(0, 0)
+		s := New(tm0)
+		cases := []struct {
+			disableFree   bool
+			expectedTasks int
+			name          string
+		}{
+			{
+				disableFree:   false,
+				expectedTasks: 1,
+				name:          "free tasks are enabled",
+			},
+			{
+				disableFree:   true,
+				expectedTasks: 0,
+				name:          "free tasks are disabled",
+			},
+		}
+		for _, test := range cases {
+			Convey(fmt.Sprintf("and an account in which %s", test.name), func() {
+				aid := AccountID("a1")
+				config := &protos.AccountConfig{DisableFreeTasks: test.disableFree}
+				s.AddAccount(ctx, aid, config, nil)
+				Convey("when a task is added, bot is idle, and the scheduler runs", func() {
+					s.AddRequest(ctx, NewTaskRequest("rid", aid, nil, nil, tm0), tm0, nil, NullEventSink)
+					s.MarkIdle(ctx, "worker", nil, tm0, NullEventSink)
+					assignments := s.RunOnce(ctx, NullEventSink)
+					Convey(fmt.Sprintf("then %d task(s) are assigned.", test.expectedTasks), func() {
+						So(assignments, ShouldHaveLength, test.expectedTasks)
+					})
+				})
+			})
+		}
 	})
 }
 
