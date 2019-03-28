@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b24a134b_461c9052",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-28T00:59:13Z",
+      "side": 1,
+      "message": "add TODO to validate config first (since this was the contract of UpdateAssigners)\n\nNote that this fetches config from LUCI config, presumed valid.\nHowever, it\u0027s possible that they were validated by an older version of your app, and are in fact no longer valid. So, you are better off error out earlier here and maybe getting paged, than propagating no longer valid config to datastore.",
+      "revId": "8acaa00f692138dffc37597d2804b3851f05002d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
