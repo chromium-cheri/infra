@@ -29,10 +29,4 @@ enum AssignerStatus {
   // DRAINED means that the assigner has been drained and no more tasks will
   // be scheduled and run.
   DRAINED = 2;
-  // REMOVED means that the assigner config has been removed.
-  //
-  // If the config of an Assigner is removed, the entity will be removed,
-  // by a cron job, with all the Task entities after all of the scheduled
-  // tasks are cancelled and running tasks are completed.
-  REMOVED = 3;
 }
