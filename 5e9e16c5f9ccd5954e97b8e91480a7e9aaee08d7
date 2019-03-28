@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "df9800e3_a8228631",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-28T19:25:12Z",
+      "side": 1,
+      "message": "Please add bug reference. I have no way of knowing what dimensions you really need.\n\nI *think* you only need ID and hostname. Those should be the only dimensions that do not come straight from SchedulableLabels",
+      "revId": "5e9e16c5f9ccd5954e97b8e91480a7e9aaee08d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e5f61058_8438aa71",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/internal-print-bot-info.go",
         "patchSetId": 1
