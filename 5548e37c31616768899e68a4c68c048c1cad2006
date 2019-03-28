@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "49d509f8_36632a57",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/package-lock.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T20:44:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7cba76ef_9f5c28dd",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba8e22c0_49324dfc",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 6
@@ -259,6 +277,24 @@
       "side": 1,
       "message": "Fair enough. This code still seems fragile to what happens if masterAndBuilderFromInputProperties returns nil.",
       "parentUuid": "a85445dd_d6808698",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34973c87_2f9d7cee",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T20:44:21Z",
+      "side": 1,
+      "message": "made this return nil, err in that case",
+      "parentUuid": "46195b36_2ed89ad3",
       "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -609,6 +645,24 @@
       "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "230d1760_c9dc5f5f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T20:44:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "917c534e_d56c3246",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
