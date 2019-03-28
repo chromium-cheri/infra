@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6c47d064_b635a6f4",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-28T23:39:48Z",
+      "side": 1,
+      "message": "yes, that i agree. Another way is to avoid removing dups until after end of loop. Up to you.",
+      "parentUuid": "212281a0_aa979f40",
+      "revId": "4c2d9b57e6991e201dd426f12de7a6ff6428b34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8233eff_b7997011",
         "filename": "packages/dataflow/cq_attempts.py",
         "patchSetId": 3
