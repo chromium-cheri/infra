@@ -737,6 +737,24 @@
     },
     {
       "key": {
+        "uuid": "0eb85a33_86658817",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-28T20:24:41Z",
+      "side": 1,
+      "message": "Ack. Thought some more. Still think I want to pull this out. The more mechanical `innerRun` is, the better.",
+      "parentUuid": "8debf9fd_d05b518b",
+      "revId": "67aa79152dca2baa1cbe9744b043cefff7124f91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d3b3385_954f76f4",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
         "patchSetId": 2
