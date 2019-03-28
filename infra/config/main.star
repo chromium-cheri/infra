@@ -76,11 +76,6 @@ luci.project(
             roles = acl.CQ_DRY_RUNNER,
             groups = 'project-infra-tryjob-access',
         ),
-        # Allow luci-migration app to bump next build number.
-        acl.entry(
-            roles = acl.BUILDBUCKET_OWNER,
-            users = 'luci-migration@appspot.gserviceaccount.com',
-        ),
         # Group with bots that have write access to the Logdog prefix.
         acl.entry(
             roles = acl.LOGDOG_WRITER,
@@ -102,6 +97,7 @@ luci.cq(status_host = 'chromium-cq-status.appspot.com')
 # Global builder defaults.
 luci.builder.defaults.swarming_tags.set(['vpython:native-python-wrapper'])
 luci.builder.defaults.execution_timeout.set(30 * time.minute)
+luci.builder.defaults.task_template_canary_percentage.set(30)
 
 
 # Resources shared by all subprojects.
