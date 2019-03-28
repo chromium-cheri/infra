@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "34adea43_e8c17177",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-28T23:28:59Z",
+      "side": 1,
+      "message": "oh, this is happening inside a loop. Even better is to declare set before it, and then just update this set, and sorted it to a list only at the end.",
+      "revId": "4c2d9b57e6991e201dd426f12de7a6ff6428b34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8233eff_b7997011",
         "filename": "packages/dataflow/cq_attempts.py",
         "patchSetId": 3
