@@ -181,7 +181,11 @@ def main():
     with main_helpers.flock(_USB_BUS_LOCK_FILE):
       android_devices = usb_device.get_android_devices(args.devices)
   except main_helpers.FlockTimeoutError:
-    logging.error('Unable to acquire usb bus lock in time.')
+    logging.error('Unable to acquire USB bus lock in time.')
+    if args.name == 'launch' and not os.path.exists(
+        main_helpers.BOT_SHUTDOWN_FILE):
+      logging.error('USB bus possibly hosed. Rebooting machine.')
+      main_helpers.reboot_host(skip_update=True)
     return 1
 
   # Limit the isolated cache size of each container to avoid running out of
