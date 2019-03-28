@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d49e6ce2_0f910bb1",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-28T17:15:59Z",
+      "side": 1,
+      "message": "I think we can make this more actionable, something like:\n\"This line is not covered by any tests, please consider writing a test to exercise it\".\n\nThe same for the partially covered lines:\n\"This line is only partially covered, please consider writing a test to exercise the uncovered regions\"",
+      "range": {
+        "startLine": 112,
+        "startChar": 52,
+        "endLine": 112,
+        "endChar": 66
+      },
+      "revId": "2140823897a3b4f9133899b02c5030f140276485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "982acb70_8e01dea7",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-28T17:15:59Z",
+      "side": 1,
+      "message": "Sorry I missed this in the first round of review, but we shouldn\u0027t duplicate code like this. In jinja template, we can just if statements to make the class and title configurable.",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "2140823897a3b4f9133899b02c5030f140276485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09b39416_759aabf0",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-28T17:15:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure about this change, why are we using \"covered-code\" class for uncoverable lines?",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 83
+      },
+      "revId": "2140823897a3b4f9133899b02c5030f140276485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
