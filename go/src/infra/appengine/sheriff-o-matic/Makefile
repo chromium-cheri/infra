@@ -60,4 +60,4 @@ devserver:
 # The -remote commands expose the app on 0.0.0.0, so that it is externally
 # accessible by hostname:port, rather than just localhost:port.
 devserver_remote:
-	dev_appserver.py --host 0.0.0.0 frontend/app.yaml backend/app.yaml
+	dev_appserver.py --host borges.sfo.corp.google.com frontend/app.yaml backend/app.yaml
