@@ -138,6 +138,23 @@
     },
     {
       "key": {
+        "uuid": "d3578779_4c6d5a02",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T19:59:58Z",
+      "side": 1,
+      "message": "you\u0027re never actually examining the contents of the string being written to tc. As far as I can tell it\u0027s only being used as a done-signalling channel.\n\nIn that case, make it a channel of interface{} to be clear that the contents are not important.\n\nAlso, if the only purpose of the channel is signalling something finishing, the more usual thing is to close the channel to indicate that rather than sending a done message (because then all readers of the channel can see that it is finished).\n\n\nHowever, after reading all this, what I think you really want this to be is\n\n  suiteErr :\u003d make(chan error)\n  go func() {\n    var err error\n    for {\n       // Do whatever retry loops you want, storing error onto err.\n    }\n    if err !\u003d nil {\n       suiteErr \u003c- err\n    }\n    close suiteErr\n  }\n\n  select {\n    case err :\u003d \u003c-suiteErr:\n      if err !\u003d nil {\n         // Log about error waiting for suite to complete.\n         // Terminate.\n      }\n      // Do stuff with suite results.\n    case \u003c-time.After(...):\n       // Log about timeout while wait for suite to complete.\n   }",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "72edd34d_25d80765",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
         "patchSetId": 2
@@ -149,6 +166,108 @@
       "writtenOn": "2019-03-28T01:15:09Z",
       "side": 1,
       "message": "there\u0027s no sense in this function returning anything, since the return value is never stored anywhere. Anyway, goroutines return values can\u0027t be reliably stored. If you need a way to communicate this error out of the goroutine, you need a channel or some other local closure.",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b083918e_9a86ced6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T19:59:58Z",
+      "side": 1,
+      "message": "move this declaration into the for loop so that you don\u0027t need to reset it to zero separately.",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae5e6919_eb9aecf3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T19:59:58Z",
+      "side": 1,
+      "message": "repeatedErr++",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fe4e4e0_66cf95fa",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T19:59:58Z",
+      "side": 1,
+      "message": "where did 5 minutes come from?",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bc65f76_de5d2ded",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T19:59:58Z",
+      "side": 1,
+      "message": "I don\u0027t understand what this select in combination with the above goroutine is trying to do. What I think it is trying to do is:\n - repeatedly attempt to get the stdout of the suite task; returning after either a success or a maximum attempt count or a timeout is reached.\n\nProbably some more descriptive variable names would help.",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed91eec8_a6115c1b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T19:59:58Z",
+      "side": 1,
+      "message": "timed out waiting for the suite task to finish",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b41b26bd_4e9381ad",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T19:59:58Z",
+      "side": 1,
+      "message": "seems like the wrong annotation string?",
       "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
