@@ -22,6 +22,30 @@
       "revId": "4c2d9b57e6991e201dd426f12de7a6ff6428b34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d78c3938_8a5a4dc1",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115906
+      },
+      "writtenOn": "2019-03-28T23:18:15Z",
+      "side": 1,
+      "message": "You\u0027ve attempted to save 1 line of code and in the process suggested two errors:\n\nset(attempt.contributing_bbucket_ids or []) produces a set with one element: []\n\nattempt_bb_ids.union(event.contributing_buildbucket_ids) adds one element to attempt_bb_ids, which is the list event.contributing_buildbucket_ids.",
+      "parentUuid": "b8233eff_b7997011",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 61
+      },
+      "revId": "4c2d9b57e6991e201dd426f12de7a6ff6428b34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
