@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6cb8f07_f3ebb2ce",
+        "filename": "appengine/findit/handlers/url_redirect.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-28T18:24:02Z",
+      "side": 1,
+      "message": "Will this work? I thought the mapping is from findit-for-me.appspot.com to analysis.chromium.org, however, in the attached bug, the user is complaining that a link for host analysis.chromium.org is invalid.",
+      "range": {
+        "startLine": 36,
+        "startChar": 13,
+        "endLine": 36,
+        "endChar": 68
+      },
+      "revId": "2aea8f5f4e03ea81544263087617189d32666b7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
