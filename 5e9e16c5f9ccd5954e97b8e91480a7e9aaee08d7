@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5f61058_8438aa71",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internal-print-bot-info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-28T19:24:14Z",
+      "side": 1,
+      "message": "copy-paste error",
+      "range": {
+        "startLine": 123,
+        "startChar": 8,
+        "endLine": 123,
+        "endChar": 21
+      },
+      "revId": "5e9e16c5f9ccd5954e97b8e91480a7e9aaee08d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fed2182_1e4baf7c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/internal-print-bot-info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-03-28T19:24:14Z",
+      "side": 1,
+      "message": "We don\u0027t want these to be dimensions. Nothing targets these dimensions, and we don\u0027t want anything targeting them.\n\nIf at all, these should be part of bot state -- non-targetable bot information.",
+      "range": {
+        "startLine": 116,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 2
+      },
+      "revId": "5e9e16c5f9ccd5954e97b8e91480a7e9aaee08d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
