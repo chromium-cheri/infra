@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "183c5390_e7e53bff",
+        "filename": "infra/config/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-28T22:59:35Z",
+      "side": 1,
+      "message": "you",
+      "range": {
+        "startLine": 9,
+        "startChar": 57,
+        "endLine": 9,
+        "endChar": 58
+      },
+      "revId": "5394dc8fbce51469d834ba1ec8000e99b9f3961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6fce5233_5b57f89b",
         "filename": "infra/config/dev.star",
         "patchSetId": 3
@@ -43,6 +66,47 @@
         "endLine": 163,
         "endChar": 1
       },
+      "revId": "5394dc8fbce51469d834ba1ec8000e99b9f3961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bfb0557_e12327f7",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-28T22:59:35Z",
+      "side": 1,
+      "message": "i like the idea.",
+      "parentUuid": "fdfae647_a77e35fe",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 1
+      },
+      "revId": "5394dc8fbce51469d834ba1ec8000e99b9f3961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c3e4ac4_a18ff738",
+        "filename": "infra/config/generated/tricium-dev.cfg",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-28T22:59:35Z",
+      "side": 1,
+      "message": "i\u0027m surprised Gerrit doesn\u0027t recognize this as a copy of a file.",
       "revId": "5394dc8fbce51469d834ba1ec8000e99b9f3961d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
