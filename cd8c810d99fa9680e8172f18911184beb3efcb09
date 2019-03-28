@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc539f54_49aeab82",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-28T19:23:25Z",
+      "side": 1,
+      "message": "Change this once the split-out CL lands.",
+      "range": {
+        "startLine": 54,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 191
+      },
+      "revId": "cd8c810d99fa9680e8172f18911184beb3efcb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "580d60df_173f4910",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-28T19:23:25Z",
+      "side": 1,
+      "message": "As compared to the other analysis, this is still missing regression range detection, and categorization. Do you want to do those in this CL or in a followup?",
+      "revId": "cd8c810d99fa9680e8172f18911184beb3efcb09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
