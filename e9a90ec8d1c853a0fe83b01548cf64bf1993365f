@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cb2fd54f_1b460cc3",
+        "filename": "go/src/infra/tools/gsutil/cmd_cat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-28T17:53:53Z",
+      "side": 1,
+      "message": "we should strictly mimick gsutil here. What does gsutil do if you do:\n\n    gsutil cat gs://bucket/file  gs://bucket/not_file  gs://bucket/other_file\n\n?",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25c5bf57_b88eb884",
+        "filename": "go/src/infra/tools/gsutil/cmd_cat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-28T17:53:53Z",
+      "side": 1,
+      "message": "I pulled this number out of thin air; maybe see what gsutil.py uses as its buffer size?\n\nAlso probably want to allocate the buffer once outside the for loop and then re-use it between CopyBuffer operations.",
+      "range": {
+        "startLine": 67,
+        "startChar": 58,
+        "endLine": 67,
+        "endChar": 62
+      },
+      "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "811e6621_76717801",
+        "filename": "go/src/infra/tools/gsutil/gcs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-28T17:53:53Z",
+      "side": 1,
+      "message": "can you use real url parsing here (i.e. with \"net/url\")?",
+      "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "601bacc6_c36076e9",
+        "filename": "go/src/infra/tools/gsutil/gcs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-03-28T17:53:53Z",
+      "side": 1,
+      "message": "I\u0027d add a docstring here which include something to the effect of \"Note, the scopes that storage.NewClient has access to are governed by authDefaults.Scopes in main.go\"",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
