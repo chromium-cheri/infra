@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a6f47bd_ece5cfb7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T20:04:45Z",
+      "side": 1,
+      "message": "maybe we want to use label-board, label-model, label-pool?\n\nRationale: that maintains parity between the tags of the suite task and the automatic tags of the child task (baesd on its dimensions).\n\nHowever, if the child task already has these tags too, then this is fine with me instead.",
+      "revId": "64b9550b23a8cdea59581d0ecec15a22f0e209d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
