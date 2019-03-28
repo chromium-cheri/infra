@@ -33,6 +33,8 @@ _REDIRECTION_MAPPING = {
                 '/p/chromium/flake-portal/report/component',
             '/ranked-flakes':
                 '/p/chromium/flake-portal/flakes',
+            '/p/chromium/flake-portal/analysis/analyze/flake-culprit':
+                '/p/chromium/flake-portal/analysis/culprit',
             '/waterfall/flake':
                 '/p/chromium/flake-portal/analysis/analyze',
             '/waterfall/build-failure':
@@ -47,8 +49,8 @@ _REDIRECTION_MAPPING = {
     }
 }
 _REDIRECTION_MAPPING['findit-for-me-staging.appspot.com'] = {
-    'url-mappings': _REDIRECTION_MAPPING[
-        'findit-for-me.appspot.com']['url-mappings'],
+    'url-mappings':
+        _REDIRECTION_MAPPING['findit-for-me.appspot.com']['url-mappings'],
 }
 
 
