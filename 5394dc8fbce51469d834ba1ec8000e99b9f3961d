@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6fce5233_5b57f89b",
+        "filename": "infra/config/dev.star",
+        "patchSetId": 3
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-28T20:39:29Z",
+      "side": 1,
+      "message": "another option is to teach lucicfg about structure of template files:\n\nluci.notifier(\n    name \u003d \u0027nodir-spam\u0027,\n    on_success \u003d True,\n    on_failure \u003d True,\n    notify_emails \u003d [\u0027nodir+spam@google.com\u0027],\n    template \u003d luci.notifier_email_template(\n        name \u003d \u0027test\u0027,\n        body \u003d \"\"\"....\"\"\",\n        extra_files \u003d {\n            \u0027steps.template\u0027: \"\"\"...\"\"\",\n        },\n    ),\n    notified_by \u003d [\u0027infra-continuous-trusty-64\u0027]\n)\n\nwdyt?",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 1
+      },
+      "revId": "5394dc8fbce51469d834ba1ec8000e99b9f3961d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
