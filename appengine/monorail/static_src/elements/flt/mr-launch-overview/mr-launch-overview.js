@@ -21,6 +21,7 @@ export class MrLaunchOverview extends ReduxMixin(PolymerElement) {
             rel="stylesheet">
       <style>
         :host {
+          contain: content;
           width: 100%;
           display: flex;
           flex-flow: column;

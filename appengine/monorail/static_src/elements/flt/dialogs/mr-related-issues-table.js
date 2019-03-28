@@ -17,6 +17,7 @@ export class MrRelatedIssuesTable extends ReduxMixin(PolymerElement) {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           display: block;
           font-size: 12px;
         }

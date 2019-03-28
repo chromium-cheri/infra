@@ -17,6 +17,7 @@ export class ChopsCheckbox extends PolymerElement {
     return html`
       <style>
         :host {
+          contain: content;
           --chops-checkbox-color: var(--chops-primary-accent-color);
           /* A bit brighter than Chrome's default focus color to
            * avoid blending into the checkbox's blue. */

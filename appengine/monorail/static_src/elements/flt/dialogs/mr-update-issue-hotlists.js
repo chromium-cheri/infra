@@ -17,6 +17,7 @@ export class MrUpdateIssueHotlists extends ReduxMixin(PolymerElement) {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           font-size: 12px;
           --chops-dialog-theme: {
             max-width: 500px;

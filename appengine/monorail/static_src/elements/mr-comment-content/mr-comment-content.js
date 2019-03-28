@@ -19,6 +19,7 @@ export class MrCommentContent extends ReduxMixin(PolymerElement) {
     return html`
       <style>
         :host {
+          contain: content;
           word-break: break-word;
         }
         .line {

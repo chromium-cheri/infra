@@ -21,6 +21,9 @@ export class MrKeystrokes extends ReduxMixin(PolymerElement) {
   static get template() {
     return html`
       <style>
+        :host {
+          contain: content;
+        }
         dialog {
           contain: layout;
           z-index: 200;

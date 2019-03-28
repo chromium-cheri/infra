@@ -17,6 +17,7 @@ export class ChopsToggle extends PolymerElement {
     return html`
       <style>
         :host {
+          contain: content;
           --chops-toggle-bg: none;
           --chops-toggle-color: black;
           --chops-toggle-hover-bg: rgba(0, 0, 0, 0.3);

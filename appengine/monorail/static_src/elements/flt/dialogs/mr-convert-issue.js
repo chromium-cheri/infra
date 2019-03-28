@@ -27,6 +27,9 @@ export class MrConvertIssue extends ReduxMixin(PolymerElement) {
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <style include="mr-shared-styles">
+        :host {
+          contain: content;
+        }
         label {
           font-weight: bold;
           text-align: right;

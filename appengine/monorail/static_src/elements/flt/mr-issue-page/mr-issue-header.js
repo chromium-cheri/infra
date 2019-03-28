@@ -283,7 +283,7 @@ export class MrIssueHeader extends ReduxMixin(PolymerElement) {
   }
 
   _computeIssueOptions(issuePermissions, isSpam, isRestricted,
-      projectTemplates) {
+    projectTemplates) {
     // We create two edit Arrays for the top and bottom half of the menu,
     // to be separated by a separator in the UI.
     const editOptions = [];

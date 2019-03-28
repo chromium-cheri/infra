@@ -22,6 +22,7 @@ export class ChopsDialog extends mixinBehaviors([IronFocusablesHelper], PolymerE
     return html`
       <style>
         :host {
+          contain: content;
           position: fixed;
           z-index: 9999;
           left: 0;

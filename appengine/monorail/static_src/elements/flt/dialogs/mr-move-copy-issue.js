@@ -17,6 +17,9 @@ export class MrMoveCopyIssue extends ReduxMixin(PolymerElement) {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons"
             rel="stylesheet">
       <style include="mr-shared-styles">
+        :host {
+          contain: content;
+        }
         .target-project-dialog {
           display: block;
           font-size: 12px;

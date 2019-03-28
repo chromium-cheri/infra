@@ -20,6 +20,7 @@ export class ChopsButton extends PolymerElement {
     return html`
       <style>
         :host {
+          contain: content;
           background: hsla(0, 0%, 95%, 1);
           margin: 0.25em 4px;
           padding: 0.5em 16px;

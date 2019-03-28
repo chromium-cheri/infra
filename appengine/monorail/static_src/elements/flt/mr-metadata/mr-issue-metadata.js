@@ -27,6 +27,7 @@ export class MrIssueMetadata extends ReduxMixin(PolymerElement) {
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
       <style include="mr-shared-styles">
         :host {
+          contain: content;
           box-sizing: border-box;
           padding: 0.25em 8px;
           max-width: 100%;

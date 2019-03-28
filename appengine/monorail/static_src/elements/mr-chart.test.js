@@ -86,7 +86,7 @@ suite('mr-chart', () => {
         return originalMakeTimestamps(endDate, 6);
       });
       sinon.stub(MrChart, 'getEndDate').callsFake(() => {
-        return new Date(Date.UTC(2018, 10, 3, 23, 59, 59))
+        return new Date(Date.UTC(2018, 10, 3, 23, 59, 59));
       });
 
       // Re-instantiate element after stubs.
@@ -101,7 +101,7 @@ suite('mr-chart', () => {
 
     test('makes a series of XHR calls', async () => {
       await dataLoadedPromise;
-      assert.deepEqual(element.values, [8, 8, 8, 8, 8 ,8]);
+      assert.deepEqual(element.values, [8, 8, 8, 8, 8, 8]);
     });
 
     test('sets indices and correctly re-orders values', async () => {
@@ -216,7 +216,6 @@ suite('mr-chart', () => {
 
 
   suite('static methods', () => {
-
     suite('sortInBisectOrder', () => {
       test('orders first, last, median recursively', () => {
         assert.deepEqual(MrChart.sortInBisectOrder([]), []);

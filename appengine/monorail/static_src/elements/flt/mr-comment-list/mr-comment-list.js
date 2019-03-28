@@ -23,6 +23,7 @@ export class MrCommentList extends ReduxMixin(PolymerElement) {
     return html`
       <style include="mr-shared-styles">
         button.toggle {
+          contain: content;
           background: none;
           color: var(--chops-link-color);
           border: 0;

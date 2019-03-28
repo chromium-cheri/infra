@@ -60,6 +60,7 @@ export class MrDropdown extends PolymerElement {
           left: 0px;
         }
         .menu {
+          contain: content;
           font-size: 16px;
           position: absolute;
           min-width: 120%;
