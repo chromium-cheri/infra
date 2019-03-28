@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "e3140310_2e466c7a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/config/tree-builders.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1995abb6_1d154f11",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "61060459_f3d08a88",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/package-lock.json",
         "patchSetId": 6
@@ -50,6 +68,24 @@
       "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6cca73_04f8d3cf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/package-lock.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61060459_f3d08a88",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "d6a000b0_b0d49b11",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba8e22c0_49324dfc",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d669bae1_912f6fde",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 6
@@ -87,6 +141,24 @@
     },
     {
       "key": {
+        "uuid": "c35b3802_ae7c5456",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d669bae1_912f6fde",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e4370e71_9c615545",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 6
@@ -98,6 +170,24 @@
       "writtenOn": "2019-03-26T16:23:34Z",
       "side": 1,
       "message": "These assistive log messages should be logging.Debugf",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5d4ebaf_cad3f663",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "removed these Errorf statements.  They were just there to make sure the output showed up in goconvey\u0027s UI no matter what the result of the test. There\u0027s probably a better way to do that but I haven\u0027t looked further into it.",
+      "parentUuid": "e4370e71_9c615545",
       "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +211,24 @@
     },
     {
       "key": {
+        "uuid": "a85445dd_d6808698",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "because the Findit client lib requires it and I\u0027m trying not to untangle the entire thing in one go with this CL.",
+      "parentUuid": "fab35314_d1941fd3",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3b59e241_8d380560",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 6
@@ -138,6 +246,24 @@
     },
     {
       "key": {
+        "uuid": "c6a0c9a3_c0c31a0d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b59e241_8d380560",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53720cad_ec865843",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 6
@@ -149,6 +275,24 @@
       "writtenOn": "2019-03-26T16:23:34Z",
       "side": 1,
       "message": "This will need to be inside a loop and maybe a worker pool.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b252bd6_6345e37c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Perhaps. This block is getting FindIt results from a representative build of all the failing builds for the alert. Not sure we want to request individual FindIt results for every build implicated in the alert.",
+      "parentUuid": "53720cad_ec865843",
       "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -172,6 +316,24 @@
     },
     {
       "key": {
+        "uuid": "e48fc448_326adad8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Agree in principle, but the existing step code is not a good foundation upon which to build an emulation layer.",
+      "parentUuid": "b154b448_c7380232",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6a80abc_03a19447",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
         "patchSetId": 6
@@ -183,6 +345,24 @@
       "writtenOn": "2019-03-26T21:01:06Z",
       "side": 1,
       "message": "In the buildbot analyzer, the equivalent analyzers are in the order [basic, compile, test, bot]. Since the ReasonsForFailures function early-exits as soon as it gets a reason, order here matters. (See also comment below.)",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daf6fa18_b59eefd0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "yes and the order is intentional. The more specific the analyzers should have precedence over the less specific, and the existing analyzer doesn\u0027t do anything useful with results from multiple analyzers anyways.",
+      "parentUuid": "f6a80abc_03a19447",
       "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -212,6 +392,30 @@
     },
     {
       "key": {
+        "uuid": "10247f5b_da84f1a2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36bef3f3_df89f494",
+      "range": {
+        "startLine": 48,
+        "startChar": 56,
+        "endLine": 48,
+        "endChar": 58
+      },
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4eaf8060_ec48c342",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
         "patchSetId": 6
@@ -223,6 +427,24 @@
       "writtenOn": "2019-03-26T21:01:06Z",
       "side": 1,
       "message": "The buildbot ReasonsForFailure method doesn\u0027t early-exit, it returns a list of all reasons returned by all analyzers.",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2e6bbce_37ef11ff",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "buildbot ReasonsForFailure returns a slice of reasons, one for each of the steps passed to it (note it takes a slice of steps while this func just takes one step). The code that iterates over the buildbot analyzers lets the *last* analyzer to return a result for a step win. And it lists them in the opposite order, so the specificity rule works the same (even though the impl is more complicated). \n\nThese analyzers use a simpler interface that only looks at one step at a time, and the logic is clearer about which analyzer\u0027s result applies.\n\nThe, uh, reason why this func returns a slice of ReasonRaw is that at some point it should return a separate reason for each failing test within a step (for test failures). It doesn\u0027t do this quite yet in this CL.",
+      "parentUuid": "4eaf8060_ec48c342",
       "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -246,6 +468,48 @@
     },
     {
       "key": {
+        "uuid": "81e66d0b_742c783e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "It takes *messages.BuildStep which is a milo/buildbot struct type that we aren\u0027t using here any more (here, it\u0027s *bbpb.Step from buildbucket protos). Eventually we should be able to delete that code and all of the messages.* stuff for buildbot structs, leaving this code alone.",
+      "parentUuid": "fb0f4973_8eb644ef",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96addfca_cef6ce41",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/step/buildbucket_step.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a738ba0_6001fc03",
+      "range": {
+        "startLine": 164,
+        "startChar": 28,
+        "endLine": 164,
+        "endChar": 35
+      },
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12dd202d_1985238a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/mocks.go",
         "patchSetId": 6
@@ -260,6 +524,48 @@
       "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2842dda8_ecbac47f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/mocks.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "well, stubs but okay :)",
+      "parentUuid": "12dd202d_1985238a",
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88ac77c2_510ff76c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/handler/analyze.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-28T01:11:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc074303_35ae64f8",
+      "range": {
+        "startLine": 179,
+        "startChar": 7,
+        "endLine": 179,
+        "endChar": 9
+      },
+      "revId": "5548e37c31616768899e68a4c68c048c1cad2006",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
