@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8233eff_b7997011",
+        "filename": "packages/dataflow/cq_attempts.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-28T22:44:51Z",
+      "side": 1,
+      "message": "more efficient:\nattempt_bb_ids \u003d set(attempt.contributing_bbucket_ids or [])\nattempt_bb_ids.union(event.contributing_buildbucket_ids)\nattempt.contributing_bbucket_ids \u003d sorted(attempt_bb_ids)",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 141,
+        "endChar": 61
+      },
+      "revId": "4c2d9b57e6991e201dd426f12de7a6ff6428b34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
