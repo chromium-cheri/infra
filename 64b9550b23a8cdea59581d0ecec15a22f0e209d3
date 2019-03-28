@@ -16,6 +16,24 @@
       "revId": "64b9550b23a8cdea59581d0ecec15a22f0e209d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09643a89_0abd68ac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-28T20:48:40Z",
+      "side": 1,
+      "message": "We already use label-\n\nhttps://chromeos-swarming.appspot.com/task?d\u003dtrue\u0026id\u003d43ddf290f0504e10\n\nAlso you can\u0027t use pool since Swarming uses it already.\n\n(I would otherwise prefer no label- prefix.  That\u0027s sort of a hack to make interop with Autotest easier.)",
+      "parentUuid": "3a6f47bd_ece5cfb7",
+      "revId": "64b9550b23a8cdea59581d0ecec15a22f0e209d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
