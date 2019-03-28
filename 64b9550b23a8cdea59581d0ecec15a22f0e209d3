@@ -34,6 +34,24 @@
       "revId": "64b9550b23a8cdea59581d0ecec15a22f0e209d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31c7e361_5da75f8f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-03-28T21:06:16Z",
+      "side": 1,
+      "message": "https://chromeos-swarming.appspot.com/task?d\u003dtrue\u0026id\u003d43ddf1e261b8ee10\n\nI thought the label can be duplicated? like a task can have \u0027priority:50\u0027 and \u0027priority:CQ\u0027 at the same time.",
+      "parentUuid": "09643a89_0abd68ac",
+      "revId": "64b9550b23a8cdea59581d0ecec15a22f0e209d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
