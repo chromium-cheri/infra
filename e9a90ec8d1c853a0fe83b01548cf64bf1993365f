@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7d748c4_1c36f0b1",
+        "filename": "go/src/infra/tools/gsutil/cmd_cat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1291295
+      },
+      "writtenOn": "2019-03-28T20:15:10Z",
+      "side": 1,
+      "message": "Just tested: the real gsutil iterates through until it hits an error, and that\u0027s what we did here - so, parity!",
+      "parentUuid": "cb2fd54f_1b460cc3",
+      "range": {
+        "startLine": 58,
+        "startChar": 3,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25c5bf57_b88eb884",
         "filename": "go/src/infra/tools/gsutil/cmd_cat.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "09e1fb06_8c40572d",
+        "filename": "go/src/infra/tools/gsutil/cmd_cat.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1291295
+      },
+      "writtenOn": "2019-03-28T20:15:10Z",
+      "side": 1,
+      "message": "gsutil uses io.DEFAULT_BUFFER_SIZE \u003d 8194:\nhttps://github.com/GoogleCloudPlatform/gsutil/blob/adb27ce76d020704dfcd285f337328f443c7b9db/gslib/utils/cat_helper.py#L65\n\nI changed this number to be a constant and documented that it corresponds to python\u0027s value.",
+      "parentUuid": "25c5bf57_b88eb884",
+      "range": {
+        "startLine": 67,
+        "startChar": 58,
+        "endLine": 67,
+        "endChar": 62
+      },
+      "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "811e6621_76717801",
         "filename": "go/src/infra/tools/gsutil/gcs.go",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ffc11c84_3332c58d",
+        "filename": "go/src/infra/tools/gsutil/gcs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1291295
+      },
+      "writtenOn": "2019-03-28T20:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "811e6621_76717801",
+      "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "802e3ba5_2070c0cc",
+        "filename": "go/src/infra/tools/gsutil/gcs.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291295
+      },
+      "writtenOn": "2019-03-28T20:15:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "601bacc6_c36076e9",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 18
+      },
+      "revId": "e9a90ec8d1c853a0fe83b01548cf64bf1993365f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
