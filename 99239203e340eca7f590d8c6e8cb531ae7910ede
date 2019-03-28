@@ -2,6 +2,159 @@
   "comments": [
     {
       "key": {
+        "uuid": "6eafec3b_34debc14",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "This is unclear about whether it is a \"suite id\" or a swarming task id. I believe it is a swarming task id, but then it should be more obvious in the help text.",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13cf3ed7_ca7fff2f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "\"wait for a suite task to complete\"",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84b2c30b_f73a0261",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "\"Wait for the suite with the given task id to complete, and summarize its results.\"",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b2aad98_2a156ca5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "That is confusing. What does that mean?",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc8ce579_f6ee1ca0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "maximum number of minutes",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1d2a45c_c928ca34",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "suite-result",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1224f65_cab994b8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "child-results",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "179292ed_76c35b58",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "error out with a UsageError if no taskID was supplied.",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72edd34d_25d80765",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "there\u0027s no sense in this function returning anything, since the return value is never stored anywhere. Anyway, goroutines return values can\u0027t be reliably stored. If you need a way to communicate this error out of the goroutine, you need a channel or some other local closure.",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7499b099_c497ebfb",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
         "patchSetId": 2
@@ -13,6 +166,30 @@
       "writtenOn": "2019-03-27T23:57:14Z",
       "side": 1,
       "message": "how to make sure only this json is outputted to stdout?",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 35
+      },
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db9d348a_8d2f8c18",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-28T01:15:09Z",
+      "side": 1,
+      "message": "I don\u0027t know of any way other than to make sure not to print anything else to stdout.",
+      "parentUuid": "7499b099_c497ebfb",
       "range": {
         "startLine": 153,
         "startChar": 0,
