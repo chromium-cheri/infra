@@ -16,6 +16,24 @@
       "revId": "2881911e8f12dea873880c62c9235ec46ca38208",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19d50b7a_59a6c73a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-28T17:47:33Z",
+      "side": 1,
+      "message": "Ok. Enabled canaries only on infra (+luci-go, +luci-gae) builders (CI and Try) + all presubmit builders.",
+      "parentUuid": "2974cfd6_9fdf8da1",
+      "revId": "2881911e8f12dea873880c62c9235ec46ca38208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
