@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "353cd460_50b46a6d",
+        "filename": "appengine/findit/templates/flake/result.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-03-28T18:19:23Z",
+      "side": 1,
+      "message": "Is the period necessary?",
+      "range": {
+        "startLine": 507,
+        "startChar": 38,
+        "endLine": 507,
+        "endChar": 39
+      },
+      "revId": "cd4d3d1131e30d9f66a40027247ed3abcb3aa929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
