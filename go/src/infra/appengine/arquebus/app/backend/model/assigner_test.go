@@ -43,7 +43,7 @@ func SaveAndGetAll(c context.Context, rev string, cfgs ...*config.Assigner) []*A
 func TestUpdateAssigners(t *testing.T) {
 	t.Parallel()
 
-	Convey("UpdatedAssigner", t, func() {
+	Convey("UpdateAssigners", t, func() {
 		c := memory.Use(context.Background())
 		rev1, rev2, rev3 := "abc", "def", "ghi"
 
