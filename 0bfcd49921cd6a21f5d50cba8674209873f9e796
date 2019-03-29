@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cd94e5b4_0e9bf30c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-03-29T15:39:23Z",
+      "side": 1,
+      "message": "After reading datastore documents, I concluded that Order(\"-Schedule\") is performed with strong-consistency.\n\nfrom \"https://cloud.google.com/datastore/docs/articles/balancing-strong-and-eventual-consistency-with-google-cloud-datastore/#ancestor-query-and-entity-group\",\n\n\u003e\u003e An ancestor query is a special form of query that only executes against a specified entity group. It executes with strong consistency. Behind the scenes, Cloud Datastore assures that all the pending replications and index updates are applied before executing the query.\n\nAlso, the index, configured in index.yaml is set with True in ancestor.\n\nindexes:\n- kind: Task\n  ancestor: yes\n  properties:\n  - name: Schedule\n    direction: desc\n\n---------\nIn short, this ancestor query results in all the pending index updates are applied before executing the query, and therefore, the Order() should be performed on the latest index.",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 41
+      },
+      "revId": "0bfcd49921cd6a21f5d50cba8674209873f9e796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
