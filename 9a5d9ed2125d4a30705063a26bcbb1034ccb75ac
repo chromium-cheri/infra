@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2dcce345_cf99bb8d",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/add_account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T00:19:59Z",
+      "side": 1,
+      "message": "comment: I think it\u0027s worth considering breaking out all of these config args (and same in mod_account)\n\n type accountFlags struct {\n   \tchargeTime       float64\n\tfanout           int\n\tdisableFreeTasks bool\n }\n\n func (f *accountFlags) Register(flags) {}\n\n func (f *accountFlags) MakeConfig() *protos.AccountConfig {}\n \n type addAccountRun struct {\n   ...\n   accountFlags accountFlags\n }\n\n c.accountFlags.Register(\u0026c.Flags)\n\n req :\u003d \u0026qscheduler.CreateAccountRequest{Config: c.accountFlags.makeConfig}",
+      "revId": "9a5d9ed2125d4a30705063a26bcbb1034ccb75ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
