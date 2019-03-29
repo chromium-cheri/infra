@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4b5518b_e6688d2c",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-29T07:58:15Z",
+      "side": 0,
+      "message": "this assumption became wrong over time because parts of model.Build.proto were moved to other model.Build fields",
+      "revId": "fa60d6ef36816c2a824a2e41c93313bc0e73693f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
