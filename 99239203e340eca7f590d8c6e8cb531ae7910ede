@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "7c27e2ad_c4e0c535",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbca9c70_73fd5831",
+      "revId": "99239203e340eca7f590d8c6e8cb531ae7910ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc8ce579_f6ee1ca0",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
         "patchSetId": 2

@@ -1,0 +1,174 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63ddf721_028266ec",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "should use a cancellable context within this goroutine, so that the goroutine\u0027s work can be cancelled by the select statement",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9591147_949ce4a1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "1st line of this function: defer close(suiteErr)",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af3fc2d_d1a9e691",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "5 * time.Minute, or time.Duration(5 * time.Minute)",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b100c04e_6f4c335a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "this retries every error, even those due to cancellation of the context. That\u0027s not really good context behavior. should at least check that the context is still alive before doing any additional work or sleep.\n\nif err !\u003d nil {\n  if ctx.Err() !\u003d nil {\n    suiteErr \u003c- err\n    return\n  }\n  ...\n  ...\n}",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a64c5a3c_537067b0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "after this, the goroutine should return.",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f10ce7f4_63b17caa",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "This seems brittle. The loop will terminate if the suite is PENDING, for instance.\n\nWhat you really want is to terminate on any variety of COMPLETED",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "faf5244d_3eb2bcc9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "return",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7d7c928_5620cdf5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "These two lines of comments seem to apply to the goroutine function above, not to this select statement.",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ece0da_74ad7b69",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "if we are using a cancellable context for the goroutine, then this is where we would want to cancel it to make sure the goroutine shuts down quickly after this timeout.",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e52bf0a_9c70051b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:27:32Z",
+      "side": 1,
+      "message": "this error should be impossible. Instead of returning it, I would instead panic(err) here\n\nThen this function doesn\u0027t need to return an error anymore, and the Tricium warning on line 134 is also addressed.",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
