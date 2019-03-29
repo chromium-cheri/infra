@@ -289,7 +289,7 @@ export const fetch = (message) => async (dispatch) => {
 
   try {
     const resp = await window.prpcClient.call(
-      'monorail.Issues', 'GetIssue', message
+      'monorail.Issues', 'GetIssue', message, true
     );
 
     dispatch({
@@ -338,7 +338,7 @@ export const fetchPermissions = (message) => async (dispatch) => {
 
   try {
     const resp = await window.prpcClient.call(
-      'monorail.Issues', 'ListIssuePermissions', message
+      'monorail.Issues', 'ListIssuePermissions', message, true
     );
 
     dispatch({
@@ -358,7 +358,7 @@ export const fetchComments = (message) => async (dispatch) => {
 
   try {
     const resp = await window.prpcClient.call(
-      'monorail.Issues', 'ListComments', message
+      'monorail.Issues', 'ListComments', message, true
     );
 
     dispatch({

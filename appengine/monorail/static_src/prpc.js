@@ -46,12 +46,24 @@ export default class AutoRefreshPrpcClient {
    * @param service {string} Full service name, including package name.
    * @param method {string} Service method name.
    * @param message {Object} The protobuf message to send.
+   * @param cache {Boolean} Whether to cache the response.
    */
-  call(service, method, message) {
-    return this.ensureTokenIsValid().then(() => {
-        const headers = {'X-Xsrf-Token': this.token};
-        return this.prpcClient.call(service, method, message, headers);
-    });
+  async call(service, method, message, cache) {
+    let key;
+    let response;
+    if (cache) {
+      key = service + method + JSON.stringify(message);
+      response = JSON.parse(localStorage.getItem(key));
+    }
+    if (!response) {
+      await this.ensureTokenIsValid();
+      const headers = {'X-Xsrf-Token': this.token};
+      response = await this.prpcClient.call(service, method, message, headers);
+      if (cache) {
+        localStorage.setItem(key, JSON.stringify(response));
+      }
+    }
+    return response;
   }
 
   /**
