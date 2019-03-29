@@ -5,10 +5,8 @@
 
 """LUCI project configuration for the production instance of LUCI.
 
-WORK IN PROGRESS:
-  * Doesn't affect anything.
-  * If you just want to change a config, this is not the right place yet. Modify
-    some of `*.cfg` files directly.
+After modifying this file execute it ('./main.star') to regenerate the configs.
+This is also enforced by PRESUBMIT.py script.
 
 Includes CI configs for the following subprojects:
   * Codesearch.
@@ -27,6 +25,9 @@ Includes CI configs for the following subprojects:
   * https://chromium.googlesource.com/infra/luci/recipes-py
   * https://chromium.googlesource.com/infra/testing/expect_tests
 """
+
+lucicfg.check_version('1.5.12', 'Please update depot_tools')
+
 
 # Tell lucicfg what files it is allowed to touch.
 lucicfg.config(
