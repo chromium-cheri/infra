@@ -406,27 +406,42 @@ def schedule_build_multi(batch):
       Response objects will be mutated.
   """
   # Validate requests.
-  valid_requests = []
+  valid_requests = []  # list of (_ReqRes, protoutil.Mask) tuples
   for rr in batch:
     try:
       validation.validate_schedule_build_request(rr.request)
-      valid_requests.append(rr)
     except validation.Error as ex:
       rr.response.error.code = prpc.StatusCode.INVALID_ARGUMENT.value
       rr.response.error.message = ex.message
+      continue
+
+    # Parse the field mask.
+    # Normally it is done by rpc_impl_async.
+    mask = None
+    if rr.request.HasField('fields'):
+      try:
+        mask = protoutil.Mask.from_field_mask(
+            rr.request.fields, build_pb2.Build.DESCRIPTOR
+        )
+      except ValueError as ex:
+        rr.response.error.code = prpc.StatusCode.INVALID_ARGUMENT.value
+        rr.response.error.message = 'invalid fields: %s' % ex.message
+        continue
+
+    valid_requests.append((rr, mask))
 
   # Check permissions.
   def get_bucket_id(req):
     return config.format_bucket_id(req.builder.project, req.builder.bucket)
 
-  bucket_ids = {get_bucket_id(rr.request) for rr in valid_requests}
+  bucket_ids = {get_bucket_id(rr.request) for rr, _ in valid_requests}
   can_add = dict(utils.async_apply(bucket_ids, user.can_add_build_async))
   identity_str = auth.get_current_identity().to_bytes()
-  to_schedule = []
-  for rr in valid_requests:
+  to_schedule = []  # list of (_ReqRes, protoutil.Mask) tuples
+  for rr, mask in valid_requests:
     bid = get_bucket_id(rr.request)
     if can_add[bid]:
-      to_schedule.append(rr)
+      to_schedule.append((rr, mask))
     else:
       rr.response.error.code = prpc.StatusCode.PERMISSION_DENIED.value
       rr.response.error.message = (
@@ -438,10 +453,11 @@ def schedule_build_multi(batch):
     return
   build_requests = [
       creation.BuildRequest(schedule_build_request=rr.request)
-      for rr in to_schedule
+      for rr, _ in to_schedule
   ]
   results = creation.add_many_async(build_requests).get_result()
-  for rr, (build, ex) in zip(to_schedule, results):
+  futs = []
+  for (rr, mask), (build, ex) in zip(to_schedule, results):
     if isinstance(ex, errors.Error):
       rr.response.error.code = ex.code.value
       rr.response.error.message = ex.message
@@ -452,9 +468,9 @@ def schedule_build_multi(batch):
       rr.response.error.code = prpc.StatusCode.INTERNAL.value
       rr.response.error.message = ex.message
     else:
-      # Since this is a new build, no other entities need to be loaded
-      # and we use model.Build.proto directly.
-      rr.response.schedule_build.MergeFrom(build.proto)
+      futs.append(build_to_proto_async(build, rr.response.schedule_build, mask))
+  for f in futs:
+    f.get_result()
 
 
 @rpc_impl_async('CancelBuild')
