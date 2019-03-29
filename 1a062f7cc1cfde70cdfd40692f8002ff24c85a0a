@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad40a074_1949831c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-03-29T22:56:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55828a53_8cca55f1",
+      "range": {
+        "startLine": 793,
+        "startChar": 29,
+        "endLine": 793,
+        "endChar": 71
+      },
+      "revId": "1a062f7cc1cfde70cdfd40692f8002ff24c85a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b12cbcab_cfc1a54b",
         "filename": "appengine/findit/handlers/test/code_coverage_test.py",
         "patchSetId": 4
@@ -57,6 +81,24 @@
       "revId": "1a062f7cc1cfde70cdfd40692f8002ff24c85a0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d0da160_784d67fd",
+        "filename": "appengine/findit/handlers/test/code_coverage_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-03-29T22:56:27Z",
+      "side": 1,
+      "message": "Adding commas didn\u0027t change the behavior. I looked around and found other examples of code that look like this, so I think it is fine. I was just worried that there was some edge case in my code that was making the tool format it differently, but as long as it\u0027s consistent with the rest of codebase I am happy.",
+      "parentUuid": "67da7ee8_9e1a5c04",
+      "revId": "1a062f7cc1cfde70cdfd40692f8002ff24c85a0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
