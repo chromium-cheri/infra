@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb051cff_c1bcdd99",
+        "filename": "appengine/cr-buildbucket/validation.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-29T19:46:12Z",
+      "side": 1,
+      "message": "should this be \"_enter(\u0027output\u0027, \u0027gitiles_commit\u0027)\"?",
+      "range": {
+        "startLine": 326,
+        "startChar": 11,
+        "endLine": 326,
+        "endChar": 42
+      },
+      "revId": "db21fd3bcd2d45fc8a3a5cdf5e62647433ddd177",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
