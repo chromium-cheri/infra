@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44312016_c1978967",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-03-29T23:32:16Z",
+      "side": 1,
+      "message": "Per offline discussion, I think statements like this are a bit too much for a tooltip. There may be other ways to make the data more actionable.",
+      "parentUuid": "d49e6ce2_0f910bb1",
+      "range": {
+        "startLine": 112,
+        "startChar": 52,
+        "endLine": 112,
+        "endChar": 66
+      },
+      "revId": "2140823897a3b4f9133899b02c5030f140276485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "982acb70_8e01dea7",
         "filename": "appengine/findit/templates/coverage/file_view.html",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "1427034b_9716e32b",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-03-29T23:32:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "982acb70_8e01dea7",
+      "range": {
+        "startLine": 117,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 24
+      },
+      "revId": "2140823897a3b4f9133899b02c5030f140276485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "09b39416_759aabf0",
         "filename": "appengine/findit/templates/coverage/file_view.html",
         "patchSetId": 5
@@ -68,6 +116,30 @@
       "revId": "2140823897a3b4f9133899b02c5030f140276485",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e629a9d1_ef967587",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-03-29T23:32:16Z",
+      "side": 1,
+      "message": "Fixed.",
+      "parentUuid": "09b39416_759aabf0",
+      "range": {
+        "startLine": 156,
+        "startChar": 12,
+        "endLine": 156,
+        "endChar": 83
+      },
+      "revId": "2140823897a3b4f9133899b02c5030f140276485",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
