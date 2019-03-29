@@ -16,6 +16,24 @@
       "revId": "713faf6f92f30d3fe1179dca2a361e5a8713bae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d59587_3661ce05",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-29T00:42:38Z",
+      "side": 1,
+      "message": "Checking swarming.task_template_canary_percentage.value is not equivalent. We use wrapper specifically to make _absence_ of the field significant (and different from its default value of 0). Switched to use HasField.",
+      "parentUuid": "3a0474f1_208e1b8d",
+      "revId": "713faf6f92f30d3fe1179dca2a361e5a8713bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
