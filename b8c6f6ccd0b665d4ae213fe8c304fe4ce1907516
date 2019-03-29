@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e6fc54c_cbe251df",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T00:13:54Z",
+      "side": 1,
+      "message": "I\u0027d really like this cleaned up.  This has 6 levels of indentation.",
+      "revId": "b8c6f6ccd0b665d4ae213fe8c304fe4ce1907516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7b9b825_b7b2df4c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T00:13:54Z",
+      "side": 1,
+      "message": "If there\u0027s only two cases I don\u0027t think it\u0027s worth setting up parametrized cases.  There\u0027s zero room for adding here cases here.  Tellingly, if you just inline it, it\u0027s shorter than setting up the cases.\n\nI think cases really only make sense when you can reasonably add many cases to test, such that parametrizing it actually reduces the amount of code, not increases it.",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 19
+      },
+      "revId": "b8c6f6ccd0b665d4ae213fe8c304fe4ce1907516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
