@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a0474f1_208e1b8d",
+        "filename": "infra/tools/flatten_buildbucket_cfg/__main__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-29T00:36:29Z",
+      "side": 1,
+      "message": "swarming.HasField(\u0027task_template_canary_percentage\u0027)\nor\nswarming.task_template_canary_percentage.value",
+      "revId": "713faf6f92f30d3fe1179dca2a361e5a8713bae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
