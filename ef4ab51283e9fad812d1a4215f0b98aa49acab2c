@@ -16,6 +16,24 @@
       "revId": "ef4ab51283e9fad812d1a4215f0b98aa49acab2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f744b9c_10d2a88c",
+        "filename": "appengine/cr-buildbucket/legacy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-29T21:55:32Z",
+      "side": 1,
+      "message": "there are users that use this API, it did show up in the logs. I mostly care about new API. Those clients will switch to v2 eventually and will be forced to start setting ref.",
+      "parentUuid": "92aa906d_07afa3ae",
+      "revId": "ef4ab51283e9fad812d1a4215f0b98aa49acab2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
