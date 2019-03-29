@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d99b8dea_87cf1763",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T20:43:30Z",
+      "side": 1,
+      "message": "pulled out skipping calculation to helper method",
+      "parentUuid": "9e6fc54c_cbe251df",
+      "revId": "b8c6f6ccd0b665d4ae213fe8c304fe4ce1907516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f7b9b825_b7b2df4c",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "b8c6f6ccd0b665d4ae213fe8c304fe4ce1907516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f0b38d6_916da5b9",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T20:43:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7b9b825_b7b2df4c",
+      "range": {
+        "startLine": 139,
+        "startChar": 2,
+        "endLine": 139,
+        "endChar": 19
+      },
+      "revId": "b8c6f6ccd0b665d4ae213fe8c304fe4ce1907516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
