@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1bb3f16a_c1ab755d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-03-29T15:07:35Z",
+      "side": 1,
+      "message": "Add one more flag for dut pool categorized output? So that user could switch on/off this result.",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f14ce2e_1eb537cb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-03-29T15:07:35Z",
+      "side": 1,
+      "message": "There are 8 columns(or managed DUT pools), which one is better to sort the order? DUT_POOL_SUITES?",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 85
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
