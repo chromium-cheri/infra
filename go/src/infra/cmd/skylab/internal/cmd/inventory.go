@@ -6,6 +6,9 @@ package cmd
 
 import (
 	"fmt"
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/cmd/skylab/internal/site"
+	"infra/libs/skylab/inventory"
 	"io"
 	"sort"
 	"strings"
@@ -16,10 +19,6 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/flag"
 	"go.chromium.org/luci/grpc/prpc"
-
-	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
-	"infra/cmd/skylab/internal/site"
-	"infra/libs/skylab/inventory"
 )
 
 // Inventory subcommand: Print host inventory.
@@ -41,6 +40,9 @@ labs chromeos2 and chromeos4 can be specified with 2,4.`)
 		return c
 	},
 }
+
+// dutPoolLen: the numbers of managed DUT pools.
+var dutPoolLen = len(inventory.SchedulableLabels_DUTPool_name)
 
 type inventoryRun struct {
 	subcommands.CommandRunBase
@@ -118,8 +120,9 @@ func getBotLabNumber(n string) string {
 // inventoryReport contains the compiled status of the inventory
 // state.
 type inventoryReport struct {
-	labs   []*inventoryCount
-	models []*inventoryCount
+	labs         []*inventoryCount
+	models       []*inventoryCount
+	modelsByPool []*dutPoolCount
 }
 
 // inventoryCount contains the inventory count for some subset of the
@@ -129,6 +132,13 @@ type inventoryCount struct {
 	good  int
 	bad   int
 	spare int
+}
+
+// dutPoolCount contains DUT state count for each managed pool.
+type dutPoolCount struct {
+	name  string
+	ready map[int32]int
+	total map[int32]int
 }
 
 func (ic inventoryCount) available() int {
@@ -145,9 +155,20 @@ type inventoryMap struct {
 	m map[string]*inventoryCount
 }
 
+// dutPoolModleCount contains the dutPoolCount for each model.
+type dutPoolMap struct {
+	m map[string]*dutPoolCount
+}
+
 func newInventoryMap() inventoryMap {
 	return inventoryMap{
 		m: make(map[string]*inventoryCount),
+	}
+}
+
+func newDutPoolMap() dutPoolMap {
+	return dutPoolMap{
+		m: make(map[string]*dutPoolCount),
 	}
 }
 
@@ -162,6 +183,19 @@ func (m inventoryMap) get(key string) *inventoryCount {
 	return ic
 }
 
+func (d dutPoolMap) get(key string) *dutPoolCount {
+	if dc := d.m[key]; dc != nil {
+		return dc
+	}
+	dc := &dutPoolCount{
+		name:  key,
+		ready: make(map[int32]int),
+		total: make(map[int32]int),
+	}
+	d.m[key] = dc
+	return dc
+}
+
 // Slice returns a sorted slice of the map's contents.
 func (m inventoryMap) slice() []*inventoryCount {
 	s := make([]*inventoryCount, 0, len(m.m))
@@ -172,19 +206,34 @@ func (m inventoryMap) slice() []*inventoryCount {
 	return s
 }
 
+func (d dutPoolMap) slice() []*dutPoolCount {
+	s := make([]*dutPoolCount, 0, len(d.m))
+	for _, dc := range d.m {
+		s = append(s, dc)
+	}
+	// sort.Slice(s, func(i, j int) bool { return s[i].available() < s[j].available() })
+	return s
+}
+
 func compileInventoryReport(bs []*fleet.BotSummary) *inventoryReport {
 	labCounts := newInventoryMap()
 	modelCounts := newInventoryMap()
+	modelCountsByPool := newDutPoolMap()
 	for _, b := range bs {
 		d := b.GetDimensions()
+		fmt.Println(d.GetPools(), b.GetDutState())
 		mc := modelCounts.get(d.GetModel())
 		addBotCount(mc, b)
+		mcbp := modelCountsByPool.get(d.GetModel())
+		addDutStateCount(mcbp, b)
 		lc := labCounts.get(botLocation(b))
 		addBotCount(lc, b)
+
 	}
 	return &inventoryReport{
-		labs:   labCounts.slice(),
-		models: modelCounts.slice(),
+		labs:         labCounts.slice(),
+		models:       modelCounts.slice(),
+		modelsByPool: modelCountsByPool.slice(),
 	}
 }
 
@@ -204,6 +253,20 @@ func addBotCount(ic *inventoryCount, b *fleet.BotSummary) {
 	}
 	if isSuites(b) {
 		ic.spare++
+	}
+}
+
+func addDutStateCount(dc *dutPoolCount, b *fleet.BotSummary) {
+
+	pools := b.GetDimensions().GetPools()
+	for _, p := range pools {
+		dutPoolVal := inventory.SchedulableLabels_DUTPool_value[p]
+		if dutPoolVal > 0 {
+			dc.total[dutPoolVal]++
+			if b.GetDutState() == fleet.DutState_Ready {
+				dc.ready[dutPoolVal]++
+			}
+		}
 	}
 }
 
@@ -235,6 +298,21 @@ func printInventory(w io.Writer, r *inventoryReport) error {
 	for _, i := range r.models {
 		fmt.Fprintf(tw, "%s\t%d\t%d\t%d\t%d\t%d\t\n",
 			i.name, i.available(), i.good, i.bad, i.spare, i.total())
+	}
+	fmt.Fprintln(tw)
+	fmt.Fprintln(tw, "DUT Pool Count by model")
+	fmt.Fprintln(tw, "===============================================================================")
+	fmt.Fprintf(tw, "Model\t")
+	for i := 1; i < dutPoolLen; i++ {
+		fmt.Fprintf(tw, "%s\t", inventory.SchedulableLabels_DUTPool_name[int32(i)])
+	}
+	fmt.Fprintf(tw, "\n")
+	for _, i := range r.modelsByPool {
+		fmt.Fprintf(tw, "%s\t", i.name)
+		for j := 1; j < dutPoolLen; j++ {
+			fmt.Fprintf(tw, "%d/%d\t", i.ready[int32(j)], i.total[int32(j)])
+		}
+		fmt.Fprintln(tw)
 	}
 	return tw.Flush()
 }

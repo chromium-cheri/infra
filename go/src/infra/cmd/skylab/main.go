@@ -7,17 +7,15 @@ package main
 
 import (
 	"context"
+	"infra/cmd/skylab/internal/cmd"
+	"infra/cmd/skylab/internal/site"
 	"os"
 
 	"github.com/maruel/subcommands"
-
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/data/rand/mathrand"
 	"go.chromium.org/luci/common/logging/gologger"
-
-	"infra/cmd/skylab/internal/cmd"
-	"infra/cmd/skylab/internal/site"
 )
 
 func getApplication() *cli.Application {
