@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "287b4f52_7ccf83e1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-29T21:58:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "228d3f2d_0360bbef",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 44
+      },
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "672bbce2_26c500cb",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-03-29T18:22:07Z",
       "side": 1,
       "message": "In Go, does \u0026\u0026 or || bind tighter? Add parens for unambiguity?",
+      "range": {
+        "startLine": 231,
+        "startChar": 6,
+        "endLine": 231,
+        "endChar": 119
+      },
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83072f4a_66c038b0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-29T21:58:40Z",
+      "side": 1,
+      "message": "\u0026\u0026 tighter than ||\nhttps://golang.org/ref/spec#Operators",
+      "parentUuid": "672bbce2_26c500cb",
       "range": {
         "startLine": 231,
         "startChar": 6,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "b43688a4_33bab895",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-29T21:58:40Z",
+      "side": 1,
+      "message": "Where is the repo specified in build properties? I couldn\u0027t find it so I hard-coded it here for now.",
+      "parentUuid": "e1985ef9_7500205b",
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "605cda47_5ae41ed2",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 1
@@ -82,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "bb5110d2_a58b8c59",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-29T21:58:40Z",
+      "side": 1,
+      "message": "Isn\u0027t that redundant if we have the commit position range?",
+      "parentUuid": "605cda47_5ae41ed2",
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44554fb4_68eeacde",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 1
@@ -93,6 +177,24 @@
       "writtenOn": "2019-03-29T18:22:07Z",
       "side": 1,
       "message": "Improvement: make this return a messages.RevisionSummary containing both the GitHash and the Branch+Position (if available). That way it can at least return the GitHash portion in the case that these revisions are not in src.git and therefore don\u0027t have commit positions.\n\nThis might also involve adding a field to RevisionSummary for the repo name, which can then be used at line 245 above.",
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a13c5075_01d69e27",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-29T21:58:40Z",
+      "side": 1,
+      "message": "AFAICT there\u0027s nowhere to get the repo name *from*.  Did the rest of this suggestion though.",
+      "parentUuid": "44554fb4_68eeacde",
       "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
