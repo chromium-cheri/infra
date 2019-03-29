@@ -166,6 +166,24 @@
     },
     {
       "key": {
+        "uuid": "2a275437_104e5f85",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-03-29T21:59:41Z",
+      "side": 1,
+      "message": "d\u0027oh meant to edit this comment: added Revisions too.",
+      "parentUuid": "bb5110d2_a58b8c59",
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "44554fb4_68eeacde",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 1
