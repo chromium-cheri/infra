@@ -206,7 +206,7 @@ export class MrHeader extends PolymerElement {
 
   _projectChanged(projectName) {
     const presentationConfigPromise = prpcClient.call(
-      'monorail.Projects', 'GetPresentationConfig', {projectName});
+      'monorail.Projects', 'GetPresentationConfig', {projectName}, true);
     presentationConfigPromise.then((presentationConfig) => {
       this.presentationConfig = presentationConfig;
       this.projectThumbnailUrl = presentationConfig.projectThumbnailUrl;
@@ -220,7 +220,7 @@ export class MrHeader extends PolymerElement {
     //   Redux for now because this code is meant to run on non-SPA pages
     //   as well.
     const userProjectsPromise = prpcClient.call(
-      'monorail.Projects', 'GetUserProjects', {});
+      'monorail.Projects', 'GetUserProjects', {}, true);
     userProjectsPromise.then((userProjects) => {
       this.userProjects = userProjects;
     });

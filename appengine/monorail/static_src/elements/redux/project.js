@@ -113,7 +113,7 @@ const fetchConfig = (projectName) => async (dispatch) => {
   dispatch({type: FETCH_CONFIG_START});
 
   const getConfig = window.prpcClient.call(
-    'monorail.Projects', 'GetConfig', {projectName});
+    'monorail.Projects', 'GetConfig', {projectName}, true);
 
   // TODO(zhangtiff): Remove this once we properly stub out prpc calls.
   if (!getConfig) return;
@@ -130,7 +130,7 @@ const fetchTemplates = (projectName) => async (dispatch) => {
   dispatch({type: FETCH_TEMPLATES_START});
 
   const listTemplates = window.prpcClient.call(
-    'monorail.Projects', 'ListProjectTemplates', {projectName});
+    'monorail.Projects', 'ListProjectTemplates', {projectName}, true);
 
   // TODO(zhangtiff): Remove (see above TODO).
   if (!listTemplates) return;

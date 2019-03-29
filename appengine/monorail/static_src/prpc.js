@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import '@chopsui/prpc-client/prpc-client.js';
+import SimpleCache from './cache.js';
 
 /**
  * @fileoverview pRPC-related helper functions.
@@ -11,6 +12,7 @@ export default class AutoRefreshPrpcClient {
   constructor(token, tokenExpiresSec) {
     this.token = token;
     this.tokenExpiresSec = tokenExpiresSec;
+    this.cache = new SimpleCache();
     this.prpcClient = new window.chops.rpc.PrpcClient({
       insecure: Boolean(location.hostname === 'localhost'),
       fetchImpl: (url, options) => {
@@ -46,12 +48,40 @@ export default class AutoRefreshPrpcClient {
    * @param service {string} Full service name, including package name.
    * @param method {string} Service method name.
    * @param message {Object} The protobuf message to send.
+   * @param cache {Boolean} Whether to cache the response.
    */
-  call(service, method, message) {
-    return this.ensureTokenIsValid().then(() => {
-        const headers = {'X-Xsrf-Token': this.token};
-        return this.prpcClient.call(service, method, message, headers);
-    });
+  async call(service, method, message, cache) {
+    const key = this._getKey(service, method, message);
+
+    if (cache) {
+      await this.cache.ready;
+      const cacheResponse = await this.cache.getItem(key);
+      if (cacheResponse) {
+        return cacheResponse;
+      }
+    }
+
+    await this.ensureTokenIsValid();
+    const headers = {'X-Xsrf-Token': this.token};
+    const response = await this.prpcClient.call(
+      service, method, message, headers);
+
+    if (cache) {
+      await this.cache.setItem(key, response);
+    }
+    return response;
+  }
+
+  _getKey(service, method, message) {
+    let messageKey = '';
+    if (message.projectName) {
+      messageKey = message.projectName;
+    } else if (message.user && message.user.displayName) {
+      messageKey = message.user.displayName;
+    } else {
+      messageKey = JSON.stringify(message);
+    }
+    return service + method + messageKey;
   }
 
   /**

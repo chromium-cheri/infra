@@ -1182,32 +1182,33 @@ function TKR_fetchOptions(projectName) {
     logger.logStart('populate-options', 'user-time');
   }
 
-  const projectRequestMessage = {
-    project_name: projectName};
+  const projectRequestMessage = {projectName};
 
   const fieldsRequestMessage = {
-    project_name: projectName,
-    include_user_choices: true};
+    includeUserChoices: true,
+    projectName,
+  };
 
   const userRequestMessage = {
     user: {
-      display_name: window.CS_env.loggedInUserEmail,
-    }};
+      displayName: window.CS_env.loggedInUserEmail,
+    }
+  };
 
   const statusesPromise = window.prpcClient.call(
-    'monorail.Projects', 'ListStatuses', projectRequestMessage);
+    'monorail.Projects', 'ListStatuses', projectRequestMessage, true);
   const componentsPromise = window.prpcClient.call(
-    'monorail.Projects', 'ListComponents', projectRequestMessage);
+    'monorail.Projects', 'ListComponents', projectRequestMessage, true);
   const labelsPromise = window.prpcClient.call(
-    'monorail.Projects', 'GetLabelOptions', projectRequestMessage);
+    'monorail.Projects', 'GetLabelOptions', projectRequestMessage, true);
   const visibleMembersPromise = window.prpcClient.call(
-    'monorail.Projects', 'GetVisibleMembers', projectRequestMessage);
+    'monorail.Projects', 'GetVisibleMembers', projectRequestMessage, true);
   const fieldsPromise = window.prpcClient.call(
-    'monorail.Projects', 'ListFields', fieldsRequestMessage);
+    'monorail.Projects', 'ListFields', fieldsRequestMessage, true);
   const customPermissionsPromise = window.prpcClient.call(
-    'monorail.Projects', 'GetCustomPermissions', projectRequestMessage);
+    'monorail.Projects', 'GetCustomPermissions', projectRequestMessage, true);
   const hotlistsPromise = window.prpcClient.call(
-    'monorail.Features', 'ListHotlistsByUser', userRequestMessage);
+    'monorail.Features', 'ListHotlistsByUser', userRequestMessage, true);
 
   const allPromises = [];
 
