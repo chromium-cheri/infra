@@ -229,12 +229,12 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      issue: state.issue,
+      issue: issue.issue(state),
       issueRef: issue.issueRef(state),
-      issueLoaded: state.issueLoaded,
+      issueLoaded: issue.issueLoaded(state),
       issueClosed: !issue.isOpen(state),
-      issuePermissions: state.issuePermissions,
-      commentsLoaded: state.commentsLoaded,
+      issuePermissions: issue.issuePermissions(state),
+      commentsLoaded: issue.commentsLoaded(state),
       fetchingIssue: state.requests.fetchIssue.requesting,
       fetchingProjectConfig: project.fetchingConfig(state),
       fetchIssueError: state.requests.fetchIssue.error,
