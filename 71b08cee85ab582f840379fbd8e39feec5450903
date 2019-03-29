@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29c2b5dc_e60f97f3",
+        "filename": "go/check_deps.whitelist",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-29T04:04:56Z",
+      "side": 1,
+      "message": "we gotta agree whether we sort case sensitive or not... \n\ni kinda like go/keep-sorted...",
+      "revId": "71b08cee85ab582f840379fbd8e39feec5450903",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
