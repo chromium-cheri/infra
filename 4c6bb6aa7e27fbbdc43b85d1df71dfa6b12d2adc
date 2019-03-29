@@ -22,6 +22,30 @@
       "revId": "4c6bb6aa7e27fbbdc43b85d1df71dfa6b12d2adc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1cb062c_d5aad298",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-29T20:55:51Z",
+      "side": 1,
+      "message": "mask is specific to schedule_build_multi. Added a new named tuple.",
+      "parentUuid": "446c443e_f213dba9",
+      "range": {
+        "startLine": 409,
+        "startChar": 24,
+        "endLine": 409,
+        "endChar": 58
+      },
+      "revId": "4c6bb6aa7e27fbbdc43b85d1df71dfa6b12d2adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
