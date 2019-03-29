@@ -23,6 +23,7 @@ suite('mr-issue-page', () => {
   });
 
   test('fetching issue makes loading show', () => {
+    console.log(store.getState().requests.fetchIssue);
     assert.isFalse(store.getState().requests.fetchIssue.requesting);
 
     store.dispatch({
