@@ -17,9 +17,11 @@ package backend
 
 import (
 	"context"
+	"fmt"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/appengine/tq"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/router"
 
 	"infra/appengine/arquebus/app/backend/model"
@@ -72,8 +74,43 @@ func UpdateAssigners(c context.Context, cfgs []*config.Assigner, rev string) err
 //
 // TaskQueue handlers
 
+// scheduleAssignerTaskHandler ensures that a given assigner has at least
+// one task scheduled.
 func scheduleAssignerTaskHandler(c context.Context, tqTask proto.Message) error {
-	// TODO(crbug/849469): implement this
+	msg := tqTask.(*ScheduleAssignerTask)
+	aid := msg.AssignerId
+	tes, err := model.CreateSchedules(c, aid)
+	if err != nil {
+		return err
+	}
+
+	// CloudTask returns INVALID_TASK_NAME error if a named task is added
+	// within a transaction. If scheduleRuns() fails, the task will never
+	// be processed.
+	if err := scheduleRuns(c, aid, tes); err != nil {
+		logging.Errorf(c, "Failed to schedule a run: %s", err)
+	}
+	return err
+}
+
+// scheduleRuns creates RunAssignerTask(s) with the ETA of given Task
+// entities.
+func scheduleRuns(c context.Context, aid string, tes []*model.Task) error {
+	tasks := make([]*tq.Task, 0, len(tes))
+	for _, te := range tes {
+		tasks = append(tasks, &tq.Task{
+			Payload: &RunAssignerTask{
+				AssignerId: aid,
+				TaskId:     te.ID,
+			},
+			DeduplicationKey: fmt.Sprintf("%d", te.ID),
+			ETA:              te.Schedule,
+		})
+	}
+
+	if err := Dispatcher().AddTask(c, tasks...); err != nil {
+		return err
+	}
 	return nil
 }
 

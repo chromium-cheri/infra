@@ -67,6 +67,7 @@ func scheduleAssigners(c *router.Context) {
 			Payload: &backend.ScheduleAssignerTask{
 				AssignerId: ae.ID,
 			},
+			DeduplicationKey: ae.ID,
 		})
 	}
 	if err := backend.Dispatcher().AddTask(ctx, tasks...); err != nil {
