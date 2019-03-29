@@ -216,10 +216,12 @@ type AlertedBuilder struct {
 	// LatestFailure is the build number of latest failure.
 	LatestFailure int64 `json:"latest_failure"`
 	// LatestPassing is the build number of latest passing build
-	LatestPassing int64  `json:"latest_passing"`
-	Count         int    `json:"count"`
-	Project       string `json:"project"`
-	Bucket        string `json:"bucket"`
+	LatestPassing          int64  `json:"latest_passing"`
+	LatestPassingCommitPos string `json:"last_passing_commit"`
+	FirstFailingCommitPos  string `json:"first_failing_commit"`
+	Count                  int    `json:"count"`
+	Project                string `json:"project"`
+	Bucket                 string `json:"bucket"`
 }
 
 // RegressionRange identifies the bounds of the location of a regression.

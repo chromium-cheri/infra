@@ -32,6 +32,16 @@ func inputProperties(master, builder string) *bbpb.Build_Input {
 	}
 }
 
+func outputProperties(commitPos string) *bbpb.Build_Output {
+	return &bbpb.Build_Output{
+		Properties: &structpb.Struct{
+			Fields: map[string]*structpb.Value{
+				"got_revision_cp": {Kind: &structpb.Value_StringValue{StringValue: commitPos}},
+			},
+		},
+	}
+}
+
 func TestBuildBucketAlerts(t *testing.T) {
 	Convey("smoke", t, func() {
 		a := New(0, 100)
@@ -179,7 +189,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 3"),
 				},
 				{
 					// Build numbers on waterfall builders reflect source order.
@@ -193,7 +204,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 2"),
 				},
 				{
 					// Build numbers on waterfall builders reflect source order.
@@ -207,7 +219,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 1"),
 				},
 			},
 			Err: nil,
@@ -224,7 +237,7 @@ func TestBuildBucketAlerts(t *testing.T) {
 		},
 		)
 		So(err, ShouldBeNil)
-		So(failures, ShouldNotBeEmpty)
+		So(len(failures), ShouldEqual, 1)
 		So(failures[0].StepAtFault, ShouldNotBeNil)
 		So(failures[0].StepAtFault.Step, ShouldNotBeNil)
 		So(failures[0].StepAtFault.Step.Name, ShouldEqual, "step-name")
@@ -233,6 +246,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 		So(failures[0].Builders[0].Name, ShouldEqual, "linux-rel")
 		So(failures[0].Builders[0].FirstFailure, ShouldEqual, 8)
 		So(failures[0].Builders[0].LatestFailure, ShouldEqual, 9)
+		So(failures[0].Builders[0].FirstFailingCommitPos, ShouldEqual, "pos 2")
+		So(failures[0].Builders[0].LatestPassingCommitPos, ShouldEqual, "pos 1")
 	})
 
 	Convey("multiple failures, single infra step", t, func() {
@@ -251,7 +266,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 3"),
 				},
 				{
 					// Build numbers on waterfall builders reflect source order.
@@ -265,7 +281,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 2"),
 				},
 				{
 					// Build numbers on waterfall builders reflect source order.
@@ -279,7 +296,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 1"),
 				},
 			},
 			Err: nil,
@@ -297,7 +315,7 @@ func TestBuildBucketAlerts(t *testing.T) {
 		},
 		)
 		So(err, ShouldBeNil)
-		So(failures, ShouldNotBeEmpty)
+		So(len(failures), ShouldEqual, 1)
 		So(failures[0].StepAtFault, ShouldNotBeNil)
 		So(failures[0].StepAtFault.Step, ShouldNotBeNil)
 		So(failures[0].StepAtFault.Step.Name, ShouldEqual, "step-name")
@@ -306,9 +324,11 @@ func TestBuildBucketAlerts(t *testing.T) {
 		So(failures[0].Builders[0].Name, ShouldEqual, "linux-rel")
 		So(failures[0].Builders[0].FirstFailure, ShouldEqual, 8)
 		So(failures[0].Builders[0].LatestFailure, ShouldEqual, 9)
+		So(failures[0].Builders[0].FirstFailingCommitPos, ShouldEqual, "pos 2")
+		So(failures[0].Builders[0].LatestPassingCommitPos, ShouldEqual, "pos 1")
 	})
 
-	Convey("multiple failures, multiple steps, step skipped in one build", t, func() {
+	Convey("multiple failures, single failing step with others passing, failing step skipped in one build", t, func() {
 		a := New(0, 100)
 		a.BuildBucket = &client.StubBuildBucket{
 			Latest: []*bbpb.Build{
@@ -327,7 +347,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 3"),
 				},
 				{
 					Number: 8,
@@ -341,7 +362,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 2"),
 				},
 				{
 					Number: 7,
@@ -354,7 +376,24 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 1"),
+				},
+				// TODO: add a test case where there has never been a passing
+				// run of "step-name". Currently that fails.
+				{
+					Number: 6,
+					Steps: []*bbpb.Step{
+						{
+							Name:   "step-name",
+							Status: bbpb.Status_SUCCESS,
+						},
+					},
+					Builder: &bbpb.BuilderID{
+						Builder: "linux-rel",
+					},
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 0"),
 				},
 			},
 			Err: nil,
@@ -372,7 +411,7 @@ func TestBuildBucketAlerts(t *testing.T) {
 		},
 		)
 		So(err, ShouldBeNil)
-		So(failures, ShouldNotBeEmpty)
+		So(len(failures), ShouldEqual, 1)
 		So(failures[0].StepAtFault, ShouldNotBeNil)
 		So(failures[0].StepAtFault.Step, ShouldNotBeNil)
 		So(failures[0].StepAtFault.Step.Name, ShouldEqual, "step-name")
@@ -381,6 +420,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 		So(failures[0].Builders[0].Name, ShouldEqual, "linux-rel")
 		So(failures[0].Builders[0].FirstFailure, ShouldEqual, 7)
 		So(failures[0].Builders[0].LatestFailure, ShouldEqual, 9)
+		So(failures[0].Builders[0].FirstFailingCommitPos, ShouldEqual, "pos 1")
+		So(failures[0].Builders[0].LatestPassingCommitPos, ShouldEqual, "pos 0")
 	})
 
 	Convey("multiple failures, multiple steps", t, func() {
@@ -395,7 +436,6 @@ func TestBuildBucketAlerts(t *testing.T) {
 		a.BuildBucket = &client.StubBuildBucket{
 			Latest: []*bbpb.Build{
 				{
-					// Build numbers on waterfall builders reflect source order.
 					Number: 9,
 					Steps: []*bbpb.Step{
 						{
@@ -414,10 +454,10 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 3"),
 				},
 				{
-					// Build numbers on waterfall builders reflect source order.
 					Number: 8,
 					Steps: []*bbpb.Step{
 						{
@@ -436,10 +476,10 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 2"),
 				},
 				{
-					// Build numbers on waterfall builders reflect source order.
 					Number: 7,
 					Steps: []*bbpb.Step{
 						{
@@ -458,7 +498,30 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "linux-rel",
 					},
-					Input: inputProperties("some-master.foo", "linux-rel"),
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 1"),
+				},
+				{
+					Number: 6,
+					Steps: []*bbpb.Step{
+						{
+							Name:   "step-a",
+							Status: bbpb.Status_SUCCESS,
+						},
+						{
+							Name:   "step-b",
+							Status: bbpb.Status_SUCCESS,
+						},
+						{
+							Name:   "step-c",
+							Status: bbpb.Status_SUCCESS,
+						},
+					},
+					Builder: &bbpb.BuilderID{
+						Builder: "linux-rel",
+					},
+					Input:  inputProperties("some-master.foo", "linux-rel"),
+					Output: outputProperties("pos 0"),
 				},
 			},
 			Err: nil,
@@ -488,6 +551,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 		So(failures[0].Builders[0].Name, ShouldEqual, "linux-rel")
 		So(failures[0].Builders[0].FirstFailure, ShouldEqual, 8)
 		So(failures[0].Builders[0].LatestFailure, ShouldEqual, 9)
+		So(failures[0].Builders[0].FirstFailingCommitPos, ShouldEqual, "pos 2")
+		So(failures[0].Builders[0].LatestPassingCommitPos, ShouldEqual, "pos 1")
 
 		So(failures[1].StepAtFault, ShouldNotBeNil)
 		So(failures[1].StepAtFault.Step, ShouldNotBeNil)
@@ -496,6 +561,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 		So(failures[1].Builders[0].Name, ShouldEqual, "linux-rel")
 		So(failures[1].Builders[0].FirstFailure, ShouldEqual, 7)
 		So(failures[1].Builders[0].LatestFailure, ShouldEqual, 9)
+		So(failures[1].Builders[0].FirstFailingCommitPos, ShouldEqual, "pos 1")
+		So(failures[1].Builders[0].LatestPassingCommitPos, ShouldEqual, "pos 0")
 	})
 
 	Convey("multiple failures, multiple steps, multiple builders", t, func() {
@@ -535,7 +602,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "a-rel",
 					},
-					Input: inputProperties("some-master.foo", "a-rel"),
+					Input:  inputProperties("some-master.foo", "a-rel"),
+					Output: outputProperties("pos 3a"),
 				},
 				{
 					Number: 5,
@@ -556,7 +624,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "b-rel",
 					},
-					Input: inputProperties("some-master.foo", "b-rel"),
+					Input:  inputProperties("some-master.foo", "b-rel"),
+					Output: outputProperties("pos 3b"),
 				},
 				{
 					Number: 8,
@@ -577,7 +646,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "a-rel",
 					},
-					Input: inputProperties("some-master.foo", "a-rel"),
+					Input:  inputProperties("some-master.foo", "a-rel"),
+					Output: outputProperties("pos 2a"),
 				},
 				{
 					Number: 4,
@@ -598,7 +668,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "b-rel",
 					},
-					Input: inputProperties("some-master.foo", "b-rel"),
+					Input:  inputProperties("some-master.foo", "b-rel"),
+					Output: outputProperties("pos 2b"),
 				},
 				{
 					Number: 7,
@@ -619,7 +690,8 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "a-rel",
 					},
-					Input: inputProperties("some-master.foo", "a-rel"),
+					Input:  inputProperties("some-master.foo", "a-rel"),
+					Output: outputProperties("pos 1a"),
 				},
 				{
 					Number: 3,
@@ -640,7 +712,52 @@ func TestBuildBucketAlerts(t *testing.T) {
 					Builder: &bbpb.BuilderID{
 						Builder: "b-rel",
 					},
-					Input: inputProperties("some-master.foo", "b-rel"),
+					Input:  inputProperties("some-master.foo", "b-rel"),
+					Output: outputProperties("pos 1b"),
+				},
+				{
+					Number: 6,
+					Steps: []*bbpb.Step{
+						{
+							Name:   "step-a",
+							Status: bbpb.Status_SUCCESS,
+						},
+						{
+							Name:   "step-b",
+							Status: bbpb.Status_SUCCESS,
+						},
+						{
+							Name:   "step-c",
+							Status: bbpb.Status_SUCCESS,
+						},
+					},
+					Builder: &bbpb.BuilderID{
+						Builder: "a-rel",
+					},
+					Input:  inputProperties("some-master.foo", "a-rel"),
+					Output: outputProperties("pos 0a"),
+				},
+				{
+					Number: 2,
+					Steps: []*bbpb.Step{
+						{
+							Name:   "step-a",
+							Status: bbpb.Status_SUCCESS,
+						},
+						{
+							Name:   "step-b",
+							Status: bbpb.Status_SUCCESS,
+						},
+						{
+							Name:   "step-c",
+							Status: bbpb.Status_SUCCESS,
+						},
+					},
+					Builder: &bbpb.BuilderID{
+						Builder: "b-rel",
+					},
+					Input:  inputProperties("some-master.foo", "b-rel"),
+					Output: outputProperties("pos 0b"),
 				},
 			},
 			Err: nil,
@@ -675,17 +792,28 @@ func TestBuildBucketAlerts(t *testing.T) {
 		So(alertedBuilders[0].Name, ShouldEqual, "a-rel")
 		So(alertedBuilders[0].FirstFailure, ShouldEqual, 8)
 		So(alertedBuilders[0].LatestFailure, ShouldEqual, 9)
+		So(alertedBuilders[0].FirstFailingCommitPos, ShouldEqual, "pos 2a")
+		So(alertedBuilders[0].LatestPassingCommitPos, ShouldEqual, "pos 1a")
+
 		So(alertedBuilders[1].Name, ShouldEqual, "b-rel")
 		So(alertedBuilders[1].FirstFailure, ShouldEqual, 4)
 		So(alertedBuilders[1].LatestFailure, ShouldEqual, 5)
+		So(alertedBuilders[1].FirstFailingCommitPos, ShouldEqual, "pos 2b")
+		So(alertedBuilders[1].LatestPassingCommitPos, ShouldEqual, "pos 1b")
 
 		So(failures[1].StepAtFault, ShouldNotBeNil)
 		So(failures[1].StepAtFault.Step, ShouldNotBeNil)
 		So(failures[1].StepAtFault.Step.Name, ShouldEqual, "step-b")
 		So(len(failures[1].Builders), ShouldEqual, 1)
-		So(failures[1].Builders[0].Name, ShouldEqual, "a-rel")
-		So(failures[1].Builders[0].FirstFailure, ShouldEqual, 7)
-		So(failures[1].Builders[0].LatestFailure, ShouldEqual, 9)
+
+		alertedBuilders = failures[1].Builders
+		sort.Sort(buildersByName(alertedBuilders))
+
+		So(alertedBuilders[0].Name, ShouldEqual, "a-rel")
+		So(alertedBuilders[0].FirstFailure, ShouldEqual, 7)
+		So(alertedBuilders[0].LatestFailure, ShouldEqual, 9)
+		So(alertedBuilders[0].FirstFailingCommitPos, ShouldEqual, "pos 1a")
+		So(alertedBuilders[0].LatestPassingCommitPos, ShouldEqual, "pos 0a")
 	})
 }
 
