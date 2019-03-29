@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "91b583f9_62ff4ebe",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-03-29T20:25:54Z",
+      "side": 1,
+      "message": "nit: mispelled \"builder\"",
+      "range": {
+        "startLine": 552,
+        "startChar": 41,
+        "endLine": 552,
+        "endChar": 48
+      },
+      "revId": "14f3d2314668728f2d62d5851e5f01aa2b38ee87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "849d5d2b_180d9fd0",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-03-29T20:25:54Z",
+      "side": 1,
+      "message": "nit: delete \"are\"",
+      "range": {
+        "startLine": 553,
+        "startChar": 17,
+        "endLine": 553,
+        "endChar": 20
+      },
+      "revId": "14f3d2314668728f2d62d5851e5f01aa2b38ee87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
