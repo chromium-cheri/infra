@@ -521,7 +521,8 @@ class ProcessCodeCoverageData(BaseHandler):
           'ref': commit.ref or 'refs/heads/master',
       })
 
-  def _FetchAndSaveFileIfNecessary(self, report, path, revision):
+  def _FetchAndSaveFileIfNecessary(
+      self, report, path, revision):  # pragma: no cover
     """Fetches the file from gitiles and store to cloud storage if not exist.
 
     Args:
@@ -736,14 +737,21 @@ class ServeCodeCoverageData(BaseHandler):
     revision = self.request.get('revision')
     path = self.request.get('path')
     data_type = self.request.get('data_type')
+    # Ignore list_reports parameter if revision is set.
+    list_reports = self.request.get('list_reports') if not revision else False
 
-    if not data_type and path:
-      if path.endswith('/'):
+    if not data_type:
+      # Infer data type from other params.
+      if path:
+        if path.endswith('/'):
+          data_type = 'dirs'
+        elif path and '>' in path:
+          data_type = 'components'
+        else:
+          data_type = 'files'
+      elif not list_reports:
+        # Default view: most recent report available at the root dir.
         data_type = 'dirs'
-      elif path and '>' in path:
-        data_type = 'components'
-      else:
-        data_type = 'files'
 
     logging.info('host=%s', host)
     logging.info('project=%s', project)
@@ -803,7 +811,7 @@ class ServeCodeCoverageData(BaseHandler):
       logging.info('Servicing coverage data for postsubmit')
       template = None
 
-      if not revision:
+      if list_reports:
         query = PostsubmitReport.query(
             PostsubmitReport.gitiles_commit.server_host == host,
             PostsubmitReport.gitiles_commit.project == project).order(
@@ -829,8 +837,21 @@ class ServeCodeCoverageData(BaseHandler):
         template = 'coverage/project_view.html'
         data_type = 'project'
       else:
-        report = PostsubmitReport.Get(
-            server_host=host, project=project, ref=ref, revision=revision)
+        report = None
+        if not revision:
+          # By default, get the most recent revision.
+          query = PostsubmitReport.query(
+              PostsubmitReport.gitiles_commit.server_host == host,
+              PostsubmitReport.gitiles_commit.project == project).order(
+                  -PostsubmitReport.commit_position).order(
+                      -PostsubmitReport.commit_timestamp)
+          report_list, _, _ = query.fetch_page(1)
+          if len(report_list):
+            report = report_list[0]
+            revision = report.gitiles_commit.revision
+        else:
+          report = PostsubmitReport.Get(
+              server_host=host, project=project, ref=ref, revision=revision)
         if not report:
           return BaseHandler.CreateError('Report record not found', 404)
 
