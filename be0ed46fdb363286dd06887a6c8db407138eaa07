@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "228d3f2d_0360bbef",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-29T18:22:07Z",
+      "side": 1,
+      "message": "Resolve this TODO?",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 120,
+        "endChar": 44
+      },
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "672bbce2_26c500cb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-29T18:22:07Z",
+      "side": 1,
+      "message": "In Go, does \u0026\u0026 or || bind tighter? Add parens for unambiguity?",
+      "range": {
+        "startLine": 231,
+        "startChar": 6,
+        "endLine": 231,
+        "endChar": 119
+      },
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1985ef9_7500205b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-29T18:22:07Z",
+      "side": 1,
+      "message": "This isn\u0027t necessarily true. Fixing this ties in with comments below about dealing with sha1s as well.",
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "605cda47_5ae41ed2",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-29T18:22:07Z",
+      "side": 1,
+      "message": "Also add entry for messages.RegressionRange.Revisions",
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44554fb4_68eeacde",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-03-29T18:22:07Z",
+      "side": 1,
+      "message": "Improvement: make this return a messages.RevisionSummary containing both the GitHash and the Branch+Position (if available). That way it can at least return the GitHash portion in the case that these revisions are not in src.git and therefore don\u0027t have commit positions.\n\nThis might also involve adding a field to RevisionSummary for the repo name, which can then be used at line 245 above.",
+      "revId": "be0ed46fdb363286dd06887a6c8db407138eaa07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
