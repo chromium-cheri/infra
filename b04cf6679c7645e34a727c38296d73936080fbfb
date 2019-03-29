@@ -87,6 +87,23 @@
     },
     {
       "key": {
+        "uuid": "cf2d47a0_c348e164",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:50:27Z",
+      "side": 1,
+      "message": "this is also a very long sleep during which potentially the context is already cancelled. Instead, could be a select statement between ctx.Done and a time channel.\n\nSame applies for the other sleep.\n\nsleepTimer :\u003d time.NewTimer(sleepInterval)\nselect {\n  case \u003c-sleepTimer.C:\n    // Finished sleep, do nothing.\n  case \u003c-ctx.Done():\n    // Context cancelled. Stop waiting.\n    suiteErr \u003c- err\n    return\n}\n\n\nI\u0027m actually surprised that I didn\u0027t find a function that already does this, as it seems like a common need. Something like\n\nfunc sleepOrCancel(ctx context.Context, duration Duration) error {\n  sleepTimer :\u003d time.NewTimer(sleepInterval)\n  select {\n    case \u003c-sleepTimer.C:\n      return nil\n    case \u003c-ctx.Done():\n      return ctx.Err()\n  }\n}",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f10ce7f4_63b17caa",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
         "patchSetId": 3
@@ -149,6 +166,24 @@
       "writtenOn": "2019-03-29T21:27:32Z",
       "side": 1,
       "message": "if we are using a cancellable context for the goroutine, then this is where we would want to cancel it to make sure the goroutine shuts down quickly after this timeout.",
+      "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff3076d8_7ef1209e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-suite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-03-29T21:50:27Z",
+      "side": 1,
+      "message": "Also (isn\u0027t golang fun!) this pathway potentially leaves a channel leak or a goroutine deadlock, because we never consume the items that were sent on suiteErr channel. It\u0027s not really a problem here because you used a 1-buffered channel and never send more than 1 item, but it\u0027s good to keep in mind, and aim to write code that is deadlock free even without buffered channels.\n\nThat can be fixed by launching a goroutine here to consume from that channel until it closes.\n\ngo func() {\n  for _ :\u003d range suiteErr {}\n}()",
+      "parentUuid": "d0ece0da_74ad7b69",
       "revId": "b04cf6679c7645e34a727c38296d73936080fbfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
