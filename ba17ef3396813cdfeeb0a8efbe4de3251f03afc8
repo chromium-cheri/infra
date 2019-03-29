@@ -22,6 +22,30 @@
       "revId": "ba17ef3396813cdfeeb0a8efbe4de3251f03afc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "750f0a73_ebc743b0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-03-29T21:53:59Z",
+      "side": 1,
+      "message": "i think such bots should not make bot_update set this field. This field does not make sense for such jobs.\n\nbot_update was not updated to use this yet",
+      "parentUuid": "57648cc4_2063d69a",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "ba17ef3396813cdfeeb0a8efbe4de3251f03afc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
