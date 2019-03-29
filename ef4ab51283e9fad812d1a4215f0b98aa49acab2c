@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92aa906d_07afa3ae",
+        "filename": "appengine/cr-buildbucket/legacy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-29T21:47:23Z",
+      "side": 1,
+      "message": "why not require this in legacy API too? Or are you afraied there could be some request once per 3 weeks which doesn\u0027t set it and hasn\u0027t showed up in your logs yet?",
+      "revId": "ef4ab51283e9fad812d1a4215f0b98aa49acab2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
