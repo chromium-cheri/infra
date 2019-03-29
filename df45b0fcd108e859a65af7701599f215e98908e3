@@ -22,6 +22,30 @@
       "revId": "df45b0fcd108e859a65af7701599f215e98908e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1171577_e29c6050",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-03-29T03:25:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd02604f_691d1275",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 165,
+        "endChar": 62
+      },
+      "revId": "df45b0fcd108e859a65af7701599f215e98908e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
