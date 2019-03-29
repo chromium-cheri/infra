@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cf691fbd_0cb00f78",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-29T16:34:39Z",
+      "side": 1,
+      "message": "Nit: Please remove before submitting",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 26,
+        "endChar": 54
+      },
+      "revId": "6f0eafd6fe31f21439162575d151187e4eb161aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0cd9f413_0af4010f",
         "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-metadata.js",
         "patchSetId": 1
@@ -14,6 +37,24 @@
       "side": 1,
       "message": "I don\u0027t see how this line could be wrapped further.",
       "parentUuid": "e26e1ae3_c4c095b9",
+      "revId": "6f0eafd6fe31f21439162575d151187e4eb161aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b93e9301_c42846eb",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-29T16:34:39Z",
+      "side": 1,
+      "message": "Agreed. I filed a bug to have Tricium ignore line length of HTML templates at some point - I don\u0027t think it really makes sense to have max length of 80 for nested HTML.",
+      "parentUuid": "0cd9f413_0af4010f",
       "revId": "6f0eafd6fe31f21439162575d151187e4eb161aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false

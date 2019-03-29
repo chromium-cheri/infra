@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "097159a7_e2b79eda",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-29T16:34:39Z",
+      "side": 0,
+      "message": "This doesn\u0027t require any changes to this CL, but an interesting note: I think eventually we will end up bringing projectName back as a separate state key, in addition to the projectName within issueRef, probably once we start reduxifying pages within a project that don\u0027t have a \"viewed issue\", ie: the search results page.  \n\nIt feels a bit redundant, but I think it\u0027s more \"correct\" since the top level projectName would reference the project the user is visiting whereas the one within issueRef would be more of part of the key of the project ID. This separation will probably end up becoming more important once we add more cross-project navigation to Monorail. ie: the viewed issue may no longer always be assumed to have the same projectName as the currently viewed project.",
+      "revId": "a1b350f8dde11187fdbd733d6b9ca8293598de2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
