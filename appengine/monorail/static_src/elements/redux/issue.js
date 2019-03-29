@@ -338,7 +338,7 @@ export const fetchPermissions = (message) => async (dispatch) => {
 
   try {
     const resp = await window.prpcClient.call(
-      'monorail.Issues', 'ListIssuePermissions', message
+      'monorail.Issues', 'ListIssuePermissions', message, true
     );
 
     dispatch({

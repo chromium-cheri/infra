@@ -84,9 +84,9 @@ export const fetch = (displayName) => async (dispatch) => {
   try {
     const resp = await Promise.all([
       window.prpcClient.call(
-        'monorail.Users', 'GetUser', message),
+        'monorail.Users', 'GetUser', message, true),
       window.prpcClient.call(
-        'monorail.Users', 'GetMemberships', message),
+        'monorail.Users', 'GetMemberships', message, true),
     ]);
 
     dispatch({

@@ -318,8 +318,8 @@ export class MrSearchBar extends PolymerElement {
   }
 
   _userChanged(userDisplayName) {
-    const userSavedQueriesPromise = prpcClient.call('monorail.Users',
-      'GetSavedQueries', {});
+    const userSavedQueriesPromise = prpcClient.call(
+      'monorail.Users', 'GetSavedQueries', {}, true);
     userSavedQueriesPromise.then((resp) => {
       this.userSavedQueries = resp.savedQueries;
     });
