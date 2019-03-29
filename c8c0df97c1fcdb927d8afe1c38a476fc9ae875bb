@@ -25,6 +25,179 @@
     },
     {
       "key": {
+        "uuid": "37f0f9b1_e05549e8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "Let\u0027s add a flag for now",
+      "parentUuid": "1bb3f16a_c1ab755d",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 39
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30809e4_72ac8595",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "If this is only used by printInventory it\u0027s better to make it a local variable there.",
+      "range": {
+        "startLine": 45,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcc3df61_691b6065",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "Move this down a bit, you\u0027re putting this in between inventoryCount and the inventoryCount methods.",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 17
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26da762b_d01ae51f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "A map with int keys is confusing because it looks like you can just use a slice.\n\nIf you keep the type inventory.SchedulableLabels_DUTPool_name it makes it clearer your map keys are enums.",
+      "range": {
+        "startLine": 140,
+        "startChar": 11,
+        "endLine": 140,
+        "endChar": 16
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bebb79d_96d847fb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "You should use a struct instead of multiple maps\n\n type dutPoolCount struct {\n   name string\n   pools map[inventory.SchedulableLabels_DUTPool_name]poolCount\n }\n\n type poolCount struct {\n   good int\n   bad int\n }",
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4c31931_47e6be90",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "Move this down a bit, you\u0027re splitting inventoryMap and its methods.  Keep all the methods of a type together.",
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d078a4a7_b532f939",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "Keep the comment.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 160,
+        "endChar": 17
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e976ba9_1dff87af",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "need comments for these.",
+      "range": {
+        "startLine": 186,
+        "startChar": 20,
+        "endLine": 186,
+        "endChar": 23
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f14ce2e_1eb537cb",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
         "patchSetId": 6
@@ -42,6 +215,139 @@
         "endLine": 214,
         "endChar": 85
       },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60ee6920_faf5fa09",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "I think alphabetical order on model name makes more sense here.",
+      "parentUuid": "6f14ce2e_1eb537cb",
+      "range": {
+        "startLine": 214,
+        "startChar": 1,
+        "endLine": 214,
+        "endChar": 85
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a7822d0_3e0f8f40",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "don\u0027t use the enum like an int, compare it directly with SchedulableLabels_DUT_POOL_INVALID",
+      "range": {
+        "startLine": 262,
+        "startChar": 5,
+        "endLine": 262,
+        "endChar": 19
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8ec1975_8d7e3767",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "Don\u0027t use the enum like an int, that is not reliable.  We can delete pool values leaving gaps and then this code will break.",
+      "range": {
+        "startLine": 304,
+        "startChar": 5,
+        "endLine": 304,
+        "endChar": 33
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97858eda_7f2f6759",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 311,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "Don\u0027t add leading spaces, tabwriter already aligns this.",
+      "range": {
+        "startLine": 311,
+        "startChar": 20,
+        "endLine": 311,
+        "endChar": 22
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73982897_c6a1b28d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "Don\u0027t make these top level if they\u0027re only used in one place.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 20
+      },
+      "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af95a8d9_425a1fe0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-03-29T20:05:48Z",
+      "side": 1,
+      "message": "I think you want to test a few more cases with more duts and pools\n\nhttps://github.com/golang/go/wiki/TableDrivenTests",
       "revId": "c8c0df97c1fcdb927d8afe1c38a476fc9ae875bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
