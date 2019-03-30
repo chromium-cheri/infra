@@ -22,6 +22,30 @@
       "revId": "0bfcd49921cd6a21f5d50cba8674209873f9e796",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a44eef6d_c6cb949b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "I\u0027ve read the doc - this is new in Cloud datastore, which i guess is good, particularly if performance isn\u0027t bad. SGTM.",
+      "parentUuid": "cd94e5b4_0e9bf30c",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 146,
+        "endChar": 41
+      },
+      "revId": "0bfcd49921cd6a21f5d50cba8674209873f9e796",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

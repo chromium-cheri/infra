@@ -1,0 +1,612 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13e778ee_bb0fcf5a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "inline",
+      "range": {
+        "startLine": 81,
+        "startChar": 1,
+        "endLine": 81,
+        "endChar": 22
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e672715a_da4bc209",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "this seems bad. But, why do you need deduplication ID? I think you don\u0027t:\n\na Task is created only once with any specific ID, so if you wrap CreateSChedule and scheduleRuns under one transaction, you\u0027d have exactly 1 new Task entity with exactly 1 added task in task queue.",
+      "range": {
+        "startLine": 88,
+        "startChar": 25,
+        "endLine": 89,
+        "endChar": 17
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c02e53b2_7731d40b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "are you really sure te.IDs are unique across entity groups? I\u0027m not, I recommend to use \"%s/%d\" % (aid, te.ID)",
+      "range": {
+        "startLine": 106,
+        "startChar": 33,
+        "endLine": 106,
+        "endChar": 46
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab05f8a3_047b3e19",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/model.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "started",
+      "range": {
+        "startLine": 10,
+        "startChar": 16,
+        "endLine": 10,
+        "endChar": 17
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33e093e9_480b4e9e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/model.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "has",
+      "range": {
+        "startLine": 14,
+        "startChar": 35,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f37533ac_162557b2",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/model.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "delete or s/was/has",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 35
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c92a64b_a7ce9321",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "why 2? why can\u0027t it always be exactly 1?",
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96610bc5_c2674d58",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "ExpectedStart\n\nschedule is typically about repetition, ie \"run every 10 minutes\".",
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62baef39_e260f22e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 51,
+        "startChar": 14,
+        "endLine": 51,
+        "endChar": 28
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e4c99da_db24a90c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 55,
+        "startChar": 13,
+        "endLine": 55,
+        "endChar": 27
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c29c040_a9d32892",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "L\nWriteLogLn",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4c57dfd_b171cd7d",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "IDs",
+      "range": {
+        "startLine": 74,
+        "startChar": 73,
+        "endLine": 74,
+        "endChar": 74
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "953d3bdf_832cb3cc",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "note: short vars are OK internally, but for incoming args of public funcs longer descriptive names are better OR you have to document them.\nI recommend s/aid/assignerID s/tid/taskID and avoid extra doc.",
+      "range": {
+        "startLine": 75,
+        "startChar": 32,
+        "endLine": 75,
+        "endChar": 35
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ae393c9_cf22d190",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "remove. Never happens. If err \u003d\u003d nil, ae must be set.\nbesides, this makes it consistent with L87, where you don\u0027t treat absence of Task any differently than flaky network error when talking to DS.\n\nhttps://cs.chromium.org/chromium/infra/go/src/infra/appengine/arquebus/app/backend/model/assigner.go?q\u003dGetAssigner\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d160",
+      "range": {
+        "startLine": 80,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 2
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "189915f3_77f6544d",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "at the moment this func is only used inside mode/ package, right? If so, consider making it private.",
+      "range": {
+        "startLine": 85,
+        "startChar": 26,
+        "endLine": 85,
+        "endChar": 40
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "309a6c30_369075c9",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "delete, same reason.",
+      "range": {
+        "startLine": 104,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 0
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeb8d40f_c0e1130a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "inline, Ancestor() already means parent, and you are already splitting q :\u003d line into 2.",
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa6d559a_ed7fa6c2",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "none given.",
+      "range": {
+        "startLine": 119,
+        "startChar": 35,
+        "endLine": 119,
+        "endChar": 49
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "864c6aa7_2a717afb",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "invocations.",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 21
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0993f92_4f9b631c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "plz rename, say:\n// EnsureInvocations ensures there is at least 1 Task entity scheduled to be run in the future,\n// unless Assigner is drained.\nEnsureInvocations",
+      "range": {
+        "startLine": 121,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 20
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fd29dd0_cd7fd889",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "just \nreturn tes, nil\n\nand in fact, you can move return to L123 (opinions vary on this one :))\n\n  return tes, datastore.RunIn....{\n    ...\n  })\n}",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e16e856_4f6c5cc0",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "Consider simpler implementation which doesn\u0027t require querying tasks at all:\n\n1. Assigner entity has new attribute:\n   lastScheduled time.Time\n\n2. Change limit from \u0027n\u0027 tasks to up how much in advance to schedule tasks say \n   // Must be several multiples of cronjob frequency.\n   // ie., if your cronjob runs every 10 minutes, then 30 minutes here would ensure 2-3 tasks always scheduled in advance.\n   const maxInAdvance \u003d 30 * time.Minute  \n\n3. Change this func to:\n   a :\u003d Assigner{..}\n   ds.Get(\u0026a)\n   now \u003d clock.Now(c)\n   cutoff :\u003d now.Add(maxInAdvance)\n   for {\n    nextETA :\u003d a.lastScheduled.Add(a.Interval)\n    if nextETA.Before(now) {\n      // Failsafe: don\u0027t schedule in the past if for whatever reason,\n      // this func didn\u0027t succeed for a long time.\n      nextETA \u003d now\n    }\n    if nextETA.After(cutoff) {break}\n    a.lastSchedule \u003d nextETA\n    tasks \u003d append(tasks, \u0026Task{...})\n   }\n   ds.Put(\u0026a)\n   ds.Put(tasks)\n\nAnd that\u0027s it. I didn\u0027t have this idea immediately, so I\u0027ve already reviewed code below, obviously if you adopt idea above, ignore my comments below.",
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8992fe8_305bebf6",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "btw, what\u0027s \"e\" in \"tes\"? Why can\u0027t you name it just \"ts\" if you really really need short var?\npersonally, i\u0027d name it \"tasks\" and save brain cycles for reviewer who has to keep in mind what \"tes\" is for 40 lines of code.",
+      "range": {
+        "startLine": 143,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 8
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbc4fac4_2d93dc68",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "i realize you use \"ak\" twice, but given longish func, better make two calls to GenAssignerKey and avoid new var.",
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15c75058_708897e1",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "why not use GetTasks(n)?",
+      "range": {
+        "startLine": 145,
+        "startChar": 1,
+        "endLine": 149,
+        "endChar": 2
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129a4869_8e3db313",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "for testing, better to use clock.Now(c)\nthen it\u0027s much easier to mock time.\n\nhttps://godoc.org/go.chromium.org/luci/common/clock#Now",
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9d418dc_93d2cc4d",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "i don\u0027t understand this, comment didn\u0027t help either.",
+      "range": {
+        "startLine": 153,
+        "startChar": 16,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a85bbc3d_5b226c27",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T01:56:52Z",
+      "side": 1,
+      "message": "nsch +\u003d 1",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 163,
+        "endChar": 18
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
