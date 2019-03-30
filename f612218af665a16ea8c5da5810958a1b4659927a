@@ -22,6 +22,30 @@
       "revId": "f612218af665a16ea8c5da5810958a1b4659927a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ce00887_05a74160",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-header.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-03-30T02:48:15Z",
+      "side": 1,
+      "message": "Tweaked this to be a bit closer than before. I don\u0027t have a strong preference - I mostly changed it because the proportions felt a bit different with the font size moved down.",
+      "parentUuid": "56a9452a_9ada8f52",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 110,
+        "endChar": 0
+      },
+      "revId": "f612218af665a16ea8c5da5810958a1b4659927a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
