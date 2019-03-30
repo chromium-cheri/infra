@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "de21701b_c27091c7",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-03-30T05:48:14Z",
+      "side": 1,
+      "message": "Was there a problem with using DOMContentLoaded instead? IIRC, DCL satisfies gapi.auth2.init\u0027s requirement of document.body, and fires earlier than load, so it can start initializing sooner.",
+      "revId": "c0971fea6f686418624fc0fa661d0394f6ce8f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
