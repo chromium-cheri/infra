@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5705eceb_fc587fe5",
+        "filename": "recipes/recipes/gsutil_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T00:08:00Z",
+      "side": 1,
+      "message": "Pylint is correct, you are missing time import. But, better to use \"recipe_engine/time\" instead s.t. you get deterministic expectations (try current code with ./recipes.py test train and you\u0027ll see what I\u0027m talking about)\n\nstart \u003d api.time.time()\n\nhttps://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/time/api.py?q\u003drecipe_engine+time.time\u0026sq\u003dpackage:chromium\u0026dr\u003dC\u0026l\u003d12",
+      "parentUuid": "aff86e84_d21a8e43",
+      "revId": "00fb81f6b81ab6a5b8e63ea43e5599ac6983bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb0ee14_cea21eef",
+        "filename": "recipes/recipes/gsutil_runner.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-03-30T00:08:00Z",
+      "side": 1,
+      "message": "since this is recipe, better:\n\napi.step(cmd\u003dNone, name\u003d\u0027attempt %d took %.1f seconds\u0027 % (i, end-start))",
+      "revId": "00fb81f6b81ab6a5b8e63ea43e5599ac6983bfe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
