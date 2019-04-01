@@ -1,0 +1,566 @@
+[
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (2)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (2)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (3)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (3)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (4)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (4)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (5)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (5)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (6)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (6)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (7)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (7)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (8)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (8)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (9)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (9)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (10)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (10)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (11)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (11)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (12)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (12)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (13)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (13)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (14)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (14)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (15)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (15)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (16)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (16)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (17)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (17)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (18)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (18)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (19)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (19)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "----",
+      "cp",
+      "-m",
+      "gs://karenqian/.pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (20)"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_REPO[depot_tools]/download_from_google_storage.py",
+      "-m",
+      "karenqian",
+      "-r",
+      "[TMP_BASE]"
+    ],
+    "name": "download_from_google_storage (20)"
+  },
+  {
+    "jsonResult": null,
+    "name": "$result"
+  }
+]
