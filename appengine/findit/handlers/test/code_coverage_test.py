@@ -465,7 +465,9 @@ class ServeCodeCoverageDataTest(WaterfallTestCase):
     report = _CreateSamplePostsubmitReport()
     report.put()
 
-    request_url = ('/p/chromium/coverage?host=%s&project=%s') % (host, project)
+    request_url = (
+        '/p/chromium/coverage?host=%s&project=%s&list_reports=true') % (host,
+                                                                        project)
     response = self.test_app.get(request_url)
     self.assertEqual(200, response.status_int)
 
