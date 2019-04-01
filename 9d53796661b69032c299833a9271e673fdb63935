@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b6e7d60_042afe48",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-01T22:36:03Z",
+      "side": 1,
+      "message": "flake_issue_key is from _AttachCulpritFlakeIssueToFlake, why call _AttachFlakeIssueToFlakeCulprit here?",
+      "range": {
+        "startLine": 190,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 20
+      },
+      "revId": "9d53796661b69032c299833a9271e673fdb63935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7997c937_14b2dfb5",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-01T22:36:03Z",
+      "side": 1,
+      "message": "What if flakiness stops because the test is disabled? I think in this case FA should update an existing bug if found one but not create a new bug?",
+      "revId": "9d53796661b69032c299833a9271e673fdb63935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d17d34e0_31f36c83",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-01T22:36:03Z",
+      "side": 1,
+      "message": "Why can create bug but not update bug?",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 38
+      },
+      "revId": "9d53796661b69032c299833a9271e673fdb63935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
