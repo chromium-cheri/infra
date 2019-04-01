@@ -720,16 +720,16 @@ def UpdateIssueLeaves(flake_issue_key, merged_flake_issue_key):
   ndb.put_multi(issue_leaves)
 
 
-def _CreateIssueForFlake(issue_generator, target_flake, create_or_update_bug):
+def CreateIssueForFlake(issue_generator, target_flake, create_bug, update_bug):
   """Creates a monorail bug for a single flake.
 
   This function is used to create bugs for detected flakes and flake analysis
-  results.
+  results. Should always search for existing bugs even if creation is not
+  specified.
 
   Args:
-    create_or_update_bug (bool): True to create or update monorail bug,
-      otherwise False. Should always look for existing bugs for flakes, even if
-      cannot update the bug.
+    create_bug (bool): True if bug creation should be performed.
+    update_bug (bool): True to update existing monorail bugs.
   """
   monorail_project = issue_generator.GetMonorailProject()
 
@@ -748,12 +748,12 @@ def _CreateIssueForFlake(issue_generator, target_flake, create_or_update_bug):
                  target_flake.key)
     _AssignIssueToFlake(issue_id, target_flake)
 
-    if create_or_update_bug:
+    if update_bug:
       monorail_util.UpdateIssueWithIssueGenerator(
           issue_id=issue_id, issue_generator=issue_generator, reopen=True)
     return issue_id
 
-  if not create_or_update_bug:
+  if not create_bug:
     # No existing bug found, and cannot create bug, bail out.
     return None
 
@@ -834,10 +834,11 @@ def _CreateIssuesForFlakes(flake_groups_to_create_issue,
         # A single flake in group, uses this flake's info to create the bug.
         issue_generator = FlakeDetectionIssueGenerator(
             flake_group.flakes[0], flake_group.num_occurrences)
-        issue_id = _CreateIssueForFlake(
+        issue_id = CreateIssueForFlake(
             issue_generator,
             flake_group.flakes[0],
-            create_or_update_bug=num_of_issues_to_create > 0)
+            create_bug=num_of_issues_to_create > 0,
+            update_bug=num_of_issues_to_create > 0)
       else:
         issue_id = _CreateIssueForFlakeGroup(flake_group)
       if issue_id:

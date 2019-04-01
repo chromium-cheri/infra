@@ -200,7 +200,8 @@ class AnalyzeFlakePipelineTest(WaterfallTestCase):
     pipeline_job.start()
     self.execute_queued_tasks()
 
-    mocked_culprit_identified.assert_called_once_with(analysis.key.urlsafe())
+    mocked_culprit_identified.assert_called_once_with(analysis.key.urlsafe(),
+                                                      True)
 
   @mock.patch.object(
       flake_analysis_util, 'CanStartAnalysisImmediately', return_value=True)
