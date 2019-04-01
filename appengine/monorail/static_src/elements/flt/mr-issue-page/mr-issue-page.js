@@ -151,11 +151,8 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
           }
         }
       </style>
-      <template
-        is="dom-if"
-        if="[[_showLoading(issueLoaded, loadingComments, fetchIssueError)]]"
-      >
-        <div class="container-no-issue">
+      <template is="dom-if" if="[[_showLoading(issueLoaded, commentsLoaded, fetchIssueError)]]">
+        <div class="container-outside">
           Loading...
         </div>
       </template>
@@ -174,10 +171,7 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
           </template>
         </div>
       </template>
-      <template
-        is="dom-if"
-        if="[[_showIssue(issueLoaded, loadingComments, issue)]]"
-      >
+      <template is="dom-if" if="[[_showIssue(issueLoaded, commentsLoaded, issue)]]">
         <div
           class="container-outside"
           on-open-dialog="_onOpenDialog"
@@ -216,7 +210,7 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
       issue: Object,
       issueRef: Object,
       issueLoaded: Boolean,
-      loadingComments: Boolean,
+      commentsLoaded: Boolean,
       issueClosed: {
         type: Boolean,
         reflectToAttribute: true,
@@ -245,7 +239,7 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
       issueLoaded: state.issueLoaded,
       issueClosed: !issue.isOpen(state),
       issuePermissions: state.issuePermissions,
-      loadingComments: state.loadingComments,
+      commentsLoaded: state.commentsLoaded,
       fetchingIssue: state.requests.fetchIssue.requesting,
       fetchingProjectConfig: project.fetchingConfig(state),
       fetchIssueError: state.requests.fetchIssue.error,
@@ -290,8 +284,8 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
     this.dispatchAction(project.fetch(projectName));
   }
 
-  _showLoading(issueLoaded, loadingComments, fetchIssueError) {
-    return (!issueLoaded || loadingComments) && !fetchIssueError;
+  _showLoading(issueLoaded, commentsLoaded, fetchIssueError) {
+    return (!issueLoaded || !commentsLoaded) && !fetchIssueError;
   }
 
   _fetchIssue(issueRef) {
@@ -320,8 +314,8 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
     return (issuePermissions || []).includes('deleteissue');
   }
 
-  _showIssue(issueLoaded, loadingComments, issue) {
-    return issueLoaded && !loadingComments && !issue.isDeleted;
+  _showIssue(issueLoaded, commentsLoaded, issue) {
+    return issueLoaded && commentsLoaded && !issue.isDeleted;
   }
 
   _isDeleted(issueLoaded, issue) {
