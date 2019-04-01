@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a79dc7da_174aceb7",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-04-01T23:30:55Z",
+      "side": 1,
+      "message": "Should this include an entry for partial coverage, or is the diagonal stripe self-explanatory?",
+      "revId": "02c869c2408454e376212dac41320e9f0eeeb27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
