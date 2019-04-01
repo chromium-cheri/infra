@@ -16,6 +16,24 @@
       "revId": "9a5d9ed2125d4a30705063a26bcbb1034ccb75ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c505ccf7_d95cebd4",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/add_account.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-01T21:24:28Z",
+      "side": 1,
+      "message": "will take up in followup or next change to account config",
+      "parentUuid": "2dcce345_cf99bb8d",
+      "revId": "9a5d9ed2125d4a30705063a26bcbb1034ccb75ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
