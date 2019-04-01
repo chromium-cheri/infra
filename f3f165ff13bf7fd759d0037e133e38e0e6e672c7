@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39bd9412_998eed0b",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 7
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-04-01T16:41:31Z",
+      "side": 1,
+      "message": "Could you please upload a follow-up CL to make the colors match Gerrit for consistency?\nhttps://gerrit-review.googlesource.com/c/gerrit/+/216017/7/polygerrit-ui/app/elements/diff/gr-diff/gr-diff.html",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 32
+      },
+      "revId": "f3f165ff13bf7fd759d0037e133e38e0e6e672c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
