@@ -126,11 +126,22 @@ class _TargetFieldsValues(object):
   default target fields configured globally for the process).
   """
 
-  def __init__(self, start_time):
-    self.start_time = start_time
+  def __init__(self, time_fn, start_time_override=None):
+    # Cell is identified by a metric path with all the associated field
+    # values.
+    # e.g.,
+    # - CellA := metric "/my/report", {"metric:fieldx": 1, "metric:fieldy": 2}
+    # - CellB := metric "/my/report", {"metric:fieldx": 1, "metric:fieldy": 3}
+    #
+    # The start time of a cell should be
+    # - the first report time of the cell for cumulative metrics, or
+    # - the first or current report time of the cell for non-cumulative
+    # metrics.
+    self.start_time_override = start_time_override
+    self.time_fn = time_fn
 
     # {normalized_target_fields: {normalized_metric_fields: value}}
-    self._values = collections.defaultdict(dict)
+    self._values = {}
 
   def _get_target_values(self, target_fields):
     # Normalize the target fields by converting them into a hashable tuple.
@@ -138,17 +149,25 @@ class _TargetFieldsValues(object):
       target_fields = {}
     key = tuple(sorted(target_fields.iteritems()))
 
+    if key not in self._values:
+      # This is the first to report the Cell value.
+      start_time = self.start_time_override
+      if start_time is None:
+        start_time = self.time_fn()
+
+      self._values[key] = (start_time, {})
+
     return self._values[key]
 
   def get_value(self, fields, target_fields, default=None):
     return self._get_target_values(target_fields).get(
-        fields, default)
+        fields, default)[1]
 
   def set_value(self, fields, target_fields, value):
-    self._get_target_values(target_fields)[fields] = value
+    self._get_target_values(target_fields)[1][fields] = value
 
   def iter_targets(self, default_target):
-    for target_fields, fields_values in self._values.iteritems():
+    for target_fields, (_, fields_values) in self._values.iteritems():
       if target_fields:
         target = copy.copy(default_target)
         target.update({k: v for k, v in target_fields})
@@ -195,8 +214,7 @@ class InProcessMetricStore(MetricStore):
     for name, metric_values in values.iteritems():
       if name not in self._state.metrics:
         continue
-      start_time = metric_values.start_time
-      for target, fields_values in metric_values.iter_targets(
+      for target, (start_time, fields_values) in metric_values.iter_targets(
           self._state.target):
         yield (target, self._state.metrics[name], start_time, end_time,
                fields_values)
