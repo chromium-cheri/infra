@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01f64af7_031fc1c9",
+        "filename": "appengine/monorail/.eslintrc.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "Just curious, what is this for?",
+      "range": {
+        "startLine": 8,
+        "startChar": 34,
+        "endLine": 8,
+        "endChar": 44
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82b3c431_3e9d5dce",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-chip/chops-chip.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "I\u0027d separate it into another CL, since this is not refactoring, right?",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71de67e4_8893179d",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "What about using mr-multi-checkbox, mr-multi-input, and so on directly?",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "031b9b2d_63164ff1",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "This should also trigger \u0027change\u0027 events.",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df6c3a6_e654fa6a",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "I *think* it might be better to use dom-if, so that Polymer doesn\u0027t process an element we\u0027ll never going to render.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 68
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e548388f_5f5be4c2",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "This is not used.",
+      "range": {
+        "startLine": 213,
+        "startChar": 32,
+        "endLine": 213,
+        "endChar": 40
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66476c49_0b30593a",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "What about making mr-edit-metadata always pass the ac-type, so we don\u0027t have to compute it here?",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 16
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bcbb3c4d_d7066333",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-multi-input.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "Could you add a test where input values are not split when acType is not set?",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 4
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42b7f125_8009f803",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "I don\u0027t think this is needed, specially because the label already gives that information.\nIt looks a bit strange when some of the fields have placeholders and some (owners, summary) don\u0027t.",
+      "range": {
+        "startLine": 256,
+        "startChar": 22,
+        "endLine": 256,
+        "endChar": 64
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e30a00d1_86a15f30",
+        "filename": "appengine/monorail/static_src/elements/mr-bulk-approval-update/mr-bulk-approval-update.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-01T20:24:23Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 24
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
