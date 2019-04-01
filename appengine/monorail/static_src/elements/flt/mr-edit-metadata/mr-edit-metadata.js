@@ -20,8 +20,8 @@ import {MetadataMixin} from '../shared/metadata-mixin.js';
 import * as issue from '../../redux/issue.js';
 import * as project from '../../redux/project.js';
 import {actionType} from '../../redux/redux-mixin.js';
-import './mr-edit-field.js';
-import './mr-edit-status.js';
+import '../mr-edit-field/mr-edit-field.js';
+import '../mr-edit-field/mr-edit-status.js';
 import {ISSUE_EDIT_PERMISSION} from '../../shared/permissions.js';
 
 
@@ -204,7 +204,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
               <label for="ccInput" on-click="_clickLabelForCustomInput">CC:</label>
               <mr-edit-field
                 id="ccInput"
-                name="cc"
+                name="CC"
                 type="USER_TYPE"
                 initial-values="[[_ccNames]]"
                 derived-values="[[_derivedCCs]]"
@@ -253,6 +253,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                       hidden$="[[_fieldIsHidden(showNicheFields, field.isNiche)]]"
                       id$="[[_idForField(field.fieldRef.fieldName)]]"
                       name="[[field.fieldRef.fieldName]]"
+                      placeholder="[[field.fieldRef.fieldName]]"
                       type="[[field.fieldRef.type]]"
                       options="[[_optionsForField(projectConfig.labelDefs, field.fieldRef.fieldName)]]"
                       initial-values="[[_valuesForField(fieldValueMap, field.fieldRef.fieldName, phaseName)]]"
@@ -277,6 +278,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                 hidden$="[[_fieldIsHidden(showNicheFields, field.isNiche)]]"
                 id$="[[_idForField(field.fieldRef.fieldName)]]"
                 name="[[field.fieldRef.fieldName]]"
+                placeholder="[[field.fieldRef.fieldName]]"
                 type="[[field.fieldRef.type]]"
                 options="[[_optionsForField(projectConfig.labelDefs, field.fieldRef.fieldName)]]"
                 initial-values="[[_valuesForField(fieldValueMap, field.fieldRef.fieldName, phaseName)]]"
@@ -286,11 +288,11 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
             </template>
 
             <template is="dom-if" if="[[!isApproval]]">
-              <label for="blockedOnInput" on-click="_clickLabelForCustomInput">Blocked on:</label>
+              <label for="blockedOnInput" on-click="_clickLabelForCustomInput">BlockedOn:</label>
               <mr-edit-field
                 id="blockedOnInput"
                 initial-values="[[_mapBlockerRefsToIdStrings(blockedOn, projectName)]]"
-                name="blocked-on"
+                name="blockedOn"
                 on-change="_onChange"
                 multi
               ></mr-edit-field>
@@ -310,7 +312,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                 ac-type="label"
                 initial-values="[[labelNames]]"
                 derived-values="[[derivedLabels]]"
-                name="label"
+                name="labels"
                 on-change="_onChange"
                 multi
               ></mr-edit-field>
@@ -373,7 +375,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
               <label
                 for="derived-ccs"
                 class="presubmit-derived-header"
-              >CCs:</label>
+              >CC:</label>
               <div id="derived-ccs">
                 <template
                   is="dom-repeat"
@@ -530,6 +532,14 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
       projectName: issue.issueRef(state).projectName,
       issuePermissions: state.issuePermissions,
     });
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback();
+
+    if (this._debouncedOnChange) {
+      this._debouncedOnChange.cancel();
+    }
   }
 
   reset() {
