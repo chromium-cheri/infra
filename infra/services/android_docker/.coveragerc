@@ -1,0 +1,7 @@
+[run]
+include = ./infra/services/android_docker/*
+omit =
+    ./infra/services/android_docker/third_party/*
+
+[expect_tests]
+expected_coverage_min = 60
