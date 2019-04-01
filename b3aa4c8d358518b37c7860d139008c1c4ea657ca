@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "347082bd_522ce011",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-01T23:23:17Z",
+      "side": 1,
+      "message": "Nit: This is no longer needed, right?",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 43
+      },
+      "revId": "b3aa4c8d358518b37c7860d139008c1c4ea657ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "098287ca_0c9a68be",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-01T23:23:17Z",
+      "side": 1,
+      "message": "Neat! I haven\u0027t seen this operator in a long time.",
+      "range": {
+        "startLine": 301,
+        "startChar": 24,
+        "endLine": 301,
+        "endChar": 26
+      },
+      "revId": "b3aa4c8d358518b37c7860d139008c1c4ea657ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
