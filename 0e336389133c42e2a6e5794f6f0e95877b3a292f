@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d055486b_0e07e55e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-app/som-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-01T16:57:48Z",
+      "side": 1,
+      "message": "\u003e \u0027date\u0027 is never reassigned. Use \u0027const\u0027 instead.\n\u003e To disable, add: // eslint-disable-line prefer-const\n\nPlease Fix",
+      "parentUuid": "b3ac1812_9c52573e",
+      "range": {
+        "startLine": 170,
+        "startChar": 10,
+        "endLine": 170,
+        "endChar": 14
+      },
+      "revId": "0e336389133c42e2a6e5794f6f0e95877b3a292f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03181687_b9bd79c1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-app/som-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-01T16:57:48Z",
+      "side": 1,
+      "message": "does this not all fit on one line?",
+      "parentUuid": "d0315f39_1c39c581",
+      "revId": "0e336389133c42e2a6e5794f6f0e95877b3a292f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
