@@ -33,8 +33,8 @@ def _GetMostUpdatedCulpritFlakeIssue(flake_culprit):
 @ndb.transactional(xg=True)
 def _AttachCulpritFlakeIssueToFlake(flake, flake_culprit_key):
   """Attaches culprit flake issue to flake and returns the flake_issue's key."""
-  if not flake or not flake_culprit_key:
-    return None
+  assert flake, 'Expected Flake'
+  assert flake_culprit_key, 'Expected FlakeCulprit key'
 
   flake_culprit = flake_culprit_key.get()
   assert flake_culprit, 'FlakeCulprit {} missing unexpectedly!'.format(
@@ -47,6 +47,33 @@ def _AttachCulpritFlakeIssueToFlake(flake, flake_culprit_key):
   flake.flake_issue_key = culprit_flake_issue.key
   flake.put()
   return culprit_flake_issue.key
+
+
+# pylint: disable=E1120
+@ndb.transactional(xg=True)
+def _AttachFlakeIssueToFlakeCulprit(flake_issue_key, flake_culprit_key):
+  """Attaches an existing FlakeIssue to a FlakeCulprit.
+
+    Expected to be called only when an analysis that identified a culprit
+    didn't already have a FlakeIssue to begin with.
+  """
+  assert flake_issue_key, 'flake_issue_key not provided!'
+  assert flake_culprit_key, 'flake_culprit_key not provided!'
+  flake_issue = flake_issue_key.get()
+  assert flake_issue, 'FlakeIssue {} missing unexpectedly!'.format(
+      flake_issue_key)
+  flake_culprit = flake_culprit_key.get()
+  assert flake_culprit, 'FlakeCulprit {} missing unexpextedly!'.format(
+      flake_culprit_key)
+  assert flake_issue.flake_culprit_key != flake_culprit_key, (
+      'Attempting to attach a flake culprit {} to a flake issue with a'
+      'different culprit {}'.format(flake_culprit_key,
+                                    flake_issue.flake_culprit_key))
+
+  flake_issue.flake_culprit_key = flake_culprit_key
+  flake_culprit.flake_issue_key = flake_issue_key
+  flake_issue.put()
+  flake_culprit.put()
 
 
 def _MergeFlakeIssuesAndUpdateMonorail(culprit, culprit_flake_issue,
@@ -120,6 +147,68 @@ def _MergeFlakeIssuesAndUpdateMonorail(culprit, culprit_flake_issue,
   duplicate_flake_issue.put()
 
   return duplicate_flake_issue.key, destination_flake_issue.key
+
+
+def _HandleMergeFlakeIssueByCulprit(flake_issue_key, flake_culprit_key):
+  """Deduplicates flake issues by culprit."""
+  assert flake_issue_key, 'FlakeIssue key must be provided!'
+  assert flake_culprit_key, 'FlakeCulprit key must be provided!'
+
+  # Deduplicate bugs or split them based on culprit.
+  (duplicate_flake_issue_key,
+   destination_flake_issue_key) = MergeOrSplitFlakeIssueByCulprit(
+       flake_issue_key, flake_culprit_key)
+
+  if (duplicate_flake_issue_key and
+      destination_flake_issue_key):  # pragma: no branch
+    # A merge occurred. Update potentially impacted FlakeIssue merge
+    # destination keys.
+    flake_issue_util.UpdateIssueLeaves(duplicate_flake_issue_key,
+                                       destination_flake_issue_key)
+
+
+def _HandleAttachFlakeIssueForCulprit(analysis, flake, flake_culprit_key,
+                                      still_flaky):
+  """Attaches or creates a FlakeIssue for a newly-identified FlakeCulprit.
+
+  Args:
+    analysis (MasterFlakeAnalysis): The analysis that arrived at FlakeCulprit.
+    flake (Flake): The Flake insttance to attach a FlakeIssue to.
+    flake_culprit_key (ndb.Key): The key to the FlakeCulprit identified.
+    still_flaky (bool): Whether the test was still observed as flaky when this
+        function was called.
+  """
+  if not flake:  # pragma: no cover.
+    # TODO(crbug.com/944670): Every analysis should link to a Flake, including
+    # manually triggered ones.
+    analysis.LogInfo('Analysis doesn\'t have Flake to attach FlakeIssue to')
+    return
+
+  # Attaches culprit's flake issue to the flake.
+  flake_issue_key = _AttachCulpritFlakeIssueToFlake(flake, flake_culprit_key)
+
+  if flake_issue_key:
+    # Flake already has FlakeIssue from another analysis with the same culprit.
+    _AttachFlakeIssueToFlakeCulprit(flake_issue_key, flake_culprit_key)
+    analysis.LogInfo('Flake already has a FlakeIssue')
+    return
+
+  if not still_flaky:
+    analysis.LogInfo('The test is stable at the latest revision')
+    return
+
+  if flake_issue_util.GetRemainingPostAnalysisDailyBugUpdatesCount() <= 0:
+    analysis.LogInfo('Daily limit for creating FlakeIssues reached')
+    return
+
+  # Create a FlakeIssue if needed and corresponding Monorail bug, associating
+  # all relevant data models. Pass False for whether to update existing bugs as
+  # the calling code of this function will take care of the update.
+  flake_issue_util.CreateIssueForFlake(
+      issue_generator.FlakeAnalysisIssueGenerator(analysis), flake, True, False)
+  flake = flake.key.get()
+  _AttachFlakeIssueToFlakeCulprit(flake.flake_issue_key, flake_culprit_key)
+  _AttachCulpritFlakeIssueToFlake(flake, flake_culprit_key)
 
 
 # pylint: disable=E1120
@@ -196,7 +285,7 @@ def MergeOrSplitFlakeIssueByCulprit(flake_issue_key, flake_culprit_key):
 
 
 def UpdateMonorailBugWithCulprit(analysis_urlsafe_key):
-  """Updates a bug in monorail with the culprit of a MasterFlakeAnalsyis"""
+  """Updates a bug in monorail with the culprit of a MasterFlakeAnalysis"""
   analysis = entity_util.GetEntityFromUrlsafeKey(analysis_urlsafe_key)
   assert analysis, 'Analysis {} missing unexpectedly!'.format(
       analysis_urlsafe_key)
@@ -268,7 +357,7 @@ def UpdateMonorailBugWithCulprit(analysis_urlsafe_key):
   })
 
 
-def OnCulpritIdentified(analysis_urlsafe_key):
+def OnCulpritIdentified(analysis_urlsafe_key, still_flaky):
   """All operations to perform when a culprit is identified.
 
     Should only be called for results with high confidence.
@@ -276,9 +365,8 @@ def OnCulpritIdentified(analysis_urlsafe_key):
   Args:
     analysis_urlafe_key (str): The urlsafe-key to the MasterFlakeAnalysis to
         update culprit information for.
-    revision (str): The culprit's chromium revision.
-    commit_position (int): The culprit's commit position.
-    project (str): The name of the project/repo the culprit is in.
+    still_flaky (bool): Whether the test is still flaky at the time this method
+        is called.
   """
   analysis = entity_util.GetEntityFromUrlsafeKey(analysis_urlsafe_key)
   assert analysis, 'Analysis missing unexpectedly!'
@@ -294,30 +382,20 @@ def OnCulpritIdentified(analysis_urlsafe_key):
   assert analysis, 'Analysis {} missing unexpectedly!'.format(
       analysis_urlsafe_key)
 
-  # TODO(crbug.com/944670): make sure every analysis links to a flake - even
+  # TODO(crbug.com/944670): make sure every analysis links to a Flake - even
   # for manually triggered ones.
   flake = analysis.flake_key.get() if analysis.flake_key else None
   flake_issue_key = flake.flake_issue_key if flake else None
   flake_issue = flake_issue_key.get() if flake_issue_key else None
   flake_culprit_key = ndb.Key(urlsafe=analysis.culprit_urlsafe_key)
 
-  if not flake_issue:
-    # Attaches culprit's flake issue to the flake.
-    _AttachCulpritFlakeIssueToFlake(flake, flake_culprit_key)
+  if flake_issue:
+    _HandleMergeFlakeIssueByCulprit(flake_issue_key, flake_culprit_key)
   else:
-    # Deduplicate bugs or split them based on culprit.
-    (duplicate_flake_issue_key,
-     destination_flake_issue_key) = MergeOrSplitFlakeIssueByCulprit(
-         flake_issue_key, flake_culprit_key)
+    _HandleAttachFlakeIssueForCulprit(analysis, flake, flake_culprit_key,
+                                      still_flaky)
 
-    if (duplicate_flake_issue_key and
-        destination_flake_issue_key):  # pragma: no branch
-      # A merge occurred. Update potentially impacted FlakeIssue merge
-      # destination keys.
-      flake_issue_util.UpdateIssueLeaves(duplicate_flake_issue_key,
-                                         destination_flake_issue_key)
-
-  # TODO(crbug.com/942224): Log bugs if no FlakeIssue and still flaky.
-
-  # TODO(crbug.com/893787): Other auto actions based on outcome.
   UpdateMonorailBugWithCulprit(analysis_urlsafe_key)
+
+  # TODO(crbug.com/893787): Perform other auto actions based on analysis outcome
+  # e.g. auto-revert and notifying the culprit.

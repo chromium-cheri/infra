@@ -56,6 +56,7 @@ class FlakeAnalysisActionsTest(WaterfallTestCase):
     merged_bug_id = 12344
     revision = 'r1000'
     commit_position = 1000
+    still_flaky = True
 
     merged_issue = FlakeIssue.Create(project, merged_bug_id)
     merged_issue.put()
@@ -80,7 +81,8 @@ class FlakeAnalysisActionsTest(WaterfallTestCase):
     analysis.confidence_in_culprit = 0.9
     analysis.put()
 
-    flake_analysis_actions.OnCulpritIdentified(analysis.key.urlsafe())
+    flake_analysis_actions.OnCulpritIdentified(analysis.key.urlsafe(),
+                                               still_flaky)
 
     mocked_merge.assert_called_once_with(issue.key, culprit.key)
     mocked_update_issues.assert_called_once_with(issue.key,
@@ -393,6 +395,7 @@ class FlakeAnalysisActionsTest(WaterfallTestCase):
     merged_bug_id = 12344
     revision = 'r1000'
     commit_position = 1000
+    still_flaky = True
 
     merged_issue = FlakeIssue.Create(project, merged_bug_id)
     merged_issue.put()
@@ -411,16 +414,31 @@ class FlakeAnalysisActionsTest(WaterfallTestCase):
     analysis.confidence_in_culprit = 0.9
     analysis.put()
 
-    flake_analysis_actions.OnCulpritIdentified(analysis.key.urlsafe())
+    flake_analysis_actions.OnCulpritIdentified(analysis.key.urlsafe(),
+                                               still_flaky)
 
     self.assertFalse(mocked_merge.called)
     mocked_update_monorail.assert_called_once_with(analysis.key.urlsafe())
     flake = flake.key.get()
     self.assertEqual(merged_issue.key, flake.flake_issue_key)
 
-  def testAttachCulpritFlakeIssueToFlakeNoFlake(self):
-    self.assertIsNone(
-        flake_analysis_actions._AttachCulpritFlakeIssueToFlake(None, None))
+  def testAttachFlakeIssueToFlakeCulprit(self):
+    project = 'chromium'
+    bug_id = 321
+    revision = 'r10000'
+    commit_position = 10000
+    flake_issue = FlakeIssue.Create(project, bug_id)
+    flake_issue.put()
+    flake_culprit = FlakeCulprit.Create(project, revision, commit_position)
+    flake_culprit.put()
+
+    flake_analysis_actions._AttachFlakeIssueToFlakeCulprit(
+        flake_issue.key, flake_culprit.key)
+    flake_issue = flake_issue.key.get()
+    flake_culprit = flake_culprit.key.get()
+
+    self.assertEqual(flake_issue.flake_culprit_key, flake_culprit.key)
+    self.assertEqual(flake_culprit.flake_issue_key, flake_issue.key)
 
   def testAttachCulpritFlakeIssueToFlakeNoCulpritFlakeIssue(self):
     project = 'chromium'
@@ -438,3 +456,114 @@ class FlakeAnalysisActionsTest(WaterfallTestCase):
     self.assertIsNone(
         flake_analysis_actions._AttachCulpritFlakeIssueToFlake(
             flake, culprit.key))
+
+  @mock.patch.object(flake_issue_util, 'CreateIssueForFlake')
+  @mock.patch.object(flake_analysis_actions, '_AttachFlakeIssueToFlakeCulprit')
+  def testHandleAttachFlakeIssueForCulpritNoLongerFlaky(self, mocked_attach,
+                                                        mocked_create_issue):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+    step_name = 's'
+    test_name = 't'
+    label = ''
+    project = 'chromium'
+    bug_id = 12345
+    revision = 'r10000'
+    commit_position = 10000
+
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.Save()
+    flake = Flake.Create(project, step_name, test_name, label)
+    flake.put()
+    flake_issue = FlakeIssue.Create(project, bug_id)
+    flake_issue.put()
+    flake_culprit = FlakeCulprit.Create(project, revision, commit_position)
+    flake_culprit.put()
+    mocked_attach.return_value = flake_issue.key
+
+    flake_analysis_actions._HandleAttachFlakeIssueForCulprit(
+        analysis, flake, flake_culprit.key, False)
+    mocked_create_issue.assert_not_called()
+
+  @mock.patch.object(
+      flake_issue_util,
+      'GetRemainingPostAnalysisDailyBugUpdatesCount',
+      return_value=1)
+  @mock.patch.object(flake_issue_util, 'CreateIssueForFlake')
+  def testHandleAttachflakeIssueForCulprit(self, mocked_create_issue, _):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+    step_name = 's'
+    test_name = 't'
+    label = ''
+    project = 'chromium'
+    bug_id = 12345
+    revision = 'r10000'
+    commit_position = 10000
+
+    # pylint: disable=unused-argument
+    def _CreateIssue(analysis, flake, *_):
+      flake_issue = FlakeIssue.Create(project, bug_id)
+      flake_issue.put()
+      flake.flake_issue_key = flake_issue.key
+      flake.put()
+
+    mocked_create_issue.side_effect = _CreateIssue
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.Save()
+    flake = Flake.Create(project, step_name, test_name, label)
+    flake.put()
+    flake_culprit = FlakeCulprit.Create(project, revision, commit_position)
+    flake_culprit.put()
+
+    flake_analysis_actions._HandleAttachFlakeIssueForCulprit(
+        analysis, flake, flake_culprit.key, True)
+
+    flake_issue = FlakeIssue.Get(project, bug_id)
+    flake_culprit = flake_culprit.key.get()
+    flake = flake.key.get()
+
+    self.assertIsNotNone(flake_issue)
+    self.assertEqual(flake_culprit.flake_issue_key, flake_issue.key)
+    self.assertEqual(flake_issue.flake_culprit_key, flake_culprit.key)
+    self.assertEqual(flake.flake_issue_key, flake_issue.key)
+
+  @mock.patch.object(
+      flake_issue_util,
+      'GetRemainingPostAnalysisDailyBugUpdatesCount',
+      return_value=0)
+  @mock.patch.object(
+      flake_analysis_actions,
+      '_AttachFlakeIssueToFlakeCulprit',
+      return_value=None)
+  @mock.patch.object(flake_issue_util, 'CreateIssueForFlake')
+  def testHandleAttachFlakeIssueForCulpritTooManyBugsFiled(
+      self, mocked_create_issue, *_):
+    master_name = 'm'
+    builder_name = 'b'
+    build_number = 123
+    step_name = 's'
+    test_name = 't'
+    label = ''
+    project = 'chromium'
+    bug_id = 12345
+    revision = 'r10000'
+    commit_position = 10000
+
+    analysis = MasterFlakeAnalysis.Create(master_name, builder_name,
+                                          build_number, step_name, test_name)
+    analysis.Save()
+    flake = Flake.Create(project, step_name, test_name, label)
+    flake.put()
+    flake_issue = FlakeIssue.Create(project, bug_id)
+    flake_issue.put()
+    flake_culprit = FlakeCulprit.Create(project, revision, commit_position)
+    flake_culprit.put()
+
+    flake_analysis_actions._HandleAttachFlakeIssueForCulprit(
+        analysis, flake, flake_culprit.key, True)
+    mocked_create_issue.assert_not_called()
