@@ -34,6 +34,24 @@
       "revId": "e63c9b8cc480a232110dbdf464c748d16d592891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f434ada5_95a95ecf",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-01T18:50:28Z",
+      "side": 1,
+      "message": "Alright, that makes sense. It sounds like there\u0027s still some work to be done here in terms of figuring out how this state should ideally look. commentsLoaded is a bit of an unusual concept since it\u0027s dependent on the idea of separating an initial page load from a later one. This state may actually make sense to move into local state for the component since I think it\u0027s a concept that\u0027s sort of unique to a specific instance of the issue page component rather than a global concept. \n\nie: initialized to false when the component is first loaded/on page navigations but then set to true on the first fetch comments success.",
+      "parentUuid": "e590da0b_6b1a77f5",
+      "revId": "e63c9b8cc480a232110dbdf464c748d16d592891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
