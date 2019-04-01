@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "50b1116f_9e2cd703",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 748,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-01T23:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a61ed99_45cfb507",
+      "range": {
+        "startLine": 748,
+        "startChar": 13,
+        "endLine": 748,
+        "endChar": 21
+      },
+      "revId": "0b8c69820411b34a5ff7d9504286c8d697f49f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00ca4451_185fda66",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
@@ -45,6 +69,48 @@
       "revId": "0b8c69820411b34a5ff7d9504286c8d697f49f7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "799c12e1_678251d2",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-01T23:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00ca4451_185fda66",
+      "range": {
+        "startLine": 843,
+        "startChar": 10,
+        "endLine": 847,
+        "endChar": 57
+      },
+      "revId": "0b8c69820411b34a5ff7d9504286c8d697f49f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "68335f9a_9687a201",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 849,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-01T23:01:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "092261f3_58cac830",
+      "revId": "0b8c69820411b34a5ff7d9504286c8d697f49f7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
