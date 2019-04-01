@@ -62,10 +62,8 @@ class VersionedModel(ndb.Model):
   def GetVersion(cls, key=None, version=None):
     """Returns a version of the entity, the latest if version=None."""
     assert not ndb.in_transaction()
-
     root_key = cls._GetRootKey(key)
     root = root_key.get()
-
     if not root or not root.current:
       return None
 
