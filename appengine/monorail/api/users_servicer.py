@@ -37,9 +37,9 @@ class UsersServicer(monorail_servicer.MonorailServicer):
   @monorail_servicer.PRPCMethod
   def ListReferencedUsers(self, mc, request):
     """Return the list of existing users in a response proto."""
-    emails = request.emails
     with work_env.WorkEnv(mc, self.services) as we:
-      users = we.ListReferencedUsers(emails)
+      users = we.ListReferencedUsers(
+          [user_ref.display_name for user_ref in request.user_refs])
 
     with mc.profiler.Phase('converting to response objects'):
       response_users = converters.ConvertUsers(users)

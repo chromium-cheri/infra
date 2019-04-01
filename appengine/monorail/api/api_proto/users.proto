@@ -31,7 +31,7 @@ service Users {
 // Next available tag: 3
 message ListReferencedUsersRequest {
   RequestTrace trace = 1;
-  repeated string emails = 2;
+  repeated UserRef user_refs = 2;
 }
 
 
