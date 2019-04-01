@@ -10,6 +10,8 @@ import (
 	fmt "fmt"
 	proto "github.com/golang/protobuf/proto"
 	grpc "google.golang.org/grpc"
+	codes "google.golang.org/grpc/codes"
+	status "google.golang.org/grpc/status"
 	math "math"
 )
 
@@ -1515,6 +1517,50 @@ type UsersServer interface {
 	InviteLinkedParent(context.Context, *InviteLinkedParentRequest) (*InviteLinkedParentResponse, error)
 	AcceptLinkedChild(context.Context, *AcceptLinkedChildRequest) (*AcceptLinkedChildResponse, error)
 	UnlinkAccounts(context.Context, *UnlinkAccountsRequest) (*UnlinkAccountsResponse, error)
+}
+
+// UnimplementedUsersServer can be embedded to have forward compatible implementations.
+type UnimplementedUsersServer struct {
+}
+
+func (*UnimplementedUsersServer) GetUser(ctx context.Context, req *GetUserRequest) (*User, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUser not implemented")
+}
+func (*UnimplementedUsersServer) ListReferencedUsers(ctx context.Context, req *ListReferencedUsersRequest) (*ListReferencedUsersResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListReferencedUsers not implemented")
+}
+func (*UnimplementedUsersServer) GetMemberships(ctx context.Context, req *GetMembershipsRequest) (*GetMembershipsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetMemberships not implemented")
+}
+func (*UnimplementedUsersServer) GetSavedQueries(ctx context.Context, req *GetSavedQueriesRequest) (*GetSavedQueriesResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetSavedQueries not implemented")
+}
+func (*UnimplementedUsersServer) GetUserCommits(ctx context.Context, req *GetUserCommitsRequest) (*GetUserCommitsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserCommits not implemented")
+}
+func (*UnimplementedUsersServer) GetUserStarCount(ctx context.Context, req *GetUserStarCountRequest) (*GetUserStarCountResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserStarCount not implemented")
+}
+func (*UnimplementedUsersServer) StarUser(ctx context.Context, req *StarUserRequest) (*StarUserResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method StarUser not implemented")
+}
+func (*UnimplementedUsersServer) GetUserPrefs(ctx context.Context, req *GetUserPrefsRequest) (*GetUserPrefsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetUserPrefs not implemented")
+}
+func (*UnimplementedUsersServer) SetUserPrefs(ctx context.Context, req *SetUserPrefsRequest) (*SetUserPrefsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetUserPrefs not implemented")
+}
+func (*UnimplementedUsersServer) SetExpandPermsPreference(ctx context.Context, req *SetExpandPermsPreferenceRequest) (*SetExpandPermsPreferenceResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SetExpandPermsPreference not implemented")
+}
+func (*UnimplementedUsersServer) InviteLinkedParent(ctx context.Context, req *InviteLinkedParentRequest) (*InviteLinkedParentResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method InviteLinkedParent not implemented")
+}
+func (*UnimplementedUsersServer) AcceptLinkedChild(ctx context.Context, req *AcceptLinkedChildRequest) (*AcceptLinkedChildResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method AcceptLinkedChild not implemented")
+}
+func (*UnimplementedUsersServer) UnlinkAccounts(ctx context.Context, req *UnlinkAccountsRequest) (*UnlinkAccountsResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UnlinkAccounts not implemented")
 }
 
 func RegisterUsersServer(s prpc.Registrar, srv UsersServer) {
