@@ -321,7 +321,7 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
   }
 
   _showIssue(issueLoaded, loadingComments, issue) {
-    return issueLoaded && !loadingComments && !issue.isDeleted;
+    return issueLoaded && !issue.isDeleted;
   }
 
   _isDeleted(issueLoaded, issue) {
