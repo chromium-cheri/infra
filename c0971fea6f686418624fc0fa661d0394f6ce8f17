@@ -34,6 +34,40 @@
       "revId": "c0971fea6f686418624fc0fa661d0394f6ce8f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1860f85_ca9d56ee",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-04-01T17:05:26Z",
+      "side": 1,
+      "message": "const auth \u003d ...\nif (!auth) return undefined;\nconst user \u003d auth....",
+      "revId": "c0971fea6f686418624fc0fa661d0394f6ce8f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cca2bd3_7d6f0dfe",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-04-01T17:05:26Z",
+      "side": 1,
+      "message": "const auth \u003d ...\nif (!auth) return undefined;\nconst user \u003d auth....",
+      "revId": "c0971fea6f686418624fc0fa661d0394f6ce8f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
