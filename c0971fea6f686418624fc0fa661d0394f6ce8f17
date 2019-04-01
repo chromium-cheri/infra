@@ -16,6 +16,24 @@
       "revId": "c0971fea6f686418624fc0fa661d0394f6ce8f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "664a222b_c7c9c69f",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2019-04-01T15:24:55Z",
+      "side": 1,
+      "message": "Yes, I first tried with DOMContentLoaded, but for some reason, it was not working, thats why I changed this to load.",
+      "parentUuid": "de21701b_c27091c7",
+      "revId": "c0971fea6f686418624fc0fa661d0394f6ce8f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
