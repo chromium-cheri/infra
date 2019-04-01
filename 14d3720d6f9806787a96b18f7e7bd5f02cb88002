@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a278ccc6_42547786",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-01T17:55:50Z",
+      "side": 1,
+      "message": "This is already in the state under `state.requests.loadComments.requesting`",
+      "revId": "14d3720d6f9806787a96b18f7e7bd5f02cb88002",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
