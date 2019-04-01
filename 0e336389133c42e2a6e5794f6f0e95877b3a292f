@@ -41,6 +41,24 @@
       "revId": "0e336389133c42e2a6e5794f6f0e95877b3a292f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2dc41998_c8cc71ae",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-app/som-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-01T17:43:54Z",
+      "side": 1,
+      "message": "No, it\u0027s 96 chars.",
+      "parentUuid": "03181687_b9bd79c1",
+      "revId": "0e336389133c42e2a6e5794f6f0e95877b3a292f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
