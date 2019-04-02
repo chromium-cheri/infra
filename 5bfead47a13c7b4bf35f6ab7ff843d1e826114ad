@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b590ec94_e07dd204",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-02T21:09:23Z",
+      "side": 0,
+      "message": "are you really still intending to remove this check? The CL description doesn\u0027t match the intention then.",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 66
+      },
+      "revId": "5bfead47a13c7b4bf35f6ab7ff843d1e826114ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
