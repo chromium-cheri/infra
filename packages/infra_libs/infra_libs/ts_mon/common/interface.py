@@ -139,9 +139,10 @@ def _generate_proto():
   data_sets = {}
 
   count = 0
-  for (target, metric, start_time, end_time, fields_values
+  for (target, metric, start_times, end_time, fields_values
        ) in state.store.get_all():
     for fields, value in fields_values.iteritems():
+      start_time = start_times[fields]
       if count >= METRICS_DATA_LENGTH_LIMIT:
         yield proto
         proto = metrics_pb2.MetricsPayload()
