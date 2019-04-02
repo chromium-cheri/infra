@@ -560,7 +560,8 @@ class ProcessCodeCoverageData(BaseHandler):
             'ref': commit.ref or 'refs/heads/master',
         })
 
-  def _FetchAndSaveFileIfNecessary(self, report, path, revision):
+  def _FetchAndSaveFileIfNecessary(
+      self, report, path, revision):  # pragma: no cover
     """Fetches the file from gitiles and store to cloud storage if not exist.
 
     Args:
@@ -828,13 +829,22 @@ class ServeCodeCoverageData(BaseHandler):
     data_type = self.request.get('data_type')
     platform = self.request.get('platform', 'linux')
 
-    if not data_type and path:
-      if path.endswith('/'):
+    # Ignore list_reports parameter if revision is set.
+    list_reports = self.request.get('list_reports') if not revision else False
+
+
+    if not data_type:
+      # Infer data type from other params.
+      if path:
+        if path.endswith('/'):
+          data_type = 'dirs'
+        elif '>' in path:
+          data_type = 'components'
+        else:
+          data_type = 'files'
+      elif not list_reports:
+        # Default view: most recent report available at the root dir.
         data_type = 'dirs'
-      elif path and '>' in path:
-        data_type = 'components'
-      else:
-        data_type = 'files'
 
     logging.info('host=%s', host)
     logging.info('project=%s', project)
@@ -902,13 +912,13 @@ class ServeCodeCoverageData(BaseHandler):
       bucket = _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['bucket']
       builder = _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['builder']
 
-      if not revision:
-        query = PostsubmitReport.query(
-            PostsubmitReport.gitiles_commit.server_host == host,
-            PostsubmitReport.gitiles_commit.project == project,
-            PostsubmitReport.bucket == bucket, PostsubmitReport.builder ==
-            builder).order(-PostsubmitReport.commit_position).order(
-                -PostsubmitReport.commit_timestamp)
+      query = PostsubmitReport.query(
+          PostsubmitReport.gitiles_commit.server_host == host,
+          PostsubmitReport.gitiles_commit.project == project,
+          PostsubmitReport.bucket == bucket, PostsubmitReport.builder ==
+          builder).order(-PostsubmitReport.commit_position).order(
+              -PostsubmitReport.commit_timestamp)
+      if list_reports:
         entities, _, _ = query.fetch_page(100)
 
         # TODO(crbug.com/926237): Move the conversion to client side and use
@@ -928,14 +938,21 @@ class ServeCodeCoverageData(BaseHandler):
 
         template = 'coverage/project_view.html'
         data_type = 'project'
-      else:
-        report = PostsubmitReport.Get(
-            server_host=host,
-            project=project,
-            ref=ref,
-            revision=revision,
-            bucket=bucket,
-            builder=builder)
+      else:  # Show either the latest report or a specific report.
+        report = None
+        if not revision:
+          report_list, _, _ = query.fetch_page(1)
+          if len(report_list) >= 1:
+            report = report_list[0]
+            revision = report.gitiles_commit.revision
+        else:
+          report = PostsubmitReport.Get(
+              server_host=host,
+              project=project,
+              ref=ref,
+              revision=revision,
+              bucket=bucket,
+              builder=builder)
         if not report:
           return BaseHandler.CreateError('Report record not found', 404)
 
