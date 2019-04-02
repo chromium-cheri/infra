@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9651718e_c678bf23",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-04-02T00:18:36Z",
+      "side": 1,
+      "message": "Good catch, _AttachFlakeIssueToFlakeCulprit should not be necessary if flake_issue_key was returned (Flake and FlakeIssue are already associated), so we can just bail out.",
+      "parentUuid": "4b6e7d60_042afe48",
+      "range": {
+        "startLine": 190,
+        "startChar": 5,
+        "endLine": 190,
+        "endChar": 20
+      },
+      "revId": "9d53796661b69032c299833a9271e673fdb63935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7997c937_14b2dfb5",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "1349dd52_6c9a1722",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-04-02T00:18:36Z",
+      "side": 1,
+      "message": "Ack. This is possible, but for the scope of this CL can be a further improvement. AFAIK we don\u0027t support checking stable due to disabled vs stable vs fixed vs deleted etc, we just know it\u0027s not flaky anymore, so better to just avoid spamming which will be the more general case.",
+      "parentUuid": "7997c937_14b2dfb5",
+      "revId": "9d53796661b69032c299833a9271e673fdb63935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d17d34e0_31f36c83",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 2
@@ -53,6 +95,30 @@
       "writtenOn": "2019-04-01T22:36:03Z",
       "side": 1,
       "message": "Why can create bug but not update bug?",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 38
+      },
+      "revId": "9d53796661b69032c299833a9271e673fdb63935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99466d06_f0288070",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1119424
+      },
+      "writtenOn": "2019-04-02T00:18:36Z",
+      "side": 1,
+      "message": "The flag for update is set to False, which handles the case an existing bug is already in Monorail. The calling code of this function will already call UpdateMonorailBugWithCulprit, but Without refactoring CreateIssueForFlake (out of the scope of this CL) it won\u0027t know whether CreateIssueForFlake created vs updated the bug, and we want to avoid updating twice.",
+      "parentUuid": "d17d34e0_31f36c83",
       "range": {
         "startLine": 207,
         "startChar": 19,
