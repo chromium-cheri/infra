@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a97ab4f_dae55e6b",
+        "filename": "appengine/monorail/api/api_proto/users.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-04-02T17:24:48Z",
+      "side": 1,
+      "message": "I think this will fail during deployments and rollbacks.  It would be better to add this as a new field and mark the old one deprecated but still supported until after old callers are gone.",
+      "revId": "9afff9318f9915cbdd42d879643d5a6fd94adeb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ff1828b_3252cd87",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-04-02T17:24:48Z",
+      "side": 1,
+      "message": "Please move GetUserAvailability into framework_helpers.  The *_views.py files are supposed to be just for EZT so the API should not depend on them.",
+      "revId": "9afff9318f9915cbdd42d879643d5a6fd94adeb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4560b7c1_a7b825f1",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-04-02T17:24:48Z",
+      "side": 1,
+      "message": "For error-free deployments and rollbacks, this part of the change would need to be in the follow-up CL deployed in the next release because the old version of the app will not support these requests.",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 117,
+        "endChar": 7
+      },
+      "revId": "9afff9318f9915cbdd42d879643d5a6fd94adeb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
