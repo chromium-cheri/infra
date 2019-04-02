@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40978a6f_daad5643",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-02T22:53:36Z",
+      "side": 1,
+      "message": "unnecessary",
+      "revId": "555d96955d6553cff98eb53fdda3d23316789d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6944644b_4504200b",
+        "filename": "recipes/recipes/infra_repo_trybot.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-02T22:53:36Z",
+      "side": 1,
+      "message": "googlesource\n\nexplains unexpected expectations (no -review)",
+      "range": {
+        "startLine": 115,
+        "startChar": 35,
+        "endLine": 115,
+        "endChar": 46
+      },
+      "revId": "555d96955d6553cff98eb53fdda3d23316789d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
