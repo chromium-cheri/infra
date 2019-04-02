@@ -215,8 +215,30 @@
     "name": "go tests"
   },
   {
-    "cmd": [],
-    "name": "skipping slow cipd packaging tests"
+    "cmd": [
+      "python",
+      "-u",
+      "[CACHE]/infra_internal_gclient_with_go/infra_internal/build/build.py"
+    ],
+    "env_prefixes": {
+      "PATH": [
+        "/opt/infra-system/bin"
+      ]
+    },
+    "name": "cipd - build packages"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "[CACHE]/infra_internal_gclient_with_go/infra_internal/build/test_packages.py"
+    ],
+    "env_prefixes": {
+      "PATH": [
+        "/opt/infra-system/bin"
+      ]
+    },
+    "name": "cipd - test packages integrity"
   },
   {
     "jsonResult": null,
