@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 
@@ -55,7 +56,7 @@ class RotaShiftHistory extends LitElement {
   historyShifts() {
     if (this.hide) {
       return html`
-        <button type="button" @click=${() =>(this.hide = false)}>Show History
+        <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() =>(this.hide = false)}>Show History
         </button>`;
     }
     if (!this.shifts || !this.shifts.SplitShifts) {
@@ -77,7 +78,7 @@ class RotaShiftHistory extends LitElement {
         </tbody>
       `)}
       <br>
-      <button type="button" @click=${() => (this.hide = true)}>Hide History
+      <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => (this.hide = true)}>Hide History
       </button>
       `;
   }
@@ -91,6 +92,7 @@ class RotaShiftHistory extends LitElement {
       }
     }
     return html`
+      ${unsafeHTML(constants.MaterialLight)}
       <style>
         #shifts {
           font-size: small;

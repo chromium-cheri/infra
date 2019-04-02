@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 import humanizeDuration from 'humanize-duration';
@@ -148,6 +149,7 @@ class RotaOnCall extends LitElement {
     }
 
     return html`
+    ${unsafeHTML(constants.MaterialLight)}
     <style>
       .flex-container {
         display: flex;
