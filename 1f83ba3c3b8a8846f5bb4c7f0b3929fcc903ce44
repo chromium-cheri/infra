@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5dcac23_8e8a47fa",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "I think it\u0027s clearer to say \"Show count of managed pools within each model.\"",
+      "range": {
+        "startLine": 36,
+        "startChar": 50,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5587c5e5_55516c2c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "-dut-pool feels a little weird.  How about -show-pools?",
+      "range": {
+        "startLine": 36,
+        "startChar": 31,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29e8fbcb_bf310c04",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "It\u0027s not easy to tell what dutPool does just from looking at the variable name and type.  For example if it was showDUTPool bool or showPools bool then it\u0027s easy to tell it\u0027s a toggle for showing/not showing pools",
+      "range": {
+        "startLine": 49,
+        "startChar": 1,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a56b185_c974ffc9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "I think you can drop the dut* from all the names here.  Since we\u0027re counting DUTs, everything here is about DUTs so it\u0027s not very helpful to add dut to all the names.",
+      "range": {
+        "startLine": 187,
+        "startChar": 3,
+        "endLine": 187,
+        "endChar": 7
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "141d3e99_346904b5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "This should be called modelPools (meaning it contains pools for one model)? It\u0027s a little confusing since this struct represents a model.\n\ndutPoolCount.name is actually the name of the model, but it\u0027s confusing since it looks like it should be the name of the pool.",
+      "range": {
+        "startLine": 188,
+        "startChar": 5,
+        "endLine": 188,
+        "endChar": 17
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ee5d3d9_e93dcb99",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "This doesn\u0027t need to be a pointer.  Using pointers often means allocating memory on the heap and extra time for the GC so unless you need pointers don\u0027t use them.\n\nFor example in inventoryMap the pointers are shared with slice.",
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca6788b9_f9214fb5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "The name dutPoolMap sounds like this maps duts to pools.  Maybe modelPoolsMap?",
+      "range": {
+        "startLine": 194,
+        "startChar": 6,
+        "endLine": 194,
+        "endChar": 14
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b4d368_fc7a5f11",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "This should be separate from inventoryReport since you don\u0027t share anything in common with it.  For example you can just return []*dutPoolCount here and use []*dutPoolCount in printInventoryByDutPool",
+      "range": {
+        "startLine": 251,
+        "startChar": 9,
+        "endLine": 251,
+        "endChar": 24
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61e24ebe_42988022",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "Use \u003d\u003d instead, there should not be negative values.  You can think of enums like random constants, you shouldn\u0027t depend on their value at all, except that it\u0027s constant.\n\nAlthough actually it might be useful to keep in the DUT_POOL_INVALID since no DUTs should be in that pool normally, so if there are DUTs there we should know about it.",
+      "range": {
+        "startLine": 279,
+        "startChar": 16,
+        "endLine": 279,
+        "endChar": 18
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7bfca033_58ef6855",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "You can make the name more descriptive, for example getNonemptyPools.",
+      "range": {
+        "startLine": 326,
+        "startChar": 5,
+        "endLine": 326,
+        "endChar": 18
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4f40f52_effd1132",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T19:00:24Z",
+      "side": 1,
+      "message": "What\u0027s Ary?  This isn\u0027t an array.  You can just call it new, it\u0027s clear to the reader you\u0027re building the new thing you\u0027re going to return.",
+      "range": {
+        "startLine": 328,
+        "startChar": 1,
+        "endLine": 328,
+        "endChar": 11
+      },
+      "revId": "1f83ba3c3b8a8846f5bb4c7f0b3929fcc903ce44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
