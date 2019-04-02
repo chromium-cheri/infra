@@ -72,15 +72,23 @@ class MetricStoreTestBase(object):
 
   def test_sets_start_time(self):
     self.metric._start_time = None
-    self.mock_time.return_value = 1234
+    fields1 = tuple('value')
+    start_time1 = 1234
+    self.mock_time.return_value = start_time1
+    self.store.set('foo', fields1, None, 42)
 
-    self.store.set('foo', ('value',), None, 42)
-    self.store.set('foo', ('value2',), None, 43)
+    fields2 = tuple('value2')
+    start_time2 = 4321
+    self.mock_time.return_value = start_time2
+    self.store.set('foo', fields2, None, 43)
 
     all_metrics = list(self.store.get_all())
     self.assertEqual(1, len(all_metrics))
     self.assertEqual('foo', all_metrics[0][1].name)
-    self.assertEqual(1234, all_metrics[0][2])
+
+    # the timestamps of both should remmao
+    self.assertEqual(start_time1, all_metrics[0][2][fields1])
+    self.assertEqual(start_time2, all_metrics[0][2][fields2])
 
   def test_uses_start_time_from_metric(self):
     self.metric._start_time = 5678
@@ -91,7 +99,7 @@ class MetricStoreTestBase(object):
     all_metrics = list(self.store.get_all())
     self.assertEqual(1, len(all_metrics))
     self.assertEqual('foo', all_metrics[0][1].name)
-    self.assertEqual(5678, all_metrics[0][2])
+    self.assertEqual(5678, all_metrics[0][2][('value',)])
 
   def test_get(self):
     fields1 = ('value',)
