@@ -3,13 +3,13 @@
     "cmd": [
       "python",
       "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
       "--json-output",
       "/path/to/tmp/json",
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/infra_gclient_with_go"
+      "[CACHE]\\infra_gclient_with_go"
     ],
     "infra_step": true,
     "name": "ensure builder dir"
@@ -18,23 +18,23 @@
     "cmd": [
       "python",
       "-u",
-      "RECIPE_MODULE[depot_tools::bot_update]/resources/bot_update.py",
+      "RECIPE_MODULE[depot_tools::bot_update]\\resources\\bot_update.py",
       "--spec-path",
-      "cache_dir = '[CACHE]/git'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra', 'url': 'https://chromium.googlesource.com/infra/infra.git'}]",
+      "cache_dir = '[CACHE]\\\\git'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra', 'url': 'https://chromium.googlesource.com/infra/infra.git'}]",
       "--patch_root",
       "infra",
       "--revision_mapping_file",
       "{\"got_revision\": \"infra\"}",
       "--git-cache-dir",
-      "[CACHE]/git",
+      "[CACHE]\\git",
       "--cleanup-dir",
-      "[CLEANUP]/bot_update",
+      "[CLEANUP]\\bot_update",
       "--output_json",
       "/path/to/tmp/json",
       "--revision",
       "infra@2d72510e447ab60a9728aeea2362d8be2cbd7789"
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
+    "cwd": "[CACHE]\\infra_gclient_with_go",
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -82,28 +82,12 @@
   },
   {
     "cmd": [
-      "git",
-      "-c",
-      "user.email=commit-bot@chromium.org",
-      "-c",
-      "user.name=The Commit Bot",
-      "commit",
-      "-a",
-      "-m",
-      "Committed patch"
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go/infra",
-    "infra_step": true,
-    "name": "commit git patch"
-  },
-  {
-    "cmd": [
       "python",
       "-u",
-      "RECIPE_REPO[depot_tools]/gclient.py",
+      "RECIPE_REPO[depot_tools]\\gclient.py",
       "runhooks"
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
+    "cwd": "[CACHE]\\infra_gclient_with_go",
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -115,11 +99,11 @@
     "cmd": [
       "python",
       "-u",
-      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
+      "[CACHE]\\infra_gclient_with_go\\infra\\go\\env.py",
       "go",
       "version"
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
+    "cwd": "[CACHE]\\infra_gclient_with_go",
     "infra_step": true,
     "name": "init infra go env"
   },
@@ -127,23 +111,12 @@
     "cmd": [
       "python",
       "-u",
-      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
-      "echo",
-      "$GOPATH"
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
-    "name": "echo"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
+      "[CACHE]\\infra_gclient_with_go\\infra\\go\\env.py",
       "go",
       "test",
       "infra/..."
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
+    "cwd": "[CACHE]\\infra_gclient_with_go",
     "name": "go test"
   },
   {
@@ -154,7 +127,7 @@
       "test",
       "infra"
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go/infra",
+    "cwd": "[CACHE]\\infra_gclient_with_go\\infra",
     "name": "python tests"
   },
   {
@@ -163,7 +136,7 @@
       "-u",
       "\n        import sys, os\n        print '\n'.join(os.listdir('./'))\n    "
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
+    "cwd": "[CACHE]\\infra_gclient_with_go",
     "name": "dirs"
   },
   {
