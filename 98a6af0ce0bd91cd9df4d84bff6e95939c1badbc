@@ -70,6 +70,30 @@
       "revId": "98a6af0ce0bd91cd9df4d84bff6e95939c1badbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "21f50dbd_89c638aa",
+        "filename": "infra/config/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-02T04:22:39Z",
+      "side": 1,
+      "message": "Definitely for all of these. Tricium is the only thing that still has configs, which may benefit from validation, but then there should be separate section with just presubmit builder OR confis should be moved into master\u0027s branch. I vote for the latter.",
+      "parentUuid": "caac644b_ee13f176",
+      "range": {
+        "startLine": 248,
+        "startChar": 30,
+        "endLine": 248,
+        "endChar": 32
+      },
+      "revId": "98a6af0ce0bd91cd9df4d84bff6e95939c1badbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
