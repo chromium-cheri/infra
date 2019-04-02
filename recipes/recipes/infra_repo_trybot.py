@@ -28,7 +28,22 @@ def RunSteps(api):
       gclient_config_name=patch_root, patch_root=patch_root, internal=internal)
   co.commit_change()
   co.gclient_runhooks()
-
+  # Some third_party go packages on OSX rely on cgo and thus a configured
+  # clang toolchain.
+  with api.osx_sdk('mac'):
+    # When we run these tests, prefix the system binary path to PATH so that
+    # all Python invocations will use the system Python. This will ensure that
+    # packages are built and tested against the version of Python that they
+    # will run on,
+    with api.infra_system.system_env():
+      api.python(
+          'cipd - build packages',
+          co.path.join(patch_root, 'build', 'build.py'))
+      api.python(
+          'cipd - test packages integrity',
+          co.path.join(patch_root, 'build', 'test_packages.py'))
+  if True:
+    return
   files = co.get_changed_files()
   is_deps_roll = 'bootstrap/deps.pyl' in files or 'DEPS' in files
 

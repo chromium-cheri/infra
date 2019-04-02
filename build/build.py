@@ -640,25 +640,19 @@ def enumerate_packages(py_venv, package_def_dir, package_def_files):
 
 def read_yaml(py_venv, path):
   """Returns content of YAML file as python dict."""
-  # YAML lib is in venv, not activated here. Go through hoops.
+  # YAML lib is available in vpython, but not activated here. Go through hoops.
   # TODO(vadimsh): Doesn't work on ARM, since we have no working infra_python
   # venv there. Replace this hack with vendored pure-python PyYAML.
-  oneliner = (
-      'import json, sys, yaml; '
-      'json.dump(yaml.safe_load(sys.stdin), sys.stdout)')
   if IS_WINDOWS:
-    python_venv_path = ('Scripts', 'python.exe')
+    executable = 'vpython.bat'
   else:
-    python_venv_path = ('bin', 'python')
-  executable = os.path.join(py_venv, *python_venv_path)
-  env = os.environ.copy()
-  env.pop('PYTHONPATH', None)
+    executable = 'vpython'
+  print('PATH: %s' % os.getenv('PATH'))
   proc = subprocess.Popen(
-      [executable, '-c', oneliner],
+      [executable, os.path.join(os.path.dirname(__file__), 'yaml_to_json.py')],
       executable=executable,
       stdin=subprocess.PIPE,
-      stdout=subprocess.PIPE,
-      env=env)
+      stdout=subprocess.PIPE)
   with open(path, 'r') as f:
     out, _ = proc.communicate(f.read())
   if proc.returncode:

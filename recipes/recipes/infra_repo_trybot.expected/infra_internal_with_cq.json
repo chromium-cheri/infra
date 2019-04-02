@@ -155,6 +155,32 @@
   },
   {
     "cmd": [
+      "python",
+      "-u",
+      "[CACHE]/infra_internal_gclient_with_go/infra_internal/build/build.py"
+    ],
+    "env_prefixes": {
+      "PATH": [
+        "/opt/infra-system/bin"
+      ]
+    },
+    "name": "cipd - build packages"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "[CACHE]/infra_internal_gclient_with_go/infra_internal/build/test_packages.py"
+    ],
+    "env_prefixes": {
+      "PATH": [
+        "/opt/infra-system/bin"
+      ]
+    },
+    "name": "cipd - test packages integrity"
+  },
+  {
+    "cmd": [
       "git",
       "diff",
       "--name-only",
@@ -225,7 +251,7 @@
         "/opt/infra-system/bin"
       ]
     },
-    "name": "cipd - build packages"
+    "name": "cipd - build packages (2)"
   },
   {
     "cmd": [
@@ -238,7 +264,7 @@
         "/opt/infra-system/bin"
       ]
     },
-    "name": "cipd - test packages integrity"
+    "name": "cipd - test packages integrity (2)"
   },
   {
     "jsonResult": null,
