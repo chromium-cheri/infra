@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "721a1b1c_9b4e12bf",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/interface_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-02T07:11:34Z",
+      "side": 0,
+      "message": "These were removed, because they caused copy.deepcopy() raising an exception with \"cannot pickle builtin or instance methods.\" in the following method.\n\nclass _TargetFieldsValues():\n  def __deepcopy__(...):\n    # The below raises an exception in unit tests, because self._start_times are made like\n    # {(field1, field2, ...), \u003cmock start_time.....\u003e}\n    copy.deepcopy(self._start_times)\n\nI played with the mock time_fn a bit to get around the problem, and I wasn\u0027t able to find a nice way of avoiding the issue with minimum changes. This Unit test class, GenerateNewProtoTest(), doesn\u0027t utilize the mocked time_fn, anyways.\n\nThus, I simply removed them.",
+      "range": {
+        "startLine": 464,
+        "startChar": 4,
+        "endLine": 467,
+        "endChar": 0
+      },
+      "revId": "f5db1d60791b2390c64f76c4ad07443b433d7e0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
