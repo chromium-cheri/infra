@@ -22,6 +22,30 @@
       "revId": "98a6af0ce0bd91cd9df4d84bff6e95939c1badbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ea513585_af57749b",
+        "filename": "infra/config/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-02T04:17:41Z",
+      "side": 1,
+      "message": "master\u0027s better here and for depot_tools. We don\u0027t need to validate infra/config branches any more.",
+      "parentUuid": "7cee33eb_ced66d10",
+      "range": {
+        "startLine": 248,
+        "startChar": 30,
+        "endLine": 248,
+        "endChar": 32
+      },
+      "revId": "98a6af0ce0bd91cd9df4d84bff6e95939c1badbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
