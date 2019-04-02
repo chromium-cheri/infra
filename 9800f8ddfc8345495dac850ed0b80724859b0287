@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d3347ac_b8027fa6",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-02T18:05:35Z",
+      "side": 1,
+      "message": "comment: I usually put the space in the beginning of the following line so it\u0027s harder to miss (trailing space vs leading space/indent)",
+      "revId": "9800f8ddfc8345495dac850ed0b80724859b0287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
