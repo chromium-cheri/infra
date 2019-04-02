@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "b8d590f3_41d80df3",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-02T00:48:00Z",
+      "side": 1,
+      "message": "OK. Yeah it occurred to me if still_flaky is false, that means Findit runs this test at the tip-of-tree and it\u0027s not flaky. Disabled or not should not be a problem here.",
+      "parentUuid": "1349dd52_6c9a1722",
+      "revId": "9d53796661b69032c299833a9271e673fdb63935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d17d34e0_31f36c83",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 2
@@ -119,6 +137,30 @@
       "side": 1,
       "message": "The flag for update is set to False, which handles the case an existing bug is already in Monorail. The calling code of this function will already call UpdateMonorailBugWithCulprit, but Without refactoring CreateIssueForFlake (out of the scope of this CL) it won\u0027t know whether CreateIssueForFlake created vs updated the bug, and we want to avoid updating twice.",
       "parentUuid": "d17d34e0_31f36c83",
+      "range": {
+        "startLine": 207,
+        "startChar": 19,
+        "endLine": 207,
+        "endChar": 38
+      },
+      "revId": "9d53796661b69032c299833a9271e673fdb63935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3edd2df2_956390da",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-02T00:48:00Z",
+      "side": 1,
+      "message": "Since there\u0027s a check at line 331 to prevent updating it again. I don\u0027t see why we cannot update the bug when attaching it.",
+      "parentUuid": "99466d06_f0288070",
       "range": {
         "startLine": 207,
         "startChar": 19,
