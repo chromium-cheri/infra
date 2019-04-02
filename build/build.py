@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env vpython
 # Copyright 2015 The Chromium Authors. All rights reserved.
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
@@ -10,6 +10,13 @@ individual packages.
 See build/packages/*.yaml for definition of packages and README.md for more
 details.
 """
+
+# [VPYTHON:BEGIN]
+# wheel: <
+#   name: "infra/python/wheels/pyyaml/${vpython_platform}"
+#   version: "version:3.12"
+# >
+# [VPYTHON:END]
 
 import argparse
 import collections
@@ -25,6 +32,8 @@ import socket
 import subprocess
 import sys
 import tempfile
+
+import yaml
 
 
 # Root of infra.git repository.
@@ -632,38 +641,16 @@ def enumerate_packages(py_venv, package_def_dir, package_def_files):
   # Load and validate YAMLs.
   pkgs = []
   for p in sorted(paths):
-    pkg = PackageDef(p, read_yaml(py_venv, p))
+    pkg = PackageDef(p, read_yaml(p))
     pkg.validate()
     pkgs.append(pkg)
   return pkgs
 
 
-def read_yaml(py_venv, path):
+def read_yaml(path):
   """Returns content of YAML file as python dict."""
-  # YAML lib is in venv, not activated here. Go through hoops.
-  # TODO(vadimsh): Doesn't work on ARM, since we have no working infra_python
-  # venv there. Replace this hack with vendored pure-python PyYAML.
-  oneliner = (
-      'import json, sys, yaml; '
-      'json.dump(yaml.safe_load(sys.stdin), sys.stdout)')
-  if IS_WINDOWS:
-    python_venv_path = ('Scripts', 'python.exe')
-  else:
-    python_venv_path = ('bin', 'python')
-  executable = os.path.join(py_venv, *python_venv_path)
-  env = os.environ.copy()
-  env.pop('PYTHONPATH', None)
-  proc = subprocess.Popen(
-      [executable, '-c', oneliner],
-      executable=executable,
-      stdin=subprocess.PIPE,
-      stdout=subprocess.PIPE,
-      env=env)
-  with open(path, 'r') as f:
-    out, _ = proc.communicate(f.read())
-  if proc.returncode:
-    raise PackageDefException(path, 'Failed to parse YAML')
-  return json.loads(out)
+  with open(path, 'rb') as f:
+    return yaml.safe_load(f)
 
 
 def get_package_vars():
