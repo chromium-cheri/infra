@@ -461,9 +461,8 @@ class GenerateNewProtoTest(unittest.TestCase):
         service_name='service', job_name='job', region='region',
         hostname='hostname', task_num=0)
 
-    self.time_fn = mock.create_autospec(time.time, spec_set=True)
     interface.state.store = metric_store.InProcessMetricStore(
-        interface.state, self.time_fn)
+        interface.state, time.time)
 
   def test_grouping(self):
     counter0 = metrics.CounterMetric('counter0', 'desc0',
