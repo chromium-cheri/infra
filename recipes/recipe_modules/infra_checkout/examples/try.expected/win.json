@@ -3,13 +3,13 @@
     "cmd": [
       "python",
       "-u",
-      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "RECIPE_MODULE[recipe_engine::file]\\resources\\fileutil.py",
       "--json-output",
       "/path/to/tmp/json",
       "ensure-directory",
       "--mode",
       "0777",
-      "[CACHE]/infra_gclient_with_go"
+      "[CACHE]\\infra_gclient_with_go"
     ],
     "infra_step": true,
     "name": "ensure builder dir"
@@ -18,7 +18,7 @@
     "cmd": [
       "python",
       "-u",
-      "RECIPE_REPO[depot_tools]/gerrit_client.py",
+      "RECIPE_REPO[depot_tools]\\gerrit_client.py",
       "changes",
       "--host",
       "https://chromium-review.googlesource.com",
@@ -27,15 +27,15 @@
       "--limit",
       "1",
       "-p",
-      "change=607472",
+      "change=123456",
       "-o",
       "ALL_REVISIONS",
       "-o",
       "DOWNLOAD_COMMANDS"
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
+    "cwd": "[CACHE]\\infra_gclient_with_go",
     "env": {
-      "PATH": "<PATH>:RECIPE_REPO[depot_tools]"
+      "PATH": "<PATH>;RECIPE_REPO[depot_tools]"
     },
     "infra_step": true,
     "name": "gerrit fetch current CL info",
@@ -45,8 +45,8 @@
       "@@@STEP_LOG_LINE@json.output@    \"branch\": \"master\", @@@",
       "@@@STEP_LOG_LINE@json.output@    \"revisions\": {@@@",
       "@@@STEP_LOG_LINE@json.output@      \"184ebe53805e102605d11f6b143486d15c23a09c\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@        \"_number\": \"2\", @@@",
-      "@@@STEP_LOG_LINE@json.output@        \"ref\": \"refs/changes/72/607472/2\"@@@",
+      "@@@STEP_LOG_LINE@json.output@        \"_number\": \"7\", @@@",
+      "@@@STEP_LOG_LINE@json.output@        \"ref\": \"refs/changes/56/123456/7\"@@@",
       "@@@STEP_LOG_LINE@json.output@      }@@@",
       "@@@STEP_LOG_LINE@json.output@    }@@@",
       "@@@STEP_LOG_LINE@json.output@  }@@@",
@@ -58,25 +58,25 @@
     "cmd": [
       "python",
       "-u",
-      "RECIPE_MODULE[depot_tools::bot_update]/resources/bot_update.py",
+      "RECIPE_MODULE[depot_tools::bot_update]\\resources\\bot_update.py",
       "--spec-path",
-      "cache_dir = '[CACHE]/git'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra', 'url': 'https://chromium.googlesource.com/infra/infra.git'}]",
+      "cache_dir = '[CACHE]\\\\git'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra', 'url': 'https://chromium.googlesource.com/infra/infra.git'}]",
       "--patch_root",
       "infra",
       "--revision_mapping_file",
       "{\"got_revision\": \"infra\"}",
       "--git-cache-dir",
-      "[CACHE]/git",
+      "[CACHE]\\git",
       "--cleanup-dir",
-      "[CLEANUP]/bot_update",
+      "[CLEANUP]\\bot_update",
       "--output_json",
       "/path/to/tmp/json",
       "--patch_ref",
-      "https://chromium.googlesource.com/infra@refs/changes/72/607472/2",
+      "https://chromium.googlesource.com/infra/infra@refs/changes/56/123456/7",
       "--revision",
       "infra@HEAD"
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
+    "cwd": "[CACHE]\\infra_gclient_with_go",
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -134,111 +134,27 @@
       "-m",
       "Committed patch"
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go/infra",
+    "cwd": "[CACHE]\\infra_gclient_with_go\\infra",
     "infra_step": true,
     "name": "commit git patch"
   },
   {
     "cmd": [
-      "python",
-      "-u",
-      "RECIPE_REPO[depot_tools]/gclient.py",
-      "runhooks"
+      "git",
+      "diff",
+      "--name-only",
+      "HEAD",
+      "HEAD~"
     ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
-    "env_suffixes": {
-      "PATH": [
-        "RECIPE_REPO[depot_tools]"
-      ]
-    },
-    "name": "gclient runhooks"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
-      "go",
-      "version"
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
+    "cwd": "[CACHE]\\infra_gclient_with_go\\infra",
     "infra_step": true,
-    "name": "init infra go env"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
-      "echo",
-      "$GOPATH"
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
-    "name": "echo"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
-      "go",
-      "test",
-      "infra/..."
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
-    "name": "go test"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "test.py",
-      "test",
-      "infra"
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go/infra",
-    "name": "python tests"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "\n        import sys, os\n        print '\n'.join(os.listdir('./'))\n    "
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
-    "name": "dirs"
-  },
-  {
-    "cmd": [
-      "python",
-      "-u",
-      "[CACHE]/infra_gclient_with_go/infra/go/env.py",
-      "python",
-      "RECIPE_REPO[depot_tools]/presubmit_support.py",
-      "--root",
-      "[CACHE]/infra_gclient_with_go/infra",
-      "--commit",
-      "--verbose",
-      "--verbose",
-      "--issue",
-      "607472",
-      "--patchset",
-      "2",
-      "--gerrit_url",
-      "https://chromium-review.googlesource.com",
-      "--gerrit_fetch",
-      "--upstream",
-      "5e03a58dc0850e5137a8ebbce29610670c756aed",
-      "--skip_canned",
-      "CheckTreeIsOpen",
-      "--skip_canned",
-      "CheckBuildbotPendingBuilds"
-    ],
-    "cwd": "[CACHE]/infra_gclient_with_go",
-    "env": {
-      "PRESUBMIT_BUILDER": "1"
-    },
-    "name": "presubmit"
+    "name": "get change list",
+    "stdout": "/path/to/tmp/",
+    "~followup_annotations": [
+      "@@@STEP_LOG_LINE@change list@file_0@@@",
+      "@@@STEP_LOG_LINE@change list@file_1@@@",
+      "@@@STEP_LOG_END@change list@@@"
+    ]
   },
   {
     "jsonResult": null,
