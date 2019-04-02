@@ -46,6 +46,30 @@
       "revId": "98a6af0ce0bd91cd9df4d84bff6e95939c1badbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "caac644b_ee13f176",
+        "filename": "infra/config/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-02T04:19:13Z",
+      "side": 1,
+      "message": "Does it apply to all other repos as well? (luci-py, luci-gae, expect_tests, infra/infra, ...)",
+      "parentUuid": "ea513585_af57749b",
+      "range": {
+        "startLine": 248,
+        "startChar": 30,
+        "endLine": 248,
+        "endChar": 32
+      },
+      "revId": "98a6af0ce0bd91cd9df4d84bff6e95939c1badbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
