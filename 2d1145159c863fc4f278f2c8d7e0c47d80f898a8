@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17427f9e_1b7e1958",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-02T04:31:34Z",
+      "side": 0,
+      "message": "I suspect this has backfired https://crbug.com/948468#c3\n\nAttempt to bring it back https://chromium-review.googlesource.com/c/infra/infra/+/1548757",
+      "revId": "2d1145159c863fc4f278f2c8d7e0c47d80f898a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
