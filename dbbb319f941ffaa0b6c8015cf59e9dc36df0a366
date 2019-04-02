@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "bf7bbbee_6bfcd201",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-02T22:12:56Z",
+      "side": 1,
+      "message": "Sometimes `hidden` is preferred. See:\nhttps://github.com/Polymer/lit-html/issues/395#issuecomment-404368568\nBut with `lit-element` we\u0027ll probably use a switch statement here.",
+      "parentUuid": "953635a5_5dc85a07",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 68
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e548388f_5f5be4c2",
         "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
         "patchSetId": 2
