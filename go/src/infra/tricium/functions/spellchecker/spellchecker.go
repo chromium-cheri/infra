@@ -366,7 +366,21 @@ func loadDictionaryFile() map[string][]string {
 		// "{misspelling}->{fix1, fix2, ...} with the last one
 		// being an optional reason to disable the word.
 		parts := strings.Split(line, "->")
-		fixes := strings.Split(parts[1], ", ")
+		fixes := strings.Split(parts[1], ",")
+
+		// Remove any instances of the misspelling from the suggested fixes and trim whitespace.
+		for i := len(fixes) - 1; i >= 0; i-- {
+			tok := strings.TrimSpace(fixes[i])
+
+			if tok == parts[0] {
+				// If the suggestion matches the misspelling, omit it.
+				fixes = append(fixes[:i], fixes[i+1:]...)
+			} else {
+				// Else ensure we're storing the whitespace-trimmed suggestion.
+				fixes[i] = tok
+			}
+		}
+
 		dictMap[strings.ToLower(parts[0])] = fixes
 	}
 	if err := scanner.Err(); err != nil {
