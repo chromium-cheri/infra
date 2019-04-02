@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6f48e2bd_9c98d49a",
+        "filename": "appengine/monorail/.eslintrc.json",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "The indent rules were default to 0 tabs for cases within switch statements which looked really wrong to me. \n\nRecommended formatting before this rule change: \n\nswitch (e) {\ncase 1:\ncase 2:\n}\n\nAfter\n\nswitch (e) {\n  case 1:\n  case 2:\n}",
+      "parentUuid": "01f64af7_031fc1c9",
+      "range": {
+        "startLine": 8,
+        "startChar": 34,
+        "endLine": 8,
+        "endChar": 44
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "82b3c431_3e9d5dce",
         "filename": "appengine/monorail/static_src/elements/chops/chops-chip/chops-chip.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b26c561_2cbb891f",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-chip/chops-chip.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "Good call. Removing these changes to be saved for the chip input CL.",
+      "parentUuid": "82b3c431_3e9d5dce",
+      "range": {
+        "startLine": 16,
+        "startChar": 13,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9067100d_6d7b625a",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "I think that might be a bad thing to do eventually, but I think it\u0027d require a lot of additions to mr-edit-metadata, which is already quite big, and this CL is also already quite big, so I think I\u0027d prefer to save that for the future.",
+      "parentUuid": "71de67e4_8893179d",
+      "range": {
+        "startLine": 26,
+        "startChar": 13,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "031b9b2d_63164ff1",
         "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
         "patchSetId": 2
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "1c1a7ebe_a9a3dcff",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "Good catch. Fixed. Thanks!",
+      "parentUuid": "031b9b2d_63164ff1",
+      "range": {
+        "startLine": 46,
+        "startChar": 7,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6df6c3a6_e654fa6a",
         "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
         "patchSetId": 2
@@ -105,6 +201,30 @@
       "writtenOn": "2019-04-01T20:24:23Z",
       "side": 1,
       "message": "I *think* it might be better to use dom-if, so that Polymer doesn\u0027t process an element we\u0027ll never going to render.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 68
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "953635a5_5dc85a07",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "I changed to hidden to allow removing the flushes that were done in this element since the DOM node always exists and because dom-if goes away in LitElement: https://github.com/Polymer/lit-element/issues/73 \n\nIIUC the browser does ignore layout for components that are hidden, but the DOM node is still stamped. I\u0027m not sure what the overall performance impact is here. I don\u0027t feel super strongly one way or another.",
+      "parentUuid": "6df6c3a6_e654fa6a",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f8957425_bf39cdaa",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "Done, thanks. This is from the CL that was split.",
+      "parentUuid": "e548388f_5f5be4c2",
+      "range": {
+        "startLine": 213,
+        "startChar": 32,
+        "endLine": 213,
+        "endChar": 40
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "66476c49_0b30593a",
         "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
         "patchSetId": 2
@@ -163,6 +307,48 @@
     },
     {
       "key": {
+        "uuid": "eada76cb_c57e6997",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66476c49_0b30593a",
+      "range": {
+        "startLine": 249,
+        "startChar": 2,
+        "endLine": 249,
+        "endChar": 16
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a3a8a2b_88dadd99",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-multi-input.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e600d95_b764da41",
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bcbb3c4d_d7066333",
         "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-multi-input.test.js",
         "patchSetId": 2
@@ -183,6 +369,30 @@
       "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee0b0d21_12dc1ae1",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-multi-input.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "Done. This comment also made me realize that blocked on bugs are delimitable but not autocompletable, so I changed the logic to be based around explicitly ignoring the comma splitting function for string fields, date fields, and URL fields.",
+      "parentUuid": "bcbb3c4d_d7066333",
+      "range": {
+        "startLine": 110,
+        "startChar": 3,
+        "endLine": 110,
+        "endChar": 4
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -229,6 +439,30 @@
       "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b118f31_f0db303a",
+        "filename": "appengine/monorail/static_src/elements/mr-bulk-approval-update/mr-bulk-approval-update.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-02T22:05:11Z",
+      "side": 1,
+      "message": "Done. This file got formatted because I changed my text editor to autorun ES Lint fix on files when saving them.",
+      "parentUuid": "e30a00d1_86a15f30",
+      "range": {
+        "startLine": 161,
+        "startChar": 8,
+        "endLine": 161,
+        "endChar": 24
+      },
+      "revId": "dbbb319f941ffaa0b6c8015cf59e9dc36df0a366",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
