@@ -412,6 +412,7 @@
     'gs': '22f95fe2f5ef29ab17110f92c7186e2cfde6b419.tar.gz',
     'version': '3.13',
     'implicit': True,  # Required by apache_beam
+    'build_options': ['--without-libyaml'],
   },
   'requests': {
     'version': '2.5.1',
