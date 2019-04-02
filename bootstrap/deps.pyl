@@ -332,10 +332,10 @@
     'implicit': True,  # Required by mock
   },
   'pyOpenSSL': {
-    'version': '0.14',
+    'version': '19.0.0',
     'build': '0',
     'repo': 'external/github.com/pyca/pyopenssl',
-    'rev': '496f40dca9a47c0f1dfe0cd841256485708c8442',
+    'rev': 'c9a71e155f08a4d9af36c97b22df9f4215e6c995',
   },
   'protobuf': {
     'build': '0',
