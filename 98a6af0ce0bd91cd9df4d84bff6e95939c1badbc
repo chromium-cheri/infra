@@ -94,6 +94,30 @@
       "revId": "98a6af0ce0bd91cd9df4d84bff6e95939c1badbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1fd329b2_2bbe245c",
+        "filename": "infra/config/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-02T20:55:01Z",
+      "side": 1,
+      "message": "Switched all CQs to use master.",
+      "parentUuid": "21f50dbd_89c638aa",
+      "range": {
+        "startLine": 248,
+        "startChar": 30,
+        "endLine": 248,
+        "endChar": 32
+      },
+      "revId": "98a6af0ce0bd91cd9df4d84bff6e95939c1badbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
