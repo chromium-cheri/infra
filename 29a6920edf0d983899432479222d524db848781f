@@ -16,6 +16,24 @@
       "revId": "29a6920edf0d983899432479222d524db848781f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "569b8e67_b0f0a789",
+        "filename": "infra/config/luci-scheduler.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-02T03:01:00Z",
+      "side": 1,
+      "message": "Eh, changed back to \"continuously\"",
+      "parentUuid": "36ff06bf_b4138dbb",
+      "revId": "29a6920edf0d983899432479222d524db848781f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
