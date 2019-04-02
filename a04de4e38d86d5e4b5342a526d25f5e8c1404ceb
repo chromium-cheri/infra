@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "4120576e_2b2e7ee2",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metric_store.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-02T22:18:48Z",
+      "side": 1,
+      "message": "nit: time_fn\u003dNone",
+      "range": {
+        "startLine": 145,
+        "startChar": 52,
+        "endLine": 145,
+        "endChar": 59
+      },
+      "revId": "a04de4e38d86d5e4b5342a526d25f5e8c1404ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9625641f_244e9779",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metric_store.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-02T22:18:48Z",
+      "side": 1,
+      "message": "nit: fields_values, to match what\u0027s used in iter_targets_with_start_times",
+      "range": {
+        "startLine": 152,
+        "startChar": 16,
+        "endLine": 152,
+        "endChar": 28
+      },
+      "revId": "a04de4e38d86d5e4b5342a526d25f5e8c1404ceb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de7857aa_3501871d",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metric_store_test.py",
         "patchSetId": 2
