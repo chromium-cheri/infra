@@ -60,20 +60,26 @@ type UpdateFunc func(dutID string, labels *inventory.SchedulableLabels) error
 // returns a Store that should be closed to update the inventory with
 // any changes to the info, using a supplied UpdateFunc.  If
 // UpdateFunc is nil, the inventory is not updated.
-func Load(ctx context.Context, b *swmbot.Info, f UpdateFunc) (*Store, error) {
+//
+// When noCache is true, Load ensures that loaded inventory information is
+// up-to-date from the source of truth. Load may take longer to execute with
+// noCache because it needs to wait for caches to be updated.
+func Load(ctx context.Context, b *swmbot.Info, noCache bool, f UpdateFunc) (*Store, error) {
 	ctx, err := swmbot.WithSystemAccount(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
-	c, err := swmbot.InventoryClient(ctx, b)
+
+	var resp *fleet.GetDutInfoResponse
+	if noCache {
+		resp, err = getUncachedDutInfo(ctx, b)
+	} else {
+		resp, err = getCachedDutInfo(ctx, b)
+	}
 	if err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
-	req := fleet.GetDutInfoRequest{Id: b.DUTID}
-	resp, err := c.GetDutInfo(ctx, &req)
-	if err != nil {
-		return nil, errors.Annotate(err, "load DUT host info").Err()
-	}
+
 	var d inventory.DeviceUnderTest
 	if err := proto.Unmarshal(resp.Spec, &d); err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
@@ -83,4 +89,20 @@ func Load(ctx context.Context, b *swmbot.Info, f UpdateFunc) (*Store, error) {
 		oldLabels:  proto.Clone(d.GetCommon().GetLabels()).(*inventory.SchedulableLabels),
 		updateFunc: f,
 	}, nil
+}
+
+func getUncachedDutInfo(ctx context.Context, b *swmbot.Info) (*fleet.GetDutInfoResponse, error) {
+	c, err := swmbot.InventoryClient(ctx, b)
+	if err != nil {
+		return nil, errors.Annotate(err, "load DUT host info").Err()
+	}
+	req := fleet.GetDutInfoRequest{Id: b.DUTID}
+	resp, err := c.GetDutInfo(ctx, &req)
+	if err != nil {
+		return nil, errors.Annotate(err, "load DUT host info").Err()
+	}
+	return resp, nil
+}
+
+func getCachedDutInfo(ctx context.Context, b *swmbot.Info) (*fleet.GetDutInfoResponse, error) {
 }

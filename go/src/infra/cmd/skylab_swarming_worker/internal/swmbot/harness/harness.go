@@ -36,7 +36,8 @@ type Info struct {
 	DUTName    string
 	BotInfo    *swmbot.LocalState
 
-	labelUpdater labelUpdater
+	fetchUncachedDUTInfo bool
+	labelUpdater         labelUpdater
 
 	// err tracks errors during setup to simplify error handling
 	// logic.
@@ -118,7 +119,7 @@ func (i *Info) loadDUTInfo(ctx context.Context, b *swmbot.Info) *inventory.Devic
 	if i.err != nil {
 		return nil
 	}
-	dis, err := dutinfo.Load(ctx, b, i.labelUpdater.update)
+	dis, err := dutinfo.Load(ctx, b, i.fetchUncachedDUTInfo, i.labelUpdater.update)
 	if err != nil {
 		i.err = err
 		return nil
