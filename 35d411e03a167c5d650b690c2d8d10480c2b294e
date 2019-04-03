@@ -16,6 +16,24 @@
       "revId": "35d411e03a167c5d650b690c2d8d10480c2b294e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea0b21e7_0e85653c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-03T22:02:18Z",
+      "side": 1,
+      "message": "The intended use of this API is documented:\n\nhttps://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto#107\n\ninternal, repair task only\n\nChanging the RPC name is out of scope for this fix.\n\n\u003e Does this belong in unpackUpdateDutLabelsRequest instead?\n\nNo because unpackUpdateDutLabelsRequest doesn\u0027t have access to the current inventory state, only the request.",
+      "parentUuid": "99260c10_283dff7f",
+      "revId": "35d411e03a167c5d650b690c2d8d10480c2b294e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
