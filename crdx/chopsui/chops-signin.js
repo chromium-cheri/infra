@@ -144,6 +144,14 @@
     if (!user) return {};
     const response = user.getAuthResponse();
     if (!response) return {};
+    // The user is not signed in.
+    if (response.expires_at === undefined) return {};
+    if (response.expires_at < new Date().getTime()) {
+      // The token has expired, so reload it.
+      response = user.reloadAuthResponse();
+      if (!response) return {};
+    }
+
     return {Authorization: response.token_type + ' ' + response.access_token};
   };
 
