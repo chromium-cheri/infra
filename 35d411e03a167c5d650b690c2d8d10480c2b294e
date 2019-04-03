@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99260c10_283dff7f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-03T21:56:48Z",
+      "side": 1,
+      "message": "This comment and this code being here is a bit mysterious. It\u0027s not clear that this function is only used by Repair jobs.\n\nDoes this belong in unpackUpdateDutLabelsRequest instead?\n\nOr, should we return an error rather than silently dropping the update request here? The API doesn\u0027t make it obvious that it can\u0027t be used for updating pool labels, and if some future client decides to do so then it will be confusing for their pool label updates to silently be ignored; loudly failing would be better. And in today\u0027s case of repair jobs, the only harm would be to repair jobs that are running while a DUT is moved amongst pools.",
+      "revId": "35d411e03a167c5d650b690c2d8d10480c2b294e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
