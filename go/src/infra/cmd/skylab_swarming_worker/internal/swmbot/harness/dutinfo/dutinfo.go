@@ -9,9 +9,12 @@ package dutinfo
 import (
 	"context"
 	"log"
+	"time"
 
 	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/retry"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot"
@@ -60,20 +63,30 @@ type UpdateFunc func(dutID string, labels *inventory.SchedulableLabels) error
 // returns a Store that should be closed to update the inventory with
 // any changes to the info, using a supplied UpdateFunc.  If
 // UpdateFunc is nil, the inventory is not updated.
-func Load(ctx context.Context, b *swmbot.Info, f UpdateFunc) (*Store, error) {
+//
+// When noCache is true, Load ensures that loaded inventory information is
+// up-to-date from the source of truth. Load may take longer to execute with
+// noCache because it needs to wait for caches to be updated.
+func Load(ctx context.Context, b *swmbot.Info, noCache bool, f UpdateFunc) (*Store, error) {
 	ctx, err := swmbot.WithSystemAccount(ctx)
 	if err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
+
 	c, err := swmbot.InventoryClient(ctx, b)
 	if err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
-	req := fleet.GetDutInfoRequest{Id: b.DUTID}
-	resp, err := c.GetDutInfo(ctx, &req)
+	var resp *fleet.GetDutInfoResponse
+	if noCache {
+		resp, err = getUncached(ctx, c, b.DUTID)
+	} else {
+		resp, err = getCached(ctx, c, b.DUTID)
+	}
 	if err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
+
 	var d inventory.DeviceUnderTest
 	if err := proto.Unmarshal(resp.Spec, &d); err != nil {
 		return nil, errors.Annotate(err, "load DUT host info").Err()
@@ -83,4 +96,66 @@ func Load(ctx context.Context, b *swmbot.Info, f UpdateFunc) (*Store, error) {
 		oldLabels:  proto.Clone(d.GetCommon().GetLabels()).(*inventory.SchedulableLabels),
 		updateFunc: f,
 	}, nil
+}
+
+// getCached obtains DUT info from the inventory service ignoring cache
+// freshness.
+func getCached(ctx context.Context, c fleet.InventoryClient, DUTID string) (*fleet.GetDutInfoResponse, error) {
+	resp, err := c.GetDutInfo(ctx, &fleet.GetDutInfoRequest{Id: DUTID})
+	if err != nil {
+		return nil, errors.Annotate(err, "get uncached").Err()
+	}
+	return resp, nil
+}
+
+// getUncached obtains DUT info from the inventory service ensuring that
+// returned info is up-to-date with the source of truth.
+func getUncached(ctx context.Context, c fleet.InventoryClient, DUTID string) (*fleet.GetDutInfoResponse, error) {
+	var resp *fleet.GetDutInfoResponse
+	start := time.Now().UTC()
+	f := func() error {
+		r, err := getCached(ctx, c, DUTID)
+		if err != nil {
+			return err
+		}
+		if err := ensureResponseUpdatedSince(r, start); err != nil {
+			return err
+		}
+		resp = r
+		return nil
+	}
+
+	if err := retry.Retry(ctx, cacheRefreshRetryFactory, f, retry.LogCallback(ctx, "dutinfo.getCached")); err != nil {
+		return nil, errors.Annotate(err, "get cached").Err()
+	}
+	return resp, nil
+}
+
+// cacheRefreshRetryFactory is a retry.Factory to configure retries to wait for
+// inventory cache to be refreshed.
+func cacheRefreshRetryFactory() retry.Iterator {
+	// Cache is refreshed via a cron task that runs every minute or so.
+	// Retry at: 10s, 30s, 70s, 2m10s, 3m10s, 4m10s, 5m10s
+	return &retry.ExponentialBackoff{
+		Limited: retry.Limited{
+			Delay: 10 * time.Second,
+			// Leave a little headroom for the last retry at 5m10s.
+			MaxTotal: 5*time.Minute + 20*time.Second,
+		},
+		MaxDelay: 1 * time.Minute,
+	}
+}
+
+func ensureResponseUpdatedSince(r *fleet.GetDutInfoResponse, t time.Time) error {
+	if r.Updated == nil {
+		return errors.Reason("ensure uncached response: updated field is nil").Err()
+	}
+	u, err := ptypes.Timestamp(r.Updated)
+	if err != nil {
+		return errors.Annotate(err, "ensure uncached response").Err()
+	}
+	if t.After(u) {
+		return errors.Reason("ensure uncached response: last update %s before start", t.Sub(u).String()).Err()
+	}
+	return nil
 }

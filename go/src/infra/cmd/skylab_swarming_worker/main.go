@@ -65,6 +65,7 @@ type args struct {
 	taskName            string
 	logdogAnnotationURL string
 	adminService        string
+	uncachedInventory   bool
 	xClientTest         bool
 	xKeyvals            map[string]string
 	xProvisionLabels    []string
@@ -80,6 +81,8 @@ func parseArgs() *args {
 		"LogDog annotation URL, like logdog://HOST/PROJECT/PREFIX/+/annotations")
 	flag.StringVar(&a.adminService, "admin-service", "",
 		"Admin service host, e.g. foo.appspot.com")
+	flag.BoolVar(&a.uncachedInventory, "uncached-inventory", false,
+		"Use uncached inventory information. This flag can increase task runtime.")
 	flag.BoolVar(&a.xClientTest, "client-test", false,
 		"This is a client side test")
 	flag.Var(lflag.CommaList(&a.xProvisionLabels), "provision-labels",
@@ -111,11 +114,7 @@ func mainInner(a *args) error {
 		return err
 	}
 	defer annotWriter.Close()
-	var ho []harness.Option
-	if updatesInventory(a.taskName) {
-		ho = append(ho, harness.UpdateInventory("repair"))
-	}
-	i, err := harness.Open(ctx, b, ho...)
+	i, err := harness.Open(ctx, b, harnessOptions(a)...)
 	if err != nil {
 		return err
 	}
@@ -148,6 +147,17 @@ func mainInner(a *args) error {
 		return err
 	}
 	return nil
+}
+
+func harnessOptions(a *args) []harness.Option {
+	var ho []harness.Option
+	if updatesInventory(a.taskName) {
+		ho = append(ho, harness.UpdateInventory("repair"))
+	}
+	if a.uncachedInventory {
+		ho = append(ho, harness.UseUncachedInventory())
+	}
+	return ho
 }
 
 // updatesInventory returns true if the task should update the inventory
