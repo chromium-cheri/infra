@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import * as constants from './constants';
 
 class NavBar extends LitElement {
@@ -50,6 +51,7 @@ class NavBar extends LitElement {
 
   render() {
     return html`
+    ${unsafeHTML(constants.MaterialLight)}
     <style>
       ul {
         list-style-type: none;

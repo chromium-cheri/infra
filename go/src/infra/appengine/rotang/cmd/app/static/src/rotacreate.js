@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime, Duration} from 'luxon';
 import * as constants from './constants';
 
@@ -290,11 +291,11 @@ class RotaCreate extends LitElement {
         <td>${this.members[idx].Email}</td>
         <td>${this.members[idx].Shift}</td>
         <td>${this.members[idx].TZ}</td>
-        <td><button type="button" @click=${() => {
+        <td><button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => {
     this.memberEditIdx = idx;
   }}><small>&#x270E;</small></td>
         <td>
-          <button type="button" @click=${() => this.rmMember(idx)}>
+          <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.rmMember(idx)}>
             <small>&#x1F5D1;</small>
           </button>
         </td>
@@ -330,7 +331,7 @@ class RotaCreate extends LitElement {
           </select>
       </td>
       <td>
-        <button type="button" @click=${() => this.editMember(idx)}>
+        <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.editMember(idx)}>
           <small>&#x2714;</small>
         </button>
       </td>
@@ -381,7 +382,7 @@ class RotaCreate extends LitElement {
           <option value="${z.name}">${z.description}</option>
         `)}
       </select>
-      <button type="button" @click=${() => this.addMember()}>Add</button>
+      <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.addMember()}>Add</button>
     `;
     if (this.showAddMember) {
       return addMemberForm;
@@ -426,7 +427,7 @@ class RotaCreate extends LitElement {
               <td>${s.Name}</td>
               <td>${s.Duration}</td>
               <td>
-                <button type="button" @click=${() => this.rmShift(idx)}>
+                <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.rmShift(idx)}>
                   <small>&#x1F5D1;</small>
                 </button>
               </td>
@@ -459,7 +460,7 @@ class RotaCreate extends LitElement {
     const addShiftForm = html`
       Name: <input type="text" id="shiftName">
       Duration: <input type="number" id="shiftDuration">
-      <button type="button" @click=${() => this.addShift()}>Add</button>
+      <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.addShift()}>Add</button>
     `;
     if (this.showAddShift) {
       return addShiftForm;
@@ -724,6 +725,7 @@ class RotaCreate extends LitElement {
     if (this.configFixed) {
       url = '/modifyrota';
     }
+    this.updateState = html`<div class="mdl-spinner mdl-js-spinner is-active"></div>`;
     try {
       const res = await fetch(url, {
         method: 'POST',
@@ -778,6 +780,7 @@ class RotaCreate extends LitElement {
   render() {
     this.fixConfig();
     return html`
+    ${unsafeHTML(constants.MaterialLight)}
   <style>
     .altrow {
       font-size: small;

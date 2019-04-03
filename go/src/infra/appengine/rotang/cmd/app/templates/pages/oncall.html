@@ -1,9 +1,10 @@
 <!DOCTYPE html>
 <title>oncall</title>
 <body>
+  {{.MaterialLight}}
   {{.FeedbackButton}}
 <script src="/static/dist/bundle.js"></script>
-<nav-bar page="oncall" logoutURL="{{.LogoutURL}}"></nav-bar>
+{{.FixedHeaderNav}}
 {{if .Rotas}}
 <fieldset>
   <legend>Oncall</legend>
@@ -15,4 +16,5 @@
 <rota-shift-swap shifts='{{.Current}}' neededMembers='{{.NumOncall}}'>
   </rota-shift-swap>
 {{end}}
+{{.FixedHeaderNavClose}}
 </body>

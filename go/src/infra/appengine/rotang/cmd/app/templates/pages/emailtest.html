@@ -2,11 +2,12 @@
 <html>
 <head>
   <title>Test Email</title>
+  {{.MaterialLight}}
   {{.FeedbackButton}}
 </head>
 <body>
 <script src="/static/dist/bundle.js"></script>
-<nav-bar page="emailtest" logoutURL={{.LogoutURL}}></nav-bar>
+{{.FixedHeaderNav}}
 
 <h2>Rotations you own or are a member of</h2>
 
@@ -30,7 +31,6 @@
 
 <br>
 <br>
-
-
+{{.FixedHeaderNavClose}}
 </body>
 </html>

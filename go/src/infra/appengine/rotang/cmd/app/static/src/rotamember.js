@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 
@@ -107,7 +108,7 @@ class RotaMember extends LitElement {
           <td><input type="date" id="from"></td>
           <td><input type="date" id="to"></td>
           <td><input type="text" id="comment"></td>
-          <td><button type="button" @click=${() => this.addOOOInput()}>Add</td>
+          <td><button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.addOOOInput()}>Add</td>
         </tbody>
       </table>
     </form>
@@ -135,7 +136,7 @@ class RotaMember extends LitElement {
               </td>
               <td>${ooo.Comment}</td>
               <td>
-                <button type="button" @click=${() =>
+                <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() =>
                     this.rmOOO(idx)}><small>&#x1F5D1;</small>
                 </button>
               </td>
@@ -154,6 +155,7 @@ class RotaMember extends LitElement {
       `;
     }
     return html`
+      ${unsafeHTML(constants.MaterialLight)}
       <table id="shifts" class="ooo">
         <tbody>
           ${this.info.Shifts.map((s) => html`
@@ -187,7 +189,7 @@ class RotaMember extends LitElement {
       return;
     }
     return html`
-      <button type="button" @click=${() => this.sendJSON()}>Update</button>
+      <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.sendJSON()}>Update</button>
       <small>${this.updateState && this.updateState}</small>
     `;
   }
