@@ -135,7 +135,6 @@ export class MrMultiInput extends PolymerElement {
 
   setValues(values) {
     this.initialValues = values;
-
     this.reset();
   }
 
