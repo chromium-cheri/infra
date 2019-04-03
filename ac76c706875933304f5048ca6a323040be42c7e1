@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fa386deb_d0136daf",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-03T23:39:43Z",
+      "side": 1,
+      "message": "This is not really appropriate, since this code has nothing to do with grpc (and also it will be one and only grpc error emitted by this code). Please just use fmt.Errorf(...) for consistency with the rest.",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 22
+      },
+      "revId": "ac76c706875933304f5048ca6a323040be42c7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
