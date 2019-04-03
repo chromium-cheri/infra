@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4eaf5696_284b0270",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-04-03T22:03:59Z",
+      "side": 1,
+      "message": "I prefer we introduce a new url schema for history: analysis.chromium.org/p/chromium/history.\n\nI know that right now we\u0027re still using parameters to decide which view to show, but that should definitely be refactored and fixed, and having a history url schema aligns with this goal in long term and leads to a cleaner design: one type of url schema corresponds to one type of template file.\n\nEventually, we\u0027ll just rename the project_view.html to history.html to support charts and coverage history of dir/component/file.",
+      "range": {
+        "startLine": 833,
+        "startChar": 4,
+        "endLine": 833,
+        "endChar": 78
+      },
+      "revId": "b1a909b3c55e78ec4471e00734e329a8af4b6c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
