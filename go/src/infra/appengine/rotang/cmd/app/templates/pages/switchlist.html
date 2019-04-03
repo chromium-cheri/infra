@@ -2,11 +2,12 @@
 <html>
 <head>
   <title>Switch Rotation</title>
-  {{.FeedbackButton}}
+  {{template "Feedback"}}
+  {{template "MDL"}}
 </head>
 <body>
 <script src="/static/dist/bundle.js"></script>
-<nav-bar page="migrate" logoutURL="{{.LogoutURL}}"></nav-bar>
+{{template "FixedHeaderNav"}}
 
 {{if not .Rotas}}
 <i>No rotas managed</i>
@@ -27,7 +28,7 @@
        <td>
          <form action="switchrota">
            {{if $c.Config.Enabled}}<small><i><em>migrated</em></i></small>{{else}}
-            <button type="submit" name="name" value="{{$c.Config.Name}}">Migrate</button>
+            <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="submit" name="name" value="{{$c.Config.Name}}">Migrate</button>
            {{end}}
          </form>
        </td>
@@ -36,5 +37,6 @@
   </tbody>
 </table>
 {{end}}
+{{template "FixedHeaderNavClose"}}
 </body>
 </html>

@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 
@@ -123,7 +124,7 @@ class RotaShiftSwap extends LitElement {
       return;
     }
     return html`
-      <button type="button"
+      <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button"
         @click=${() => this.removeMember(splitIdx, shiftIdx, oncallIdx)}>
         <small>-</small>
       </button>
@@ -154,7 +155,7 @@ class RotaShiftSwap extends LitElement {
       <tr>
         <td>
           ${this.selectOnCallers(splitIdx, shiftIdx, i, ss.Members)}
-          <button type="button" @click=
+          <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=
             ${() => this.addMember(splitIdx, shiftIdx)}>
         <small>+</small>
         </button>
@@ -183,6 +184,7 @@ class RotaShiftSwap extends LitElement {
       }
     }
     return html`
+      ${unsafeHTML(constants.MaterialLight)}
       <style>
         #shifts {
           font-size: small;
@@ -223,7 +225,7 @@ class RotaShiftSwap extends LitElement {
           <legend>Current shifts</legend>
           ${this.currentShifts()}
             <br>
-              <button type="button" @click=${() => this.sendJSON()}>
+              <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.sendJSON()}>
               Swap Shifts</button>
               <small>${this.updateState && this.updateState}</small>
           </table>
