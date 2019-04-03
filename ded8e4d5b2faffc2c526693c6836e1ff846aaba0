@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b227da7d_7965fc1b",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-03T16:51:00Z",
+      "side": 1,
+      "message": "Not sure if adding unittests here is worthwhile.\nI worry that unittests will not be useful because:\n- I\u0027ll end up testing the retry.Retry implementation\n- I will have to provide a fake \"updated\" timestamp value, which is the key integration point that needs testing here.",
+      "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
