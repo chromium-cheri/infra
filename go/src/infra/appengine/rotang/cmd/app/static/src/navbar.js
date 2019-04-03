@@ -1,4 +1,6 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {ChopsHeader} from '@chopsui/chops-header/chops-header';
+import {ChopsLogin} from '@chopsui/chops-login';
 import * as constants from './constants';
 
 class NavBar extends LitElement {
@@ -6,6 +8,7 @@ class NavBar extends LitElement {
     return {
       page: {},
       logoutURL: {},
+      user: {},
     };
   }
 
@@ -39,13 +42,6 @@ class NavBar extends LitElement {
       return html`<li><a class="active" href="/switchlist">Migrate</a></li>`;
     }
     return html`<li><a href="/switchlist">Migrate</a></li>`;
-  };
-
-  logout() {
-    return html`<li class="logout">
-        <a style="background-color:#00d3f3"
-          href="${this.logoutURL}">Logout</a>
-      </li>`;
   };
 
   render() {
@@ -83,13 +79,21 @@ class NavBar extends LitElement {
       .logout {
         float: right;
       }
+
+      chops-header {
+        height: 40px;
+      }
     </style>
+    <chops-header appTitle="rota-ng">
+      <chops-login loginUrl="${this.loginUrl}" logoutUrl="${this.logoutURL}"
+        user="${this.user}">
+      </chops-login>
+    </chops-header>
     <ul>
       ${this.home()}
       ${this.rota()}
       ${this.oncall()}
       ${this.migrate()}
-      ${this.logout()}
     </ul>
     `;
   }
