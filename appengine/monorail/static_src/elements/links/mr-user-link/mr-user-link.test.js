@@ -12,6 +12,7 @@ let element;
 suite('mr-user-link', () => {
   setup(() => {
     element = document.createElement('mr-user-link');
+    element.mapStateToProps = () => {};
     document.body.appendChild(element);
   });
 
@@ -25,11 +26,43 @@ suite('mr-user-link', () => {
 
 
   test('no link when no userId', () => {
-    element.displayName = 'Hello world';
     flush();
 
-    expect(element.$.userLink).be.hidden;
-    expect(element.$.userText).be.visible;
-    assert.equal(element.$.userText.textContent.trim(), 'Hello world');
+    expect(element.shadowRoot.querySelector('#availability')).be.hidden;
+    expect(element.shadowRoot.querySelector('#userLink')).be.hidden;
+  });
+
+  test('link when userId', () => {
+    element.userRef = {userId: '1234', displayName: 'test@example.com'};
+    flush();
+
+    const userLink = element.shadowRoot.querySelector('#userLink');
+    expect(element.shadowRoot.querySelector('#availability')).be.hidden;
+    expect(userLink).be.visible;
+    assert.equal(userLink.textContent.trim(), 'test@example.com');
+    assert.isTrue(userLink.href.endsWith('/u/1234'));
+  });
+
+  test('show availability', () => {
+    element.userRef = {userId: '1234', displayName: 'test@example.com'};
+    element.referencedUsers = new Map(
+      [['test@example.com', {availability: 'foo'}]]);
+    element.showAvailability = true;
+    flush();
+
+    const availability = element.shadowRoot.querySelector('#availability');
+    expect(element.shadowRoot.querySelector('#userLink')).be.visible;
+    expect(availability).be.visible;
+    assert.equal(availability.title, 'foo');
+  });
+
+  test('dont show availability', () => {
+    element.userRef = {userId: '1234', displayName: 'test@example.com'};
+    element.referencedUsers = new Map(
+      [['test@example.com', {availability: 'foo'}]]);
+    flush();
+
+    expect(element.shadowRoot.querySelector('#availability')).be.visible;
+    expect(element.shadowRoot.querySelector('#userLink')).be.hidden;
   });
 });
