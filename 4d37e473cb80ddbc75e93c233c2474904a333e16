@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c811125d_4443baaa",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-04-03T23:07:31Z",
+      "side": 1,
+      "message": "call getAuthorizationHeaders here to start the cycle of setting the reload timer even if nothing else calls getAuthorizationHeaders.",
+      "revId": "4d37e473cb80ddbc75e93c233c2474904a333e16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
