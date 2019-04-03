@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0e97bcd_80d4b5d5",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-03T22:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7c809f6_f41f7f8a",
+      "range": {
+        "startLine": 70,
+        "startChar": 47,
+        "endLine": 70,
+        "endChar": 54
+      },
+      "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "390becaf_a5eee85d",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f641af3_9e9bf0e7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-03T22:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "390becaf_a5eee85d",
+      "range": {
+        "startLine": 106,
+        "startChar": 40,
+        "endLine": 106,
+        "endChar": 48
+      },
+      "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "b75861ff_098c741d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-03T22:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "083e88e3_9727007e",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 10
+      },
+      "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7fc9b47_7e934ecf",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
         "patchSetId": 3
@@ -117,6 +189,30 @@
       "writtenOn": "2019-04-03T19:58:23Z",
       "side": 1,
       "message": "comment: The canonical use case for Exponential backoff is collisions on a shared medium.  Basically an ad hoc cooperation protocol between two clients without a complex negotiation.\n\nSince we\u0027re just waiting for a regular cron job this is overkill, just wait 15 seconds 5-6 times or some other simple scheme.",
+      "range": {
+        "startLine": 139,
+        "startChar": 15,
+        "endLine": 139,
+        "endChar": 33
+      },
+      "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76ab385_33e66791",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-03T22:36:53Z",
+      "side": 1,
+      "message": "The scheme here was intentional. The cron task has ~1 minute wait, so I want to try somewhat aggressively within that minute (to bring the average wait time to closer to 30 seconds), but don\u0027t want to check as often after that (only once a minute) since there\u0027s likely some problem with the inventory refresh if it takes \u003e 1 minute.",
+      "parentUuid": "c7fc9b47_7e934ecf",
       "range": {
         "startLine": 139,
         "startChar": 15,
@@ -152,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "756136ea_852a0c14",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/options.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-03T22:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7aa55261_c9d4a9a6",
+      "range": {
+        "startLine": 20,
+        "startChar": 55,
+        "endLine": 21,
+        "endChar": 37
+      },
+      "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d4a19ce_87b30945",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/options.go",
         "patchSetId": 3
@@ -175,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "a6f76627_f0fff0bd",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/options.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-03T22:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d4a19ce_87b30945",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 12
+      },
+      "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a22b65ff_d4f775e3",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 3
@@ -195,6 +339,30 @@
       "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ea1b1ec_ecac5dd8",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-03T22:36:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a22b65ff_d4f775e3",
+      "range": {
+        "startLine": 84,
+        "startChar": 37,
+        "endLine": 84,
+        "endChar": 55
+      },
+      "revId": "ded8e4d5b2faffc2c526693c6836e1ff846aaba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
