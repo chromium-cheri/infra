@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5fcccd3_042f9b6b",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-03T21:47:33Z",
+      "side": 1,
+      "message": "\u003e \u0027textRuns\u0027 is never reassigned. Use \u0027const\u0027 instead.\n\u003e To disable, add: // eslint-disable-line prefer-const\n\nPlease Fix",
+      "parentUuid": "ddbc6ec3_e28193ef",
+      "range": {
+        "startLine": 224,
+        "startChar": 6,
+        "endLine": 224,
+        "endChar": 14
+      },
+      "revId": "65a00b687ea35fe7a7488c84ffbe9753efc29d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c829bc58_5202f0cc",
+        "filename": "appengine/monorail/static_src/autolink.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-03T21:47:33Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 8 spaces but found 10.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "55f6cdeb_468ae30e",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 285,
+        "endChar": 10
+      },
+      "revId": "65a00b687ea35fe7a7488c84ffbe9753efc29d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eba3c850_ae01f777",
+        "filename": "appengine/monorail/static_src/autolink.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-03T21:47:33Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 8 spaces but found 10.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "efdd420f_d1aafaac",
+      "range": {
+        "startLine": 286,
+        "startChar": 0,
+        "endLine": 286,
+        "endChar": 10
+      },
+      "revId": "65a00b687ea35fe7a7488c84ffbe9753efc29d96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
