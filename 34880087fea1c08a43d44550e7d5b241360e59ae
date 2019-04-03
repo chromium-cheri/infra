@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ceaa0828_e5ffdc4b",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-04-03T21:33:30Z",
+      "side": 1,
+      "message": "This method returns a promise, not an auth response.\nhttps://developers.google.com/identity/sign-in/web/reference\n\nPlease see this CL:\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1447414",
+      "revId": "34880087fea1c08a43d44550e7d5b241360e59ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
