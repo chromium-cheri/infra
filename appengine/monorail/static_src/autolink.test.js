@@ -273,14 +273,18 @@ suite('autolink', () => {
 
     test('test short link regex string', () => {
       const shortLinkRE = refRegs[0];
-      const str = 'go/shortlinks ./_go/shortlinks bo/short bo/1234  https://who/shortlinks go/hey/?wct=(go)';
+      const str =
+        'go/shortlinks ./_go/shortlinks bo/short bo/1234  ' +
+        'https://who/shortlinks go/hey/?wct=(go)';
       let match;
       let actualMatches = [];
       while ((match = shortLinkRE.exec(str)) !== null) {
         actualMatches.push(match[0]);
       }
       assert.deepEqual(
-          actualMatches, ['go/shortlinks', 'https://who/shortlinks', 'go/hey/?wct=(go)']);
+          actualMatches,
+          ['go/shortlinks', ' https://who/shortlinks', ' go/hey/?wct=(go)']
+      );
     });
 
     test('test numeric short link regex string', () => {
@@ -291,12 +295,11 @@ suite('autolink', () => {
       while ((match = shortNumLinkRE.exec(str)) !== null) {
         actualMatches.push(match[0]);
       }
-      assert.deepEqual(
-          actualMatches, ['omg/123', 'cl/123', 'b/1234']);
+      assert.deepEqual(actualMatches, [' omg/123', ' b/1234']);
     });
 
     test('test implied link regex string', () => {
-      const impliedLinkRE = refRegs[3];
+      const impliedLinkRE = refRegs[2];
       const str = 'incomplete.com .help.com hey.net/other="(blah)"';
       let match;
       let actualMatches = [];
@@ -304,28 +307,32 @@ suite('autolink', () => {
         actualMatches.push(match[0]);
       }
       assert.deepEqual(
-          actualMatches, ['incomplete.com', 'help.com', 'hey.net/other="(blah)"']);
+          actualMatches, ['incomplete.com', ' hey.net/other="(blah)"']);
     });
 
     test('test full link regex string', () => {
-      const isLinkRE = refRegs[2];
-      const str = 'https://www.go.com nospacehttps://www.blah.com http://website.net/other="(}])"><)'
+      const isLinkRE = refRegs[3];
+      const str =
+        'https://www.go.com ' +
+        'nospacehttps://www.blah.com http://website.net/other="(}])"><)';
       let match;
       let actualMatches = [];
       while ((match = isLinkRE.exec(str)) !== null) {
         actualMatches.push(match[0]);
       }
       assert.deepEqual(
-          actualMatches, ['https://www.go.com', 'http://website.net/other="(}])">']);
+          actualMatches,
+          ['https://www.go.com', 'http://website.net/other="(}])">']);
     });
 
     test('Replace URL plain text', () => {
-      const match = refRegs[3].exec('link here: (website.net/other="here").');
-      refRegs[3].lastIndex = 0;
+      const match = refRegs[2].exec('link here: (website.net/other="here").');
+      refRegs[2].lastIndex = 0;
       const actualTextRuns = replacer(match);
       assert.deepEqual(
           actualTextRuns,
-          [{tag: 'a',
+          [{content: '('},
+           {tag: 'a',
             href: 'https://website.net/other="here"',
             content: 'website.net/other="here"',
            },
@@ -334,8 +341,8 @@ suite('autolink', () => {
     });
 
     test('Replace URL existing http', () => {
-      const match = refRegs[2].exec('link here: (https://website.net/other="here").');
-      refRegs[2].lastIndex = 0;
+      const match = refRegs[3].exec('link here: (https://website.net/other="here").');
+      refRegs[3].lastIndex = 0;
       const actualTextRuns = replacer(match);
       assert.deepEqual(
           actualTextRuns,
@@ -347,17 +354,50 @@ suite('autolink', () => {
       );
     });
 
+    test('Replace URL with short-link as substring', () => {
+      const match = refRegs[3].exec('https://website.net/who/me/yes/you');
+      refRegs[3].lastIndex = 0;
+      const actualTextRuns = replacer(match);
+
+      assert.deepEqual(
+          actualTextRuns,
+          [{tag: 'a',
+            href: 'https://website.net/who/me/yes/you',
+            content: 'https://website.net/who/me/yes/you',
+           }]
+      );
+
+      // Short link re doesn't match.
+      refRegs[0].lastIndex = 0;
+      assert.isNull(refRegs[0].exec('https://website.net/who/me/yes/you'));
+    });
+
     test('Replace short-link plain text', () => {
       const match = refRegs[0].exec('link here: (who/me).');
       refRegs[0].lastIndex = 0;
       const actualTextRuns = replacer(match);
       assert.deepEqual(
           actualTextRuns,
-          [{tag: 'a',
+          [{content: '('},
+           {tag: 'a',
             href: 'http://who/me',
             content: 'who/me',
            },
            {content: ').'}]
+      );
+    });
+
+    test('Replace short-link plain text initial characters', () => {
+      const match = refRegs[0].exec('link here: who/me');
+      refRegs[0].lastIndex = 0;
+      const actualTextRuns = replacer(match);
+      assert.deepEqual(
+          actualTextRuns,
+          [{content: ' '},
+           {tag: 'a',
+            href: 'http://who/me',
+            content: 'who/me',
+           }]
       );
     });
 
@@ -367,7 +407,8 @@ suite('autolink', () => {
       const actualTextRuns = replacer(match);
       assert.deepEqual(
           actualTextRuns,
-          [{tag: 'a',
+          [{content: '('},
+           {tag: 'a',
             href: 'http://who/me',
             content: 'http://who/me',
            },
@@ -564,7 +605,8 @@ suite('autolink', () => {
           actualTextRuns, [
             {content: '<b>no multiline bolding '},
             {tag: 'br'},
-            {content: 'not allowed '},
+            {content: 'not allowed'},
+            {content: ' '},
             {content: 'go/survey', tag: 'a', href: 'http://go/survey'},
             {content: ' is still linked</b>'},
           ]);
