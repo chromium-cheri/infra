@@ -171,7 +171,7 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
           </template>
         </div>
       </template>
-      <template is="dom-if" if="[[_showIssue(issueLoaded, commentsLoaded, issue)]]">
+      <template is="dom-if" if="[[_showIssue(issueLoaded, commentsLoaded, fetchIssueError, issue)]]">
         <div
           class="container-outside"
           on-open-dialog="_onOpenDialog"
@@ -334,8 +334,9 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
     return (issuePermissions || []).includes('deleteissue');
   }
 
-  _showIssue(issueLoaded, commentsLoaded, issue) {
-    return issueLoaded && commentsLoaded && !issue.isDeleted;
+  _showIssue(issueLoaded, commentsLoaded, fetchIssueError, issue) {
+    return issueLoaded && commentsLoaded && !fetchIssueError
+      && !issue.isDeleted;
   }
 
   _isDeleted(issueLoaded, issue) {
