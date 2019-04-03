@@ -16,6 +16,24 @@
       "revId": "6eb7422f1fd8ed71e559b146b814b1c329d2639f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f639ddb_ec8dfd93",
+        "filename": "appengine/monorail/static_src/elements/redux/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-03T23:49:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "439f3c86_ca26533f",
+      "revId": "6eb7422f1fd8ed71e559b146b814b1c329d2639f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
