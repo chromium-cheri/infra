@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <title>rota-ng</title>
 <body>
+{{.MaterialLight}}
 {{.FeedbackButton}}
 <script src="/static/dist/bundle.js"></script>
-<nav-bar page="home" logoutURL={{.LogoutURL}}></nav-bar>
-<h1> rota-ng </h1>
+{{.FixedHeaderNav}}
 <a href="https://docs.google.com/document/d/1WdvMckyfzfx9anU1hLHJ16EuvXv4Keo8aUmSTQRuNp4/edit"> Design </a>
 <br/>
 <p> Rota-NG is used to schedule oncall rotations for primarily Chrome related teams. </p>
@@ -37,4 +37,5 @@ Migrate to RotaNG
 <h4>Member</h4>
 <rota-member></rota-member>
 {{end}}
+{{.FixedHeaderNavClose}}
 </body>

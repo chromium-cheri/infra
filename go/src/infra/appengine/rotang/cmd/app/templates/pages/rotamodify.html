@@ -2,13 +2,15 @@
 <html>
   <head>
     <title>Modify Rotation</title>
+    {{.MaterialLight}}
     {{.FeedbackButton}}
   </head>
   <body>
     <script src="/static/dist/bundle.js"></script>
-    <nav-bar page="rotamodify" logoutURL="{{.LogoutURL}}"></nav-bar>
+    {{.FixedHeaderNav}}
     <h4>Rota Modify</h4>
     <rota-create config="{{.ConfigJSON}}" generators="{{.Generators}}" modifiers={{.Modifiers}}>
     </rota-create>
+    {{.FixedHeaderNavClose}}
   </body>
 </html>

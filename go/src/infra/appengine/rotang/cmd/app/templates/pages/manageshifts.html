@@ -2,10 +2,11 @@
 <html>
   <head>
     <title>Manage shifts</title>
+    {{.MaterialLight}}
     {{.FeedbackButton}}
   </head>
   <script src="/static/dist/bundle.js"></script>
-  <nav-bar page="shifts" logoutURL="{{.LogoutURL}}"></nav-bar>
+  {{.FixedHeaderNav}}
   <body>
     <script src="/static/dist/bundle.js"></script>
     <h4>Shift history</h4>
@@ -17,5 +18,6 @@
     <h4>Generate shifts</h4>
     <rota-shift-generate rota='{{.Rota}}' generators='{{.Generators}}' modifiers='{{.Modifiers}}'>
     </rota-shift-generate>
+    {{.FixedHeaderNavClose}}
   </body>
 </html>

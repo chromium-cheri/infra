@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 
@@ -103,7 +104,7 @@ class RotaShiftCurrent extends LitElement {
       <option value="${oncall.Email}">${oncall.Email}</option>
       ${members.map((o) => html`<option value=${o}>${o}</option>`)}
     </select>
-    <button type="button" @click=${() =>
+    <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() =>
     this.removeMember(splitIdx, shiftIdx, oncallIdx)}>
       <small>-</small>
     </button>
@@ -134,7 +135,7 @@ class RotaShiftCurrent extends LitElement {
       <tr>
         <td>
           ${this.selectOnCallers(splitIdx, shiftIdx, i, ss.Members)}
-          <button type="button" @click=
+          <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=
             ${() => this.addMember(splitIdx, shiftIdx)}>
         <small>+</small>
         </button>
@@ -156,7 +157,7 @@ class RotaShiftCurrent extends LitElement {
             <span class="tooltiptext">
               Clear all shifts from this onwards.
             </span>
-            <button type="button" @click=
+            <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=
                   ${() => this.removeShifts(splitIdx, shiftIdx)}>&#x21e3;
             </button>
           </div>
@@ -173,6 +174,7 @@ class RotaShiftCurrent extends LitElement {
       }
     }
     return html`
+      ${unsafeHTML(constants.MaterialLight)}
       <style>
         .tooltip {
           position: relative;
@@ -238,7 +240,7 @@ class RotaShiftCurrent extends LitElement {
           <legend>Current shifts</legend>
           ${this.currentShifts()}
             <br>
-              <button type="button" @click=${() => this.sendJSON()}>
+              <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.sendJSON()}>
               Update Shifts</button>
               <small>${this.updateState && this.updateState}</small>
           </table>
