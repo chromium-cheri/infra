@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae0ee5b4_87c8a30b",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-03T22:38:24Z",
+      "side": 1,
+      "message": "We still have a boolean switch here, but it\u0027s now a switch on an internal attribute, not exposed in the API of this module.\n\nThe alternative is to set an attribute to either of the function types via the Option, which didn\u0027t seem nicer to me.",
+      "revId": "6949915ed9cc2cedff949da19c3de89777578d04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
