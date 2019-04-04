@@ -9,6 +9,7 @@ import (
 	"fmt"
 	"io"
 	"io/ioutil"
+	"os"
 	"strings"
 	"text/tabwriter"
 	"time"
@@ -106,7 +107,7 @@ func (c *updateDutRun) innerRun(a subcommands.Application, args []string, env su
 	if err != nil {
 		return err
 	}
-	newSpecs, err := getSpecs(c.newSpecsFile, oldSpecs)
+	newSpecs, err := c.getNewSpecs(a, oldSpecs)
 	if err != nil {
 		return err
 	}
@@ -158,15 +159,15 @@ func (c *updateDutRun) tailDeployment(ctx context.Context, w io.Writer, ic fleet
 	return nil
 }
 
-// getSpecs parses the CommonDeviceSpecs from specsFile, or from the user.
+// getNewSpecs obtains new specs for the device.
 //
-// If specsFile is provided, it is parsed.
-// If specsFile is "", getSpecs obtains the specs interactively from the user.
-func getSpecs(specsFile string, oldSpecs *inventory.CommonDeviceSpecs) (*inventory.CommonDeviceSpecs, error) {
-	if specsFile != "" {
-		return parseSpecsFile(specsFile)
+// If c.newSpecsFile is provided, it is parsed.
+// If c.newSpecsFile is "", getNewSpecs obtains the specs interactively from the user.
+func (c *updateDutRun) getNewSpecs(a subcommands.Application, oldSpecs *inventory.CommonDeviceSpecs) (*inventory.CommonDeviceSpecs, error) {
+	if c.newSpecsFile != "" {
+		return parseSpecsFile(c.newSpecsFile)
 	}
-	return userinput.GetDeviceSpecs(oldSpecs, "")
+	return userinput.GetDeviceSpecs(oldSpecs, "", userinput.CLIPrompt(a.GetErr(), os.Stdin, true))
 }
 
 // parseSpecsFile parses device specs from the user provided file.
