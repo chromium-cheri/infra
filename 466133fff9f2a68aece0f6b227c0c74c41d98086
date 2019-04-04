@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b8b32b7b_6f49596b",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-04T14:47:35Z",
+      "side": 0,
+      "message": "This code has not been changed. Just moved out of the else branch and unindented (if branch returns). Actual changes are  above.",
+      "revId": "466133fff9f2a68aece0f6b227c0c74c41d98086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
