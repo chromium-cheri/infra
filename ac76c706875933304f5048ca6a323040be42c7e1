@@ -46,6 +46,30 @@
       "revId": "ac76c706875933304f5048ca6a323040be42c7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e52adad6_9dcb2615",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-04T00:48:52Z",
+      "side": 1,
+      "message": "\u003e This gives the error message an extra bit of context, esp. useful when having a machine process the error. Eg. in tests.\n...\n\u003e Can\u0027t see how this being the only place returning status would be a problem , it\u0027s still an error. Using the code in there is optional.\n\nCode readability requires *consistency* above all.\n\nSure using status.Errorf is not a problem, but it\u0027s not the only way to add context to errors. E.g. luci-go apps extensively use tagged errors, some other project use https://github.com/pkg/errors, and so on. If each committer who touches a code base picks his or her own favorite errors package, the ends result is a mess. \n\nThis code base uses fmt.Errorf(...). To keep it consistent, it either needs to be fully converted to use status.Errorf, or should keep using fmt.Errorf.\n\nAnyway, I don\u0027t really care very much. This code is not really owned by me.",
+      "parentUuid": "3156ba2d_1b7e36bd",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 22
+      },
+      "revId": "ac76c706875933304f5048ca6a323040be42c7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
