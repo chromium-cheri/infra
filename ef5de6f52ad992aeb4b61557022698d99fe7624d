@@ -81,6 +81,30 @@
       "revId": "ef5de6f52ad992aeb4b61557022698d99fe7624d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8b77e7fa_cac3d344",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-04T22:05:16Z",
+      "side": 1,
+      "message": "i\u0027m surprised a step can be in scheduled state. I thought step existence implies state is at least \"STARTED\".",
+      "parentUuid": "c0ee6d00_cec566c0",
+      "range": {
+        "startLine": 439,
+        "startChar": 6,
+        "endLine": 439,
+        "endChar": 48
+      },
+      "revId": "ef5de6f52ad992aeb4b61557022698d99fe7624d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
