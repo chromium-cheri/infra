@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eed9d19c_10a91c84",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-04T20:40:21Z",
+      "side": 1,
+      "message": "inputFunc should probably be called editFunc, userEditFunc, etc.  Input is a little odd since this takes some text and returns modified text.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "c8738dce6c3ae60f0c670d07e7cfacc131a5bab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "febb2e9e_146c9f21",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-04T20:40:21Z",
+      "side": 1,
+      "message": "Needs a doc comment",
+      "revId": "c8738dce6c3ae60f0c670d07e7cfacc131a5bab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99f52ecc_b2b9ee54",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-04T20:40:21Z",
+      "side": 1,
+      "message": "comment: with just one func, having a func type field was fine.  When there\u0027s more funcs, it suggests having a single interface.\n\n type userInteractor interface {\n     UserEdit([]byte) []byte\n     PromptYesNo(string) bool\n }\n\n type terminalUserInteractor ...\n type fakeUserInteractor ...\n // hypothetically, to demonstrate flexibility of interface\n type GUIUserInteractor ...",
+      "revId": "c8738dce6c3ae60f0c670d07e7cfacc131a5bab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dfa6bd4_8f8f30b2",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-04T20:40:21Z",
+      "side": 1,
+      "message": "nit: since you call MustCompile everywhere, you should probably just move that into newRegexpReplacer.",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "c8738dce6c3ae60f0c670d07e7cfacc131a5bab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
