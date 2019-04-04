@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d454fbad_1d418d27",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-04T21:57:10Z",
+      "side": 1,
+      "message": "Done. I still like the comment though.",
+      "parentUuid": "26663090_68c29730",
+      "revId": "ef5de6f52ad992aeb4b61557022698d99fe7624d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1bdb666_64d2330a",
         "filename": "go/src/infra/tools/kitchen/cook.go",
         "patchSetId": 1
@@ -30,6 +48,30 @@
       "writtenOn": "2019-04-04T21:41:38Z",
       "side": 1,
       "message": "TIL, i didn\u0027t realize this was even allowed.",
+      "range": {
+        "startLine": 439,
+        "startChar": 6,
+        "endLine": 439,
+        "endChar": 48
+      },
+      "revId": "ef5de6f52ad992aeb4b61557022698d99fe7624d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0ee6d00_cec566c0",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-04T21:57:10Z",
+      "side": 1,
+      "message": "what do you mean?",
+      "parentUuid": "c1bdb666_64d2330a",
       "range": {
         "startLine": 439,
         "startChar": 6,
