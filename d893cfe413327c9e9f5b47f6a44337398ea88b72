@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f43c9424_8c137a1c",
+        "filename": "go/env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-04T20:45:13Z",
+      "side": 1,
+      "message": "We can teach env.py (and users) to open a proper subshell (so that vpython can hold a lock when the subshell process is running). But it gets confusing very fast (I tried). One ends up with a lot of nested shells.\n\nMaybe we can somehow drop a lock file into vpython venv directory associated with PID of the shell that runs eval `./env.py\u0027?",
+      "parentUuid": "19eb8721_e78f7305",
+      "range": {
+        "startLine": 98,
+        "startChar": 70,
+        "endLine": 98,
+        "endChar": 76
+      },
+      "revId": "d893cfe413327c9e9f5b47f6a44337398ea88b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a2768b3_7fb92515",
         "filename": "go/env.py",
         "patchSetId": 3
@@ -59,6 +83,30 @@
       "writtenOn": "2019-04-04T20:40:01Z",
       "side": 1,
       "message": "nah, not worth fixing.",
+      "parentUuid": "3a2768b3_7fb92515",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "d893cfe413327c9e9f5b47f6a44337398ea88b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b64bf8fc_1ffea127",
+        "filename": "go/env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-04T20:45:13Z",
+      "side": 1,
+      "message": "Done",
       "parentUuid": "3a2768b3_7fb92515",
       "range": {
         "startLine": 99,
