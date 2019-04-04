@@ -257,7 +257,7 @@
     'implicit': True,  # Required by cryptography
   },
   'infra_libs': {
-    'version': '2.0.4',
+    'version': '2.0.6',
     'build': '0',
     'repo': 'infra/infra/packages/infra_libs',
     'rev': '387879b5e467bab05dc2dc9797ec2d8fff1947bd',
