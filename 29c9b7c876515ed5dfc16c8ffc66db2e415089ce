@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "487e44c6_d4b17324",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-04T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23926fc7_f7980ec0",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "adc8da8c_dd7c19e0",
         "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "665e1c73_66563b99",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-04T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc8da8c_dd7c19e0",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6f8c808_5d22b080",
         "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "707f6a8c_3eb6b04d",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-04T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6f8c808_5d22b080",
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39b918b8_51904989",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-04T21:38:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "874f794c_69c35f5a",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +212,24 @@
     },
     {
       "key": {
+        "uuid": "ec843dcb_d4f5b63c",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-04T21:38:08Z",
+      "side": 1,
+      "message": "changed to window.console.error(...)",
+      "parentUuid": "57d6ae47_316945a9",
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d4072b42_f5fcbfdd",
         "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
         "patchSetId": 2
@@ -145,6 +253,30 @@
     },
     {
       "key": {
+        "uuid": "8317ef71_0a0c020c",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-04T21:38:08Z",
+      "side": 1,
+      "message": "changed the gapi callback to remove the script element from document.head. Do you think that\u0027s sufficient? Not sure where else is safe to remove that element.",
+      "parentUuid": "d4072b42_f5fcbfdd",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 32
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19a3b65e_0a74ab6a",
         "filename": "crdx/chopsui-npm/webpack.config.js",
         "patchSetId": 2
@@ -156,6 +288,30 @@
       "writtenOn": "2019-04-04T21:18:05Z",
       "side": 1,
       "message": "Nit: Is this redundant? There seems to only be a chops-signin component.",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 62
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788b3eb8_980b59e5",
+        "filename": "crdx/chopsui-npm/webpack.config.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-04T21:38:08Z",
+      "side": 1,
+      "message": "there *is* a chops-login component. it was added in a previous CL and I neglected to add it here.",
+      "parentUuid": "19a3b65e_0a74ab6a",
       "range": {
         "startLine": 4,
         "startChar": 4,
