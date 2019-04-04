@@ -45,6 +45,30 @@
       "revId": "d893cfe413327c9e9f5b47f6a44337398ea88b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d598930_1bcc3fe2",
+        "filename": "go/env.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-04T20:40:01Z",
+      "side": 1,
+      "message": "nah, not worth fixing.",
+      "parentUuid": "3a2768b3_7fb92515",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 32
+      },
+      "revId": "d893cfe413327c9e9f5b47f6a44337398ea88b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
