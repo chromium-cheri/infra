@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26663090_68c29730",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-04T21:41:38Z",
+      "side": 1,
+      "message": "Have you consider having a function \"isCompleted()\" or \"isFinal()\" on Status struct? \nThen comment won\u0027t be needed.",
+      "revId": "ef5de6f52ad992aeb4b61557022698d99fe7624d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1bdb666_64d2330a",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 439,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-04T21:41:38Z",
+      "side": 1,
+      "message": "TIL, i didn\u0027t realize this was even allowed.",
+      "range": {
+        "startLine": 439,
+        "startChar": 6,
+        "endLine": 439,
+        "endChar": 48
+      },
+      "revId": "ef5de6f52ad992aeb4b61557022698d99fe7624d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
