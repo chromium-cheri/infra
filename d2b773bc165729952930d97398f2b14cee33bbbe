@@ -22,6 +22,30 @@
       "revId": "d2b773bc165729952930d97398f2b14cee33bbbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f3d71c2_1b3bd581",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-04T23:18:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc44703c_2bc6cdee",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "d2b773bc165729952930d97398f2b14cee33bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

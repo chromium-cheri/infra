@@ -301,6 +301,30 @@
     },
     {
       "key": {
+        "uuid": "0fb28355_0b4d0089",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-04T23:18:51Z",
+      "side": 1,
+      "message": "added a handler for gapiScript.onerror, and tested it manually by b0rking the src url and observing dom nodes getting added and removed for the script elements.\n\nSince it removed the \u003cscript\u003e on success or on error, it seems like we\u0027re pretty well covered.  I\u0027ll leave a TODO though.",
+      "parentUuid": "e8cabc96_f45d74d0",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 32
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19a3b65e_0a74ab6a",
         "filename": "crdx/chopsui-npm/webpack.config.js",
         "patchSetId": 2
