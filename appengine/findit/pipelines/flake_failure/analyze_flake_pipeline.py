@@ -78,7 +78,8 @@ class _PerformAutoActionsPipeline(GeneratorPipeline):
         analysis)
 
     # TODO(crbug.com/905754): Call auto actions as an async taskqueue task.
-    flake_analysis_actions.OnCulpritIdentified(analysis_urlsafe_key)
+    flake_analysis_actions.OnCulpritIdentified(analysis_urlsafe_key,
+                                               still_flaky)
 
     if not still_flaky:  # pragma: no cover.
       analysis.LogInfo(
