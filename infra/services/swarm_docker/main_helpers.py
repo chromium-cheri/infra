@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import contextlib
+import crontab
 import json
 import logging
 import logging.handlers
@@ -109,120 +110,130 @@ def launch_containers(
         [cd.shutdown_file for cd in draining_container_descriptors])
 
   running_containers = docker_client.get_running_containers()
-  # Reboot the host if needed. Will attempt to kill all running containers
-  # gracefully before triggering reboot.
-  host_uptime = get_host_uptime()
-  if host_uptime > args.max_host_uptime and not draining_host:
-    logging.debug('Host uptime over max uptime (%d > %d)',
-                  host_uptime, args.max_host_uptime)
-    if len(running_containers) > 0:
-      if host_uptime - args.max_host_uptime > _REBOOT_GRACE_PERIOD_MIN:
-        logging.warning(
-            'Host uptime exceeds grace period of %d min. Rebooting host now '
-            'despite %d running containers.', _REBOOT_GRACE_PERIOD_MIN,
-            len(running_containers))
-        reboot_host()
-      else:
-        logging.debug(
-            'Still %d containers running. Shutting them down first.',
-            len(running_containers))
-        for c in running_containers:
-          c.kill_swarming_bot()
+  if not draining_host:
+    # Reboot the host if needed. Will attempt to kill all running containers
+    # gracefully before triggering reboot.
+    host_uptime = get_host_uptime()
+    time_since_scheduled_reboot = 0
+    if args.reboot_schedule:
+      parsed_schedule = crontab.CronTab(args.reboot_schedule)
+      time_since_last_cron = -parsed_schedule.previous(default_utc=True)
+      if host_uptime < time_since_last_cron:
+        time_since_scheduled_reboot = time_since_last_cron
+        logging.debug('Host is scheduled to reboot since %d minutes ago',
+                      time_since_last_cron)
     else:
-      logging.debug('No running containers. Rebooting host now.')
-      reboot_host()
-  else:  # Host uptime < max host uptime.
-    # Fetch the image from the registry if it's not present locally.
-    image_url = (_REGISTRY_URL + '/' + args.registry_project + '/' +
-        args.image_name)
-    if not docker_client.has_image(image_url):
-      logging.debug('Local image missing. Fetching %s ...', image_url)
-      docker_client.login(_REGISTRY_URL, args.credentials_file)
-      docker_client.pull(image_url)
-      logging.debug('Image %s fetched.', image_url)
-
-    # Cleanup old containers that were stopped from a previous run.
-    # TODO(bpastene): Maybe enable auto cleanup with the -rm option?
-    docker_client.delete_stopped_containers()
-
-    # Send SIGTERM to bots in containers that have been running for too long, or
-    # all of them regardless of uptime if draining. For Android containers (see
-    # infra.services.android_swarm package), some containers may go missing due
-    # to associated devices missing, so we need to examine *all* containers here
-    # instead of doing that inside the per-container flock below.
-    current_cipd_version = get_cipd_version()
-    if draining_host:
-      for c in running_containers:
-        c.kill_swarming_bot()
-    else:
-      for cd in draining_container_descriptors:
-        c = docker_client.get_container(cd)
-        if c is not None:
-          c.kill_swarming_bot()
-      docker_client.stop_old_containers(
-          running_containers, args.max_container_uptime)
-
-      # Also stop any outdated container.
-      if current_cipd_version is not None:
-        for c in running_containers:
-          if c.labels.get('cipd_version') != current_cipd_version:
-            logging.debug(
-                'Container %s is out of date. Shutting it down.', c.name)
+      if host_uptime > args.max_host_uptime:
+        time_since_scheduled_reboot = host_uptime - args.max_host_uptime
+        logging.debug('Host uptime over max uptime (%d > %d)',
+                      host_uptime, args.max_host_uptime)
+    if time_since_scheduled_reboot:
+      if len(running_containers) > 0:
+        if time_since_scheduled_reboot > _REBOOT_GRACE_PERIOD_MIN:
+          logging.warning(
+              'Drain exceeds grace period of %d min. Rebooting host now '
+              'despite %d running containers.', _REBOOT_GRACE_PERIOD_MIN,
+              len(running_containers))
+          reboot_host()
+        else:
+          logging.debug(
+              'Still %d containers running. Shutting them down first.',
+              len(running_containers))
+          for c in running_containers:
             c.kill_swarming_bot()
+      else:
+        logging.debug('No running containers. Rebooting host now.')
+        reboot_host()
+      return
 
-    # Make sure all requested containers are running.
-    if not draining_host:
-      def _create_container(container_desc):
-        try:
-          with flock(container_desc.lock_file):
-            c = docker_client.get_container(container_desc)
-            if c is None:
-              labels = {}
-              # Attach current cipd version to container's metadata so it can
-              # be restarted if version changes.
-              if current_cipd_version is not None:
-                labels['cipd_version'] = current_cipd_version
-              docker_client.create_container(
-                  container_desc, image_url, args.swarming_server, labels)
-            elif c.state == 'paused':
-              # Occasionally a container gets stuck in the paused state. Since
-              # the logic here is thread safe, this shouldn't happen, so
-              # explicitly unpause them before continuing.
-              # TODO(bpastene): Find out how/why.
-              logging.warning('Unpausing container %s.', c.name)
-              c.unpause()
-            else:
-              logging.debug('Nothing to do for container %s.', c.name)
-        except FlockTimeoutError:
-          logging.error(
-              'Timed out while waiting for lock on container %s.',
-              container_desc.name)
+  # Fetch the image from the registry if it's not present locally.
+  image_url = (_REGISTRY_URL + '/' + args.registry_project + '/' +
+      args.image_name)
+  if not docker_client.has_image(image_url):
+    logging.debug('Local image missing. Fetching %s ...', image_url)
+    docker_client.login(_REGISTRY_URL, args.credentials_file)
+    docker_client.pull(image_url)
+    logging.debug('Image %s fetched.', image_url)
 
-      threads = []
-      docker_client.set_num_configured_containers(len(container_descriptors))
-      for cd in container_descriptors:
-        # TODO(sergiyb): Remove should_create_container logic from this generic
-        # container management loop and move it outside of the launch_container
-        # function as it's specific to Android devices only and thus should only
-        # be in the android_docker package.
-        if (cd.should_create_container() and
-            cd not in draining_container_descriptors):
-          # Split this into threads so a blocking container doesn't block the
-          # others (and also for speed!)
-          t = threading.Thread(target=_create_container, args=(cd,))
-          threads.append(t)
-          t.start()
-      for t in threads:
-        t.join()
+  # Cleanup old containers that were stopped from a previous run.
+  # TODO(bpastene): Maybe enable auto cleanup with the -rm option?
+  docker_client.delete_stopped_containers()
+
+  # Send SIGTERM to bots in containers that have been running for too long, or
+  # all of them regardless of uptime if draining. For Android containers (see
+  # infra.services.android_swarm package), some containers may go missing due
+  # to associated devices missing, so we need to examine *all* containers here
+  # instead of doing that inside the per-container flock below.
+  current_cipd_version = get_cipd_version()
+  if draining_host:
+    for c in running_containers:
+      c.kill_swarming_bot()
+  else:
+    for cd in draining_container_descriptors:
+      c = docker_client.get_container(cd)
+      if c is not None:
+        c.kill_swarming_bot()
+    docker_client.stop_old_containers(
+        running_containers, args.max_container_uptime)
+
+    # Also stop any outdated container.
+    if current_cipd_version is not None:
+      for c in running_containers:
+        if c.labels.get('cipd_version') != current_cipd_version:
+          logging.debug(
+              'Container %s is out of date. Shutting it down.', c.name)
+          c.kill_swarming_bot()
+
+  # Make sure all requested containers are running.
+  if not draining_host:
+    def _create_container(container_desc):
+      try:
+        with flock(container_desc.lock_file):
+          c = docker_client.get_container(container_desc)
+          if c is None:
+            labels = {}
+            # Attach current cipd version to container's metadata so it can
+            # be restarted if version changes.
+            if current_cipd_version is not None:
+              labels['cipd_version'] = current_cipd_version
+            docker_client.create_container(
+                container_desc, image_url, args.swarming_server, labels)
+          elif c.state == 'paused':
+            # Occasionally a container gets stuck in the paused state. Since
+            # the logic here is thread safe, this shouldn't happen, so
+            # explicitly unpause them before continuing.
+            # TODO(bpastene): Find out how/why.
+            logging.warning('Unpausing container %s.', c.name)
+            c.unpause()
+          else:
+            logging.debug('Nothing to do for container %s.', c.name)
+      except FlockTimeoutError:
+        logging.error(
+            'Timed out while waiting for lock on container %s.',
+            container_desc.name)
+
+    threads = []
+    docker_client.set_num_configured_containers(len(container_descriptors))
+    for cd in container_descriptors:
+      # TODO(sergiyb): Remove should_create_container logic from this generic
+      # container management loop and move it outside of the launch_container
+      # function as it's specific to Android devices only and thus should only
+      # be in the android_docker package.
+      if (cd.should_create_container() and
+          cd not in draining_container_descriptors):
+        # Split this into threads so a blocking container doesn't block the
+        # others (and also for speed!)
+        t = threading.Thread(target=_create_container, args=(cd,))
+        threads.append(t)
+        t.start()
+    for t in threads:
+      t.join()
 
 
 def add_launch_arguments(parser):
   parser.add_argument(
       '--max-container-uptime', type=int, default=60 * 4,
       help='Max uptime of a container, in minutes.')
-  parser.add_argument(
-      '--max-host-uptime', type=int, default=60 * 24,
-      help='Max uptime of the host, in minutes.')
   parser.add_argument(
       '--image-name', default='swarm_docker:latest',
       help='Name of docker image to launch from.')
@@ -238,6 +249,15 @@ def add_launch_arguments(parser):
               'service-account-container_registry_puller.json',
       help='Path to service account json file used to access the gcloud '
            'container registry.')
+
+  reboot_group parser.add_mutually_exclusive_group()
+  reboot_group.add_argument(
+      '--max-host-uptime', type=int, default=60 * 24,
+      help='Max uptime of the host, in minutes.')
+  reboot_group.add_argument(
+      '--reboot-schedule',
+      help='Crontab-like schedule defining when to reboot the host. Format '
+           'documentation: https://github.com/josiahcarlson/parse-crontab.')
 
 
 def configure_logging(log_filename, log_prefix, verbose):
