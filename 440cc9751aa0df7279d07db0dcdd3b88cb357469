@@ -22,6 +22,30 @@
       "revId": "440cc9751aa0df7279d07db0dcdd3b88cb357469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca1d7e01_38b30310",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-04-04T00:32:49Z",
+      "side": 1,
+      "message": "\u003e since no DUTs should be in that pool normally...\n\nSo a pool name like \"wifi\" will turn to DUT_POOL_INVALID? I understand those pools are self managed. Do you mean a DUT should not be in self_serve_pools normally?",
+      "parentUuid": "5405476b_9c4e50e8",
+      "range": {
+        "startLine": 275,
+        "startChar": 11,
+        "endLine": 275,
+        "endChar": 52
+      },
+      "revId": "440cc9751aa0df7279d07db0dcdd3b88cb357469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
