@@ -434,6 +434,13 @@ func (c *cookRun) run(ctx context.Context, args []string, env environ.Env) *buil
 			return fail(errors.Annotate(err, "failed to parse final annotations").Err())
 		}
 
+		// Mark incomplete steps as canceled.
+		for _, s := range req.Build.Steps {
+			if s.Status == buildbucketpb.Status_SCHEDULED || s.Status == buildbucketpb.Status_STARTED {
+				s.Status = buildbucketpb.Status_CANCELED
+			}
+		}
+
 		// If the build failed, update the build status.
 		// If it suceeded, do not set it just yet, since there are more ways
 		// the swarming task can fail.
