@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1e958dbc_dd472eb5",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-04T22:05:19Z",
+      "side": 1,
+      "message": "doesn\u0027t this keep adding more and more help text?  Since ui \u003d string(i) happens before parseUserInput which strips comments?\n\nIMO you shouldn\u0027t be adding or removing text between retries, if the user deleted the help comments the first time, that\u0027s on them.  If the user commented out stuff, we should leave that there on the following tries.",
+      "revId": "99a09ca6568e08b14353449fe1d23497ea0fc1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
