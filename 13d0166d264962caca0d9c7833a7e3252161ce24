@@ -45,6 +45,29 @@
       "revId": "13d0166d264962caca0d9c7833a7e3252161ce24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb6d288f_6f662ac2",
+        "filename": "appengine/findit/model/proto/compile_failure.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-04T23:10:58Z",
+      "side": 1,
+      "message": "As the comment of this field mentioned, in chromium side, it could be a list of output targets for an edge.\n\nSince we\u0027re using packages as edges, I assume output_targets should always be a single one?\n\nBut to be consistent, lets make this a repeated field.",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 69,
+        "endChar": 25
+      },
+      "revId": "13d0166d264962caca0d9c7833a7e3252161ce24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
