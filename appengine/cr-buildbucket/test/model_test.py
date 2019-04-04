@@ -219,3 +219,24 @@ class BuildStepsTest(testing.AppengineTestCase):
     actual = build_pb2.Build()
     entity.read_steps(actual)
     self.assertEqual(actual, container)
+
+  def test_cancel_incomplete(self):
+    steps = model.BuildSteps.make(build_pb2.Build(
+        id=123,
+        steps=[
+          dict(name='a', status=common_pb2.SUCCESS),
+          dict(name='b', status=common_pb2.SCHEDULED),
+        ],
+    ))
+    steps.put()
+
+    model.BuildSteps.cancel_incomplete_steps_async(123).get_result()
+
+    steps = steps.key.get()
+    step_container = build_pb2.Build()
+    steps.read_steps(step_container)
+    self.assertEqual(step_container.steps[0].status, common_pb2.SUCCESS)
+    self.assertEqual(step_container.steps[1].status, common_pb2.CANCELED)
+
+  def test_cancel_incomplete_no_entity(self):
+    model.BuildSteps.cancel_incomplete_steps_async(123).get_result()
