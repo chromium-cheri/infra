@@ -345,6 +345,30 @@
       "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a7b76a7_8a9d1f39",
+        "filename": "crdx/chopsui-npm/webpack.config.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T23:05:18Z",
+      "side": 1,
+      "message": "Ack. The similar names seem like they might be a bit confusing, but we can revisit that later.",
+      "parentUuid": "788b3eb8_980b59e5",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 62
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
