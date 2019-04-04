@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5864dfca_3f10479f",
+        "filename": "build/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-04T01:37:53Z",
+      "side": 1,
+      "message": "surprised tricium doesn\u0027t complain about spaces around +",
+      "range": {
+        "startLine": 310,
+        "startChar": 42,
+        "endLine": 310,
+        "endChar": 43
+      },
+      "revId": "0fed2292ddc7ec8e194c6086f38f3ad94fd822cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d293580_6686c4e3",
+        "filename": "build/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-04T01:37:53Z",
+      "side": 1,
+      "message": "fingers crossed it\u0027s never \".bat\", huh?",
+      "range": {
+        "startLine": 310,
+        "startChar": 43,
+        "endLine": 310,
+        "endChar": 53
+      },
+      "revId": "0fed2292ddc7ec8e194c6086f38f3ad94fd822cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
