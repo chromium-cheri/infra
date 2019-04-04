@@ -22,6 +22,30 @@
       "revId": "dffe37ba0b809c54906d8f4245926b957fa8ebd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e37a0a4_cc62e333",
+        "filename": "infra/config/luci-scheduler-dev.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-04T21:13:43Z",
+      "side": 0,
+      "message": "This option is not used nor needed now. We use presence of service_account in projects.cfg as a signal instead.",
+      "parentUuid": "cd30ec32_18c7375a",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 126,
+        "endChar": 0
+      },
+      "revId": "dffe37ba0b809c54906d8f4245926b957fa8ebd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
