@@ -45,6 +45,54 @@
       "revId": "0fed2292ddc7ec8e194c6086f38f3ad94fd822cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad01e246_54dba460",
+        "filename": "build/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-04T01:42:12Z",
+      "side": 1,
+      "message": "Yeah, it seems to me we use python.exe everywhere.",
+      "parentUuid": "5d293580_6686c4e3",
+      "range": {
+        "startLine": 310,
+        "startChar": 43,
+        "endLine": 310,
+        "endChar": 53
+      },
+      "revId": "0fed2292ddc7ec8e194c6086f38f3ad94fd822cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c37b22a5_59d2b9cd",
+        "filename": "build/build.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-04T01:42:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5864dfca_3f10479f",
+      "range": {
+        "startLine": 310,
+        "startChar": 42,
+        "endLine": 310,
+        "endChar": 43
+      },
+      "revId": "0fed2292ddc7ec8e194c6086f38f3ad94fd822cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
