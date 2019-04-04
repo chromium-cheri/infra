@@ -46,6 +46,30 @@
       "revId": "440cc9751aa0df7279d07db0dcdd3b88cb357469",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d19300e_f4b14d22",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/inventory.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-04T20:25:23Z",
+      "side": 1,
+      "message": "oops, sorry, I wasn\u0027t paying attention to the fact that this is using BotSummary.  On the inventory side critical pools and self serve pools are separate.\n\nno need to change this.",
+      "parentUuid": "ca1d7e01_38b30310",
+      "range": {
+        "startLine": 275,
+        "startChar": 11,
+        "endLine": 275,
+        "endChar": 52
+      },
+      "revId": "440cc9751aa0df7279d07db0dcdd3b88cb357469",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
