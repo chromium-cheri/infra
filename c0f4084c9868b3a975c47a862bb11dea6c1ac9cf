@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0cbcea52_153e866b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-04T21:59:43Z",
+      "side": 1,
+      "message": "this should go to stdout since it is \"main logic\" output.\n\nFor example if you use a CLI editor like ed, you could theoretically drive this using a controlling process parsing stdout and writing to stdin of the update-dut subprocess, while letting stderr go to a logfile.",
+      "range": {
+        "startLine": 170,
+        "startChar": 67,
+        "endLine": 170,
+        "endChar": 75
+      },
+      "revId": "c0f4084c9868b3a975c47a862bb11dea6c1ac9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e78490e_579a961b",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/prompt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-04T21:59:43Z",
+      "side": 1,
+      "message": "\u003e \"erronous\" is a possible misspelling of \"erroneous\".\n\nPlease Fix",
+      "parentUuid": "e5a80b11_db8a03b2",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "c0f4084c9868b3a975c47a862bb11dea6c1ac9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c29f7a42_1d98e89d",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/prompt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-04T21:59:43Z",
+      "side": 1,
+      "message": "switch i {\n  case \"y\":\n     fallthrough\n  case \"yes\":\n     ...",
+      "revId": "c0f4084c9868b3a975c47a862bb11dea6c1ac9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
