@@ -277,6 +277,30 @@
     },
     {
       "key": {
+        "uuid": "e8cabc96_f45d74d0",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T22:58:31Z",
+      "side": 1,
+      "message": "Hmm, I think it helps a lot but I think there are probably a few other cases. ie: \n\n- If there is a load error, will the element still get removed? \n- Probably makes sense to do something to remove the element when chops-signin is disconnected. Although it probably wouldn\u0027t happen often, I think it\u0027s good to try to make sure shared components don\u0027t have any potential to leave side effects when removed. This might be unnecessary since it would naturally end up removing the script tag onload anyways, though. \n\nProbably okay to add a TODO if this gets complex. Mostly commenting out of a desire to keep good element hygiene than practical concerns.",
+      "parentUuid": "8317ef71_0a0c020c",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 32
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "19a3b65e_0a74ab6a",
         "filename": "crdx/chopsui-npm/webpack.config.js",
         "patchSetId": 2

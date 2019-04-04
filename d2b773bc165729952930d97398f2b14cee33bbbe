@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dc44703c_2bc6cdee",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T22:58:31Z",
+      "side": 1,
+      "message": "Optional: If you want to avoid duplicating the default value of 32px, you can add \n\n--chops-signin-size: 32px;\n\nas a rule to :host",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 44
+      },
+      "revId": "d2b773bc165729952930d97398f2b14cee33bbbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
