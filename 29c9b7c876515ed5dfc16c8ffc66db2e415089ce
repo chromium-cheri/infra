@@ -2,6 +2,92 @@
   "comments": [
     {
       "key": {
+        "uuid": "23926fc7_f7980ec0",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T21:18:05Z",
+      "side": 1,
+      "message": "Nit: Perhaps it might make sense to change these to a multi-line comment in the style of a JSDoc header? We don\u0027t really use JSDoc, but it feels like that would be a more conventional format for commenting.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 2
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "adc8da8c_dd7c19e0",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T21:18:05Z",
+      "side": 1,
+      "message": "Nit: Remove empty constructor?",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f8c808_5d22b080",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T21:18:05Z",
+      "side": 1,
+      "message": "Optional nit: Rather than using JavaScript constants here would it make sense to use CSS variables?",
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "874f794c_69c35f5a",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T21:18:05Z",
+      "side": 1,
+      "message": "Nit: I believe these wrapper divs can be removed in favor of using the :host element as the main container. You can set :host to display:block to turn it into the \"div\" wrapping the element\u0027s contents. This can be nicer because it allows directly styling the element with chops-signin {} from element users. Plus, it\u0027s less DOM nodes to worry about.",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 11
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1cb7c0fe_acdfe1d7",
         "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
         "patchSetId": 2
@@ -13,6 +99,69 @@
       "writtenOn": "2019-04-04T21:06:54Z",
       "side": 1,
       "message": "this formatting looks wonky, but it\u0027s how eslint likes it. \n\n/shrug",
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d6ae47_316945a9",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T21:18:05Z",
+      "side": 1,
+      "message": "Nit: rm?",
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4072b42_f5fcbfdd",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T21:18:05Z",
+      "side": 1,
+      "message": "It seems to me that this function never removes the script tags that were added. So if a user ended up changing the clientID multiple times, it seems like there would be many similar but redundant script tags that get created. Could this be changed to ensure that only one instance of this functionality is present on the page per component instance?",
+      "range": {
+        "startLine": 188,
+        "startChar": 0,
+        "endLine": 188,
+        "endChar": 32
+      },
+      "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a3b65e_0a74ab6a",
+        "filename": "crdx/chopsui-npm/webpack.config.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-04T21:18:05Z",
+      "side": 1,
+      "message": "Nit: Is this redundant? There seems to only be a chops-signin component.",
+      "range": {
+        "startLine": 4,
+        "startChar": 4,
+        "endLine": 4,
+        "endChar": 62
+      },
       "revId": "29c9b7c876515ed5dfc16c8ffc66db2e415089ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
