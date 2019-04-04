@@ -470,6 +470,121 @@ class ProcessCodeCoverageData(BaseHandler):
 
         return [], total
 
+      def ignore_path(p):
+        """Whether to ignore path p"""
+        return 'test' in p
+
+      def parent(p):
+        return subpaths(p)[-1]
+
+      def subpaths(p):
+        if p.endswith('/'):
+          p = p[:-1]
+        parts = p.split('/')
+        parts.append('')  # Force trailing slash.
+        result = map(lambda x: '/'.join(x),
+                     [parts[:i] for i in range(2,
+                                               len(parts) - 1)])
+        return [x + '/' for x in result]
+
+      computed_summaries = {}
+
+      def pns(full):
+        return {
+            'path': full['path'],
+            'name': full['name'],
+            'summaries': full['summaries'],
+        }
+
+      def summarize_file(file_data):
+        """path: passthrough
+           name: tail of path
+           summaries: [{'name': 'lines', 'covered': x, 'total' y 
+           """
+        total_lines = file_data.get('total_lines')
+        covered_lines = sum([
+            1 + x['last'] - x['first']
+            for x in file_data.get('lines', [])
+            if x['count'] > 0
+        ])
+        return {
+            'path':
+                file_data['path'],
+            'name':
+                file_data['path'].split('/')[-1],
+            'summaries': [
+                {
+                    'name': 'lines',
+                    'total': total_lines,
+                    'covered': covered_lines,
+                },
+                {
+                    'name': 'functions',
+                    'total': total_lines,
+                    'covered': covered_lines,
+                },
+                {
+                    'name': 'regions',
+                    'total': total_lines,
+                    'covered': covered_lines,
+                },
+            ],
+        }
+
+      def aggregate(p, data, leaf=False, immediate=False):
+        if p not in computed_summaries:
+          computed_summaries[p] = SummaryCoverageData.Create(
+              server_host=commit.host,
+              project=commit.project,
+              ref=commit.ref,
+              revision=commit.id,
+              data_type='dirs',
+              path=p,
+              bucket=bucket,
+              builder=builder,
+              data={
+                  'path': p,
+                  'dirs': [],
+                  'files': [],
+                  'summaries': {
+                      'name': 'lines',
+                      'total': 0,
+                      'covered': 0
+                  }
+              })
+        if leaf:
+          computes_summaries[p].data['files'].append(data)
+        elif immediate:
+          computes_summaries[p].data['dirs'].append(data)
+        for s in computes_summaries[p].data['summaries']:
+          if s['name'] != 'lines':
+            continue
+          for s2 in data['summaries']:
+            if s['name'] != 'lines':
+              continue
+            s['total'] = s['total'] + s2['total']
+            s['covered'] = s['covered'] + s2['covered']
+            return
+
+      def finished_ancestors(path_a, path_b):
+        """Ancestors of a that are not reachable from b.
+
+        i.e. if path_a  == 'a/b/f/g', and path_b = 'a/b/c/d'
+        then return a/b/f and a/b/f/g
+        """
+        parts_a = a.split('/')
+        parts_b = b.split('/')
+        common_parts = 0
+        for i in range(min(len(parts_a), len(parts_b))):
+          if parts_a[i] == parts_b[i]:
+            common_parts += 1
+          else:
+            break
+        result = []
+        for i in range(common_parts, len(parts_a)):
+          result.append('/'.join(parts_a[:i + 1]))
+        return result
+
       def IterateOverFileShards(file_shards):
         for file_path in file_shards:
           url = '%s/%s' % (full_gs_dir, file_path)
@@ -487,12 +602,15 @@ class ProcessCodeCoverageData(BaseHandler):
       component_summaries = []
       for dataset in data_iterator:
         for group_data in dataset:
-          if actual_data_type == 'components':
+          if False:  #actual_data_type == 'components':
             component_summaries.append({
                 'name': group_data['path'],
                 'path': group_data['path'],
                 'summaries': group_data['summaries'],
             })
+
+          if actual_data_type == 'files' and ignore_path(group_data['path']):
+            continue
 
           if actual_data_type == 'files' and 'revision' in group_data:
             self._FetchAndSaveFileIfNecessary(report, group_data['path'],
@@ -508,7 +626,13 @@ class ProcessCodeCoverageData(BaseHandler):
                 bucket=bucket,
                 builder=builder,
                 data=group_data)
-          else:
+            # Compute this file's totals and add them to its parent's running
+            # count
+            aggregate(
+                parent(group_data['path']),
+                summarize_file(group_data),
+                leaf=True)
+          elif False:  #se:
             coverage_data = SummaryCoverageData.Create(
                 server_host=commit.host,
                 project=commit.project,
@@ -523,9 +647,28 @@ class ProcessCodeCoverageData(BaseHandler):
           entities.append(coverage_data)
           entities, total = FlushEntries(entities, total, last=False)
         del dataset  # Explicitly release memory.
+        all_dirs = sorted(computed_summaries.keys(), reverse=True)
+        for p in all_dirs:
+          # propagate to ancestors
+          ancestors = subpaths(p)
+          for ancestor in ancestors:
+            aggregate(
+                ancestor,
+                pns(computed_summaries[p].data),
+                immediate=ancestor == ancestors[0])
+          finished_ancestors = get_finished_ancestors(previous_ancestors,
+                                                      ancestors)
+          for ancestor in finished_ancestors:
+            entities.append(computed_summaries[ancestor])
+            # remove from mapping, memory is only relased after flushing.
+            del computed_summaries[ancestor]
+            entities, total = FlushEntries(entities, total, last=False)
+          entities.append(computed_summaries[p])
+          del computed_summaries[p]
+          entities, total = FlushEntries(entities, total, last=False)
       FlushEntries(entities, total, last=True)
 
-      if component_summaries:
+      if False:  #component_summaries:
         component_summaries.sort(key=lambda x: x['path'])
         SummaryCoverageData.Create(
             server_host=commit.host,
