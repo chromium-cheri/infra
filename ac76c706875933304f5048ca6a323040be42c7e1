@@ -22,6 +22,30 @@
       "revId": "ac76c706875933304f5048ca6a323040be42c7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3156ba2d_1b7e36bd",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-04-04T00:40:52Z",
+      "side": 1,
+      "message": "Sure the package imported is grpc but that does not mean you should only return those errors for GRPC requests. Changing newly created errors to use the status package is one of the most common readability comments inside of Google3. In Google3 returning util::Status is required for C++ and recommended when crafting new errors for Go.\n\nThis gives the error message an extra bit of context, esp. useful when having a machine process the error. Eg. in tests.\n\nCan\u0027t see how this being the only place returning status would be a problem , it\u0027s still an error. Using the code in there is optional.",
+      "parentUuid": "fa386deb_d0136daf",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 22
+      },
+      "revId": "ac76c706875933304f5048ca6a323040be42c7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
