@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c6e761f_1fe1799d",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-05T19:01:00Z",
+      "side": 1,
+      "message": "Nit: Perhaps rename this to \"populateElementReferences\" or something (not sure what a good name would be). loadElements makes it sound a bit like this function is loading the elements themselves.\n\nAlso, optionally consider moving flush() into this function since I think it will be something you will always want to do before selecting these elements.",
+      "range": {
+        "startLine": 15,
+        "startChar": 9,
+        "endLine": 15,
+        "endChar": 21
+      },
+      "revId": "0600e4d55a1b5a1bda9d92cf7737a6e1adc658aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
