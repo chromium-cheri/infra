@@ -19,13 +19,15 @@ import (
 // This function provides the user with initial specs, some help text and an
 // example of a complete device spec.  User's updated specs are parsed and any
 // errors are reported back to the user, allowing the user to fix the errors.
+// promptFunc is used to prompt the user on parsing errors, to give them a
+// choice to continue or abort the input session.
 //
 // This function returns upon successful parsing of the user input, or upon
 // user initiated abort.
-func GetDeviceSpecs(initial *inventory.CommonDeviceSpecs, helpText string) (*inventory.CommonDeviceSpecs, error) {
+func GetDeviceSpecs(initial *inventory.CommonDeviceSpecs, helpText string, promptFunc PromptFunc) (*inventory.CommonDeviceSpecs, error) {
 	s := deviceSpecsGetter{
 		inputFunc:  textEditorInput,
-		promptFunc: func(string) bool { return false },
+		promptFunc: promptFunc,
 	}
 	return s.Get(initial, helpText)
 }
@@ -36,27 +38,35 @@ func GetDeviceSpecs(initial *inventory.CommonDeviceSpecs, helpText string) (*inv
 // user-modified text.
 type inputFunc func([]byte) ([]byte, error)
 
-type promptFunc func(string) bool
+// PromptFunc obtains consent from the user for the given request string.
+//
+// This function is used to provide the user some context through the provided
+// string and then obtain a yes/no answer from the user.
+type PromptFunc func(string) bool
 
 // deviceSpecsGetter provides methods to obtain user input via an interactive
 // user session.
 type deviceSpecsGetter struct {
 	inputFunc  inputFunc
-	promptFunc promptFunc
+	promptFunc PromptFunc
 }
 
 func (s *deviceSpecsGetter) Get(initial *inventory.CommonDeviceSpecs, helpText string) (*inventory.CommonDeviceSpecs, error) {
-	t, err := initialText(initial, helpText)
+	ui, err := serialize(initial)
 	if err != nil {
 		return nil, errors.Annotate(err, "get device specs").Err()
 	}
-
+	t, err := fullText(ui, helpText)
+	if err != nil {
+		return nil, errors.Annotate(err, "get device specs").Err()
+	}
 	for {
 		i, err := s.inputFunc([]byte(t))
 		if err != nil {
 			return nil, errors.Annotate(err, "get device specs").Err()
 		}
-		d, err := parseUserInput(string(i))
+		t = string(i)
+		d, err := parseUserInput(t)
 		if err != nil {
 			if !s.promptFunc(err.Error()) {
 				return nil, err
@@ -67,12 +77,8 @@ func (s *deviceSpecsGetter) Get(initial *inventory.CommonDeviceSpecs, helpText s
 	}
 }
 
-// initialText returns the text to provide for user input.
-func initialText(dut *inventory.CommonDeviceSpecs, helptext string) (string, error) {
-	t, err := serialize(dut)
-	if err != nil {
-		return "", errors.Annotate(err, "intitial text").Err()
-	}
+// fullText returns the text to provide for user input.
+func fullText(userText string, helptext string) (string, error) {
 	e, err := getExample()
 	if err != nil {
 		return "", errors.Annotate(err, "initial text").Err()
@@ -82,7 +88,7 @@ func initialText(dut *inventory.CommonDeviceSpecs, helptext string) (string, err
 	if helptext != "" {
 		parts = append(parts, commentLines(helptext))
 	}
-	parts = append(parts, t)
+	parts = append(parts, userText)
 	parts = append(parts, commentLines(e))
 	return strings.Join(parts, "\n\n"), nil
 }
