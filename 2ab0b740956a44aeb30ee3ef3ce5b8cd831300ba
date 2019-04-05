@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "45ae9f37_2c0fd34d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-05T19:19:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0240c7d_e14cff77",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdf0752b_2499637a",
         "filename": "appengine/cr-buildbucket/api.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b09d38_168420be",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-05T19:19:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf0752b_2499637a",
+      "range": {
+        "startLine": 373,
+        "startChar": 6,
+        "endLine": 373,
+        "endChar": 52
+      },
+      "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4ed8ad7b_5e85d1c8",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-05T19:19:11Z",
+      "side": 1,
+      "message": "cancel_incomplete_steps_async puts model.BuildSteps. This puts model.Build",
+      "parentUuid": "9a920fbc_80f67e88",
+      "range": {
+        "startLine": 377,
+        "startChar": 19,
+        "endLine": 377,
+        "endChar": 36
+      },
+      "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25e38aef_7583df28",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75b07e4b_05be611c",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-05T19:19:11Z",
+      "side": 1,
+      "message": "we don\u0027t. \n\nadded an assertion that this happens in a transaction",
+      "parentUuid": "25e38aef_7583df28",
+      "range": {
+        "startLine": 498,
+        "startChar": 4,
+        "endLine": 498,
+        "endChar": 10
+      },
+      "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
