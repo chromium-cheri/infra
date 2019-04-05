@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "073dff8b_d49fdb59",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-05T22:17:40Z",
+      "side": 1,
+      "message": "Ack. Will move this to an interface in an incoming CL.\nThis CL doesn\u0027t add this type.",
+      "parentUuid": "eed9d19c_10a91c84",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 14
+      },
+      "revId": "c8738dce6c3ae60f0c670d07e7cfacc131a5bab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "febb2e9e_146c9f21",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "c8738dce6c3ae60f0c670d07e7cfacc131a5bab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4343da0_f5e9aa44",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-05T22:17:40Z",
+      "side": 1,
+      "message": "not really :)\nhttps://chromium-review.googlesource.com/c/infra/infra/+/1553494/1/go/src/infra/cmd/skylab/internal/userinput/device_specs.go#41",
+      "parentUuid": "febb2e9e_146c9f21",
+      "revId": "c8738dce6c3ae60f0c670d07e7cfacc131a5bab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "aa58a133_9c29a1e0",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-05T22:17:40Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll add a CL on top of the stack to merge this into an interface.",
+      "parentUuid": "99f52ecc_b2b9ee54",
+      "revId": "c8738dce6c3ae60f0c670d07e7cfacc131a5bab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0dfa6bd4_8f8f30b2",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
         "patchSetId": 1
@@ -70,6 +130,30 @@
       "writtenOn": "2019-04-04T20:40:21Z",
       "side": 1,
       "message": "nit: since you call MustCompile everywhere, you should probably just move that into newRegexpReplacer.",
+      "range": {
+        "startLine": 43,
+        "startChar": 39,
+        "endLine": 43,
+        "endChar": 50
+      },
+      "revId": "c8738dce6c3ae60f0c670d07e7cfacc131a5bab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "828d0d7c_13d93694",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-05T22:17:40Z",
+      "side": 1,
+      "message": "CL incoming on top of stack.",
+      "parentUuid": "0dfa6bd4_8f8f30b2",
       "range": {
         "startLine": 43,
         "startChar": 39,
