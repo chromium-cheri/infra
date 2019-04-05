@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fe524708_f4258789",
+        "filename": "appengine/monorail/static/js/tracker/ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-05T23:19:44Z",
+      "side": 1,
+      "message": "Removed this. This code was actually extraneous leftover code from my first attempt at solving this problem - with the onblur handler logic, this code is not necessary.",
+      "parentUuid": "9bb2502f_fa8d5547",
+      "range": {
+        "startLine": 239,
+        "startChar": 8,
+        "endLine": 239,
+        "endChar": 27
+      },
+      "revId": "1bc9c2123dcd653d3f5b4c95ee646e1d47e2d39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dee58139_2f8e916a",
         "filename": "appengine/monorail/static/js/tracker/ac.js",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "74ec6790_791c7ed3",
+        "filename": "appengine/monorail/static/js/tracker/ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-05T23:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dee58139_2f8e916a",
+      "range": {
+        "startLine": 325,
+        "startChar": 0,
+        "endLine": 325,
+        "endChar": 63
+      },
+      "revId": "1bc9c2123dcd653d3f5b4c95ee646e1d47e2d39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8317bcd4_01fcc661",
         "filename": "appengine/monorail/static/js/tracker/ac.js",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "1bc9c2123dcd653d3f5b4c95ee646e1d47e2d39f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64bb592a_4bc4889c",
+        "filename": "appengine/monorail/static/js/tracker/ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-05T23:19:44Z",
+      "side": 1,
+      "message": "Good point. I don\u0027t see this function anywhere else in codesearch. Removed.",
+      "parentUuid": "8317bcd4_01fcc661",
+      "range": {
+        "startLine": 990,
+        "startChar": 9,
+        "endLine": 990,
+        "endChar": 34
+      },
+      "revId": "1bc9c2123dcd653d3f5b4c95ee646e1d47e2d39f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
