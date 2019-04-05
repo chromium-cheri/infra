@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 
@@ -97,17 +98,22 @@ class RotaMember extends LitElement {
   ooo() {
     const oooForm = html`
     <form>
-      <table>
+      <table class"mdl-data-table mdl-js-data-table mdl-data-table--selectable mdl-shadow--2dp">
         <thead>
           <th align="left">From</th>
           <th align="left">To</th>
           <th align="left">Comment</th>
         </thead>
         <tbody>
-          <td><input type="date" id="from"></td>
-          <td><input type="date" id="to"></td>
-          <td><input type="text" id="comment"></td>
-          <td><button type="button" @click=${() => this.addOOOInput()}>Add</td>
+          <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+            <td><input class="mdl-textfield__input" type="date" id="from"></td>
+            <td><input class="mdl-textfield__input" type="date" id="to"></td>
+            <td>
+              <input class="mdl-textfield__input" type="text" id="comment">
+              <label class="mdl-textfield__label" for="comment">Comment...</label>
+            </td>
+          <div>
+          <td><button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.addOOOInput()}>Add</td>
         </tbody>
       </table>
     </form>
@@ -116,7 +122,7 @@ class RotaMember extends LitElement {
       return this.oooForm(oooForm);
     }
     return html`
-      <table id="ooo" class="ooo">
+      <table id="ooo" class="mdl-data-table mdl-js-data-table mdl-data-table--selectable mdl-shadow--2dp">
         <thead>
           <th align="left">From</th>
           <th align="left">To</th>
@@ -135,8 +141,10 @@ class RotaMember extends LitElement {
               </td>
               <td>${ooo.Comment}</td>
               <td>
-                <button type="button" @click=${() =>
-                    this.rmOOO(idx)}><small>&#x1F5D1;</small>
+                <button class="mdl-button mdl-js-button mdl-button--fab mdl-js-ripple-effect" type="button" @click=${() =>
+                    this.rmOOO(idx)}
+                    style="width: 30px; height: 30px; min-width: initial;">
+                    <i class="material-icons">remove</i>
                 </button>
               </td>
             </tr>
@@ -154,7 +162,7 @@ class RotaMember extends LitElement {
       `;
     }
     return html`
-      <table id="shifts" class="ooo">
+      <table class="mdl-data-table mdl-js-data-table mdl-shadow--2dp" id="shifts">
         <tbody>
           ${this.info.Shifts.map((s) => html`
             <tr>
@@ -176,9 +184,12 @@ class RotaMember extends LitElement {
       return form;
     }
     return html`
-      <a href="#!" @click="${() => {
+      <br>
+      <button class="mdl-button mdl-js-button mdl-button--fab mdl-js-ripple-effect mdl-button--colored" @click="${() => {
         this.addOOO = true;
-      }}">+</a>
+      }}" style="width: 30px; height: 30px; min-width: initial;">
+        <i class="material-icons">add</i>
+      </button>
     `;
   }
 
@@ -187,32 +198,15 @@ class RotaMember extends LitElement {
       return;
     }
     return html`
-      <button type="button" @click=${() => this.sendJSON()}>Update</button>
+      <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect mdl-button--colored" type="button" @click=${() => this.sendJSON()}>SUBMIT</button>
       <small>${this.updateState && this.updateState}</small>
     `;
   }
 
   render() {
     return html`
+    ${unsafeHTML(constants.MaterialLight)}
     <style>
-      .ooo {
-        font-size: small;
-        border-collapse: collapse;
-      }
-
-      .ooo td, .oncallers th {
-        border: 1px, solid #ddd;
-        padding: 8px;
-      }
-
-      .ooo th {
-        text-align: left;
-      }
-
-      .ooo tr:nth-child(even) {
-        background-color: hsl(0, 0%, 95%);
-      }
-
       .ok {
         color: green;
         background-color: transparent;
@@ -230,7 +224,7 @@ class RotaMember extends LitElement {
     ${this.ooo()}
     <h4>Upcoming Shifts</h4>
     ${this.upcomingShifts()}
-    `;
+    <br>`;
   }
 }
 

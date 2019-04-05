@@ -2,11 +2,12 @@
 <html>
 <head>
   <title>List rotations</title>
-  {{.FeedbackButton}}
+  {{template "MDL"}}
+  {{template "Feedback"}}
 </head>
 <body>
 <script src="/static/dist/bundle.js"></script>
-<nav-bar page="list" logoutURL={{.LogoutURL}}></nav-bar>
+{{template "FixedHeaderNav"}}
 
 {{with .Rotas}}
 <h2>Rota table</h2>
@@ -26,7 +27,7 @@
    {{end}}
   </tbody>
 </table>
-
+{{template "FixedHeaderNavClose"}}
 </body>
 </html>
 {{end}}

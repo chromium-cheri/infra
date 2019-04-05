@@ -2,13 +2,15 @@
 <html>
   <head>
     <title>Create new configuration</title>
-    {{.FeedbackButton}}
+    {{template "MDL"}}
+    {{template "Feedback"}}
   </head>
   <body>
     <script src="/static/dist/bundle.js"></script>
-    <nav-bar page="createrota" logoutURL="{{.LogoutURL}}"></nav-bar>
+    {{template "FixedHeaderNav"}}
     <h4>Create new rotation</h4>
     <rota-create generators={{.Generators}} modifiers={{.Modifiers}}>
     </rota-create>
+    {{template "FixedHeaderNavClose"}}
   </body>
 </html>

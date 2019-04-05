@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 
@@ -86,13 +87,13 @@ class RotaShiftImport extends LitElement {
   generateButton() {
     if (!this.shifts) {
       return html`
-        <button type="button" @click=${() => this.getJSON()}>
+        <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.getJSON()}>
           Import Shifts
         </button>
       `;
     }
     return html`
-      <button type="button" @click=${() => this.storeShifts()}>
+      <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="button" @click=${() => this.storeShifts()}>
         Submit Shifts
       </button>
     `;
@@ -100,6 +101,7 @@ class RotaShiftImport extends LitElement {
 
   render() {
     return html`
+    ${unsafeHTML(constants.MaterialLight)}
     <style>
     .ok {
       color: green;
