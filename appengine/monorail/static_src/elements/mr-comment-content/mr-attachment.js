@@ -87,7 +87,7 @@ export class MrAttachment extends ReduxMixin(PolymerElement) {
           <div class="comment-attachment-header">
             <div class="filesize">[[_bytesOrKbOrMb(attachment.size)]]</div>
             <template is="dom-if" if="[[!attachment.isDeleted]]">
-              <div class="attachment-view">
+              <div class="attachment-view" hidden$="[[!attachment.viewUrl]]">
                 <a href="[[attachment.viewUrl]]" target="_blank">View</a>
               </div>
               <div class="attachment-download">
