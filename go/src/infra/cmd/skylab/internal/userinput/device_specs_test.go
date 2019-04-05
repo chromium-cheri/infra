@@ -15,12 +15,8 @@ import (
 )
 
 func TestGetDeviceSpecs(t *testing.T) {
-	r := &regexpEditor{
-		re:   regexp.MustCompile(`some\-hostname`),
-		repl: []byte("this-other-hostname"),
-	}
 	s := &deviceSpecsGetter{
-		inputFunc: r.ReplaceAll,
+		inputFunc: newRegexpReplacer(regexp.MustCompile(`some\-hostname`), "this-other-hostname"),
 	}
 
 	initial := &inventory.CommonDeviceSpecs{
@@ -38,6 +34,100 @@ func TestGetDeviceSpecs(t *testing.T) {
 	}
 	if !proto.Equal(want, got) {
 		t.Errorf("incorrect response from GetDeviceSpecs, -want, +got:\n%s", pretty.Compare(want, got))
+	}
+}
+
+func TestGetDeviceSpecsAbortOnError(t *testing.T) {
+	p := promptHandler{response: false}
+	s := deviceSpecsGetter{
+		inputFunc:  newRegexpReplacer(regexp.MustCompile(`hostname`), "not_a_field"),
+		promptFunc: p.Handle,
+	}
+	initial := inventory.CommonDeviceSpecs{
+		Id:       stringPtr("myid"),
+		Hostname: stringPtr("myhost"),
+	}
+	_, err := s.Get(&initial, "")
+	if err == nil {
+		t.Errorf("Get() succeeded with incorrect input")
+	}
+	if !p.Called {
+		t.Errorf("user not prompted for retry on input error")
+	}
+}
+
+func TestGetDeviceSpecsIterateOnError(t *testing.T) {
+	p := promptHandler{response: true}
+	s := deviceSpecsGetter{
+		inputFunc: chainedInputFuncs([]inputFunc{
+			newRegexpReplacer(regexp.MustCompile(`hostname`), "not_a_field"),
+			newRegexpReplacer(regexp.MustCompile(`myhost`), "yourhost"),
+		}),
+		promptFunc: p.Handle,
+	}
+	initial := inventory.CommonDeviceSpecs{
+		Id:       stringPtr("myid"),
+		Hostname: stringPtr("myhost"),
+	}
+
+	got, err := s.Get(&initial, "")
+	if err != nil {
+		t.Errorf("error in GetDeviceSpecs(): %s", err)
+	}
+	if !p.Called {
+		t.Errorf("user not prompted for retry on input error")
+	}
+	want := &inventory.CommonDeviceSpecs{
+		Id:       stringPtr("myid"),
+		Hostname: stringPtr("yourhost"),
+	}
+	if !proto.Equal(want, got) {
+		t.Errorf("incorrect response from GetDeviceSpecs, -want, +got:\n%s", pretty.Compare(want, got))
+	}
+}
+
+func TestCommentLines(t *testing.T) {
+	text := `# first line is already a comment
+second line will be commented.
+    third line has spaces at the start.
+		fourth has tabs.`
+	want := `# first line is already a comment
+# second line will be commented.
+#     third line has spaces at the start.
+# 		fourth has tabs.`
+	got := commentLines(text)
+	if want != got {
+		t.Errorf("Incorrect output from commentLines(), -want, +got:\n%s",
+			pretty.Compare(strings.Split(want, "\n"), strings.Split(got, "\n")))
+	}
+}
+
+func TestDropCommentLines(t *testing.T) {
+	text := `# first line is a comment, will be dropped.
+second line will survive.
+  # third line has comment after spaces, will be dropped.
+	# fourth line has comment after tabs, will be dropped.
+#fifth line has no space before comment, will be dropped.`
+	want := "second line will survive."
+	got := dropCommentLines(text)
+	if want != got {
+		t.Errorf("Incorrect output from dropCommentLines(), -want, +got:\n%s",
+			pretty.Compare(strings.Split(want, "\n"), strings.Split(got, "\n")))
+	}
+}
+
+// newRegexpReplacer returns an inputFunc that replaces text matching re with
+// repl.
+func newRegexpReplacer(re *regexp.Regexp, repl string) inputFunc {
+	r := regexpEditor{re: re, repl: []byte(repl)}
+	return r.ReplaceAll
+}
+
+func chainedInputFuncs(is []inputFunc) inputFunc {
+	return func(t []byte) ([]byte, error) {
+		i := is[0]
+		is = is[1:]
+		return i(t)
 	}
 }
 
@@ -76,34 +166,18 @@ text with this-other-hostname in the middle`
 	}
 }
 
-func TestCommentLines(t *testing.T) {
-	text := `# first line is already a comment
-second line will be commented.
-    third line has spaces at the start.
-		fourth has tabs.`
-	want := `# first line is already a comment
-# second line will be commented.
-#     third line has spaces at the start.
-# 		fourth has tabs.`
-	got := commentLines(text)
-	if want != got {
-		t.Errorf("Incorrect output from commentLines(), -want, +got:\n%s",
-			pretty.Compare(strings.Split(want, "\n"), strings.Split(got, "\n")))
-	}
+// promptHandler responds to user prompts using a canned response.
+type promptHandler struct {
+	// Canned response for prompts.
+	response bool
+	// Will be set by Handle()
+	Called bool
 }
 
-func TestDropCommentLines(t *testing.T) {
-	text := `# first line is a comment, will be dropped.
-second line will survive.
-  # third line has comment after spaces, will be dropped.
-	# fourth line has comment after tabs, will be dropped.
-#fifth line has no space before comment, will be dropped.`
-	want := "second line will survive."
-	got := dropCommentLines(text)
-	if want != got {
-		t.Errorf("Incorrect output from dropCommentLines(), -want, +got:\n%s",
-			pretty.Compare(strings.Split(want, "\n"), strings.Split(got, "\n")))
-	}
+// Handle implements promptFunc.
+func (p *promptHandler) Handle(q string) bool {
+	p.Called = true
+	return p.response
 }
 
 func stringPtr(s string) *string {
