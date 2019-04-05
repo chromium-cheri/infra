@@ -74,7 +74,7 @@
       "--patch_ref",
       "https://chromium.googlesource.com/infra@refs/changes/72/607472/2",
       "--revision",
-      "infra@HEAD"
+      "infra@refs/heads/master"
     ],
     "cwd": "[CACHE]/infra_gclient_with_go",
     "env_suffixes": {
@@ -89,7 +89,7 @@
       "@@@STEP_LOG_LINE@json.output@{@@@",
       "@@@STEP_LOG_LINE@json.output@  \"did_run\": true, @@@",
       "@@@STEP_LOG_LINE@json.output@  \"fixed_revisions\": {@@@",
-      "@@@STEP_LOG_LINE@json.output@    \"infra\": \"HEAD\"@@@",
+      "@@@STEP_LOG_LINE@json.output@    \"infra\": \"refs/heads/master\"@@@",
       "@@@STEP_LOG_LINE@json.output@  }, @@@",
       "@@@STEP_LOG_LINE@json.output@  \"manifest\": {@@@",
       "@@@STEP_LOG_LINE@json.output@    \"infra\": {@@@",
@@ -120,6 +120,14 @@
       "@@@STEP_LOG_END@json.output@@@",
       "@@@SET_BUILD_PROPERTY@got_revision@\"5e03a58dc0850e5137a8ebbce29610670c756aed\"@@@",
       "@@@SET_BUILD_PROPERTY@got_revision_cp@\"refs/heads/master@{#197293}\"@@@"
+    ]
+  },
+  {
+    "cmd": [],
+    "cwd": "[CACHE]/infra_gclient_with_go",
+    "name": "set_output_gitiles_commit",
+    "~followup_annotations": [
+      "@@@SET_BUILD_PROPERTY@$recipe_engine/buildbucket/output_gitiles_commit@{\"host\": \"fake.org\", \"id\": \"5e03a58dc0850e5137a8ebbce29610670c756aed\", \"project\": \"infra\", \"ref\": \"refs/heads/master\"}@@@"
     ]
   },
   {
