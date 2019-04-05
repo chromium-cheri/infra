@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a0240c7d_e14cff77",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-05T18:39:54Z",
+      "side": 1,
+      "message": "what steps?",
+      "range": {
+        "startLine": 9,
+        "startChar": 25,
+        "endLine": 9,
+        "endChar": 35
+      },
+      "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf0752b_2499637a",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-05T18:39:54Z",
+      "side": 1,
+      "message": "this looks like a function returning a future, need to wait for it\nor drop _async if it\u0027s not a future",
+      "range": {
+        "startLine": 373,
+        "startChar": 6,
+        "endLine": 373,
+        "endChar": 52
+      },
+      "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a920fbc_80f67e88",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-05T18:39:54Z",
+      "side": 1,
+      "message": "it is the same build that cancel_incomplete_steps_async puts? If so, this put will overwrite whatever cancel_incomplete_steps_async did.",
+      "range": {
+        "startLine": 377,
+        "startChar": 19,
+        "endLine": 377,
+        "endChar": 36
+      },
+      "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25e38aef_7583df28",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-05T18:39:54Z",
+      "side": 1,
+      "message": "IIUC, we already have this entity at the call site, no need to fetch it again (especially considering this is not a transaction)",
+      "range": {
+        "startLine": 498,
+        "startChar": 4,
+        "endLine": 498,
+        "endChar": 10
+      },
+      "revId": "2ab0b740956a44aeb30ee3ef3ce5b8cd831300ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
