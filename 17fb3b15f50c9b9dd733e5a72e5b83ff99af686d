@@ -16,6 +16,24 @@
       "revId": "17fb3b15f50c9b9dd733e5a72e5b83ff99af686d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c710e48_ef438bbb",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2019-04-05T22:54:55Z",
+      "side": 1,
+      "message": "Basically all the chromium dash requests use window.getAuthorizationHeadersSync, the main reason to call this here is to initialize reloadTimerId and getAuthorizationHeaders should check the current user and reload the authResponse.",
+      "parentUuid": "25b2d128_4319555e",
+      "revId": "17fb3b15f50c9b9dd733e5a72e5b83ff99af686d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
