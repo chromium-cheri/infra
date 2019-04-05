@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "68f2a435_c3d5774f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-05T22:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cbcea52_153e866b",
+      "range": {
+        "startLine": 170,
+        "startChar": 67,
+        "endLine": 170,
+        "endChar": 75
+      },
+      "revId": "c0f4084c9868b3a975c47a862bb11dea6c1ac9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1e78490e_579a961b",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/prompt.go",
         "patchSetId": 1
@@ -49,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "294fec12_6fc42e51",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/prompt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-05T22:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e78490e_579a961b",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "c0f4084c9868b3a975c47a862bb11dea6c1ac9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c29f7a42_1d98e89d",
         "filename": "go/src/infra/cmd/skylab/internal/userinput/prompt.go",
         "patchSetId": 1
@@ -63,6 +111,24 @@
       "revId": "c0f4084c9868b3a975c47a862bb11dea6c1ac9cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c8192b9_a5910b27",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/prompt.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-05T22:22:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c29f7a42_1d98e89d",
+      "revId": "c0f4084c9868b3a975c47a862bb11dea6c1ac9cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
