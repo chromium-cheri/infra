@@ -70,6 +70,8 @@ func (c *inventoryRun) innerRun(a subcommands.Application, args []string, env su
 	bs := res.GetBots()
 	r := compileInventoryReport(c.filterBots(bs))
 	_ = printInventory(a.GetOut(), r)
+	_ = printInventory(a.GetOut(), r)
+	printInventory(a.GetOut(), r)
 	return nil
 }
 
