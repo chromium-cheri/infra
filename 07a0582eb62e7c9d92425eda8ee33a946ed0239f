@@ -16,6 +16,24 @@
       "revId": "07a0582eb62e7c9d92425eda8ee33a946ed0239f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8952e965_0da41671",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/tq.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-06T14:54:41Z",
+      "side": 0,
+      "message": "golint :D",
+      "parentUuid": "595ca84a_9f7e7263",
+      "revId": "07a0582eb62e7c9d92425eda8ee33a946ed0239f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
