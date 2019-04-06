@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a5dded5_930b2ddf",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/admin.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-06T18:25:22Z",
+      "side": 1,
+      "message": "Why not preemption_disabled ? disable_preemption reads imperative, rather than indicating the state of semething.",
+      "range": {
+        "startLine": 221,
+        "startChar": 9,
+        "endLine": 221,
+        "endChar": 27
+      },
+      "revId": "6216f333f9a8e3df503ac875959fbbb443964d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
