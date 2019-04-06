@@ -1,0 +1,7 @@
+indexes:
+- kind: Task
+  ancestor: yes
+  properties:
+  - name: WasNoopSuccess
+  - name: ExpectedStart
+    direction: desc
