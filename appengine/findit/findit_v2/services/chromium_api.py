@@ -23,3 +23,23 @@ class ChromiumProjectAPI(ProjectAPI):
         return StepTypeEnum.TEST
 
     return StepTypeEnum.INFRA
+
+  def GetCompileFailures(self, context, build, compile_steps):
+    """Returns the detailed compile failures from a failed build.
+
+    Args:
+      context (findit_v2.services.context.Context): Scope of the analysis.
+      build (buildbucket build.proto): ALL info about the build.
+      compile_steps (buildbucket step.proto): The failed compile steps.
+
+    Returns:
+      (dict): Information about detailed compile failures.
+      {
+        'build_packages': {
+          'a.o b.o': {'rule': 'emerge', 'output_targets': [a.o', 'b.o]},
+          ...
+        }
+
+      }
+    """
+    pass
