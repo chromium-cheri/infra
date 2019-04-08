@@ -107,5 +107,6 @@ func TestMetrics(t *testing.T) {
 		So(osName.Get(c, ""), ShouldNotEqual, "")
 		So(osVersion.Get(c, ""), ShouldNotEqual, "")
 		So(osArch.Get(c), ShouldNotEqual, "")
+		So(osKernelVersion.Get(c), ShouldNotEqual, "")
 	})
 }
