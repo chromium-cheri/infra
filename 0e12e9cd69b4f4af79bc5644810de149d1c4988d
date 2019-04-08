@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "86b72d2b_a96eefbf",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-08T16:36:42Z",
+      "side": 1,
+      "message": "since this is a non-standard lib, move it out the first list of imports",
+      "revId": "0e12e9cd69b4f4af79bc5644810de149d1c4988d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8234060c_dc844c58",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-08T16:36:42Z",
+      "side": 1,
+      "message": "What happens if the schedule is set at 23:59:00, and it\u0027s 2 minutes later? ie: 01:01:00? Would it see that as being 2 minutes late? Or 1438 minutes early?",
+      "revId": "0e12e9cd69b4f4af79bc5644810de149d1c4988d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a851bf_446d93ae",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-08T16:36:42Z",
+      "side": 1,
+      "message": "add `type\u003dcrontab.CronTab`\n\nThat\u0027ll give you ParserErrors if an invalid cron is passed, and arg.reboot_schedule will be crontab.CronTab instead of a string.",
+      "revId": "0e12e9cd69b4f4af79bc5644810de149d1c4988d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
