@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c3d8251_40a973da",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/constants.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-08T18:09:40Z",
+      "side": 1,
+      "message": "why not make this a lit-html template so you don\u0027t need to unsafe it everywhere?",
+      "revId": "3c375a7e5a3f67b234b60e0d9ccb73b813a2fa8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

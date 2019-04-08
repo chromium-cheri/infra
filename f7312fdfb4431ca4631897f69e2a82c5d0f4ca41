@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "015dc3c3_7d46f090",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-08T18:09:40Z",
+      "side": 1,
+      "message": "class\u003d\"...\"\n(missing \u003d btw class attribute and value)\n\nthat\u0027s why this style looks off from the others :)",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "f7312fdfb4431ca4631897f69e2a82c5d0f4ca41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0832196_38851595",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-08T18:09:40Z",
+      "side": 1,
+      "message": "https://screenshot.googleplex.com/W8WMd5ZrAt3\n\nDon\u0027t use FABs for these. There should only be one FAB on a page at a time.\n\nhttps://material.io/design/components/buttons-floating-action-button.html#usage specifically mentions \"Don’t display multiple FABs on a single screen.\"  \n\nPerhaps use the same style of button used for \"add\" actions elsewhere above these? \nhttps://screenshot.googleplex.com/eE7tQBDuyKA",
+      "revId": "f7312fdfb4431ca4631897f69e2a82c5d0f4ca41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
