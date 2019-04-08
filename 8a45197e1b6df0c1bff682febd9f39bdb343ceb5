@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4dcf04b1_bdd813f4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/update-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-08T19:32:36Z",
+      "side": 1,
+      "message": "I think we\u0027re at the point where we should move commands to subpackages to avoid name collisions.",
+      "revId": "8a45197e1b6df0c1bff682febd9f39bdb343ceb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
