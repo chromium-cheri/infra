@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "deb2c7f7_a8284e90",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-08T18:09:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86b72d2b_a96eefbf",
+      "revId": "0e12e9cd69b4f4af79bc5644810de149d1c4988d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8234060c_dc844c58",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 9
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "0fcb2f3f_2070f04c",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-08T18:09:39Z",
+      "side": 1,
+      "message": "This just computes how much time passed since last schedule, i.e. this would set time_since_last_cron to 120 for your example. The idea was to compare this to the host_uptime and if it\u0027s larger than this value, then reboot. But I\u0027ve now noticed that this is not what we actually do here and then also we compared minutes and seconds. I guess some tests are overdue for this code...",
+      "parentUuid": "8234060c_dc844c58",
+      "revId": "0e12e9cd69b4f4af79bc5644810de149d1c4988d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32a851bf_446d93ae",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 9
@@ -50,6 +86,24 @@
       "revId": "0e12e9cd69b4f4af79bc5644810de149d1c4988d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3815e742_88fc9add",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-08T18:09:39Z",
+      "side": 1,
+      "message": "Awesome approach. Done.",
+      "parentUuid": "32a851bf_446d93ae",
+      "revId": "0e12e9cd69b4f4af79bc5644810de149d1c4988d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
