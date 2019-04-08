@@ -2,14 +2,16 @@
 <html>
   <head>
     <link rel="stylesheet" href="/css/style.css" type="text/css">
-    {{.FeedbackButton}}
+    {{template "MDL"}}
+    {{template "Feedback"}}
   </head>
   <title>Legacy upload</title>
   <body>
   <script src="/static/dist/bundle.js"></script>
-  <nav-bar page="upload" logoutURL="{{.LogoutURL}}"></nav-bar>
+  {{template "FixedHeaderNav"}}
     <form action="upload" method="POST" enctype="multipart/form-data">
       Upload File: <input type="file" name="file" multiple ><br>
       <input type="submit" name="submit" value="Submit">
     </form></body></html>
+  {{template "FixedHeaderNavClose"}}
 </html>

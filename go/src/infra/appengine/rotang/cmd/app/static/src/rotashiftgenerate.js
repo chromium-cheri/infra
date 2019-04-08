@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 
@@ -50,7 +51,6 @@ class RotaShiftGenerate extends LitElement {
       });
       this.shifts = await res.json();
     } catch (err) {
-      console.log(err);
       this.updateState = html`<small class="fail">${err}</small>`;
     }
 
@@ -59,6 +59,8 @@ class RotaShiftGenerate extends LitElement {
   }
 
   async sendJSON() {
+    this.updateState =
+      html`<div class="mdl-spinner mdl-js-spinner is-active"></div>`;
     try {
       const res = await fetch('shiftsgenerate', {
         method: 'POST',
@@ -92,11 +94,15 @@ class RotaShiftGenerate extends LitElement {
       return;
     }
     return shift.OnCall.map((oncall, oncallIdx) => html`
-     <select id="${this.shiftMemberID(splitIdx, shiftIdx, oncallIdx)}"
-        @change=${() => this.setMember(splitIdx, shiftIdx, oncallIdx)})>
-       <option value="${oncall.Email}">${oncall.Email}</option>
-       ${ss.Members.map((o) => html`<option value=${o}>${o}</option>`)}
-     </select>`);
+     <div class="mdl-textfield mdl-js-textfield">
+       <select class="mdl-textfield__input"
+        id="${this.shiftMemberID(splitIdx, shiftIdx, oncallIdx)}"
+          @change=${() => this.setMember(splitIdx, shiftIdx, oncallIdx)})>
+         <option value="${oncall.Email}">${oncall.Email}</option>
+         ${ss.Members.map((o) => html`<option value=${o}>${o}</option>`)}
+       </select>
+     </div>
+      `);
   }
 
   renderShifts() {
@@ -123,7 +129,9 @@ class RotaShiftGenerate extends LitElement {
       return;
     }
     return html`
-      <select name="generator" id="generator">
+      <div class="mdl-textfield mdl-js-textfield">
+      Generator:
+      <select class="mdl-textfield__input" name="generator" id="generator">
         ${this.generators.map((g) => html`
           <option value=${g}>${g}</option>
         `)};
@@ -166,16 +174,29 @@ class RotaShiftGenerate extends LitElement {
       <tr>
         <td>
         <table>
-        <tbody>
-        <td>
-           ${this.selectOnCallers(splitIdx, shiftIdx, ss, i)}
-        </td>
-        </tbody>
+          <tbody>
+          <td>
+            <div class="mdl-textfield mdl-js-textfield">
+             ${this.selectOnCallers(splitIdx, shiftIdx, ss, i)}
+          </td>
+          </tbody>
         </table>
         </td>
-        <td>${i.StartTime.toFormat(constants.timeFormat)}</td>
-        <td>${i.EndTime.toFormat(constants.timeFormat)}</td>
-        <td>${i.Comment}</td>
+        <td>
+          <div class="mdl-textfield mdl-js-textfield">
+            ${i.StartTime.toFormat(constants.timeFormat)}
+          </div>
+        </td>
+        <td>
+          <div class="mdl-textfield mdl-js-textfield">
+            ${i.EndTime.toFormat(constants.timeFormat)}
+          </div>
+        </td>
+        <td>
+          <div class="mdl-textfield mdl-js-textfield">
+              ${i.Comment}
+          </div>
+        </td>
       </tr>`);
   }
 
@@ -188,6 +209,7 @@ class RotaShiftGenerate extends LitElement {
       }
     }
     return html`
+      ${unsafeHTML(constants.MaterialLight)}
       <style>
         .tooltip {
           position: relative;
@@ -214,20 +236,6 @@ class RotaShiftGenerate extends LitElement {
           visibility: visible;
         }
 
-        .shifts {
-          font-size: small;
-          border-collapse: collapse;
-        }
-
-        .shifts td, .shifts th {
-          border: 1px, solid #ddd;
-          padding: 8px;
-        }
-
-        .shifts th {
-          text-align: left;
-        }
-
         .ok {
           color: green;
           background-color: transparent;
@@ -238,16 +246,12 @@ class RotaShiftGenerate extends LitElement {
           background-color: transparent;
         }
 
-        .shifts tr:nth-child(even) {
-          background-color: hsl(0, 0%, 95%);
-        };
         .flex-container {
           display: flex;
         }
       </style>
-      <fieldset>
       <form>
-        <table>
+        <table class="mdl-data-table msl-js-data-table" id="shifts">
           <tbody>
             <tr>
               <td>
@@ -256,16 +260,27 @@ class RotaShiftGenerate extends LitElement {
                     Leaving this empty will generate from the end of last
                     current shift.
                   </span>
-                  StartDate:<input type="date" id="start"></td>
+                  <div class="mdl-textfield mdl-js-textfield">
+                    StartDate:<input class="mdl-textfield__input"
+                      type="date" id="start"></td>
+                  </div>
                 </div>
               <td>
                 <div class="tooltip">
                   <span class="tooltiptext">
                     Leaving this empty will use the configuration default.
                   </span>
-                  ShiftsToSchedule:<input type="number" id="nrToSchedule"></td>
+                  <div class="mdl-textfield mdl-js-textfield">
+                    ShiftsToSchedule:<input class="mdl-textfield__input"
+                      pattern="-?[0-9]*(\.[0-9]+)?" type="number"
+                      id="nrToSchedule">
+                    <span class="mdl-textfield__error">
+                      Input is not a number!
+                    </span>
+                  </div>
                 </div>
-              <td>Generator:
+              </td>
+              <td>
                 ${this.fillGenerators()}
               </td>
               <td>Modifiers:
@@ -275,14 +290,23 @@ class RotaShiftGenerate extends LitElement {
           </tbody>
         </table>
       </form>
-      <button type="button" @click=${() => this.generate()}>Generate</button>
+      <button
+        class="mdl-button mdl-js-button
+          mdl-button--raised mdl-js-ripple-effect"
+          type="button" @click=${() => this.generate()}>
+          Generate
+      </button>
       ${this.generated ? html`
-        <button type="button" @click=${() => this.sendJSON()}>Submit</button>
+        <button
+          class="mdl-button mdl-js-button
+            mdl-button--raised mdl-js-ripple-effect mdl-button--colored"
+            type="button" @click=${() => this.sendJSON()}>
+            Submit
+        </button>
         <small>${this.updateState && this.updateState}</small>`: html``}
       <form>
         ${this.renderShifts()}
       </form>
-      </fieldset>
       `;
   }
 }
