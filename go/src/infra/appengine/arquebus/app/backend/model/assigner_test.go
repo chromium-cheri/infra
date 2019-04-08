@@ -9,60 +9,37 @@ import (
 	"testing"
 	"time"
 
-	"github.com/golang/protobuf/ptypes/duration"
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/gae/impl/memory"
-	"go.chromium.org/gae/service/datastore"
-
-	"infra/appengine/arquebus/app/config"
+	ds "go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/clock/testclock"
 )
-
-func createConfig(id string) *config.Assigner {
-	// A sample valid assigner config
-	return &config.Assigner{
-		Id:        id,
-		Owners:    []string{"foo@google.com"},
-		Rotations: []string{"oncall1@google.com"},
-		Interval:  &duration.Duration{Seconds: 60},
-		IssueQuery: &config.IssueQuery{
-			Q:            "-has:owner Ops-Alerts=test",
-			ProjectNames: []string{"chromium"},
-		},
-	}
-}
-
-func SaveAndGetAll(c context.Context, rev string, cfgs ...*config.Assigner) []*Assigner {
-	err := UpdateAssigners(c, cfgs, rev)
-	So(err, ShouldBeNil)
-	datastore.GetTestable(c).CatchupIndexes()
-	aes, err := GetAllAssigners(c)
-	So(err, ShouldBeNil)
-	return aes
-}
 
 func TestUpdateAssigners(t *testing.T) {
 	t.Parallel()
 
-	Convey("UpdatedAssigner", t, func() {
+	Convey("UpdateAssigners", t, func() {
 		c := memory.Use(context.Background())
 		rev1, rev2, rev3 := "abc", "def", "ghi"
 
 		// Ensure empty now.
-		datastore.GetTestable(c).CatchupIndexes()
-		aes, err := GetAllAssigners(c)
+		ds.GetTestable(c).CatchupIndexes()
+		assigners, err := GetAllAssigners(c)
 		So(err, ShouldBeNil)
-		So(len(aes), ShouldEqual, 0)
+		So(len(assigners), ShouldEqual, 0)
 
 		Convey("Creates a new Assigner", func() {
-			aes := SaveAndGetAll(c, rev1, createConfig("test-a"))
-			So(len(aes), ShouldEqual, 1)
-			So(aes[0].ID, ShouldEqual, "test-a")
+			assigners := updateAndGetAllAssigners(
+				c, rev1, createConfig("test-a"))
+			So(len(assigners), ShouldEqual, 1)
+			So(assigners[0].ID, ShouldEqual, "test-a")
 		})
 
 		Convey("Updates an existing Assigner", func() {
-			aes := SaveAndGetAll(c, rev1, createConfig("test-a"))
-			So(len(aes), ShouldEqual, 1)
-			So(aes[0].ID, ShouldEqual, "test-a")
+			assigners := updateAndGetAllAssigners(c, rev1, createConfig("test-a"))
+			So(len(assigners), ShouldEqual, 1)
+			So(assigners[0].ID, ShouldEqual, "test-a")
 
 			// increase the interval just to check the Assigner
 			// has been updated or not.
@@ -72,16 +49,16 @@ func TestUpdateAssigners(t *testing.T) {
 			changed := time.Duration(original+1) * time.Second
 
 			Convey("With a new revision", func() {
-				aes := SaveAndGetAll(c, rev2, cfg)
-				So(len(aes), ShouldEqual, 1)
-				So(aes[0].Interval, ShouldEqual, changed)
+				assigners := updateAndGetAllAssigners(c, rev2, cfg)
+				So(len(assigners), ShouldEqual, 1)
+				So(assigners[0].Interval, ShouldEqual, changed)
 			})
 
 			Convey("With the same new revision", func() {
-				aes := SaveAndGetAll(c, rev1, cfg)
-				So(len(aes), ShouldEqual, 1)
+				assigners := updateAndGetAllAssigners(c, rev1, cfg)
+				So(len(assigners), ShouldEqual, 1)
 				du := time.Duration(original) * time.Second
-				So(aes[0].Interval, ShouldEqual, du)
+				So(assigners[0].Interval, ShouldEqual, du)
 			})
 		})
 
@@ -89,17 +66,101 @@ func TestUpdateAssigners(t *testing.T) {
 			// create
 			id := "test-a"
 			cfg := createConfig(id)
-			aes := SaveAndGetAll(c, rev1, cfg)
-			So(len(aes), ShouldEqual, 1)
-			So(aes[0].ID, ShouldEqual, id)
+			assigners := updateAndGetAllAssigners(c, rev1, cfg)
+			So(len(assigners), ShouldEqual, 1)
+			So(assigners[0].ID, ShouldEqual, id)
 
 			// remove
-			aes = SaveAndGetAll(c, rev2)
-			So(len(aes), ShouldEqual, 0)
+			assigners = updateAndGetAllAssigners(c, rev2)
+			So(len(assigners), ShouldEqual, 0)
 
 			// put it back
-			aes = SaveAndGetAll(c, rev3, cfg)
-			So(aes[0].ID, ShouldEqual, id)
+			assigners = updateAndGetAllAssigners(c, rev3, cfg)
+			So(assigners[0].ID, ShouldEqual, id)
+		})
+	})
+}
+
+func TestEnsureScheduledTasks(t *testing.T) {
+	t.Parallel()
+	var err error
+
+	Convey("EnsureScheduledTasks", t, func() {
+		c := memory.Use(context.Background())
+		cl := testclock.New(testclock.TestTimeUTC)
+		c = clock.Set(c, cl)
+
+		setupTaskIndexes(c)
+		assigner := updateAndGetAllAssigners(c, "rev1", createConfig("a"))[0]
+		So(assigner.IsDrained, ShouldEqual, false)
+
+		// helpers to make the body of unit tests smaller.
+		ensureScheduledTasks := func(c context.Context) []*Task {
+			var tasks []*Task
+			err = ds.RunInTransaction(c, func(c context.Context) error {
+				tasks, err = EnsureScheduledTasks(c, assigner.ID)
+				return err
+			}, &ds.TransactionOptions{})
+			So(err, ShouldBeNil)
+			return tasks
+		}
+		getTasks := func(c context.Context, n int32) []*Task {
+			tasks, err := GetTasks(c, assigner, n, false)
+			So(err, ShouldBeNil)
+			return tasks
+		}
+
+		Convey("with no tasks", func() {
+			tasks := ensureScheduledTasks(c)
+			So(len(tasks), ShouldEqual, 1)
+		})
+
+		Convey("with completed tasks only", func() {
+			// create one and make it as completed.
+			tasks := ensureScheduledTasks(c)
+			So(len(tasks), ShouldEqual, 1)
+			tasks[0].Status = TaskStatus_Succeeded
+			So(ds.Put(c, tasks[0]), ShouldBeNil)
+
+			// advance the current timestamp by the interval and run the
+			// scheduler logic.
+			cl.Add(assigner.Interval)
+			ensureScheduledTasks(c)
+			tasks = getTasks(c, 2)
+			So(len(tasks), ShouldEqual, 2)
+			So(tasks[0].Status, ShouldEqual, TaskStatus_Scheduled)
+			So(tasks[0].ExpectedStart.Unix(), ShouldEqual, cl.Now().Add(assigner.Interval).Unix())
+			So(tasks[1].Status, ShouldEqual, TaskStatus_Succeeded)
+		})
+
+		Convey("with a scheduled task", func() {
+			tasks := ensureScheduledTasks(c)
+			So(len(tasks), ShouldEqual, 1)
+			cl.Add(time.Second)
+			tasks = ensureScheduledTasks(c)
+			So(len(tasks), ShouldEqual, 0)
+			tasks = getTasks(c, 2)
+			So(len(tasks), ShouldEqual, 1)
+		})
+
+		Convey("with a stale, scheduled task", func() {
+			tasks := ensureScheduledTasks(c)
+			So(len(tasks), ShouldEqual, 1)
+			cl.Add(assigner.Interval)
+			tasks = ensureScheduledTasks(c)
+			So(len(tasks), ShouldEqual, 1)
+
+			tasks = getTasks(c, 2)
+			So(tasks[0].Status, ShouldEqual, TaskStatus_Scheduled)
+			So(tasks[0].ExpectedStart.Unix(), ShouldEqual, cl.Now().Add(assigner.Interval).Unix())
+		})
+
+		Convey("with drained Assigner", func() {
+			// Drain it.
+			assigner.IsDrained = true
+			So(ds.Put(c, assigner), ShouldBeNil)
+			tasks := ensureScheduledTasks(c)
+			So(len(tasks), ShouldEqual, 0)
 		})
 	})
 }
