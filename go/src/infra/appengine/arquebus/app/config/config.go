@@ -107,30 +107,29 @@ func validateConfig(c *validation.Context, configSet, path string, content []byt
 	}
 	// check duplicate IDs.
 	seen := stringset.New(len(cfg.Assigners))
-	for i, a := range cfg.Assigners {
-		c.Enter("assigner #%d:%s", i+1, a.Id)
-		if !seen.Add(a.Id) {
+	for i, assigner := range cfg.Assigners {
+		c.Enter("assigner #%d:%s", i+1, assigner.Id)
+		if !seen.Add(assigner.Id) {
 			c.Errorf("duplicate id")
 		}
-		validateAssigner(c, a)
+		validateAssigner(c, assigner)
 		c.Exit()
 	}
 	return nil
 }
 
-func validateAssigner(c *validation.Context, a *Assigner) {
+func validateAssigner(c *validation.Context, assigner *Assigner) {
 	// to make URLs short and simple when they are made with assigner ids.
 	re := regexp.MustCompile(assignerIDRegex)
-	if !re.MatchString(a.Id) {
+	if !re.MatchString(assigner.Id) {
 		c.Errorf(
-			"invalid id; only lowercase alphabet letters and " +
-				"numbers are allowed. A hyphen may be placed " +
-				"between letters and numbers",
+			"invalid id; only lowercase alphabet letters and numbers are " +
+				"allowed. A hyphen may be placed between letters and numbers",
 		)
 	}
 
 	// owners should be all valid email addresses.
-	for _, owner := range a.Owners {
+	for _, owner := range assigner.Owners {
 		c.Enter("owner %q", owner)
 		if _, err := mail.ParseAddress(owner); err != nil {
 			c.Errorf("invalid email address: %s", err)
@@ -138,10 +137,10 @@ func validateAssigner(c *validation.Context, a *Assigner) {
 		c.Exit()
 	}
 
-	if a.Interval == nil {
+	if assigner.Interval == nil {
 		c.Errorf("missing interval")
 	} else {
-		d, err := ptypes.Duration(a.Interval)
+		d, err := ptypes.Duration(assigner.Interval)
 		if err != nil {
 			c.Errorf("invalid interval: %s", err)
 		} else if d < time.Minute {
@@ -149,21 +148,21 @@ func validateAssigner(c *validation.Context, a *Assigner) {
 		}
 	}
 
-	if a.IssueQuery == nil {
+	if assigner.IssueQuery == nil {
 		c.Errorf("missing issue_query")
 	} else {
 		c.Enter("issue_query")
-		if a.IssueQuery.Q == "" {
+		if assigner.IssueQuery.Q == "" {
 			c.Errorf("missing q")
 		}
-		if len(a.IssueQuery.ProjectNames) == 0 {
+		if len(assigner.IssueQuery.ProjectNames) == 0 {
 			c.Errorf("missing project_names")
 		}
 		c.Exit()
 	}
 
-	if len(a.Rotations) == 0 {
-		c.Errorf("missing rotations")
+	if len(assigner.Assignees) == 0 {
+		c.Errorf("missing assignees")
 	}
 }
 
