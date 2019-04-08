@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 import humanizeDuration from 'humanize-duration';
@@ -148,35 +149,10 @@ class RotaOnCall extends LitElement {
     }
 
     return html`
-    <style>
-      .flex-container {
-        display: flex;
-        margin: 0 -4px;
-      }
-
-      .item {
-        margin: 0 4px;
-      }
-
-      .oncallers {
-        font-size: small;
-        border-collapse: collapse;
-      }
-
-      .oncallers td, .oncallers th {
-        border: 1px, solid #ddd;
-        padding: 8px;
-      }
-
-      .oncallers th {
-        text-align: left;
-      }
-
-      .oncallers tr:nth-child(even) {
-        background-color: hsl(0, 0%, 95%);
-      };
-    </style>
-    <table class="oncallers">
+    ${unsafeHTML(constants.MaterialLight)}
+      <table
+        class="mdl-data-table mdl-js-data-table
+          mdl-data-table--selectable mdl-shadow--2dp">
       <thead>
         <th>Rota</th>
         <th>Oncallers</th>
@@ -198,7 +174,7 @@ class RotaOnCall extends LitElement {
           ${this.onCallEntries(s)}
         </tr>`)}
       </tbody>
-    </table>`
+    </table><br>`
     ;
   }
 }

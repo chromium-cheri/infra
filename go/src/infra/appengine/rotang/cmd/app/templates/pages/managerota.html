@@ -2,62 +2,67 @@
 <html>
 <head>
   <title>Modify Rotation</title>
-  {{.FeedbackButton}}
+  {{template "MDL"}}
+  {{template "Feedback"}}
 </head>
 <body>
 <script src="/static/dist/bundle.js"></script>
-<nav-bar page="rota" logoutURL="{{.LogoutURL}}"></nav-bar>
+{{template "FixedHeaderNav"}}
+<div class="mdl-card mdl-cell mdl-cell--12-col mdl-shadow--4dp">
+  <div class="mdl-card__title">
+    <h2 class="mdl-card__title-text">Rotations you manage</h2>
+  </div>
+  <div class="mdl-card_supporting-text">
+    {{if not .Rotas}}
+    <i>No rotas managed</i>
+    {{end}}
 
-<h2>Rotations you manage </h2>
+    {{with .Rotas}}
+    <table class="mdl-data-table mdl-js-data-table mdl-shadow--2dp" id="shifts">
+      <thead>
+        <tr>
+          <th>Name</th>
+         </tr>
+      </thead>
+      <tbody>
+      {{range $c := .}}
+         <tr>
+           <td>{{$c.Config.Name}}</td>
+           <td>
+             <form action="modifyrota">
+                <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="submit" name="name" value="{{$c.Config.Name}}">Modify</button>
+             </form>
+           </td>
+           <td>
+             <form action="manageshifts">
+                <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="submit" name="name" value="{{$c.Config.Name}}">Shifts</button>
+             </form>
+           </td>
+           <td>
+             <form action="deleterota" method="post" onclick="return confirm('Are you sure?')">
+                <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="submit" name="name" value="{{$c.Config.Name}}">Delete</button>
+             </form>
+           </td>
+           <td>
+             <form action="enabledisable" method="post">
+               <button class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect" type="submit" name="name" value="{{$c.Config.Name}}">
+                 {{if eq $c.Config.Enabled true}}Disable{{else}}Enable{{end}}
+               </button>
+             </form>
+           </td>
+         </tr>
+       {{end}}
+      </tbody>
+    </table>
+    {{end}}
 
-{{if not .Rotas}}
-<i>No rotas managed</i>
-{{end}}
-
-{{with .Rotas}}
-<h3>Rota table</h3>
-<table class="table">
-  <thead>
-    <tr>
-      <th>Name</th>
-     </tr>
-  </thead>
-  <tbody>
-  {{range $c := .}}
-     <tr>
-       <td>{{$c.Config.Name}}</td>
-       <td>
-         <form action="modifyrota">
-            <button type="submit" name="name" value="{{$c.Config.Name}}">Modify</button>
-         </form>
-       </td>
-       <td>
-         <form action="manageshifts">
-            <button type="submit" name="name" value="{{$c.Config.Name}}">Shifts</button>
-         </form>
-       </td>
-       <td>
-         <form action="deleterota" method="post" onclick="return confirm('Are you sure?')">
-            <button type="submit" name="name" value="{{$c.Config.Name}}">Delete</button>
-         </form>
-       </td>
-       <td>
-         <form action="enabledisable" method="post">
-           <button type="submit" name="name" value="{{$c.Config.Name}}">
-             {{if eq $c.Config.Enabled true}}Disable{{else}}Enable{{end}}
-           </button>
-         </form>
-       </td>
-     </tr>
-   {{end}}
-  </tbody>
-</table>
-{{end}}
-
-<br>
-<br>
-
-<a href="createrota">Create new rotation</a><br>
-
+    <br>
+    <button onclick="window.location.href = 'createrota'" class="mdl-button mdl-js-button mdl-button--fab mdl-js-ripple-effect mdl-button--colored">
+      <i class="material-icons">add</i>
+    </button>
+    <br>
+  </div>
+</div>
+  {{template "FixedHeaderNavClose"}}
 </body>
 </html>
