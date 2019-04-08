@@ -953,6 +953,30 @@
     },
     {
       "key": {
+        "uuid": "a1e49e6e_d80e5682",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-08T03:24:25Z",
+      "side": 1,
+      "message": "I take back my comment. I found that \"var arr []*Type\" is initialized with nil, instead of an empty array.\nhttps://play.golang.org/p/nJcG7QMzv2V\n\nHowever, now, I understood why you mentioned that \"opinions vary on this one\". In the lexical syntax point of view, I imagine that tes would be evaluated before datastore.RunInTrasnsaction(). I\u0027m afraid that it can be a victim of aggressive compiler optimization.\n\nIn fact, I\u0027d have to precisely read https://golang.org/ref/spec to find the answer, but I\u0027d rather keep the original code.",
+      "parentUuid": "801c63e6_b280eff1",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e16e856_4f6c5cc0",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 4
