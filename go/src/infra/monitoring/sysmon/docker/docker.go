@@ -53,6 +53,10 @@ var (
 		"Total bytes of network egress for the container.",
 		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
 		field.String("name"))
+	engVerMetric = metric.NewString("dev/container/engine/version",
+		"Docker engine version",
+		nil,
+		field.String("version"))
 
 	allMetrics = []tsmonTypes.Metric{
 		statusMetric,
@@ -61,6 +65,7 @@ var (
 		memTotalMetric,
 		netDownMetric,
 		netUpMetric,
+		engVerMetric,
 	}
 )
 
@@ -83,7 +88,7 @@ type memoryStats struct {
 	Limit int64
 }
 
-func updateContainerMetrics(ctx context.Context, c dockerTypes.Container, cInfo dockerTypes.ContainerJSON, cStatsJSON dockerTypes.ContainerStats) error {
+func updateContainerMetrics(ctx context.Context, c dockerTypes.Container, cInfo dockerTypes.ContainerJSON, cStatsJSON dockerTypes.ContainerStats, dockerClient *client.Client) error {
 	// Remove leading slash from container name.
 	cName := strings.TrimPrefix(c.Names[0], "/")
 	cState := c.State
@@ -110,11 +115,14 @@ func updateContainerMetrics(ctx context.Context, c dockerTypes.Container, cInfo 
 	netDown := cStats.Networks.Eth0.RxBytes
 	memTotal := cStats.Memory.Limit
 	memUsed := cStats.Memory.Usage
+	version := dockerClient.ClientVersion()
 
 	memUsedMetric.Set(ctx, memUsed, cName)
 	memTotalMetric.Set(ctx, memTotal, cName)
 	netUpMetric.Set(ctx, netUp, cName)
 	netDownMetric.Set(ctx, netDown, cName)
+
+	engVerMetric.Set(ctx, version, cName)
 	return nil
 }
 
@@ -130,7 +138,7 @@ func inspectContainer(ctx context.Context, dockerClient *client.Client, c docker
 		return err
 	}
 
-	return updateContainerMetrics(ctx, c, cInfo, cStatsJSON)
+	return updateContainerMetrics(ctx, c, cInfo, cStatsJSON, dockerClient)
 }
 
 func update(ctx context.Context) error {
