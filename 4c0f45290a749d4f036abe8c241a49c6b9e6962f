@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8488cc70_8b4f593c",
+        "filename": "appengine/monorail/static_src/elements/links/mr-user-link/mr-user-link.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-04-08T20:01:03Z",
+      "side": 1,
+      "message": "nit: call this \u0027userRef\u0027",
+      "range": {
+        "startLine": 103,
+        "startChar": 19,
+        "endLine": 103,
+        "endChar": 22
+      },
+      "revId": "4c0f45290a749d4f036abe8c241a49c6b9e6962f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
