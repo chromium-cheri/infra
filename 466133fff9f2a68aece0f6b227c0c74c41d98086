@@ -33,6 +33,23 @@
       "revId": "466133fff9f2a68aece0f6b227c0c74c41d98086",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5cde0566_e675e634",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-08T10:14:40Z",
+      "side": 0,
+      "message": "This code has not been changed. Just moved out of the else branch and unindented (if branch returns). Actual changes are  above.",
+      "revId": "466133fff9f2a68aece0f6b227c0c74c41d98086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
