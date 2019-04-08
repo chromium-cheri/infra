@@ -14,6 +14,7 @@ import (
 
 	dockerTypes "github.com/docker/docker/api/types"
 	dockerContainerTypes "github.com/docker/docker/api/types/container"
+	dockerClient "github.com/docker/docker/client"
 
 	"go.chromium.org/luci/common/clock/testclock"
 	"go.chromium.org/luci/common/tsmon"
@@ -59,9 +60,10 @@ func TestMetrics(t *testing.T) {
 			`"memory_stats": {"usage": 1111, "limit": 9999}, ` +
 			`"networks": {"eth0": {"rx_bytes": 987, "tx_bytes": 123}}}`))},
 	}
+	client := &dockerClient.Client{}
 
 	Convey("Test All Metrics", t, func() {
-		err := updateContainerMetrics(c, container, containerInfo, containerStatsJSON)
+		err := updateContainerMetrics(c, container, containerInfo, containerStatsJSON, client)
 		So(err, ShouldBeNil)
 
 		So(statusMetric.Get(c, "container_name", "hostname123"), ShouldEqual, "running")
@@ -78,14 +80,14 @@ func TestMetrics(t *testing.T) {
 		readCloser := noOpCloser{reader}
 		containerStatsJSON.Body = readCloser
 
-		err := updateContainerMetrics(c, container, containerInfo, containerStatsJSON)
+		err := updateContainerMetrics(c, container, containerInfo, containerStatsJSON, client)
 		So(err, ShouldNotBeNil)
 	})
 
 	Convey("Test Broken Time Format", t, func() {
 		containerState = dockerTypes.ContainerState{StartedAt: "omg this isn't a timestamp"}
 
-		err := updateContainerMetrics(c, container, containerInfo, containerStatsJSON)
+		err := updateContainerMetrics(c, container, containerInfo, containerStatsJSON, client)
 		So(err, ShouldNotBeNil)
 	})
 }
