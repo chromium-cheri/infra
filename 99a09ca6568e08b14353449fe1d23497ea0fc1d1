@@ -16,6 +16,24 @@
       "revId": "99a09ca6568e08b14353449fe1d23497ea0fc1d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1a5237c_e86aa3ea",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-08T15:23:45Z",
+      "side": 1,
+      "message": "Changed to return the text unchanged, for now.\n\nI do want to include error information as a comment with the text (difficult for the user to remember what the error prompt said outside of the editor), which will require me to edit the text.",
+      "parentUuid": "1e958dbc_dd472eb5",
+      "revId": "99a09ca6568e08b14353449fe1d23497ea0fc1d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
