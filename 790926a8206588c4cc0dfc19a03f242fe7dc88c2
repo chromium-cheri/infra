@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8595290f_ed03b92d",
+        "filename": "go/src/infra/monitoring/sysmon/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-08T18:14:07Z",
+      "side": 1,
+      "message": "Quick rundown of how metrics work:\n\n - A metric has a single primary value (can be primitive types like int, float, string, etc). This value is why the metric exists, and the name of the metric should describe what this value tracks.\n - A metric can also have several secondary fields (also of primitive types minus floats). These are used to group the main metric into different subgroups. (Like adding a field for \"data center\" would let us break this metric up into groupings per data center.)\n\n(You can read more at http://shortn/_BZoj89aC5r)\n\nSo what you have here is a metric whose value is the engine version... and a secondary field that also tracks the version. That metric field is redundant, so let\u0027s nix it and replace it with nil. (You can see how we don\u0027t bother with any metric fields in streams like https://cs.chromium.org/chromium/infra/go/src/infra/monitoring/sysmon/system/system.go?rcl\u003d1530ca43a4e3ddfd766dd7deacb3180b337e3005\u0026l\u003d138)",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 26
+      },
+      "revId": "790926a8206588c4cc0dfc19a03f242fe7dc88c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7861e435_1fe149a9",
+        "filename": "go/src/infra/monitoring/sysmon/docker/docker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-08T18:14:07Z",
+      "side": 1,
+      "message": "This func is for reporting per-container metrics. (how much mem a container is using, how long has a container been running, etc).\n\nThe engine version describes the host machine more than it does a container. So let\u0027s move `engVerMetric.Set()` out of this func, and call it right before we start scanning each container. (Prob right after we `return nil` if the engine isn\u0027t installed in update()).",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 27
+      },
+      "revId": "790926a8206588c4cc0dfc19a03f242fe7dc88c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
