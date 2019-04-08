@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62390a23_24614d66",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-08T21:51:37Z",
+      "side": 1,
+      "message": "I\u0027m a bit on the fence about this:\n1) you\u0027re not actually using this as a cron job, it\u0027s just syntax\n2) The only case I can see for wanting this syntax is to allow multiple reboots for each unit of time (hours \u003d */4, etc), but I don\u0027t know if this is something that will even come into play with these bots.\n3) I think this is overly complex and requires that people utilizing it also understand cron scheduling.\n4) it\u0027s 3rd party external.\n\nWhy not just utilize reboot_hour and give it an int value?",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab92072d_41cc2b4b",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-08T21:51:37Z",
+      "side": 1,
+      "message": "def launch_containers is now 135 lines...  can you make this a separate function?",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd6589c3_209a4cab",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-08T21:51:37Z",
+      "side": 1,
+      "message": "# Crontab.previous is the time of the previously scheduled cron run.",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6426904c_cb8725ce",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-08T21:51:37Z",
+      "side": 1,
+      "message": "I think you might want to consider cases where the host was just spawned and then hits its scheduled reboot time... do you still want to reboot then or do you only want to reboot if (uptime \u003e 23 hours and host_uptime \u003e time_since_last_cron)?",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b96efa8_cba50a81",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-08T21:51:37Z",
+      "side": 1,
+      "message": "\u0027Host has been scheduled to reboot for %f minutes\u0027\n\ns/%d/%f since it appears to be float (though really it should be int?)",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41680143_34dd0aae",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-08T21:51:37Z",
+      "side": 1,
+      "message": "s/else/if args.max_host_uptime:/\n\nWhat if they specify both?  I know this is sort of an error though.",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
