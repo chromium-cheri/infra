@@ -94,13 +94,13 @@ Returns:
   deletes the environment on exit.
 ### *recipe_modules* / [infra\_checkout](/recipes/recipe_modules/infra_checkout)
 
-[DEPS](/recipes/recipe_modules/infra_checkout/__init__.py#5): [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/presubmit][depot_tools/recipe_modules/presubmit], [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime]
+[DEPS](/recipes/recipe_modules/infra_checkout/__init__.py#5): [build/commit\_position][build/recipe_modules/commit_position], [depot\_tools/bot\_update][depot_tools/recipe_modules/bot_update], [depot\_tools/gclient][depot_tools/recipe_modules/gclient], [depot\_tools/git][depot_tools/recipe_modules/git], [depot\_tools/presubmit][depot_tools/recipe_modules/presubmit], [recipe\_engine/buildbucket][recipe_engine/recipe_modules/buildbucket], [recipe\_engine/context][recipe_engine/recipe_modules/context], [recipe\_engine/file][recipe_engine/recipe_modules/file], [recipe\_engine/path][recipe_engine/recipe_modules/path], [recipe\_engine/python][recipe_engine/recipe_modules/python], [recipe\_engine/raw\_io][recipe_engine/recipe_modules/raw_io], [recipe\_engine/runtime][recipe_engine/recipe_modules/runtime]
 
-#### **class [InfraCheckoutApi](/recipes/recipe_modules/infra_checkout/api.py#7)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
+#### **class [InfraCheckoutApi](/recipes/recipe_modules/infra_checkout/api.py#9)([RecipeApi][recipe_engine/wkt/RecipeApi]):**
 
 Stateless API for using public infra gclient checkout.
 
-&mdash; **def [checkout](/recipes/recipe_modules/infra_checkout/api.py#15)(self, gclient_config_name, patch_root=None, path=None, internal=False, named_cache=None, \*\*kwargs):**
+&mdash; **def [checkout](/recipes/recipe_modules/infra_checkout/api.py#17)(self, gclient_config_name, patch_root=None, path=None, internal=False, named_cache=None, \*\*kwargs):**
 
 Fetches infra gclient checkout into a given path OR named_cache.
 
@@ -1177,6 +1177,7 @@ Runs a step which adds a link to the current CL if there is one.
 [build/recipe_modules/chromite]: https://chromium.googlesource.com/chromium/tools/build.git/+/41c02205e950cd7275016c9352f2154eda105af2/scripts/slave/README.recipes.md#recipe_modules-chromite
 [build/recipe_modules/chromium]: https://chromium.googlesource.com/chromium/tools/build.git/+/41c02205e950cd7275016c9352f2154eda105af2/scripts/slave/README.recipes.md#recipe_modules-chromium
 [build/recipe_modules/chromium_checkout]: https://chromium.googlesource.com/chromium/tools/build.git/+/41c02205e950cd7275016c9352f2154eda105af2/scripts/slave/README.recipes.md#recipe_modules-chromium_checkout
+[build/recipe_modules/commit_position]: https://chromium.googlesource.com/chromium/tools/build.git/+/41c02205e950cd7275016c9352f2154eda105af2/scripts/slave/README.recipes.md#recipe_modules-commit_position
 [build/recipe_modules/docker]: https://chromium.googlesource.com/chromium/tools/build.git/+/41c02205e950cd7275016c9352f2154eda105af2/scripts/slave/README.recipes.md#recipe_modules-docker
 [build/recipe_modules/gae_sdk]: https://chromium.googlesource.com/chromium/tools/build.git/+/41c02205e950cd7275016c9352f2154eda105af2/scripts/slave/README.recipes.md#recipe_modules-gae_sdk
 [build/recipe_modules/goma]: https://chromium.googlesource.com/chromium/tools/build.git/+/41c02205e950cd7275016c9352f2154eda105af2/scripts/slave/README.recipes.md#recipe_modules-goma
