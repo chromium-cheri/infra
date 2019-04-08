@@ -22,6 +22,30 @@
       "revId": "6216f333f9a8e3df503ac875959fbbb443964d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8833ed1f_a4f368ff",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/api/qscheduler/v1/admin.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-08T22:10:00Z",
+      "side": 1,
+      "message": "this matches the name of the config field.",
+      "parentUuid": "2a5dded5_930b2ddf",
+      "range": {
+        "startLine": 221,
+        "startChar": 9,
+        "endLine": 221,
+        "endChar": 27
+      },
+      "revId": "6216f333f9a8e3df503ac875959fbbb443964d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
