@@ -162,8 +162,8 @@ func validateAssigner(c *validation.Context, a *Assigner) {
 		c.Exit()
 	}
 
-	if len(a.Rotations) == 0 {
-		c.Errorf("missing rotations")
+	if len(a.Assignees) == 0 {
+		c.Errorf("missing assignees")
 	}
 }
 
