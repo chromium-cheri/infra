@@ -1,0 +1,52 @@
+[
+  {
+    "cmd": [],
+    "name": "git cache took 1.5 seconds"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "-m",
+      "----",
+      "cp",
+      "-r",
+      "gs://karenqian/.git",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download"
+  },
+  {
+    "cmd": [],
+    "name": ".git download took 1.5 seconds"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[depot_tools::gsutil]/resources/gsutil_smart_retry.py",
+      "--",
+      "RECIPE_REPO[depot_tools]/gsutil.py",
+      "-m",
+      "----",
+      "cp",
+      "-r",
+      "gs://karenqian/pack",
+      "[TMP_BASE]"
+    ],
+    "infra_step": true,
+    "name": "gsutil download (2)"
+  },
+  {
+    "cmd": [],
+    "name": "/pack download took 1.5 seconds"
+  },
+  {
+    "jsonResult": null,
+    "name": "$result"
+  }
+]
