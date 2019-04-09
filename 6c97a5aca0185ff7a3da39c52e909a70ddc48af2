@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa22a808_fe1f4769",
+        "filename": "infra/tools/yapf/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-09T17:59:52Z",
+      "side": 1,
+      "message": "Why can\u0027t fuchsia format recipe just put this script into \u0027resources/\u0027 and call it directly (via api.python(..., venv\u003dTrue))?\n\nI\u0027m concerned that packaging 20 line python script will just add more overhead on managing this YAPF stuff. E.g. if you need to change its version, you\u0027ll need to make a change here, wait for a package to be built, then roll it into fuchsia recipes.",
+      "revId": "6c97a5aca0185ff7a3da39c52e909a70ddc48af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
