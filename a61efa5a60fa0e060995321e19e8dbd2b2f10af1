@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "146541f3_91a1aa8f",
+        "filename": "go/src/infra/cmd/skylab/internal/userinput/device_specs.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-09T18:48:25Z",
+      "side": 1,
+      "message": "You need to add a * to not mangle the suffix\n\nSee suffix example https://godoc.org/io/ioutil#TempFile\n\nYou should also try this with your editor (vim?) with filetypes enabled, it should be prettier.\n\nYou may want/need to change the suffix to .js to get the comments to fontify correctly.",
+      "range": {
+        "startLine": 30,
+        "startChar": 36,
+        "endLine": 30,
+        "endChar": 44
+      },
+      "revId": "a61efa5a60fa0e060995321e19e8dbd2b2f10af1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
