@@ -519,6 +519,30 @@
     },
     {
       "key": {
+        "uuid": "9efbbd82_bd564382",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-09T06:16:22Z",
+      "side": 1,
+      "message": "Good idea. Renamed.",
+      "parentUuid": "c54255ba_aa7e9806",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4c57dfd_b171cd7d",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 4

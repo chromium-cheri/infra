@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "da3592d7_f9a28cd7",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-09T06:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b15e5895_b6a4a485",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 12
+      },
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfd8334f_d83c96df",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 7
@@ -68,6 +92,54 @@
       "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d79ba37_33329828",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-09T06:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e0387759_25e71da1",
+      "range": {
+        "startLine": 64,
+        "startChar": 45,
+        "endLine": 64,
+        "endChar": 53
+      },
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b45f78c_046c61f3",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-09T06:16:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd8334f_d83c96df",
+      "range": {
+        "startLine": 64,
+        "startChar": 22,
+        "endLine": 64,
+        "endChar": 30
+      },
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
