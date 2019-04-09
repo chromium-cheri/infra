@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f6d733c2_51f3bc23",
+        "filename": "build/packages/yapf.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-09T18:46:02Z",
+      "side": 1,
+      "message": "CIPD_VERSION.json is conventionally used by multi-file packages that are usually installed into a separate directory. Since this package has only 1 file, and it is very likely it will be installed in some shared directory with other packages (like \u0027bin\u0027, so it is in PATH), it is better to use \".versions/yapf.cipd_version\" (which is convention for packages with a single executable file).",
+      "range": {
+        "startLine": 11,
+        "startChar": 4,
+        "endLine": 11,
+        "endChar": 35
+      },
+      "revId": "6c97a5aca0185ff7a3da39c52e909a70ddc48af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "aa22a808_fe1f4769",
         "filename": "infra/tools/yapf/__main__.py",
         "patchSetId": 2
@@ -34,6 +57,24 @@
       "revId": "6c97a5aca0185ff7a3da39c52e909a70ddc48af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4fd391_117a31c8",
+        "filename": "infra/tools/yapf/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-09T18:46:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5828f13_d63e1238",
+      "revId": "6c97a5aca0185ff7a3da39c52e909a70ddc48af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
