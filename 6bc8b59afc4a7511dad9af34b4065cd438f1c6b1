@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e19afe96_dd28bdbe",
+        "filename": "appengine/monorail/api/test/monorail_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-09T11:08:23Z",
+      "side": 1,
+      "message": "\u003e Useless super delegation in method \u0027__init__\u0027.\n\u003e To disable, add: # pylint: disable\u003duseless-super-delegation\n\nPlease Fix",
+      "parentUuid": "aa37d416_4dc18b05",
+      "revId": "6bc8b59afc4a7511dad9af34b4065cd438f1c6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67037b78_80f139b7",
+        "filename": "appengine/monorail/api/test/monorail_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-09T11:08:23Z",
+      "side": 1,
+      "message": "\u003e Useless super delegation in method \u0027__init__\u0027.\n\u003e To disable, add: # pylint: disable\u003duseless-super-delegation\n\nPlease Fix",
+      "parentUuid": "aba58c0f_613a540e",
+      "revId": "6bc8b59afc4a7511dad9af34b4065cd438f1c6b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
