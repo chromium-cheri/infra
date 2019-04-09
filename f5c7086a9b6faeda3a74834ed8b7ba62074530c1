@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "099847c9_7ab8eaaf",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6050ba3b_36a9883e",
+      "range": {
+        "startLine": 27,
+        "startChar": 22,
+        "endLine": 27,
+        "endChar": 57
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bbb265d_b43594b1",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2f560d5_61eb1c64",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Ack, but prefer to do it uniformly in a follow up CL.",
+      "parentUuid": "5bbb265d_b43594b1",
+      "range": {
+        "startLine": 29,
+        "startChar": 21,
+        "endLine": 29,
+        "endChar": 120
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "caaa681b_d6a51f6f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "That is the intent, and will reword this when we know how to tail logdog logs.\n\nUntil then, this flag says what it does.",
+      "parentUuid": "5edb05e5_055e9b21",
+      "range": {
+        "startLine": 54,
+        "startChar": 43,
+        "endLine": 54,
+        "endChar": 84
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a376153_fbee4d29",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "0f411b10_0686b3a7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Nack. At least as this stands right now. These options exist for both `skylab add-dut` and `skylab update-dut`, but the defaults are different, based on what is the most common use case.",
+      "parentUuid": "8a376153_fbee4d29",
+      "range": {
+        "startLine": 56,
+        "startChar": 21,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e70ff36_d0af8e76",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "168b70d7_a003394c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e70ff36_d0af8e76",
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "040da9a6_e89b09b1",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3
@@ -125,6 +239,24 @@
       "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37dd68e3_5ff6bb7b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "040da9a6_e89b09b1",
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "2f7b2b4a_e85675eb",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Ack. Follow up CL incoming.",
+      "parentUuid": "5aba043b_7247fdca",
+      "range": {
+        "startLine": 132,
+        "startChar": 1,
+        "endLine": 132,
+        "endChar": 15
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ee3fb6d_4cfa72a2",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3
@@ -171,6 +327,30 @@
       "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b111cb4a_34ea04e9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Ack. Haven\u0027t thought about the need yet.\nNot sure this qualifies for even a tech debt list. This is a nice-to-have, not clear needed at this point.",
+      "parentUuid": "6ee3fb6d_4cfa72a2",
+      "range": {
+        "startLine": 138,
+        "startChar": 1,
+        "endLine": 138,
+        "endChar": 19
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "969718ec_1ff8f307",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Ack. I\u0027m going to add an interface for userinput, which will also allow me to pass in a function do error checking in the userinput loop (to check for \"[PLACEHOLDER]\").\n\nWill pass in a type that implements that interface.\n\nCL incoming.",
+      "parentUuid": "642a9ab1_81942d64",
+      "range": {
+        "startLine": 164,
+        "startChar": 29,
+        "endLine": 164,
+        "endChar": 54
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c487d028_810bd240",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3
@@ -220,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "c9dff75b_eac20398",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c487d028_810bd240",
+      "range": {
+        "startLine": 168,
+        "startChar": 13,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4c175d5_9d8487b4",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3
@@ -231,6 +459,30 @@
       "writtenOn": "2019-04-08T20:11:17Z",
       "side": 1,
       "message": "This sort of screws with the intent of Application which is to make it possible to unit test subcommands.  I think the interactive mode should actually grab the controlling terminal and use the in/out of that tty (usually the tty in is stdin and tty out is stdout and stderr, but this is not a requirement.  If there is no controlling tty (like in tests or a script), then abort and require passing a spec file.  Usually the user is going to be using a terminal editor like nano/vi which cannot work without a controlling terminal anyway.\n\nThis also allows you to redirect stdin and stdout at an interactive shell and still work (because the controlling tty is still the same); it\u0027s kind of annoying when you redirect stdin (for using yes to skip yes/no prompts \u003d)) and that kills the text editor.",
+      "range": {
+        "startLine": 169,
+        "startChar": 101,
+        "endLine": 169,
+        "endChar": 106
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd6ea38_bb86d060",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-09T16:25:23Z",
+      "side": 1,
+      "message": "Hmm...\n\nWill do this for both update-dut and add-dut in a follow up CL.",
+      "parentUuid": "a4c175d5_9d8487b4",
       "range": {
         "startLine": 169,
         "startChar": 101,
