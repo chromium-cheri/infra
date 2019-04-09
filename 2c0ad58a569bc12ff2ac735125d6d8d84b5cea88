@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "748f53f3_b9e3f72e",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-09T17:46:54Z",
+      "side": 1,
+      "message": "Is the change on CreateIssueForFlake still needed?",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 207,
+        "endChar": 79
+      },
+      "revId": "2c0ad58a569bc12ff2ac735125d6d8d84b5cea88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
