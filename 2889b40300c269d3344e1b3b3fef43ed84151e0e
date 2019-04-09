@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96950ec7_43971177",
+        "filename": "recipes/recipes/gsutil_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T22:18:24Z",
+      "side": 1,
+      "message": "at the beginning, this is guaranted to be empty.\nHowever, once you run populate commands, it\u0027s no longer empty.\n\nSo, create a new tempdir inside this one before every test.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "2889b40300c269d3344e1b3b3fef43ed84151e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd9e3ed6_f8220f3d",
+        "filename": "recipes/recipes/gsutil_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T22:18:24Z",
+      "side": 1,
+      "message": "In recipes, instead of subprocess.call use api.step(name\u003d\u0027...\u0027, cmd\u003d[\u0027git\u0027, ...])\n\nThis is by design, s.t.. you can actually mock the result of it in tests.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "2889b40300c269d3344e1b3b3fef43ed84151e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
