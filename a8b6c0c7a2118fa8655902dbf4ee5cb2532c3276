@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "e111012d_1a351900",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T06:54:01Z",
+      "side": 1,
+      "message": "nit: this isn\u0027t helpful to me. I\u0027d just say:\n\n// Task keeps track of a single Assigner invocation before, during, and after its execution.",
+      "range": {
+        "startLine": 34,
+        "startChar": 54,
+        "endLine": 35,
+        "endChar": 61
+      },
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db6231ba_7eb9c75e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T06:54:01Z",
+      "side": 1,
+      "message": "i\u0027d call it \"Boring\" but that\u0027d make it harder to read.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 15
+      },
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b15e5895_b6a4a485",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 7
@@ -140,6 +186,63 @@
       "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64862e1d_dbb2310c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T06:54:01Z",
+      "side": 1,
+      "message": "not clear what number it talks about.\n\neither just \"the\"\nor \"up to limit of Task entities ...\"",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 34
+      },
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cb26fa8_b9f57d05",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T06:54:01Z",
+      "side": 1,
+      "message": "you\u0027d need to note here about WasNoopSuccess, too.\nAnd actually at this point having the field be Boring might make it easier to read docs, like:\n\n// GetTasks returns up to |limit| of non-Boring Task entities in ExpectedStart desc order",
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3edfaf13_c4f41a1e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/test_util.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T06:54:01Z",
+      "side": 1,
+      "message": "good idea, but right now it may backfire. These are test funcs, but you stuck them in non *_test.go file, which means they\u0027d be available for non-test code, too.\n\nSo, rename file to something like utils_for_test.go or smth like that.",
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

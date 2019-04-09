@@ -907,6 +907,30 @@
     },
     {
       "key": {
+        "uuid": "cf7567b1_59fff661",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T06:54:01Z",
+      "side": 1,
+      "message": "Yeah, runs is also fine, or \u0027executions\u0027. but not \"schedules\".",
+      "parentUuid": "eb41dea6_1a8ee230",
+      "range": {
+        "startLine": 120,
+        "startChar": 12,
+        "endLine": 120,
+        "endChar": 21
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e0993f92_4f9b631c",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 4
@@ -942,6 +966,30 @@
       "side": 1,
       "message": "I\u0027m not sure if EnsureInvocations is applicable here.\n\n(1) A job invocation is scheduled by\n - creating a Task entity with \"SCHEDULED\" and ETA\n - add a TQ message for the created entity and ETA.\n(2) This function is not to ensure Assigner invocations. It\u0027s to ensure that there are Task entities for upcoming runs/invocations.\n\nEnsureInvocations() is more applicable name for the backend module function that invokes and this function and tq.AddTasks(), because the intent of the backend function is to ensure the schedule of invocations for the assigner. It does it by creating new schedules(Task entities with SCHEDULE) and schedule the execution(runs).\n\nAlso, the word Ensure is not applicable after accepting your proposal below.\nCreating Task entities upto maxInterval doesn\u0027t necessary guarantee to create at least one Task entity. What if the interval of an Assigner is 1 hour and maxInterval is 10 minutes?",
       "parentUuid": "e0993f92_4f9b631c",
+      "range": {
+        "startLine": 121,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 20
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9112477_29905d4d",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T06:54:01Z",
+      "side": 1,
+      "message": "right, no longer relevant.",
+      "parentUuid": "fc4803ef_df8ae8ca",
       "range": {
         "startLine": 121,
         "startChar": 5,
@@ -1025,6 +1073,30 @@
     },
     {
       "key": {
+        "uuid": "57298c5b_39bb8d97",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T06:54:01Z",
+      "side": 1,
+      "message": "1. Regardless of slice type, init value is always nil.\nvar arr []\u003cpointer or non pointer, map, other slice, whatever.\u003e \nassert(arr\u003d\u003dnil)\n\n2. The reason most calls return nil slice instead of empty slice is because they don\u0027t want to allocate memory for no reason, but sometimes there will be both a slice and an error, like io.Reader:  https://golang.org/pkg/io/#Reader\n\n3. opinions vary was about smth else, namely:\n\n   return xyz, doMultiLineStuffReturninJustError(...\n      // but modifying xyz\n      // looongish\n   )\n   \n   vs \n\n   err :\u003d doMultiLineStuffReturninJustError(...\n      // but modifying xyz\n      // looongish\n   )\n   return xyz, err\n  \n\nI always use the former, unless it\u0027s too long. But if it\u0027s too long, then the solution is not yet the latter, but to split the refactor LOONG func s.t. it gets shorter by calling other well-named functions.\n\n4. \n\u003e\u003e In the lexical syntax point of view, I imagine that tes would be evaluated before datastore.RunInTrasnsaction(). I\u0027m afraid that it can be a victim of aggressive compiler optimization.\n\nYou are actually very correct here. I have dug into this just now for 20 minutes and OMG. I somehow incorrectly thought that it only works for slices, but actually it works for everything. Thanks!",
+      "parentUuid": "a1e49e6e_d80e5682",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 139,
+        "endChar": 16
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9e16e856_4f6c5cc0",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 4
@@ -1095,6 +1167,30 @@
       "side": 1,
       "message": "te stands for Task Entitiy\ntes stands for te(s)\nae stands for Assigner Entity\naes stands for ae(s).\n\nThe model objects are simply data model objects with functions for attribute manipulation and datastore operations. i.e., it only handles the data representation of assigner and tasks.\n\nTask and Assigner objects are more like an object with high level functions of what end-users may imagine an Assigner/Task does.\n\nFor example, Assigner\n- can schedule and perform tasks to search and assign tickets.\n- maintains its own configs in AssignerConfig object.\n- stores its status and data representation in Assigner Entity.\n \nThat\u0027s why I named config.Assigner vars with ac, not a, and model.Assigner with ae, not a.\nHowever, I agree that the name sounds confusing and the namespace of each struct is not clearly shown on the type of each param. As a result, everything looks just Assigner struct and there is no hint, in names, to help readers understand which Assigner struct the type of a given param is.\n\nI will rename vars with tasks.\n\nPersonally, I don\u0027t agree with the variable naming convention of golang, and prefer long names over short abbreviations for var names. but the very limited syntax support of golang for line-break and indentations forces me to use such short abbreviations. My terminal and vim are optimized for 80 columns. If I vertically split the vim window, then each vim window can nicely render lines upto 80 columns without line-wrap. Perhaps, I should shrink my terminal font size or get a bigger laptop.\n\n\n\np.s., I set ts\u003d4 for golang in .vimrc, and it is much better now. :)",
       "parentUuid": "c8992fe8_305bebf6",
+      "range": {
+        "startLine": 143,
+        "startChar": 5,
+        "endLine": 143,
+        "endChar": 8
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ee216ea9_bf113c0d",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T06:54:01Z",
+      "side": 1,
+      "message": "ps. my setup is the same, except I set ts\u003d2 in golang for .vimrc. I usually use short var names only if func is very short OR short name is very frequently used, e.g.\n * i,j,k in for loop or indexing\n * l, n for lengths\n * c for context.Context.\nand actually not much else.",
+      "parentUuid": "10fa293e_5c509b7e",
       "range": {
         "startLine": 143,
         "startChar": 5,
