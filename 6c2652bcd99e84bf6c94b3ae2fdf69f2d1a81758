@@ -495,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "c54255ba_aa7e9806",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T05:57:37Z",
+      "side": 1,
+      "message": "nice one :) I don\u0027t really care, this is a nit. In fact, given that it\u0027s about log, i would not even mention \"ln\", just WriteLog.",
+      "parentUuid": "18f77ccf_ae84ad8e",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 25
+      },
+      "revId": "6c2652bcd99e84bf6c94b3ae2fdf69f2d1a81758",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4c57dfd_b171cd7d",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 4
