@@ -106,6 +106,24 @@
       "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19ba434f_0c4af976",
+        "filename": "recipes/recipe_modules/infra_checkout/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-09T12:52:57Z",
+      "side": 1,
+      "message": "\u003e So, I looked into its source\n\u003e https://cs.chromium.org/chromium/build/scripts/slave/recipe_modules/commit_position/api.py?g\u003d0\n\u003e 1. turns out i\u0027m its OWNER -- i didn\u0027t even touch it...\n\u003e \n\u003e 2. it\u0027s bad on lots of counts, e.g.:\n\u003e   * COMMIT_POS_STR is hardcoded to master\n\u003e   * assumes chromium checkout is in api.path[\u0027checkout\u0027]\n\u003e   * RE_COMMIT_POSITION is undocumented and weird\n\u003e   If we can delete it, that\u0027d be great\n\nnone of this applies to the two methods I am proposing to add to recipes-py\n\n\u003e 3. I don\u0027t see why code should be in gitiles module -- what does it have in common?. \n\nthis parser/formatter is a gerrit/gitiles-specific implementation of commit numbering, no? maybe more gerrit than gitiles, so s/gitiles/gerrit/ in my proposal.\n\n\u003e ie, having focused recipe module with {parse,format}_commit_position as you describe sounds great. Please use code from https://cs.chromium.org/chromium/tools/depot_tools/git_footers.py?q\u003ddepot_tools+git_footers\u0026sq\u003dpackage:chromium\u0026dr\u0026l\u003d16 instead of old recipe module :)\n\ndoes not apply either",
+      "parentUuid": "d40353e7_bfc81cea",
+      "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
