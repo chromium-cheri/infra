@@ -14,22 +14,30 @@ import (
 	"howett.net/plist"
 )
 
-func osInformation() (string, string, error) {
+func osInformation(c context.Context) (string, string, string, error) {
 	data, err := ioutil.ReadFile("/System/Library/CoreServices/SystemVersion.plist")
+	cmd := exec.CommandContext(c, "sysctl", "kern.version")
+	out, err_cmd := cmd.Output()
+	kernVersion := ""
+
+	if err_cmd != nil {
+		kernVersion = strings.TrimSpace(strings.TrimPrefix(string(out), "kern.version:"))
+	}
+
 	if err != nil {
-		return "mac", "unknown", err
+		return "mac", "unknown", kernVersion, err
 	}
 
 	contents := map[string]interface{}{}
 	if _, err := plist.Unmarshal(data, contents); err != nil {
-		return "mac", "unknown", err
+		return "mac", "unknown", kernVersion, err
 	}
 
 	version, ok := contents["ProductVersion"]
 	if !ok {
-		return "mac", "unknown", fmt.Errorf("SystemVersion.plist is missing ProductVersion")
+		return "mac", "unknown", kernVersion, fmt.Errorf("SystemVersion.plist is missing ProductVersion")
 	}
-	return "mac", version.(string), nil
+	return "mac", version.(string), kernVersion, nil
 }
 
 func model(c context.Context) (string, error) {
@@ -39,5 +47,6 @@ func model(c context.Context) (string, error) {
 		return "", err
 	}
 	s := string(out)
+	fmt.Println(s, err)
 	return strings.TrimSpace(strings.TrimPrefix(s, "hw.model:")), nil
 }
