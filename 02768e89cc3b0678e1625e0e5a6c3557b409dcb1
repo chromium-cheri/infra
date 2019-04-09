@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "76b59629_3c49f464",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-09T15:45:40Z",
+      "side": 1,
+      "message": "1) This library just parses syntax, it does not actually interact with system crontab.\n2) It gives a lot of flexibility to decide how it is to be used, e.g. I am considering using it to only reboot our internal perf bots on weekends\n3) IMHO cron is quite well-known and if not, there is a link from the parameter documentation explaining its syntax.\n4) AFAIK we use a lot of external third-party libraries (just see the list in this file). Is your concern with the license or security? For the former, the library is distributed with LGPL and I\u0027ve see other libs with such license used in Chromium. For the later, I\u0027ve looked at the source code and haven\u0027t noticed anything fishy. It is also pinned, so the author will not be able to arbitrary push stuff onto our bots.\n\nreboot_hour is too inflexible, e.g. does not allow rebooting just on weekends.",
+      "parentUuid": "62390a23_24614d66",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ab92072d_41cc2b4b",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 18
@@ -33,6 +51,24 @@
       "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dcb34ea_11db7e23",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-09T15:45:40Z",
+      "side": 1,
+      "message": "Good idea. Done.",
+      "parentUuid": "ab92072d_41cc2b4b",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "13b3c197_82fba0de",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-09T15:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd6589c3_209a4cab",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6426904c_cb8725ce",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 18
@@ -67,6 +121,24 @@
       "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa63585e_29064ce3",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-09T15:45:40Z",
+      "side": 1,
+      "message": "Added small minimum value for sanity, but kept it small (1h) to allow rebooting more frequently if such need arises.",
+      "parentUuid": "6426904c_cb8725ce",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "053f96e5_276db8a4",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-09T15:45:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b96efa8_cba50a81",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41680143_34dd0aae",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 18
@@ -101,6 +191,24 @@
       "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05f23adc_5dd619b8",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 18
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-09T15:45:40Z",
+      "side": 1,
+      "message": "They can\u0027be be specified both since they are in the same mutually exclusive group below, i.e. argument parse will throw an error if a user tries to use both. Also no need to check to args.max_host_uptime since it has a default value.",
+      "parentUuid": "41680143_34dd0aae",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
