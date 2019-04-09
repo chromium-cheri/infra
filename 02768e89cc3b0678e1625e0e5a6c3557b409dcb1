@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "ce1f6e12_595fbff9",
+        "filename": "bootstrap/deps.pyl",
+        "patchSetId": 18
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-09T17:25:58Z",
+      "side": 1,
+      "message": "Ok cool.. I just wanted to apply some pressure and see if this still stuck :)",
+      "parentUuid": "76b59629_3c49f464",
+      "revId": "02768e89cc3b0678e1625e0e5a6c3557b409dcb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ab92072d_41cc2b4b",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 18

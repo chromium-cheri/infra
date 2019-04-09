@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27c41e18_716f50f4",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-09T17:25:58Z",
+      "side": 1,
+      "message": "nit: why not just cast to int for human readability\u0027s sake since we don\u0027t really care about fractions of a minute (even though its float)?  Sorry I didn\u0027t notice this before.",
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
