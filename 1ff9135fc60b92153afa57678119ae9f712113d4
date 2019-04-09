@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bafe73e_397a7dc1",
+        "filename": "recipes/recipe_modules/infra_checkout/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T00:30:21Z",
+      "side": 1,
+      "message": "can we avoid import build/ in infra? We should ideally reverse dep, ie legacy build depends on clean infra.",
+      "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
