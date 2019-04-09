@@ -45,6 +45,29 @@
       "revId": "2889b40300c269d3344e1b3b3fef43ed84151e0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ae5089b_d606305d",
+        "filename": "recipes/recipes/gsutil_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T22:19:16Z",
+      "side": 1,
+      "message": "nit: not needed -- your recipe doesn\u0027t depend on these, which is good.",
+      "range": {
+        "startLine": 48,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 38
+      },
+      "revId": "2889b40300c269d3344e1b3b3fef43ed84151e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
