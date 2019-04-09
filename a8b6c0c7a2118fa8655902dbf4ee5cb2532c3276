@@ -212,6 +212,30 @@
     },
     {
       "key": {
+        "uuid": "be554e8d_608f121c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-09T07:30:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64862e1d_dbb2310c",
+      "range": {
+        "startLine": 86,
+        "startChar": 20,
+        "endLine": 86,
+        "endChar": 34
+      },
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9cb26fa8_b9f57d05",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 7
@@ -226,6 +250,24 @@
       "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c66111e_84773703",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-09T07:30:18Z",
+      "side": 1,
+      "message": "GetTasks can return both Boring and Non-Boring Task entities, depending on the given param value. I updated the doc string with additional paragraph for the param, includeNoopSuccess.",
+      "parentUuid": "9cb26fa8_b9f57d05",
+      "revId": "a8b6c0c7a2118fa8655902dbf4ee5cb2532c3276",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
