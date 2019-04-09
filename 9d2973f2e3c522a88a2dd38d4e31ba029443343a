@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a58bf512_1d3e6df4",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-09T23:31:28Z",
+      "side": 1,
+      "message": "What\u0027s with these print() statements?",
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27c41e18_716f50f4",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 19
@@ -16,6 +33,69 @@
       "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4fe6708f_311d51be",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-09T23:31:28Z",
+      "side": 1,
+      "message": "Same",
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaec78d3_bc4b66df",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-09T23:31:28Z",
+      "side": 1,
+      "message": "What is this function for exactly? To enforce a minimum? Why?",
+      "range": {
+        "startLine": 289,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 16
+      },
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8ae0c76_5efdb8af",
+        "filename": "infra/services/swarm_docker/test/main_helpers_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-09T23:31:28Z",
+      "side": 1,
+      "message": "nit: Rename this arg \u0027_\u0027, then you can get rid of the `del get_host_uptime` since pylint won\u0027t complain about unused-argument if the arg\u0027s just an underscore",
+      "range": {
+        "startLine": 25,
+        "startChar": 46,
+        "endLine": 25,
+        "endChar": 61
+      },
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
