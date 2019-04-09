@@ -48,6 +48,23 @@
     },
     {
       "key": {
+        "uuid": "b6f33694_01443d66",
+        "filename": "recipes/recipes/gsutil_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T22:25:00Z",
+      "side": 1,
+      "message": "note: in practice, if we adopt this scheme, we won\u0027t be downloading all files from the pack/ but only 2 of them (as there may be separate .pack/.idx files for branch-heads and the rest). So, please change to 2 gsutil.download calls instead.",
+      "revId": "2889b40300c269d3344e1b3b3fef43ed84151e0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ae5089b_d606305d",
         "filename": "recipes/recipes/gsutil_runner.py",
         "patchSetId": 4
