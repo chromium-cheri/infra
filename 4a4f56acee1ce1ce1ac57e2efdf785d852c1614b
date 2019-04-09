@@ -1,0 +1,319 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "798dba7d_9f548fe8",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "nit: latest\n\nthe last \u003d\u003d it\u0027ll never be scheduled again",
+      "range": {
+        "startLine": 72,
+        "startChar": 24,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4635b672_19350f48",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "nit: del\n\nat least one \u003csingular\u003e",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 10
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fa964d4_f891b278",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "move right before use to L215.",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fdc0661_4d2f0ed9",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "consider renaming to scheduleUntil or scheduleUpTo",
+      "range": {
+        "startLine": 214,
+        "startChar": 10,
+        "endLine": 214,
+        "endChar": 16
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f778a069_7a4d84e4",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "either document output -- it\u0027s highly non-obvious, OR name return vars:\n(nextETA, cutOff time.Time)",
+      "range": {
+        "startLine": 233,
+        "startChar": 52,
+        "endLine": 233,
+        "endChar": 74
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f234d277_d1623663",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "inline to next line",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 16
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89f2fdb6_293b6cdf",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "in the future",
+      "range": {
+        "startLine": 239,
+        "startChar": 33,
+        "endLine": 239,
+        "endChar": 57
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "206a3c4a_47266ef0",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "s/If it is set with now, then/Otherwise,",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 240,
+        "endChar": 19
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d583259_93e1f53c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "nit: can use named returned value on L98, saving redundant copy-pasta on this line :)",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fa57eb7_4286283b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "not clear why it should be 1 -- ie assigner.interval and cronJob interval matters, but it\u0027s not at all clear from the test; thus if someone decreases cronJob interval later, it\u0027ll be very surprising why this test fails.\n\nI recommend two things:\nfirst, assert assigner.interval and cronJobInterval are equal to some expected values before calling into ensureScheduledTasks.\nsecond, add another test where number of tasks is \u003e1, say 10.",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67f7638b_13fa5394",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "mark",
+      "range": {
+        "startLine": 119,
+        "startChar": 21,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fde4625_025bb271",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "use bigger number, say 20, to make sure you aren\u0027t skipping any.",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0c73b3a_b9002b74",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "1) not clear why [0] is the newest inserted task and task[1] is older w/o reading getTasks godoc, worth adding a comment right here.\n\n\n2) also, consider using slightly longer, but potentially easier to read:\n\nSo(unsetIds(tasks), ShouldResemble, []*Task{\n  // more recently scheduled are returned first by getTasks()\n  \u0026Task{\n    Status: TaskStatus_Scheduled,\n    ExpectedStart: ...\n  },\n  \u0026Task{\n    Status: TaskStatus_Succeeded,\n    ExpectedStart: ... \n  },\n})\n\n\nunsetIds(tasks): for t in tasks: t.Id \u003d \"\"",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 57
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a94900d2_c2c2e801",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "cosnider:\nSo(tasks, ShouldBeNil)\nor\nSo(tasks, ShouldResemble, []*Task)",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e40fa1cb_68e040d2",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T23:08:37Z",
+      "side": 1,
+      "message": "no need. Change SHouldEqual to ShouldResemble.",
+      "range": {
+        "startLine": 155,
+        "startChar": 28,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
