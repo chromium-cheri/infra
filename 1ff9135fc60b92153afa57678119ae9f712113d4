@@ -142,6 +142,24 @@
       "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c73d930_13984adc",
+        "filename": "recipes/recipe_modules/infra_checkout/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-09T17:10:13Z",
+      "side": 1,
+      "message": "commit position is how git commits become orderable and \"build ordering by commits\" will rely on this, so it does not have to query gitiles and can index builds along commits. Also this is how bisection would work. You might want to enable them depending on your needs.",
+      "parentUuid": "77bb805a_5508f099",
+      "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
