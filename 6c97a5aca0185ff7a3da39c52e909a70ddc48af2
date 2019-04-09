@@ -16,6 +16,24 @@
       "revId": "6c97a5aca0185ff7a3da39c52e909a70ddc48af2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5828f13_d63e1238",
+        "filename": "infra/tools/yapf/__main__.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2019-04-09T18:26:59Z",
+      "side": 1,
+      "message": "I did not know about the resources/ functionality, but that would work.\nHowever it would be nice to have a CIPD package available so that developers on our team can run yapf in the same way that Tricium does.\nWe use CIPD rather than depot_tools to distribute developer tools:\nhttps://fuchsia.googlesource.com/infra/prebuilt/+/master/\nSo basically having a single version of yapf shared between developer checkouts and the recipe is the main benefit of this.",
+      "parentUuid": "aa22a808_fe1f4769",
+      "revId": "6c97a5aca0185ff7a3da39c52e909a70ddc48af2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
