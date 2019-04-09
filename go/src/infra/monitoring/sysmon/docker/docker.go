@@ -53,6 +53,9 @@ var (
 		"Total bytes of network egress for the container.",
 		&tsmonTypes.MetricMetadata{Units: tsmonTypes.Bytes},
 		field.String("name"))
+	engVerMetric = metric.NewString("dev/container/engine/version",
+		"Docker engine version",
+		nil)
 
 	allMetrics = []tsmonTypes.Metric{
 		statusMetric,
@@ -61,6 +64,7 @@ var (
 		memTotalMetric,
 		netDownMetric,
 		netUpMetric,
+		engVerMetric,
 	}
 )
 
@@ -81,6 +85,11 @@ type containerStats struct {
 type memoryStats struct {
 	Usage int64
 	Limit int64
+}
+
+func updateEngineMetrics(ctx context.Context, dockerClient *client.Client) {
+	version := dockerClient.ClientVersion()
+	engVerMetric.Set(ctx, version, "")
 }
 
 func updateContainerMetrics(ctx context.Context, c dockerTypes.Container, cInfo dockerTypes.ContainerJSON, cStatsJSON dockerTypes.ContainerStats) error {
@@ -144,6 +153,8 @@ func update(ctx context.Context) error {
 		// the docker engine installed and running.
 		return nil
 	}
+
+	updateEngineMetrics(ctx, dockerClient)
 
 	containers, err := dockerClient.ContainerList(ctx, dockerTypes.ContainerListOptions{All: true})
 	if err != nil {
