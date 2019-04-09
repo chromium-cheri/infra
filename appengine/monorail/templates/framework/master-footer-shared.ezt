@@ -1,4 +1,7 @@
 <div id="footer">
+  <a href="/p/[projectname]/issues/detail_ezt?id=[local_id]">
+    View in old UI
+  </a>
   <a href="https://bugs.chromium.org/p/monorail/adminIntro" title="Monorail [app_version]">About Monorail</a>
   <a href="https://chromium.googlesource.com/infra/infra/+/master/appengine/monorail/doc/release-notes.md">Release Notes</a>
   <a href="https://bugs.chromium.org/p/monorail/issues/entry" target="_blank">Feedback on Monorail</a>
