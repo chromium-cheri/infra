@@ -68,7 +68,7 @@ func AdminTaskForType(ctx context.Context, ttype fleet.TaskType) Task {
 func DeployTaskWithActions(ctx context.Context, actions string) Task {
 	cmd := worker.Command{
 		TaskName:   "deploy",
-		ForceFresh: true,
+		ForceFresh: false,
 		Actions:    actions,
 	}
 	cmd.Config(worker.Env(wrapped(config.Get(ctx))))
