@@ -11,13 +11,17 @@ import (
 	"golang.org/x/net/context"
 )
 
-func osInformation() (string, string, error) {
+func osInformation(c context.Context) (string, string, string, error) {
 	platform, _, version, err := host.PlatformInformation()
 	if err != nil {
-		return "linux", "unknown", err
+		return "linux", "unknown", "unknown", err
+	}
+	kernelVersion, err := host.KernelVersion()
+	if err != nil {
+		return platform, version, "unknown", err
 	}
 
-	return platform, version, nil
+	return platform, version, kernelVersion, nil
 }
 
 func model(c context.Context) (string, error) {
