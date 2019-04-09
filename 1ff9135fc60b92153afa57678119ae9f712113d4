@@ -34,6 +34,24 @@
       "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c858f4a6_e9332791",
+        "filename": "recipes/recipe_modules/infra_checkout/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-09T01:17:58Z",
+      "side": 1,
+      "message": "yes, having it in depot_tools would definitely be better, afaiu there is nothing build-repo specific.",
+      "parentUuid": "8dc4697c_cdb65843",
+      "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
