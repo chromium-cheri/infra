@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d142bf70_aabe3c99",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 365,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-09T21:38:48Z",
+      "side": 1,
+      "message": "Is there a reason for \u0027creat\u0027 vs \u0027created\u0027?",
+      "range": {
+        "startLine": 365,
+        "startChar": 28,
+        "endLine": 365,
+        "endChar": 44
+      },
+      "revId": "c3686964c35217c791f30e25b8bf2dcca96282a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a652cc_0e835a12",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-09T21:38:48Z",
+      "side": 1,
+      "message": "Should we point to some source code listing the possible statuses? Or maybe the protobuf lists these possible values?",
+      "range": {
+        "startLine": 373,
+        "startChar": 28,
+        "endLine": 373,
+        "endChar": 49
+      },
+      "revId": "c3686964c35217c791f30e25b8bf2dcca96282a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1434087f_2cce9a7a",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 375,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-09T21:38:48Z",
+      "side": 1,
+      "message": "a pair? Say that they can be set to None.",
+      "range": {
+        "startLine": 375,
+        "startChar": 34,
+        "endLine": 375,
+        "endChar": 39
+      },
+      "revId": "c3686964c35217c791f30e25b8bf2dcca96282a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c8ef6c3_f06d7957",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-09T21:38:48Z",
+      "side": 1,
+      "message": "Also log the status_code, as this may be helpful to debug issues.",
+      "revId": "c3686964c35217c791f30e25b8bf2dcca96282a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
