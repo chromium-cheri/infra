@@ -70,6 +70,24 @@
       "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ef06363_7e15e40e",
+        "filename": "recipes/recipe_modules/infra_checkout/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-09T06:00:22Z",
+      "side": 1,
+      "message": "how about I add {parse,format}_commit_position methods to gitiles module?\nthen update usages and remove parse{,_branch,_revision} and construct methods from commit_position module?",
+      "parentUuid": "c413106a_ee98522b",
+      "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
