@@ -124,6 +124,24 @@
       "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77bb805a_5508f099",
+        "filename": "recipes/recipe_modules/infra_checkout/__init__.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1251153
+      },
+      "writtenOn": "2019-04-09T16:35:59Z",
+      "side": 1,
+      "message": "We don\u0027t use commit position tags in Fuchsia, so probably ok if it\u0027s not in recipes-py. Should we be using commit positions? How does Chrome make use of them.",
+      "parentUuid": "19ba434f_0c4af976",
+      "revId": "1ff9135fc60b92153afa57678119ae9f712113d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
