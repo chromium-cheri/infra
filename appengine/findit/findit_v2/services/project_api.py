@@ -16,3 +16,15 @@ class ProjectAPI(object):  # pragma: no cover.
       findit_v2.services.failure_type.StepTypeEnum
     """
     raise NotImplementedError
+
+  def GetCompileFailures(self, build, compile_steps):
+    """Returns the detailed compile failures from a failed build.
+
+    Args:
+      build (buildbucket build.proto): ALL info about the build.
+      compile_steps (buildbucket step.proto): The failed compile steps.
+
+    Returns:
+      (dict): Information about detailed compile_failures.
+    """
+    raise NotImplementedError
