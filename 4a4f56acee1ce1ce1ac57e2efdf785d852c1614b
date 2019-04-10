@@ -644,6 +644,30 @@
       "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b281b3ca_09a84385",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-10T09:43:01Z",
+      "side": 1,
+      "message": "ah, that\u0027s because you are using test value with nanoseconds set:\nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/clock/testclock/context.go?type\u003dcs\u0026q\u003dTestTimeUTC\u0026g\u003d0\u0026l\u003d28\n\nSeed time to a value w/o nanoseconds, they aren\u0027t relevant to your code correctness anyway.\ne.g. Vadim seeded it to just seconds to be really sure: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/scheduler/appengine/engine/helpers_test.go?type\u003dcs\u0026g\u003d0\u0026l\u003d53",
+      "parentUuid": "f64186d8_f528d139",
+      "range": {
+        "startLine": 155,
+        "startChar": 28,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
