@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bb0ddcc8_df1d8009",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-10T00:20:20Z",
+      "side": 1,
+      "message": "hard to understand the purpose of this from the description or the bug (about removal reasons)",
+      "revId": "d40ccad0e076cc2bc8572b8421324a50fa57efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b1a3e64_76fa6f03",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/readonly.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-10T00:20:20Z",
+      "side": 1,
+      "message": "this statement is cryptic. What does \"free\" mean?",
+      "revId": "d40ccad0e076cc2bc8572b8421324a50fa57efff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
