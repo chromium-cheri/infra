@@ -21,6 +21,7 @@ import '../dialogs/mr-move-copy-issue.js';
 import '../dialogs/mr-convert-issue.js';
 import '../dialogs/mr-related-issues-table.js';
 import '../dialogs/mr-update-issue-hotlists.js';
+import '../../mr-cue/mr-cue.js';
 
 const APPROVAL_COMMENT_COUNT = 5;
 const DETAIL_COMMENT_COUNT = 100;
@@ -155,6 +156,7 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
           }
         }
       </style>
+      <mr-cue id="cue" user-display-name="[[userDisplayName]]"></mr-cue>
       <template is="dom-if" if="[[_showLoading]]">
         <div class="container-no-issue" id="loading">
           Loading...
