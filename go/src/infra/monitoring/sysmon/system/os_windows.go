@@ -30,13 +30,13 @@ var cachedSystemInfo *Win32_ComputerSystem
 
 const workstationType uint32 = 1
 
-func osInformation() (string, string, error) {
+func osInformation(c context.Context) (string, string, string, error) {
 	if cachedOSInfo == nil {
 		var dst []Win32_OperatingSystem
 		q := wmi.CreateQuery(&dst, "")
 		err := wmi.Query(q, &dst)
 		if err != nil {
-			return "win", "unknown", err
+			return "win", "unknown", "unknown", err
 		}
 
 		cachedOSInfo = &dst[0]
@@ -44,11 +44,11 @@ func osInformation() (string, string, error) {
 
 	versionParts := strings.Split(cachedOSInfo.Version, ".")
 	if len(versionParts) < 2 {
-		return "win", "unknown", fmt.Errorf("invalid WMI version string %s", cachedOSInfo.Version)
+		return "win", "unknown", "unknown", fmt.Errorf("invalid WMI version string %s", cachedOSInfo.Version)
 	}
 
 	major, minor := versionParts[0], versionParts[1]
-	return "win", getOSVersion(major, minor, cachedOSInfo.ProductType), nil
+	return "win", getOSVersion(major, minor, cachedOSInfo.ProductType), "unknown", nil
 }
 
 func getOSVersion(major, minor string, productType uint32) string {
