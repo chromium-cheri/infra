@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1b9f43ff_f8232a13",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-10T14:44:28Z",
+      "side": 1,
+      "message": "Debug leftover. Thanks for noticing.",
+      "parentUuid": "a58bf512_1d3e6df4",
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27c41e18_716f50f4",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 19
@@ -30,6 +48,24 @@
       "writtenOn": "2019-04-09T17:25:58Z",
       "side": 1,
       "message": "nit: why not just cast to int for human readability\u0027s sake since we don\u0027t really care about fractions of a minute (even though its float)?  Sorry I didn\u0027t notice this before.",
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "25d47d7c_9dfd2f7f",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-10T14:44:28Z",
+      "side": 1,
+      "message": "It\u0027s a debug statement. One may want to know it precisely to figure out what happened exactly.",
+      "parentUuid": "27c41e18_716f50f4",
       "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -50,6 +86,24 @@
       "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad4e8054_7912d3f2",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-10T14:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fe6708f_311d51be",
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +130,48 @@
     },
     {
       "key": {
+        "uuid": "3fe50661_79f9bba3",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-10T14:44:28Z",
+      "side": 1,
+      "message": "Elliott suggested it and I agree that it\u0027s good to have some sanity check to prevent machines from going into a never-ending boot-drain-boot loop. I doubt anyone would ever want to reboot the bot more frequently than every hour.",
+      "parentUuid": "aaec78d3_bc4b66df",
+      "range": {
+        "startLine": 289,
+        "startChar": 6,
+        "endLine": 289,
+        "endChar": 16
+      },
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba2fcb36_e569a0ad",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-10T14:44:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "daa83af3_9256c976",
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8ae0c76_5efdb8af",
         "filename": "infra/services/swarm_docker/test/main_helpers_test.py",
         "patchSetId": 19
@@ -96,6 +192,30 @@
       "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35f17b1_f486280d",
+        "filename": "infra/services/swarm_docker/test/main_helpers_test.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-10T14:44:28Z",
+      "side": 1,
+      "message": "Nice. I\u0027ve actually added underscore before all unused args. This is because for tests below, we have more than one unused args and using two args named _ is not allowed in Python. However, adding _ before all unused argument names makes Pylint happy and keeps things consistent :-)",
+      "parentUuid": "e8ae0c76_5efdb8af",
+      "range": {
+        "startLine": 25,
+        "startChar": 46,
+        "endLine": 25,
+        "endChar": 61
+      },
+      "revId": "9d2973f2e3c522a88a2dd38d4e31ba029443343a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
