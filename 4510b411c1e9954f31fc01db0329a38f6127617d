@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ff42881b_e91d23ed",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-10T22:43:31Z",
+      "side": 1,
+      "message": "You introduced a bug here. After killing the bots, it will immediately respawn them (because it returns false). Pls fix.",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 31
+      },
+      "revId": "4510b411c1e9954f31fc01db0329a38f6127617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
