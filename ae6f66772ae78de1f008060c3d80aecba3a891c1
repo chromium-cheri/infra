@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "d2b4edfd_9338772b",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_darwin.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-04-10T20:42:12Z",
+      "side": 1,
+      "message": "I was wondering the same however, I thought we wouldn\u0027t want to rely on 3rd party for everything and hence did not use it. In fact we can remove all the osInformation implementations from os_*.py and just replace it with gopsutil in system.go",
+      "parentUuid": "95bdaa73_1c7e9362",
+      "revId": "ae6f66772ae78de1f008060c3d80aecba3a891c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6137ee86_423f4f7f",
         "filename": "go/src/infra/monitoring/sysmon/system/os_linux.go",
         "patchSetId": 3
