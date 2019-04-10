@@ -16,6 +16,24 @@
       "revId": "b8bb6a4bd1aa0686dc7f3e866acb23964291566e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19fdbe16_313ecb4e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/freeduts/freeduts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-10T00:53:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a9685179_4c78eae9",
+      "revId": "b8bb6a4bd1aa0686dc7f3e866acb23964291566e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
