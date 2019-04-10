@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6fb7d0d_3647a3ee",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "798dba7d_9f548fe8",
+      "range": {
+        "startLine": 72,
+        "startChar": 24,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4635b672_19350f48",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "733a0ce6_a4bbfaaa",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4635b672_19350f48",
+      "range": {
+        "startLine": 195,
+        "startChar": 7,
+        "endLine": 195,
+        "endChar": 10
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8fa964d4_f891b278",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfd03079_8f5bff86",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fa964d4_f891b278",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "3b3444c7_2a322c45",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fdc0661_4d2f0ed9",
+      "range": {
+        "startLine": 214,
+        "startChar": 10,
+        "endLine": 214,
+        "endChar": 16
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f778a069_7a4d84e4",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 4
@@ -108,6 +198,30 @@
       "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9def1ac9_684b44de",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f778a069_7a4d84e4",
+      "range": {
+        "startLine": 233,
+        "startChar": 52,
+        "endLine": 233,
+        "endChar": 74
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "9a970944_10eaf3d9",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f234d277_d1623663",
+      "range": {
+        "startLine": 234,
+        "startChar": 1,
+        "endLine": 234,
+        "endChar": 16
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89f2fdb6_293b6cdf",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
         "patchSetId": 4
@@ -154,6 +292,30 @@
       "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e15a6cc4_24a14bcb",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89f2fdb6_293b6cdf",
+      "range": {
+        "startLine": 239,
+        "startChar": 33,
+        "endLine": 239,
+        "endChar": 57
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -180,6 +342,30 @@
     },
     {
       "key": {
+        "uuid": "8d594e90_72648a66",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "206a3c4a_47266ef0",
+      "range": {
+        "startLine": 240,
+        "startChar": 3,
+        "endLine": 240,
+        "endChar": 19
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7d583259_93e1f53c",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
         "patchSetId": 4
@@ -197,6 +383,24 @@
     },
     {
       "key": {
+        "uuid": "610b60c0_effafad8",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t notice that named vars in return part of a function header are automatically declared. Thanks for a useful tip.",
+      "parentUuid": "7d583259_93e1f53c",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3fa57eb7_4286283b",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
         "patchSetId": 4
@@ -211,6 +415,24 @@
       "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff096c11_cf6ae276",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "I rewrote these unit tests. Please take a look.",
+      "parentUuid": "3fa57eb7_4286283b",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -237,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "cfecd383_08261898",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67f7638b_13fa5394",
+      "range": {
+        "startLine": 119,
+        "startChar": 21,
+        "endLine": 119,
+        "endChar": 25
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fde4625_025bb271",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
         "patchSetId": 4
@@ -251,6 +497,24 @@
       "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b77e57fe_5d06d095",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fde4625_025bb271",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -277,6 +541,30 @@
     },
     {
       "key": {
+        "uuid": "99fc429c_66c636c5",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Named the tasks with an inline comment. Please take a look. Thanks!",
+      "parentUuid": "b0c73b3a_b9002b74",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 57
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a94900d2_c2c2e801",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
         "patchSetId": 4
@@ -291,6 +579,24 @@
       "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f506fc1c_3bf19153",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a94900d2_c2c2e801",
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -314,6 +620,30 @@
       "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f64186d8_f528d139",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T08:51:38Z",
+      "side": 1,
+      "message": "ShouldResemble fails because there are nano second differences.\n\ne.g.,\n  Expected: \u0027time.Time{0001-02-03 04:07:06.000000007 +0000 UTC}\u0027\n  Actual:   \u0027time.Time{0001-02-03 04:07:06 +0000 UTC}\u0027\n  (Should resemble)!\n  Diff:     \u0027time.Time{0001-02-03 04:07:06.000000007 +0000 UTC}\n\ntime.Time() constructs and returns a time object with nano second precision.\nHowever, when the time values are stored and read back from datastore, the time value loses the nano seconds. I believe that it\u0027s because time.time is are encoded as an int value in datastore.",
+      "parentUuid": "e40fa1cb_68e040d2",
+      "range": {
+        "startLine": 155,
+        "startChar": 28,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
