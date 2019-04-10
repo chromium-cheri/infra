@@ -138,6 +138,9 @@ var (
 	osArch = metric.NewString("proc/os/arch",
 		"OS architecture on this machine",
 		nil)
+	osKernelVersion = metric.NewString("proc/os/kernelversion",
+		"Kernel version on the machine",
+		nil)
 
 	lastCPUTimes cpu.TimesStat
 )
@@ -343,7 +346,7 @@ func updateUnixTimeMetrics(c context.Context) error {
 }
 
 func updateOSInfoMetrics(c context.Context) error {
-	platform, version, err := osInformation()
+	platform, version, kernelVersion, err := osInformation(c)
 	if err != nil {
 		logging.WithError(err).Errorf(c, "Failed to get platform information")
 		// Carry on since we still have a useful platform metric to report.
@@ -352,6 +355,7 @@ func updateOSInfoMetrics(c context.Context) error {
 	osName.Set(c, platform, "")
 	osVersion.Set(c, version, "")
 	osArch.Set(c, runtime.GOARCH)
+	osKernelVersion.Set(c, kernelVersion)
 	return err
 }
 
