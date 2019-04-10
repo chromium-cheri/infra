@@ -1,6 +1,6 @@
 </div> [# End <div id="maincol"> from master-header.ezt]
 
-[include "master-footer-shared.ezt"]
+[include "master-footer-shared.ezt" "no"]
 
 </body>
 </html>

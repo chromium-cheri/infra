@@ -1,4 +1,14 @@
+[# This template displays the part of the footer used by both web components and EZT pages.
+
+   arg0: Whether to display a link to the old EZT page. Requires local_id and projectname.
+]
+
 <div id="footer">
+  [is arg0 "yes"]
+  <a href="/p/[projectname]/issues/detail_ezt?id=[local_id]">
+    View in old UI
+  </a>
+  [end]
   <a href="https://bugs.chromium.org/p/monorail/adminIntro" title="Monorail [app_version]">About Monorail</a>
   <a href="https://chromium.googlesource.com/infra/infra/+/master/appengine/monorail/doc/release-notes.md">Release Notes</a>
   <a href="https://bugs.chromium.org/p/monorail/issues/entry" target="_blank">Feedback on Monorail</a>
