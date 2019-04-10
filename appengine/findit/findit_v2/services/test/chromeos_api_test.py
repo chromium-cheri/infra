@@ -4,6 +4,7 @@
 
 import unittest
 
+from buildbucket_proto.build_pb2 import Build
 from buildbucket_proto.step_pb2 import Step
 
 from findit_v2.services.chromeos_api import ChromeOSProjectAPI
@@ -27,3 +28,50 @@ class ChromeOSProjectAPITest(unittest.TestCase):
     log.name = 'reason'
     self.assertEqual(StepTypeEnum.INFRA,
                      ChromeOSProjectAPI().ClassifyStepType(step))
+
+  def testGetCompileFailures(self):
+    build_id = 8765432109123
+    build = Build(id=build_id)
+    build.output.properties['build_compile_failure_output'] = {
+        'failures': [{
+            'output_targets': ['chromeos/target1'],
+            'rule': 'emerge'
+        },]
+    }
+    step = Step()
+    step.name = 'build_packages'
+
+    expected_failures = {
+        'build_packages': {
+            'failures': {
+                'chromeos/target1': {
+                    'output_targets': ['chromeos/target1'],
+                    'rule': 'emerge',
+                    'first_failed_build_id': build_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': build_id,
+            'last_pass_build_id': None,
+        },
+    }
+
+    self.assertEqual(expected_failures,
+                     ChromeOSProjectAPI().GetCompileFailures(build, [step]))
+
+  def testGetCompileFailuresNoFailure(self):
+    build_id = 8765432109123
+    build = Build(id=build_id)
+    step = Step()
+    step.name = 'build_packages'
+
+    expected_failures = {
+        'build_packages': {
+            'failures': {},
+            'first_failed_build_id': build_id,
+            'last_pass_build_id': None,
+        },
+    }
+
+    self.assertEqual(expected_failures,
+                     ChromeOSProjectAPI().GetCompileFailures(build, [step]))
