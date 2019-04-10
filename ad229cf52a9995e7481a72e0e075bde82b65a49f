@@ -16,6 +16,24 @@
       "revId": "ad229cf52a9995e7481a72e0e075bde82b65a49f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "103ebcd5_2103e134",
+        "filename": "appengine/monorail/templates/tracker/issue-approval-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-10T20:14:19Z",
+      "side": 0,
+      "message": "Good point. I think that would be nice though it would mean that the EZT pages have to get enough issue data to find the summary. So probably it makes sense to save this for later if we end up wanting to do that.",
+      "parentUuid": "43fb5b55_ed153cfc",
+      "revId": "ad229cf52a9995e7481a72e0e075bde82b65a49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
