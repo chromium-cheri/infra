@@ -668,6 +668,30 @@
       "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b38af5da_0aa2e637",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-10T14:58:58Z",
+      "side": 1,
+      "message": "(Y) updated.",
+      "parentUuid": "b281b3ca_09a84385",
+      "range": {
+        "startLine": 155,
+        "startChar": 28,
+        "endLine": 155,
+        "endChar": 35
+      },
+      "revId": "4a4f56acee1ce1ce1ac57e2efdf785d852c1614b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
