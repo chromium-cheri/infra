@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4500be4f_cf84f5af",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2019-04-10T21:11:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e8c5615_c616f38d",
+      "revId": "17fb3b15f50c9b9dd733e5a72e5b83ff99af686d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "25b2d128_4319555e",
         "filename": "crdx/chopsui/chops-signin.js",
         "patchSetId": 3
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "6ca8a15c_a91875b5",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2019-04-10T21:11:27Z",
+      "side": 1,
+      "message": "Removed this here, instead is called in auth.currentUser.listen",
+      "parentUuid": "0c710e48_ef438bbb",
+      "revId": "17fb3b15f50c9b9dd733e5a72e5b83ff99af686d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a886d754_f7671076",
         "filename": "crdx/chopsui/chops-signin.js",
         "patchSetId": 3
@@ -71,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "c7929c68_eef95ed4",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2019-04-10T21:11:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a886d754_f7671076",
+      "revId": "17fb3b15f50c9b9dd733e5a72e5b83ff99af686d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e3a05b6_e73754f0",
         "filename": "crdx/chopsui/chops-signin.js",
         "patchSetId": 3
@@ -85,6 +139,24 @@
       "revId": "17fb3b15f50c9b9dd733e5a72e5b83ff99af686d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72f0d167_e3c54b6b",
+        "filename": "crdx/chopsui/chops-signin.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1116001
+      },
+      "writtenOn": "2019-04-10T21:11:27Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0e3a05b6_e73754f0",
+      "revId": "17fb3b15f50c9b9dd733e5a72e5b83ff99af686d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
