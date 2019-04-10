@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55bd3e0e_1da25300",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_darwin.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-10T20:06:00Z",
+      "side": 1,
+      "message": "Let\u0027s ensure we check the err on this ioutil.ReadFile call before bothering with kernel version (and bail if it fails)",
+      "revId": "ae6f66772ae78de1f008060c3d80aecba3a891c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95bdaa73_1c7e9362",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_darwin.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-10T20:06:00Z",
+      "side": 1,
+      "message": "Why call sysctl ourselves? gopusitl looks like it can do that for us:\nhttps://github.com/shirou/gopsutil/blob/master/host/host_darwin.go#L207\n\nIn fact, gopsutil has a KernelVersion implementation for every platform (including windows). Why not scrub all these os_*.go changes, and instead call host.KernelVersion() directly from system.go?",
+      "revId": "ae6f66772ae78de1f008060c3d80aecba3a891c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6137ee86_423f4f7f",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_linux.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-10T20:06:00Z",
+      "side": 1,
+      "message": "Since you\u0027re passing in a context now, let\u0027s use PlatformInformationWithContext() instead of PlatformInformation()",
+      "revId": "ae6f66772ae78de1f008060c3d80aecba3a891c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c323e3c_9172f806",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_linux.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-10T20:06:00Z",
+      "side": 1,
+      "message": "Same. s/KernelVersion/KernelVersionWithContext/",
+      "revId": "ae6f66772ae78de1f008060c3d80aecba3a891c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
