@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a9685179_4c78eae9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/freeduts/freeduts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-10T00:27:10Z",
+      "side": 1,
+      "message": "i.e. DUTs that were previously removed from a drone\n\n\n\"free (removed)\" is rather cryptic, and in some uses \"free\" and \"removed\" mean opposite things, so would be better to be verbose and explicit",
+      "revId": "b8bb6a4bd1aa0686dc7f3e866acb23964291566e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
