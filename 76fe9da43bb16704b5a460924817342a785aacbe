@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dfcf6209_24249ed6",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-11T05:20:47Z",
+      "side": 1,
+      "message": "That\u0027s a good idea, and I thought about the option for a day.\nHowever, I decided to keep the current format, and here is why.\n\nI expect that changes will be made in the format of this config value frequently. For example, I expect that they will be additional supports for Sheriff and Perf rotations. In my understanding, Perf dashboard defines and maintains own rotations within their database. AFAIK, there is a plan to port Perf rotations into RotaNG. However, it\u0027s not clear to me yet.\n\nAlso, there may be a number of requests to add adhoc features for certain teams and/or rotations. I will try to design the format for the config value as generic as possible such that most of known use cases can be fitted in, but by typing the value as a kinda free-form URL format, I am opening Arquebus to all possible options to cover future use cases.\n\nOn the other hand, I don\u0027t find visible benefits of naming each of currently supported scheme(s) with a separate proto-visible message field yet in this context.",
+      "parentUuid": "5408b82f_7a0e188b",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1acb8952_6b89c639",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "e85951fd_02255fcb",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-11T05:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1acb8952_6b89c639",
+      "range": {
+        "startLine": 62,
+        "startChar": 41,
+        "endLine": 62,
+        "endChar": 50
+      },
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c6a329f2_8e1f1031",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82824862_22938ae9",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-11T05:20:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c6a329f2_8e1f1031",
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f619b74f_ed679173",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-11T05:20:47Z",
+      "side": 1,
+      "message": "\u003e a) clickable when viewing config\n\nrota://rotation?position\u003dPrimary is a valid URL. It\u0027s just a unknown protocol to Gerrit and Codesearch. I can make it an http://. However, routing the request to a RotaNG or Monorail can potentially add unnecessary dependencies.\n\nFirst of all, let\u0027s assume that the scheme of the URL is always http/https. Thus, it\u0027s clickable without additional changes in Gerrit. When a user clicks on http://rotation?position?primary, where should the HTTP request be redirected to? A page under https://rota-ng.appspot.com? Then, it can potentially add an implicit dependency between RotaNG and Arquebus.\n\nAt this moment, there is no formally documented and designed HTTP URLs for RotaNG. I can find that it provides https://rota-ng-staging.googleplex.com/legacy/${rotation}.json. I wouldn\u0027t feel comfortable to make all Arquebus config values to be a valid URL in RotaNG. If RotaNG changes the URLs, then all the rotation config values will continue to be valid in Arquebus, but users will receive 404 when they click it on the URL. I don\u0027t think it is a good idea.\n\nAlternatively, I can design the URL format as following.\n- http://arquebus/rotation/${rotiation}?arg1\u003dval,arg2\u003dval\n- http://arquebus/monorail/${username}?arg1\u003dval,arg2\u003dval\n\nBecause Arquebus owns the URLs, it can surely redirect the URL requests to a page in RotaNG and Monorail. Well, I\u0027m not sure if it is a necessary feature. There will be clickable links in the Arquebus console. The only advantage of having the URLs clickable in Gerrit and Google Sources is service owners can verify if a given rotation is a valid rotation or monorail user at the time of CL review for adding a new Arquebus config. I believe that we should add a presubmit check for the validity of the values of assignees and ccs, if we want to check such a thing other than relying on reviewers to click on the clickable URLs.\n\nOnce an Arquebus config is landed, I expect that people would find the configs in Arquebus console, not in luci-config or google-sources. Arquebus console can surely render rota://${rotation_name} and monorail://${user_name} clickable for correct URLs.\n \n\u003e b) you can extract host, too, handy, support rotang -dev instance, too\n\nrota://${rotation_name} and monorail://${user_name}} are also valid URLs and I can use url.Parse to extract scheme, host_name, and query params. If Arquebus allows a value for assignee to include the hostname of RotaNG or Monorail, then it can allow the following configs made.\nlowing config can be made.\n\n```\nconfig:\n  monorail_hostname: \"monorail-staging.appspot.com\"\n  rotang_hostname: \"rotang-ng.appsot.com\"                 # prod\n\nAssignees:\n  my-assigner:\n    assignees: \"http://rota-ng-dev.appspot.com/rotation1\" # dev\n    assignees: \"http://rota-ng.appspot.com/rotation1\"     # prod?\n```\n\nI\u0027d rather disallow configs to have multiple endpoints for Monorail or RotaNG for a single Arquebus config. \n\n-----------------------\nIn short, I believe that the value of Arquebus config shouldn\u0027t be a page URL owned and handled by other services.",
+      "parentUuid": "277a9a03_bc85911e",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
