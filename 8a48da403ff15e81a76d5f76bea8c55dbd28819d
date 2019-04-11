@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "91831b92_e489fd0d",
+        "filename": "appengine/monorail/framework/test/framework_helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-04-11T19:53:34Z",
+      "side": 1,
+      "message": "Without is_approval\u003dTrue, just delete this. It\u0027s an exact copy of the above lines.",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 287,
+        "endChar": 37
+      },
+      "revId": "8a48da403ff15e81a76d5f76bea8c55dbd28819d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9ebe7a6_a5cb64f9",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-04-11T19:53:34Z",
+      "side": 1,
+      "message": "Do we want to rename this?",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 28
+      },
+      "revId": "8a48da403ff15e81a76d5f76bea8c55dbd28819d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0607df0_a6af4660",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-04-11T19:53:34Z",
+      "side": 1,
+      "message": "Same as above",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 39
+      },
+      "revId": "8a48da403ff15e81a76d5f76bea8c55dbd28819d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "10bcf4a2_dfcbe15a",
         "filename": "appengine/monorail/tracker/issuedetailezt.py",
         "patchSetId": 1
