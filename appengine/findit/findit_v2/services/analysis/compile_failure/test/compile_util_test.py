@@ -1,0 +1,488 @@
+# Copyright 2019 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+from datetime import datetime
+import mock
+
+from buildbucket_proto import common_pb2
+from buildbucket_proto.build_pb2 import Build
+from buildbucket_proto.build_pb2 import BuilderID
+from buildbucket_proto.step_pb2 import Step
+
+from common.waterfall import buildbucket_client
+from findit_v2.model.compile_failure import CompileFailure
+from findit_v2.model.luci_build import LuciFailedBuild
+from findit_v2.services.analysis.compile_failure import compile_util
+from findit_v2.services.chromium_api import ChromiumProjectAPI
+from findit_v2.services.context import Context
+from services import git
+from waterfall.test import wf_testcase
+
+
+class CompileUtilTest(wf_testcase.TestCase):
+
+  def setUp(self):
+    super(CompileUtilTest, self).setUp()
+    self.build_id = 8000000000123
+    self.build_number = 123
+    self.builder = BuilderID(
+        project='chromium', bucket='try', builder='linux-rel')
+    self.build = Build(
+        id=self.build_id,
+        builder=self.builder,
+        number=self.build_number,
+        status=common_pb2.FAILURE)
+    self.build.create_time.FromDatetime(datetime(2019, 4, 9))
+    self.build.start_time.FromDatetime(datetime(2019, 4, 9, 0, 1))
+    self.build.end_time.FromDatetime(datetime(2019, 4, 9, 1))
+
+    self.context = Context(
+        luci_project_name='chromium',
+        gitiles_host='gitiles.host.com',
+        gitiles_project='project/name',
+        gitiles_ref='ref/heads/master',
+        gitiles_id='git_sha')
+
+  @mock.patch.object(git, 'GetCommitPositionFromRevision', return_value=67890)
+  def testSaveCompileFailures(self, _):
+    detailed_compile_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': 8000000000121,
+                    'last_pass_build_id': 8000000000120,
+                },
+            },
+            'first_failed_build_id': 8000000000121,
+            'last_pass_build_id': 8000000000120,
+        },
+    }
+
+    compile_util.SaveCompileFailures(self.context, self.build,
+                                     detailed_compile_failures)
+
+    build = LuciFailedBuild.get_by_id(self.build_id)
+    self.assertIsNotNone(build)
+
+    compile_failures = CompileFailure.query(ancestor=build.key).fetch()
+    self.assertEqual(1, len(compile_failures))
+    self.assertEqual(8000000000121, compile_failures[0].first_failed_build_id)
+
+  @mock.patch.object(git, 'GetCommitPositionFromRevision', return_value=67890)
+  def testSaveCompileFailuresOnlyStepLevelFailures(self, _):
+    detailed_compile_failures = {
+        'compile': {
+            'failures': {},
+            'first_failed_build_id': 8000000000121,
+            'last_pass_build_id': 8000000000120,
+        },
+    }
+
+    compile_util.SaveCompileFailures(self.context, self.build,
+                                     detailed_compile_failures)
+
+    build_entity = LuciFailedBuild.get_by_id(self.build_id)
+    self.assertIsNotNone(build_entity)
+
+    compile_failures = CompileFailure.query(ancestor=build_entity.key).fetch()
+    self.assertEqual(1, len(compile_failures))
+    self.assertEqual(8000000000121, compile_failures[0].first_failed_build_id)
+    self.assertEqual([], compile_failures[0].output_targets)
+
+  @mock.patch.object(ChromiumProjectAPI, 'GetCompileFailures')
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  def testDetectFirstFailures(self, mock_get_build, mock_prev_failures):
+    """Test for the most common case: found both first_failed_build_id and
+      last_pass_build_id."""
+    mock_step = Step()
+    mock_step.name = 'compile'
+    mock_step.status = common_pb2.FAILURE
+    build_122_id = 8000000000122
+    build_122 = Build(
+        id=build_122_id,
+        builder=self.builder,
+        number=self.build_number - 1,
+        status=common_pb2.FAILURE)
+    build_122.steps.extend([mock_step])
+
+    build_121_id = 8000000000121
+    build_121 = Build(
+        id=build_121_id,
+        builder=self.builder,
+        number=self.build_number - 2,
+        status=common_pb2.SUCCESS)
+
+    previous_builds = [build_122, build_121]
+    mock_get_build.return_value = build_122
+
+    mock_prev_failures.return_value = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': build_122_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': build_122_id,
+            'last_pass_build_id': None,
+        },
+    }
+
+    detailed_compile_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': self.build_id,
+            'last_pass_build_id': None,
+        },
+    }
+
+    compile_util.DetectFirstFailures(self.context, previous_builds,
+                                     detailed_compile_failures)
+
+    expected_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': build_122_id,
+                    'last_pass_build_id': build_121_id,
+                },
+            },
+            'first_failed_build_id': build_122_id,
+            'last_pass_build_id': build_121_id,
+        },
+    }
+    self.assertEqual(expected_failures, detailed_compile_failures)
+
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  def testDetectFirstFailuresPrevBuildDifferentStep(self,
+                                                    mock_get_build):
+    """Test for previous build failed with different steps."""
+    mock_step = Step()
+    mock_step.name = 'test'
+    mock_step.status = common_pb2.FAILURE
+    mock_step1 = Step()
+    mock_step1.name = 'compile'
+    mock_step1.status = common_pb2.SUCCESS
+    build_122_id = 8000000000122
+    build_122 = Build(
+        id=build_122_id,
+        builder=self.builder,
+        number=self.build_number - 1,
+        status=common_pb2.FAILURE)
+    build_122.steps.extend([mock_step, mock_step1])
+
+    build_121_id = 8000000000121
+    build_121 = Build(
+        id=build_121_id,
+        builder=self.builder,
+        number=self.build_number - 2,
+        status=common_pb2.SUCCESS)
+
+    previous_builds = [build_122, build_121]
+    mock_get_build.return_value = build_122
+
+    detailed_compile_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': self.build_id,
+            'last_pass_build_id': None,
+        },
+    }
+
+    compile_util.DetectFirstFailures(self.context, previous_builds,
+                                     detailed_compile_failures)
+
+    expected_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': build_122_id,
+                },
+            },
+            'first_failed_build_id': self.build_id,
+            'last_pass_build_id': build_122_id,
+        },
+    }
+    self.assertEqual(expected_failures, detailed_compile_failures)
+
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  def testDetectFirstFailuresPrevBuildNoCompile(self,
+                                                mock_get_build):
+    """Test for previous build didn't run compile."""
+    mock_step = Step()
+    mock_step.name = 'test'
+    mock_step.status = common_pb2.FAILURE
+    build_122_id = 8000000000122
+    build_122 = Build(
+        id=build_122_id,
+        builder=self.builder,
+        number=self.build_number - 1,
+        status=common_pb2.FAILURE)
+    build_122.steps.extend([mock_step])
+
+    build_121_id = 8000000000121
+    build_121 = Build(
+        id=build_121_id,
+        builder=self.builder,
+        number=self.build_number - 2,
+        status=common_pb2.SUCCESS)
+
+    previous_builds = [build_122, build_121]
+    mock_get_build.return_value = build_122
+
+    detailed_compile_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': self.build_id,
+            'last_pass_build_id': None,
+        },
+    }
+
+    compile_util.DetectFirstFailures(self.context, previous_builds,
+                                     detailed_compile_failures)
+
+    expected_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': build_121_id,
+                },
+            },
+            'first_failed_build_id': self.build_id,
+            'last_pass_build_id': build_121_id,
+        },
+    }
+    self.assertEqual(expected_failures, detailed_compile_failures)
+
+  @mock.patch.object(ChromiumProjectAPI, 'GetCompileFailures')
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  def testDetectFirstFailuresDifferentFirstFailure(
+      self, mock_get_build, mock_prev_failures):
+    """Test for targets in current build failed from different builds."""
+    mock_step = Step()
+    mock_step.name = 'compile'
+    mock_step.status = common_pb2.FAILURE
+    build_122_id = 8000000000122
+    build_122 = Build(
+        id=build_122_id,
+        builder=self.builder,
+        number=self.build_number - 1,
+        status=common_pb2.FAILURE)
+    build_122.steps.extend([mock_step])
+
+    mock_step1 = Step()
+    mock_step1.name = 'compile'
+    mock_step1.status = common_pb2.FAILURE
+    build_121_id = 8000000000121
+    build_121 = Build(
+        id=build_121_id,
+        builder=self.builder,
+        number=self.build_number - 2,
+        status=common_pb2.FAILURE)
+    build_121.steps.extend([mock_step1])
+
+    mock_step2 = Step()
+    mock_step2.name = 'compile'
+    mock_step2.status = common_pb2.FAILURE
+    build_120_id = 8000000000121
+    build_120 = Build(
+        id=build_120_id,
+        builder=self.builder,
+        number=self.build_number - 3,
+        status=common_pb2.FAILURE)
+    build_120.steps.extend([mock_step2])
+
+    previous_builds = [build_122, build_121, build_120]
+    mock_get_build.side_effect = [build_122, build_121, build_120]
+
+    # Failed compiling target3 but successfully compiled target1&2.
+    failures_122 = {
+        'compile': {
+            'failures': {
+                'target3': {
+                    'output_targets': ['target3'],
+                    'rule': 'ACTION',
+                    'first_failed_build_id': build_122_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': build_122_id,
+            'last_pass_build_id': None,
+        },
+    }
+    # Has the same failed targets as current build.
+    failures_121 = {
+        'compile': {
+            'failures': {
+                'target3': {
+                    'output_targets': ['target3'],
+                    'rule': 'ACTION',
+                    'first_failed_build_id': build_121_id,
+                    'last_pass_build_id': None,
+                },
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': build_121_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': build_121_id,
+            'last_pass_build_id': None,
+        },
+    }
+    # Failed compile step, but only different targets.
+    failures_120 = {
+        'compile': {
+            'failures': {
+                'target4': {
+                    'output_targets': ['target4'],
+                    'rule': 'CC',
+                    'first_failed_build_id': build_120_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': build_120_id,
+            'last_pass_build_id': None,
+        },
+    }
+    mock_prev_failures.side_effect = [failures_122, failures_121, failures_120]
+
+    detailed_compile_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': None,
+                },
+                'target3': {
+                    'output_targets': ['target3'],
+                    'rule': 'ACTION',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': self.build_id,
+            'last_pass_build_id': None,
+        },
+    }
+
+    compile_util.DetectFirstFailures(self.context, previous_builds,
+                                     detailed_compile_failures)
+
+    expected_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': build_122_id,
+                },
+                'target3': {
+                    'output_targets': ['target3'],
+                    'rule': 'ACTION',
+                    'first_failed_build_id': build_121_id,
+                    'last_pass_build_id': build_120_id,
+                },
+            },
+            'first_failed_build_id': build_121_id,
+            'last_pass_build_id': build_120_id,
+        },
+    }
+    self.assertEqual(expected_failures, detailed_compile_failures)
+
+  @mock.patch.object(buildbucket_client, 'GetV2Build')
+  def testDetectFirstFailuresPrevBuildInfraFailure(self,
+                                                   mock_get_build):
+    """Test for previous build failed with different steps."""
+    mock_step1 = Step()
+    mock_step1.name = 'compile'
+    mock_step1.status = common_pb2.INFRA_FAILURE
+    build_122_id = 8000000000122
+    build_122 = Build(
+        id=build_122_id,
+        builder=self.builder,
+        number=self.build_number - 1,
+        status=common_pb2.FAILURE)
+    build_122.steps.extend([mock_step1])
+
+    build_121_id = 8000000000121
+    build_121 = Build(
+        id=build_121_id,
+        builder=self.builder,
+        number=self.build_number - 2,
+        status=common_pb2.SUCCESS)
+
+    previous_builds = [build_122, build_121]
+    mock_get_build.return_value = build_122
+
+    detailed_compile_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': None,
+                },
+            },
+            'first_failed_build_id': self.build_id,
+            'last_pass_build_id': None,
+        },
+    }
+
+    compile_util.DetectFirstFailures(self.context, previous_builds,
+                                     detailed_compile_failures)
+
+    expected_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1', 'target2'],
+                    'rule': 'CXX',
+                    'first_failed_build_id': self.build_id,
+                    'last_pass_build_id': build_121_id,
+                },
+            },
+            'first_failed_build_id': self.build_id,
+            'last_pass_build_id': build_121_id,
+        },
+    }
+    self.assertEqual(expected_failures, detailed_compile_failures)
