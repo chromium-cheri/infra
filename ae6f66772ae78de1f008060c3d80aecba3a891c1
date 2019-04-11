@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ff76d2f4_3c06b900",
+        "filename": "go/src/infra/monitoring/sysmon/system/os_darwin.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-11T01:55:46Z",
+      "side": 1,
+      "message": "\u003e I thought we wouldn\u0027t want to rely on 3rd party for everything\n\nHeh, it\u0027s generally best to take the *opposite* approach. Better to reuse something someone\u0027s already written than do it yourself. (Provided that the code is sufficiently correct, and gopsutil appears to fit that bill.)\n\nLooks like we used to just use host.PlatformInformation() but switched for legacy/compatibility reasons (CL:398581). That\u0027s not stopping us here since we\u0027re introducing a new metric, so let\u0027s just call host.KernelVersion() from system.go",
+      "parentUuid": "d2b4edfd_9338772b",
+      "revId": "ae6f66772ae78de1f008060c3d80aecba3a891c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6137ee86_423f4f7f",
         "filename": "go/src/infra/monitoring/sysmon/system/os_linux.go",
         "patchSetId": 3
