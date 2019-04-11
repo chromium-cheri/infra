@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d82dce5e_5811b1a8",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-timestamp/chops-timestamp.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-11T21:39:40Z",
+      "side": 1,
+      "message": "Nit: Maybe leave a comment somewhere in the tests explaining why we\u0027re doing this instead of stubbing the formatter.",
+      "revId": "f722dd2cb46176086b3a40029fe8f7397afc86b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
