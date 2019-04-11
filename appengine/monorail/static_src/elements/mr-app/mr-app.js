@@ -124,7 +124,7 @@ export class MrApp extends ReduxMixin(PolymerElement) {
 
       next();
     });
-    page('/p/:project/issues/approval', this._boundLoadApprovalPage);
+    page('/p/:project/issues/detail', this._boundLoadApprovalPage);
     page();
   }
 
