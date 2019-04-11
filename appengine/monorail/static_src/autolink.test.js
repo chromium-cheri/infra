@@ -547,12 +547,22 @@ suite('autolink', () => {
       );
     });
 
+    test('Invalid issue refs dont get linked', () => {
+      const plainString = 'bug123, bug 123a, bug-123 dont get linked.';
+      const actualTextRuns= markupAutolinks(
+        plainString, componentRefs, 'chromium');
+      assert.deepEqual(
+        actualTextRuns,
+        [{content: plainString}]);
+    });
+
     test('Only existing issues get linked', () => {
       const plainString =
         'only existing bugs = 456, monorail:123, 234 and chromium:345 get ' +
         'linked';
       const actualTextRuns = markupAutolinks(
         plainString, componentRefs, 'chromium');
+      console.log(actualTextRuns);
       assert.deepEqual(
         actualTextRuns,
         [
