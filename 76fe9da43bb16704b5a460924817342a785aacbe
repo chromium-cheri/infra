@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "809d9391_74d17101",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-11T10:55:04Z",
+      "side": 1,
+      "message": "\u003e\u003e ... is a recipe for trouble of maintaining backwards compatibility\n\u003e\u003e ... you\u0027ll make it hard for other programs to manipulate your configs\n\nI see your points. I changed the type of assignees/ccs, as you proposed. However, I kept the existing free-form URL format in datastore entities.\n\ndatastore doesn\u0027t support the message type with one-of keywords. With the proposed message, the type of Assignees becomes an array of 2-level nested point structure. Datastore panic()s, if model.Assigner has fields with those types.\nassignees: []*Person{\u0026Person{from: \u0026Person_Rotation{Rotation: \"rotation\"}}}\n\nI couldn\u0027t simply typecast the values, because of the nested structs. To use the same message structs, I need to redefine the same structs but with non-pointer type members.\n\ne.g.,\nfrom\nstruct Person {\n  From *Person_IsOneOf\n}\n\nto \n\nstruct Person {\n  From Person_IsOneOf\n}\n\nThe other option I could have is to encode it into [][]byte or []string, and decoded the encoded data back to the nested structs on read. I played with the option, but I found that use of the proto-generated one-of-message struct always causes potential code maintenance issues.\n\nI also consider to define define an internal struct and converts config.Person into the internal struct.\n\ne.g.,\ntype struct AnotherPerson {\n  rotation string\n  user string\n}\n\nHowever, it no longer conform one-of semantic. I may have to re-implement the same logic and interface of the proto generated one-of-struct. I tried with implementing Load() and Save() of model.Assigner, but all resulted in the values stored and handled in different structs, and use of config.Person in model.Assigner was a bad idea in all cases.\n\n-------------------------\nIn summary, I agree that use of one-of struct to declare each type of supported assignee-type is a good idea for *config* layer. However, the generated proto struct for one-of-message was hard to use as the type of a datastore entity property, and I decided to keep use of the free-form URL with scheme in datastore entity layer. I don\u0027t see any other options that are obviously better than the option, in code maintenance, how easily it can suffer from backward compatibility issues, etc; all options similar bad :(\n\nThanks for bringing up valid points, though. Please feel free to provide other options. Thanks",
+      "parentUuid": "1a55d285_16be99c8",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1acb8952_6b89c639",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 2

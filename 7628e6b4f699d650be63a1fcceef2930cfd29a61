@@ -50,6 +50,24 @@
       "revId": "7628e6b4f699d650be63a1fcceef2930cfd29a61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0507055_ec56b9d8",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-11T10:55:04Z",
+      "side": 1,
+      "message": "Done. PTAL",
+      "parentUuid": "5bc1610e_6957b9cd",
+      "revId": "7628e6b4f699d650be63a1fcceef2930cfd29a61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
