@@ -18,9 +18,9 @@ import (
 
 func createConfig(id string) *Config {
 	// returns an assigner with a given ID and all required fields.
-	a := &Assigner{
+	assigner := &Assigner{
 		Id:        id,
-		Rotations: []string{"rotation1", "rotation2"},
+		Assignees: []string{"rotation1", "rotation2"},
 		Interval:  &duration.Duration{Seconds: 60},
 		IssueQuery: &IssueQuery{
 			Q:            "test search query",
@@ -31,7 +31,7 @@ func createConfig(id string) *Config {
 	return &Config{
 		AccessGroup:      "trooper",
 		MonorailHostname: "example.com",
-		Assigners:        []*Assigner{a},
+		Assigners:        []*Assigner{assigner},
 	}
 }
 
@@ -102,10 +102,10 @@ func TestConfigValidator(t *testing.T) {
 			So(validate(cfg), ShouldErrLike, "interval should be at least one minute")
 		})
 
-		Convey("With missing rotations", func() {
+		Convey("With missing assignees", func() {
 			cfg := createConfig("my-assigner")
-			cfg.Assigners[0].Rotations = []string{}
-			So(validate(cfg), ShouldErrLike, "missing rotations")
+			cfg.Assigners[0].Assignees = []string{}
+			So(validate(cfg), ShouldErrLike, "missing assignees")
 		})
 
 		Convey("With missing issue_query", func() {

@@ -52,17 +52,33 @@ message Assigner {
   // IssueQuery describes the search criteria to look for issues to assign.
   IssueQuery issue_query = 4;
 
-  // The name of a rotation to assign open issues to.
+  // The value of each assignee and cc can be written in one of the following
+  // forms.
+  // (1) rota://rotation-name?param1&param2&etc
+  // A value with rota:// represents a rotation supported in RotaNG.
+  // (2) monorail://user-name
+  // A value with monorail:// represents a Monorail user.
   //
-  // All the values should be the name of a rotation in RotaNG. If multiple
-  // rotations are specified, Assigner iterates the rotations in the order
-  // until it finds a currently available trooper/oncaller, and then assigns
-  // open issues to the trooper/oncaller.
-  repeated string rotations = 5;
+  // If multiple values are specified in assignees, the Assigner iterates the
+  // the list in the order until it find a currently available assignee. Note
+  // that Monorail users are always assumped to be available.
+  //
+  // e.g.,
+  // assignees:
+  //   # assign tickets to the currently available troopers.
+  //   rota://my-rotation?position=primary
+  //   rota://my-rotation?position=secondary
+  //   # if no one is available, assign tickets to the manager.
+  //   monorail://my-manager
+  //
+  // ccs:
+  //   monorail://my-service-alerts
+  repeated string assignees = 6;
+  repeated string ccs = 7;
 
   // If DryRun is set, Assigner doesn't update the found issues.
-  bool dry_run = 6;
+  bool dry_run = 8;
 
   // The description shown on UI.
-  string description = 7;
+  string description = 9;
 }
