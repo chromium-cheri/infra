@@ -42,7 +42,7 @@ func createConfig(id string) *config.Assigner {
 	return &config.Assigner{
 		Id:        id,
 		Owners:    []string{"foo@google.com"},
-		Rotations: []string{"oncall1@google.com"},
+		Assignees: []string{"oncall1@google.com"},
 		Interval:  &duration.Duration{Seconds: 60},
 		IssueQuery: &config.IssueQuery{
 			Q:            "-has:owner Ops-Alerts=test",

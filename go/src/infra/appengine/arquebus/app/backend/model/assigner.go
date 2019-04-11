@@ -52,10 +52,12 @@ type Assigner struct {
 	// assigner.
 	Interval time.Duration `gae:",noindex"`
 
-	// Rotations specify a list of rotation names to find assignees.
-	//
-	// The rotation names must be a valid rotation name in RotaNG.
-	Rotations []string `gae:",noindex"`
+	// Assignees specifies the rotations or Monorail users to find assignees.
+	Assignees []string `gae:",noindex"`
+
+	// CCs specifies the rotations or Monorail users to find whom to cc
+	// into the found issues.
+	CCs []string `gae:",noindex"`
 
 	Description string `gae:",noindex"`
 
@@ -94,7 +96,8 @@ func (a *Assigner) updateIfChanged(cfg *config.Assigner, rev string) bool {
 	a.IssueQuery = *cfg.IssueQuery
 	interval, _ := ptypes.Duration(cfg.Interval)
 	a.Interval = interval
-	a.Rotations = cfg.Rotations
+	a.Assignees = cfg.Assignees
+	a.CCs = cfg.Ccs
 	a.Description = cfg.Description
 	a.IsDryRun = cfg.DryRun
 	a.ConfigRevision = rev
