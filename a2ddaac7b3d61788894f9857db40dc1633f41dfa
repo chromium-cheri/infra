@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1b0600e7_2a3ce854",
+        "filename": "appengine/monorail/static_src/elements/mr-cues/mr-cues.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-11T17:17:42Z",
+      "side": 1,
+      "message": "Rather than copying styles and code from chops-dialog, I think it would be better to directly embed chops-dialog in this element. That pattern will make it a bit easier to make changes across all of our dialogs in the future. Here\u0027s an example of a component that follows that pattern: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/flt/dialogs/mr-edit-description.js?l\u003d58",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "a2ddaac7b3d61788894f9857db40dc1633f41dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afbbd723_e6c45a35",
+        "filename": "appengine/monorail/static_src/elements/mr-cues/mr-cues.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-11T17:17:42Z",
+      "side": 1,
+      "message": "If you directly use chops-dialog, rather than have to override this, you can set the \"exitKeys\" property ( https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/chops/chops-dialog/chops-dialog.js?l\u003d117 ) of chops-dialog to null or an empty array. \n\nYou can pass that in like: \u003cchops-dialog exit-keys\u003d\"[]\"\u003e\u003c/chops-dialog\u003e",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "a2ddaac7b3d61788894f9857db40dc1633f41dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
