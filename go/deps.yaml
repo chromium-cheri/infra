@@ -517,3 +517,6 @@ import:
 - package: github.com/mattn/go-isatty
   version: master
   repo: https://chromium.googlesource.com/external/github.com/mattn/go-isatty.git
+- package: go.chromium.org/luci
+  repo: https://chromium.googlesource.com/infra/luci/luci-go.git
+  version: master
