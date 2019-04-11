@@ -16,6 +16,24 @@
       "revId": "1e71aa373f34e3acab25dd71600188218fbba5d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55c8d91e_d98d234c",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-11T01:43:46Z",
+      "side": 1,
+      "message": "TechDebt++, this indeed won\u0027t be new to bot_update.\n\nIf are you sure (ie can led-verify) that it\u0027ll work with refs/branch-heads/* on {ci,try}, I have no strong objections.",
+      "parentUuid": "4f8ae26f_67ce854a",
+      "revId": "1e71aa373f34e3acab25dd71600188218fbba5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
