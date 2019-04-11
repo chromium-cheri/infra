@@ -264,6 +264,24 @@
       "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e7ed9bf_cb478535",
+        "filename": "go/src/infra/appengine/arquebus/app/devcfg/services/dev/config-template.cfg",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-11T10:57:21Z",
+      "side": 1,
+      "message": "Yeah, but I still need to validate if one of the options have been provided.\noneof doesn\u0027t guarantee that one of them is always provided. I added unit tests for such validation errors. Please take a look.",
+      "parentUuid": "e96f394b_117eb4e3",
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
