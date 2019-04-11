@@ -22,6 +22,30 @@
       "revId": "4510b411c1e9954f31fc01db0329a38f6127617d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d72b602f_6cea0785",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-11T12:04:34Z",
+      "side": 1,
+      "message": "Thanks for telling me. Fix: https://crrev.com/c/1564473",
+      "parentUuid": "ff42881b_e91d23ed",
+      "range": {
+        "startLine": 174,
+        "startChar": 10,
+        "endLine": 174,
+        "endChar": 31
+      },
+      "revId": "4510b411c1e9954f31fc01db0329a38f6127617d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
