@@ -191,6 +191,7 @@ def IsValidHotlistName(s):
 
 USER_PREF_DEFS = {
   'code_font': re.compile('(true|false)'),
+  'privacy_click_through': re.compile('(true|false)'),
   }
 MAX_PREF_VALUE_LENGTH = 80
 
