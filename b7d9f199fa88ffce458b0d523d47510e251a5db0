@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ff9f4f1_b29f133a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-11T17:40:20Z",
+      "side": 1,
+      "message": "clarify in string -- is it necessary to include this field?",
+      "revId": "b7d9f199fa88ffce458b0d523d47510e251a5db0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
