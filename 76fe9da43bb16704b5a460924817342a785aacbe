@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1a55d285_16be99c8",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-11T06:05:35Z",
+      "side": 1,
+      "message": "First, protos can fit any use cases -- just add new fields or messages. Here they aren\u0027t any different from free form URLs.\n\nSecond, this\n\n\u003e I expect that changes will be made in the format of this config value frequently.\n\nplus \n\n\u003e but by typing the value as a kinda free-form URL format,\n\nis a recipe for trouble of maintaining backwards compatibility, though I believe you can manage it by being very careful and adding extensive validation to assist humans (OTH, with protos - validation would definitely be less work)\n\n\nThird, with free form URL, you\u0027ll make it hard for other programs to manipulate your configs, even generation would be tough (e.g., lucicfg won\u0027t be able to generate them). OTH, with protos - it\u0027s trivial.\n\n\nPlease, reconsider.\n\nP.S. While not exactly the same as internal doc http://shortn/_WyT9VHhmKw, you are kinda re-inventing your own serialization scheme :)",
+      "parentUuid": "dfcf6209_24249ed6",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1acb8952_6b89c639",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 2
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "\u003e a) clickable when viewing config\n\nrota://rotation?position\u003dPrimary is a valid URL. It\u0027s just a unknown protocol to Gerrit and Codesearch. I can make it an http://. However, routing the request to a RotaNG or Monorail can potentially add unnecessary dependencies.\n\nFirst of all, let\u0027s assume that the scheme of the URL is always http/https. Thus, it\u0027s clickable without additional changes in Gerrit. When a user clicks on http://rotation?position?primary, where should the HTTP request be redirected to? A page under https://rota-ng.appspot.com? Then, it can potentially add an implicit dependency between RotaNG and Arquebus.\n\nAt this moment, there is no formally documented and designed HTTP URLs for RotaNG. I can find that it provides https://rota-ng-staging.googleplex.com/legacy/${rotation}.json. I wouldn\u0027t feel comfortable to make all Arquebus config values to be a valid URL in RotaNG. If RotaNG changes the URLs, then all the rotation config values will continue to be valid in Arquebus, but users will receive 404 when they click it on the URL. I don\u0027t think it is a good idea.\n\nAlternatively, I can design the URL format as following.\n- http://arquebus/rotation/${rotiation}?arg1\u003dval,arg2\u003dval\n- http://arquebus/monorail/${username}?arg1\u003dval,arg2\u003dval\n\nBecause Arquebus owns the URLs, it can surely redirect the URL requests to a page in RotaNG and Monorail. Well, I\u0027m not sure if it is a necessary feature. There will be clickable links in the Arquebus console. The only advantage of having the URLs clickable in Gerrit and Google Sources is service owners can verify if a given rotation is a valid rotation or monorail user at the time of CL review for adding a new Arquebus config. I believe that we should add a presubmit check for the validity of the values of assignees and ccs, if we want to check such a thing other than relying on reviewers to click on the clickable URLs.\n\nOnce an Arquebus config is landed, I expect that people would find the configs in Arquebus console, not in luci-config or google-sources. Arquebus console can surely render rota://${rotation_name} and monorail://${user_name} clickable for correct URLs.\n \n\u003e b) you can extract host, too, handy, support rotang -dev instance, too\n\nrota://${rotation_name} and monorail://${user_name}} are also valid URLs and I can use url.Parse to extract scheme, host_name, and query params. If Arquebus allows a value for assignee to include the hostname of RotaNG or Monorail, then it can allow the following configs made.\nlowing config can be made.\n\n```\nconfig:\n  monorail_hostname: \"monorail-staging.appspot.com\"\n  rotang_hostname: \"rotang-ng.appsot.com\"                 # prod\n\nAssignees:\n  my-assigner:\n    assignees: \"http://rota-ng-dev.appspot.com/rotation1\" # dev\n    assignees: \"http://rota-ng.appspot.com/rotation1\"     # prod?\n```\n\nI\u0027d rather disallow configs to have multiple endpoints for Monorail or RotaNG for a single Arquebus config. \n\n-----------------------\nIn short, I believe that the value of Arquebus config shouldn\u0027t be a page URL owned and handled by other services.",
       "parentUuid": "277a9a03_bc85911e",
+      "range": {
+        "startLine": 69,
+        "startChar": 7,
+        "endLine": 69,
+        "endChar": 14
+      },
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "64a6fd81_87049882",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-11T06:05:35Z",
+      "side": 1,
+      "message": "I appreciate detailed reply. Sorry for not being clear. My point is that rota:// is a useless URL to **a human**, yet your configs are viewed and edited by humans. If they could be made easily useful, that would have been a reason to keep URL-based config, but based on you\u0027ve written above, I see no reason whatsoever to keep them as URLs, so I resolve this comment.",
+      "parentUuid": "f619b74f_ed679173",
       "range": {
         "startLine": 69,
         "startChar": 7,
