@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4f8ae26f_67ce854a",
+        "filename": "recipes/recipe_modules/infra_checkout/api.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-11T01:35:22Z",
+      "side": 1,
+      "message": "so this function is apparently generic and this code is incorrect.\nAlso this func does not have repo directly. It knows gclient_config_name. So whatever code I write here, it will be generic too, almost as generic as the equivalent change at bot_update level would be.\n\nThis would defeat the purpose of this approach. The current approach is to un-generalize set_output_gitiles_commit callsite, so that we can get it right.\n\nIt is has been 10 days as I am trying to call this function the right way and involved an outage. This has been frustrating.\nUnless you have strong objections, I\u0027d like to add\n\n  if not output_commit.ref \u003d\u003d \u0027HEAD\u0027:\n    output_commit.ref \u003d \u0027refs/heads/master\u0027\n\nto https://chromium.googlesource.com/chromium/tools/depot_tools/+/0b62ed79ed5049332f58c06dbdb8e8bc4105010e/recipes/recipe_modules/bot_update/api.py#303\n\nthe (HEAD) \u003d\u003e (refs/heads/master) assumption is not new to bot_update. It already assumes this, so it would be consistent.\n\n---\n\nalso the name of the got_revision* property would be derived from reverse_rev_map[main_repo_name]",
+      "revId": "1e71aa373f34e3acab25dd71600188218fbba5d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
