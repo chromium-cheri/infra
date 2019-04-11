@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51401936_9ab5899e",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 794,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-11T22:54:30Z",
+      "side": 1,
+      "message": "Rather than having a ternary operation, could we have a plain old if/else block?",
+      "revId": "c32b09bc540c85d157ae116c1d9b93a86f735eb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
