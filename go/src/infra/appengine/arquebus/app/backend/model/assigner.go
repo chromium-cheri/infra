@@ -16,6 +16,7 @@ package model
 
 import (
 	"context"
+	"fmt"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
@@ -52,10 +53,12 @@ type Assigner struct {
 	// assigner.
 	Interval time.Duration `gae:",noindex"`
 
-	// Rotations specify a list of rotation names to find assignees.
-	//
-	// The rotation names must be a valid rotation name in RotaNG.
-	Rotations []string `gae:",noindex"`
+	// Assignees specifies the sources to find users to assign the issues from.
+	Assignees []string `gae:",noindex"`
+
+	// Assignees specifies the sources to find users to add in cc for
+	// the issues.
+	CCs []string `gae:",noindex"`
 
 	Description string `gae:",noindex"`
 
@@ -94,7 +97,23 @@ func (a *Assigner) updateIfChanged(cfg *config.Assigner, rev string) bool {
 	a.IssueQuery = *cfg.IssueQuery
 	interval, _ := ptypes.Duration(cfg.Interval)
 	a.Interval = interval
-	a.Rotations = cfg.Rotations
+
+	a.Assignees = make([]string, len(cfg.Assignees))
+	for i, source := range cfg.Assignees {
+		if rotation := source.GetRotation(); rotation != "" {
+			a.Assignees[i] = fmt.Sprintf("rotation://%s", rotation)
+		} else if user := source.GetUser(); user != "" {
+			a.Assignees[i] = fmt.Sprintf("user://%s", user)
+		}
+	}
+	a.CCs = make([]string, len(cfg.Ccs))
+	for i, source := range cfg.Ccs {
+		if rotation := source.GetRotation(); rotation != "" {
+			a.Assignees[i] = fmt.Sprintf("rotation://%s", rotation)
+		} else if user := source.GetUser(); user != "" {
+			a.Assignees[i] = fmt.Sprintf("user://%s", user)
+		}
+	}
 	a.Description = cfg.Description
 	a.IsDryRun = cfg.DryRun
 	a.ConfigRevision = rev
