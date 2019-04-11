@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbc24977_75698ee6",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-04-11T12:21:34Z",
+      "side": 1,
+      "message": "Diff is confusing. What changed here is:\n* reverted the condition and return False immediately\n* code below is un-indented and all returns are collapsed into one at the end of the method",
+      "revId": "648c269fefee3ba306a9f2e315c17bb54bba4b53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
