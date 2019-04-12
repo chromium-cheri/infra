@@ -21,3 +21,18 @@ enum TaskStatus {
   // due to hard deadline.
   Aborted = 5;
 }
+
+// UserSourceType represents the type of a UserSource reference.
+enum UserSourceType {
+  // Invalid means that the type of UserSource from the config was not known.
+  Unknown = 0;
+  // Rotation means that the value refers to a rotation in Rota-NG.
+  // Query Params:
+  //  - position (required): primary|secondary
+  Rotation = 1;
+  // User means that the value refers to a user in Monorail.
+  //
+  // The value should be a valid email address.
+  // e.g., foo@chromium.org
+  User = 2;
+}

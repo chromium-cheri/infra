@@ -52,10 +52,12 @@ type Assigner struct {
 	// assigner.
 	Interval time.Duration `gae:",noindex"`
 
-	// Rotations specify a list of rotation names to find assignees.
-	//
-	// The rotation names must be a valid rotation name in RotaNG.
-	Rotations []string `gae:",noindex"`
+	// Assignees specifies the sources to find users to assign the issues from.
+	Assignees []UserSource `gae:",noindex"`
+
+	// Assignees specifies the sources to find users to add in cc for
+	// the issues.
+	CCs []UserSource `gae:",noindex"`
 
 	Description string `gae:",noindex"`
 
@@ -84,7 +86,7 @@ type Assigner struct {
 // updateIfChanged updates the Assigner entity, based on the valid config.
 //
 // This Returns whether the content has been updated.
-func (a *Assigner) updateIfChanged(cfg *config.Assigner, rev string) bool {
+func (a *Assigner) updateIfChanged(c context.Context, cfg *config.Assigner, rev string) bool {
 	// skip updating if the revision is the same.
 	if a.ConfigRevision == rev {
 		return false
@@ -94,7 +96,8 @@ func (a *Assigner) updateIfChanged(cfg *config.Assigner, rev string) bool {
 	a.IssueQuery = *cfg.IssueQuery
 	interval, _ := ptypes.Duration(cfg.Interval)
 	a.Interval = interval
-	a.Rotations = cfg.Rotations
+	a.Assignees = NewUserSourcesFromConfigs(c, cfg.Assignees)
+	a.CCs = NewUserSourcesFromConfigs(c, cfg.Ccs)
 	a.Description = cfg.Description
 	a.IsDryRun = cfg.DryRun
 	a.ConfigRevision = rev
@@ -126,7 +129,7 @@ func UpdateAssigners(c context.Context, cfgs []*config.Assigner, rev string) err
 			delete(aeMap, cfg.Id)
 			// optimization for common case when no updates are
 			// necessary.
-			if !assigner.updateIfChanged(cfg, rev) {
+			if !assigner.updateIfChanged(c, cfg, rev) {
 				continue
 			}
 		}
@@ -139,7 +142,7 @@ func UpdateAssigners(c context.Context, cfgs []*config.Assigner, rev string) err
 				return err
 			}
 
-			if assigner.updateIfChanged(cfg, rev) {
+			if assigner.updateIfChanged(c, cfg, rev) {
 				logging.Debugf(
 					c, "Update/Insert Assigner %s (rev %s)",
 					cfg.Id, rev,
