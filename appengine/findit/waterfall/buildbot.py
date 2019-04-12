@@ -208,10 +208,14 @@ def _ParseCIBuildLongUrl(url):
   """Parses urls in _CI_BUILD_LONG_URL_PATTERN pattern."""
   match = _CI_BUILD_LONG_URL_PATTERN.match(url)
   if not match:
+    print 'not match'
     return None
 
   project, bucket_name, builder_name, build_number = match.groups()
+  bucket_name = bucket_name.split('.')[-1]
   builder_name = urllib.unquote(builder_name)
+  print project, bucket_name, builder_name, build_number
+
   master_name = _GetBuildbotMasterName(project, bucket_name, builder_name,
                                        int(build_number))
   if not master_name:
