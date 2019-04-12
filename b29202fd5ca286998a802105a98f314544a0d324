@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e37756ce_8b6066c7",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-12T22:59:45Z",
+      "side": 1,
+      "message": "what value does UserSource type stored explicitly here provide?\n\nI see only costs *so far*. UserSource type effectively duplicates existing proto-generated UserSource type w/o any additional methods. Whenever you add new option in config, you\u0027d need to add in 2 places. Additionally, you\u0027ll need parsing of rotation URLs in two places.\n\n\nOTH, what I suggested previously doesn\u0027t have such maintenance burden, though admittedly still some boilerplate:\n\n// in config.proto or internal proto:\n\nmessage UserSources{\n  repeated UserSource sources;\n}\n\n// In this file:\n\nAssigner{\n  ...\n  // AssigneesRaw is a blob with serialized config.UserSources.\n  AssigneesRaw []byte `gae:\",noindex\"`\n  // CCsRaw is a blob with serialized config.UserSources.\n  CCsRaw []byte `gae:\",noindex\"`\n  ...\n}\n\nfunc (Assigner *a) Assignees() (result config.UserSources, err error) {\n  proto.Unmarshal(a.AssigneesRaw, \u0026result)\n  return\n}\nfunc (Assigner *a) CCs() (result config.UserSources, err error) {\n  proto.Unmarshal(a.CCsRaw, \u0026result)\n  return\n}\n\nfunc updateIfChanged\n  ..\n  a.AssigneesRaw, err \u003d proto.Marshal(config.Assignees)\n  a.CCsRaw, err \u003d proto.Marshal(config.CCs)\n  ..",
+      "range": {
+        "startLine": 56,
+        "startChar": 11,
+        "endLine": 56,
+        "endChar": 23
+      },
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27ff3ad4_73b4b051",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-12T22:59:45Z",
+      "side": 1,
+      "message": "minor: I had in mind actual struct to avoid any ?\u003d parsing entirely, ie:\n\nmessage Rotation {\n  string name;\n  enum{undef, primary, secondary} position;\n}\n\nthe only thing requiring validation now is that both name and are specified.",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 62
+      },
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46479b42_93e143db",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-12T22:59:45Z",
+      "side": 1,
+      "message": "minor: is this actually true? I thought I can cc to anyone, OTH assignments required that email corresponds not just to a user, but to a member of a project.",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68cdd496_d3221742",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-12T22:59:45Z",
+      "side": 1,
+      "message": "nit: consider naming it \"email\", then you can reduce comment to just // Must be a valid a Monorail user.",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8fd1edcc_bfde3445",
+        "filename": "go/src/infra/appengine/arquebus/app/config/validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-12T22:59:45Z",
+      "side": 1,
+      "message": "nitty-nit: del empty line, since both blocks validate Assignees.",
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd7d9b2_f6368339",
+        "filename": "go/src/infra/appengine/arquebus/app/config/validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-12T22:59:45Z",
+      "side": 1,
+      "message": "nit: i+1\nhumans typically count from 1 :)",
+      "range": {
+        "startLine": 103,
+        "startChar": 25,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6031b9d_ecd8c746",
+        "filename": "go/src/infra/appengine/arquebus/app/config/validate.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-12T22:59:45Z",
+      "side": 1,
+      "message": "and cc-s?",
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
