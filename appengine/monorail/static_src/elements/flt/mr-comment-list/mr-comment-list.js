@@ -54,7 +54,6 @@ export class MrCommentList extends ReduxMixin(PolymerElement) {
       </button>
       <template is="dom-repeat" items="[[comments]]" as="comment">
         <mr-comment
-          focus-id="[[focusId]]"
           comment="[[comment]]"
           hidden\$="[[_computeCommentHidden(_commentsHidden, _commentsHiddenCount, index)]]"
           heading-level="[[headingLevel]]"
@@ -81,12 +80,12 @@ export class MrCommentList extends ReduxMixin(PolymerElement) {
         type: Array,
         value: [],
       },
+      focusId: String,
       headingLevel: {
         type: Number,
         value: 4,
       },
       issuePermissions: Object,
-      focusId: String,
       quickMode: {
         type: Boolean,
         value: false,
@@ -107,6 +106,12 @@ export class MrCommentList extends ReduxMixin(PolymerElement) {
     };
   }
 
+  static get observers() {
+    return [
+      '_onFocusId(comments, focusId)',
+    ];
+  }
+
   static mapStateToProps(state, element) {
     return {
       focusId: ui.focusId(state),
@@ -114,28 +119,8 @@ export class MrCommentList extends ReduxMixin(PolymerElement) {
     };
   }
 
-  ready() {
-    super.ready();
-    this.addEventListener('expand-parent', (evt) => {
-      // Only uncollapse comments if the comment firing the event is
-      // collapsed.
-      const path = evt.path || evt.composedPath();
-      if (path[0].hidden) {
-        this.showComments(evt);
-      }
-    });
-  }
-
   toggleComments() {
     this._commentsHidden = !this._commentsHidden;
-  }
-
-  showComments(evt) {
-    this._commentsHidden = false;
-
-    if (evt && evt.detail && evt.detail.callback) {
-      evt.detail.callback();
-    }
   }
 
   _canAddComment(issuePermissions) {
@@ -161,6 +146,21 @@ export class MrCommentList extends ReduxMixin(PolymerElement) {
   _pluralize(count, baseWord, pluralWord) {
     pluralWord = pluralWord || `${baseWord}s`;
     return count == 1 ? baseWord : pluralWord;
+  }
+
+  _onFocusId(comments, focusId) {
+    if (this.containsComment(comments, focusId)) {
+      this._commentsHidden = false;
+    }
+  }
+
+  containsComment(comments, focusId) {
+    return (comments || []).some((comment) => {
+      const commentId = 'c' + comment.sequenceNum;
+      if (commentId === focusId) {
+        return true;
+      }
+    });
   }
 }
 customElements.define(MrCommentList.is, MrCommentList);

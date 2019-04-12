@@ -11,6 +11,7 @@ import {ReduxMixin} from '../../redux/redux-mixin.js';
 import * as issue from '../../redux/issue.js';
 import * as project from '../../redux/project.js';
 import * as user from '../../redux/user.js';
+import * as ui from '../../redux/ui.js';
 import {fieldTypes} from '../../shared/field-types.js';
 import '../../mr-comment-content/mr-description.js';
 import '../mr-comment-list/mr-comment-list.js';
@@ -257,6 +258,7 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
           '_computeApprovalFieldDefs(fieldDefsByApprovalName, fieldName)',
       },
       fieldDefsByApprovalName: Object,
+      focusId: String,
       user: Object,
       issue: {
         type: Object,
@@ -334,9 +336,16 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
     };
   }
 
+  static get observers() {
+    return [
+      '_onFocusId(_comments, focusId)',
+    ];
+  }
+
   static mapStateToProps(state, element) {
     return {
       fieldDefsByApprovalName: project.fieldDefsByApprovalName(state),
+      focusId: ui.focusId(state),
       user: user.user(state),
       issue: issue.issue(state),
       issueRef: issue.issueRef(state),
@@ -345,13 +354,6 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
       updatingApproval: issue.requests(state).updateApproval.requesting,
       updateApprovalError: issue.requests(state).updateApproval.error,
     };
-  }
-
-  ready() {
-    super.ready();
-    this.addEventListener('expand-parent', (evt) => {
-      this.openCard(evt);
-    });
   }
 
   reset(issue) {
@@ -505,6 +507,20 @@ export class MrApprovalCard extends ReduxMixin(PolymerElement) {
         fieldName: this.fieldName,
       },
     }));
+  }
+
+  _onFocusId(comments, focusId) {
+    if (this.containsComment(comments, focusId)) {
+      this.opened = true;
+    }
+  }
+  containsComment(comments, focusId) {
+    return (comments || []).some((comment) => {
+      const commentId = 'c' + comment.sequenceNum;
+      if (commentId === focusId) {
+        return true;
+      }
+    });
   }
 }
 

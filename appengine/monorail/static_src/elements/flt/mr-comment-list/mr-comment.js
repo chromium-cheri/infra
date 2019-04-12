@@ -6,6 +6,7 @@ import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 import {ReduxMixin} from '../../redux/redux-mixin.js';
 import * as issue from '../../redux/issue.js';
+import * as ui from '../../redux/ui.js';
 
 import '../../chops/chops-button/chops-button.js';
 import '../../chops/chops-timestamp/chops-timestamp.js';
@@ -188,7 +189,6 @@ export class MrComment extends ReduxMixin(PolymerElement) {
         type: String,
         reflectToAttribute: true,
         computed: '_computeIsHighlighted(id, focusId)',
-        observer: '_onHighlight',
       },
       _isExpandedIfDeleted: {
         type: Boolean,
@@ -201,6 +201,12 @@ export class MrComment extends ReduxMixin(PolymerElement) {
     };
   }
 
+  static mapStateToProps(state, element) {
+    return {
+      focusId: ui.focusId(state),
+    };
+  }
+
   _computeId(sequenceNum) {
     if (!sequenceNum) return;
     return `c${sequenceNum}`;
@@ -208,32 +214,17 @@ export class MrComment extends ReduxMixin(PolymerElement) {
 
   _computeIsHighlighted(id, focusId) {
     if (!id || !focusId) return;
-    return id === focusId;
+    if (id === focusId) {
+      window.requestAnimationFrame(() => {
+        this.scrollIntoView();
+      });
+      return true;
+    }
+    return false;
   }
 
   _computeHideDeletedComment(isExpandedIfDeleted, comment) {
     return Boolean(comment.isDeleted && !isExpandedIfDeleted);
-  }
-
-  _onHighlight(highlighted) {
-    if (highlighted) {
-      // TODO(zhangtiff): Revisit this logic once we've upgraded to LitElement
-      // and have more lifecycle functions to work with.
-      window.requestAnimationFrame(() => {
-        this.dispatchEvent(new CustomEvent('expand-parent', {
-          bubbles: true,
-          composed: true,
-          detail: {
-            // TODO(zhangtiff): See if we can somehow redesign this logic to
-            // not require redundant scrollIntoViews.
-            callback: () => {
-              this.scrollIntoView();
-            },
-          },
-        }));
-        this.scrollIntoView();
-      });
-    }
   }
 
   _deleteComment(comment) {
