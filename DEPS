@@ -105,7 +105,7 @@ deps = {
   "infra/appengine/third_party/npm_modules": {
      "url":
         "{chromium_git}/infra/third_party/npm_modules.git@" +
-        "f83fafaa22f5ff396cf5306285ca3806d1b2cf1b",
+        "7745e9121d76a167b9bcd330244d3205d49a1059",
      "condition": "checkout_linux or checkout_mac",
   }
 }
