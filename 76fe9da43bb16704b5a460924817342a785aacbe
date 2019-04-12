@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "5b82943d_9de90691",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-12T07:52:20Z",
+      "side": 1,
+      "message": "I added a new proto and struct for the internal storage format.\nThanks for good suggestions. It looks better than I thought. Please take a look.",
+      "parentUuid": "c83765f8_f5b24289",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1acb8952_6b89c639",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 2
