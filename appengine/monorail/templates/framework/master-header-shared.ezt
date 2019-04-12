@@ -33,6 +33,9 @@
      'projectName': '[format "js"][projectname][end]',
      'is_member': '[format "js"][is_member][end]',
    };
+   if ('serviceWorker' in navigator) {
+     navigator.serviceWorker.register('/service-worker.js');
+   }
   </script>
 
   [# Improve the snippet that appears in search]

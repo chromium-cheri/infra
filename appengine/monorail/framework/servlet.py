@@ -309,6 +309,7 @@ class Servlet(webapp2.RequestHandler):
             " 'unsafe-inline'"  # Only counts in browsers that lack CSP2.
             " 'strict-dynamic'"  # Allows <script nonce> to load more.
             " 'self' 'nonce-%(nonce)s'; "
+            "worker-src 'self'; "
             "child-src 'none'; "
             "frame-src 'none'; "
             "img-src %(scheme)s data: blob: ; "
