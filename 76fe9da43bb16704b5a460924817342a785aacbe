@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "c83765f8_f5b24289",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-12T00:37:41Z",
+      "side": 1,
+      "message": "First, let\u0027s disentangle config from storage format. These are orthogonal. My arguments above are about config.\n\nNow, addressing storage format: You are correct, storing proto-generated struct a field isn\u0027t going to work as nicely, and in general it\u0027s not advised since proto generated struct may get new fields if proto compiler is updated (see for example XXX_ fields which were addded ~6 months ago; they are considered impl. detail and so could be removed).\n\nSo, you either:\n *  define your own structure for storage and shuffle data from config protos to your Go struct. Useful if you want to add indexes on these fields later.\n *  OR serialize as []byte . Based on what I know about your app, this is best start.\n\n\u003e I played with the option, but I found that use of the proto-generated one-of-message struct always causes potential code maintenance issues.\n\nWhich ones exactly? FTR, buildbucket, scheduler, gce-provider are definitely using this way. The most annoying part is the boilerplate of serializing before assigning to a field (e.g., assigner.CCs, err \u003d proto.Marshal(\u0026ccs); if err !\u003d nil{...}), but at least in Go it\u0027s impossible to forget thanks to types \u0026 compiler.\n\nAlso, you don\u0027t actually need to decode it on all reads, e.g. when modifying latestScheduled it\u0027s not necessary.",
+      "parentUuid": "809d9391_74d17101",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "76fe9da43bb16704b5a460924817342a785aacbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1acb8952_6b89c639",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 2
