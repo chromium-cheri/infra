@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "c6a59db2_7b85d98e",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 523,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-12T18:02:45Z",
+      "side": 1,
+      "message": "Nit: Line break after this?",
+      "range": {
+        "startLine": 523,
+        "startChar": 0,
+        "endLine": 523,
+        "endChar": 3
+      },
+      "revId": "63f18b6c48a66f828bed2f31fd540369d69eb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "29ae1b44_21f59bae",
         "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.js",
         "patchSetId": 2
@@ -22,6 +45,30 @@
       "revId": "63f18b6c48a66f828bed2f31fd540369d69eb4d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4372b3f0_25909aee",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-12T18:02:45Z",
+      "side": 1,
+      "message": "Makes sense. Change back before submitting this CL?",
+      "parentUuid": "29ae1b44_21f59bae",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 26
+      },
+      "revId": "63f18b6c48a66f828bed2f31fd540369d69eb4d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
