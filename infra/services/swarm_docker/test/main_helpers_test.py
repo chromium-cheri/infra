@@ -3,12 +3,14 @@
 # found in the LICENSE file.
 
 import argparse
+import datetime
 import mock
 import unittest
 
 import crontab
 
 from infra.services.swarm_docker import main_helpers
+from infra_libs.time_functions import testing
 
 
 MAIN_HELPERS = 'infra.services.swarm_docker.main_helpers.'
@@ -21,19 +23,24 @@ class TestMainHelpers(unittest.TestCase):
         registry_project='mock-registry', max_container_uptime=240,
         reboot_grace_period=240)
 
-  @mock.patch(MAIN_HELPERS + 'get_host_uptime', return_value=70)
+  @mock.patch(MAIN_HELPERS + 'get_host_uptime', return_value=4320)  # 3 days
   @mock.patch(MAIN_HELPERS + 'reboot_host')
+  @testing.mock_datetime_utc(2019, 4, 12, 16, 47, 54)
   def testRebootOnSchedule(self, reboot_host, _get_host_uptime):
     self.args.reboot_schedule = mock.Mock(spec=crontab.CronTab)
-    self.args.reboot_schedule.previous.return_value = -120  # 2 minutes ago
+    self.args.reboot_schedule.next.return_value = 3000  # 50 minutes
     self.assertTrue(main_helpers.reboot_gracefully(self.args, []))
     reboot_host.assert_called()
+    # Make sure that we actually search for next scheduled reboot since last
+    # reboot even if machine is long overdue.
+    self.args.reboot_schedule.next.assert_called_once_with(
+        now=datetime.datetime(2019, 4, 9, 16, 47, 54), default_utc=True)
 
   @mock.patch(MAIN_HELPERS + 'get_host_uptime', return_value=70)
   @mock.patch(MAIN_HELPERS + 'reboot_host')
   def testNoRebootOnSchedule(self, reboot_host, _get_host_uptime):
     self.args.reboot_schedule = mock.Mock(spec=crontab.CronTab)
-    self.args.reboot_schedule.previous.return_value = -7200  # 2 hours ago
+    self.args.reboot_schedule.next.return_value = 7200  # 2 hours
     self.assertFalse(main_helpers.reboot_gracefully(self.args, []))
     reboot_host.assert_not_called()
 
@@ -64,3 +71,11 @@ class TestMainHelpers(unittest.TestCase):
     self.args.max_host_uptime = 60
     self.assertFalse(main_helpers.reboot_gracefully(self.args, [mock.Mock()]))
     reboot_host.assert_not_called()
+
+  @mock.patch(MAIN_HELPERS + 'get_host_uptime', return_value=180)  # 3 hours
+  @mock.patch(MAIN_HELPERS + 'reboot_host')
+  def testGradePeriodLargerThanCronFreq(self, reboot_host, _get_host_uptime):
+    self.args.reboot_schedule = crontab.CronTab('0 * * * *')  # every hour
+    self.args.reboot_grace_period = 120  # 2 hours
+    self.assertTrue(main_helpers.reboot_gracefully(self.args, [mock.Mock()]))
+    reboot_host.assert_called()
