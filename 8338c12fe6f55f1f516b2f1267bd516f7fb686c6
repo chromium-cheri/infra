@@ -1,0 +1,222 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e63d4a74_703bf84d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "For a change as large as this we\u0027d better link to a doc or a bug.",
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b51be827_f51122ad",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "\u0027does not support the\u0027\n\nAlso should this be a warning or an error?",
+      "range": {
+        "startLine": 20,
+        "startChar": 28,
+        "endLine": 20,
+        "endChar": 45
+      },
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eedfb45e_0aee3df0",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "I wonder if this should be implemented like\n```project_api \u003d projects.get_api(context)```\n\nas it\u0027s not obvious to the reader of this code that GERRIT_PROJECTS is a map, and that it has the key \u0027project-api\u0027.",
+      "range": {
+        "startLine": 23,
+        "startChar": 16,
+        "endLine": 23,
+        "endChar": 77
+      },
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb022781_1c58f94e",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "Add `` # Step name.``` at the end.",
+      "range": {
+        "startLine": 25,
+        "startChar": 9,
+        "endLine": 25,
+        "endChar": 23
+      },
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8281588f_0346db49",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "Is this a target name?",
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc1db028_0eee6b92",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "Consider logging instead of comment.",
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61d26b19_80371279",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "The flow of this function is hard to follow. Could we break it up into smaller functions? Or maybe provide detailed description of the flow in the docstring?",
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "718b16dd_740d15bf",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "same here: consider hiding this under projects.get_api(context) including the assertion below",
+      "range": {
+        "startLine": 126,
+        "startChar": 1,
+        "endLine": 126,
+        "endChar": 69
+      },
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5023102_5ac949e3",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "Is this expected?",
+      "parentUuid": "9b2f5f3f_0be91d5f",
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd764db3_64266291",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "Do we want to raise NotImplementedError here?",
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ffa21bc_854dfa99",
+        "filename": "appengine/findit/findit_v2/services/detection/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T16:47:36Z",
+      "side": 1,
+      "message": "Consider hiding this under projects.get_api(context)",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 80
+      },
+      "revId": "8338c12fe6f55f1f516b2f1267bd516f7fb686c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
