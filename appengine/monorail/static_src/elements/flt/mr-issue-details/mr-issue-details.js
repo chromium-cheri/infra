@@ -7,6 +7,7 @@ import {PolymerElement, html} from '@polymer/polymer';
 
 import {ReduxMixin} from '../../redux/redux-mixin.js';
 import * as issue from '../../redux/issue.js';
+import * as ui from '../../redux/ui.js';
 import '../../mr-comment-content/mr-description.js';
 import '../mr-comment-list/mr-comment-list.js';
 import '../mr-edit-metadata/mr-edit-issue.js';
@@ -47,6 +48,8 @@ export class MrIssueDetails extends ReduxMixin(PolymerElement) {
         heading-level="2"
         comments="[[_comments]]"
         comments-shown-count="[[commentsShownCount]]"
+        focus-id="[[focusId]]"
+        hide-comments="[[_hideComments]]"
       >
         <mr-edit-issue
           id="metadataForm"
@@ -74,6 +77,7 @@ export class MrIssueDetails extends ReduxMixin(PolymerElement) {
     return {
       comments: Array,
       commentsShownCount: Number,
+      focusId: String,
       _descriptionList: {
         type: Array,
         computed: '_computeDescriptionList(comments)',
@@ -85,9 +89,16 @@ export class MrIssueDetails extends ReduxMixin(PolymerElement) {
     };
   }
 
+  static get observers() {
+    return [
+      '_onFocusId(_comments, focusId)',
+    ];
+  }
+
   static mapStateToProps(state, element) {
     return {
       comments: issue.comments(state),
+      focusId: ui.focusId(state),
     };
   }
 
@@ -103,6 +114,20 @@ export class MrIssueDetails extends ReduxMixin(PolymerElement) {
         return false;
       }
       return comment.descriptionNum || !comment.sequenceNum;
+    });
+  }
+
+  _onFocusId(comments, focusId) {
+    if (this.containsComment(comments, focusId)) {
+      this._hideComments = false;
+    }
+  }
+  containsComment(comments, focusId) {
+    return (comments || []).some((comment) => {
+      const commentId = 'c' + comment.sequenceNum;
+      if (commentId === focusId) {
+        return true;
+      }
     });
   }
 }

@@ -24,7 +24,7 @@ import '../dialogs/mr-related-issues-table.js';
 import '../dialogs/mr-update-issue-hotlists.js';
 
 const APPROVAL_COMMENT_COUNT = 5;
-const DETAIL_COMMENT_COUNT = 100;
+const DETAIL_COMMENT_COUNT = 10;
 
 /**
  * `<mr-issue-page>`
