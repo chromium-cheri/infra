@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab8e6300_ccc659b9",
+        "filename": "appengine/findit/findit_v2/model/atom_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T05:27:01Z",
+      "side": 1,
+      "message": "Would AtomicFailure make more sense? To me it seems that AtomFailure is when an atom fails, AtomicFailure seems like a failure that cannot be divided.",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f8b9ca9_f1a510bd",
+        "filename": "appengine/findit/findit_v2/model/atom_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T05:27:01Z",
+      "side": 1,
+      "message": "differs",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49871b58_8770b2e8",
+        "filename": "appengine/findit/findit_v2/model/base_failure_analysis.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T05:27:01Z",
+      "side": 1,
+      "message": "How will this be populated?",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b5dd6a_bd84c977",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T05:27:01Z",
+      "side": 1,
+      "message": "Clarify \"ACTION\", \"CXX\", etc. if they are string values. If they are constants, indicate where they are defined.",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c95cc461_ef2d2d3d",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T05:27:01Z",
+      "side": 1,
+      "message": "Could you clarify if this refers to all transitive dependencies or just immediate dependencies of the rule?",
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a518cdd5_3acba1a5",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T05:27:01Z",
+      "side": 1,
+      "message": "Are these guaranteed to be unique (no repeats)?",
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2757c74e_9fa70b6e",
+        "filename": "appengine/findit/findit_v2/model/luci_build.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-12T05:27:01Z",
+      "side": 1,
+      "message": "ParseBuilderId?",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
