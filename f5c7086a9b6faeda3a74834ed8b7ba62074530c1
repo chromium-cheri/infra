@@ -401,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "fa385deb_b8f3aa2f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-12T22:15:49Z",
+      "side": 1,
+      "message": "crbug/952458",
+      "parentUuid": "969718ec_1ff8f307",
+      "range": {
+        "startLine": 164,
+        "startChar": 29,
+        "endLine": 164,
+        "endChar": 54
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c487d028_810bd240",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
         "patchSetId": 3
@@ -483,6 +507,30 @@
       "side": 1,
       "message": "Hmm...\n\nWill do this for both update-dut and add-dut in a follow up CL.",
       "parentUuid": "a4c175d5_9d8487b4",
+      "range": {
+        "startLine": 169,
+        "startChar": 101,
+        "endLine": 169,
+        "endChar": 106
+      },
+      "revId": "f5c7086a9b6faeda3a74834ed8b7ba62074530c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68761df1_a1d4bae1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/add-dut.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-04-12T22:15:49Z",
+      "side": 1,
+      "message": "Still not sure how to do this...",
+      "parentUuid": "6cd6ea38_bb86d060",
       "range": {
         "startLine": 169,
         "startChar": 101,
