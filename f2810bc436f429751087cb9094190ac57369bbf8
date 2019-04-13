@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6ac5a7ff_172d8101",
+        "filename": "appengine/findit/findit_v2/model/atom_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-13T00:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab8e6300_ccc659b9",
+      "range": {
+        "startLine": 20,
+        "startChar": 6,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f8b9ca9_f1a510bd",
         "filename": "appengine/findit/findit_v2/model/atom_failure.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e76a2300_1bfce729",
+        "filename": "appengine/findit/findit_v2/model/atom_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-13T00:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f8b9ca9_f1a510bd",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 42
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "bbed9eee_63833a84",
+        "filename": "appengine/findit/findit_v2/model/base_failure_analysis.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-13T00:41:28Z",
+      "side": 1,
+      "message": "It\u0027s different between projects.\n\nFor chromium, it should be the findit_variables\n\nFor chromeos, build.output.properties[\u0027BISECT_BUILDER\u0027] can tell us the rerun_builder to use.",
+      "parentUuid": "49871b58_8770b2e8",
+      "range": {
+        "startLine": 33,
+        "startChar": 2,
+        "endLine": 33,
+        "endChar": 18
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "03b5dd6a_bd84c977",
         "filename": "appengine/findit/findit_v2/model/compile_failure.py",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "84e6dfee_49dd20ef",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-13T00:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03b5dd6a_bd84c977",
+      "range": {
+        "startLine": 19,
+        "startChar": 23,
+        "endLine": 19,
+        "endChar": 29
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c95cc461_ef2d2d3d",
         "filename": "appengine/findit/findit_v2/model/compile_failure.py",
         "patchSetId": 8
@@ -105,6 +201,24 @@
       "writtenOn": "2019-04-12T05:27:01Z",
       "side": 1,
       "message": "Could you clarify if this refers to all transitive dependencies or just immediate dependencies of the rule?",
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad106f6e_b90c958f",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-13T00:41:28Z",
+      "side": 1,
+      "message": "Should be immediate dependencies and only for CXX or CC failures.",
+      "parentUuid": "c95cc461_ef2d2d3d",
       "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -128,6 +242,24 @@
     },
     {
       "key": {
+        "uuid": "72b7a952_21c157e1",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-13T00:41:28Z",
+      "side": 1,
+      "message": "I think that\u0027s almost assured yes. Dedupped just in case.",
+      "parentUuid": "a518cdd5_3acba1a5",
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2757c74e_9fa70b6e",
         "filename": "appengine/findit/findit_v2/model/luci_build.py",
         "patchSetId": 8
@@ -148,6 +280,30 @@
       "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd1674b_fd34a0fe",
+        "filename": "appengine/findit/findit_v2/model/luci_build.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-13T00:41:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2757c74e_9fa70b6e",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 20
+      },
+      "revId": "f2810bc436f429751087cb9094190ac57369bbf8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
