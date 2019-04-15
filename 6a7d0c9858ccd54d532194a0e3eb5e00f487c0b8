@@ -16,6 +16,24 @@
       "revId": "6a7d0c9858ccd54d532194a0e3eb5e00f487c0b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc29519d_eda5d089",
+        "filename": "appengine/monorail/static_src/elements/redux/redux-mixin.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-15T22:32:54Z",
+      "side": 1,
+      "message": "I think we won\u0027t notice the difference since connect-mixin is only 35 lines of code.",
+      "parentUuid": "4e3af10b_61404595",
+      "revId": "6a7d0c9858ccd54d532194a0e3eb5e00f487c0b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
