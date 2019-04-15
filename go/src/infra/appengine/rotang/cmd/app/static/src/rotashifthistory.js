@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 
@@ -46,16 +47,25 @@ class RotaShiftHistory extends LitElement {
       </tbody>
       </table>
       </td>
-      <td>${i.StartTime.toFormat(constants.timeFormat)}</td>
-      <td>${i.EndTime.toFormat(constants.timeFormat)}</td>
-      <td>${i.Comment}</td>
+      <td class="mdl-data-table__cell--non-numeric">
+        ${i.StartTime.toFormat(constants.timeFormat)}
+      </td>
+      <td class="mdl-data-table__cell--non-numeric">
+        ${i.EndTime.toFormat(constants.timeFormat)}
+      </td>
+      <td class="mdl-data-table__cell--non-numeric">
+        ${i.Comment}
+      </td>
     </tr>`);
   }
 
   historyShifts() {
     if (this.hide) {
       return html`
-        <button type="button" @click=${() =>(this.hide = false)}>Show History
+        <button
+          class="mdl-button mdl-js-button
+            mdl-button--raised mdl-js-ripple-effect" type="button"
+          @click=${() =>(this.hide = false)}>Show History
         </button>`;
     }
     if (!this.shifts || !this.shifts.SplitShifts) {
@@ -64,20 +74,22 @@ class RotaShiftHistory extends LitElement {
 
     return html`<legend>Previous shifts</legend>
       ${this.shifts.SplitShifts.map((s, splitIdx) => html`
-        <h4>${s.Name}</h4>
-        <table id="shifts">
+       <h4>${s.Name}</h4>
+        <table class="mdl-data-table msl-js-data-table" id="shifts">
         <thead>
-          <th>Oncallers</th>
-          <th>Start</th>
-          <th>End</th>
-          <th>Comment</th>
+          <th align="left">Oncallers</th>
+          <th align="left">Start</th>
+          <th align="left">End</th>
+          <th align="left">Comment</th>
         <thead>
         <tbody>
             ${this.shiftsTemplate(s)}
         </tbody>
       `)}
       <br>
-      <button type="button" @click=${() => (this.hide = true)}>Hide History
+      <button
+        class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect"
+        type="button" @click=${() => (this.hide = true)}>Hide History
       </button>
       `;
   }
@@ -91,23 +103,7 @@ class RotaShiftHistory extends LitElement {
       }
     }
     return html`
-      <style>
-        #shifts {
-          font-size: small;
-          border-collapse: collapse;
-        }
-
-        #shifts td, #shifts th {
-          border: 1px, solid #ddd;
-          padding: 8px;
-        }
-
-        #shifts th {
-          text-align: left;
-        }
-
-        #shifts tr:nth-child(even){background-color: hsl(0, 0%, 95%);};
-      </style>
+      ${unsafeHTML(constants.MaterialLight)}
       <fieldset>
         ${this.historyShifts()}
       </fieldset>
