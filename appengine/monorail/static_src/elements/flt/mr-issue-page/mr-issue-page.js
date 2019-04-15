@@ -15,6 +15,7 @@ import {ReduxMixin} from '../../redux/redux-mixin.js';
 import * as issue from '../../redux/issue.js';
 import * as project from '../../redux/project.js';
 import * as user from '../../redux/user.js';
+import * as ui from '../../redux/ui.js';
 import '../../shared/mr-shared-styles.js';
 
 import '../dialogs/mr-edit-description.js';
@@ -235,20 +236,13 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
       issuePermissions: Object,
       issueRef: Object,
       prefs: Object,
+      isFirstLoad: Boolean,
       codeFont: {
         type: Boolean,
         computed: '_computeCodeFont(prefs)',
         reflectToAttribute: true,
       },
       // Internal properties.
-      _hasFetched: {
-        type: Boolean,
-        value: false,
-      },
-      _issueLoaded: {
-        type: Boolean,
-        value: false,
-      },
       _showDeleted: Boolean,
       _showFetchError: Boolean,
       _showIssue: Boolean,
@@ -264,6 +258,7 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
       fetchIssueError: issue.requests(state).fetch.error,
       fetchingIssue: issue.requests(state).fetch.requesting,
       fetchingProjectConfig: project.fetchingConfig(state),
+      isFirstLoad: ui.isFirstLoad(state),
       issue: issue.issue(state),
       issueClosed: !issue.isOpen(state),
       issuePermissions: issue.permissions(state),
@@ -283,19 +278,12 @@ export class MrIssuePage extends ReduxMixin(PolymerElement) {
   }
 
   _fetchChanged(fetchingIssue, fetchIssueError, issue) {
-    if (fetchingIssue) {
-      this._hasFetched = true;
-    }
-    if (this._hasFetched && !fetchingIssue) {
-      this._issueLoaded = true;
-    }
-
     this._showLoading = false;
     this._showFetchError = false;
     this._showDeleted = false;
     this._showIssue = false;
 
-    if (!this._issueLoaded) {
+    if (this.isFirstLoad && fetchingIssue) {
       this._showLoading = true;
     } else if (fetchIssueError) {
       this._showFetchError = true;

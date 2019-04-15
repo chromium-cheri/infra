@@ -87,6 +87,7 @@ export class MrApp extends ReduxMixin(PolymerElement) {
     //   page loads.
 
     page('*', (ctx, next) => {
+      this.dispatchAction(ui.reportSpaEntry());
       // Navigate to the requested element if a hash is present.
       if (ctx.hash) {
         this.dispatchAction(ui.setFocusId(ctx.hash));
