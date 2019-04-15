@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e401b4b6_214f8eff",
+        "filename": "go/src/infra/monitoring/sysmon/docker/docker.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-15T19:12:48Z",
+      "side": 1,
+      "message": "What\u0027s the difference between ClientVersion and ServerVersion? Are you sure we want the former and not the latter?",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "3c20650813ede6ea9efb4ff0ef37abbfc23530fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
