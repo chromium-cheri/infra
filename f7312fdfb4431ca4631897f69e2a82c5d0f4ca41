@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "651a5b7e_49193ff0",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-04-15T03:50:28Z",
+      "side": 1,
+      "message": "Insane how blind you go for your own stuff sometimes. \n\nThink I\u0027ve fixed all of them. \n\nThx.",
+      "parentUuid": "015dc3c3_7d46f090",
+      "range": {
+        "startLine": 46,
+        "startChar": 5,
+        "endLine": 46,
+        "endChar": 44
+      },
+      "revId": "f7312fdfb4431ca4631897f69e2a82c5d0f4ca41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0832196_38851595",
         "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
         "patchSetId": 6
@@ -39,6 +63,24 @@
       "revId": "f7312fdfb4431ca4631897f69e2a82c5d0f4ca41",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40720055_0cfc2759",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/static/src/rotacreate.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 382,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-04-15T03:50:28Z",
+      "side": 1,
+      "message": "Makes sense. I\u0027ll change everything accordingly ..",
+      "parentUuid": "b0832196_38851595",
+      "revId": "f7312fdfb4431ca4631897f69e2a82c5d0f4ca41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
