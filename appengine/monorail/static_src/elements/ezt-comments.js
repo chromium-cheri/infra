@@ -32,11 +32,14 @@ export class EztComments extends ReduxMixin(PolymerElement) {
           margin: 1.3em 1em;
           max-width: 80em;
         }
+        .comments[code-font] {
+          --mr-toggled-font-family: monospace;
+        }
       </style>
       <mr-description
         description-list="[[descriptionList]]"
       ></mr-description>
-      <div class="comments">
+      <div class="comments" code-font$="[[_computeCodeFont(prefs)]]">
         <mr-comment-list
           quick-mode="[[quickMode]]"
           comments="[[commentList]]"
@@ -62,6 +65,7 @@ export class EztComments extends ReduxMixin(PolymerElement) {
       },
       issueId: Number,
       projectName: String,
+      prefs: Object,
       quickMode: {
         type: Boolean,
         value: true,
@@ -75,6 +79,7 @@ export class EztComments extends ReduxMixin(PolymerElement) {
   static mapStateToProps(state, element) {
     return {
       comments: issue.comments(state),
+      prefs: user.user(state).prefs,
     };
   }
 
@@ -86,6 +91,11 @@ export class EztComments extends ReduxMixin(PolymerElement) {
 
   openEditDescriptionDialog(e) {
     this.shadowRoot.querySelector('#edit-description').open(e);
+  }
+
+  _computeCodeFont(prefs) {
+    if (!prefs) return false;
+    return prefs.get('code_font') === 'true';
   }
 
   _onLocationChanged() {
