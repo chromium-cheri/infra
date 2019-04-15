@@ -70,6 +70,30 @@
       "revId": "ac76c706875933304f5048ca6a323040be42c7e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "addd14c2_90d44dd2",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-04-15T04:38:32Z",
+      "side": 1,
+      "message": "Hey Vadim your comment does make sense. \n\nFrom what I gather Prod Tech is the owners of Sysmon and ts-mon.  \n\nPresuming it\u0027s OK with you if I leave this in for now as a \"fix-the-things-you-touch\", this is what\u0027s done for Go inside of Google3. \nProd Tech has an OKR to go through the ts-mon/sysmon codebase to identify need for some re-factoring. As part of that we could unify errors.",
+      "parentUuid": "e52adad6_9dcb2615",
+      "range": {
+        "startLine": 217,
+        "startChar": 9,
+        "endLine": 217,
+        "endChar": 22
+      },
+      "revId": "ac76c706875933304f5048ca6a323040be42c7e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
