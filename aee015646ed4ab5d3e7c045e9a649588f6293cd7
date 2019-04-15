@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f376b12e_56baea5c",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-15T22:27:36Z",
+      "side": 1,
+      "message": "\u003cmr-issue-details\u003e itself doesn\u0027t do anything with focusId or focusedComment, it just passes it to \u003cmr-comment-list\u003e. Maybe it would be cleaner if \u003cmr-comment-list\u003e handles all this by itself and \u003cmr-issue-details\u003e isn\u0027t involved at all?",
+      "revId": "aee015646ed4ab5d3e7c045e9a649588f6293cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
