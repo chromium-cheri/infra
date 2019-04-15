@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime, Duration} from 'luxon';
 import * as constants from './constants';
 
@@ -41,17 +42,24 @@ class RotaCreate extends LitElement {
   rotaConfig() {
     if (this.configFixed) {
       return html`
-      <table>
-        <tbody>
+    <table
+      class="mdl-data-table mdl-js-data-table mdl-shadow--2dp>
+      <tbody>
+        <div class="mdl-textfield mdl-js-textfield">
           <tr>
             <td>
               Rotation Name:
             </td>
             <td>
-              <input type="text" id="name" name="Name"
-                value="${this.config.Cfg.Config.Name}"
-              required>
-                <small><i>changing this will make a copy of the rota</i></small>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input
+                  class="mdl-textfield__input" type="text" id="name" name="Name"
+                  value="${this.config.Cfg.Config.Name}"
+                required>
+                  <small>
+                    <i>changing this will make a copy of the rota</i>
+                    </small>
+                </div>
             </td>
           </tr>
           <tr>
@@ -59,8 +67,11 @@ class RotaCreate extends LitElement {
               Description:
             </td>
             <td>
-              <textarea id="description" class="text" cols="40" rows="4"
-              >${this.config.Cfg.Config.Description}</textarea>
+              <div class="mdl-textfield mdl-js-textfield">
+                <textarea id="description" class="mdl-textfield__input"
+                  type="text" cols="40" rows="4"
+                >${this.config.Cfg.Config.Description}</textarea>
+              </div>
             </td>
           </tr>
           <tr>
@@ -68,8 +79,11 @@ class RotaCreate extends LitElement {
               Calendar:
             </td>
             <td>
-              <input type="text" id="calendar" name="Calendar"
-                value="${this.config.Cfg.Config.Calendar}">
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input" type="text"
+                  id="calendar" name="Calendar"
+                  value="${this.config.Cfg.Config.Calendar}">
+              </div>
             </td>
           </tr>
           <tr>
@@ -77,10 +91,13 @@ class RotaCreate extends LitElement {
               Owners:
             </td>
             <td>
-              <input type="text" id="owners" name="Owners"
-                value="${this.config.Cfg.Config.Owners}"
-              required>
-                <small><i> comma separated</i></small>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input"
+                  type="text" id="owners" name="Owners"
+                  value="${this.config.Cfg.Config.Owners}"
+                required>
+                  <small><i> comma separated</i></small>
+              </div>
             </td>
           </tr>
           <tr>
@@ -88,12 +105,17 @@ class RotaCreate extends LitElement {
               Expiration:
             </td>
             <td>
-              <input type="number" id="expiration" name="Expiration"
-                value="${this.config.Cfg.Config.Expiration}"
-              required>
-                <small>
-                  <i> Number of shifts remaining before generating new shifts</i>
-                </small>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input" type="number"
+                  id="expiration" name="Expiration"
+                  value="${this.config.Cfg.Config.Expiration}"
+                required>
+                  <small>
+                    <i>
+                      Number of shifts remaining before generating new shifts
+                    </i>
+                  </small>
+              </div>
             </td>
           </tr>
           <tr>
@@ -101,152 +123,215 @@ class RotaCreate extends LitElement {
               Shifts To Schedule:
             </td>
             <td>
-              <input type="number" id="shiftsToSchedule" name="ShiftsToSchedule"
-                value=
-                  "${this.config.Cfg.Config.ShiftsToSchedule}"
-              required>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input" type="number"
+                  id="shiftsToSchedule" name="ShiftsToSchedule"
+                  value=
+                    "${this.config.Cfg.Config.ShiftsToSchedule}"
+                required>
+              </div>
             </td>
           </tr>
           <tr>
-            <td>
-              Email Subject Template:
-            </td>
-            <td>
-              <textarea id="emailSubjectTemplate" class="text" cols="40" rows="2"
-                name="EmailSubjectTemplate"
-                >${this.config.Cfg.Config.Email.Subject}</textarea>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              Email Body Template:
-            </td>
-            <td>
-              <textarea id="emailBodyTemplate" class"text" cols="40" rows="10"
-                name="EmailBodyTemplate"
-                >${this.config.Cfg.Config.Email.Body}</textarea>
-            </td>
+              <td>
+                Email Subject Template:
+              </td>
+              <td>
+                <div class="mdl-textfield mdl-js-textfield">
+                  <textarea id="emailSubjectTemplate"
+                    class="mdl-textfield__input"cols="40" rows="2"
+                    name="EmailSubjectTemplate"
+                    >${this.config.Cfg.Config.Email.Subject}</textarea>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Email Body Template:
+              </td>
+              <td>
+                <div class="mdl-textfield mdl-js-textfield">
+                  <textarea id="emailBodyTemplate"
+                    class="mdl-textfield__input" cols="40" rows="8"
+                    name="EmailBodyTemplate"
+                    >${this.config.Cfg.Config.Email.Body}</textarea>
+                </div>
+              </td>
           </tr>
           <tr>
             <td>
               Email Days Before Notify:
             </td>
             <td>
-              <input id="emailNotify" type="number"  name="EmailNotify"
-                value=
-                  "${this.config.Cfg.Config.Email.DaysBeforeNotify}"
-              required>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input"
+                  pattern="-?[0-9]*(\.[0-9]+)?" id="emailNotify"
+                  type="number"  name="EmailNotify"
+                  value=
+                    "${this.config.Cfg.Config.Email.DaysBeforeNotify}"
+                required>
+                <span class="mdl-textfield__error">Input is not a number!</span>
+              </div>
             </td>
           </tr>
-          <tr>
-            <td>
-              Email Notify Enable:
-            </td>
-            <td>
-              ${this.config.Cfg.Config.Email.Enabled ?
-    html`<input id="emailEnable" type="checkbox" checked>`
-    : html`<input id="emailEnable" type="checkbox">`}
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    `;
-    }
-    return html`
-    <table>
-      <tbody>
-        <tr>
-          <td>
-            Rotation Name:
-          </td>
-          <td>
-            <input type="text" id="name" name="Name"
-            required>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Description:
-          </td>
-          <td>
-            <textarea id="description" class="text" cols="40" rows="4"
-            ></textarea>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Calendar:
-          </td>
-          <td>
-            <input type="text" id="calendar" name="Calendar" required>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Owners:
-          </td>
-          <td>
-            <input type="text" id="owners" name="Owners"
-            required>
-              <small><i> comma separated</i></small>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Expiration:
-          </td>
-          <td>
-            <input type="number" id="expiration" name="Expiration"
-            required>
-              <small>
-                <i> Number of shifts remaining before generating new shifts</i>
-              </small>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Shifts To Schedule:
-          </td>
-          <td>
-            <input type="number" id="shiftsToSchedule" name="ShiftsToSchedule"
-            required>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Email Subject Template:
-          </td>
-          <td>
-            <textarea id="emailSubjectTemplate"
-              class="text" cols="40" rows ="2" name="EmailSubjectTemplate"
-            required></textarea>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Email Body Template:
-          </td>
-          <td>
-            <textarea id="emailBodyTemplate"
-              class="text" cols="40" rows ="10" name="EmailBodyTemplate"
-            required></textarea>
-          </td>
-        </tr>
-        <tr>
-          <td>
-            Email Days Before Notify:
-          </td>
-          <td>
-            <input id="emailNotify" type="number"  name="EmailNotify"
-            required>
-          </td>
-        </tr>
+        </div>
         <tr>
           <td>
             Email Notify Enable:
           </td>
           <td>
-              <input id="emailEnable" type="checkbox">
+          <label
+            class="mdl-checkbox mdl-js-checkbox
+              mdl-js-ripple-effect" for="emailEnable">
+            ${this.config.Cfg.Config.Email.Enabled ?
+    html`<input class="mdl-checkbox__input" id="emailEnable"
+                type="checkbox" checked>`
+    : html`<input class="mdl-checkbox__input" id="emailEnable"
+            type="checkbox">`}
+          </label>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  `;
+    }
+    return html`
+    <table class="mdl-data-table mdl-js-data-table mdl-shadow--2dp">
+      <tbody>
+        <div class="mdl-textfield mdl-js-textfield">
+          <tr>
+            <td>
+              Rotation Name:
+            </td>
+            <td>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input"
+                  type="text" id="name" name="Name"
+                required>
+                  <small>
+                    <i>
+                      changing this will make a copy of the rota
+                    </i>
+                  </small>
+                </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Description:
+            </td>
+            <td>
+              <div class="mdl-textfield mdl-js-textfield">
+                <textarea id="description" class="mdl-textfield__input"
+                  type="text" cols="40" rows="4"
+                ></textarea>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Calendar:
+            </td>
+            <td>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input" type="text"
+                  id="calendar" name="Calendar"
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Owners:
+            </td>
+            <td>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input
+                  class="mdl-textfield__input"
+                  type="text" id="owners" name="Owners"
+                required>
+                  <small><i> comma separated</i></small>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Expiration:
+            </td>
+            <td>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input"
+                  type="number" id="expiration" name="Expiration"
+                required>
+                  <small>
+                    <i>
+                      Number of shifts remaining before generating new shifts
+                    </i>
+                  </small>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>
+              Shifts To Schedule:
+            </td>
+            <td>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input" type="number"
+                  id="shiftsToSchedule" name="ShiftsToSchedule"
+                required>
+              </div>
+            </td>
+          </tr>
+          <tr>
+              <td>
+                Email Subject Template:
+              </td>
+              <td>
+                <div class="mdl-textfield mdl-js-textfield">
+                  <textarea id="emailSubjectTemplate"
+                    class="mdl-textfield__input"cols="40" rows="2"
+                    name="EmailSubjectTemplate"
+                    ></textarea>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Email Body Template:
+              </td>
+              <td>
+                <div class="mdl-textfield mdl-js-textfield">
+                  <textarea id="emailBodyTemplate"
+                    class="mdl-textfield__input" cols="40" rows="8"
+                    name="EmailBodyTemplate"
+                    ></textarea>
+                </div>
+              </td>
+          </tr>
+          <tr>
+            <td>
+              Email Days Before Notify:
+            </td>
+            <td>
+              <div class="mdl-textfield mdl-js-textfield">
+                <input class="mdl-textfield__input"
+                pattern="-?[0-9]*(\.[0-9]+)?"
+                id="emailNotify" type="number"  name="EmailNotify"
+                required>
+                <span class="mdl-textfield__error">Input is not a number!</span>
+              </div>
+            </td>
+          </tr>
+        </div>
+        <tr>
+          <td>
+            Email Notify Enable:
+          </td>
+          <td>
+          <label class="mdl-checkbox mdl-js-checkbox mdl-js-ripple-effect"
+            for="emailEnable">
+            <input class="mdl-checkbox__input" id="emailEnable" type="checkbox">
+          </label>
           </td>
         </tr>
       </tbody>
@@ -290,12 +375,23 @@ class RotaCreate extends LitElement {
         <td>${this.members[idx].Email}</td>
         <td>${this.members[idx].Shift}</td>
         <td>${this.members[idx].TZ}</td>
-        <td><button type="button" @click=${() => {
-    this.memberEditIdx = idx;
-  }}><small>&#x270E;</small></td>
         <td>
-          <button type="button" @click=${() => this.rmMember(idx)}>
-            <small>&#x1F5D1;</small>
+          <button class="mdl-button mdl-js-button
+            mdl-button--icon mdl-js-ripple-effect"
+            type="button" @click=${() => {
+    this.memberEditIdx = idx;
+  }}
+            style="width: 30px; height: 30px; min-width: initial;">
+              <i class="material-icons">edit</small>
+          </button>
+        </td>
+        <td>
+          <button
+            class="mdl-button mdl-js-button
+              mdl-button--icon mdl-js-ripple-effect"
+            type="button" @click=${() => this.rmMember(idx)}
+            style="width: 30px; height: 30px; min-width: initial;">
+            <i class="material-icons">remove</i>
           </button>
         </td>
       `;
@@ -309,7 +405,9 @@ class RotaCreate extends LitElement {
           ${this.members[idx].Email}
       </td>
       <td>
-          <select id="editMemberShift">
+        <div
+          class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+          <select class="mdl-textfield__input" id="editMemberShift">
             <option value="${this.members[idx].Shift}">
               ${this.members[idx].Shift}
             </option>
@@ -317,9 +415,12 @@ class RotaCreate extends LitElement {
               <option value="${s.Name}">${s.Name}</option>
             `)}
           </select>
+        </div>
       </td>
       <td>
-          <select id="editMemberTZ">
+        <div
+          class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+          <select class="mdl-textfield__input" id="editMemberTZ">
             <option value="${this.members[idx].TZ}">
               ${this.members[idx].TZ}
             </option>
@@ -328,9 +429,13 @@ class RotaCreate extends LitElement {
             `)}
           ${this.members[idx].TZ}
           </select>
+        </div>
       </td>
       <td>
-        <button type="button" @click=${() => this.editMember(idx)}>
+        <button
+          class="mdl-button mdl-js-button
+            mdl-button--raised mdl-js-ripple-effect"
+          type="button" @click=${() => this.editMember(idx)}>
           <small>&#x2714;</small>
         </button>
       </td>
@@ -346,7 +451,7 @@ class RotaCreate extends LitElement {
     }
 
     return html`
-      <table class="altrow">
+      <table class="mdl-data-table mdl-js-data-table mdl-shadow--2dp">
         <thead>
           <th align="left">Name</th>
           <th align="left">Email</th>
@@ -368,28 +473,48 @@ class RotaCreate extends LitElement {
 
   addMemberForm() {
     const addMemberForm = html`
-      Name: <input type="text" id="memberName">
-      Email: <input type="email" id="memberEmail">
+      <div class="mdl-textfield mdl-js-textfield">
+        Name: <input class="mdl-textfield__input" type="text" id="memberName">
+      </div>
+      <div class="mdl-textfield mdl-js-textfield">
+        Email: <input class="mdl-textfield__input"
+          type="email" id="memberEmail">
+      </div>
+      <div class="mdl-textfield mdl-js-textfield">
       Shift:
-      <select id="memberShift">
-        ${this.shifts && this.shifts.map((s) => html`
-          <option value="${s.Name}">${s.Name}</option>
-        `)}
-      </select>
-      TZ: <select id="memberTZ">
-        ${constants.TimeZones.map((z) => html`
-          <option value="${z.name}">${z.description}</option>
-        `)}
-      </select>
-      <button type="button" @click=${() => this.addMember()}>Add</button>
+        <select class="mdl-textfield__input" id="memberShift">
+          ${this.shifts && this.shifts.map((s) => html`
+            <option value="${s.Name}">${s.Name}</option>
+          `)}
+        </select>
+      </div>
+      <div class="mdl-textfield mdl-js-textfield">
+        TZ: <select class="mdl-textfield__input" id="memberTZ">
+          ${constants.TimeZones.map((z) => html`
+            <option value="${z.name}">${z.description}</option>
+          `)}
+        </select>
+      </div>
+      <button
+        class="mdl-button mdl-js-button mdl-button--icon
+          mdl-button--raised mdl-js-ripple-effect"
+        type="button" @click=${() => this.addMember()}
+        style="width: 30px; height: 30px; min-width: initial;">
+        <i class="material-icons">add</i>
+      </button>
     `;
     if (this.showAddMember) {
       return addMemberForm;
     }
     return html`
-      <a href="#!" @click="${() => {
+      <button
+        class="mdl-button mdl-js-button mdl-button--icon
+          mdl-button--raised mdl-js-ripple-effect mdl-button--colored"
+        href="#!" @click="${() => {
     this.showAddMember = true;
-  }}">+</a>
+  }}">
+    <i class="material-icons">add</i>
+  </button>
     `;
   }
 
@@ -415,7 +540,8 @@ class RotaCreate extends LitElement {
       return this.addShiftForm();
     }
     return html`
-      <table class="altrow">
+      <table
+        class="mdl-data-table mdl-js-data-table mdl-shadow--2dp">
         <thead>
           <th align="left">Name</th>
           <th align="left">Duration</th>
@@ -426,8 +552,12 @@ class RotaCreate extends LitElement {
               <td>${s.Name}</td>
               <td>${s.Duration}</td>
               <td>
-                <button type="button" @click=${() => this.rmShift(idx)}>
-                  <small>&#x1F5D1;</small>
+                <button
+                  class="mdl-button mdl-js-button mdl-button--icon
+                    mdl-js-ripple-effect" type="button"
+                  @click=${() => this.rmShift(idx)}
+                  style="width: 30px; height: 30px; min-width: initial;">
+                  <i class="material-icons">remove</i>
                 </button>
               </td>
               ${this.handleAllDay()}
@@ -457,38 +587,60 @@ class RotaCreate extends LitElement {
 
   addShiftForm() {
     const addShiftForm = html`
-      Name: <input type="text" id="shiftName">
-      Duration: <input type="number" id="shiftDuration">
-      <button type="button" @click=${() => this.addShift()}>Add</button>
+      <div class="mdl-textfield mdl-js-textfield">
+        Name: <input class="mdl-textfield__input" type="text" id="shiftName">
+      </div>
+      <div class="mdl-textfield mdl-js-textfield">
+        Duration: <input
+                    class="mdl-textfield__input" pattern="-?[0-9]*(\.[0-9]+)?"
+                    type="number" id="shiftDuration">
+      </div>
+      <button
+        class="mdl-button mdl-js-button mdl-button--icon
+          mdl-button--raised mdl-js-ripple-effect"
+        type="button" @click=${() => this.addShift()}
+        style="width: 30px; height: 30px; min-width: initial;">
+        <i class="material-icons">add</i>
+      </button>
     `;
     if (this.showAddShift) {
       return addShiftForm;
     }
     return html`
-      <a href="#!" @click="${() => {
+      <button
+        class="mdl-button mdl-js-button mdl-button--icon
+          mdl-button--raised mdl-js-ripple-effect mdl-button--colored"
+        href="#!" @click="${() => {
     this.showAddShift = true;
-  }}">+</a>
+  }}">
+    <i class="material-icons">add</i>
+  </button>
     `;
   }
 
   fillGenerators() {
     if (!this.configFixed) {
       return html`
-        <select id="shiftGenerator" name="generator">
+      <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+        <select class="mdl-textfield__input"
+          id="shiftGenerator" name="generator">
           ${this.generators && this.generators.map((g) => html`
             <option value="${g}" title="${g}">${g}</option>
             `)}
         </select>
+      </div>
       `;
     }
     return html`
-      <select id="shiftGenerator" name="generator">
+    <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+      <select class="mdl-textfield__input" id="shiftGenerator" name="generator">
           <option value="${this.config.Cfg.Config.Shifts.Generator}">
           ${this.config.Cfg.Config.Shifts.Generator}</option>
         ${this.generators && this.generators.map((g) => html`
           <option value="${g}" title="${g}">${g}</option>
           `)}
       </select>
+    </div>
     `;
   }
 
@@ -499,8 +651,14 @@ class RotaCreate extends LitElement {
     if (!this.configFixed) {
       const res = this.modifiers.map((mod, i) => {
         const name = html`<small>${mod}</small><br>`;
-        return html`<input type="checkbox" name="${mod}" value="${mod}"
-          id="modifier-${i}">${name}`;
+        return html`
+        <label
+          class="mdl-checkbox mdl-js-checkbox mdl-js-ripple-effect"
+          for="modifier-${i}">
+          <input class="mdl-checkbox__input"
+            type="checkbox" name="${mod}" value="${mod}"
+          id="modifier-${i}">${name}
+        </label>`;
       });
       return res;
     }
@@ -508,8 +666,13 @@ class RotaCreate extends LitElement {
       const name = html`<small>${mod}</small><br>`;
       if (this.config.Cfg.Config.Shifts.Modifiers &&
         this.config.Cfg.Config.Shifts.Modifiers.indexOf(mod) != -1) {
-        return html`<input type="checkbox" name="${mod}" value="${mod}"
-          id="modifier-${i}" checked>${name}`;
+        return html`
+        <label class="mdl-checkbox mdl-js-checkbox mdl-js-ripple-effect"
+          for="modifier-${i}">
+          <input class="mdl-checkbox__input" type="checkbox"
+            name="${mod}" value="${mod}"
+            id="modifier-${i}" checked>${name}
+        </label>`;
       }
       return html`<input type="checkbox" name="${mod}" value="${mod}"
         id="modifier-${i}">${name}`;
@@ -519,56 +682,68 @@ class RotaCreate extends LitElement {
 
   shiftConfig() {
     return html`
-      <table>
+      <table
+        class="mdl-data-table mdl-js-data-table mdl-shadow--2dp">
         <tbody>
           <tr>
             <td>
               StartTime:
             </td>
             <td>
-              <input type="time"  id="shiftStart" name="shiftStart"
-                value=
-                  "${this.configFixed &&
-                      this.config.Cfg.Config.Shifts.StartTime}"
-              required>
+                <input type="time"  id="shiftStart" name="shiftStart"
+                  value=
+                    "${this.configFixed &&
+                        this.config.Cfg.Config.Shifts.StartTime}"
+                style="border: none;" required>
               <small><i> MTV time</i></small>
             </td>
           </tr>
           <tr>
-            <td>
-              Length:
-            </td>
-            <td>
-              <input type="number" id="shiftLength" name="shiftLength"
-                value=
-                  "${this.configFixed && this.config.Cfg.Config.Shifts.Length}"
-              required>
-              <small><i> Shift length in days</i></small>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              Skip:
-            </td>
-            <td>
-              <input type="number" id="shiftSkip" name="shiftSkip"
-                value="${this.configFixed &&
-                  this.config.Cfg.Config.Shifts.Skip}"
-              required>
-              <small><i> Days to skip between shifts</i></small>
-            </td>
-          </tr>
-          <tr>
-            <td>
-              ShiftMembers:
-            </td>
-            <td>
-              <input type="number" id="shiftMembers" name="shiftMembers"
-                value="${this.configFixed &&
-                    this.config.Cfg.Config.Shifts.ShiftMembers}"
-              required>
-                <small><i> nr of members to schedule</i></small>
-            </td>
+            <div
+              class="mdl-textfield mdl-js-textfield
+                mdl-textfield--floating-label">
+              <td>
+                Length:
+              </td>
+              <td>
+                <input class="mdl-textfield__input"
+                  type="number" id="shiftLength" name="shiftLength"
+                  pattern="-?[0-9]*(\.[0-9]+)?"
+                  value=
+                    "${this.configFixed &&
+                      this.config.Cfg.Config.Shifts.Length}"
+                required>
+                <small><i> Shift length in days</i></small>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Skip:
+              </td>
+              <td>
+                <input class="mdl-textfield__input"
+                  type="number" id="shiftSkip" name="shiftSkip"
+                  pattern="-?[0-9]*(\.[0-9]+)?"
+                  value="${this.configFixed &&
+                    this.config.Cfg.Config.Shifts.Skip}"
+                required>
+                <small><i> Days to skip between shifts</i></small>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                ShiftMembers:
+              </td>
+              <td>
+                <input class="mdl-textfield__input"
+                  type="number" id="shiftMembers" name="shiftMembers"
+                  pattern="-?[0-9]*(\.[0-9]+)?"
+                  value="${this.configFixed &&
+                      this.config.Cfg.Config.Shifts.ShiftMembers}"
+                required>
+                  <small><i> nr of members to schedule</i></small>
+              </td>
+            </div>
           <tr><td>Modifiers:</td>
             <td>
               ${this.fillModifiers()}
@@ -580,8 +755,6 @@ class RotaCreate extends LitElement {
           </tr>
         </tbody>
       </table>
-      <h4>Shifts</h4>
-        ${this.shiftsList()}
       `;
   }
 
@@ -724,6 +897,8 @@ class RotaCreate extends LitElement {
     if (this.configFixed) {
       url = '/modifyrota';
     }
+    this.updateState =
+        html`<div class="mdl-spinner mdl-js-spinner is-active"></div>`;
     try {
       const res = await fetch(url, {
         method: 'POST',
@@ -778,31 +953,13 @@ class RotaCreate extends LitElement {
   render() {
     this.fixConfig();
     return html`
+    ${unsafeHTML(constants.MaterialLight)}
   <style>
-    .altrow {
-      font-size: small;
-      border-collapse: collapse;
-    }
-
-    .altrow td, .altrow th {
-      border: 1px, solid #ddd;
-      padding: 8px;
-    }
-
-    .altrow th {
-      text-align: left;
-    }
-
-    .altrow tr:nth-child(even) {
-      background-color: hsl(0, 0%, 95%);
-    };
-
     .roInput {
       font-size: small;
       border: 0px solid;
       background-color: transparent;
     }
-
     .ok {
       color: green;
       background-color: transparent;
@@ -812,30 +969,48 @@ class RotaCreate extends LitElement {
       color: red;
       background-color: transparent;
     }
-
   </style>
   <form @submit="${() => {
     this.buildConfig();
     return false;
   }}" onsubmit="return false;" method="post">
-  <fieldset>
-    <legend>Modify rotation</legend>
-    <fieldset>
-    <legend>Rotation configuration</legend>
+  <div class="mdl-card mdl-cell mdl-cell--12-col mdl-shadow--4dp">
+    <div class="mdl-card__title">
+      <h2 class="mdl-card__title-text">Rotation configuration</h2>
+    </div>
+    <div class="mdl-card__supporting-text">
       ${this.rotaConfig()}
-    </fieldset>
-    <fieldset>
-      <legend>Shift configuration</legend>
+    </div>
+  </div>
+  <div class="mdl-card mdl-cell mdl-cell--12-col mdl-shadow--4dp">
+    <div class="mdl-card__title">
+      <h2 class="mdl-card__title-text">Shift configuration</h2>
+    </div>
+    <div class="mdl-card__supporting-text">
       ${this.shiftConfig()}
-    </fieldset>
-    <fieldset>
-      <legend>Rotation members</legend>
+    </div>
+  </div>
+  <div class="mdl-card mdl-cell mdl-cell--12-col mdl-shadow--4dp">
+    <div class="mdl-card__title">
+      <h2 class="mdl-card__title-text">Shifts</h2>
+    </div>
+    <div class="mdl-card__supporting-text">
+        ${this.shiftsList()}
+    </div>
+  </div>
+  <div class="mdl-card mdl-cell mdl-cell--12-col mdl-shadow--4dp">
+    <div class="mdl-card__title">
+      <h2 class="mdl-card__title-text">Rotation members</h2>
+    </div>
+    <div class="mdl-card__supporting-text">
       ${this.memberConfig()}
-    </fieldset>
-    <br>
-    <input type="submit">
-    <small>${this.updateState && this.updateState}</small>
-  </fieldset>
+    </div>
+  </div>
+  <br>
+  <input type="submit"
+    class="mdl-button mdl-js-button mdl-button--raised
+      mdl-js-ripple-effect mdl-button--colored">
+  <small>${this.updateState && this.updateState}</small>
 </form>
     `;
   }

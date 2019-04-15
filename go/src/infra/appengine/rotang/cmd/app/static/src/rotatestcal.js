@@ -1,4 +1,6 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
+import * as constants from './constants';
 
 class RotaTestCal extends LitElement {
   static get properties() {
@@ -70,6 +72,7 @@ class RotaTestCal extends LitElement {
 
   render() {
     return html`
+    ${unsafeHTML(constants.MaterialLight)}
     <style>
     .ok {
       color: green;
@@ -90,7 +93,9 @@ class RotaTestCal extends LitElement {
           ${this.legacyTest()}
       </tbody>
     </table>
-    <button type="button" @click=${() => this.getJSON()}>Test</button>
+    <button
+      class="mdl-button mdl-js-button mdl-button--raised mdl-js-ripple-effect"
+      type="button" @click=${() => this.getJSON()}>Test</button>
     `;
   };
 }

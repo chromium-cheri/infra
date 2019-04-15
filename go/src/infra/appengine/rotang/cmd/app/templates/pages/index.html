@@ -1,40 +1,80 @@
 <!DOCTYPE html>
 <title>rota-ng</title>
 <body>
-{{.FeedbackButton}}
+{{template "MDL"}}
+{{template "Feedback"}}
 <script src="/static/dist/bundle.js"></script>
-<nav-bar page="home" logoutURL={{.LogoutURL}}></nav-bar>
-<h1> rota-ng </h1>
-<a href="https://docs.google.com/document/d/1WdvMckyfzfx9anU1hLHJ16EuvXv4Keo8aUmSTQRuNp4/edit"> Design </a>
-<br/>
-<p> Rota-NG is used to schedule oncall rotations for primarily Chrome related teams. </p>
-
-<p> Documentation at
-<a href="https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/rotang/DOCUMENTATION.md"> Documentation </a>
-</p>
-
-
-<p> The code can be found at
-<a href="https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/rotang/">
-Rota NG Source
-</a>
-</p>
-<p> Information about how to
-<a href="/switchlist">
-Migrate to RotaNG
-</p>
-</a>
-</p>
-<a href="upload">Upload Legacy JSON rota configuraton</a><br>
-<a href="list">List configurations in backend store</a><br>
-<a href="managerota">Manage rotations</a><br>
-<a href="emailtest">Test Email</a><br>
-
+{{template "FixedHeaderNav"}}
+<div class="mdl-card mdl-cell mdl-cell--12-col mdl-shadow--4dp">
+  <div class="mdl-card__title">
+    <h2 class="mdl-card__title-text">RotaNG</h2>
+  </div>
+  <div class="mdl-card_supporting-text">
+  <p>Handles oncall rotations for primarily Chrome related teams.</p>
+  <p>Chrome rotations are generally split in two types:
+    <ul>
+      <li>
+        <a href="https://www.chromium.org/developers/tree-sheriffs">Sheriffs</a>
+        <br>
+        <span>
+          Keeps the tree open.
+        </span>
+      </li>
+      <li>
+        <a href="https://chrome-internal.googlesource.com/infra/infra_internal/+/master/doc/troopers/playbooks/index.md">Troopers</a>
+        <br>
+        <span>
+          Chrome Operations on-callers. Responsible for the Chrome development environment.
+        </span>
+      </li>
+    </ul>
+  </p>
+  <p>
+  RotaNG provides on-call information for:
+    <ul>
+      <li><a href="go/chromecals">go/chromecals</a></li>
+      <li>
+        JS and JSON files
+        <br>
+        <span>
+          Information about who's on-call for a rotation can be read from
+          <br>
+          <code>https://rota-ng.appspot.com/legacy/sheriff_{name-from-chromecals}.{js|json}</code>
+          <br>
+          Eg. <a href="https://rota-ng.appspot.com/legacy/sheriff_flutter_engine.js">https://rota-ng.appspot.com/legacy/sheriff_flutter_engine.js</a>
+          <br>
+          This is used by other services to present who's currently on-call.
+        </span>
+      </li>
+      <li>
+        <a href="go/arquebus">go/arquebus</a>
+        <br>
+        <span>
+          Arquebus use RotaNG for on-call information.
+        </span>
+      </li>
+    </ul>
+  </p>
+  </div>
+</div>
 {{if .Rotas}}
-<h4>Rotations</h4>
-<rota-oncall rotas="{{.Rotas}}" user="{{.User}}">
-</rota-oncall>
-<h4>Member</h4>
-<rota-member></rota-member>
+<div class="mdl-card mdl-cell mdl-cell--12-col mdl-shadow--4dp">
+  <div class="mdl-card__title">
+    <h2 class="mdl-card__title-text">Your Rotations</h2>
+  </div>
+  <div class="mdl-card_supporting-text">
+    <rota-oncall rotas="{{.Rotas}}" user="{{.User}}">
+    </rota-oncall>
+  </div>
+</div>
+<div class="mdl-card mdl-cell mdl-cell--12-col mdl-shadow--4dp">
+  <div class="mdl-card__title">
+    <h2 class="mdl-card__title-text">Member information</h2>
+  </div>
+  <div class="mdl-card-supporting-text">
+    <rota-member></rota-member>
+  </div>
+</div>
 {{end}}
+{{template "FixedHeaderNavClose"}}
 </body>

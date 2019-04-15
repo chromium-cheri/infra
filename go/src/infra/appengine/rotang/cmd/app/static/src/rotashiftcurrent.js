@@ -1,4 +1,5 @@
 import {LitElement, html} from '@polymer/lit-element';
+import {unsafeHTML} from 'lit-html/directives/unsafe-html.js';
 import {DateTime} from 'luxon';
 import * as constants from './constants';
 
@@ -98,14 +99,22 @@ class RotaShiftCurrent extends LitElement {
       return;
     }
     return shift.OnCall.map((oncall, oncallIdx) => html`
-    <select id="${this.shiftMemberID(splitIdx, shiftIdx, oncallIdx)}"
-      @change=${() => this.setMember(splitIdx, shiftIdx, oncallIdx)}>
-      <option value="${oncall.Email}">${oncall.Email}</option>
-      ${members.map((o) => html`<option value=${o}>${o}</option>`)}
-    </select>
-    <button type="button" @click=${() =>
-    this.removeMember(splitIdx, shiftIdx, oncallIdx)}>
-      <small>-</small>
+    <div class="mdl-textfield mdl-js-textfield mdl-textfield--floating-label">
+      <select
+        class="mdl-textfield__input"
+        id="${this.shiftMemberID(splitIdx, shiftIdx, oncallIdx)}"
+        @change=${() => this.setMember(splitIdx, shiftIdx, oncallIdx)}>
+        <option value="${oncall.Email}">${oncall.Email}</option>
+        ${members.map((o) => html`<option value=${o}>${o}</option>`)}
+      </select>
+    </div>
+    <button
+      class="mdl-button mdl-js-button
+        mdl-button--icon mdl-button--raised mdl-js-ripple-effect"
+      type="button" @click=${() =>
+    this.removeMember(splitIdx, shiftIdx, oncallIdx)}
+      style="width: 30px; height: 30px; min-width: initial;">
+      <i class="material-icons">remove</i>
     </button>
     `);
   }
@@ -116,7 +125,7 @@ class RotaShiftCurrent extends LitElement {
     }
     return this.shifts.SplitShifts.map((s, splitIdx) => html`
     <h4>${s.Name}</h4>
-      <table id="shifts">
+      <table class="mdl-data-table msl-js-data-table" id="shifts">
       <thead>
         <th>Oncallers</th>
         <th>Start</th>
@@ -134,29 +143,44 @@ class RotaShiftCurrent extends LitElement {
       <tr>
         <td>
           ${this.selectOnCallers(splitIdx, shiftIdx, i, ss.Members)}
-          <button type="button" @click=
-            ${() => this.addMember(splitIdx, shiftIdx)}>
-        <small>+</small>
+          <button
+            class="mdl-button mdl-js-button
+              mdl-button--icon mdl-button--raised mdl-js-ripple-effect"
+              type="button" @click=
+            ${() => this.addMember(splitIdx, shiftIdx)}
+            style="width: 30px; height: 30px; min-width: initial;">
+            <i class="material-icons">add</i>
         </button>
         </td>
         <td>
-          <input type="text" name="shiftStart" class="roInput"
-        value="${i.StartTime.toFormat(constants.timeFormat)}" readonly>
+          <div class="mdl-textfield mdl-js-textfield">
+            <input class="mdl-textfield__input"
+              type="text" name="shiftStart" class="roInput"
+              value="${i.StartTime.toFormat(constants.timeFormat)}" readonly>
+          </div>
         </td>
         <td>
-          <input type="text" name="shiftEnd" class="roInput"
-        value="${i.EndTime.toFormat(constants.timeFormat)}" readonly>
+          <div class="mdl-textfield mdl-js-textfield">
+            <input class="mdl-textfield__input"
+              type="text" name="shiftEnd" class="roInput"
+              value="${i.EndTime.toFormat(constants.timeFormat)}" readonly>
+          </div>
         </td>
         <td>
-          <input type=text id="${this.commentID(splitIdx, shiftIdx)}"
-          value="${i.Comment}">
+          <div class="mdl-textfield mdl-js-textfield">
+            <input class="mdl-textfield__input"
+              type=text id="${this.commentID(splitIdx, shiftIdx)}"
+              value="${i.Comment}">
+          </div>
         </td>
         <td>
           <div class="tooltip">
             <span class="tooltiptext">
               Clear all shifts from this onwards.
             </span>
-            <button type="button" @click=
+            <button class="mdl-button mdl-js-button
+              mdl-button--raised mdl-js-ripple-effect"
+              type="button" @click=
                   ${() => this.removeShifts(splitIdx, shiftIdx)}>&#x21e3;
             </button>
           </div>
@@ -173,6 +197,7 @@ class RotaShiftCurrent extends LitElement {
       }
     }
     return html`
+      ${unsafeHTML(constants.MaterialLight)}
       <style>
         .tooltip {
           position: relative;
@@ -199,20 +224,6 @@ class RotaShiftCurrent extends LitElement {
           visibility: visible;
         }
 
-        #shifts {
-          font-size: small;
-          border-collapse: collapse;
-        }
-
-        #shifts td, #shifts th {
-          border: 1px, solid #ddd;
-          padding: 8px;
-        }
-
-        #shifts th {
-          text-align: left;
-        }
-
         .roInput {
           font-size: small;
           border: 0px solid;
@@ -227,22 +238,18 @@ class RotaShiftCurrent extends LitElement {
         .fail {
           color: red;
           background-color: transparent;
-        }
-
-        #shifts tr:nth-child(even) {
-          background-color: hsl(0, 0%, 95%);
         };
       </style>
       <form action="modifyshifts" method=POST>
-        <fieldset>
-          <legend>Current shifts</legend>
           ${this.currentShifts()}
             <br>
-              <button type="button" @click=${() => this.sendJSON()}>
+              <button
+                class="mdl-button mdl-js-button
+                  mdl-button--raised mdl-js-ripple-effect"
+                  type="button" @click=${() => this.sendJSON()}>
               Update Shifts</button>
               <small>${this.updateState && this.updateState}</small>
           </table>
-        </fieldset>
       </form>
       `;
   }
