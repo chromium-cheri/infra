@@ -48,6 +48,24 @@
       "revId": "4822b97045d2fea7e236184af01742f1a1561cf4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d06e5ef6_3a81261a",
+        "filename": "recipes/recipes/git_cache_updater.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-15T22:56:55Z",
+      "side": 1,
+      "message": "\u003e Consider iterating the dictionary directly instead of calling .keys().\n\u003e To disable, add: # pylint: disable\u003dconsider-iterating-dictionary\n\nwill fix in follow up CL.",
+      "parentUuid": "6f4c7e6d_ef285ef5",
+      "revId": "4822b97045d2fea7e236184af01742f1a1561cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
