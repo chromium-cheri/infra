@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "c48aad5f_3e51007b",
+        "filename": "appengine/monorail/static_src/elements/mr-cues/mr-cues.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-15T19:29:38Z",
+      "side": 1,
+      "message": "Ahh, that makes sense. Yes, I think adding this feature to chops-dialog makes sense. Thanks!",
+      "parentUuid": "546a2004_5315a4ae",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 86,
+        "endChar": 36
+      },
+      "revId": "a2ddaac7b3d61788894f9857db40dc1633f41dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afbbd723_e6c45a35",
         "filename": "appengine/monorail/static_src/elements/mr-cues/mr-cues.js",
         "patchSetId": 4
@@ -93,6 +117,30 @@
       "revId": "a2ddaac7b3d61788894f9857db40dc1633f41dfa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e376242_8dabdcb8",
+        "filename": "appengine/monorail/static_src/elements/mr-cues/mr-cues.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-15T19:29:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "af3f2d45_73082af4",
+      "range": {
+        "startLine": 169,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 3
+      },
+      "revId": "a2ddaac7b3d61788894f9857db40dc1633f41dfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

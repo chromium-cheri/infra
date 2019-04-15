@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6321f4e5_c46cf8f1",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-dialog/chops-dialog.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-15T19:29:38Z",
+      "side": 1,
+      "message": "No action required, but a random comment: It seems like it could be possible to implement this functionality by using a combination of setting closeOnOutsideClick to false and making it work to set exitKeys to null. Having a single Boolean for this does seem convenient though - maybe in the future, we can remove closeOnOutsideClick and such instead.",
+      "range": {
+        "startLine": 125,
+        "startChar": 6,
+        "endLine": 125,
+        "endChar": 15
+      },
+      "revId": "8845939b5f9075aff8907b458af1d5890d4bba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1346f3b6_d563a171",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-dialog/chops-dialog.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-15T19:29:38Z",
+      "side": 1,
+      "message": "Nit: Remove and below.",
+      "range": {
+        "startLine": 165,
+        "startChar": 6,
+        "endLine": 165,
+        "endChar": 29
+      },
+      "revId": "8845939b5f9075aff8907b458af1d5890d4bba60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
