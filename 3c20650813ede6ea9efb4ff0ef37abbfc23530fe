@@ -22,6 +22,30 @@
       "revId": "3c20650813ede6ea9efb4ff0ef37abbfc23530fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abfbf0dd_bb78077f",
+        "filename": "go/src/infra/monitoring/sysmon/docker/docker.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-04-15T21:39:09Z",
+      "side": 1,
+      "message": "Nope, I\u0027m not sure this is correct. However, https://docs.docker.com/engine/docker-overview/ says \"The Docker client is the primary way that many Docker users interact with Docker. When you use commands such as docker run, the client sends these commands to dockerd, which carries them out\". Therefore, I think we want ServerVersion. Changing this",
+      "parentUuid": "e401b4b6_214f8eff",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "3c20650813ede6ea9efb4ff0ef37abbfc23530fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
