@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "981a24aa_c92a8b39",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 945,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-15T17:57:34Z",
+      "side": 1,
+      "message": "Can we log the body of the response too? (err.response) I think it is also fine use it in _end_build below instead of err.message.",
+      "range": {
+        "startLine": 945,
+        "startChar": 8,
+        "endLine": 945,
+        "endChar": 23
+      },
+      "revId": "3512a57a73fa95e93fbfa9a498245cab4e2a1b03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
