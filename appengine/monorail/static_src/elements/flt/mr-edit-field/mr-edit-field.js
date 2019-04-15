@@ -131,7 +131,6 @@ export class MrEditField extends PolymerElement {
       // label type with an additional optionName field added.
       options: {
         type: Array,
-        value: () => [],
       },
       _domAutocomplete: {
         type: String,

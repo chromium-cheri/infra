@@ -405,6 +405,9 @@ export const components = createSelector(
   }
 );
 
+// The fieldDefs that should be viewed for the main issue metadata.
+// This function applies applicableTypes and skips approval and
+// phase field defs.
 export const fieldDefs = createSelector(
   project.fieldDefs,
   type,
