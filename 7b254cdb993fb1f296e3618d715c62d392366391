@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19d9da2e_8eae0833",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-15T19:18:58Z",
+      "side": 1,
+      "message": "nit: s/kernelversion/kernel_version/ sine that\u0027s the scheme we went w/ in unix_time above",
+      "range": {
+        "startLine": 141,
+        "startChar": 45,
+        "endLine": 141,
+        "endChar": 58
+      },
+      "revId": "7b254cdb993fb1f296e3618d715c62d392366391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5da597_d1771e90",
+        "filename": "go/src/infra/monitoring/sysmon/system/system.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-15T19:18:58Z",
+      "side": 1,
+      "message": "Let\u0027s use KernelVersionWithContext instead so it picks up any timeouts we set ourselves further upstream",
+      "range": {
+        "startLine": 355,
+        "startChar": 28,
+        "endLine": 355,
+        "endChar": 41
+      },
+      "revId": "7b254cdb993fb1f296e3618d715c62d392366391",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
