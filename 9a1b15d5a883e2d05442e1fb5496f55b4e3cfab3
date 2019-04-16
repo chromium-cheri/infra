@@ -94,6 +94,30 @@
       "revId": "9a1b15d5a883e2d05442e1fb5496f55b4e3cfab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "eac3ecc8_4b58b79e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-16T17:49:59Z",
+      "side": 1,
+      "message": "Right, I noticed that configs are uglier with sources, so I proposed to define message UserSources{repeated UserSource sources; } in proto, but don\u0027t change type of Assignees and CCs (so your could even place it some internal proto file). Then, before saving Assigner entity, you would:\n\n  a.CCsRaw, err \u003d proto.Marshal(\u0026UserSources{Sources: cfg.Ccs})",
+      "parentUuid": "e3bd1a09_02913b09",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "9a1b15d5a883e2d05442e1fb5496f55b4e3cfab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
