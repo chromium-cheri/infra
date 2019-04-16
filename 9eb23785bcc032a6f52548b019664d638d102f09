@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5ecdd31_a9f94e6f",
+        "filename": "go/src/infra/monitoring/sysmon/docker/docker_test.go",
+        "patchSetId": 20
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-16T22:25:45Z",
+      "side": 1,
+      "message": "ooc: where\u0027d this formatting change come from? Did you do that manually? (Or was it from `gofmt`?)",
+      "revId": "9eb23785bcc032a6f52548b019664d638d102f09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
