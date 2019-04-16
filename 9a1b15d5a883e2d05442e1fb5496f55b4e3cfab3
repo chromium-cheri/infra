@@ -70,6 +70,30 @@
       "revId": "9a1b15d5a883e2d05442e1fb5496f55b4e3cfab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e3bd1a09_02913b09",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-16T05:42:25Z",
+      "side": 1,
+      "message": "I am a bit confused, which one is being proposed.\nTo my eyes, the current config looks simpler than the one with UserSources.\n\nhttps://chromium.googlesource.com/infra/infra.git/+/refs/heads/master/go/src/infra/appengine/arquebus/app/devcfg/services/dev/config-template.cfg#40\n\ne.g.,\nAssignees:\n  {rotation: \"foo?primary\"}\n  {email: \"foo@test.com\"}\n\nvs\n\nAssignees:\n  sources:\n    {rotation: \"foo?primary\"}\n    {email: \"foo@test.com\"}\n    \nFrom backend module\u0027s point of view, it\u0027s not a big deal whether AssigneesRaw and CCsRaw are typed with [][]byte or []byte. They shouldn\u0027t be directly used anyways. Please let me know if I misunderstood your proposal. Thanks!",
+      "parentUuid": "98c41322_b67787df",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "9a1b15d5a883e2d05442e1fb5496f55b4e3cfab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

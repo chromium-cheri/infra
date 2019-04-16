@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "b5cf18dc_a4506113",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-16T05:42:25Z",
+      "side": 1,
+      "message": "Nice finding. I would be curious what value would GetUser() in UserRef.user_id return for the email address.\n\n```\nmessage UserRef {\n  uint64 user_id \u003d 1;\n  string display_name \u003d 2;  // email, or obscured like \"usern...@example.com\".\n  bool is_derived \u003d 3;\n}\n```\n\nThus, the correct definition of the term, *User* of UserRef, would be\n\n  User refers to\n    - an arbitrary email address, if the UserRef is passed onto CCs, whereas\n    - the display name of a Monorail account, which typically appears to be the email address associated with, if the UserRef is passed onto Assignees.\n\nI will see if I can make the comment shorter and clearer",
+      "parentUuid": "be736f8d_05199123",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68cdd496_d3221742",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 10
