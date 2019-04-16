@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40e83ee0_b4b305d6",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-16T21:18:37Z",
+      "side": 1,
+      "message": "From this function\u0027s point of view this should be named builder. (The fact that the caller will use the \u0027rerun\u0027 builder for a particular ci builder is not relevant here.",
+      "range": {
+        "startLine": 417,
+        "startChar": 19,
+        "endLine": 417,
+        "endChar": 32
+      },
+      "revId": "55c6064489b4eef0cdd5c9e6fb00aa360f4e84bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337b6c96_f14d7207",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-16T21:18:37Z",
+      "side": 1,
+      "message": "\u003e \"lsit\" is a possible misspelling of \"list\".\n\nPlease Fix",
+      "parentUuid": "577ffe37_055d11af",
+      "range": {
+        "startLine": 437,
+        "startChar": 16,
+        "endLine": 437,
+        "endChar": 20
+      },
+      "revId": "55c6064489b4eef0cdd5c9e6fb00aa360f4e84bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c41b27f9_67217f4e",
+        "filename": "appengine/findit/common/waterfall/buildbucket_client.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-16T21:18:37Z",
+      "side": 1,
+      "message": "Should we increment some monitoring metric here?",
+      "revId": "55c6064489b4eef0cdd5c9e6fb00aa360f4e84bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
