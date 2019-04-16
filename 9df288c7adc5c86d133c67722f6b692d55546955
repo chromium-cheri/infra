@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d672215_5e370c9a",
+        "filename": "go/src/infra/monitoring/sysmon/docker/docker.go",
+        "patchSetId": 19
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-16T20:45:35Z",
+      "side": 1,
+      "message": "Every arg to Set() after version.Version are variadic arguments, and correlate to the values of the additional secondary fields that the metric supports. (see my earlier comment in this cl)\n\nSince you defined the metric as not having any secondary fields (ie: your third arg to metric.NewString() is nil), there\u0027s no need to pass in any thing to Set() after the metric value.\n\ntl;dr: Get rid of the third arg here.",
+      "range": {
+        "startLine": 156,
+        "startChar": 40,
+        "endLine": 156,
+        "endChar": 42
+      },
+      "revId": "9df288c7adc5c86d133c67722f6b692d55546955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
