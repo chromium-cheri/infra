@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d49354b0_15cbbaa6",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-16T22:20:07Z",
+      "side": 1,
+      "message": "saving? saved?",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "625548f7146a0a93d48ba469f6df8f13b1f3c70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3dee11_668a1087",
+        "filename": "appengine/findit/findit_v2/services/projects.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-16T22:20:07Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "625548f7146a0a93d48ba469f6df8f13b1f3c70f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
