@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7bc13d8c_90f9f271",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-16T19:48:03Z",
+      "side": 1,
+      "message": "These changes happened because my editor automtically runs eslint --fix on files when I save them. I believe these should be safe changes.",
+      "revId": "9d4862b430619e5165c3d3f98c5eb055bb9cf230",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
