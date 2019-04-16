@@ -22,6 +22,30 @@
       "revId": "9a1b15d5a883e2d05442e1fb5496f55b4e3cfab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3aaf66e9_fb61643f",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-16T04:08:55Z",
+      "side": 1,
+      "message": "It was my first try, and I found that proto.Marshal() returned an error for it.\n\ncannot use cfg.Assignees (type []*\"infra/appengine/arquebus/app/config\".UserSource) as type proto.Message in argument to proto.Marshal:\n        []*\"infra/appengine/arquebus/app/config\".UserSource does not implement proto.Message (missing ProtoMessage method)\n\nI guess that it would work, if config.Assignees were typed with []config.UserSource. Please let me know if there is a workaround for the error.",
+      "parentUuid": "5939caab_f568242c",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "9a1b15d5a883e2d05442e1fb5496f55b4e3cfab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
