@@ -46,6 +46,30 @@
       "revId": "3c20650813ede6ea9efb4ff0ef37abbfc23530fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77be2aa0_1e72843a",
+        "filename": "go/src/infra/monitoring/sysmon/docker/docker.go",
+        "patchSetId": 17
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-16T01:00:06Z",
+      "side": 1,
+      "message": "Makes sense. FTR, you can see the version of the client we use pinned here:\nhttps://chromium.googlesource.com/infra/infra/+/25fbf24e1f70d7087c7cdf8e229a247ac84f8da0/go/deps.yaml#296\n\nSo I agree that we\u0027d want the \"ServerVersion\" (though I don\u0027t understand why they call it \"server\" instead of \"engine\"... that\u0027s confusing)",
+      "parentUuid": "abfbf0dd_bb78077f",
+      "range": {
+        "startLine": 91,
+        "startChar": 25,
+        "endLine": 91,
+        "endChar": 38
+      },
+      "revId": "3c20650813ede6ea9efb4ff0ef37abbfc23530fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

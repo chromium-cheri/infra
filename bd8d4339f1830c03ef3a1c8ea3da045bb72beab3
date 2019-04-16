@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da38f5a4_aa31ce82",
+        "filename": "go/src/infra/monitoring/sysmon/docker/docker.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-16T01:00:06Z",
+      "side": 1,
+      "message": "IMO, let\u0027s just have update() return the err if it\u0027s !\u003d nil here. Since if we can\u0027t ask the engine what its version is, chances are we\u0027re gonna have trouble asking about its containers and shouldn\u0027t bother.\n\n(And this whole func still strikes me as being better inlined in update() since it\u0027s so small.)",
+      "revId": "bd8d4339f1830c03ef3a1c8ea3da045bb72beab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
