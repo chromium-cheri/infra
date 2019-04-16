@@ -540,6 +540,7 @@ export const fetch = (message) => async (dispatch) => {
     const resp = await window.prpcClient.call(
       'monorail.Issues', 'GetIssue', message
     );
+    console.log(JSON.stringify(resp));
 
     dispatch({type: FETCH_SUCCESS, issue: resp.issue});
 
