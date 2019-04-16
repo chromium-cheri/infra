@@ -46,6 +46,30 @@
       "revId": "9a1b15d5a883e2d05442e1fb5496f55b4e3cfab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98c41322_b67787df",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/assigner.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-16T04:44:33Z",
+      "side": 1,
+      "message": "the error is indeed expected, this is why I mentioned boilerplate:\n\n\u003e OTH, what I suggested previously doesn\u0027t have such maintenance burden, though admittedly still some boilerplate:\n\u003e \n\u003e // in config.proto or internal proto:\n\u003e\n\u003e message UserSources{\n\u003e   repeated UserSource sources;\n\u003e }\n\nIf you make Assigner a UserSource type, then it\u0027ll work out of the box, but configs would be annoying:\n  assigner { sources {email: xyz} sources {rotation: foo?primary} }\n\nSo, you can keep config as is, but right before marshalling, cast []*UserSource as UserSources, and then marshall, and similarly on the way back.",
+      "parentUuid": "3aaf66e9_fb61643f",
+      "range": {
+        "startLine": 58,
+        "startChar": 14,
+        "endLine": 58,
+        "endChar": 16
+      },
+      "revId": "9a1b15d5a883e2d05442e1fb5496f55b4e3cfab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
