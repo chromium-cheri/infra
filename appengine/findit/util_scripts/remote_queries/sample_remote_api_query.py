@@ -14,11 +14,8 @@ sys.path.insert(0, _FINDIT_DIR)
 # During importing, sys.path will be setup appropriately.
 from local_libs import remote_api  # pylint: disable=W
 # Set up the Remote API to use services on the live App Engine.
-remote_api.EnableFinditRemoteApi()
+remote_api.EnableFinditRemoteApi(staging=True)
 
-from model.wf_step import WfStep
-
-step = WfStep.Get('chromium.memory', 'Linux ASan Tests (sandboxed)', 11413,
-                  'browser_tests')
-with open('/tmp/step.log', 'w') as f:
-  f.write(step.log_data)
+from handlers import code_coverage
+code_coverage.ProcessCodeCoverageData()._processCodeCoverageData(
+    8917974151505451360)
