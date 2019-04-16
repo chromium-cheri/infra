@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "be736f8d_05199123",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-16T04:41:50Z",
+      "side": 1,
+      "message": "my point is, email doesn\u0027t need be a monorail user. For example, see cc field of https://crbug.com/953170\n\nI know for a fact that it doesn\u0027t have an account on crbug.com :)",
+      "parentUuid": "71e3e606_1d149e4d",
+      "range": {
+        "startLine": 50,
+        "startChar": 21,
+        "endLine": 50,
+        "endChar": 37
+      },
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68cdd496_d3221742",
         "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
         "patchSetId": 10
@@ -178,6 +202,30 @@
       "side": 1,
       "message": "In Monorail proto, it\u0027s \"DisplayName\" value of UserRef. In fact, Arquebus doesn\u0027t need to name and treat it as an email address, because Arquebus is not using it as an email address. I wish Monorail UserRef named the property with \"email\" instead of \"DisplayName\".\n\nHowever, it\u0027s practically an email address, as of this moment, and Arquebus has an validator logic for it to be an email address. I have renamed the config property, as you proposed.",
       "parentUuid": "68cdd496_d3221742",
+      "range": {
+        "startLine": 51,
+        "startChar": 11,
+        "endLine": 51,
+        "endChar": 15
+      },
+      "revId": "b29202fd5ca286998a802105a98f314544a0d324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09412ba4_9727d8aa",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 10
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-16T04:41:50Z",
+      "side": 1,
+      "message": "i see, well researched, as usual :)\nI still think email is a fine choice for your app. And if at some point you\u0027ll need to support non-email, you\u0027ll be able to do so by adding a new field.",
+      "parentUuid": "16403d80_acf39d2a",
       "range": {
         "startLine": 51,
         "startChar": 11,
