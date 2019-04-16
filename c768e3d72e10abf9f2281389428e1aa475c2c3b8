@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0576776_d2ae485d",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-16T21:56:37Z",
+      "side": 1,
+      "message": "It might be worth it to clarify that we are trying to get the most recent build where all failures that first happened in the current build, _all_ passed.",
+      "revId": "c768e3d72e10abf9f2281389428e1aa475c2c3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7661076_b36483d6",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-16T21:56:37Z",
+      "side": 1,
+      "message": "It\u0027s not clear from the docstring what this function does. I understand it picks the keys of compile failures in the current build that _are_ first failures.",
+      "revId": "c768e3d72e10abf9f2281389428e1aa475c2c3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa56226b_5f723e7b",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-16T21:56:37Z",
+      "side": 1,
+      "message": "This docstring also needs a bit more explanation.",
+      "revId": "c768e3d72e10abf9f2281389428e1aa475c2c3b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
