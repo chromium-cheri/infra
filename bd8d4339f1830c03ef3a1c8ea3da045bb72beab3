@@ -16,6 +16,24 @@
       "revId": "bd8d4339f1830c03ef3a1c8ea3da045bb72beab3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4bec4b_59aae0da",
+        "filename": "go/src/infra/monitoring/sysmon/docker/docker.go",
+        "patchSetId": 18
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-04-16T19:13:06Z",
+      "side": 1,
+      "message": "I\u0027ll replace it inline",
+      "parentUuid": "da38f5a4_aa31ce82",
+      "revId": "bd8d4339f1830c03ef3a1c8ea3da045bb72beab3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
