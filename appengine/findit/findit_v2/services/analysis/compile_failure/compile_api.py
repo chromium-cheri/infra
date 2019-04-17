@@ -4,9 +4,6 @@
 
 import logging
 
-from findit_v2.services.analysis.compile_failure import compile_analysis_util
-from findit_v2.services import projects
-
 
 def AnalyzeCompileFailure(context, build, compile_steps):
   """Analyzes the compile failure.
@@ -16,20 +13,5 @@ def AnalyzeCompileFailure(context, build, compile_steps):
     build (buildbucket build.proto): ALL info about the build.
     compile_steps (buildbucket step.proto): The failed compile steps.
   """
-  if context.luci_project_name == 'chromium':
-    logging.warning('Findit does not support chromium project in v2.')
-    return
-
-  project_api = projects.GetProjectAPI(context.luci_project_name)
-  assert project_api, 'Unsupported project {}'.format(context.luci_project_name)
-
-  # Reads detailed compile failures and saves information in data store.
-  detailed_compile_failures = project_api.GetCompileFailures(
-      build, compile_steps)
-
-  # Updates detailed_compile_failures for first failures.
-  compile_analysis_util.DetectFirstFailures(context, build,
-                                            detailed_compile_failures)
-  # TODO(crbug.com/949836): Look for existing failure groups.
-  compile_analysis_util.SaveCompileFailures(context, build,
-                                            detailed_compile_failures)
+  # pylint: disable=unused-argument
+  logging.info('Findit v2 is not ready for compile failure analysis.')
