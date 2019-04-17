@@ -39,6 +39,7 @@ import (
 	"infra/qscheduler/qslib/tutils"
 
 	"go.chromium.org/luci/common/data/stringset"
+	"go.chromium.org/luci/common/logging"
 )
 
 // New returns a new initialized State instance.
@@ -95,11 +96,9 @@ func (state *State) AssignTasks(ctx context.Context, s *scheduler.Scheduler, t t
 	// idle. This should be done if either:
 	//  - The reconciler doesn't have anything queued for that worker.
 	//  - The reconciler has a task queued for that worker, but it is inconsistent
-	//    with the scheduler's opinion. This means we've received some previous
-	//    notify call with an unexpected worker for a given request. We defer
-	//    to the scheduler's state, which has its own NotifyRequest logic that
-	//    correctly handles this and accounts for out-of-order updates and other
-	//    subtleties.
+	//    with the scheduler's opinion. We defer to the scheduler's state, which
+	//    has its own NotifyRequest logic that correctly handles this and accounts
+	//    for out-of-order updates and other subtleties.
 	for _, w := range workers {
 		wid := w.ID
 		q, ok := state.proto.WorkerQueues[string(wid)]
@@ -117,13 +116,15 @@ func (state *State) AssignTasks(ctx context.Context, s *scheduler.Scheduler, t t
 		if a.TaskToAbort != "" && a.Type != scheduler.AssignmentPreemptWorker {
 			panic(fmt.Sprintf("Received a non-preempt assignment specifing a task to abort %s.", a.TaskToAbort))
 		}
-		// TODO(akeshet): Log if there was a previous WorkerQueue that we are
-		// overwriting.
-		state.proto.WorkerQueues[string(a.WorkerID)] = &protos.WorkerQueue{
+		newQ := &protos.WorkerQueue{
 			EnqueueTime:  tutils.TimestampProto(a.Time),
 			TaskToAssign: string(a.RequestID),
 			TaskToAbort:  string(a.TaskToAbort),
 		}
+		if q, ok := state.proto.WorkerQueues[string(a.WorkerID)]; ok {
+			logging.Warningf(ctx, "Clobbering previous WorkerQueue %+v for worker %s with new WorkerQueue %+v", q, a.WorkerID, newQ)
+		}
+		state.proto.WorkerQueues[string(a.WorkerID)] = newQ
 	}
 
 	// Yield from worker queues.
