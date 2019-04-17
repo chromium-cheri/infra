@@ -126,14 +126,16 @@ const projectNameReducer = createReducer('', {
 
 const currentIssueReducer = createReducer({}, {
   [FETCH_SUCCESS]: (_state, action) => action.issue,
-  [STAR_SUCCESS]: (state, action) => {
-    return {...state, starCount: action.starCount};
-  },
   [CONVERT_SUCCESS]: (_state, action) => action.issue,
   [UPDATE_SUCCESS]: (_state, action) => action.issue,
   [UPDATE_APPROVAL_SUCCESS]: (state, action) => {
     return updateApprovalValues(state, action.approval);
   },
+});
+
+const starCountReducer = createReducer(0, {
+  [FETCH_SUCCESS]: (_state, action) => action.issue.starCount || 0,
+  [STAR_SUCCESS]: (state, action) => action.starCount,
 });
 
 const hotlistsReducer = createReducer([], {
@@ -218,6 +220,7 @@ export const reducer = combineReducers({
   }),
 
   currentIssue: currentIssueReducer,
+  starCount: starCountReducer,
 
   hotlists: hotlistsReducer,
   comments: commentsReducer,
@@ -253,6 +256,7 @@ export const presubmitResponse = (state) => state.issue.presubmitResponse;
 export const relatedIssues = (state) => state.issue.relatedIssues;
 export const referencedUsers = (state) => state.issue.referencedUsers;
 export const isStarred = (state) => state.issue.isStarred;
+export const starCount = (state) => state.issue.starCount;
 
 export const requests = (state) => state.issue.requests;
 

@@ -115,7 +115,7 @@ export class MrIssueMetadata extends ReduxMixin(PolymerElement) {
             <i class="material-icons" title="Click to star this issue">star_border</i>
           </template>
         </button>
-        Starred by [[_renderCount(issue.starCount)]] user[[_renderPluralS(issue.starCount)]]
+        Starred by [[starCount]] user[[_renderPluralS(issue.starCount)]]
       </div>
       <mr-metadata
         aria-label="Issue Metadata"
@@ -240,26 +240,30 @@ export class MrIssueMetadata extends ReduxMixin(PolymerElement) {
 
   static get properties() {
     return {
-      issue: Object,
-      issueRef: Object,
-      projectConfig: String,
-      user: Object,
-      isStarred: {
-        type: Boolean,
-        value: false,
-      },
-      fetchingIsStarred: Boolean,
-      starringIssue: Boolean,
-      issueHotlists: Array,
       blocking: Array,
-      sortedBlockedOn: Array,
-      relatedIssues: Object,
+      fetchingIsStarred: Boolean,
       hotlistsByRole: {
         type: Object,
         computed: `_splitIssueHotlistsByRole(issueHotlists,
           user.userId, issue.ownerRef, issue.ccRefs)`,
       },
+      isStarred: {
+        type: Boolean,
+        value: false,
+      },
+      issue: Object,
+      issueHotlists: Array,
+      issueRef: Object,
       labelDefMap: Object,
+      projectConfig: String,
+      relatedIssues: Object,
+      sortedBlockedOn: Array,
+      starCount: {
+        type: Number,
+        value: 0,
+      },
+      starringIssue: Boolean,
+      user: Object,
       _components: Array,
       _fieldDefs: Array,
       _canStar: {
@@ -272,19 +276,20 @@ export class MrIssueMetadata extends ReduxMixin(PolymerElement) {
 
   static mapStateToProps(state, element) {
     return {
-      issue: issue.issue(state),
-      issueRef: issue.issueRef(state),
-      user: user.user(state),
-      projectConfig: project.project(state).config,
-      isStarred: issue.isStarred(state),
-      fetchingIsStarred: issue.requests(state).fetchIsStarred.requesting,
-      starringIssue: issue.requests(state).star.requesting,
       blocking: issue.blockingIssues(state),
-      sortedBlockedOn: issue.sortedBlockedOn(state),
-      mergedInto: issue.mergedInto(state),
-      relatedIssues: issue.relatedIssues(state),
+      fetchingIsStarred: issue.requests(state).fetchIsStarred.requesting,
+      isStarred: issue.isStarred(state),
+      issue: issue.issue(state),
       issueHotlists: issue.hotlists(state),
+      issueRef: issue.issueRef(state),
       labelDefMap: project.labelDefMap(state),
+      mergedInto: issue.mergedInto(state),
+      projectConfig: project.project(state).config,
+      relatedIssues: issue.relatedIssues(state),
+      sortedBlockedOn: issue.sortedBlockedOn(state),
+      starCount: issue.starCount(state),
+      starringIssue: issue.requests(state).star.requesting,
+      user: user.user(state),
       _components: issue.components(state),
       _fieldDefs: issue.fieldDefs(state),
       _type: issue.type(state),
@@ -352,11 +357,6 @@ export class MrIssueMetadata extends ReduxMixin(PolymerElement) {
   // TODO(zhangtiff): Remove when upgrading to lit-element.
   _renderPluralS(count) {
     return count == 1 ? '' : 's';
-  }
-
-  // TODO(zhangtiff): Remove when upgrading to lit-element.
-  _renderCount(count) {
-    return count ? count : 0;
   }
 
   _computeLabelTitle(labelDefMap, label) {
