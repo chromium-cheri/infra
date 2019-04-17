@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "55015859_d50f3681",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-17T20:50:02Z",
+      "side": 1,
+      "message": "Nit: Just starCount?",
+      "range": {
+        "startLine": 118,
+        "startChar": 54,
+        "endLine": 118,
+        "endChar": 69
+      },
+      "revId": "19118dde9949937ebd92f3e11ff380eea0d19e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62cf12e1_9670faf0",
+        "filename": "appengine/monorail/static_src/elements/redux/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-17T20:50:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure about storing starCount separately from the issue in the state for two reasons: \n\n- Issue does already have a starCount, so the data feels a bit redundant, and I\u0027m worried that having the same data twice in the store in a way where it can easily get out of sync (ie: currentIssue.starCount becomes different from starCount) would be likely to cause future bugs. \n- The viewed issue is not the only issue stored in the state (ie: there\u0027s also referenced issues and the like), so storing starCount separately for just currentIssue feels inconsistent. Especially since I would like to eventually refactor the Redux state to a structure where all issue data is stored together in the same Object and other places in the state retrieve this data through references + selectors. To work with this, it seems that we might want to have wrapper objects for frontend data to allow combining multiple API responses into objects in a more organized way.",
+      "range": {
+        "startLine": 223,
+        "startChar": 2,
+        "endLine": 223,
+        "endChar": 30
+      },
+      "revId": "19118dde9949937ebd92f3e11ff380eea0d19e03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
