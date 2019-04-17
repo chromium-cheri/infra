@@ -94,18 +94,12 @@ suite('mr-comment-list', () => {
   test('scrolls to hidden comment', () => {
     flush();
 
-    const commentElement = element.shadowRoot.querySelector('#c1');
-    sinon.stub(commentElement, 'scrollIntoView');
-
     element.focusId = 'c1';
     element.focusedComment = 0;
 
     flush();
 
     assert.isFalse(element._hideComments);
-    assert.isTrue(commentElement.scrollIntoView.calledOnce);
-
-    commentElement.scrollIntoView.restore();
   });
 
   test('edit-metadata is displayed if user has addissuecomment', () => {
