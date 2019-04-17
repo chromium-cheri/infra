@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "428f329e_0f7a3503",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment-list.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-17T19:33:58Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "579f1de5_a11387e1",
+      "revId": "ef51417b528f47e1d862826fb3929c88e16770a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fb5ba13_ea4d78b5",
         "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment-list.test.js",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-04-17T19:26:50Z",
       "side": 1,
       "message": "The element #c1 doesn\u0027t exist until after `flush()`, so there\u0027s no way to spy on `scrollIntoView()` until it\u0027s too late.",
+      "revId": "ef51417b528f47e1d862826fb3929c88e16770a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82aca577_de7b8472",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-comment-list/mr-comment-list.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-17T19:33:58Z",
+      "side": 1,
+      "message": "Noted. Consider adding a TODO to add some way to test that the comment has been scrolled into view in the future. It\u0027s not a super high priority, but we should probably figure how to test this sort of case eventually.",
+      "parentUuid": "4fb5ba13_ea4d78b5",
       "revId": "ef51417b528f47e1d862826fb3929c88e16770a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
