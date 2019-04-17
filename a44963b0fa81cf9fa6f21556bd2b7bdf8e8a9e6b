@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "000b8d74_cc9b7a14",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-17T07:27:11Z",
+      "side": 0,
+      "message": "make(type, len(tasks)) creates an array with len(tasks) length.\nThus, tqTasks \u003d append(tqTasks) results in an array with len(tasks) of nil for the first half, and len(tasks) of tq.Task{} for the other half in the array.\n\nTQ.AddTask() raises an invalid memory access error, if the given array contains nil instead of tq.Task{}.",
+      "range": {
+        "startLine": 95,
+        "startChar": 12,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "a44963b0fa81cf9fa6f21556bd2b7bdf8e8a9e6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
