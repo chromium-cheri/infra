@@ -16,6 +16,24 @@
       "revId": "465134b318c2328680441a0fe1d02c8188ceafb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b0857a_5b67d01c",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-timestamp/chops-timestamp.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-17T00:47:20Z",
+      "side": 1,
+      "message": "Yup, this was a separate console error that also showed up in the deleted issue case. It would error saying that there was an invalid timestamp format.",
+      "parentUuid": "23f2a07e_da059bec",
+      "revId": "465134b318c2328680441a0fe1d02c8188ceafb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
