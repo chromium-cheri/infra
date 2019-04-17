@@ -51,6 +51,7 @@ export class MrAttachment extends ReduxMixin(PolymerElement) {
         }
         .filesize {
           margin-left: .7em;
+          white-space: nowrap;
         }
         .preview {
           border: 2px solid #c3d9ff;
