@@ -211,8 +211,9 @@ func (state *State) NotifyTaskRunning(ctx context.Context, s *scheduler.Schedule
 	if q, ok := state.proto.WorkerQueues[string(wid)]; ok {
 		if !update.Time.Before(tutils.Timestamp(q.EnqueueTime)) {
 			delete(state.proto.WorkerQueues, string(wid))
-			// TODO(akeshet): Log or handle "unexpected request on worker" here.
+			logging.Warningf(ctx, "Reconciler: unexpected request %s on worker %s, clobbering WorkerQueue.", rid, wid)
 		} else {
+			logging.Warningf(ctx, "Reconciler: ignoring non-forward RUNNING notification with request %s on worker %s.", rid, wid)
 			// TODO(akeshet): Consider whether we should delete from workerqueue
 			// here for non-forward updates that are still a (wid, rid) match
 			// for the expected assignment.
