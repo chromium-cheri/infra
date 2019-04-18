@@ -16,7 +16,7 @@ def AnalyzeCompileFailure(context, build, compile_steps):
     build (buildbucket build.proto): ALL info about the build.
     compile_steps (buildbucket step.proto): The failed compile steps.
   """
-  if context.luci_project_name == 'chromium':
+  if context.luci_project_name in projects.LUCI_PROJECTS:
     logging.warning('Findit does not support chromium project in v2.')
     return
 
