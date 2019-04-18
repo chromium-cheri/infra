@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5532132d_dfcaf802",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-18T01:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb40bdc0_8e2023a3",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02ae4eca_3ef12961",
         "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d4d62e7_ac6b0088",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-18T01:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02ae4eca_3ef12961",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b7767dec_b5f3f0cf",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-18T01:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e62ebaea_b1f691ac",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d3e5cc25_49356d37",
         "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ae7281e6_3bd953e6",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-18T01:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3e5cc25_49356d37",
+      "range": {
+        "startLine": 39,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8856129a_148a0c78",
         "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2019-04-18T01:18:21Z",
       "side": 1,
       "message": "not sure if this should be documented here, it seems like this concern is outside the scope here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9d93b53_78330fb3",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-18T01:31:45Z",
+      "side": 1,
+      "message": "I think it helps clarify the meaning of \"pending\" in an important way.",
+      "parentUuid": "8856129a_148a0c78",
       "range": {
         "startLine": 41,
         "startChar": 4,
@@ -137,6 +257,30 @@
       "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd09a44e_7d9a98c6",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-18T01:31:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02710e4e_ede3862c",
+      "range": {
+        "startLine": 47,
+        "startChar": 57,
+        "endLine": 47,
+        "endChar": 65
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -177,6 +321,24 @@
       "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aeff2bc3_6ad47372",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-18T01:31:45Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2bc1ab8_a9ef07da",
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
