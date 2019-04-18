@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fb40bdc0_8e2023a3",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-18T01:18:21Z",
+      "side": 1,
+      "message": "suggestion: \"and optionally the expected task on the worker to preempt.\"\n\nshorter, clearer, IMO\n\nSuggest noting that WorkerQueue is a legacy name, so the reader doesn\u0027t have to stop and think about how the name is supposed to relate to what it means.",
+      "range": {
+        "startLine": 20,
+        "startChar": 11,
+        "endLine": 21,
+        "endChar": 24
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02ae4eca_3ef12961",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-18T01:18:21Z",
+      "side": 1,
+      "message": "nit: id of the task\n\nYou can\u0027t abort a task id, nor a task request (I think?).  You can abort a task, and this indicates the id of the task to abort.\n\n indicates (the id of (the task (that should be aborted)))\n\n indicates (the task request id (that should be aborted))",
+      "range": {
+        "startLine": 30,
+        "startChar": 30,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e62ebaea_b1f691ac",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-18T01:18:21Z",
+      "side": 1,
+      "message": "bad grammer here.  I think you\u0027re saying\n\n ReconcilerState represents a reconciler.  It holds tasks...",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 55
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e5cc25_49356d37",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-18T01:18:21Z",
+      "side": 1,
+      "message": "suggestion: workerQueues holds pending assignments for each worker.",
+      "range": {
+        "startLine": 39,
+        "startChar": 20,
+        "endLine": 39,
+        "endChar": 54
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8856129a_148a0c78",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-18T01:18:21Z",
+      "side": 1,
+      "message": "not sure if this should be documented here, it seems like this concern is outside the scope here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02710e4e_ede3862c",
+        "filename": "go/src/infra/qscheduler/qslib/protos/reconciler.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-18T01:18:21Z",
+      "side": 1,
+      "message": "Swarming, use consistent capitalization when referring to stuff.\n\nditto comment about scope of concern.",
+      "range": {
+        "startLine": 47,
+        "startChar": 57,
+        "endLine": 47,
+        "endChar": 65
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbe18f3c_7b1502bb",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-18T01:18:21Z",
+      "side": 1,
+      "message": "Q is redundant since the type is WorkerQueue.  I\u0027m guessing you\u0027re avoiding shadowing new().  My current stance is that I don\u0027t care, since static type checking will make it obvious if that shadowing is a problem.\n\nhttps://engdoc.corp.google.com/eng/doc/tott/episodes/566.md?cl\u003dhead",
+      "range": {
+        "startLine": 119,
+        "startChar": 2,
+        "endLine": 119,
+        "endChar": 6
+      },
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2bc1ab8_a9ef07da",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-18T01:18:21Z",
+      "side": 1,
+      "message": "This change does not match what the CL claims to be doing.",
+      "revId": "6c21cc9b928717f8b3ed9f5ceed797d65a03a0fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
