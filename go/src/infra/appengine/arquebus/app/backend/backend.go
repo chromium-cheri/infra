@@ -17,10 +17,12 @@ package backend
 
 import (
 	"context"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/appengine/tq"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/server/router"
 
 	"infra/appengine/arquebus/app/backend/model"
@@ -39,6 +41,11 @@ func Dispatcher() *tq.Dispatcher {
 
 // InstallHandlers installs TaskQueue handlers into a given task queue.
 func InstallHandlers(r *router.Router, m router.MiddlewareChain) {
+	registerTaskHandlers(Dispatcher())
+	Dispatcher().InstallRoutes(r, m)
+}
+
+func registerTaskHandlers(dispatcher *tq.Dispatcher) {
 	dispatcher.RegisterTask(
 		&ScheduleAssignerTask{}, scheduleAssignerTaskHandler,
 		"schedule-assigners", nil,
@@ -47,7 +54,6 @@ func InstallHandlers(r *router.Router, m router.MiddlewareChain) {
 		&RunAssignerTask{}, runAssignerTaskHandler,
 		"run-assigners", nil,
 	)
-	dispatcher.InstallRoutes(r, m)
 }
 
 // GetAllAssigners returns all assigners.
@@ -103,11 +109,6 @@ func scheduleAssignerTaskHandler(c context.Context, tqTask proto.Message) error 
 	}, &datastore.TransactionOptions{})
 }
 
-func runAssignerTaskHandler(c context.Context, tqTask proto.Message) error {
-	// TODO(crbug/849469): implement this
-	return nil
-}
-
 func scheduleRuns(c context.Context, assignerID string, tasks []*model.Task) error {
 	tqTasks := make([]*tq.Task, len(tasks))
 	for i, task := range tasks {
@@ -120,4 +121,59 @@ func scheduleRuns(c context.Context, assignerID string, tasks []*model.Task) err
 		}
 	}
 	return Dispatcher().AddTask(c, tqTasks...)
+}
+
+// runAssignerTaskHandler runs an Assigner task, based on the Task entity.
+func runAssignerTaskHandler(c context.Context, tqTask proto.Message) error {
+	msg := tqTask.(*RunAssignerTask)
+	assignerID, taskID := msg.AssignerId, msg.TaskId
+
+	return datastore.RunInTransaction(c, func(c context.Context) error {
+		assigner, task, err := model.GetTask(c, assignerID, taskID)
+		if err != nil {
+			return err
+		}
+
+		now := clock.Now(c)
+		task.Started = now.UTC()
+		// check for drained assigner, stale tasks, and invalid status to stop
+		// the call flow early.
+		switch {
+		case assigner.IsDrained:
+			task.Status = model.TaskStatus_Cancelled
+			task.Ended = clock.Now(c).UTC()
+			task.WriteLog(c, "the assigner has been drained; cancelling")
+
+		case task.ExpectedStart.Before(now.Add(-10 * time.Second).UTC()):
+			// 10 secs old tasks are not considered to be stale. It is to cover
+			// some delays from TQ task dispatch.
+			task.Status = model.TaskStatus_Cancelled
+			task.Ended = clock.Now(c).UTC()
+			task.WriteLog(c, "stale task; cancelling")
+
+		case task.Status != model.TaskStatus_Scheduled:
+			task.WriteLog(
+				c, "invalid task status %s; cancelling", task.Status.String(),
+			)
+			task.Status = model.TaskStatus_Cancelled
+			task.Ended = clock.Now(c).UTC()
+
+		default:
+			task.Status = model.TaskStatus_Running
+		}
+
+		if err := datastore.Put(c, task); err != nil {
+			return err
+		}
+
+		if task.Status == model.TaskStatus_Running {
+			// errors from searchAndUpdateIssues() shouldn't cause the
+			// database transaction failed. Instead, searchAndUpdateIssues()
+			// is expected to log the error info into Task.Logs, and set
+			// the status with TaskStatus_Failed.
+			searchAndUpdateIssues(c, assigner, task)
+			return datastore.Put(c, task)
+		}
+		return nil
+	}, &datastore.TransactionOptions{})
 }
