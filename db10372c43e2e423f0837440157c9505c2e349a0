@@ -16,6 +16,24 @@
       "revId": "db10372c43e2e423f0837440157c9505c2e349a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20e5d908_0a9f2e3b",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-18T00:01:10Z",
+      "side": 1,
+      "message": "Good point. revert the change and instead not call this function.",
+      "parentUuid": "49ae094c_4ff6e5cc",
+      "revId": "db10372c43e2e423f0837440157c9505c2e349a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
