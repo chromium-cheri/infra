@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b70cfb3_a6d4271c",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-18T00:13:45Z",
+      "side": 1,
+      "message": "I  was thinking that this CL should be reverted when we want to enable V2. Would this line conflict with this?",
+      "revId": "c3cca07302f17a29202d76618370e604e734bf0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
