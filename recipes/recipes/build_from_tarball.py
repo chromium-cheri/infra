@@ -73,8 +73,7 @@ def RunSteps(api):
                                'install-sysroot.py'), ['--arch=amd64'])
       api.python('Build clang.',
                  api.path.join(src_dir, 'tools', 'clang', 'scripts',
-                               'update.py'), [
-                                   '--force-local-build', '--if-needed',
+                               'build.py'), [
                                    '--without-android', '--skip-checkout'
                                ])
       with api.context(env=gn_bootstrap_env):

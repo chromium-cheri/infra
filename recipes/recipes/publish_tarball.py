@@ -205,9 +205,9 @@ def RunSteps(api):
 
   if int(version.split('.')[0]) >= 65:
     api.step('download clang sources', [
-        api.path['checkout'].join('tools', 'clang', 'scripts', 'update.py'),
-        '--force-local-build', '--without-android', '--use-system-cmake',
-        '--if-needed', '--gcc-toolchain=/usr', '--skip-build'])
+        api.path['checkout'].join('tools', 'clang', 'scripts', 'build.py'),
+        '--without-android', '--use-system-cmake',
+        '--gcc-toolchain=/usr', '--skip-build'])
 
   node_modules_sha_path = api.path['checkout'].join(
       'third_party', 'node', 'node_modules.tar.gz.sha1')
