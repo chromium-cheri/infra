@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3327864d_ff09968f",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-edit-field/mr-edit-field.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-19T21:06:57Z",
+      "side": 1,
+      "message": "When setting HTML attributes in Polymer to have values that reference Polymer properties, you need to use $\u003d instead of \u003d. ie: \n\naria-label$\u003d\"[[name]]\"\n\n\nDocs: https://polymer-library.polymer-project.org/3.0/docs/devguide/data-binding#attribute-binding",
+      "range": {
+        "startLine": 57,
+        "startChar": 8,
+        "endLine": 57,
+        "endChar": 29
+      },
+      "revId": "99fc2ecd6006938bd393ecc3fc75d8f00e548a96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
