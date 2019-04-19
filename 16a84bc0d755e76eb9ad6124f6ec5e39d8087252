@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "140cf542_89e36fcb",
+        "filename": "go/src/infra/appengine/arquebus/app/appengine/templates/pages/assigner.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-19T05:07:36Z",
+      "side": 1,
+      "message": "nit: maybe just Noop or \"No actions required\"?",
+      "range": {
+        "startLine": 76,
+        "startChar": 16,
+        "endLine": 76,
+        "endChar": 30
+      },
+      "revId": "16a84bc0d755e76eb9ad6124f6ec5e39d8087252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df7c2d32_1591fcfc",
+        "filename": "go/src/infra/appengine/arquebus/app/appengine/templates/pages/assigner.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-19T05:07:36Z",
+      "side": 1,
+      "message": "i prefer not to send unnecessary info to the browser, ie couldn\u0027t you delete or unset the fields in Go code?\n\nbut i\u0027m not confident about frontend code, so feel free to ignore me.",
+      "revId": "16a84bc0d755e76eb9ad6124f6ec5e39d8087252",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
