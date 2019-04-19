@@ -94,6 +94,30 @@
       "revId": "34fca9218119c696f6108331464ad39f925a8c4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c8b2ea_1c21bda5",
+        "filename": "appengine/monorail/static_src/test/setup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-19T23:25:01Z",
+      "side": 1,
+      "message": "Haha yeah. I guess resetState() is not nearly as necessary as it was before when it was first added. :)",
+      "parentUuid": "c93d7acf_85dad860",
+      "range": {
+        "startLine": 4,
+        "startChar": 2,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "34fca9218119c696f6108331464ad39f925a8c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
