@@ -16,6 +16,24 @@
       "revId": "7e16897bb172b32b94ec3dc0eea5f59d303e8aa5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f6e236d_937ca177",
+        "filename": "appengine/monorail/static_src/elements/flt/dialogs/mr-edit-description.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-19T17:34:35Z",
+      "side": 1,
+      "message": "this.$ goes away in lit-element, so we\u0027re favoring this pattern to make the migration easier. \n\nI added a line on this point to our lit-element migration guide: https://docs.google.com/document/d/1wUNmPQDrQCg0pnUOwd68os0MXIse6iwYFErR8h8YppA/edit#",
+      "parentUuid": "09cf9c28_a6250940",
+      "revId": "7e16897bb172b32b94ec3dc0eea5f59d303e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
