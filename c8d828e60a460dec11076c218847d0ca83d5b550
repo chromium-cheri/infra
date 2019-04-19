@@ -16,6 +16,24 @@
       "revId": "c8d828e60a460dec11076c218847d0ca83d5b550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63bdd77f_6a614e69",
+        "filename": "appengine/monorail/karma.conf.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-19T16:57:04Z",
+      "side": 1,
+      "message": "yep :)",
+      "parentUuid": "42f4473b_edc0b350",
+      "revId": "c8d828e60a460dec11076c218847d0ca83d5b550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
