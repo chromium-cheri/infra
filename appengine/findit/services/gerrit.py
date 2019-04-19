@@ -47,20 +47,25 @@ def _GetCodeReview(code_review_data):
       code_review_data['review_server_host'])
 
 
-def _AddReviewers(revision, culprit_key, codereview, revert_change_id,
-                  submitted):
+def _AddReviewers(revision, culprit, codereview, revert_change_id, submitted):
   """Adds sheriffs to reviewers and sends messages.
 
   Based on the status of the revert - submitted or not, sends different messages
   to reviewers.
 
   Args:
-    culprit_key (str): url-safe key for the culprit.
+    culprit (FlakeCulprit or WfSuspectedCL): the culprit entity.
     revert_change_id (str): Id of the revert change.
     submitted (bool): If the revert is submitted or not.
   """
-  culprit_link = (
-      'https://analysis.chromium.org/waterfall/culprit?key=%s' % culprit_key)
+  culprit_key = culprit.key.urlsafe()
+  if isinstance(culprit, FlakeCulprit):
+    culprit_link = (
+        'https://analysis.chromium.org/p/chromium/flake-portal/analysis/'
+        'culprit?key=%s' % culprit_key)
+  else:
+    culprit_link = (
+        'https://analysis.chromium.org/waterfall/culprit?key=%s' % culprit_key)
   false_positive_bug_query = urllib.urlencode({
       'status': 'Available',
       'labels': 'Test-Findit-Wrong',
@@ -281,8 +286,8 @@ def RevertCulprit(urlsafe_key, build_id, build_failure_type, sample_step_name,
       if build_failure_type == failure_type.COMPILE else
       action_settings.get('auto_commit_revert_test'))
   if not can_commit_revert:
-    success = _AddReviewers(revision, culprit.key.urlsafe(), codereview,
-                            revert_change_id, False)
+    success = _AddReviewers(revision, culprit, codereview, revert_change_id,
+                            False)
     if not success:  # pragma: no cover
       logging.error('Failed to add reviewers for revert of'
                     ' culprit %s/%s' % (repo_name, revision))
@@ -324,11 +329,9 @@ def CommitRevert(parameters, codereview_info):
   committed = codereview.SubmitRevert(revert_change_id)
 
   if committed:
-    _AddReviewers(revision, culprit.key.urlsafe(), codereview, revert_change_id,
-                  True)
+    _AddReviewers(revision, culprit, codereview, revert_change_id, True)
   else:
-    _AddReviewers(revision, culprit.key.urlsafe(), codereview, revert_change_id,
-                  False)
+    _AddReviewers(revision, culprit, codereview, revert_change_id, False)
   return services_constants.COMMITTED if committed else services_constants.ERROR
 
 
