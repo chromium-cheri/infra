@@ -172,7 +172,12 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
-	resp, err := s.Tasks.New(req).Context(ctx).Do()
+	var resp *swarming.SwarmingRpcsTaskRequestMetadata
+	createTask := func() (err error) {
+		resp, err = s.Tasks.New(req).Context(ctx).Do()
+		return err
+	}
+	err = withGoogleAPIRetries(ctx, 5, createTask)
 	if err != nil {
 		return errors.Annotate(err, "create test").Err()
 	}
