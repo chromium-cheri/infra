@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5a6d56bf_d1a91771",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-19T21:38:00Z",
+      "side": 1,
+      "message": "not Go style, doesn\u0027t look good in godoc I think",
+      "range": {
+        "startLine": 227,
+        "startChar": 33,
+        "endLine": 227,
+        "endChar": 34
+      },
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee098385_1d27dd9a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-19T21:38:00Z",
+      "side": 1,
+      "message": "You spell this retriable above.",
+      "range": {
+        "startLine": 230,
+        "startChar": 32,
+        "endLine": 230,
+        "endChar": 41
+      },
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b23256d1_1928a18d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-19T21:38:00Z",
+      "side": 1,
+      "message": "nit: would be okay dropping the \"call\", \"with...Retries\"",
+      "range": {
+        "startLine": 234,
+        "startChar": 5,
+        "endLine": 234,
+        "endChar": 10
+      },
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "108b22c3_ad8be6cc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-19T21:38:00Z",
+      "side": 1,
+      "message": "You don\u0027t need to put this in the default body, you can dedent it\n for ... {\n   select {\n     case ...\n     default:\n   }\n   \u003cregular logic here\u003e",
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a48b9b8_96818426",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-19T21:38:00Z",
+      "side": 1,
+      "message": "I\u0027m not confident about this.\n\nI think determining retriability using a range of possible status codes is bad.  Why not just check for 502, 503, 504?  This nuclear option of marking a whole swath of codes as retriable feels bad.",
+      "range": {
+        "startLine": 252,
+        "startChar": 6,
+        "endLine": 252,
+        "endChar": 24
+      },
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e4bb2dd_b93f43b4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-19T21:38:00Z",
+      "side": 1,
+      "message": "prefer declaring this var explicitly in the body rather than using a named return (per Go style).",
+      "range": {
+        "startLine": 176,
+        "startChar": 23,
+        "endLine": 176,
+        "endChar": 26
+      },
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "292dbac9_e7f707a5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-19T21:38:00Z",
+      "side": 1,
+      "message": "inline with if",
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
