@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "194eea2c_2cf94073",
+        "filename": "appengine/monorail/static_src/elements/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-04-19T18:44:00Z",
+      "side": 1,
+      "message": "Looks like dynamic imports are not currently supported in stable FF or Edge:\nhttps://caniuse.com/#search\u003dimport",
+      "parentUuid": "eb51b3e6_774f9e10",
+      "revId": "a9668f83828ef20cc0fc7c02fdafee96e2d3f69f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
