@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e6cec1e2_91d4fb7e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-19T22:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a6d56bf_d1a91771",
+      "range": {
+        "startLine": 227,
+        "startChar": 33,
+        "endLine": 227,
+        "endChar": 34
+      },
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee098385_1d27dd9a",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "792bec5d_2710b82e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-19T22:07:42Z",
+      "side": 1,
+      "message": "fixed above",
+      "parentUuid": "ee098385_1d27dd9a",
+      "range": {
+        "startLine": 230,
+        "startChar": 32,
+        "endLine": 230,
+        "endChar": 41
+      },
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "02bcd71e_59553bfd",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-19T22:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b23256d1_1928a18d",
+      "range": {
+        "startLine": 234,
+        "startChar": 5,
+        "endLine": 234,
+        "endChar": 10
+      },
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "108b22c3_ad8be6cc",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
         "patchSetId": 3
@@ -85,6 +157,24 @@
       "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2406715f_5cd95fd5",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-19T22:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "108b22c3_ad8be6cc",
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -108,6 +198,30 @@
       "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb7ffe8_c2c8fcee",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-19T22:07:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a48b9b8_96818426",
+      "range": {
+        "startLine": 252,
+        "startChar": 6,
+        "endLine": 252,
+        "endChar": 24
+      },
+      "revId": "1724ab0caaf7e0490b71e36ca73da1ae45960c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
