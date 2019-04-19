@@ -35,6 +35,24 @@
       "revId": "a9668f83828ef20cc0fc7c02fdafee96e2d3f69f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bb98122d_7ae5a1d8",
+        "filename": "appengine/monorail/static_src/elements/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-19T19:24:52Z",
+      "side": 1,
+      "message": "Whoops, forgot to link the doc: https://webpack.js.org/guides/code-splitting/",
+      "parentUuid": "82066642_bc6dfa25",
+      "revId": "a9668f83828ef20cc0fc7c02fdafee96e2d3f69f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
