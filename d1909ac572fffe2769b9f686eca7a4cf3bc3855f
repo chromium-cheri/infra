@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7aa2c1f_64b202c0",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-19T18:29:28Z",
+      "side": 1,
+      "message": "I am okay with this. But, shouldn\u0027t each culprit know how to produce its own link? i.e. culprit.get_detail_url()",
+      "revId": "d1909ac572fffe2769b9f686eca7a4cf3bc3855f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
