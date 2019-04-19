@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "868f24db_0799745c",
+        "filename": "appengine/monorail/static_src/test/setup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-19T23:16:49Z",
+      "side": 1,
+      "message": "\u003e Missing copyright statement.\n\u003e Use the following for BSD:\n\u003e Copyright \u003cyear\u003e The \u003cgroup\u003e Authors. All rights reserved.\n\u003e Use of this source code is governed by a BSD-style license that can be\n\u003e found in the LICENSE file.\n\u003e \n\u003e Or the following for MIT: Copyright \u003cyear\u003e The \u003cgroup\u003e Authors\n\u003e \n\u003e Use of this source code is governed by a MIT-style\n\u003e license that can be found in the LICENSE file or at\n\u003e https://opensource.org/licenses/MIT\n\nPlease Fix",
+      "parentUuid": "16bfbf35_5a92035d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "34fca9218119c696f6108331464ad39f925a8c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bf23375_718fd6a6",
+        "filename": "appengine/monorail/static_src/test/setup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-19T23:16:49Z",
+      "side": 1,
+      "message": "Does this work without being run under element.dispatchAction()? I believe running the action creator itself just generates an action object that then must be dispatch. So I think you want store.dispatch(resetState())",
+      "range": {
+        "startLine": 4,
+        "startChar": 2,
+        "endLine": 4,
+        "endChar": 15
+      },
+      "revId": "34fca9218119c696f6108331464ad39f925a8c4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
