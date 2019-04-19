@@ -21,6 +21,7 @@ import (
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
+	"google.golang.org/api/googleapi"
 
 	"infra/cmd/skylab/internal/flagx"
 	"infra/cmd/skylab/internal/site"
@@ -218,4 +219,40 @@ func sortedPriorityKeys() []string {
 		k = append(k, p.name)
 	}
 	return k
+}
+
+// callWithGoogleAPIRetries calls a function, retrying calls that return
+// a retriable googleapi.Error error code.
+//
+// The function is retries up to |maxAttempts| times, or until the supplied
+// context expires.
+//
+// If any attempt returns a non-retryable error or a non-googleapi error,
+// then that error is returned.
+//
+// If the final attempt returns an error, then that error is returned.
+func callWithGoogleAPIRetries(ctx context.Context, maxAttempts int, f func() error) error {
+	if maxAttempts < 1 {
+		panic("maxAttempts must be >1")
+	}
+	var err error
+	for i := 0; i < maxAttempts; i++ {
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		default:
+			err = f()
+			if err == nil {
+				return nil
+			}
+			apiErr, ok := err.(*googleapi.Error)
+			if !ok {
+				return err
+			}
+			if apiErr.Code < 500 {
+				return err
+			}
+		}
+	}
+	return err
 }
