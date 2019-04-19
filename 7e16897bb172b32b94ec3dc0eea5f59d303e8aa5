@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09cf9c28_a6250940",
+        "filename": "appengine/monorail/static_src/elements/flt/dialogs/mr-edit-description.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-04-19T17:29:37Z",
+      "side": 1,
+      "message": "General question: Is this.$ deprecated?  Where is that documented?",
+      "revId": "7e16897bb172b32b94ec3dc0eea5f59d303e8aa5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
