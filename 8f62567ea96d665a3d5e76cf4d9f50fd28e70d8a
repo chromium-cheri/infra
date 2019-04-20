@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16205bfd_fcc7b4dc",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-20T01:12:15Z",
+      "side": 1,
+      "message": "comment: it\u0027s been long enough that the intricacies of the qscheduler internals are no longer in my head.  I feel like there should be another layer of abstraction wrapping some portions of the internals, that knows how to keep the internal state consistent.\n\ni.e. the knowledge that s.state.queuedRequest \u003d ... needs a corresponding delete(workers, ID)\n\nBut again, I currently can\u0027t evaluate whether that makes sense.",
+      "revId": "8f62567ea96d665a3d5e76cf4d9f50fd28e70d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415b59fe_c90b96f8",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-20T01:12:15Z",
+      "side": 1,
+      "message": "I believe I mentioned this in the earlier CL, but having one test, shared test fixtures, and continuously extending it with new behavior coverage makes me nervous of maintainability.\n\nIn this case it doesn\u0027t appear that you are modifying the existing tests, just adding new ones, but the overall \"test\" (the body one has to read through to understand one of the test \"paths\" through the conveys) is growing.\n\nSo I reluctantly LGTM this.  (In contrast to the earlier CL, where existing tests were being modified to cover new behavior.)",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "8f62567ea96d665a3d5e76cf4d9f50fd28e70d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
