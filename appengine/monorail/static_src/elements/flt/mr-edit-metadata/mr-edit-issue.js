@@ -5,7 +5,7 @@
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
-import {ReduxMixin} from '../../redux/redux-mixin.js';
+import {store, connectStore} from '../../redux/base.js';
 import * as issue from '../../redux/issue.js';
 import * as project from '../../redux/project.js';
 import * as ui from '../../redux/ui.js';
@@ -19,7 +19,7 @@ import '../../shared/mr-shared-styles.js';
  * Issue editing form.
  *
  */
-export class MrEditIssue extends ReduxMixin(PolymerElement) {
+export class MrEditIssue extends connectStore(PolymerElement) {
   static get template() {
     return html`
       <style include="mr-shared-styles">
@@ -86,16 +86,14 @@ export class MrEditIssue extends ReduxMixin(PolymerElement) {
     };
   }
 
-  static mapStateToProps(state, element) {
-    return {
-      issue: issue.issue(state),
-      issueRef: issue.issueRef(state),
-      projectConfig: project.project(state).config,
-      updatingIssue: issue.requests(state).update.requesting,
-      updateIssueError: issue.requests(state).update.error,
-      focusId: ui.focusId(state),
-      _fieldDefs: issue.fieldDefs(state),
-    };
+  stateChanged(state) {
+    this.issue = issue.issue(state);
+    this.issueRef = issue.issueRef(state);
+    this.projectConfig = project.project(state).config;
+    this.updatingIssue = issue.requests(state).update.requesting;
+    this.updateIssueError = issue.requests(state).update.error;
+    this.focusId = ui.focusId(state);
+    this._fieldDefs = issue.fieldDefs(state);
   }
 
   reset() {
@@ -120,7 +118,7 @@ export class MrEditIssue extends ReduxMixin(PolymerElement) {
     }
 
     if (message.commentContent || message.delta || message.uploads) {
-      this.dispatchAction(issue.update(message));
+      store.dispatch(issue.update(message));
     }
   }
 
@@ -167,7 +165,7 @@ export class MrEditIssue extends ReduxMixin(PolymerElement) {
       issueRef: this.issueRef,
       issueDelta: evt.detail.delta,
     };
-    this.dispatchAction(issue.presubmit(message));
+    store.dispatch(issue.presubmit(message));
   }
 
   _computeStatuses(statusDefsArg, currentStatusRef) {

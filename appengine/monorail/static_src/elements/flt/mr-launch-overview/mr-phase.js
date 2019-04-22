@@ -6,6 +6,7 @@ import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
 import '../../chops/chops-dialog/chops-dialog.js';
+import {store} from '../../redux/base.js';
 import * as issue from '../../redux/issue.js';
 import * as project from '../../redux/project.js';
 import '../mr-approval-card/mr-approval-card.js';
@@ -212,15 +213,13 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
     };
   }
 
-  static mapStateToProps(state, element) {
-    const superProps = super.mapStateToProps(state, element);
-    return Object.assign(superProps, {
-      issue: issue.issue(state),
-      issueRef: issue.issueRef(state),
-      updatingIssue: issue.requests(state).update.requesting,
-      updateIssueError: issue.requests(state).update.error,
-      fieldDefs: project.fieldDefsForPhases(state),
-    });
+  stateChanged(state) {
+    super.stateChanged(state);
+    this.issue = issue.issue(state);
+    this.issueRef = issue.issueRef(state);
+    this.updatingIssue = issue.requests(state).update.requesting;
+    this.updateIssueError = issue.requests(state).update.error;
+    this.fieldDefs = project.fieldDefsForPhases(state);
   }
 
   edit() {
@@ -258,7 +257,7 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
     };
 
     if (message.commentContent || message.delta) {
-      this.dispatchAction(issue.update(message));
+      store.dispatch(issue.update(message));
     }
   }
 

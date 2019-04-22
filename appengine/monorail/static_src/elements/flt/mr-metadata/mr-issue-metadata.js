@@ -5,7 +5,7 @@
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
-import {ReduxMixin} from '../../redux/redux-mixin.js';
+import {store, connectStore} from '../../redux/base.js';
 import * as issue from '../../redux/issue.js';
 import * as project from '../../redux/project.js';
 import * as user from '../../redux/user.js';
@@ -20,7 +20,7 @@ import './mr-metadata.js';
  * The metadata view for a single issue. Contains information such as the owner.
  *
  */
-export class MrIssueMetadata extends ReduxMixin(PolymerElement) {
+export class MrIssueMetadata extends connectStore(PolymerElement) {
   static get template() {
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
@@ -270,25 +270,23 @@ export class MrIssueMetadata extends ReduxMixin(PolymerElement) {
     };
   }
 
-  static mapStateToProps(state, element) {
-    return {
-      issue: issue.issue(state),
-      issueRef: issue.issueRef(state),
-      user: user.user(state),
-      projectConfig: project.project(state).config,
-      isStarred: issue.isStarred(state),
-      fetchingIsStarred: issue.requests(state).fetchIsStarred.requesting,
-      starringIssue: issue.requests(state).star.requesting,
-      blocking: issue.blockingIssues(state),
-      sortedBlockedOn: issue.sortedBlockedOn(state),
-      mergedInto: issue.mergedInto(state),
-      relatedIssues: issue.relatedIssues(state),
-      issueHotlists: issue.hotlists(state),
-      labelDefMap: project.labelDefMap(state),
-      _components: issue.components(state),
-      _fieldDefs: issue.fieldDefs(state),
-      _type: issue.type(state),
-    };
+  stateChanged(state) {
+    this.issue = issue.issue(state);
+    this.issueRef = issue.issueRef(state);
+    this.user = user.user(state);
+    this.projectConfig = project.project(state).config;
+    this.isStarred = issue.isStarred(state);
+    this.fetchingIsStarred = issue.requests(state).fetchIsStarred.requesting;
+    this.starringIssue = issue.requests(state).star.requesting;
+    this.blocking = issue.blockingIssues(state);
+    this.sortedBlockedOn = issue.sortedBlockedOn(state);
+    this.mergedInto = issue.mergedInto(state);
+    this.relatedIssues = issue.relatedIssues(state);
+    this.issueHotlists = issue.hotlists(state);
+    this.labelDefMap = project.labelDefMap(state);
+    this._components = issue.components(state);
+    this._fieldDefs = issue.fieldDefs(state);
+    this._type = issue.type(state);
   }
 
   toggleStar() {
@@ -297,7 +295,7 @@ export class MrIssueMetadata extends ReduxMixin(PolymerElement) {
     const newIsStarred = !this.isStarred;
     const issueRef = this.issueRef;
 
-    this.dispatchAction(issue.star(issueRef, newIsStarred));
+    store.dispatch(issue.star(issueRef, newIsStarred));
   }
 
   openUpdateHotlists() {

@@ -232,12 +232,10 @@ export class MrMetadata extends MetadataMixin(PolymerElement) {
     };
   }
 
-  static mapStateToProps(state, element) {
-    return {
-      ...super.mapStateToProps(state, element),
-      issueRef: issue.issueRef(state),
-      relatedIssues: issue.relatedIssues(state),
-    };
+  stateChanged(state) {
+    super.stateChanged(state);
+    this.issueRef = issue.issueRef(state);
+    this.relatedIssues = issue.relatedIssues(state);
   }
 
   _fieldIsHidden(fieldValueMap, fieldDef) {
