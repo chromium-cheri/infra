@@ -548,10 +548,9 @@ export const fetch = (message) => async (dispatch) => {
 
     dispatch({type: FETCH_SUCCESS, issue});
 
-    dispatch(fetchPermissions(message));
     if (!issue.isDeleted && !movedToRef) {
       dispatch(fetchRelatedIssues(issue));
-      dispatch(fetchHotlists(issueRef));
+      dispatch(fetchHotlists(message.issueRef));
       dispatch(fetchReferencedUsers(issue));
     }
   } catch (error) {
