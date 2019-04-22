@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2f6c3a52_b30c2ef8",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-22T20:07:07Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 246,
+        "startChar": 68,
+        "endLine": 246,
+        "endChar": 75
+      },
+      "revId": "d23e2457934ffc29a44bb1b4c987988d3e58e532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dda95663_4e3baff9",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-22T20:07:07Z",
+      "side": 1,
+      "message": "I feel like t time.Time should be renamed at least here, and possibly others.\n\nMy first reaction: what time is this?\n\nLooking up to AssignTasks, and using my knowledge of qsheduler, I know this is the \"time of update event\", roughly, but I imagine this would confound a new reader.",
+      "range": {
+        "startLine": 247,
+        "startChar": 80,
+        "endLine": 247,
+        "endChar": 81
+      },
+      "revId": "d23e2457934ffc29a44bb1b4c987988d3e58e532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70769ca1_e8580f91",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-22T20:07:07Z",
+      "side": 1,
+      "message": "consider guard clause pattern\n\n if not thing {\n    continue\n }\n main logic hugs left",
+      "revId": "d23e2457934ffc29a44bb1b4c987988d3e58e532",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
