@@ -103,6 +103,9 @@ karma: node_deps
 pylint:
 	pylint -f parseable *py {$(PY_DIRS)}{/,/test/}*py
 
+py3lint:
+	pylint --py3k *py {$(PY_DIRS)}{/,/test/}*py
+
 config_prod:
 	m4 -DPROD < app.yaml.m4 > app.yaml
 	m4 -DPROD < module-besearch.yaml.m4 > module-besearch.yaml
