@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1116bbb4_7670babb",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-22T03:03:37Z",
+      "side": 1,
+      "message": "`now`, here and below.",
+      "range": {
+        "startLine": 144,
+        "startChar": 16,
+        "endLine": 144,
+        "endChar": 28
+      },
+      "revId": "8a0d277ecc414eeea8fae6e298743682624519ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a451e13_ff74537a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-22T03:03:37Z",
+      "side": 1,
+      "message": "not good enough, in case new AppEngine task (Go process) has to be started, you can easily have longer delays. As I wrote below, it\u0027s better to compare now against expected start time of the next task .",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 13
+      },
+      "revId": "8a0d277ecc414eeea8fae6e298743682624519ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255018ee_48546942",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-22T03:03:37Z",
+      "side": 1,
+      "message": "this does external RPCs, which should NOT be done inside a transaction, otherwise on a bad day your app will make no progress whatsoever.\n\nMore robust approach:\n1. change retry policy for `run-assigners` to allow retries\n\n2. change this func to two parts:\n\n2.1. In a transaction, load assigner and task entities. Relax slightly your current stale task detection, since due to retries it may start later.  I\u0027d allow task to start anyway so long it is before the next task - (TIMEOUT of step 2.2), ie we expect operation to finish before the next scheduled task.\n\n2.2. Outside of transaction, derive new context with a timeout (say 5 minute) and do actual work.\n\n2.3. (Even if 2.2 ends with error) in a transaction update state of the task entity, after making sure it\u0027s exactly in the same state you\u0027ve left it in 2.1. This transaction should be retried a few times to avoid losing result in case of accidental contention (e.g. config import updated Assigner.Revision). Finally, if task state has changed to Failed, either don\u0027t return any error OR ensure it ends up as HTTP code 2xx (to ensure task it\u0027s not retried).",
+      "revId": "8a0d277ecc414eeea8fae6e298743682624519ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
