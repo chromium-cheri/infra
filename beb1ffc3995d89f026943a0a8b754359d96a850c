@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08282be1_7936f934",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2469,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-22T19:58:12Z",
+      "side": 1,
+      "message": "Could you add a test that shows what should happen when a corp user has a \u0027restrict_new_issues\u0027 preference set already?",
+      "range": {
+        "startLine": 2469,
+        "startChar": 6,
+        "endLine": 2469,
+        "endChar": 32
+      },
+      "revId": "beb1ffc3995d89f026943a0a8b754359d96a850c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f26236cf_d38d317d",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-22T19:58:12Z",
+      "side": 1,
+      "message": "@patch(\u0027settings.corp_mode_user_groups\u0027, [\u0027corp_group@example.com\u0027])",
+      "range": {
+        "startLine": 2474,
+        "startChar": 6,
+        "endLine": 2474,
+        "endChar": 36
+      },
+      "revId": "beb1ffc3995d89f026943a0a8b754359d96a850c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb258866_054119a7",
+        "filename": "appengine/monorail/framework/test/framework_bizobj_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-22T19:58:12Z",
+      "side": 1,
+      "message": "@patch(...)",
+      "range": {
+        "startLine": 360,
+        "startChar": 4,
+        "endLine": 360,
+        "endChar": 7
+      },
+      "revId": "beb1ffc3995d89f026943a0a8b754359d96a850c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "114362b7_5ae9fc48",
+        "filename": "appengine/monorail/framework/test/framework_bizobj_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-22T19:58:12Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 369,
+        "startChar": 4,
+        "endLine": 369,
+        "endChar": 13
+      },
+      "revId": "beb1ffc3995d89f026943a0a8b754359d96a850c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a34a68e_b28db51d",
+        "filename": "appengine/monorail/framework/test/framework_bizobj_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-22T19:58:12Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 380,
+        "startChar": 4,
+        "endLine": 380,
+        "endChar": 13
+      },
+      "revId": "beb1ffc3995d89f026943a0a8b754359d96a850c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
