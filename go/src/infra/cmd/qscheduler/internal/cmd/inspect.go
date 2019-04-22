@@ -6,14 +6,16 @@ package cmd
 
 import (
 	"fmt"
+	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
+	"infra/cmd/qscheduler/internal/site"
+	"io"
+	"sort"
+	"text/tabwriter"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth/client/authcli"
 	"go.chromium.org/luci/common/cli"
-
-	qscheduler "infra/appengine/qscheduler-swarming/api/qscheduler/v1"
-	"infra/cmd/qscheduler/internal/site"
 )
 
 // Inspect subcommand: Inspect a qscheduler pool.
@@ -25,6 +27,7 @@ var Inspect = &subcommands.Command{
 		c := &inspectRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
+		c.Flags.BoolVar(&c.accounts, "accounts", false, "Show the account balance and policy configs.")
 		return c
 	},
 }
@@ -33,6 +36,70 @@ type inspectRun struct {
 	subcommands.CommandRunBase
 	authFlags authcli.Flags
 	envFlags  envFlags
+	accounts  bool
+}
+
+type rowKey string
+type colKey string
+type cell map[colKey]string
+
+// inspectReport contains the tabularized result of pool inspection.
+type inspectReport struct {
+	desc    string
+	keyName string
+	row     map[rowKey]cell
+	sortRow func([]rowKey) []rowKey
+	sortCol func([]colKey) []colKey
+}
+
+// getRowkeys returns the sorted rowKeys from the inspectReport.
+func (ir inspectReport) getRowKeys() []rowKey {
+	new := []rowKey{}
+	keys := make(map[rowKey]bool)
+	for k := range ir.row {
+		if keys[k] {
+			continue
+		}
+		keys[k] = true
+		new = append(new, k)
+	}
+	return ir.sortRow(new)
+}
+
+// getColumnKeys returns the sorted colKeys from the inspectReport.
+func (ir inspectReport) getColumnKeys() []colKey {
+	new := []colKey{}
+	keys := make(map[colKey]bool)
+
+	for _, cell := range ir.row {
+		for k := range cell {
+			if keys[k] {
+				continue
+			}
+			keys[k] = true
+			new = append(new, k)
+		}
+	}
+	return ir.sortCol(new)
+}
+
+// newInspectReport creats a new inspectReport. By default rowKeys and
+// colKeys are sorted by the alphabetical order.
+func newInspectReport(d, k string) *inspectReport {
+	return &inspectReport{
+		desc:    d,
+		keyName: k,
+		row:     make(map[rowKey]cell),
+		sortRow: func(r []rowKey) []rowKey {
+			sort.Slice(r, func(i, j int) bool { return r[i] < r[j] })
+			return r
+		},
+		sortCol: func(c []colKey) []colKey {
+			sort.Slice(c, func(i, j int) bool { return c[i] < c[j] })
+			return c
+		},
+	}
+
 }
 
 func (c *inspectRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
@@ -68,7 +135,54 @@ func (c *inspectRun) Run(a subcommands.Application, args []string, env subcomman
 		return 1
 	}
 
-	fmt.Println(proto.MarshalTextString(resp))
+	irs := []*inspectReport{}
+	if c.accounts {
+		accountsReport := newInspectReport("Account Balance", "Account")
+		for account, balance := range resp.GetAccountBalances() {
+			cell := make(map[colKey]string)
+			for k, v := range balance.GetValue() {
+				key := fmt.Sprintf("PRI-%d", k+1)
+				cell[colKey(key)] = fmt.Sprintf("%.1f", v)
+			}
+			accountsReport.row[rowKey(account)] = cell
+		}
+		irs = append(irs, accountsReport)
+	}
 
+	if len(irs) == 0 {
+		fmt.Println(proto.MarshalTextString(resp))
+		return 0
+	}
+	return printInspectReports(a.GetOut(), irs)
+}
+
+// printInspectReports prints all tabular results.
+func printInspectReports(w io.Writer, irs []*inspectReport) int {
+	tw := tabwriter.NewWriter(w, 0, 0, 2, ' ', 0)
+	for _, ir := range irs {
+		fmt.Fprintln(tw, ir.desc)
+		fmt.Fprintln(tw, "================================================================")
+		printTabularResult(tw, ir)
+		fmt.Fprintln(tw)
+	}
+	tw.Flush()
 	return 0
+}
+
+// printTabularResult prints a single table.
+func printTabularResult(tw *tabwriter.Writer, ir *inspectReport) {
+	rowKeys := ir.getRowKeys()
+	colKeys := ir.getColumnKeys()
+	fmt.Fprintf(tw, "%s\t", ir.keyName)
+	for _, colKey := range colKeys {
+		fmt.Fprintf(tw, "%s\t", colKey)
+	}
+	fmt.Fprintln(tw)
+	for _, rowKey := range rowKeys {
+		fmt.Fprintf(tw, "%s\t", rowKey)
+		for _, colKey := range colKeys {
+			fmt.Fprintf(tw, "%s\t", ir.row[rowKey][colKey])
+		}
+		fmt.Fprintln(tw)
+	}
 }
