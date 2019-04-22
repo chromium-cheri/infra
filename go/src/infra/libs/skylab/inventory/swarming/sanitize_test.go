@@ -61,6 +61,12 @@ func TestSanitize(t *testing.T) {
 			want:  Dimensions{"uss": {"essex", "yorktown"}},
 			errs:  []error{ErrRepeatedValue{Key: "uss", Value: "essex"}},
 		},
+		{
+			name:  "key with digits",
+			input: Dimensions{"key123": {"essex"}, "123key": {"essex"}},
+			want:  Dimensions{"key123": {"essex"}},
+			errs:  []error{ErrKeyChars{Key: "123key"}},
+		},
 	}
 	for _, c := range cases {
 		c := c
