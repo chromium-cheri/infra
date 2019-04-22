@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6769d816_2cbc130c",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/sanitize_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-22T21:06:46Z",
+      "side": 1,
+      "message": "Make this two separate tests:\n\n1. key with digit as first character\n2. key with digit after first character",
+      "revId": "063aad384b453a3fe50be2ef3d6e7229ba8c62b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
