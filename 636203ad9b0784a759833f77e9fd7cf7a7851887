@@ -69,6 +69,30 @@
       "revId": "636203ad9b0784a759833f77e9fd7cf7a7851887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b5a854_25ede81f",
+        "filename": "appengine/monorail/static_src/elements/shared/helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-23T22:55:41Z",
+      "side": 1,
+      "message": "That makes sense to me. I\u0027m definitely okay with using our own custom implementation as long as it provides benefits over what exists. I think there\u0027s also a chance that we may want to add more functionality to this as we try to expand a11y testing to more services, so SGTM.",
+      "parentUuid": "c555cda9_33a49ac6",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "636203ad9b0784a759833f77e9fd7cf7a7851887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
