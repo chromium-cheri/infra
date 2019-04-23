@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c53f806_fb182d53",
+        "filename": "go/src/infra/libs/skylab/inventory/swarming/sanitize_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-23T00:43:37Z",
+      "side": 1,
+      "message": "You can delete this line, fields default to the zero value, which is nil for slices.\n\nhttps://dave.cheney.net/2013/01/19/what-is-the-zero-value-and-why-is-it-useful",
+      "revId": "f80696ba2061ba172f975dc98d4b02d4477ee092",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
