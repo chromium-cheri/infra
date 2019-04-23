@@ -6,6 +6,7 @@ package algo
 
 import (
 	"infra/appengine/rotang"
+	"math/rand"
 	"sort"
 	"time"
 )
@@ -19,23 +20,6 @@ var _ rotang.RotaGenerator = &Fair{}
 type fair struct {
 	weight int
 	member rotang.Member
-}
-
-type byFair []*fair
-
-func (b byFair) Less(i, j int) bool {
-	if b[i].weight == b[j].weight {
-		return b[i].member.Email < b[j].member.Email
-	}
-	return b[i].weight < b[j].weight
-}
-
-func (b byFair) Len() int {
-	return len(b)
-}
-
-func (b byFair) Swap(i, j int) {
-	b[i], b[j] = b[j], b[i]
 }
 
 // NewFair returns an instance of the Fair Generator.
@@ -98,7 +82,20 @@ func makeFair(members []rotang.Member, previous []rotang.ShiftEntry) []rotang.Me
 		fr = append(fr, v)
 	}
 
-	sort.Sort(byFair(fr))
+	// Due to Go maps order being randomized, using rand in
+	// the first sort makes it hard to test.
+	// The second sort randomizes the order of members of
+	// the same weight.
+	sort.Slice(fr, func(i, j int) bool {
+		return fr[i].member.Email < fr[j].member.Email
+	})
+	sort.Slice(fr, func(i, j int) bool {
+		if fr[i].weight == fr[j].weight {
+			return rand.Int()&1 == 0
+		}
+		return fr[i].weight < fr[j].weight
+	})
+
 	var res []rotang.Member
 	for _, m := range fr {
 		res = append(res, m.member)

@@ -93,7 +93,7 @@ func TestMakeFair(t *testing.T) {
 		name:    "Recent vs multiple times",
 		shifts:  "ABCDEFGHII",
 		members: "ABCDEFGHI",
-		want:    "HGFEDICBA",
+		want:    "HGFEIDCBA",
 	}, {
 		name:    "Recent and multiple",
 		shifts:  "ABCDEFGHIIA",
@@ -105,6 +105,8 @@ func TestMakeFair(t *testing.T) {
 		members: "ABCDEFGHIJ",
 		want:    "FJIHGEDBAC",
 	}}
+
+	rand.Seed(7357)
 
 	for _, tst := range tests {
 		res := makeFair(stringToMembers(tst.members, mtvTime), stringToShifts(tst.shifts, "MTV all day"))
