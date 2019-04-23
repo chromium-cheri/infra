@@ -106,6 +106,8 @@ func TestMakeFair(t *testing.T) {
 		want:    "FJIHGEDBAC",
 	}}
 
+	rand.Seed(7357)
+
 	for _, tst := range tests {
 		res := makeFair(stringToMembers(tst.members, mtvTime), stringToShifts(tst.shifts, "MTV all day"))
 		if got, want := membersToString(res), tst.want; got != want {
