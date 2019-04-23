@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b2810816_35e245ea",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-23T18:53:55Z",
+      "side": 1,
+      "message": "ACK. Actually what I had before had a bug in it, because I failed to use the existing deletion methods.\n\nDone.",
+      "parentUuid": "16205bfd_fcc7b4dc",
+      "revId": "8f62567ea96d665a3d5e76cf4d9f50fd28e70d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "415b59fe_c90b96f8",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "8f62567ea96d665a3d5e76cf4d9f50fd28e70d8a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbfc0f73_74700413",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_api_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-23T18:53:55Z",
+      "side": 1,
+      "message": "ACK. I think the other CL is the sinner, will address the issue there.\n\nIn this case, I think testing Match and Unassign together makes conceptual sense.",
+      "parentUuid": "415b59fe_c90b96f8",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "8f62567ea96d665a3d5e76cf4d9f50fd28e70d8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
