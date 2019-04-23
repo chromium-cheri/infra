@@ -22,6 +22,30 @@
       "revId": "2536f972754693eb156ce16cc87144ecba7b9012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d65563cd_7be54eb4",
+        "filename": "appengine/findit/findit_v2/model/proto/compile_failure.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-04-23T22:39:28Z",
+      "side": 1,
+      "message": "We could do that but bisect_builder is not really a failure info. And also if we move bisect_builder here, only failed builds have that information. Later if we want to support flakes, that could be a problem.",
+      "parentUuid": "72270bd3_8ff31dc6",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "2536f972754693eb156ce16cc87144ecba7b9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
