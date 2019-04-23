@@ -2,6 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+import {assert} from 'chai';
+import axe from 'axe-core';
+
 // With lists a and b, get the elements that are in a but not in b.
 // result = a - b
 export function arrayDifference(listA, listB, equals) {
@@ -37,4 +40,22 @@ export function isEmptyObject(obj) {
 
 export function equalsIgnoreCase(a, b) {
   return a.toLowerCase() === b.toLowerCase();
+}
+
+export async function auditA11y(element) {
+  // Performance tip: try restricting the analysis using
+  // https://github.com/dequelabs/axe-core/blob/develop/doc/API.md#use-resulttypes
+  const options = {};
+
+  // Adjust this set to make tests more/less permissable.
+  const reportImpact = new Set(['critical', 'serious', 'moderate', 'minor']);
+  const results = await axe.run(element, options);
+
+  const msgs = [];
+  results.violations.forEach((result) => {
+    if (reportImpact.has(result.impact)) {
+      msgs.push(`a11y (${result.impact}): ${result.description}`);
+    }
+  });
+  assert(msgs.length == 0, msgs.join('\n'));
 }
