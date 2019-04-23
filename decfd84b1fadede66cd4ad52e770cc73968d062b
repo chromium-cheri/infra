@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b4c7d46_19143f09",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-23T20:24:07Z",
+      "side": 1,
+      "message": "Show account balances and policies.",
+      "revId": "decfd84b1fadede66cd4ad52e770cc73968d062b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca693b87_c58b5708",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-04-23T20:24:07Z",
+      "side": 1,
+      "message": "1) sounds more like a row than a cell, if I understand correctly. Rename to row?\n\n2) it\u0027s also not clear why we should be using string keys for the columns in a row, and relying on values that happen to sort alphanumerically in the way that we want. Seems like instead we should just have\n\ntype row []string\n\nor something like that.",
+      "revId": "decfd84b1fadede66cd4ad52e770cc73968d062b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
