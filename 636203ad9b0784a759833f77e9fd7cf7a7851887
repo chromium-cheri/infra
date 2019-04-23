@@ -45,6 +45,30 @@
       "revId": "636203ad9b0784a759833f77e9fd7cf7a7851887",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c555cda9_33a49ac6",
+        "filename": "appengine/monorail/static_src/elements/shared/helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-04-23T22:38:43Z",
+      "side": 1,
+      "message": "OH HAI. I did not. \n\nHowever after looking at the source it\u0027s almost exactly the same, functionally. The big difference is that the helper in this CL can filter violations by \u0027impact\u0027 (severity).\n\nThis would let us gradually work from most severe to least severe violations, and ratchet down the filter as we land fixes. This would be as opposed to using just axeReport and fixing everything in one change, and forever committing to fixing all violations regardless of \u0027impact\u0027. \n\nWDYT?",
+      "parentUuid": "10e4f221_89c183d8",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "636203ad9b0784a759833f77e9fd7cf7a7851887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
