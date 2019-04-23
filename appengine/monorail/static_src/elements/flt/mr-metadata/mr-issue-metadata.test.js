@@ -5,7 +5,7 @@
 import {assert} from 'chai';
 import {MrIssueMetadata} from './mr-issue-metadata.js';
 import {flush} from '@polymer/polymer/lib/utils/flush';
-
+import {auditA11y} from '../../shared/helpers';
 
 let element;
 
@@ -21,6 +21,10 @@ suite('mr-issue-metadata', () => {
 
   test('initializes', () => {
     assert.instanceOf(element, MrIssueMetadata);
+  });
+
+  test('initial a11y', async () => {
+    await auditA11y(element);
   });
 
   test('labels render', () => {

@@ -5,6 +5,7 @@
 import {assert} from 'chai';
 import {MrApprovalCard} from './mr-approval-card.js';
 import {flush} from '@polymer/polymer/lib/utils/flush.js';
+import {auditA11y} from '../../shared/helpers.js';
 
 let element;
 
@@ -18,8 +19,12 @@ suite('mr-approval-card', () => {
     document.body.removeChild(element);
   });
 
-  test('initializes', () => {
+  test('initializes', async () => {
     assert.instanceOf(element, MrApprovalCard);
+  });
+
+  test('intial a11y', async () => {
+    await auditA11y(element);
   });
 
   test('_isApprover true when user is an approver', () => {
