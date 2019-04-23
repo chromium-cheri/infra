@@ -241,6 +241,28 @@ suite('issue', () => {
     );
   });
 
+  test('mergedInto', () => {
+    assert.deepEqual(issue.mergedInto(wrapIssue()), {});
+    assert.deepEqual(issue.mergedInto(wrapIssue({
+      mergedIntoIssueRef: {localId: 22, projectName: 'proj'},
+    })), {
+      localId: 22,
+      projectName: 'proj',
+    });
+    assert.deepEqual(issue.mergedInto({
+      ...wrapIssue({
+        mergedIntoIssueRef: {localId: 22, projectName: 'proj'},
+      }),
+      relatedIssues: new Map([
+        ['proj:22', {localId: 22, projectName: 'proj', summary: 'test'}],
+      ]),
+    }), {
+      localId: 22,
+      projectName: 'proj',
+      summary: 'test',
+    });
+  });
+
   test('fieldValueMap', () => {
     assert.deepEqual(issue.fieldValueMap(wrapIssue()), new Map());
     assert.deepEqual(issue.fieldValueMap(wrapIssue({
