@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72270bd3_8ff31dc6",
+        "filename": "appengine/findit/findit_v2/model/proto/compile_failure.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1297361
+      },
+      "writtenOn": "2019-04-23T16:32:54Z",
+      "side": 1,
+      "message": "Did we want to consider if bisect_builder belongs in here rather than being passed in a separate property?",
+      "range": {
+        "startLine": 7,
+        "startChar": 8,
+        "endLine": 7,
+        "endChar": 33
+      },
+      "revId": "2536f972754693eb156ce16cc87144ecba7b9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
