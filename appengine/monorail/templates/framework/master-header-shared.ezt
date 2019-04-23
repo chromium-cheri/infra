@@ -12,6 +12,7 @@
   <script type="text/javascript" nonce="[nonce]">
    [# Javascript object containing basic page data. ]
    window.CS_env = {
+     'versionHost': '[format "js"][version_host][end]',
      'absoluteBaseUrl': '[format "js"][absolute_base_url][end]',
      'app_version': '[format "js"][app_version][end]',
      'token': '[format "js"][xhr_token][end]',

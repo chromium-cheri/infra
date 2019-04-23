@@ -8,10 +8,11 @@ import '@chopsui/prpc-client/prpc-client.js';
  * @fileoverview pRPC-related helper functions.
  */
 export default class AutoRefreshPrpcClient {
-  constructor(token, tokenExpiresSec) {
+  constructor(token, tokenExpiresSec, host) {
     this.token = token;
     this.tokenExpiresSec = tokenExpiresSec;
     this.prpcClient = new window.chops.rpc.PrpcClient({
+      host: host,
       insecure: Boolean(location.hostname === 'localhost'),
       fetchImpl: (url, options) => {
         options.credentials = 'same-origin';

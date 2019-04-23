@@ -620,12 +620,13 @@ class Servlet(webapp2.RequestHandler):
     logout_url_goto_home = users.create_logout_url('/')
 
     if settings.local_mode:
-      version_base = '%s://%s' % (
-        mr.request.scheme, mr.request.host)
+      version_host = mr.request.host
     else:
-      version_base = '%s://%s-dot-%s' % (
-        mr.request.scheme, modules.get_current_version_name(),
+      version_host = '%s-dot-%s' % (
+        modules.get_current_version_name(),
         app_identity.get_default_version_hostname())
+
+    version_base = '%s://%s' % (mr.request.scheme, version_host)
 
     base_data = {
         # EZT does not have constants for True and False, so we pass them in.
@@ -732,6 +733,7 @@ class Servlet(webapp2.RequestHandler):
         'is_project_starred': ezt.boolean(is_project_starred),
 
         'version_base': version_base,
+        'version_host': version_host,
         'app_version': app_version,
         'viewing_user_page': ezt.boolean(False),
         'other_ui_path': None,
