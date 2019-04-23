@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e450521e_2bdb384d",
+        "filename": "appengine/monorail/static_src/elements/shared/helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-23T17:40:44Z",
+      "side": 1,
+      "message": "Would it make sense to move this code to a separate location from the general helpers file so that we don\u0027t bundle axe code in our main element bundle?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 27
+      },
+      "revId": "636203ad9b0784a759833f77e9fd7cf7a7851887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10e4f221_89c183d8",
+        "filename": "appengine/monorail/static_src/elements/shared/helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-23T17:40:44Z",
+      "side": 1,
+      "message": "Did you look into pwa-helpers\u0027 axeReport function by any chance? ( Docs: https://github.com/Polymer/pwa-helpers#axe-reportjs )\n\nI haven\u0027t looked into it much myself, but I wonder if it might help reduce the need to write our own helpers.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "636203ad9b0784a759833f77e9fd7cf7a7851887",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
