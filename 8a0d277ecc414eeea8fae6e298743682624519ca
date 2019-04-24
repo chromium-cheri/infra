@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a4afcc9_eb84e77e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-24T10:01:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1116bbb4_7670babb",
+      "range": {
+        "startLine": 144,
+        "startChar": 16,
+        "endLine": 144,
+        "endChar": 28
+      },
+      "revId": "8a0d277ecc414eeea8fae6e298743682624519ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a451e13_ff74537a",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "7c25d0ed_3da179e6",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-24T10:01:21Z",
+      "side": 1,
+      "message": "Good idea. Done",
+      "parentUuid": "7a451e13_ff74537a",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 13
+      },
+      "revId": "8a0d277ecc414eeea8fae6e298743682624519ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "255018ee_48546942",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 4
@@ -62,6 +110,24 @@
       "revId": "8a0d277ecc414eeea8fae6e298743682624519ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7e1a85f_19557f60",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-24T10:01:21Z",
+      "side": 1,
+      "message": "Done without retries. In this application, a single Task entity doesn\u0027t contain critical information, and there aren\u0027t meaningful differences whether issues are updated by the current Task or the next Task, but only the time. Thus, it\u0027s ok to mark the Task failed and let the next Task run in the following schedule. \n\nIf the Assigner.Interval is long, like \u003e 10 mins, then yes, it\u0027s reasonable to retry a failed Task run a small number of times, because the next schedule may be too far away from the time that the first failure occurred.\n\nIf it turns out that Monorail is known to be flaky and unavailable at a high rate, then I will configure retries for Assigners with a long interval.\n\n----------------------------\nI also considered to use context.WithDeadline(), but decided to do it in the next CL if necessary. I\u0027m sure we will have a better discussion with actual code invoking Monorail APIs. The changes included in this CL has no problem without timeouts.",
+      "parentUuid": "255018ee_48546942",
+      "revId": "8a0d277ecc414eeea8fae6e298743682624519ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
