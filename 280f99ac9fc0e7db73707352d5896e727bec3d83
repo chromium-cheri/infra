@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "15773b17_5e7d045d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-24T01:43:40Z",
+      "side": 1,
+      "message": "Missing end of sentence.",
+      "range": {
+        "startLine": 12,
+        "startChar": 155,
+        "endLine": 12,
+        "endChar": 156
+      },
+      "revId": "280f99ac9fc0e7db73707352d5896e727bec3d83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
