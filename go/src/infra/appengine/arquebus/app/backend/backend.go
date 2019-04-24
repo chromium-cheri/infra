@@ -17,10 +17,12 @@ package backend
 
 import (
 	"context"
+	"time"
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/appengine/tq"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/server/router"
 
 	"infra/appengine/arquebus/app/backend/model"
@@ -28,7 +30,10 @@ import (
 )
 
 var (
-	dispatcher = tq.Dispatcher{BaseURL: "/internal/tq/"}
+	// maxIssueUpdatesExecutionTime is the maximum duration that a single Task
+	// run can spend for issue searches and updates.
+	maxIssueUpdatesExecutionTime = time.Second * 40
+	dispatcher                   = tq.Dispatcher{BaseURL: "/internal/tq/"}
 )
 
 // Dispatcher returns the dispatcher instance to be used by all other
@@ -39,6 +44,11 @@ func Dispatcher() *tq.Dispatcher {
 
 // InstallHandlers installs TaskQueue handlers into a given task queue.
 func InstallHandlers(r *router.Router, m router.MiddlewareChain) {
+	registerTaskHandlers(Dispatcher())
+	Dispatcher().InstallRoutes(r, m)
+}
+
+func registerTaskHandlers(dispatcher *tq.Dispatcher) {
 	dispatcher.RegisterTask(
 		&ScheduleAssignerTask{}, scheduleAssignerTaskHandler,
 		"schedule-assigners", nil,
@@ -47,7 +57,6 @@ func InstallHandlers(r *router.Router, m router.MiddlewareChain) {
 		&RunAssignerTask{}, runAssignerTaskHandler,
 		"run-assigners", nil,
 	)
-	dispatcher.InstallRoutes(r, m)
 }
 
 // GetAllAssigners returns all assigners.
@@ -103,11 +112,6 @@ func scheduleAssignerTaskHandler(c context.Context, tqTask proto.Message) error 
 	}, &datastore.TransactionOptions{})
 }
 
-func runAssignerTaskHandler(c context.Context, tqTask proto.Message) error {
-	// TODO(crbug/849469): implement this
-	return nil
-}
-
 func scheduleRuns(c context.Context, assignerID string, tasks []*model.Task) error {
 	tqTasks := make([]*tq.Task, len(tasks))
 	for i, task := range tasks {
@@ -120,4 +124,80 @@ func scheduleRuns(c context.Context, assignerID string, tasks []*model.Task) err
 		}
 	}
 	return Dispatcher().AddTask(c, tqTasks...)
+}
+
+// startTaskRun updates the task status, based on the current status of
+// the assigner and task.
+func startTaskRun(c context.Context, assignerID string, taskID int64) (assigner *model.Assigner, task *model.Task, err error) {
+	err = datastore.RunInTransaction(c, func(c context.Context) error {
+		assigner, task, err = model.GetTask(c, assignerID, taskID)
+		if err != nil {
+			return err
+		}
+
+		now := clock.Now(c).UTC()
+		task.Started = now
+		nextSch := task.ExpectedStart.Add(assigner.Interval)
+		// check for drained assigner, stale tasks, and invalid status to stop
+		// the call flow early.
+		switch {
+		case assigner.IsDrained:
+			task.Status = model.TaskStatus_Cancelled
+			task.WriteLog(c, "the assigner has been drained; cancelling")
+			task.Ended = now
+
+		case nextSch.Before(now):
+			// if the next interval is even before now, then the task is stale.
+			// For instance, the queue was paused and then resumed back later.
+			task.Status = model.TaskStatus_Cancelled
+			task.WriteLog(c, "stale task; cancelling")
+			task.Ended = now
+
+		case now.Add(maxIssueUpdatesExecutionTime).After(nextSch):
+			task.Status = model.TaskStatus_Cancelled
+			task.Ended = now
+			task.WriteLog(c, "the remaining time before the next schedule is too short; cancelling")
+
+		case task.Status != model.TaskStatus_Scheduled:
+			task.WriteLog(
+				c, "invalid task status %s; cancelling", task.Status.String(),
+			)
+			task.Status = model.TaskStatus_Cancelled
+			task.Ended = now
+
+		default:
+			task.Status = model.TaskStatus_Running
+		}
+
+		if err := datastore.Put(c, task); err != nil {
+			return err
+		}
+		return nil
+	}, &datastore.TransactionOptions{})
+	return
+}
+
+// runAssignerTaskHandler runs an Assigner task, based on the Task entity.
+func runAssignerTaskHandler(c context.Context, tqTask proto.Message) error {
+	// Typically, Assigner intervals are as short as < 5 mins, and it's
+	// OK to end a failed Task without retries, as the next Task will be run
+	// soon. However, a small number of TQ retries may be necessary if
+	// the interval of an Assigner is long, like an hour.
+	msg := tqTask.(*RunAssignerTask)
+	assigner, task, err := startTaskRun(c, msg.AssignerId, msg.TaskId)
+	if err != nil {
+		return err
+	} else if task.Status != model.TaskStatus_Running {
+		return nil
+	}
+
+	// At this moment, the assigner might have been drained. However, this
+	// task run should continue, as draining an assigner doesn't cancel
+	// a running task.
+	//
+	// If errors occur within searchAndUpdateIssues(), that means either
+	// Monorail is flaky or unavailable. searchAndUpdateIssues() just marks
+	// the Task as failed, and the Task run ends here without retries.
+	_ = searchAndUpdateIssues(c, assigner, task)
+	return datastore.Put(c, task)
 }
