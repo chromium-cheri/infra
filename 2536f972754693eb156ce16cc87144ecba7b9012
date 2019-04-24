@@ -46,6 +46,29 @@
       "revId": "2536f972754693eb156ce16cc87144ecba7b9012",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "41e06440_c1b4f74f",
+        "filename": "appengine/findit/findit_v2/model/proto/compile_failure.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-24T00:19:10Z",
+      "side": 1,
+      "message": "wouldn\u0027t it make more sense to call these source_dependencies or even sources? It seems from the comment that this only refers to direct source code inputs.",
+      "range": {
+        "startLine": 36,
+        "startChar": 20,
+        "endLine": 36,
+        "endChar": 32
+      },
+      "revId": "2536f972754693eb156ce16cc87144ecba7b9012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
