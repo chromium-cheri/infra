@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13769abe_aebe15f3",
+        "filename": "appengine/monorail/webpack.config.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-24T01:35:48Z",
+      "side": 1,
+      "message": "The way chart.js includes moment changed in 2.8.0. Here, we tell Webpack to explicitly exclude it. (This will be fixed in chart.js 3.0.)\nhttps://github.com/chartjs/Chart.js/issues/6155#issuecomment-475207303",
+      "revId": "780048aeea5d36e3629db4bb38cb69ad5bfa8c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
