@@ -154,4 +154,5 @@ code_coverage_full_reports = gae_ts_mon.CounterMetric(
         gae_ts_mon.StringField('host'),
         gae_ts_mon.StringField('project'),
         gae_ts_mon.StringField('ref'),
+        gae_ts_mon.StringField('builder'),
     ])
