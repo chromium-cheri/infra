@@ -16,6 +16,24 @@
       "revId": "780048aeea5d36e3629db4bb38cb69ad5bfa8c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4812dd7_40b7e70c",
+        "filename": "appengine/monorail/webpack.config.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-24T18:00:43Z",
+      "side": 1,
+      "message": "I didn\u0027t know Chart.js includes moment. Good find! It\u0027s quite a heavy library.",
+      "parentUuid": "13769abe_aebe15f3",
+      "revId": "780048aeea5d36e3629db4bb38cb69ad5bfa8c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
