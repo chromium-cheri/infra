@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "929b0505_14cb44b9",
+        "filename": "recipes/recipes/git_cache_updater.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-04-24T23:08:38Z",
+      "side": 1,
+      "message": "maybe list of repos?\n\nI would also document what form of the url this expects (e.g. no /a/, with .git... or whatever it is)",
+      "range": {
+        "startLine": 26,
+        "startChar": 3,
+        "endLine": 26,
+        "endChar": 11
+      },
+      "revId": "5802391e9931eec7427dd4d92ff9e65e47837df6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
