@@ -6,6 +6,7 @@ import {PolymerElement, html} from '@polymer/polymer';
 
 import {connectStore} from '../../redux/base.js';
 import * as issue from '../../redux/issue.js';
+import * as user from '../../redux/user.js';
 import {arrayToEnglish} from '../../shared/helpers.js';
 
 
@@ -34,6 +35,11 @@ export class MrRestrictionIndicator extends connectStore(PolymerElement) {
           justify-content: flex-start;
           align-items: center;
         }
+        :host([show-notice]) {
+          background-color: var(--chops-red-700);
+          color: white;
+          font-weight: bold;
+        }
         :host([hidden]) {
           display: none;
         }
@@ -44,12 +50,27 @@ export class MrRestrictionIndicator extends connectStore(PolymerElement) {
         .lock-icon {
           margin-right: 4px;
         }
+        i.warning-icon {
+          margin-right: 4px;
+          color: white;
+        }
+        i[hidden] {
+          display: none;
+        }
       </style>
       <i
         class="lock-icon material-icons"
         icon="lock"
+        hidden$="[[!isRestricted]]"
       >
         lock
+      </i>
+      <i
+        class="warning-icon material-icons"
+        icon="warning"
+        hidden$="[[!showNotice]]"
+      >
+        warning
       </i>
       [[_restrictionText]]
     `;
@@ -61,19 +82,25 @@ export class MrRestrictionIndicator extends connectStore(PolymerElement) {
 
   static get properties() {
     return {
+      showNotice: {
+        type: Boolean,
+        reflectToAttribute: true,
+        computed: '_computeShowNotice(isRestricted, prefs)',
+      },
       hidden: {
         type: Boolean,
         reflectToAttribute: true,
-        computed: '_computeHidden(isRestricted)',
+        computed: '_computeHidden(isRestricted, showNotice)',
       },
       restrictions: Object,
+      prefs: Object,
       isRestricted: {
         type: Boolean,
         value: false,
       },
       _restrictionText: {
         type: String,
-        computed: '_computeRestrictionText(restrictions)',
+        computed: '_computeRestrictionText(restrictions, showNotice)',
       },
     };
   }
@@ -81,16 +108,26 @@ export class MrRestrictionIndicator extends connectStore(PolymerElement) {
   stateChanged(state) {
     this.setProperties({
       restrictions: issue.restrictions(state),
+      prefs: user.user(state).prefs,
       isRestricted: issue.isRestricted(state),
     });
   }
 
-  _computeHidden(isRestricted) {
-    return !isRestricted;
+  _computeShowNotice(isRestricted, prefs) {
+    if (!prefs) return false;
+    if (isRestricted) return false;
+    return prefs.get('public_issue_notice') === 'true';
   }
 
-  _computeRestrictionText(restrictions) {
+  _computeHidden(isRestricted, showNotice) {
+    return !isRestricted && !showNotice;
+  }
+
+  _computeRestrictionText(restrictions, showNotice) {
     if (!restrictions) return;
+    if (!restrictions.size && showNotice) {
+      return 'Public issue: Please do not post confidential information.';
+    }
     if ('view' in restrictions && restrictions['view'].length) {
       return `Only users with ${arrayToEnglish(restrictions['view'])
       } permission can view this issue.`;
