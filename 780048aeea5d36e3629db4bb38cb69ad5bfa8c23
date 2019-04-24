@@ -34,6 +34,24 @@
       "revId": "780048aeea5d36e3629db4bb38cb69ad5bfa8c23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8239e585_cbbfb24a",
+        "filename": "appengine/monorail/webpack.config.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-04-24T23:15:22Z",
+      "side": 1,
+      "message": "Chart.js depends on moment, but our bundle doesn\u0027t include it. For some reason, updating Chart.js to 2.8.0 makes our bundle include it. I think the way the import worked changed in 2.8.0.",
+      "parentUuid": "f4812dd7_40b7e70c",
+      "revId": "780048aeea5d36e3629db4bb38cb69ad5bfa8c23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
