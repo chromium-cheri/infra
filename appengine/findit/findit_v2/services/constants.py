@@ -4,3 +4,8 @@
 
 # Max number of builds Findit should look back to find regression ranges.
 MAX_BUILDS_TO_CHECK = 20
+
+# Tag to indicate the purpose of a rerun build.
+RERUN_BUILD_PURPOSE_TAG_KEY = 'purpose'
+# Purpose of a rerun build in compile failure analysis.
+COMPILE_RERUN_BUILD_PURPOSE = 'compile-failure-culprit-finding'
