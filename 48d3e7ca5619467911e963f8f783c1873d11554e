@@ -70,6 +70,30 @@
       "revId": "48d3e7ca5619467911e963f8f783c1873d11554e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4597364b_df245886",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-restriction-indicator.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-04-25T21:31:15Z",
+      "side": 1,
+      "message": "\u003e Would it be possible to also add a tooltip for the restriction text to the lock icon in \n\u003e the case when the lock icon and public issue notice warning appears? \n\nI ended up rewriting most of the CL.  Please take another look.\n\nDemo URLs are the same, but you need to do a hard-refresh to test the new version of course.",
+      "parentUuid": "84cf44f0_a4c35dbb",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "48d3e7ca5619467911e963f8f783c1873d11554e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
