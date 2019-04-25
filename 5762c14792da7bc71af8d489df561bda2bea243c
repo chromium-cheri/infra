@@ -22,6 +22,30 @@
       "revId": "5762c14792da7bc71af8d489df561bda2bea243c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ea2a0a_57151148",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-restriction-indicator.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-04-25T23:45:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54396fd1_f117c8c7",
+      "range": {
+        "startLine": 67,
+        "startChar": 15,
+        "endLine": 67,
+        "endChar": 16
+      },
+      "revId": "5762c14792da7bc71af8d489df561bda2bea243c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
