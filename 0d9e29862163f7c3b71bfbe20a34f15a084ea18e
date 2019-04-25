@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5bce788f_c1978af5",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-25T01:34:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f0c832_16835848",
+      "range": {
+        "startLine": 149,
+        "startChar": 2,
+        "endLine": 154,
+        "endChar": 19
+      },
+      "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23eab607_a7d2d710",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-24T22:48:29Z",
       "side": 1,
       "message": "well, datastore.Put may fail, causing a retry.",
+      "range": {
+        "startLine": 200,
+        "startChar": 23,
+        "endLine": 200,
+        "endChar": 67
+      },
+      "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "078f4f61_454f802a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-25T01:34:02Z",
+      "side": 1,
+      "message": "Ah, didn\u0027t realize that the default behaviour is infinite retries.\nUpdated retry options and logic. Please take a look.",
+      "parentUuid": "23eab607_a7d2d710",
       "range": {
         "startLine": 200,
         "startChar": 23,
@@ -62,6 +110,24 @@
       "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c3859db_0e78394e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-25T01:34:02Z",
+      "side": 1,
+      "message": "Yes, it is potentially racy if more than one workers can process the same Task entity at the same time. However, Task entities are transactionally created and put into the TQ in scheduleAssignerTaskHandler().\n\nIn other words, there can be only one RunAssignerTask tqTask for a single Task entity, and it\u0027s a safe assumption that there can be only one TQ worker executing a Task with Running status at this time.\n\nAlso, searchAndUpdateIssues() are used like acquiring a lock by checking and updating the status in a transaction. I was afraid that two transactions could be started simultaneously, and just work on a different snapshot of the database. Thus, I also considered to have another check after startTaskRun(), just like double-checked locking. However, after reading examples in https://cloud.google.com/datastore/docs/concepts/transactions#uses_for_transactions, I found that checks performed within a transaction should be always performed with the latest snapshot.\n\nIn other words, I believe that it\u0027s a safe assumption that there can be only one TQ worker executing a Task entity with Running in Status at this point.",
+      "parentUuid": "cb826058_8478fd7e",
+      "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
