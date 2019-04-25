@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "200a1ff6_fe5f7b7f",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-restriction-indicator.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-25T21:41:15Z",
+      "side": 0,
+      "message": "With this deleted, I think you can also delete the selector for this: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/reducers/issue.js?l\u003d317 \n\nSince I believe this component is the only place currently using this logic.",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 46
+      },
+      "revId": "8beff264d1baba9a80b4a006a45af374ca39e138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -94,6 +94,30 @@
       "revId": "48d3e7ca5619467911e963f8f783c1873d11554e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70466a01_27ce5791",
+        "filename": "appengine/monorail/static_src/elements/flt/mr-issue-page/mr-restriction-indicator.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-25T21:41:15Z",
+      "side": 1,
+      "message": "LGTM with some comments. Thanks for doing that! I think the new logic is simpler.",
+      "parentUuid": "4597364b_df245886",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 118,
+        "endChar": 35
+      },
+      "revId": "48d3e7ca5619467911e963f8f783c1873d11554e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
