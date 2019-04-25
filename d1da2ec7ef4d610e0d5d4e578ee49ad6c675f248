@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e931c943_68fa949a",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-25T18:09:56Z",
+      "side": 1,
+      "message": "nit: This is sort of misleading as to what\u0027s actually happening given the discussion in the issue.\n\n    # Occasionally containers will fail to enter the \"run\" state after\n    # they have been \"created\". This will remove any containers in this\n    # state. See the issue below for more details:\n    # https://github.com/moby/moby/issues/8294",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 46
+      },
+      "revId": "d1da2ec7ef4d610e0d5d4e578ee49ad6c675f248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e03dcaf_f1363b5c",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-25T18:09:56Z",
+      "side": 1,
+      "message": "logging.error(\n          \u0027Container %s failed to enter a running state. It\\\u0027s currently\u0027\n          \u0027stopped in a \"Created\" state with exit code %s. Removing it.\u0027,\n          c.name, str(c.exit_code))",
+      "range": {
+        "startLine": 219,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 42
+      },
+      "revId": "d1da2ec7ef4d610e0d5d4e578ee49ad6c675f248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93496e03_d734af57",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-04-25T18:09:56Z",
+      "side": 1,
+      "message": "# It\u0027s already stopped, so removal is the only option to fix this.",
+      "revId": "d1da2ec7ef4d610e0d5d4e578ee49ad6c675f248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
