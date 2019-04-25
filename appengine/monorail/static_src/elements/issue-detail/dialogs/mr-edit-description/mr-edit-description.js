@@ -5,13 +5,13 @@
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
-import '../../../framework/mr-upload/mr-upload.js';
-import '../../../framework/mr-error/mr-error.js';
+import 'elements/framework/mr-upload/mr-upload.js';
+import 'elements/framework/mr-error/mr-error.js';
 import {fieldTypes} from 'elements/shared/field-types.js';
 import {store, connectStore} from 'elements/reducers/base.js';
 import * as issue from 'elements/reducers/issue.js';
-import '../../../chops/chops-checkbox/chops-checkbox.js';
-import '../../../chops/chops-dialog/chops-dialog.js';
+import 'elements/chops/chops-checkbox/chops-checkbox.js';
+import 'elements/chops/chops-dialog/chops-dialog.js';
 import 'elements/shared/mr-shared-styles.js';
 
 

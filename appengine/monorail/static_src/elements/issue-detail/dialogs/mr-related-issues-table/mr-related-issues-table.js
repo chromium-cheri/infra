@@ -5,8 +5,8 @@
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
-import '../../../chops/chops-dialog/chops-dialog.js';
-import '../../../framework/links/mr-issue-link/mr-issue-link.js';
+import 'elements/chops/chops-dialog/chops-dialog.js';
+import 'elements/framework/links/mr-issue-link/mr-issue-link.js';
 import {store, connectStore} from 'elements/reducers/base.js';
 import * as issue from 'elements/reducers/issue.js';
 import 'elements/shared/mr-shared-styles.js';
