@@ -128,6 +128,24 @@
       "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57fd27b1_c9b3e742",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-25T01:42:33Z",
+      "side": 1,
+      "message": "\u003e Yes, it is potentially racy if more than one workers can process the same Task entity at the same time. However, Task entities are transactionally created and put into the TQ in scheduleAssignerTaskHandler().\n\nYes.\n\n\u003e \n\u003e In other words, there can be only one RunAssignerTask tqTask for a single Task entity, and it\u0027s a safe assumption that there can be only one TQ worker executing a Task with Running status at this time.\n\nNo. Not safe. TQ guarantees at least once execution, not at most once.\nThe latter is unlikely, yes, except during partial network (aka brain splits) which do happen.\n\n2 things follow from this:\n1. searchAndUpdateIssues should be idempotent. By its nature, I believe it is, but keep it in mind anyway.\n2. datastore.Put should be wrapped in a transaction if you care not to overwrite data.",
+      "parentUuid": "0c3859db_0e78394e",
+      "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
