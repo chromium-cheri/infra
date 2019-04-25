@@ -296,7 +296,7 @@ class RecipeAutorollerApi(recipe_api.RecipeApi):
 
     autoroll_settings = picked_details['spec']['autoroll_recipe_options']
 
-    upload_args = ['--send-mail']
+    upload_args = ['--send-mail', '--enable-auto-submit']
     if roll_result['trivial']:
       s = autoroll_settings['trivial']
       extra_tbr = s.get('tbr_emails')

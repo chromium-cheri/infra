@@ -361,6 +361,7 @@
       "RECIPE_REPO[depot_tools]/git_cl.py",
       "upload",
       "--send-mail",
+      "--enable-auto-submit",
       "--reviewers=foo@chromium.org,foo@bar.example.com,meep@example.com",
       "--r-owners",
       "--cq-dry-run",
