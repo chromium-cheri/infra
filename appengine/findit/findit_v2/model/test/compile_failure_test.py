@@ -4,13 +4,13 @@
 
 from datetime import datetime
 
+from buildbucket_proto import common_pb2
 from google.appengine.ext import ndb
 
 from findit_v2.model.compile_failure import CompileFailure
 from findit_v2.model.compile_failure import CompileFailureAnalysis
 from findit_v2.model.compile_failure import CompileFailureGroup
 from findit_v2.model.compile_failure import CompileRerunBuild
-from findit_v2.model.compile_failure import CompileFailureInRerunBuild
 from findit_v2.model.luci_build import LuciFailedBuild
 from findit_v2.services.failure_type import StepTypeEnum
 from waterfall.test import wf_testcase
@@ -159,12 +159,38 @@ class CompileFailureTest(wf_testcase.WaterfallTestCase):
     rerun_build = CompileRerunBuild.get_by_id(build_id)
     self.assertIsNotNone(rerun_build)
 
-    rerun_build.results = []
-    for target in self.target_entities:
-      result = CompileFailureInRerunBuild(
-          step_ui_name=target.step_ui_name,
-          output_targets=target.output_targets)
-      rerun_build.failures.append(result)
+    detailed_compile_failures = {
+        'compile': {
+            'failures': {
+                'target1 target2': {
+                    'output_targets': ['target1.o', 'target2.o'],
+                    'rule': 'CXX',
+                    'first_failed_build': {
+                        'id': 8000000000121,
+                        'number': 121,
+                        'commit_id': 'git_sha'
+                    },
+                    'last_passed_build': {
+                        'id': 8000000000120,
+                        'number': 120,
+                        'commit_id': 'git_sha'
+                    },
+                },
+            },
+            'first_failed_build': {
+                'id': 8000000000121,
+                'number': 121,
+                'commit_id': 'git_sha'
+            },
+            'last_passed_build': {
+                'id': 8000000000120,
+                'number': 120,
+                'commit_id': 'git_sha'
+            },
+        },
+    }
+    rerun_build.SaveRerunBuildResults(common_pb2.FAILURE,
+                                      detailed_compile_failures)
 
     result = rerun_build.GetFailedTargets()
     self.assertItemsEqual(['target1.o', 'target2.o'], result['compile'])

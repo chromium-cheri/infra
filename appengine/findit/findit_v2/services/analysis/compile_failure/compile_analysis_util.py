@@ -17,7 +17,6 @@ from findit_v2.model import luci_build
 from findit_v2.services import constants
 from findit_v2.services import projects
 from findit_v2.services.analysis import analysis_util
-from findit_v2.services import constants
 from findit_v2.services.failure_type import StepTypeEnum
 from services import git
 
@@ -544,7 +543,7 @@ def TriggerRerunBuilds(context, analyzed_build_id, referred_build):
                                                      output_targets)
     new_build = buildbucket_client.TriggerV2Build(
         rerun_builder, rerun_commit, input_properties, tags=rerun_tags)
-    if not new_build:
+    if not new_build:  # pragma: no cover
       logging.error(
           'Failed to trigger rerun build for %s in build %d,'
           'regression range: %s..%s', output_targets, analyzed_build_id,

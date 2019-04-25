@@ -4,8 +4,13 @@
 
 import logging
 
-from findit_v2.services.analysis.compile_failure import compile_analysis_util
+from buildbucket_proto import common_pb2
+
+from findit_v2.model.compile_failure import CompileRerunBuild
+from findit_v2.services import build_util
 from findit_v2.services import projects
+from findit_v2.services.analysis.compile_failure import compile_analysis_util
+from findit_v2.services.failure_type import StepTypeEnum
 
 
 def AnalyzeCompileFailure(context, build, compile_steps):
@@ -50,3 +55,27 @@ def AnalyzeCompileFailure(context, build, compile_steps):
                                             first_failures_in_current_build)
 
   compile_analysis_util.TriggerRerunBuilds(context, build.id, build)
+
+
+def ProcessRerunBuildResult(context, rerun_build):
+  project_api = projects.GetProjectAPI(context.luci_project_name)
+  assert project_api, 'Unsupported project {}'.format(context.luci_project_name)
+
+  rerun_build_entity = CompileRerunBuild.get_by_id(rerun_build.id)
+  if not rerun_build_entity:
+    logging.error('CompileRerunBuild entity for build %d missing.',
+                  rerun_build.id)
+    return False
+
+  detailed_compile_failures = {}
+  if rerun_build.status == common_pb2.FAILURE:
+    failed_steps = build_util.GetFailedStepsInBuild(context, rerun_build)
+    compile_steps = [
+        fs[0] for fs in failed_steps if fs[1] == StepTypeEnum.COMPILE
+    ]
+    detailed_compile_failures = project_api.GetCompileFailures(
+        rerun_build, compile_steps) if compile_steps else {}
+
+  rerun_build_entity.SaveRerunBuildResults(rerun_build.status,
+                                           detailed_compile_failures)
+  return True

@@ -167,7 +167,7 @@ class CompileFailureAnalysis(BaseFailureAnalysis, VersionedModel):
 
     # TODO: Use rerun builds to narrow down regression range in the change
     # of getting and processing rerun build results.
-    return None, None
+    return None, None  # pragma: no cover.
 
   def GetContext(self):
     return Context(
@@ -202,3 +202,15 @@ class CompileRerunBuild(LuciRerunBuild):
     """Gets a list of failed compile targets of each compile step that failed
       in the rerun build."""
     return _GetFailedTargets(self.failures)
+
+  def SaveRerunBuildResults(self, status, detailed_compile_failures):
+    """Saves the result of this rerun build."""
+    self.status = status
+
+    self.failures = []
+    for step_ui_name, step_info in detailed_compile_failures.iteritems():
+      for failure in step_info['failures'].itervalues():
+        failure_entity = CompileFailureInRerunBuild(
+            step_ui_name=step_ui_name, output_targets=failure['output_targets'])
+        self.failures.append(failure_entity)
+    self.put()
