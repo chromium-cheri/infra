@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "450e3b78_a3b2d1cb",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-25T19:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e931c943_68fa949a",
+      "range": {
+        "startLine": 215,
+        "startChar": 0,
+        "endLine": 217,
+        "endChar": 46
+      },
+      "revId": "d1da2ec7ef4d610e0d5d4e578ee49ad6c675f248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e03dcaf_f1363b5c",
         "filename": "infra/services/swarm_docker/containers.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6d65e5fd_ac497f53",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-25T19:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e03dcaf_f1363b5c",
+      "range": {
+        "startLine": 219,
+        "startChar": 6,
+        "endLine": 221,
+        "endChar": 42
+      },
+      "revId": "d1da2ec7ef4d610e0d5d4e578ee49ad6c675f248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "93496e03_d734af57",
         "filename": "infra/services/swarm_docker/containers.py",
         "patchSetId": 2
@@ -62,6 +110,24 @@
       "revId": "d1da2ec7ef4d610e0d5d4e578ee49ad6c675f248",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1593b5a7_950625ae",
+        "filename": "infra/services/swarm_docker/containers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-04-25T19:22:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93496e03_d734af57",
+      "revId": "d1da2ec7ef4d610e0d5d4e578ee49ad6c675f248",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
