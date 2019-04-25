@@ -85,6 +85,13 @@
     $(function() {
       document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
     });
+    $(document).ready(function(){
+      // Scroll to first uncovered line (if any).
+      uncovered = document.getElementsByClassName("uncovered-code");
+      if (uncovered.length > 0) {
+        uncovered[0].scrollIntoView();
+      }
+    });
   </script>
 </head>
 
