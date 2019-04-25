@@ -12,8 +12,11 @@ from google.protobuf.field_mask_pb2 import FieldMask
 from common.waterfall import buildbucket_client
 from findit_v2.model.compile_failure import CompileFailure
 from findit_v2.model.compile_failure import CompileFailureAnalysis
+from findit_v2.model.compile_failure import CompileRerunBuild
 from findit_v2.model import luci_build
+from findit_v2.services import constants
 from findit_v2.services import projects
+from findit_v2.services.analysis import analysis_util
 from findit_v2.services import constants
 from findit_v2.services.failure_type import StepTypeEnum
 from services import git
@@ -477,3 +480,88 @@ def SaveCompileAnalysis(context, build, first_failures_in_current_build):
       compile_failure_keys=compile_failure_keys)
   analysis.Save()
   return analysis
+
+
+def _GetRerunBuildInputProperties(context, referred_build, targets):
+  luci_project = context.luci_project_name
+  project_api = projects.GetProjectAPI(luci_project)
+  assert project_api, 'Unsupported project {}'.format(luci_project)
+
+  return project_api.GetCompileRerunBuildInputProperties(
+      referred_build, targets)
+
+
+def GetRerunBuildTags(analyzed_build_id):
+  return [{
+      'key': constants.RERUN_BUILD_PURPOSE_TAG_KEY,
+      'value': constants.COMPILE_RERUN_BUILD_PURPOSE
+  }, {
+      'key': 'analyzed_build_id',
+      'value': analyzed_build_id
+  }]
+
+
+def TriggerRerunBuilds(context, analyzed_build_id, referred_build):
+  """Triggers rerun builds for compile targets with different regression range.
+
+    Args:
+    context (findit_v2.services.context.Context): Scope of the analysis.
+    analyzed_build_id (int): Build id of the build that's being analyzed.
+    referred_build (buildbucket build.proto): Info about the build being
+      referred to trigger new rerun builds. This build could be the analyzed
+      build or a previous rerun build in the same analysis.
+  """
+  analysis = CompileFailureAnalysis.GetVersion(analyzed_build_id)
+  assert analysis, 'Failed to get CompileFailureAnalysis for build {}'.format(
+      analyzed_build_id)
+
+  # Gets updated regression range for the the targets based on rerun build
+  # results. The format is like:
+  # [
+  #   {
+  #     'output_targets':['target1', 'target2'],
+  #     'last_passed_commit': left_bound_commit,
+  #     'first_failed_commit': right_bound_commit},
+  #   {
+  #     'output_targets':['target3'],
+  #     'last_passed_commit': other_left_bound_commit,
+  #     'first_failed_commit': other_right_bound_commit},
+  # ]
+  updated_ranges = analysis.GetUpdatedRegressionRangesForTargets()
+  rerun_builder = luci_build.ParseBuilderId(analysis.rerun_builder_id)
+  rerun_tags = GetRerunBuildTags(analyzed_build_id)
+
+  # It's possible to require multiple rerun builds if previous rerun builds
+  # return different results on the failed compile targets. Though this case
+  # should be rare.
+  for target_with_range in updated_ranges:
+    last_passed_commit = target_with_range['last_passed_commit']
+    first_failed_commit = target_with_range['first_failed_commit']
+    output_targets = target_with_range['output_targets']
+    rerun_commit = analysis_util.BisectGitilesCommit(
+        context, last_passed_commit, first_failed_commit)
+    input_properties = _GetRerunBuildInputProperties(context, referred_build,
+                                                     output_targets)
+    new_build = buildbucket_client.TriggerV2Build(
+        rerun_builder, rerun_commit, input_properties, tags=rerun_tags)
+    if not new_build:
+      logging.error(
+          'Failed to trigger rerun build for %s in build %d,'
+          'regression range: %s..%s', output_targets, analyzed_build_id,
+          last_passed_commit.gitiles_id, first_failed_commit.gitiles_id)
+      continue
+
+    CompileRerunBuild.Create(
+        luci_project=rerun_builder.project,
+        luci_bucket=rerun_builder.bucket,
+        luci_builder=referred_build.builder.builder,
+        build_id=new_build.id,
+        legacy_build_number=new_build.number,
+        gitiles_host=rerun_commit.gitiles_host,
+        gitiles_project=rerun_commit.gitiles_project,
+        gitiles_ref=rerun_commit.gitiles_ref,
+        gitiles_id=rerun_commit.gitiles_id,
+        commit_position=rerun_commit.commit_position,
+        status=new_build.status,
+        create_time=new_build.create_time.ToDatetime(),
+        analyzed_build_id=analyzed_build_id).put()

@@ -48,3 +48,5 @@ def AnalyzeCompileFailure(context, build, compile_steps):
 
   compile_analysis_util.SaveCompileAnalysis(context, build,
                                             first_failures_in_current_build)
+
+  compile_analysis_util.TriggerRerunBuilds(context, build.id, build)

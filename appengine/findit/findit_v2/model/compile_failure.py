@@ -2,13 +2,28 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+from collections import defaultdict
+
 from google.appengine.ext import ndb
 
 from findit_v2.model.atomic_failure import AtomicFailure
 from findit_v2.model.base_failure_analysis import BaseFailureAnalysis
 from findit_v2.model.failure_group import BaseFailureGroup
 from findit_v2.model.gitiles_commit import GitilesCommit
+from findit_v2.model.luci_build import LuciRerunBuild
+from findit_v2.services.context import Context
 from gae_libs.model.versioned_model import VersionedModel
+
+
+def _GetFailedTargets(compile_failures):
+  """Gets a list of failed compile targets of each compile step."""
+  targets = defaultdict(list)
+  for target_obj in compile_failures:
+    targets[target_obj.step_ui_name].extend(target_obj.output_targets)
+  return {
+      step_ui_name: list(set(targets))
+      for step_ui_name, targets in targets.iteritems()
+  }
 
 
 class CompileFailure(AtomicFailure):
@@ -61,12 +76,10 @@ class CompileFailureGroup(BaseFailureGroup):
 
   @property
   def failed_targets(self):
-    """Gets a list of failed compile targets that are included in the group."""
+    """Gets a list of failed compile targets of each compile step that are
+      included in the group."""
     failed_target_objects = ndb.get_multi(self.compile_failure_keys)
-    targets = []
-    for target_obj in failed_target_objects:
-      targets.extend(target_obj.output_targets)
-    return list(set(targets))
+    return _GetFailedTargets(failed_target_objects)
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   @classmethod
@@ -98,6 +111,13 @@ class CompileFailureAnalysis(BaseFailureAnalysis, VersionedModel):
   """
   # Key to the failed targets this analysis analyzes.
   compile_failure_keys = ndb.KeyProperty(CompileFailure, repeated=True)
+
+  @property
+  def failed_targets(self):
+    """Gets a list of failed compile targets of each compile step that are
+      analyzed in the analysis."""
+    failed_target_objects = ndb.get_multi(self.compile_failure_keys)
+    return _GetFailedTargets(failed_target_objects)
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   @classmethod
@@ -132,3 +152,53 @@ class CompileFailureAnalysis(BaseFailureAnalysis, VersionedModel):
     instance.compile_failure_keys = compile_failure_keys
 
     return instance
+
+  def GetUpdatedRegressionRangesForTargets(self):
+    # Gets all existing rerun builds.
+    rerun_builds = CompileRerunBuild.query(
+        CompileRerunBuild.analyzed_build_id == self.build_id).order(
+            CompileRerunBuild.gitiles_commit.commit_position).fetch()
+    if not rerun_builds:
+      return [{
+          'output_targets': self.failed_targets,
+          'last_passed_commit': self.last_passed_commit,
+          'first_failed_commit': self.first_failed_commit
+      }]
+
+    # TODO: Use rerun builds to narrow down regression range in the change
+    # of getting and processing rerun build results.
+    return None, None
+
+  def GetContext(self):
+    return Context(
+        luci_project_name=self.luci_project,
+        gitiles_host=self.first_failed_commit.gitiles_host,
+        gitiles_project=self.first_failed_commit.gitiles_project,
+        gitiles_ref=self.first_failed_commit.gitiles_ref,
+        gitiles_id=self.first_failed_commit.gitiles_id)
+
+
+class CompileFailureInRerunBuild(ndb.Model):
+  """Atomic compile failure in a rerun build.
+
+  Since we only need to keep a simple record on what's failed in rerun build,
+  it's no need to reuse CompileFailure.
+  """
+  # Full step name.
+  step_ui_name = ndb.StringProperty()
+
+  # Output targets of one compile edge that the rerun build tested.
+  output_targets = ndb.StringProperty(repeated=True)
+
+
+class CompileRerunBuild(LuciRerunBuild):
+  """Class for a rerun build for a compile failure analysis."""
+
+  # Compile failures in the rerun build.
+  failures = ndb.LocalStructuredProperty(
+      CompileFailureInRerunBuild, repeated=True)
+
+  def GetFailedTargets(self):
+    """Gets a list of failed compile targets of each compile step that failed
+      in the rerun build."""
+    return _GetFailedTargets(self.failures)
