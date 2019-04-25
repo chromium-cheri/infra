@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bad33b5a_4cd3132f",
+        "filename": "appengine/monorail/framework/robots.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-04-25T21:43:20Z",
+      "side": 1,
+      "message": "Just to make it easy to see which version is reaching the client, it would be good to add a new comment to the robots.txt body that has some different string in it.  Or, you could even get fancy and include the app version id, or a time and date for the time that the handler runs.",
+      "revId": "29d2ef7fad0e65ee1339d06eb720bede9ca1eb5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "652e312f_daeefc1b",
+        "filename": "appengine/monorail/framework/robots.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-04-25T21:43:20Z",
+      "side": 1,
+      "message": "Should it have a final newline?",
+      "revId": "29d2ef7fad0e65ee1339d06eb720bede9ca1eb5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354bd741_db83f175",
+        "filename": "appengine/monorail/framework/robots.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-04-25T21:43:20Z",
+      "side": 1,
+      "message": "Please add a file-level docstring or one on this class.  I think it would be fair to say that this is expected to be a temporary change.  Once we get appengine to serve this file correctly, we may be able to go back to static file serving again.",
+      "revId": "29d2ef7fad0e65ee1339d06eb720bede9ca1eb5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
