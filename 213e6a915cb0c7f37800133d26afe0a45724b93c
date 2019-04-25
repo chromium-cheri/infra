@@ -16,6 +16,24 @@
       "revId": "213e6a915cb0c7f37800133d26afe0a45724b93c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f6195e_6a477138",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-25T22:04:44Z",
+      "side": 1,
+      "message": "I\u0027ve removed this code. I don\u0027t want to update these metrics, since it would probably interfere with monitoring if we decide to monitor on them.",
+      "parentUuid": "459cfc0b_aa13cf6d",
+      "revId": "213e6a915cb0c7f37800133d26afe0a45724b93c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
