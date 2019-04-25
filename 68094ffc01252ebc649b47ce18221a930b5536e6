@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e7591a3_dd9055dc",
+        "filename": "go/src/infra/appengine/arquebus/app/appengine/queue.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-25T01:45:22Z",
+      "side": 1,
+      "message": "sgtm.",
+      "revId": "68094ffc01252ebc649b47ce18221a930b5536e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5bfe1e74_4a2f75db",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-25T01:45:22Z",
+      "side": 1,
+      "message": "👍 good. But, let datastore.Put, or better yet, transaction retry several times (to avoid losing status on datastore network flukes).",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 3
+      },
+      "revId": "68094ffc01252ebc649b47ce18221a930b5536e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
