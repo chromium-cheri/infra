@@ -5,8 +5,9 @@
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
-import '../../chops/chops-dialog/chops-dialog.js';
+import 'elements/chops/chops-dialog/chops-dialog.js';
 import {store} from 'elements/reducers/base.js';
+import 'elements/chops/chops-chip/chops-chip.js';
 import * as issue from 'elements/reducers/issue.js';
 import * as project from 'elements/reducers/project.js';
 import '../mr-approval-card/mr-approval-card.js';
@@ -53,6 +54,10 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
             max-width: 100%;
           };
         }
+        chops-chip mr-field-values {
+          display: inline-block;
+          margin-left: 4px;
+        }
         h2 {
           margin: 0;
           font-size: var(--chops-large-font-size);
@@ -68,14 +73,6 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
           margin-left: 16px;
           font-size: var(--chops-main-font-size);
         }
-        .chip {
-          display: inline-block;
-          font-size: var(--chops-main-font-size);
-          padding: 0.25em 8px;
-          margin: 0 2px;
-          border-radius: 16px;
-          background: var(--chops-blue-gray-50);
-        }
         .phase-edit {
           padding: 0.1em 8px;
         }
@@ -87,7 +84,7 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
           </span>
           <template is="dom-if" if="[[_isPhaseWithMilestone(phaseName)]]">
             <template is="dom-repeat" items="[[fieldDefs]]" as="field">
-              <div class="chip">
+              <chops-chip>
                 [[field.fieldRef.fieldName]]:
                 <mr-field-values
                   name="[[field.fieldRef.fieldName]]"
@@ -95,7 +92,7 @@ export class MrPhase extends MetadataMixin(PolymerElement) {
                   values="[[_valuesForField(fieldValueMap, field.fieldRef.fieldName, phaseName)]]"
                   project-name="[[issueRef.projectName]]"
                 ></mr-field-values>
-              </div>
+              </chops-chip>
             </template>
             <em hidden\$="[[!_nextDate]]">
               [[_dateDescriptor]]

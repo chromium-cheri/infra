@@ -9,11 +9,13 @@ import {fieldTypes} from 'elements/shared/field-types.js';
 import {arrayDifference, equalsIgnoreCase} from 'elements/shared/helpers.js';
 
 import 'elements/shared/mr-shared-styles.js';
+import './mr-chip-input.js';
 import './mr-multi-input.js';
 import './mr-multi-checkbox.js';
 
 const BASIC_INPUT = 'BASIC_INPUT';
 const MULTI_INPUT = 'MULTI_INPUT';
+const CHIP_INPUT = 'CHIP_INPUT';
 const CHECKBOX_INPUT = 'CHECKBOX_INPUT';
 const SELECT_INPUT = 'SELECT_INPUT';
 
@@ -35,6 +37,7 @@ export class MrEditField extends PolymerElement {
         :host([hidden]) {
           display: none;
         }
+        mr-chip-input,
         mr-multi-input {
           width: 95%;
         }
@@ -47,7 +50,6 @@ export class MrEditField extends PolymerElement {
         hidden$="[[!_inputIsWidget(_widgetType, 'CHECKBOX_INPUT')]]"
         options="[[options]]"
         values="[[_cloneValues(initialValues)]]"
-        on-change="_onChange"
       ></mr-multi-checkbox>
 
       <select
@@ -70,6 +72,17 @@ export class MrEditField extends PolymerElement {
         </template>
       </select>
 
+      <mr-chip-input
+        hidden$="[[!_inputIsWidget(_widgetType, 'CHIP_INPUT')]]"
+        immutable-values="[[derivedValues]]"
+        values="[[_cloneValues(initialValues)]]"
+        ac-type="[[_acType]]"
+        autocomplete="[[_computeDomAutocomplete(_acType)]]"
+        placeholder="Add [[name]]..."
+        on-change="_onChange"
+        on-blur="_onChange"
+      ></mr-chip-input>
+
       <mr-multi-input
         hidden$="[[!_inputIsWidget(_widgetType, 'MULTI_INPUT')]]"
         immutable-values="[[derivedValues]]"
@@ -77,8 +90,8 @@ export class MrEditField extends PolymerElement {
         name="[[name]]"
         add-entry-text="Add [[name]]"
         type="[[_html5InputType]]"
-        ac-type="[[acType]]"
-        autocomplete="[[_domAutocomplete]]"
+        ac-type="[[_acType]]"
+        autocomplete="[[_computeDomAutocomplete(_acType)]]"
         on-change="_onChange"
         on-blur="_onChange"
       ></mr-multi-input>
@@ -88,8 +101,8 @@ export class MrEditField extends PolymerElement {
         id="editInput"
         type$="[[_html5InputType]]"
         value$="[[_initialValue]]"
-        data-ac-type$="[[acType]]"
-        autocomplete$="[[_domAutocomplete]]"
+        data-ac-type$="[[_acType]]"
+        autocomplete$="[[_computeDomAutocomplete(_acType)]]"
         placeholder$="[[placeholder]]"
         on-keyup="_onChange"
         on-focus="_runLegacyAcFocus"
@@ -135,13 +148,13 @@ export class MrEditField extends PolymerElement {
         type: Array,
         value: () => [],
       },
-      _domAutocomplete: {
-        type: String,
-        computed: '_computeDomAutocomplete(acType)',
-      },
       _widgetType: {
         type: String,
-        computed: '_computeWidgetType(type, multi)',
+        computed: '_computeWidgetType(type, multi, _acType)',
+      },
+      _acType: {
+        type: String,
+        computed: '_computeAcType(type, multi, acType)',
       },
       _html5InputType: {
         type: String,
@@ -214,7 +227,7 @@ export class MrEditField extends PolymerElement {
     return this._getSingleValue(this.getValues());
   }
 
-  _computeWidgetType(type, multi) {
+  _computeWidgetType(type, multi, acType) {
     if (type === fieldTypes.ENUM_TYPE) {
       if (multi) {
         return CHECKBOX_INPUT;
@@ -222,7 +235,12 @@ export class MrEditField extends PolymerElement {
       return SELECT_INPUT;
     } else {
       if (multi) {
-        return MULTI_INPUT;
+        if (!acType && [fieldTypes.STR_TYPE, fieldTypes.DATE_TYPE,
+          fieldTypes.URL_TYPE].includes(type)
+        ) {
+          return MULTI_INPUT;
+        }
+        return CHIP_INPUT;
       }
       return BASIC_INPUT;
     }
@@ -238,6 +256,8 @@ export class MrEditField extends PolymerElement {
         return this.shadowRoot.querySelector('mr-multi-checkbox');
       case SELECT_INPUT:
         return this.shadowRoot.querySelector('#editSelect');
+      case CHIP_INPUT:
+        return this.shadowRoot.querySelector('mr-chip-input');
       case MULTI_INPUT:
         return this.shadowRoot.querySelector('mr-multi-input');
       case BASIC_INPUT:
@@ -248,6 +268,13 @@ export class MrEditField extends PolymerElement {
 
   _computeIsSelected(initialValue, optionName) {
     return initialValue === optionName;
+  }
+
+  _computeAcType(type, multi, acType) {
+    if (type === fieldTypes.USER_TYPE) {
+      return multi ? 'member' : 'owner';
+    }
+    return acType;
   }
 
   _computeHtml5InputType(type) {

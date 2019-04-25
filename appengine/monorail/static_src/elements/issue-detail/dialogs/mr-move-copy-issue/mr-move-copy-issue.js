@@ -8,8 +8,8 @@ import {PolymerElement, html} from '@polymer/polymer';
 
 import {connectStore} from 'elements/reducers/base.js';
 import * as issue from 'elements/reducers/issue.js';
-import '../../../chops/chops-button/chops-button.js';
-import '../../../chops/chops-dialog/chops-dialog.js';
+import 'elements/chops/chops-button/chops-button.js';
+import 'elements/chops/chops-dialog/chops-dialog.js';
 import 'elements/shared/mr-shared-styles.js';
 
 export class MrMoveCopyIssue extends connectStore(PolymerElement) {

@@ -5,7 +5,7 @@
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
 
-import '../../../chops/chops-dialog/chops-dialog.js';
+import 'elements/chops/chops-dialog/chops-dialog.js';
 import {store, connectStore} from 'elements/reducers/base.js';
 import * as issue from 'elements/reducers/issue.js';
 import * as user from 'elements/reducers/user.js';
