@@ -16,6 +16,24 @@
       "revId": "7c9fba982956d3fd5ebd1b5a2d14ef6db067c88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6c65ece_08bfe640",
+        "filename": "appengine/findit/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-26T18:31:17Z",
+      "side": 1,
+      "message": "We better not make the assumption that there is a 1:1 relationship between Gerrit project and luci project. Both chrome and chromium luci projects check out \u0027chromium/src\u0027 gerrit project (gerrit repository more accurately) and I think it\u0027s reasonable that some builders under either of them may check out a base repo other than chromium/src.\n\nIf that makes sense I\u0027ll add two more fields: \u0027luci_project\u0027 and \u0027bucket\u0027",
+      "parentUuid": "721f76c1_5d69819d",
+      "revId": "7c9fba982956d3fd5ebd1b5a2d14ef6db067c88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
