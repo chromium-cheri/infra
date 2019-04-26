@@ -22,11 +22,42 @@
     "cmd": [
       "python",
       "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/builder/src"
+    ],
+    "infra_step": true,
+    "name": "ensure src"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
+      "RECIPE_MODULE[recipe_engine::file]/resources/fileutil.py",
+      "--json-output",
+      "/path/to/tmp/json",
+      "ensure-directory",
+      "--mode",
+      "0777",
+      "[CACHE]/builder/work_dir"
+    ],
+    "infra_step": true,
+    "name": "ensure work_dir"
+  },
+  {
+    "cmd": [
+      "python",
+      "-u",
       "RECIPE_REPO[depot_tools]/gclient.py",
       "config",
       "--spec",
       "cache_dir = '[CACHE]/git'\nsolutions = [{'deps_file': '.DEPS.git', 'managed': True, 'name': 'infra', 'url': 'https://chromium.googlesource.com/infra/infra.git'}]"
     ],
+    "cwd": "[CACHE]/builder/src",
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -56,6 +87,7 @@
       "--output-json",
       "/path/to/tmp/json"
     ],
+    "cwd": "[CACHE]/builder/src",
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -86,6 +118,7 @@
       "user.name",
       "local_bot"
     ],
+    "cwd": "[CACHE]/builder/src",
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -105,6 +138,7 @@
       "user.email",
       "local_bot@example.com"
     ],
+    "cwd": "[CACHE]/builder/src",
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -120,7 +154,7 @@
       "RECIPE_REPO[depot_tools]/gclient.py",
       "runhooks"
     ],
-    "cwd": "[START_DIR]/infra",
+    "cwd": "[CACHE]/builder/src",
     "env_suffixes": {
       "PATH": [
         "RECIPE_REPO[depot_tools]"
@@ -132,12 +166,12 @@
     "cmd": [
       "python",
       "-u",
-      "[START_DIR]/infra/run.py",
+      "[CACHE]/builder/src/infra/run.py",
       "infra.services.git_cache_updater",
       "--repo",
       "https://chromium.googlesource.com/apps",
       "--work-dir",
-      "[START_DIR]/cache_dir"
+      "[CACHE]/builder/work_dir"
     ],
     "env": {
       "GIT_HTTP_LOW_SPEED_LIMIT": "0",
@@ -154,12 +188,12 @@
     "cmd": [
       "python",
       "-u",
-      "[START_DIR]/infra/run.py",
+      "[CACHE]/builder/src/infra/run.py",
       "infra.services.git_cache_updater",
       "--repo",
       "https://chromium.googlesource.com/chromium/src",
       "--work-dir",
-      "[START_DIR]/cache_dir"
+      "[CACHE]/builder/work_dir"
     ],
     "env": {
       "GIT_HTTP_LOW_SPEED_LIMIT": "0",
@@ -176,12 +210,12 @@
     "cmd": [
       "python",
       "-u",
-      "[START_DIR]/infra/run.py",
+      "[CACHE]/builder/src/infra/run.py",
       "infra.services.git_cache_updater",
       "--repo",
       "https://chromium.googlesource.com/foo/bar",
       "--work-dir",
-      "[START_DIR]/cache_dir"
+      "[CACHE]/builder/work_dir"
     ],
     "env": {
       "GIT_HTTP_LOW_SPEED_LIMIT": "0",
