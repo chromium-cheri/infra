@@ -85,6 +85,19 @@
     $(function() {
       document.getElementById('app').userInfo = {{ (user_info or {}) | tojson | safe }};
     });
+    window.addEventListener('load', function(){
+      // Scroll to first uncovered line (if any).
+      // Use the uncovered-count class, as this one is not used by the legend
+      // (which is at the top of the page).
+      // Delay this by one second to avoid conflicts the polymer element code
+      // that resets the scroll.
+      setTimeout(function() {
+        var uncovered = document.getElementsByClassName("uncovered-count");
+        if (uncovered.length > 0) {
+          uncovered[0].scrollIntoView();
+        }
+      }, 1000);
+    })
   </script>
 </head>
 
