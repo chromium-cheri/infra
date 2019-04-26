@@ -4,8 +4,7 @@
 
 import '@polymer/polymer/polymer-legacy.js';
 import {PolymerElement, html} from '@polymer/polymer';
-import {Debouncer} from '@polymer/polymer/lib/utils/debounce.js';
-import {timeOut} from '@polymer/polymer/lib/utils/async.js';
+import debounce from 'debounce';
 
 import 'elements/chops/chops-button/chops-button.js';
 import 'elements/framework/mr-upload/mr-upload.js';
@@ -549,7 +548,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
     super.disconnectedCallback();
 
     if (this._debouncedOnChange) {
-      this._debouncedOnChange.cancel();
+      this._debouncedOnChange.clear();
     }
 
     store.dispatch(ui.reportDirtyForm(this.formName, false));
@@ -694,10 +693,8 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
   }
 
   _onChange() {
-    this._debouncedOnChange = Debouncer.debounce(
-      this._debouncedOnChange,
-      timeOut.after(400),
-      () => {
+    if (!this._debouncedOnChange) {
+      this._debouncedOnChange = debounce(() => {
         // Don't run this functionality if the element has disconnected.
         if (!this.isConnected) return;
         const delta = this.getDelta();
@@ -705,7 +702,9 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
         store.dispatch(ui.reportDirtyForm(
           this.formName, !isEmptyObject(delta) || Boolean(commentContent)));
         this.dispatchEvent(new CustomEvent('change', {detail: {delta}}));
-      });
+      }, 400);
+    }
+    this._debouncedOnChange();
   }
 
   _addListChangesToDelta(delta, inputId, addedKey, removedKey, mapFn) {
