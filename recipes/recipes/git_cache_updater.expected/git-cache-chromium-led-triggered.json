@@ -118,7 +118,7 @@
       "--repo",
       "https://chromium.googlesource.com/v8/v8",
       "--work-dir",
-      "[START_DIR]/cache_dir"
+      "[CACHE]/builder"
     ],
     "env": {
       "GIT_HTTP_LOW_SPEED_LIMIT": "0",

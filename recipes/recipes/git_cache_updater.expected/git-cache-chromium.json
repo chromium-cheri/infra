@@ -137,7 +137,7 @@
       "--repo",
       "https://chromium.googlesource.com/apps",
       "--work-dir",
-      "[START_DIR]/cache_dir"
+      "[CACHE]/builder"
     ],
     "env": {
       "GIT_HTTP_LOW_SPEED_LIMIT": "0",
@@ -159,7 +159,7 @@
       "--repo",
       "https://chromium.googlesource.com/chromium/src",
       "--work-dir",
-      "[START_DIR]/cache_dir"
+      "[CACHE]/builder"
     ],
     "env": {
       "GIT_HTTP_LOW_SPEED_LIMIT": "0",
@@ -181,7 +181,7 @@
       "--repo",
       "https://chromium.googlesource.com/foo/bar",
       "--work-dir",
-      "[START_DIR]/cache_dir"
+      "[CACHE]/builder"
     ],
     "env": {
       "GIT_HTTP_LOW_SPEED_LIMIT": "0",

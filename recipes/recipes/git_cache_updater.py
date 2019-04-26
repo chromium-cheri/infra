@@ -82,10 +82,10 @@ def RunSteps(api, bucket, repo_urls):
             [
               'infra.services.git_cache_updater',
               '--repo', url,
-            '--work-dir', api.path['start_dir'].join('cache_dir')
-          ],
-          # It's fine for this to fail, just move on to the next one.
-          ok_ret='any')
+              '--work-dir', api.path['cache'].join('builder'),
+            ],
+            # It's fine for this to fail, just move on to the next one.
+            ok_ret='any')
 
 
 def GenTests(api):
