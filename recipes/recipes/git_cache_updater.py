@@ -11,6 +11,7 @@ DEPS = [
   'depot_tools/gclient',
   'recipe_engine/buildbucket',
   'recipe_engine/context',
+  'recipe_engine/file',
   'recipe_engine/json',
   'recipe_engine/path',
   'recipe_engine/properties',
@@ -58,10 +59,17 @@ def RunSteps(api, bucket, repo_urls):
     repo_urls = list_host_repos(
         api, BUILDER_MAPPING[api.buildbucket.builder_name])
 
-  api.gclient.set_config('infra')
-  api.gclient.c.solutions[0].revision = 'origin/master'
-  api.gclient.checkout()
-  api.gclient.runhooks()
+  builder_cache = api.path['cache'].join('builder')
+  src = builder_cache.join('src')
+  work_dir = builder_cache.join('work_dir')
+  api.file.ensure_directory(src)
+  api.file.ensure_directory(work_dir)
+
+  with api.context(cwd=src):
+    api.gclient.set_config('infra')
+    api.gclient.c.solutions[0].revision = 'origin/master'
+    api.gclient.checkout()
+    api.gclient.runhooks()
 
   # Turn off the low speed limit, since checkout will be long.
   env = {
@@ -78,14 +86,14 @@ def RunSteps(api, bucket, repo_urls):
       for url in repo_urls:
         api.python(
             'Updating %s' % url,
-            api.path['start_dir'].join('infra', 'run.py'),
+            src.join('infra', 'run.py'),
             [
               'infra.services.git_cache_updater',
               '--repo', url,
-            '--work-dir', api.path['start_dir'].join('cache_dir')
-          ],
-          # It's fine for this to fail, just move on to the next one.
-          ok_ret='any')
+              '--work-dir', work_dir,
+            ],
+            # It's fine for this to fail, just move on to the next one.
+            ok_ret='any')
 
 
 def GenTests(api):
