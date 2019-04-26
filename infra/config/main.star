@@ -26,7 +26,7 @@ Includes CI configs for the following subprojects:
   * https://chromium.googlesource.com/infra/testing/expect_tests
 """
 
-lucicfg.check_version('1.7.1', 'Please update depot_tools')
+lucicfg.check_version('1.7.3', 'Please update depot_tools')
 
 
 # Tell lucicfg what files it is allowed to touch.
@@ -161,3 +161,20 @@ exec('//subprojects/luci-py.star')
 exec('//subprojects/recipe_engine.star')
 exec('//subprojects/tarballs.star')
 exec('//subprojects/wpt.star')
+
+
+load('@proto//google/protobuf/duration.proto', duration_pb='google.protobuf')
+load("@proto//luci/cq/project_config.proto", cq_pb="cq.config")
+def cqg(ctx):
+  # Temporary hack to generate CrOS migration options.
+  cfg = ctx.output.get('commit-queue.cfg')
+  cfg.config_groups[1].allow_cq_depend = 1  # == Toggle.YES.
+  cfg.config_groups[1].combine_cls = cq_pb.CombineCLs(
+      stabilization_delay = duration_pb.Duration(
+        seconds=300,
+      )
+  )
+  cfg.config_groups[1].gerrit[0].projects[0].cros_migration = cq_pb.ConfigGroup.Gerrit.Project.CrOSMigration(
+      luci_percentage = 10.0,
+  )
+lucicfg.generator(cqg)
