@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a69035d8_22f3e317",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-convert-issue/mr-convert-issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-27T00:17:57Z",
+      "side": 1,
+      "message": "This was because of an issue I ran into while running tests where the dialog would be undefined during the test. In particular, since update() would call close(), then close() would end up being indirectly called during the tests, which lead to a null pointer issue. \n\nI believe in this case close() would call before the first element.updateComplete finished as well, leading to it being called before the initial dom had been rendered. However, I\u0027m not sure yet why this issue only happened during tests and not when using the element live. \n\nLit-element\u0027s rendering is compeltely async, which does change a lot of small things, so I think there\u0027s probably something I\u0027m missing here.",
+      "revId": "17a75a074aa1e431d84cdee8f3471d72cbe40441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
