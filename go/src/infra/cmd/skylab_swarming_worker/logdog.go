@@ -9,10 +9,12 @@ import (
 	"io"
 	"log"
 	"os"
+	"path/filepath"
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/logdog/common/types"
 
+	"infra/cmd/skylab_swarming_worker/internal/fifo"
 	"infra/cmd/skylab_swarming_worker/internal/logdog"
 )
 
@@ -38,6 +40,22 @@ func openLogDogWriter(ctx context.Context, annotationURL string) (writeCloser, e
 		return writeCloser{}, errors.Annotate(err, "open LogDog writer for %s", annotationURL).Err()
 	}
 	return writeCloser{c: lc, w: lc.Stdout()}, nil
+}
+
+func setUpFifo(dir string, annotStream writeCloser) (fc fifo.Copier, path string, err error) {
+	// Set up FIFO, pipe, and goroutines like so:
+	//
+	//        worker -> LogDog pipe
+	//                      ^
+	// lucifer -> FIFO -go-/
+	//
+	// Both the worker and Lucifer need to write to LogDog.
+	fifoPath := filepath.Join(dir, "logdog.fifo")
+	fc, err = fifo.NewCopier(annotWriter, fifoPath)
+	if err != nil {
+		return nil, nil, err
+	}
+	return
 }
 
 type writeCloser struct {

@@ -35,6 +35,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 
@@ -44,7 +45,6 @@ import (
 
 	"infra/cmd/skylab_swarming_worker/internal/autotest/constants"
 	"infra/cmd/skylab_swarming_worker/internal/event"
-	"infra/cmd/skylab_swarming_worker/internal/fifo"
 	"infra/cmd/skylab_swarming_worker/internal/flagx"
 	"infra/cmd/skylab_swarming_worker/internal/lucifer"
 	"infra/cmd/skylab_swarming_worker/internal/swmbot"
@@ -68,6 +68,7 @@ type args struct {
 	xClientTest         bool
 	xKeyvals            map[string]string
 	xProvisionLabels    []string
+	xChildTaskBots      []string
 	xTestArgs           string
 }
 
@@ -88,6 +89,8 @@ func parseArgs() *args {
 		"JSON string of job keyvals")
 	flag.StringVar(&a.xTestArgs, "test-args", "",
 		"Test args (meaning depends on test)")
+	flag.Var(lflag.CommaList(&a.xChildTaskBots), "child-bots",
+		"Bot FQDNs for additional bots to be used in the task.")
 	flag.Parse()
 
 	return a
@@ -100,6 +103,14 @@ func mainInner(a *args) error {
 	// Set up Go logger for LUCI libraries.
 	ctx = gologger.StdConfig.Use(ctx)
 	b := swmbot.GetInfo()
+	childInfo := make([]*swmbot.Info, len(a.xChildTaskBots))
+	for i, fqdn := range a.xChildTaskBots {
+		// this stands in for something more complicated that would
+		// actually work
+		ch := make(chan swmbot.Info)
+		childInfo[i] = swmbot.GetRemoteInfo(fqdn, ch)
+	}
+
 	// TODO(ayatane): Support -admin-service flag while it's being
 	// replaced by the ADMIN_SERVICE envvar.
 	if a.adminService != "" {
@@ -120,8 +131,55 @@ func mainInner(a *args) error {
 		return err
 	}
 	defer i.Close()
+
+	abortSocketPath := filepath.Join(i.ResultsDir, "abort_sock")
+	for idx, info := range childInfo {
+		task := choosePrejobTask(defaultTaskControl, true, false)
+		if task == constants.NoTask {
+			continue
+		}
+		name := task.String()
+
+		hi, err := harness.Open(ctx, info, ho...)
+		hi.ResultsDir = filepath.Join(i.ResultsDir, hi.DUTName)
+		if err != nil {
+			return err
+		}
+		defer hi.Close()
+
+		cTA := lucifer.TaskArgs{
+			AbortSock:  abortSocketPath,
+			GCPProject: gcpProject,
+			ResultsDir: hi.ResultsDir,
+		}
+		childAnnotURL := ""
+		if a.logdogAnnotationURL != "" {
+			childAnnotURL := path.Join(a.logdogAnnotationURL, hi.DUTName)
+			childAnnotWriter, err := openLogDogWriter(ctx, childAnnotURL)
+			if err != nil {
+				return err
+			}
+
+			cFC, cFifoPath, err := setUpFifo(
+				hi.ResultsDir, childAnnotWriter)
+			if err != nil {
+				return err
+			}
+			cTA.LogDogFile = cFifoPath
+			go func() {
+				defer cFC.Close()
+				err := runAdminTask(hi, name, childAnnotWriter, cTA)
+				if err != nil {
+					return err
+				}
+				if err := hi.Close(); err != nil {
+					return err
+				}
+			}()
+		}
+	}
 	ta := lucifer.TaskArgs{
-		AbortSock:  filepath.Join(i.ResultsDir, "abort_sock"),
+		AbortSock:  abortSocketPath,
 		GCPProject: gcpProject,
 		ResultsDir: i.ResultsDir,
 	}
@@ -133,8 +191,7 @@ func mainInner(a *args) error {
 		// lucifer -> FIFO -go-/
 		//
 		// Both the worker and Lucifer need to write to LogDog.
-		fifoPath := filepath.Join(i.ResultsDir, "logdog.fifo")
-		fc, err := fifo.NewCopier(annotWriter, fifoPath)
+		fc, fifoPath, err := setUpFifo(i.ResultsDir, annotWriter)
 		if err != nil {
 			return err
 		}
@@ -179,13 +236,15 @@ func getAdminTask(name string) (task string, ok bool) {
 	return "", false
 }
 
+defaultTaskControl := prejobTaskControl{
+	runReset:     true,
+	rebootBefore: RebootAlways,
+}
+
 // runTest runs a test.
 func runTest(i *harness.Info, a *args, logdogOutput io.Writer, ta lucifer.TaskArgs) (err error) {
 	// TODO(ayatane): Always reboot between each test for now.
-	tc := prejobTaskControl{
-		runReset:     true,
-		rebootBefore: RebootAlways,
-	}
+	tc := defaultTaskControl
 	r := lucifer.TestArgs{
 		TaskArgs:           ta,
 		Hosts:              []string{i.DUTName},

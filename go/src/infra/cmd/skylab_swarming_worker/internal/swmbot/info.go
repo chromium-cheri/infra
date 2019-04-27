@@ -59,6 +59,23 @@ func GetInfo() *Info {
 	}
 }
 
+// ServeRemoteInfo passes the Info of the current bot to another using a
+// shared channel. Nonfunctional placeholder for a version with a more
+// robust message-passing method, probably a protobuf.
+
+func ServeRemoteInfo(c chan Info) *Info {
+	myinfo := GetInfo()
+	c <- *myinfo
+	return myinfo
+}
+
+// GetRemoteInfo queries another bot for its Info. Nonfunctional placeholder
+// for a version with a more robust message-passing method, probably a protobuf.
+func GetRemoteInfo(_ string, c chan Info) *Info {
+	v := <-c
+	return &v
+}
+
 // Inventory describes where to find the tools and data for inventory
 // information.
 type Inventory struct {
