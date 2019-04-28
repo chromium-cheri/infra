@@ -709,6 +709,15 @@ class TaskDefTest(BaseTest):
         slices[0]['properties']['dimensions'],
     )
 
+  def test_override_executable_version(self):
+    build = test_util.build(executable=dict(cipd_version='canary'))
+    slice = self.prepare_task_def(build)['task_slices'][0]
+    (pkg,) = [
+      p for p in slice['properties']['cipd_input']['packages']
+      if p['package_name'] == 'infra/recipe_bundle'
+    ]
+    self.assertEqual(pkg['version'], 'canary')
+
   def test_override_dimensions(self):
     build = test_util.build(
         for_creation=True,
