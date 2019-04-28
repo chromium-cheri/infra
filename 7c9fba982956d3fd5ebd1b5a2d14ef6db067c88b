@@ -34,6 +34,24 @@
       "revId": "7c9fba982956d3fd5ebd1b5a2d14ef6db067c88b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fad4399_7bbf2102",
+        "filename": "appengine/findit/common/monitoring.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-04-28T22:37:20Z",
+      "side": 1,
+      "message": "Gerrit projects and LUCI projects are orthogonal, and strictly speaking are M:M\n\nfull builder identity is \"\u003cluci project\u003e/\u003cbucket\u003e/\u003cbuilder\u003e\"\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/8410ae3a6c8e0158fa3b2edfa22363c517404794/buildbucket/proto/build.proto#314\n\nplease consider using a string of this format here\n\nnote that you can still filter by project or project+bucket using a regexp matcher in Mash",
+      "parentUuid": "c6c65ece_08bfe640",
+      "revId": "7c9fba982956d3fd5ebd1b5a2d14ef6db067c88b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
