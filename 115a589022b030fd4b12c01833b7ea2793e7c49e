@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9315ac2c_fe0a1e6b",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-button/chops-button.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-29T18:28:15Z",
+      "side": 1,
+      "message": "This is polymer, right?",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "115a589022b030fd4b12c01833b7ea2793e7c49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebc6c9b6_8509869a",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-button/chops-button.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-29T18:28:15Z",
+      "side": 1,
+      "message": "why?",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 26
+      },
+      "revId": "115a589022b030fd4b12c01833b7ea2793e7c49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc90d409_5d2d0b6c",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-04-29T18:28:15Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 71,
+        "startChar": 7,
+        "endLine": 72,
+        "endChar": 25
+      },
+      "revId": "115a589022b030fd4b12c01833b7ea2793e7c49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
