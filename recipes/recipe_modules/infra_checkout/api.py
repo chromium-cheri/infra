@@ -52,8 +52,10 @@ class InfraCheckoutApi(recipe_api.RecipeApi):
 
     with self.m.context(cwd=path):
       self.m.gclient.set_config(gclient_config_name)
+      kwargs.setdefault('set_output_commit', True)
       bot_update_step = self.m.bot_update.ensure_checkout(
-          patch_root=patch_root, **kwargs)
+          patch_root=patch_root,
+          **kwargs)
 
     class Checkout(object):
       @property
