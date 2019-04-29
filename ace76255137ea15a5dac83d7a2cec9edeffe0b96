@@ -248,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "d8a1c090_9db2796c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-29T22:57:34Z",
+      "side": 1,
+      "message": "I\u0027m deputy, and I\u0027m having trouble coming up with a response other than nonono, that\u0027s not how it works.\n\nThe concept of task here is how it\u0027s represented in Swarming.  A multi-DUT task is one task.  Thus, it must handle logdog as one task, and your suggestion for the logdog/milo comment \"simply doesn\u0027t work\"; I can elaborate in chat if need be.\n\nlucifer (and by extensions skylab worker and Autotest) aren\u0027t designed to handle \"component tasks\" as you say.\n\nI guess the short answer is that all of the parts, Swarming, LogDog, Milo, Autotest, Skylab worker, and lucifer, have certain expectations about how things are laid out, and doing it this way breaks them.\n\nI can elaborate in chat; although I\u0027m deputy this week so may not have a sufficient block of time.",
+      "parentUuid": "c589366a_828c7455",
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "743dd6cd_a6a381ed",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
