@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08080bdd_c0f55193",
+        "filename": "appengine/cr-buildbucket/validation.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-29T19:45:59Z",
+      "side": 1,
+      "message": "maybe _check_falsehood ?",
+      "range": {
+        "startLine": 566,
+        "startChar": 4,
+        "endLine": 566,
+        "endChar": 20
+      },
+      "revId": "2ce4ee52303bf51c637bd619df4562f935a68e15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
