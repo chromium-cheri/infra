@@ -22,6 +22,30 @@
       "revId": "b46392144e8ce1bbec2bd96bcdf7e8c0bd9d96fd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb6b3954_e9de6a13",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-29T23:31:52Z",
+      "side": 1,
+      "message": "Hmm, this seems to work with either an attribute or a property. I\u0027ll leave it as a property for now.",
+      "parentUuid": "b8b3ada1_b49fe060",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 95,
+        "endChar": 22
+      },
+      "revId": "b46392144e8ce1bbec2bd96bcdf7e8c0bd9d96fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
