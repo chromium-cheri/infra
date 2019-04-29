@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4f9ff048_72fa8e6a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-04-29T22:31:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ddd292f7_09be4fc7",
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "977c5246_01456c47",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25c943ee_dcfd432d",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-04-29T22:31:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "977c5246_01456c47",
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "57313d5a_0d755083",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-04-29T22:31:48Z",
+      "side": 1,
+      "message": "I just copied the format used elsewhere in the code, but sure.",
+      "parentUuid": "fa34d7f0_231f2816",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a3f56482_36daa0cd",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "d9505187_55790fde",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-04-29T22:31:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "a3f56482_36daa0cd",
+      "range": {
+        "startLine": 92,
+        "startChar": 29,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51034725_9e497912",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
@@ -93,6 +177,30 @@
       "writtenOn": "2019-04-29T22:17:34Z",
       "side": 1,
       "message": "This will (completely mess up/not work with) the Milo UI.  There is only one logdog annotation stream per Swarming task (the one created on line 120); all of these new ones you create will be ignored.\n\nThis is part of the meta-reason below about lucifer running all of the task logic.",
+      "range": {
+        "startLine": 158,
+        "startChar": 28,
+        "endLine": 158,
+        "endChar": 44
+      },
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "423a7615_4fd34eee",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-04-29T22:31:48Z",
+      "side": 1,
+      "message": "If the only thing this actually breaks is the Milo UI, I think that\u0027s a completely acceptable price and I\u0027ll help them with it if necessary. We\u0027re legitimately doing multiple things; Milo can deal with the complications of displaying info for each of them. It\u0027s not like any of this is doing a task Milo doesn\u0027t know how to track by itself, there are standalone prejob tasks all the time.",
+      "parentUuid": "51034725_9e497912",
       "range": {
         "startLine": 158,
         "startChar": 28,
@@ -122,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "c589366a_828c7455",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-04-29T22:31:48Z",
+      "side": 1,
+      "message": "I think it should be here for the same reasons. This is a task with many parts, each of which is a standard task. So split it up into the component tasks and hand them each to lucifer.",
+      "parentUuid": "f2fb9c44_fa9b46ac",
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "743dd6cd_a6a381ed",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
@@ -136,6 +262,24 @@
       "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3178a8b_548f96e8",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-04-29T22:31:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "743dd6cd_a6a381ed",
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
