@@ -72,6 +72,13 @@ gsubtreed_cron(
     target_repo = 'https://chromium.googlesource.com/external/github.com/llvm-mirror/clang',
 )
 gsubtreed_cron(
+    name = 'gsubtreed-selenium',
+    # Use llvm-clang account so as to not make a new one, and to share an account
+    # with the other gsubtreed processing a github mirror repo.
+    service_account = 'gsubtreed-llvm-clang@chops-service-accounts.iam.gserviceaccount.com',
+    target_repo = 'https://chromium.googlesource.com/external/github.com/SeleniumHQ/selenium',
+)
+gsubtreed_cron(
     name = 'gsubtreed-infra',
     service_account = 'gsubtreed-infra-infra@chops-service-accounts.iam.gserviceaccount.com',
     target_repo = 'https://chromium.googlesource.com/infra/infra',
