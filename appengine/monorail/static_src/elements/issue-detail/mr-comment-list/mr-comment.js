@@ -89,7 +89,7 @@ export class MrComment extends connectStore(PolymerElement) {
 
           <template is="dom-if" if="[[!_hideDeletedComment]]">
             by
-            <mr-user-link user-ref="[[comment.commenter]]"></mr-user-link>
+            <mr-user-link userRef$="[[comment.commenter]]"></mr-user-link>
             <template is="dom-if" if="[[!quickMode]]">
               on
               <chops-timestamp

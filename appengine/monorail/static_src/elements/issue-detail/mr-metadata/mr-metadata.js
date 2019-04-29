@@ -68,8 +68,8 @@ export class MrMetadata extends MetadataMixin(PolymerElement) {
           <td>
             <template is="dom-repeat" items="[[approvers]]">
               <mr-user-link
-                user-ref="[[item]]"
-                show-availability-icon
+                userRef$="[[item]]"
+                showAvailabilityIcon
               ></mr-user-link>
               <br />
             </template>
@@ -80,8 +80,8 @@ export class MrMetadata extends MetadataMixin(PolymerElement) {
         <th>Setter:</th>
         <td>
           <mr-user-link
-            user-ref="[[setter]]"
-            show-availability-icon
+            userRef$="[[setter]]"
+            showAvailabilityIcon
           ></mr-user-link>
         </td>
       </template>
@@ -91,9 +91,9 @@ export class MrMetadata extends MetadataMixin(PolymerElement) {
           <th>Owner:</th>
           <td>
             <mr-user-link
-              user-ref="[[owner]]"
-              show-availability-icon
-              show-availability-text
+              userRef$="[[owner]]"
+              showAvailabilityIcon
+              showAvailabilityText
             ></mr-user-link>
           </td>
         </tr>
@@ -105,8 +105,8 @@ export class MrMetadata extends MetadataMixin(PolymerElement) {
           <td>
             <template is="dom-repeat" items="[[cc]]">
               <mr-user-link
-                user-ref="[[item]]"
-                show-availability-icon
+                userRef$="[[item]]"
+                showAvailabilityIcon
               ></mr-user-link>
               <br />
             </template>

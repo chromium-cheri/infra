@@ -27,7 +27,9 @@ export class MrFieldValues extends PolymerElement {
 
       <template is="dom-if" if="[[_fieldIsUser(type)]]">
         <template is="dom-repeat" items="[[values]]" as="value">
-          <mr-user-link user-ref="[[_displayNameToUserRef(value)]]"></mr-user-link>
+          <mr-user-link
+            userRef$="[[_displayNameToUserRef(value)]]"
+          ></mr-user-link>
         </template>
       </template>
 

@@ -139,7 +139,7 @@ export class MrIssueHeader extends connectStore(PolymerElement) {
           </h1>
           <small class="byline">
             Reported by
-            <mr-user-link user-ref="[[issue.reporterRef]]"></mr-user-link>
+            <mr-user-link userRef$="[[issue.reporterRef]]"></mr-user-link>
             on <chops-timestamp timestamp="[[issue.openedTimestamp]]"></chops-timestamp>
           </small>
         </div>
