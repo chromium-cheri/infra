@@ -74,6 +74,12 @@ def RunInfraFrontendTests(api, env):
     api.step('monorail karma start', ['npx', 'karma', 'start'])
 
   cwd = api.path['checkout'].join('go', 'src', 'infra', 'appengine',
+                                  'dashboard', 'frontend')
+  with api.context(env=env, cwd=cwd):
+    api.step('chopsdash npm install', ['npm', 'install'])
+    api.step('chopsdash karma start', ['npx', 'karma', 'start'])
+
+  cwd = api.path['checkout'].join('go', 'src', 'infra', 'appengine',
       'sheriff-o-matic', 'frontend')
   with api.context(env=env, cwd=cwd):
     api.step('sheriff-o-matic npm install', ['npm', 'install'])
