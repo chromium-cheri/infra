@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "a718582d_23a2212a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-29T09:12:18Z",
+      "side": 1,
+      "message": "Marking as resolved.",
+      "parentUuid": "078f4f61_454f802a",
+      "range": {
+        "startLine": 200,
+        "startChar": 23,
+        "endLine": 200,
+        "endChar": 67
+      },
+      "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cb826058_8478fd7e",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 7
@@ -146,6 +170,24 @@
       "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8764729d_2c060ff8",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-29T09:12:18Z",
+      "side": 1,
+      "message": "Ah, I keep forgetting that TQ guarantees at least one delivery, not at most one. I believe that you left the same comment in one of my previous CLs. I\u0027m sorry that you left a repeated comment. \n\nI wrapped datastore.Put() with a transaction. Please take a look.\n\nIn my understanding, the results of issues searches and updates should be logged somewhere in order to make searchAndUpdateIssues() idempotent. However, if searchAndUpdateIssues fails to log the results from Monorail responses in Datastore, then it will suffer from the same issue. searchAndUpdateIssues() could use a different storage to log the responses, but I\u0027m not sure if there will be a better storage solution than Datastore in this context. Perhaps, if Monorail supports idempotent search and update APIs, then TaskID could be passed and used as the idempotent key, but I am not if Monorail supports such APIs. Please let me know if I misunderstood your comment for the idempotency.",
+      "parentUuid": "57fd27b1_c9b3e742",
+      "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

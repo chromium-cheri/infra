@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a0544299_61b0f184",
+        "filename": "go/src/infra/appengine/arquebus/app/appengine/queue.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-29T09:12:18Z",
+      "side": 1,
+      "message": "Thannks! Marking as resolved.",
+      "parentUuid": "2e7591a3_dd9055dc",
+      "revId": "68094ffc01252ebc649b47ce18221a930b5536e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bfe1e74_4a2f75db",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 8
@@ -39,6 +57,30 @@
       "revId": "68094ffc01252ebc649b47ce18221a930b5536e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a75363ce_feb43f6c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-29T09:12:18Z",
+      "side": 1,
+      "message": "Done. PTAL.",
+      "parentUuid": "5bfe1e74_4a2f75db",
+      "range": {
+        "startLine": 200,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 3
+      },
+      "revId": "68094ffc01252ebc649b47ce18221a930b5536e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
