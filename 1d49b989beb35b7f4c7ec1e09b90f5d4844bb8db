@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "513f38ec_2d344e33",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-04-29T18:08:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is the behavior that we want, would it be better to follow the behavior of llvm-cov to add a \u0027(jump to first uncovered line)\u0027 link? For example: https://chromium-coverage.appspot.com/reports/654761/linux/chromium/src/apps/app_lifetime_monitor.cc.html",
+      "revId": "1d49b989beb35b7f4c7ec1e09b90f5d4844bb8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
