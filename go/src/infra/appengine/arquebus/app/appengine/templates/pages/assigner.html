@@ -1,0 +1,128 @@
+{{define "title"}}Arquebus {{.ID}}{{end}}
+
+{{define "head"}}
+<style type="text/css">
+#assigner-table {
+  table-layout: fixed;
+}
+.underline {
+  text-decoration: underline !important;
+}
+
+#assigner-table td.long {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#assigner-config-description {
+  white-space: pre-wrap;
+}
+
+nav.top-pager ul.pager {
+  margin-top: 0px;
+  margin-bottom: 10px;
+}
+
+nav.bottom-pager ul.pager {
+  margin-top: 10px;
+  margin-bottom: 0px;
+}
+</style>
+{{end}}
+
+{{define "content"}}
+
+<ol class="breadcrumb">
+  <li class="breadcrumb-item"><a href="/">All Assigners</a></li>
+  <li class="breadcrumb-item active">{{.Assigner.ID}}</li>
+</ol>
+
+<div class="container">
+  <div class="col-sm-12">
+    <hr>
+  </div>
+
+  <h4>Configs
+    (rev <a href="{{.ConfigLink}}">{{.Assigner.ConfigRevision}}</a>)
+  </h4>
+  <div class="row">
+    <div class="col-sm-6">
+      <h5>Assigner Config</h5>
+      <pre id="assigner-json-config"></pre>
+    </div>
+    <div class="col-sm-6">
+      <h5>Description</h5>
+      <pre id="assigner-config-description"></pre>
+    </div>
+  </div>
+
+  <div class="col-sm-12">
+    <hr>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-12">
+      <table class="table table-condensed" id="assigner-table">
+        <thead>
+          <tr>
+            <th class="col-lg-2">ID</th>
+            <th class="col-lg-3">ExpectedStart</th>
+            <th class="col-lg-3">Started</th>
+            <th class="col-lg-3">Ended</th>
+            <th class="col-lg-2">Status</th>
+            <th class="col-lg-2">
+              <div title="NoopSuccess is a Task success without issues updated. e.g., no issues found, no assignees available, drained, etc">
+                WasNoopSuccess &#x1F6C8;
+              </div>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Tasks}}
+          <tr class={{template "task-status-class" .}}>
+            <td><a href="/assigner/{{$.Assigner.ID}}/task/{{.ID}}">{{.ID}}</a></td>
+            <td class="timestamp need-formatting">
+              {{.ExpectedStart.Unix}}
+            </td>
+            <td class="timestamp need-formatting">
+              {{if .Started.IsZero}}Not started{{else}}{{.Started.Unix}}{{end}}
+            </td>
+            <td class="timestamp need-formatting">
+              {{if .Ended.IsZero}}Not ended{{else}}{{.Ended.Unix}}{{end}}
+            </td>
+            <td>{{.Status}}</td>
+            <td>{{.WasNoopSuccess}}</td>
+          </tr>
+          {{end}}
+
+          <tr>
+            <td colspan="6">
+              <hr style="margin-top: 2px; margin-bottom: 2px;"/>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+  <script src="/static/jquery/jquery.min.js"></script>
+  <script>
+    $("#assigner-json-config").each(function (index, elem) {
+      var config = JSON.parse({{.AssignerJson}});
+
+      // remove unnecessary properties and reformat values to be more readable.
+      delete config.AssigneesRaw;
+      delete config.CCsRaw;
+      delete config.ConfigRevision;
+
+      $("#assigner-config-description")[0].innerHTML = config.Description
+      delete config.Description;
+
+      config.Internal = (config.Interval / 1000) + " secs";
+      elem.innerHTML = JSON.stringify(config, null, 2);
+    })
+  </script>
+
+{{end}}
