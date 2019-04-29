@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ddd292f7_09be4fc7",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-29T22:17:34Z",
+      "side": 1,
+      "message": "can\u0027t have blank line in between",
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "977c5246_01456c47",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/info.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-29T22:17:34Z",
+      "side": 1,
+      "message": "This would query some central service, not another bot.  Making the bots themselves serve RPC calls is bad, to not go too deep into the implications here.",
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa34d7f0_231f2816",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/logdog.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-29T22:17:34Z",
+      "side": 1,
+      "message": "FIFO all caps per naming style in review comments doc.",
+      "range": {
+        "startLine": 45,
+        "startChar": 5,
+        "endLine": 45,
+        "endChar": 14
+      },
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3f56482_36daa0cd",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-29T22:17:34Z",
+      "side": 1,
+      "message": "This isn\u0027t going to be passed in; skylab worker is going to create the reservation tasks and then query Swarming to figure out which child bots to use.\n\nAt least according to the original design; you can keep this as a flag for now because the reservation part of the design may change.  We can chat quickly about this.",
+      "range": {
+        "startLine": 92,
+        "startChar": 29,
+        "endLine": 92,
+        "endChar": 43
+      },
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51034725_9e497912",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-29T22:17:34Z",
+      "side": 1,
+      "message": "This will (completely mess up/not work with) the Milo UI.  There is only one logdog annotation stream per Swarming task (the one created on line 120); all of these new ones you create will be ignored.\n\nThis is part of the meta-reason below about lucifer running all of the task logic.",
+      "range": {
+        "startLine": 158,
+        "startChar": 28,
+        "endLine": 158,
+        "endChar": 44
+      },
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2fb9c44_fa9b46ac",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-29T22:17:34Z",
+      "side": 1,
+      "message": "I would suggest doing this in lucifer -\u003e spawn goroutines\n\nrather than worker -\u003e spawn multiple lucifer processes.\n\nFor various reasons, the meta-reason being lucifer runs all of the task logic, and skylab worker only provides the glue/results dir setup between Skylab and lucifer.  Many parts of the system enable and also rely on this setup.",
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "743dd6cd_a6a381ed",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-04-29T22:17:34Z",
+      "side": 1,
+      "message": "Use var syntax for top level vars",
+      "revId": "ace76255137ea15a5dac83d7a2cec9edeffe0b96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
