@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "edead2d9_53dbcdbc",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-button/chops-button.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-29T18:42:38Z",
+      "side": 1,
+      "message": "Yup, forgot to remove this. Done.",
+      "parentUuid": "9315ac2c_fe0a1e6b",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 19
+      },
+      "revId": "115a589022b030fd4b12c01833b7ea2793e7c49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebc6c9b6_8509869a",
         "filename": "appengine/monorail/static_src/elements/chops/chops-button/chops-button.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "115a589022b030fd4b12c01833b7ea2793e7c49e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6be46df_abc143b1",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-button/chops-button.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-29T18:42:38Z",
+      "side": 1,
+      "message": "Ahh, I guess this was a functinal change I forgot about - I noticed while testing that using space to activate a button still included the browser default behvior of having space scroll the page, which felt kind of disruptive.",
+      "parentUuid": "ebc6c9b6_8509869a",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 26
+      },
+      "revId": "115a589022b030fd4b12c01833b7ea2793e7c49e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
