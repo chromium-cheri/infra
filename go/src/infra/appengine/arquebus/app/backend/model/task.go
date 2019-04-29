@@ -17,6 +17,7 @@ package model
 import (
 	"context"
 	"fmt"
+	"sort"
 	"time"
 
 	"go.chromium.org/gae/service/datastore"
@@ -68,6 +69,41 @@ func (task *Task) WriteLog(c context.Context, format string, args ...interface{}
 		Timestamp: clock.Now(c).UTC(),
 		Message:   fmt.Sprintf(format, args...),
 	})
+}
+
+// SyncLogs updates the log entries of the Task entity with the latest
+// snapshot from datastore.
+//
+// This is basically to ensure that the in-memory copy of the Task entity
+// has a copy of all the log entries stored in datastore.
+func (task *Task) SyncLogs(c context.Context) error {
+	latest := &Task{AssignerKey: task.AssignerKey, ID: task.ID}
+	if err := datastore.Get(c, latest); err != nil {
+		return err
+	}
+
+	// find the point where both slices diverged.
+	var dPos int
+	for dPos = 0; dPos < len(task.Logs) && dPos < len(latest.Logs); dPos++ {
+		if task.Logs[dPos] != latest.Logs[dPos] {
+			break
+		}
+	}
+
+	// early stop, if nothing left to copy from the latest log entries.
+	if len(latest.Logs)-dPos == 0 {
+		return nil
+	}
+
+	// append all the remaining elements of latest.Logs to task.Logs, and then
+	// sort.
+	task.Logs = append(task.Logs, latest.Logs[dPos:]...)
+	sort.Slice(task.Logs[dPos:], func(i, j int) bool {
+		return task.Logs[dPos+i].Timestamp.Before(
+			task.Logs[dPos+j].Timestamp,
+		)
+	})
+	return nil
 }
 
 // GetTask returns the Task entity matching with the Assigner and Task IDs.
