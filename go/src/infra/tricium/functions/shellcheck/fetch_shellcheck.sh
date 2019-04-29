@@ -2,7 +2,7 @@
 
 # When updating the version, you must update the SHA512/256 sum as well, e.g.:
 # shasum -a 512256 "${ARCHIVE}" > "${ARCHIVE}.sum"
-VERSION=v0.4.7
+VERSION=v0.6.0-r3
 ARCHIVE="shellcheck-${VERSION}.linux.x86_64.tar.xz"
 URL="https://storage.googleapis.com/shellcheck/${ARCHIVE}"
 SUMFILE="${ARCHIVE}.sum"
