@@ -19,6 +19,7 @@ import (
 	"infra/appengine/rotang/pkg/calendar"
 	"infra/appengine/rotang/pkg/datastore"
 
+	"github.com/golang/protobuf/proto"
 	"golang.org/x/oauth2"
 	"golang.org/x/oauth2/google"
 
@@ -26,6 +27,8 @@ import (
 	"go.chromium.org/luci/appengine/gaeauth/server"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/grpc/discovery"
+	"go.chromium.org/luci/grpc/prpc"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 	"go.chromium.org/luci/server/templates"
@@ -34,6 +37,8 @@ import (
 	"google.golang.org/grpc/status"
 
 	gcal "google.golang.org/api/calendar/v3"
+
+	opb "infra/appengine/rotang/proto/oncallinfo"
 )
 
 const (
@@ -166,6 +171,10 @@ func prepareTemplates(templatesPath string) *templates.Bundle {
 	}
 }
 
+func checkAPIAccess(ctx context.Context, methodName string, req proto.Message) (context.Context, error) {
+	return ctx, nil
+}
+
 func init() {
 	prodENV := os.Getenv("PROD_ENV")
 	switch prodENV {
@@ -221,6 +230,11 @@ func init() {
 	if err != nil {
 		log.Fatal(err)
 	}
+
+	var api prpc.Server
+	opb.RegisterOncallInfoServer(&api, h)
+	discovery.Enable(&api)
+	api.InstallHandlers(r, standard.Base())
 
 	r.GET("/", tmw, h.HandleIndex)
 	r.GET("/upload", protected, h.HandleUpload)
