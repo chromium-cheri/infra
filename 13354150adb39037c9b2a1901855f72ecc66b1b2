@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3fe1db52_1ba9779a",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-30T20:26:00Z",
+      "side": 1,
+      "message": "+1, I was struggling to understand why you were casting a default dict to set and then to list",
+      "parentUuid": "f40d8d7a_1ba433d1",
+      "range": {
+        "startLine": 24,
+        "startChar": 24,
+        "endLine": 24,
+        "endChar": 31
+      },
+      "revId": "13354150adb39037c9b2a1901855f72ecc66b1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c355b356_d6dfc486",
         "filename": "appengine/findit/findit_v2/model/luci_build.py",
         "patchSetId": 6
@@ -42,6 +66,29 @@
         "startChar": 41,
         "endLine": 25,
         "endChar": 49
+      },
+      "revId": "13354150adb39037c9b2a1901855f72ecc66b1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd29a445_4a5c510a",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_util.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 504,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-30T20:26:00Z",
+      "side": 1,
+      "message": "I think this part of the name is unnecessary.",
+      "range": {
+        "startLine": 504,
+        "startChar": 21,
+        "endLine": 504,
+        "endChar": 36
       },
       "revId": "13354150adb39037c9b2a1901855f72ecc66b1b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
