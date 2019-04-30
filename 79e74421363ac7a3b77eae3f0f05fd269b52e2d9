@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "16e1d3aa_c2891a41",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "nit: this is a duplicate of above.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 58
+      },
+      "revId": "79e74421363ac7a3b77eae3f0f05fd269b52e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cb4f3eb_05c8291a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "%q",
+      "range": {
+        "startLine": 154,
+        "startChar": 42,
+        "endLine": 154,
+        "endChar": 49
+      },
+      "revId": "79e74421363ac7a3b77eae3f0f05fd269b52e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14df8f7f_25531ae1",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "fyi: Go supports `so that you don\u0027t need to escape \"strings\"`",
+      "range": {
+        "startLine": 154,
+        "startChar": 23,
+        "endLine": 154,
+        "endChar": 25
+      },
+      "revId": "79e74421363ac7a3b77eae3f0f05fd269b52e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1a8a806_852fc500",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "this has retry options built in https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/gae/service/datastore/types.go?q\u003dTransactionOptions\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d47",
+      "range": {
+        "startLine": 209,
+        "startChar": 16,
+        "endLine": 209,
+        "endChar": 34
+      },
+      "revId": "79e74421363ac7a3b77eae3f0f05fd269b52e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a99f6727_32b47c00",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "is",
+      "range": {
+        "startLine": 111,
+        "startChar": 22,
+        "endLine": 111,
+        "endChar": 25
+      },
+      "revId": "79e74421363ac7a3b77eae3f0f05fd269b52e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26f23fa0_23022da0",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "stay",
+      "range": {
+        "startLine": 120,
+        "startChar": 21,
+        "endLine": 120,
+        "endChar": 31
+      },
+      "revId": "79e74421363ac7a3b77eae3f0f05fd269b52e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "752585f5_8bec0495",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "your logs are append only, right? So how can they diverge except for concurrent run? If think they can\u0027t. Hence, you could check latest task status -- if it is the same as *this* task run left it at the beginning, continue saving. Otherwise, bail and do nothing to avoid overwriting results.",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "79e74421363ac7a3b77eae3f0f05fd269b52e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

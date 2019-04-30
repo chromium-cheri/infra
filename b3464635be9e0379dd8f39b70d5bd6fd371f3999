@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ab254baa_1d4eaa84",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "don\u0027t add logs to task which has been handled by something else. Log error to GAE logs instead.",
+      "revId": "b3464635be9e0379dd8f39b70d5bd6fd371f3999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4546ace9_28d325db",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 9
@@ -13,6 +30,30 @@
       "writtenOn": "2019-04-29T09:12:18Z",
       "side": 1,
       "message": "This is to guarantee that only one TQ worker can change the status of a Task entity from Scheduled to Running. This should work well to prevent a Task entity from being run by more than one TQ workers at the same time.\n\nTechnically, this doesn\u0027t guarantee that the TQ worker that changed the status from Scheduled to Running is the only worker instance modifying the field values of the Task entity. i.e., it\u0027s not really a write-lock for the Task entity. However, in the current implementation, RunAssignerTaskHandlers() are the only place modifying the field values of Task entities. Later if more of modules/functions/logic that modify Task entities are added, then they should have a check for the status of a given Task before the modification.\n\ne.g.,\n\nfunc UpdateTaskEntity(...) {\n  return RunInTransaction(..., func (...) error {\n     if err :\u003d datastore.Get(c, task); err !\u003d nil { ...}\n     // ensure that the Task is not currently being processed by RunAssignerTaskHandler()\n     if task.Status \u003d\u003d TaskStatus_Running {\n       // it is currently being handled by RunAssignerTaskHandler().\n       // This function should either postpone or cancel performing the job.\n       ....\n     }\n  })\n}",
+      "range": {
+        "startLine": 152,
+        "startChar": 2,
+        "endLine": 165,
+        "endChar": 0
+      },
+      "revId": "b3464635be9e0379dd8f39b70d5bd6fd371f3999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01a70901_be6213b0",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "yes.",
+      "parentUuid": "4546ace9_28d325db",
       "range": {
         "startLine": 152,
         "startChar": 2,
@@ -45,6 +86,53 @@
       "revId": "b3464635be9e0379dd8f39b70d5bd6fd371f3999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "767e5733_39bee280",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "I see what you want here, but it is definitely not worth the complexity. Don\u0027t save accumulated logs if someone unexpectedly modified the state. If you want to preserve them, log them to GAE logs.\n\nSo, my proposal:\n load task from ds.\n check its state -- if what you expect, continue saving. \n else - bail w/o reconsiling logs.",
+      "parentUuid": "2fceb633_2a4d43fb",
+      "range": {
+        "startLine": 205,
+        "startChar": 14,
+        "endLine": 205,
+        "endChar": 30
+      },
+      "revId": "b3464635be9e0379dd8f39b70d5bd6fd371f3999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "210652c7_46e9e12f",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "not necessary as I argued elsewhere.",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 1
+      },
+      "revId": "b3464635be9e0379dd8f39b70d5bd6fd371f3999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -188,6 +188,24 @@
       "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1cf9b041_80c4cd04",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-04-30T05:11:54Z",
+      "side": 1,
+      "message": "tbh, i don\u0027t follow your reasoning. However, last\u0026this week I have very little time to engage fully. I\u0027ll leave suggestion  on latest patchset.",
+      "parentUuid": "8764729d_2c060ff8",
+      "revId": "0d9e29862163f7c3b71bfbe20a34f15a084ea18e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
