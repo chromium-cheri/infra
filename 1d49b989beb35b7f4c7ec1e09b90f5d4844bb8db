@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f01b7299_71523888",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-30T21:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "513f38ec_2d344e33",
+      "revId": "1d49b989beb35b7f4c7ec1e09b90f5d4844bb8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de3d3e4a_0ac4b0fe",
         "filename": "appengine/findit/templates/coverage/file_view.html",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "1d49b989beb35b7f4c7ec1e09b90f5d4844bb8db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "545bd576_1049b7d5",
+        "filename": "appengine/findit/templates/coverage/file_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-04-30T21:57:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3d3e4a_0ac4b0fe",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 32
+      },
+      "revId": "1d49b989beb35b7f4c7ec1e09b90f5d4844bb8db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
