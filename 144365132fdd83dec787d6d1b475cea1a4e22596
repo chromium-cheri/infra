@@ -22,6 +22,30 @@
       "revId": "144365132fdd83dec787d6d1b475cea1a4e22596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de62426_37d8eec4",
+        "filename": "infra/config/subprojects/gsubtreed.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-30T00:33:04Z",
+      "side": 1,
+      "message": "Done. \n\nPlease:\n1. Switch this builder to use gsubtreed@chops-service-accounts.iam.gserviceaccount.com.\n2. Add TODO up top to switch the rest of the builders to use gsubtreed@chops-service-accounts.iam.gserviceaccount.com.\n3. Register gsubtreed@chops-service-accounts.iam.gserviceaccount.com in chromium-review.\n4. Grant it necessary permissions to push to https://chromium.googlesource.com/external/github.com/SeleniumHQ/selenium/py",
+      "parentUuid": "c8ee1799_8202b50d",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 63
+      },
+      "revId": "144365132fdd83dec787d6d1b475cea1a4e22596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
