@@ -1,0 +1,129 @@
+package handlers
+
+import (
+	"context"
+	"time"
+
+	"github.com/golang/protobuf/ptypes"
+	"go.chromium.org/luci/common/clock"
+	"google.golang.org/grpc/codes"
+	"google.golang.org/grpc/status"
+
+	"infra/appengine/rotang"
+
+	opb "infra/appengine/rotang/proto/oncallinfo"
+)
+
+// Oncall returns the current oncaller for the specified shift.
+func (h *State) Oncall(ctx context.Context, req *opb.OncallRequest) (*opb.OncallResponse, error) {
+	if req.GetName() == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "rota name is required")
+	}
+	shift, err := h.shiftStore(ctx).Oncall(ctx, clock.Now(ctx), req.Name)
+	if err != nil {
+		return nil, err
+	}
+
+	s, err := shiftsToProto([]rotang.ShiftEntry{*shift})
+	if err != nil {
+		return nil, err
+	}
+	if len(s) != 1 {
+		return nil, status.Errorf(codes.Internal, "Oncall did not return a single shift")
+	}
+
+	return &opb.OncallResponse{
+		Shift: s[0],
+	}, nil
+}
+
+// List returns a list of all rotations known to RotaNG.
+func (h *State) List(ctx context.Context, _ *opb.ListRequest) (*opb.ListResponse, error) {
+	rotations, err := h.configStore(ctx).RotaConfig(ctx, "")
+	if err != nil {
+		return nil, err
+	}
+	var res []*opb.Rotation
+	for _, r := range rotations {
+		var shifts []*opb.Shift
+		for _, s := range r.Config.Shifts.Shifts {
+			shifts = append(shifts, &opb.Shift{
+				Name:     s.Name,
+				Duration: ptypes.DurationProto(s.Duration),
+			})
+		}
+		res = append(res, &opb.Rotation{
+			Name:     r.Config.Name,
+			Owners:   r.Config.Owners,
+			Enabled:  r.Config.Enabled,
+			Calendar: r.Config.Calendar,
+			Shifts:   shifts,
+		})
+	}
+	return &opb.ListResponse{
+		Rotations: res,
+	}, nil
+}
+
+// Schedule returns a list of shift for the specified rotation and period.
+func (h *State) Schedule(ctx context.Context, req *opb.ScheduleRequest) (*opb.ScheduleResponse, error) {
+	if req.GetName() == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "rota name is required")
+	}
+	start, end := time.Time{}, time.Time{}
+	if ps := req.GetStart(); ps != nil {
+		s, err := ptypes.Timestamp(req.GetStart())
+		if err != nil {
+			return nil, err
+		}
+		start = s
+	}
+	if pe := req.GetEnd(); pe != nil {
+		e, err := ptypes.Timestamp(req.GetEnd())
+		if err != nil {
+			return nil, err
+		}
+		end = e
+	}
+
+	shifts, err := h.shiftStore(ctx).ShiftsFromTo(ctx, req.GetName(), start, end)
+	if err != nil {
+		return nil, err
+	}
+	res, err := shiftsToProto(shifts)
+	if err != nil {
+		return nil, err
+	}
+	return &opb.ScheduleResponse{
+		Shifts: res,
+	}, nil
+}
+
+func shiftsToProto(shifts []rotang.ShiftEntry) ([]*opb.ShiftEntry, error) {
+	var res []*opb.ShiftEntry
+	for _, s := range shifts {
+		protoStart, err := ptypes.TimestampProto(s.StartTime)
+		if err != nil {
+			return nil, err
+		}
+		protoEnd, err := ptypes.TimestampProto(s.EndTime)
+		if err != nil {
+			return nil, err
+		}
+		var oncall []string
+		for _, o := range s.OnCall {
+			oncall = append(oncall, o.Email)
+		}
+		res = append(res, &opb.ShiftEntry{
+			Name: s.Name,
+			Oncallers: &opb.OnCallers{
+				Email: oncall,
+			},
+			Start:   protoStart,
+			End:     protoEnd,
+			Comment: s.Comment,
+			EventId: s.EvtID,
+		})
+	}
+	return res, nil
+}
