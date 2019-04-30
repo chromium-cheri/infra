@@ -59,6 +59,11 @@ func ConvertToChopsService(c context.Context, service *backend.Service, serviceI
 	return chopsService
 }
 
+// IngestPlatforms takes a slice of dashpb.Platforms and returns a slice of backend.Platform equivalents.
+func IngestPlatforms(c context.Context, platforms []dashpb.Platform) []backend.Platform {
+
+}
+
 func createServicesPageData(c context.Context, after time.Time, before time.Time) (sla []TemplateService, nonSLA []TemplateService, err error) {
 	services, e := backend.GetAllServices(c)
 	if e != nil {

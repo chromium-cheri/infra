@@ -90,3 +90,11 @@ func (s *dashboardService) GetAllServicesData(ctx context.Context, req *dashpb.G
 		NonslaServices: nonSLAChopsServices,
 	}, nil
 }
+
+func (s *dashboardService) CreateAnnouncement(ctx context.Context, req *dashpb.CreateAnnouncementRequest) (*dashpb.CreateAnnouncementResponse, error) {
+	convertedPlatforms := ingestPlatforms(req.platforms)
+	announcement := createAnnouncement(ctx, req.StartTime, req.MessageContent, req.Creator, convertedPlatforms)
+	return &dashpb.CreateAnnouncementResponse{
+		Announcement: announcement,
+	}, nil
+}
