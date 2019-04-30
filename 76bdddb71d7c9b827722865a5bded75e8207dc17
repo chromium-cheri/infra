@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "40209601_b4d86f67",
+        "filename": "crdx/chopsui-npm/lib/test-helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-30T17:59:53Z",
+      "side": 1,
+      "message": "Would it make sense to publish this helper as it own package? This code is already being used in Monorail as well, and I could see other chops services wanting to add accessibility audits to their tests as well.",
+      "revId": "76bdddb71d7c9b827722865a5bded75e8207dc17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
