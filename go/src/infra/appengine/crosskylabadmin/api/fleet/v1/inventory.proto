@@ -403,7 +403,7 @@ message PoolChange {
 }
 
 message RemoveDutsFromDronesRequest {
-  // NEXT TAG: 5
+  // NEXT TAG: 6
   message Item {
     // dut_id is the id of a DUT to be removed.
     //
@@ -425,6 +425,9 @@ message RemoveDutsFromDronesRequest {
     //
     // This is a serialized inventory.RemovalReason protobuf.
     bytes removal_reason = 4;
+
+    // If true kill any currently running tasks on the DUT.
+    bool kill_tasks = 5;
   }
 
   // removals is the set of Duts to remove.
