@@ -16,6 +16,24 @@
       "revId": "17a75a074aa1e431d84cdee8f3471d72cbe40441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97d0cb96_cb1c3e9d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-convert-issue/mr-convert-issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-04-30T00:06:17Z",
+      "side": 1,
+      "message": "Aha! I figured out the problem here with the help of one of dtu@\u0027s changes to https://docs.google.com/document/d/1wUNmPQDrQCg0pnUOwd68os0MXIse6iwYFErR8h8YppA/edit#heading\u003dh.o0qn45sspp \n\nI was using update when I should have been using updated.",
+      "parentUuid": "a69035d8_22f3e317",
+      "revId": "17a75a074aa1e431d84cdee8f3471d72cbe40441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
