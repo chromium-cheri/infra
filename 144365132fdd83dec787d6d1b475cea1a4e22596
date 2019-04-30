@@ -46,6 +46,30 @@
       "revId": "144365132fdd83dec787d6d1b475cea1a4e22596",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed7cb318_fef15fe4",
+        "filename": "infra/config/subprojects/gsubtreed.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T16:13:55Z",
+      "side": 1,
+      "message": "Account registered, group created, permissions granted (https://chromium-review.googlesource.com/admin/repos/external/github.com/SeleniumHQ/selenium/py,access). I\u0027ve updated this CL to use the new account for this repo.\n\nI\u0027ll switch the other repos to use the new group (which includes the old groups) and file a follow-up CL to update the other builders here.",
+      "parentUuid": "1de62426_37d8eec4",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 63
+      },
+      "revId": "144365132fdd83dec787d6d1b475cea1a4e22596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
