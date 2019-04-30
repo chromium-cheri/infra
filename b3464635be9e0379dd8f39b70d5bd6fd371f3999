@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "188ea360_75f88c53",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-30T05:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab254baa_1d4eaa84",
+      "revId": "b3464635be9e0379dd8f39b70d5bd6fd371f3999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4546ace9_28d325db",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 9
@@ -113,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "793d26b2_39ba69e4",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-30T05:53:55Z",
+      "side": 1,
+      "message": "\u003e\u003e check its state -- if what you expect, continue saving. \n\u003e\u003e else - bail w/o reconsiling logs.\n\nHm. I think it should be the other way. If the current worker was able to move the status from Scheduled to Running, then the worker is granted a permission to exclusively modify the Task entity. The Task is owned by the worker, all other logic/module/functions should voluntarily check the status before modifying the Task entity. If the Task entity has been changed, then it has to do either dropping the changes made to the Task entity in the current session or overwrite the changes made by another worker who didn\u0027t follow the rule.\n\nWell, I\u0027d say that searchAndUpdateIssues() are the top and probably the only important thing in the role of Task entity. As long as the current worker performed searchAndUpdateIssues() for the given Task entity, it should be saved.\n\nIn short, I believe that it should keep the changes made to the Task entity, whether the state has been changed while the worker was working on the Task or not. There are no other information more important than the result of searchAndIssueUpdates() for a Task entity.\n\nI removed Transaction and SyncLogs() back.",
+      "parentUuid": "767e5733_39bee280",
+      "range": {
+        "startLine": 205,
+        "startChar": 14,
+        "endLine": 205,
+        "endChar": 30
+      },
+      "revId": "b3464635be9e0379dd8f39b70d5bd6fd371f3999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "210652c7_46e9e12f",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 9
@@ -133,6 +175,30 @@
       "revId": "b3464635be9e0379dd8f39b70d5bd6fd371f3999",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4ca76f6_05fe464a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-04-30T05:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210652c7_46e9e12f",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 107,
+        "endChar": 1
+      },
+      "revId": "b3464635be9e0379dd8f39b70d5bd6fd371f3999",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
