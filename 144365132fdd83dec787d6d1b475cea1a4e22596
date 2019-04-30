@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8ee1799_8202b50d",
+        "filename": "infra/config/subprojects/gsubtreed.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-04-30T00:26:29Z",
+      "side": 1,
+      "message": "Well, this is too much of a hack.\n\nIf you can wait a bit, I\u0027ll create gsubtreed@chops-service-accounts.iam.gserviceaccount.com account for this. I\u0027ll ping back this CL when done.",
+      "range": {
+        "startLine": 75,
+        "startChar": 4,
+        "endLine": 76,
+        "endChar": 63
+      },
+      "revId": "144365132fdd83dec787d6d1b475cea1a4e22596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
