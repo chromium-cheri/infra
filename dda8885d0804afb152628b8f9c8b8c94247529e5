@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aeb4f967_0112d2c0",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "Why does this return context instead of a boolean?",
+      "range": {
+        "startLine": 174,
+        "startChar": 80,
+        "endLine": 174,
+        "endChar": 95
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7738ab38_1f8ab74a",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "The auth group is cria/sheriff-o-matic-access, which can theoretically include non-googlers.",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 10
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3da2d1be_20bc2668",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "nit: \"Rotation\"",
+      "range": {
+        "startLine": 20,
+        "startChar": 52,
+        "endLine": 20,
+        "endChar": 56
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56584814_8993825a",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "nits:\nSplit this into cases for returning 0 shifts and returning \u003e1 shifts, with different messages, maybe?\n\nAlso touch up the message; folks don\u0027t care what some internal function called \"Oncall\" returned, they care that too few or too many shifts were found.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 83
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ace024_820aea61",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "Why doesn\u0027t this one use shiftsToProto()?",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae389147_e87ea9ae",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "typo: of",
+      "range": {
+        "startLine": 25,
+        "startChar": 51,
+        "endLine": 25,
+        "endChar": 53
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "177d8748_9b280e4b",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "Look into whether it\u0027s better to declare an empty proto message, or to just say that the List RPC takes a goog.protobuf.Empty as its argument. I\u0027m honestly not sure, but I bet someone has written up a best practice for it somewhere.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de3cd834_ffaa7639",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "I\u0027d make this a \"repeated Oncaller oncallers \u003d 2\" instead.",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e770172a_ce6a60ab",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "Is it possible to have an Enabled rotation that doesn\u0027t have a calendar URL to sync to? It just keeps track of it completely locally and doesn\u0027t export to cal?",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f64df9d_0ce084c7",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-04-30T23:16:57Z",
+      "side": 1,
+      "message": "Maybe clarify that these are owner *emails*, either by changing the field name or making it a nested message type.",
+      "range": {
+        "startLine": 112,
+        "startChar": 11,
+        "endLine": 112,
+        "endChar": 17
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
