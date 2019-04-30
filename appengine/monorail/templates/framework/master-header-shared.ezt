@@ -91,6 +91,8 @@
 
 [# Tiny script used sitewide. ]
 <script type="text/javascript" nonce="[nonce]">
+   window.__webpack_public_path__ = "[version_base]/static/dist/";
+
    function _go(url, newWindow) {
      if (newWindow)
        window.open(url, '_blank');
