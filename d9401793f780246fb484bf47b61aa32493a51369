@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f3d48d64_451bb572",
+        "filename": "recipes/recipes/git_cache_updater.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-01T17:40:53Z",
+      "side": 1,
+      "message": "nit: this line by itself looks weird. Add a comment roughly below (feel free to edit \u0026 improve it)\n\n# \"refs/heads/*\" and refs/tags/* are already checked out by git_cache by default\n# For heavy branching repos, \u0027refs/branch-heads/*\u0027 is also very useful, see crbug/942169,\n# and this is a noop for repos without refs/branch-heads.",
+      "revId": "d9401793f780246fb484bf47b61aa32493a51369",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
