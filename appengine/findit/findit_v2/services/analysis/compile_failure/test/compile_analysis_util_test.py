@@ -869,12 +869,7 @@ class CompileUtilTest(wf_testcase.TestCase):
     self.assertEqual(['target1', 'target2'],
                      analysis.compile_failure_keys[0].get().output_targets)
 
-  @mock.patch.object(
-      ChromiumProjectAPI,
-      'GetCompileRerunBuildInputProperties',
-      return_value={'recipe': 'compile'})
-  @mock.patch.object(buildbucket_client, 'TriggerV2Build')
-  def testTriggerRerunBuild(self, mock_trigger_build, _):
+  def CreateCompileFailureAnalysis(self):
     build_entity = LuciFailedBuild.Create(
         luci_project=self.context.luci_project_name,
         luci_bucket=self.build.builder.bucket,
@@ -916,6 +911,15 @@ class CompileUtilTest(wf_testcase.TestCase):
         rerun_builder_id='chromium/findit/findit-variables',
         compile_failure_keys=[compile_failure.key])
     analysis.Save()
+    return analysis
+
+  @mock.patch.object(
+      ChromiumProjectAPI,
+      'GetCompileRerunBuildInputProperties',
+      return_value={'recipe': 'compile'})
+  @mock.patch.object(buildbucket_client, 'TriggerV2Build')
+  def testTriggerRerunBuild(self, mock_trigger_build, _):
+    analysis = self.CreateCompileFailureAnalysis()
 
     new_build_id = 800000024324
     new_build = Build(id=new_build_id, number=300)
@@ -948,47 +952,7 @@ class CompileUtilTest(wf_testcase.TestCase):
   def testTriggerRerunBuildFoundRunningBuild(self, mock_trigger_build, _):
     """This test is for the case where there's already an existing rerun build,
       so no new rerun-build should be scheduled."""
-    build_entity = LuciFailedBuild.Create(
-        luci_project=self.context.luci_project_name,
-        luci_bucket=self.build.builder.bucket,
-        luci_builder=self.build.builder.builder,
-        build_id=self.build_id,
-        legacy_build_number=self.build_number,
-        gitiles_host=self.context.gitiles_host,
-        gitiles_project=self.context.gitiles_project,
-        gitiles_ref=self.context.gitiles_ref,
-        gitiles_id=self.context.gitiles_id,
-        commit_position=6000005,
-        status=20,
-        create_time=datetime(2019, 3, 28),
-        start_time=datetime(2019, 3, 28, 0, 1),
-        end_time=datetime(2019, 3, 28, 1),
-        build_failure_type=StepTypeEnum.COMPILE)
-    build_entity.put()
-
-    compile_failure = CompileFailure.Create(
-        failed_build_key=build_entity.key,
-        step_ui_name='compile',
-        output_targets=['a.o'],
-        first_failed_build_id=self.build_id,
-        failure_group_build_id=None)
-    compile_failure.put()
-
-    analysis = CompileFailureAnalysis.Create(
-        luci_project=self.context.luci_project_name,
-        luci_bucket=self.build.builder.bucket,
-        luci_builder=self.build.builder.builder,
-        build_id=self.build_id,
-        gitiles_host=self.context.gitiles_host,
-        gitiles_project=self.context.gitiles_project,
-        gitiles_ref=self.context.gitiles_ref,
-        last_passed_gitiles_id='left_sha',
-        last_passed_cp=6000000,
-        first_failed_gitiles_id=self.context.gitiles_id,
-        first_failed_cp=6000005,
-        rerun_builder_id='chromium/findit/findit-variables',
-        compile_failure_keys=[compile_failure.key])
-    analysis.Save()
+    analysis = self.CreateCompileFailureAnalysis()
 
     rerun_commit = GitilesCommit(
         gitiles_host=self.context.gitiles_host,
@@ -1021,3 +985,59 @@ class CompileUtilTest(wf_testcase.TestCase):
         rerun_commit, output_targets)
 
     self.assertFalse(mock_trigger_build.called)
+
+  @mock.patch.object(
+      ChromiumProjectAPI,
+      'GetCompileRerunBuildInputProperties',
+      return_value=None)
+  @mock.patch.object(buildbucket_client, 'TriggerV2Build')
+  def testTriggerRerunBuildFailedToGetProperty(self, mock_trigger_build, _):
+    """This test is for the case where there's already an existing rerun build,
+      so no new rerun-build should be scheduled."""
+    analysis = self.CreateCompileFailureAnalysis()
+
+    rerun_commit = GitilesCommit(
+        gitiles_host=self.context.gitiles_host,
+        gitiles_project=self.context.gitiles_project,
+        gitiles_ref=self.context.gitiles_ref,
+        gitiles_id='6000002',
+        commit_position=6000002)
+
+    rerun_builder = BuilderID(
+        project='chromium', bucket='findit', builder='findit-variables')
+    output_targets = {'compile': ['a.o']}
+
+    compile_analysis_util.TriggerRerunBuild(
+        self.context, self.build_id, self.build, analysis.key, rerun_builder,
+        rerun_commit, output_targets)
+
+    self.assertFalse(mock_trigger_build.called)
+
+  @mock.patch.object(
+      ChromiumProjectAPI,
+      'GetCompileRerunBuildInputProperties',
+      return_value={'recipe': 'compile'})
+  @mock.patch.object(buildbucket_client, 'TriggerV2Build', return_value=None)
+  def testTriggerRerunBuildFailedToTriggerBuild(self, mock_trigger_build, _):
+    """This test is for the case where there's already an existing rerun build,
+      so no new rerun-build should be scheduled."""
+    analysis = self.CreateCompileFailureAnalysis()
+
+    rerun_commit = GitilesCommit(
+        gitiles_host=self.context.gitiles_host,
+        gitiles_project=self.context.gitiles_project,
+        gitiles_ref=self.context.gitiles_ref,
+        gitiles_id='6000002',
+        commit_position=6000002)
+
+    rerun_builder = BuilderID(
+        project='chromium', bucket='findit', builder='findit-variables')
+    output_targets = {'compile': ['a.o']}
+
+    compile_analysis_util.TriggerRerunBuild(
+        self.context, self.build_id, self.build, analysis.key, rerun_builder,
+        rerun_commit, output_targets)
+
+    self.assertTrue(mock_trigger_build.called)
+    rerun_builds = CompileRerunBuild.query(ancestor=analysis.key).fetch()
+    self.assertEqual([], rerun_builds)

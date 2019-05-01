@@ -153,6 +153,22 @@ class CompileFailureAnalysis(BaseFailureAnalysis, VersionedModel):
 
     return instance
 
+  def GetUpdatedRegressionRangesForTargets(self):
+    # Gets all existing rerun builds.
+    rerun_builds = CompileRerunBuild.query(
+        CompileRerunBuild.analyzed_build_id == self.build_id).order(
+            CompileRerunBuild.gitiles_commit.commit_position).fetch()
+    if not rerun_builds:
+      return [{
+          'output_targets': self.failed_targets,
+          'last_passed_commit': self.last_passed_commit,
+          'first_failed_commit': self.first_failed_commit
+      }]
+
+    # TODO: Use rerun builds to narrow down regression range in the change
+    # of getting and processing rerun build results.
+    return None, None  # pragma: no cover.
+
 
 class CompileFailureInRerunBuild(ndb.Model):
   """Atomic compile failure in a rerun build.
@@ -178,6 +194,17 @@ class CompileRerunBuild(LuciBuild):
     """Gets a list of failed compile targets of each compile step that failed
       in the rerun build."""
     return _GetFailedTargets(self.failures)
+
+  def SaveRerunBuildResults(self, status, detailed_compile_failures):
+    """Saves the results of this rerun build."""
+    self.status = status
+    self.failures = []
+    for step_ui_name, step_info in detailed_compile_failures.iteritems():
+      for failure in step_info['failures'].itervalues():
+        failure_entity = CompileFailureInRerunBuild(
+            step_ui_name=step_ui_name, output_targets=failure['output_targets'])
+        self.failures.append(failure_entity)
+    self.put()
 
   @classmethod
   def SearchBuildOnCommit(cls, analysis_key, commit):
