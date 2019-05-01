@@ -27,7 +27,7 @@ import (
 
 // RemoveDuts subcommand: RemoveDuts a DUT from a drone.
 var RemoveDuts = &subcommands.Command{
-	UsageLine: "remove-duts -bug BUG [-delete] [FLAGS] DUT...",
+	UsageLine: "remove-duts -bug BUG [-delete] [-kill-tasks] [FLAGS] DUT...",
 	ShortDesc: "remove DUTs from a drone",
 	LongDesc: `Remove DUTs from a drone
 
@@ -42,13 +42,18 @@ tasks.  The DUT can be assigned with assign-duts to run tasks again.
 
 Setting -delete deletes the DUTs from the inventory entirely.  After
 deleting a DUT, it would have to be deployed from scratch to run tasks
-again.`,
+again.
+
+Setting -kill-tasks will kill tasks currently running on the DUTs.  By
+default Skylab bots will wait for tasks to finish before terminating.`,
 	CommandRun: func() subcommands.CommandRun {
 		c := &removeDutsRun{}
 		c.authFlags.Register(&c.Flags, site.DefaultAuthOptions)
 		c.envFlags.Register(&c.Flags)
 		c.Flags.StringVar(&c.server, "drone", "", "Drone to remove DUTs from.")
 		c.Flags.BoolVar(&c.delete, "delete", false, "Delete DUT from inventory.")
+		c.Flags.BoolVar(&c.killTasks, "kill-tasks", false,
+			"Kill tasks currently running on the DUTs.")
 		c.removalReason.Register(&c.Flags)
 		return c
 	},
@@ -60,6 +65,7 @@ type removeDutsRun struct {
 	envFlags      envFlags
 	server        string
 	delete        bool
+	killTasks     bool
 	removalReason removalReason
 }
 
@@ -137,7 +143,7 @@ func validBug(bug string) bool {
 }
 
 func (c *removeDutsRun) removeDUTs(ctx context.Context, ic fleet.InventoryClient, stdout io.Writer) (modified bool, err error) {
-	req, err := removeRequest(c.server, c.Flags.Args(), c.removalReason)
+	req, err := removeRequest(c.server, c.Flags.Args(), c.removalReason, c.killTasks)
 	if err != nil {
 		return false, err
 	}
@@ -153,7 +159,7 @@ func (c *removeDutsRun) removeDUTs(ctx context.Context, ic fleet.InventoryClient
 }
 
 // removeRequest builds a RPC remove request.
-func removeRequest(server string, hostnames []string, rr removalReason) (fleet.RemoveDutsFromDronesRequest, error) {
+func removeRequest(server string, hostnames []string, rr removalReason, killTasks bool) (fleet.RemoveDutsFromDronesRequest, error) {
 	req := fleet.RemoveDutsFromDronesRequest{
 		Removals: make([]*fleet.RemoveDutsFromDronesRequest_Item, len(hostnames)),
 	}
@@ -171,6 +177,7 @@ func removeRequest(server string, hostnames []string, rr removalReason) (fleet.R
 			DutHostname:   hn,
 			DroneHostname: server,
 			RemovalReason: enc,
+			KillTasks:     killTasks,
 		}
 	}
 	return req, nil
