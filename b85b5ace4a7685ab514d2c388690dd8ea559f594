@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "094ee5ed_ddb879db",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-05-01T22:13:27Z",
+      "side": 1,
+      "message": "nit: merge to previous line\n\nAlso, this comment block looks more like a docstring. Consider making it one.",
+      "revId": "b85b5ace4a7685ab514d2c388690dd8ea559f594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e44ec1a_e5cfaf73",
+        "filename": "appengine/findit/handlers/test/code_coverage_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-05-01T22:13:27Z",
+      "side": 1,
+      "message": "Consider adding a test that includes overlaps (partially covered lines) to illustrate how the logic is supposed to work on those instances.",
+      "revId": "b85b5ace4a7685ab514d2c388690dd8ea559f594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
