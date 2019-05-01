@@ -5,9 +5,64 @@
 package metrics
 
 import (
+	"io"
 	"strings"
 	"testing"
 )
+
+func TestExtractGitPushMetrics(t *testing.T) {
+	testCases := []io.Reader{
+		strings.NewReader(
+			`{"project_urls": ["https://chromium.googlesource.com/chromium/src"],
+        "sub_commands": [
+          {"execution_time": 1111, "exit_code": 2222},
+          {"execution_time": 1111, "command": "git push"},
+          {"exit_code": 2222, "command": "git push"},
+          {"execution_time": 1234, "exit_code": 5678, "command": "git push"}
+        ]}`,
+		),
+		strings.NewReader(
+			`{"project_urls": ["https://chromium.googlesource.com/infra/infra"],
+        "sub_commands": [
+          {"execution_time": 1111, "exit_code": 2222},
+          {"execution_time": 1111, "command": "git push"},
+          {"exit_code": 2222, "command": "git push"},
+          {"execution_time": 9012, "exit_code": 3456, "command": "git push"}
+        ]}`,
+		),
+	}
+
+	expected := []gitPushMetrics{
+		{chromiumSrc, 5678, 1234},
+		{"everything_else", 3456, 9012},
+	}
+
+	for i, testCase := range testCases {
+		m, err := extractMetrics(testCase)
+		if err != nil {
+			t.Fatalf("%v: extractMetrics failed unexpectedly with %v\n", i, err)
+		}
+
+		gp, valid := extractGitPushMetrics(m)
+		if !valid {
+			t.Fatalf("%v: extractGitPushMetrics did not extract git push metrics\n", i)
+		}
+
+		expectedGp := expected[i]
+		if gp.ExitCode != expectedGp.ExitCode {
+			t.Errorf("%v: Unexpected ExitCode: %v Expected: %v\n",
+				i, gp.ExitCode, expectedGp.ExitCode)
+		}
+		if gp.Duration != expectedGp.Duration {
+			t.Errorf("%v: Unexpected Duration: %v Expected: %v\n",
+				i, gp.Duration, expectedGp.Duration)
+		}
+		if gp.Repo != expectedGp.Repo {
+			t.Errorf("%v: Unexpected Repo: %v Expected: %v\n",
+				i, gp.Repo, expectedGp.Repo)
+		}
+	}
+}
 
 func TestExtractsMetrics(t *testing.T) {
 	jsonInput := strings.NewReader(

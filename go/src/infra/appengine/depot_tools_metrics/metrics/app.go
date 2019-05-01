@@ -84,6 +84,8 @@ func uploadHandler(c *router.Context) {
 		return
 	}
 
+	reportTsMonMetrics(c, metrics)
+
 	ctx := appengine.WithContext(c.Context, c.Request)
 	err = putMetrics(ctx, metrics)
 	if err != nil {
