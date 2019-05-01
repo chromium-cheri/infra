@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "95753dc7_9d694eda",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T04:32:38Z",
+      "side": 1,
+      "message": "The authGroup var is set to who\u0027s able to access the RotaNG Web UI, it copies sheriff-o-matic.\n\nI presume we\u0027ll use another group for API access , only put the authGroup in there now b/c it\u0027s what I\u0027ve got at the moment.",
+      "parentUuid": "7a54d049_3e0c7390",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 10
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3da2d1be_20bc2668",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
         "patchSetId": 6
@@ -284,6 +308,30 @@
     },
     {
       "key": {
+        "uuid": "5e242bad_fff6048f",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T04:32:38Z",
+      "side": 1,
+      "message": "The naming is taken from the design doc. \n\nhttps://docs.google.com/document/d/1WdvMckyfzfx9anU1hLHJ16EuvXv4Keo8aUmSTQRuNp4/edit#heading\u003dh.h8pcnj46xn2a\n\nFor this one I think Oncall is not too bad of a name, having Shift in the name I think would be more confusing.",
+      "parentUuid": "5093b184_ff266da9",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a782fcd_22720c65",
         "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
         "patchSetId": 6
@@ -307,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "a41473ee_ccecdf09",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T04:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a782fcd_22720c65",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20fc8bd8_231acbae",
         "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
         "patchSetId": 6
@@ -327,6 +399,30 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "647914c4_7eb8114b",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T04:32:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20fc8bd8_231acbae",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -538,6 +634,30 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d619645_9153a0f5",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T04:32:38Z",
+      "side": 1,
+      "message": "Just the order.\n\nOrder can not be trusted either for shifts that have a single shift with OnCallers from different timezones eg. Build Sheriff.\nThat rotation have 4 people from different timezones on shift with the on-callers themselves figuring out what hours they\u0027re actually responsible for. \n\nRotaNG does have support for split shifts but it\u0027s not , yet , used by any rotations. In that case the shifts and on-callers would line up with TZs.",
+      "parentUuid": "01265f86_5ecb7e84",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
