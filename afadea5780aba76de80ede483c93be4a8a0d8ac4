@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f65b9c05_39fbcf11",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-01T22:51:17Z",
+      "side": 1,
+      "message": "Right.\nI don\u0027t know exactly how it works, but I don\u0027t know if we can catch the issues here.\nAdding to a metric doesn\u0027t seem to return an error.",
+      "parentUuid": "5fe0aff9_a4bc6c8d",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5477d50e_783b2b47",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "bdaa6ac9_d0bbf741",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-01T22:51:17Z",
+      "side": 1,
+      "message": "Yes. Done.",
+      "parentUuid": "5477d50e_783b2b47",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dd192956_fca221c6",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
         "patchSetId": 1
@@ -62,6 +110,24 @@
       "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28edd250_a8826dcf",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-01T22:51:17Z",
+      "side": 1,
+      "message": "Changed the comment to return true if the JSON report included all the information needed to report a git push execution.\nIf it doesn\u0027t we simply don\u0027t report anything.",
+      "parentUuid": "dd192956_fca221c6",
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -85,6 +151,30 @@
       "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26332046_0afea543",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-01T22:51:17Z",
+      "side": 1,
+      "message": "No. If it changes in the future we can update this method.",
+      "parentUuid": "3ac408f4_2da54429",
+      "range": {
+        "startLine": 67,
+        "startChar": 23,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -131,6 +221,54 @@
       "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38373e6d_9f6c8211",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-01T22:51:17Z",
+      "side": 1,
+      "message": "Of the git push.",
+      "parentUuid": "05426cdc_c2bb7288",
+      "range": {
+        "startLine": 98,
+        "startChar": 35,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7883782b_b8ee8c7d",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-01T22:51:17Z",
+      "side": 1,
+      "message": "Count is (context, count /* always 1 */, repo, exit_code)\nLatency is (context, duration, repo)",
+      "parentUuid": "153a2111_aadc535d",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
