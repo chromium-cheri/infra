@@ -83,6 +83,7 @@ def RunSteps(api, bucket, repo_urls):
               '--prune',
               '--reset-fetch-config',
               '--verbose',
+              '--ref', 'refs/branch-heads/*',
             ],
             # It's fine for this to fail, just move on to the next one.
             ok_ret='any')
