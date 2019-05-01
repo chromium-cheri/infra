@@ -108,7 +108,7 @@ func TestBackend(t *testing.T) {
 			So(processedTask.Ended.IsZero(), ShouldBeFalse)
 		})
 
-		Convey("task status is kept as original, if not scheduled.", func() {
+		Convey("task status are kept as original, if not scheduled.", func() {
 			// make one with an invalid status. TaskStatus_Scheduled is the
 			// the only status valid for runTaskHandler()
 			task := tasks[0]
@@ -117,7 +117,7 @@ func TestBackend(t *testing.T) {
 			task.Ended = task.Started.AddDate(0, 1, 2)
 			So(datastore.Put(c, task), ShouldBeNil)
 
-			// The task should stay the same after runTaskHandler().
+			// The task should be stayed the same after runTaskHandler().
 			processedTask := triggerRunTaskHandler(c, assignerID, task.ID)
 			So(processedTask.Status, ShouldEqual, task.Status)
 			So(processedTask.Started, ShouldEqual, task.Started)

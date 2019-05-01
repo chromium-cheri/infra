@@ -44,6 +44,9 @@ var (
 	// save the Task entity in datastore, Arquebus returns nil to TaskQueue
 	// to prevent the TQ work from being retried and performing another
 	// searchAndUpdateIssues().
+	//
+	// This is the maximum number of retries for the datastore transaction
+	// should be attempted before Arquebus returns nil to TQ.
 	nRetriesForSavingTaskEntity = 8
 )
 
@@ -147,10 +150,10 @@ func startTaskRun(c context.Context, assignerID string, taskID int64) (assigner 
 		}
 
 		if task.Status != model.TaskStatus_Scheduled {
-			logging.Warningf(c, ""+
-				`the status is not "scheduled.", but "%q". It's likely `+
-				`that this Task run has been already processed by `+
-				`another worker`,
+			task.WriteLog(c, ""+
+				"the status is not \"scheduled.\", but \"%s\". It's likely "+
+				"that this Task run has been already processed by "+
+				"another worker",
 				task.Status,
 			)
 			// return nil for assigner and task so that this TQ work will end
@@ -198,7 +201,12 @@ func startTaskRun(c context.Context, assignerID string, taskID int64) (assigner 
 func endTaskRun(c context.Context, task *model.Task) (err error) {
 	task.Ended = clock.Now(c).UTC()
 	for i := 0; i < nRetriesForSavingTaskEntity; i++ {
-		err = datastore.Put(c, task)
+		err = datastore.RunInTransaction(c, func(c context.Context) error {
+			if terr := task.SyncLogs(c); terr != nil {
+				return terr
+			}
+			return datastore.Put(c, task)
+		}, &datastore.TransactionOptions{})
 		if err == nil {
 			break
 		}
