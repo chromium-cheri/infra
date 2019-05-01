@@ -269,6 +269,30 @@
       "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7e2779f2_8196844c",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-01T22:52:27Z",
+      "side": 1,
+      "message": "Also, we can\u0027t pass the repo before the duration or count.",
+      "parentUuid": "7883782b_b8ee8c7d",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
