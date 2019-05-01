@@ -10,6 +10,7 @@ package dashboard;
 service ChopsServiceStatus {
   rpc UpdateOpenIncidents (UpdateOpenIncidentsRequest) returns (UpdateOpenIncidentsResponse) {}
   rpc GetAllServicesData (GetAllServicesDataRequest) returns (GetAllServicesDataResponse){}
+  rpc CreateAnnouncement (CreateAnnouncementRequest) returns (CreateAnnouncementResponse) {}
 }
 
 enum Severity {
@@ -50,4 +51,30 @@ message ChopsService {
   string name = 1;
   repeated ChopsIncident incidents = 2;
   string sla = 3;
+}
+
+message CreateAnnouncementRequest {
+  int64 start_time = 1;
+  string message_content = 2;
+  string creator = 3;
+  repeated Platform platforms = 4;
+}
+
+message CreateAnnouncementResponse {
+  Announcement announcement = 1;
+}
+
+message Platform {
+  string name = 1;
+  repeated string url_paths = 2;
+}
+
+message Announcement {
+  int64 id = 1;
+  int64 start_time = 2;
+  string message_content = 3;
+  string creator = 4;
+  int64 end_time = 5;
+  bool retired = 6;
+  repeated Platform platforms = 7;
 }
