@@ -16,6 +16,7 @@ import {PolymerElement} from '@polymer/polymer/polymer-element.js';
 import 'last-updated-message.js';
 import 'tree-status.js';
 import 'status-table.js';
+import 'chops-announcements.js';
 
 
 /**
@@ -53,6 +54,7 @@ export class ChopsdashApp extends PolymerElement {
       }
     </style>
     <link rel="stylesheet" type="text/css" href="/static/icons.css">
+    <chops-announcements></chops-announcements>
     <iron-ajax
       id="ajax"
       url="/prpc/dashboard.ChopsServiceStatus/GetAllServicesData"
