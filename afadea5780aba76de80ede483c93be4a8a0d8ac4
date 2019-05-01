@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fe0aff9_a4bc6c8d",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-01T22:29:33Z",
+      "side": 1,
+      "message": "Should we have similar error handling here as we do for BQ logging. I assume there can be issues logging to tsmon as well that we\u0027d like to know about.",
+      "range": {
+        "startLine": 87,
+        "startChar": 1,
+        "endLine": 87,
+        "endChar": 19
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5477d50e_783b2b47",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-01T22:29:33Z",
+      "side": 1,
+      "message": "Is this also per-repo?",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 1
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd192956_fca221c6",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-01T22:29:33Z",
+      "side": 1,
+      "message": "My understanding of go is _very_ minimal, but it seems like perhaps false is indicating if anything was missing from the metrics and not just if it wasn\u0027t a push. Should there be separate error handling for those cases?",
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ac408f4_2da54429",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-01T22:29:33Z",
+      "side": 1,
+      "message": "Is there ever a case in git cl upload (with dependent CLs, etc.) where there could be more than one sub command that is a push such that our count, could be off?",
+      "range": {
+        "startLine": 67,
+        "startChar": 23,
+        "endLine": 67,
+        "endChar": 34
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05426cdc_c2bb7288",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-01T22:29:33Z",
+      "side": 1,
+      "message": "Is this the duration of the git push or of the overall git cl command?",
+      "range": {
+        "startLine": 98,
+        "startChar": 35,
+        "endLine": 98,
+        "endChar": 43
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "153a2111_aadc535d",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-01T22:29:33Z",
+      "side": 1,
+      "message": "It might be good to go with as consistent a signature as possible between metrics. \nPush is (context, repo, exit_code)\nLatency is (context, duration, repo)\n\nWhat about refactoring to keep the common pieces early and most specific data later, i.e., making latency (context, repo, duration)",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
