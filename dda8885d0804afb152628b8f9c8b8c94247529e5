@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7a54d049_3e0c7390",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T03:54:11Z",
+      "side": 1,
+      "message": "I believe that he suggests to rename the var without \"Googler\". The config var itself isn\u0027t named with \"Googler\", either, and the auth group value is \"sheriff-o-matic-access\".\nCould be this var renamed to hasAccess, IsAllowed, or something else?\n\nWhether sheriff-o-matic-access is suitable to be used for the API auth group of this service is a different topic, and it should be discussed in L46, where \"sheriff-o-matic-access\" is hard-coded as the group for authGroup var.",
+      "parentUuid": "1322d665_592c2a8d",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 10
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3da2d1be_20bc2668",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
         "patchSetId": 6
@@ -234,6 +258,75 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5093b184_ff266da9",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T03:54:11Z",
+      "side": 1,
+      "message": "Oncall() could be used to get the current oncaller(s), but technically, doesn\u0027t it return the current shift information of a given rotation?\n\nI wonder if GetCurrentShift() or Shift() could be a better name, as it describes what information it returns.",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a782fcd_22720c65",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T03:54:11Z",
+      "side": 1,
+      "message": "It\u0027s not clear a list of what objects List() returns by its name.\nI wonder if ListRotations() or Rotations() could be a better name.\n\nThe service name \"OncallInfo\" doesn\u0027t imply that OncallInfo.List() would be to return a list of rotations. Alternatively, if the service name is changed to \"RotationInfo\", then List() could be named with \"Rotation\".",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 49
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20fc8bd8_231acbae",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T03:54:11Z",
+      "side": 1,
+      "message": "Looking at the logic, this basically wraps ShiftEntry with Schedule. Is this to rename ShiftEntry to Schedule? I\u0027m wondering if this could be renamed to ShiftEntry().\n\nI don\u0027t see the value of wrapping ShiftEntry with Schedule, as both messages are defined in this proto, and ScheduleResponse directly includes ShiftEntry{}. In other words, users will have to be familiar with the term and understand what ShiftEntry{} refers to.",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 23,
+        "endChar": 1
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -422,6 +515,29 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01265f86_5ecb7e84",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T03:54:11Z",
+      "side": 1,
+      "message": "Which property describes the position of a given oncaller?\ni.e., primary or secondary.",
+      "range": {
+        "startLine": 95,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
