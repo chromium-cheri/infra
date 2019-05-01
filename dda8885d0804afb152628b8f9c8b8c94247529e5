@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "afcd521b_9f9c96ed",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-01T19:55:26Z",
+      "side": 1,
+      "message": "Scott is correct: I was suggesting that you change the name of the variable, because \"isGoogler\" is not an accurate reflection of what information this variable holds. A name like \"hasAccess\" would be better.",
+      "parentUuid": "95753dc7_9d694eda",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 10
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3da2d1be_20bc2668",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
         "patchSetId": 6
@@ -329,6 +353,30 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bc22d30_a0a91623",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-01T19:55:26Z",
+      "side": 1,
+      "message": "As per the design doc, I\u0027d suggest the following naming changes:\n* ListRotations() --\u003e provides list of unique identifiers of rotations, and maybe minimal metadata\n* Oncall(rotation) --\u003e provides info of current oncallers\n* GetConfig(rotation) --\u003e provides full configuration metadata\n* GetSchedule(rotation, optional_timespan) --\u003e provides full schedule information\n\nThe \"Get\" prefixes are because this API should, eventually, support folks (and rota-ng\u0027s own UI) updating information via this API, so there will eventually be SetConfig and AddRotation or something like that. The name \"GetSchedule\" comes from the doc, which names this method /api/v1/schedule.",
+      "parentUuid": "5e242bad_fff6048f",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -532,6 +580,30 @@
       "side": 1,
       "message": "Alternatively, ListRequest{} could have a field for rotation names.\n\ne.g.,\nmessage ListRequest {\n  // Leaving this field empty will result in all the configured rotations returned.\n  repeated string rotation \u003d 0;\n}\n\nThe param can be used to retrieve the information of certain rotations only. With the current request message, applications will have to fetch all the existing rotations, and search the rotation(s) that the applications need to retrieve the information of.",
       "parentUuid": "e5de81b5_086d4064",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c7b096_7d0dbceb",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-01T19:55:26Z",
+      "side": 1,
+      "message": "Agreed. Now that I understand exactly what \"List\" (now \"Rotations\") is doing, I think this suggestion makes sense. A \"list things\" method should just provide their unique identifiers, and *maybe* some of the most-commonly relevant information (like whether it is enabled or not). Then a separate method should take that unique identifier as input, and provide all the configuration details.",
+      "parentUuid": "12b8908b_7d5771e7",
       "range": {
         "startLine": 39,
         "startChar": 0,
