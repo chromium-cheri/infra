@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "f926aba8_21e8d166",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-01T04:27:13Z",
+      "side": 1,
+      "message": "ack \u0026 sgtm.",
+      "parentUuid": "95941f6d_7b2e496f",
+      "range": {
+        "startLine": 209,
+        "startChar": 16,
+        "endLine": 209,
+        "endChar": 34
+      },
+      "revId": "79e74421363ac7a3b77eae3f0f05fd269b52e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a99f6727_32b47c00",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend_test.go",
         "patchSetId": 10
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "As I described in another comment, RunAssignerTaskHandler() is the top most important action of a Task entity. RunAssignerTaskHandler() changes the status from Scheduled to Running to mark the Task that it\u0027s being run by the TQ worker. If other workers want to violate the rule, then their changes will be overwritten.\n\nIn other words, if the Task state has been modified unexpectedly, RunAssignerTaskHandler() should overwrite unexpected changes to keep its own changes.",
       "parentUuid": "752585f5_8bec0495",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 0
+      },
+      "revId": "79e74421363ac7a3b77eae3f0f05fd269b52e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6ae4d9c_609ea9fc",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-01T04:27:13Z",
+      "side": 1,
+      "message": "ah, i see your point. OK.",
+      "parentUuid": "a9585e4f_66c6f74d",
       "range": {
         "startLine": 85,
         "startChar": 1,

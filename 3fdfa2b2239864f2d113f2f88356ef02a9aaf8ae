@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17d48c5c_83352061",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-01T04:27:13Z",
+      "side": 1,
+      "message": "tbh, this is the first time I see retries of datastore.Put() like this.\n\nBut this doesn\u0027t look unreasonable, so OK.",
+      "revId": "3fdfa2b2239864f2d113f2f88356ef02a9aaf8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ccc1be1_6f6ebe90",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-01T04:27:13Z",
+      "side": 1,
+      "message": "nit: R",
+      "range": {
+        "startLine": 230,
+        "startChar": 49,
+        "endLine": 230,
+        "endChar": 50
+      },
+      "revId": "3fdfa2b2239864f2d113f2f88356ef02a9aaf8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
