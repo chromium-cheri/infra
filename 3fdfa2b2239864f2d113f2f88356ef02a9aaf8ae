@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f607fee7_d6b10aee",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T06:28:35Z",
+      "side": 1,
+      "message": "Maybe, the retry logic implemented in RunInTrasaction() may be more complicated than a simple for loop. I don\u0027t believe that there is a harm to wrap this datastore.Put() with a transaction.\n\nI have replaced this for loop with RunInTransaction.",
+      "parentUuid": "17d48c5c_83352061",
+      "revId": "3fdfa2b2239864f2d113f2f88356ef02a9aaf8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ccc1be1_6f6ebe90",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 12
@@ -39,6 +57,30 @@
       "revId": "3fdfa2b2239864f2d113f2f88356ef02a9aaf8ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd181350_dbda3708",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 12
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T06:28:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ccc1be1_6f6ebe90",
+      "range": {
+        "startLine": 230,
+        "startChar": 49,
+        "endLine": 230,
+        "endChar": 50
+      },
+      "revId": "3fdfa2b2239864f2d113f2f88356ef02a9aaf8ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
