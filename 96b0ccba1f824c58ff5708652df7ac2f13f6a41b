@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b79580f_d06db248",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-dialog/chops-dialog.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-01T21:35:45Z",
+      "side": 1,
+      "message": "Just curious, is this needed for lit-element or is it a separate change?",
+      "revId": "96b0ccba1f824c58ff5708652df7ac2f13f6a41b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
