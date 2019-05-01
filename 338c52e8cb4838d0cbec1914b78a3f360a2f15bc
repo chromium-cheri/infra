@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "32373c0a_d8dd9516",
+        "filename": "go/src/infra/appengine/arquebus/app/frontend/frontend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T04:10:49Z",
+      "side": 1,
+      "message": "This installs a hook for checking ACLs on page requests.",
+      "range": {
+        "startLine": 57,
+        "startChar": 1,
+        "endLine": 57,
+        "endChar": 24
+      },
+      "revId": "338c52e8cb4838d0cbec1914b78a3f360a2f15bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fa9a4b14_0c06add8",
         "filename": "go/src/infra/appengine/arquebus/app/frontend/index.go",
         "patchSetId": 4
@@ -16,6 +39,24 @@
       "revId": "338c52e8cb4838d0cbec1914b78a3f360a2f15bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b37d806e_4f09d7aa",
+        "filename": "go/src/infra/appengine/arquebus/app/frontend/index.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T04:10:49Z",
+      "side": 1,
+      "message": "A hook for ACL checks on page requests is installed in L57, frontend.go.\n```\nm \u003d m.Extend(hasAccess)\n```\n\nIn the current implementation and the default config data, only googlers are allowed to access the pages. However, I\"m wondering if it should be changed. Here are the most frequent use cases of visiting the console of Arquebus console.\n\n(1) Follow the link left in comment.\nWhen Arquebus updates an Issue for assigning/cc-ing, it leaves a comment, like\n\"Hi trooper,\nhere is a new issue for you.\nYou can find more information about how this got assigned to you at http://arquebus/rotation/task/122222.\n\"\n(2) To drain or undrain, in case something is on fire.\n(3) just to check the status of an Assigner job, especially when a trooper hasn\u0027t received any issue update notification for a period.\n-------------------\n\nPerhaps, (2) and (3) may be accessed only by googlers and/or the owner group.\nFor (1), I\u0027m hesitating if Task entity pages should be more widely accessible.\n\nAs of this moment, Arquebus simply checks if the requester is a member of the auth group for all page requests. If there will be more demands to relax the ACL config, or finer grained ACL checks should be performed, then changes will be made later.",
+      "parentUuid": "fa9a4b14_0c06add8",
+      "revId": "338c52e8cb4838d0cbec1914b78a3f360a2f15bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
