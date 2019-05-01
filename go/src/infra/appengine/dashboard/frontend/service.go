@@ -90,3 +90,21 @@ func (s *dashboardService) GetAllServicesData(ctx context.Context, req *dashpb.G
 		NonslaServices: nonSLAChopsServices,
 	}, nil
 }
+
+func (s *dashboardService) CreateAnnouncement(ctx context.Context, req *dashpb.CreateAnnouncementRequest) (*dashpb.CreateAnnouncementResponse, error) {
+	ingestedPlatforms := IngestPlatforms(req.Platforms)
+	_, _, err := backend.CreateAnnouncement(
+		ctx, req.MessageContent, req.Creator, ingestedPlatforms)
+	if err != nil {
+		return nil, grpc.Errorf(
+			codes.Internal, "error storing new Announcement and Platforms to datastore - %s", err)
+	}
+	convertedAnnouncement := convertAnnouncement()
+	return &dashpb.CreateAnnouncementResponse{
+		Announcement: convertedAnnouncement,
+	}, nil
+}
+
+func convertAnnouncement() *dashpb.Announcement {
+	return &dashpb.Announcement{}
+}
