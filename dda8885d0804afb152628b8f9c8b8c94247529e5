@@ -520,6 +520,30 @@
     },
     {
       "key": {
+        "uuid": "12b8908b_7d5771e7",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-01T06:44:18Z",
+      "side": 1,
+      "message": "Alternatively, ListRequest{} could have a field for rotation names.\n\ne.g.,\nmessage ListRequest {\n  // Leaving this field empty will result in all the configured rotations returned.\n  repeated string rotation \u003d 0;\n}\n\nThe param can be used to retrieve the information of certain rotations only. With the current request message, applications will have to fetch all the existing rotations, and search the rotation(s) that the applications need to retrieve the information of.",
+      "parentUuid": "e5de81b5_086d4064",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "de3cd834_ffaa7639",
         "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
         "patchSetId": 6
