@@ -59,6 +59,47 @@ func ConvertToChopsService(c context.Context, service *backend.Service, serviceI
 	return chopsService
 }
 
+// ConvertAnnouncements
+func ConvertAnnouncements(announcements []*backend.Announcement, platforms []*backend.Platforms) (convertedAnnouncements, []*dashpb.Announcement) {
+
+}
+
+// ConvertAnnouncement
+func ConvertAnnouncement(announcement *backend.Announcement, platforms []*backend.Platforms) *dashpb.Announcement {
+	return &dashpb.Announcement{
+		Id:             announcement.ID,
+		StartTime:      announcement.StartTime,
+		EntTime:        announcement.EndTime,
+		MessageContent: announcement.Message,
+		Creator:        announcement.Creator,
+		Retired:        announcement.Retired,
+		Platforms:      ConvertPlatforms(platforms),
+	}
+}
+
+// ConvertPlatforms takes backend.Platforms and returns equivalent dashpb.Platforms.
+func ConvertPlatforms(platforms []*backend.Platform) (convertedPlatforms []*dashpb.Platform) {
+	convertedPlatforms = make([]*dashpb.Platform, len(platforms))
+	for i, platform := range platforms {
+		convertedPlatforms[i] = &dashpb.Platform{
+			Name:     platform.Name,
+			UrlPaths: platform.URLPaths,
+		}
+	}
+}
+
+// IngestPlatforms takes dashpb.Platforms and returns equivalent backend.Platforms.
+func IngestPlatforms(platforms []*dashpb.Platform) (ingestedPlatforms []*backend.Platform) {
+	ingestedPlatforms = make([]*backend.Platform, len(platforms))
+	for i, platform := range platforms {
+		ingestedPlatforms[i] = &backend.Platform{
+			Name:     platform.Name,
+			URLPaths: platform.UrlPaths,
+		}
+	}
+	return
+}
+
 func createServicesPageData(c context.Context, after time.Time, before time.Time) (sla []TemplateService, nonSLA []TemplateService, err error) {
 	services, e := backend.GetAllServices(c)
 	if e != nil {
