@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ffe425c9_d7d0d2aa",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "That\u0027s what the Decorated proto Service exepects it to be.",
+      "parentUuid": "aeb4f967_0112d2c0",
+      "range": {
+        "startLine": 174,
+        "startChar": 80,
+        "endLine": 174,
+        "endChar": 95
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7738ab38_1f8ab74a",
         "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-04-30T23:16:57Z",
       "side": 1,
       "message": "The auth group is cria/sheriff-o-matic-access, which can theoretically include non-googlers.",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 10
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1322d665_592c2a8d",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "Yes I just took the group I had lying around from the RotaNG access here. \n\nYou\u0027re probably the best person to advice here, is there an existing group suitable for the OnCall API, or should we create a new one?",
+      "parentUuid": "7738ab38_1f8ab74a",
       "range": {
         "startLine": 175,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5ace0cc3_f5d1d258",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "Heh keep running into this one.",
+      "parentUuid": "3da2d1be_20bc2668",
+      "range": {
+        "startLine": 20,
+        "startChar": 52,
+        "endLine": 20,
+        "endChar": 56
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56584814_8993825a",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78272588_504418a8",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "This is one of those things that should never happen , Oncall returns an error when no shifts are found and should only return a single shift at any point in time. \n\nI\u0027ve updated the message with adding how many shifts were really returned.",
+      "parentUuid": "56584814_8993825a",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 83
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "603d9aa6_cd1e7c11",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "Re-named some things to make it clearer. \n\nSo this is shift configurations, not really shifts.",
+      "parentUuid": "b8ace024_820aea61",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ae389147_e87ea9ae",
         "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd0bec3e_c7825062",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae389147_e87ea9ae",
+      "range": {
+        "startLine": 25,
+        "startChar": 51,
+        "endLine": 25,
+        "endChar": 53
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "e5de81b5_086d4064",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "- It is best to avoid Empty and use an actual real request message for each method, to give you future flexibility.",
+      "parentUuid": "177d8748_9b280e4b",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de3cd834_ffaa7639",
         "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c88044b_2112cbb0",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de3cd834_ffaa7639",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 26
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "2e184b66_a0f91e7e",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "Yes.. So you could get on-callers for a non-enabled Rotation.",
+      "parentUuid": "e770172a_ce6a60ab",
+      "range": {
+        "startLine": 91,
+        "startChar": 10,
+        "endLine": 91,
+        "endChar": 17
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4f64df9d_0ce084c7",
         "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
         "patchSetId": 6
@@ -229,6 +445,30 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8deba6c_0552debf",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-01T03:10:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f64df9d_0ce084c7",
+      "range": {
+        "startLine": 112,
+        "startChar": 11,
+        "endLine": 112,
+        "endChar": 17
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
