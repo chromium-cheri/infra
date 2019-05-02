@@ -15,8 +15,8 @@ import * as ui from 'elements/reducers/ui.js';
 import {fieldTypes} from 'elements/shared/field-types.js';
 import 'elements/framework/mr-comment-content/mr-description.js';
 import '../mr-comment-list/mr-comment-list.js';
-import '../mr-edit-metadata/mr-edit-metadata.js';
-import '../mr-metadata/mr-metadata.js';
+import '../metadata/mr-edit-metadata/mr-edit-metadata.js';
+import '../metadata/mr-metadata/mr-metadata.js';
 import 'elements/shared/mr-shared-styles.js';
 
 const APPROVER_RESTRICTED_STATUSES = new Set(
@@ -229,9 +229,9 @@ export class MrApprovalCard extends connectStore(PolymerElement) {
             field-defs="[[fieldDefs]]"
             statuses="[[_availableStatuses]]"
             status="[[_status]]"
-            has-approver-privileges="[[_hasApproverPrivileges]]"
-            is-approval
-            disabled="[[updatingApproval]]"
+            hasApproverPrivileges$="[[_hasApproverPrivileges]]"
+            isApproval="true"
+            disabled$="[[updatingApproval]]"
             error="[[updateApprovalError.description]]"
             on-save="save"
             on-discard="reset"
