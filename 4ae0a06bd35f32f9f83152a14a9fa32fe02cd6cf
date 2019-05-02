@@ -22,6 +22,30 @@
       "revId": "4ae0a06bd35f32f9f83152a14a9fa32fe02cd6cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74b8df43_1ea8da9b",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-05-02T18:33:01Z",
+      "side": 1,
+      "message": "To me, this file looks more like compile failure detection, and the new file looks like compile failure rerun, both being part of compile failure analysis.",
+      "parentUuid": "87d9ef00_708aba5f",
+      "range": {
+        "startLine": 4,
+        "startChar": 3,
+        "endLine": 4,
+        "endChar": 33
+      },
+      "revId": "4ae0a06bd35f32f9f83152a14a9fa32fe02cd6cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
