@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4994e0b_76c3aa4b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-02T00:35:18Z",
+      "side": 1,
+      "message": "I\u0027m actually not super confident in this. I think I saw linux-amd64 CC logs in the log vomit of dockerbuild... But if so, I don\u0027t understand the meaning of \u0027packaged\u0027 argument.",
+      "range": {
+        "startLine": 14,
+        "startChar": 36,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "17f4cb6dfd155b77616818172a65a2ef00080069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
