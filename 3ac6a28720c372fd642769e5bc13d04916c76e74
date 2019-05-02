@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30c9b58e_5e91699a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-02T20:04:43Z",
+      "side": 1,
+      "message": "Would it make sense to instead add these checks for individual pieces of getDelta? ie: \n\nif (this._canEditIssue || this._canEditStatus) {\n // add status to delta\n}",
+      "revId": "3ac6a28720c372fd642769e5bc13d04916c76e74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
