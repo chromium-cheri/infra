@@ -65,6 +65,30 @@
     },
     {
       "key": {
+        "uuid": "0c488151_b35c65e3",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-02T21:44:35Z",
+      "side": 1,
+      "message": "Agree - go ask CrOS devs what they think of when someone says \"platform,\" and I\u0027m certain the answer will not be whatever most other chromium devs would say.",
+      "parentUuid": "02e78e32_b2f483f6",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d18c85e7_b1810f15",
         "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
         "patchSetId": 5
@@ -82,6 +106,23 @@
         "endLine": 77,
         "endChar": 7
       },
+      "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f883ae52_dbc9c2aa",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-02T21:44:35Z",
+      "side": 1,
+      "message": "what does \"retired\" mean?  I know it\u0027s in the design doc, but it\u0027s not obvious from the code and people who run into this later won\u0027t have read it.",
       "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
