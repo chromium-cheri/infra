@@ -23,7 +23,9 @@ import * as project from 'elements/reducers/project.js';
 import * as ui from 'elements/reducers/ui.js';
 import '../mr-edit-field/mr-edit-field.js';
 import '../mr-edit-field/mr-edit-status.js';
-import {ISSUE_EDIT_PERMISSION} from 'elements/shared/permissions.js';
+import {ISSUE_EDIT_PERMISSION, ISSUE_EDIT_CC_PERMISSION,
+  ISSUE_EDIT_OWNER_PERMISSION, ISSUE_EDIT_STATUS_PERMISSION,
+  ISSUE_EDIT_SUMMARY_PERMISSION} from 'elements/shared/permissions.js';
 
 
 const DEBOUNCED_PRESUBMIT_TIME_OUT = 400;
@@ -166,7 +168,7 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
           hidden$="[[disableAttachments]]"
         ></mr-upload>
         <div class="input-grid">
-          <template is="dom-if" if="[[_canEditIssue]]">
+          <template is="dom-if" if="[[_canEditSummary]]">
             <template is="dom-if" if="[[!isApproval]]">
               <label for="summaryInput">Summary:</label>
               <input
@@ -175,9 +177,11 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                 on-keyup="_onChange"
               />
             </template>
+          </template>
+
+          <template is="dom-if" if="[[_canEditStatus]]">
             <template is="dom-if" if="[[statuses.length]]">
               <label for="statusInput">Status:</label>
-
               <mr-edit-status
                 id="statusInput"
                 status="[[status]]"
@@ -187,9 +191,10 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                 on-change="_onChange"
               ></mr-edit-status>
             </template>
+          </template>
 
-
-            <template is="dom-if" if="[[!isApproval]]">
+          <template is="dom-if" if="[[!isApproval]]">
+            <template is="dom-if" if="[[_canEditOwner]]">
               <label for="ownerInput" on-click="_clickLabelForCustomInput">
                 <template is="dom-if" if="[[_ownerMessage]]">
                   <i
@@ -208,7 +213,9 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                 placeholder="[[_ownerPlaceholder]]"
                 on-change="_onChange"
               ></mr-edit-field>
+            </template>
 
+            <template is="dom-if" if="[[_canEditCC]]">
               <label for="ccInput" on-click="_clickLabelForCustomInput">CC:</label>
               <mr-edit-field
                 id="ccInput"
@@ -220,7 +227,9 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                 on-change="_onChange"
                 multi
               ></mr-edit-field>
+            </template>
 
+            <template is="dom-if" if="[[_canEditIssue]]">
               <label for="componentsInput" on-click="_clickLabelForCustomInput">Components:</label>
               <mr-edit-field
                 id="componentsInput"
@@ -232,7 +241,9 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
                 multi
               ></mr-edit-field>
             </template>
+          </template>
 
+          <template is="dom-if" if="[[_canEditIssue]]">
             <template is="dom-if" if="[[_and(hasApproverPrivileges, isApproval)]]">
               <label for="approversInput" on-click="_clickLabelForCustomInput">Approvers:</label>
               <mr-edit-field
@@ -531,6 +542,22 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
         type: Boolean,
         computed: '_computeCanEditIssue(issuePermissions)',
       },
+      _canEditCC: {
+        type: Boolean,
+        computed: '_computeCanEditCC(issuePermissions)',
+      },
+      _canEditOwner: {
+        type: Boolean,
+        computed: '_computeCanEditOwner(issuePermissions)',
+      },
+      _canEditStatus: {
+        type: Boolean,
+        computed: '_computeCanEditStatus(issuePermissions)',
+      },
+      _canEditSummary: {
+        type: Boolean,
+        computed: '_computeCanEditSummary(issuePermissions)',
+      },
       _debouncedOnChange: Object,
     };
   }
@@ -616,7 +643,10 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
   }
 
   getDelta() {
-    if (!this._canEditIssue) return {};
+    if (!this._canEditIssue && !this._canEditStatus && !this._canEditOwner
+        && !this._canEditSummary && !this._canEditCC) {
+      return {};
+    }
 
     const result = {};
     const root = this.shadowRoot;
@@ -756,6 +786,26 @@ export class MrEditMetadata extends MetadataMixin(PolymerElement) {
 
   _computeCanEditIssue(issuePermissions) {
     return (issuePermissions || []).includes(ISSUE_EDIT_PERMISSION);
+  }
+
+  _computeCanEditCC(issuePermissions) {
+    return this._computeCanEditIssue(issuePermissions) ||
+      (issuePermissions || []).includes(ISSUE_EDIT_CC_PERMISSION);
+  }
+
+  _computeCanEditOwner(issuePermissions) {
+    return this._computeCanEditIssue(issuePermissions) ||
+      (issuePermissions || []).includes(ISSUE_EDIT_OWNER_PERMISSION);
+  }
+
+  _computeCanEditStatus(issuePermissions) {
+    return this._computeCanEditIssue(issuePermissions) ||
+      (issuePermissions || []).includes(ISSUE_EDIT_STATUS_PERMISSION);
+  }
+
+  _computeCanEditSummary(issuePermissions) {
+    return this._computeCanEditIssue(issuePermissions) ||
+      (issuePermissions || []).includes(ISSUE_EDIT_SUMMARY_PERMISSION);
   }
 
   _computeCCNames(users) {
