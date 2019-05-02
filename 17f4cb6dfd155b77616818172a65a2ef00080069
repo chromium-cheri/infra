@@ -22,6 +22,53 @@
       "revId": "17f4cb6dfd155b77616818172a65a2ef00080069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17d551e7_02b443c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-05-02T23:37:59Z",
+      "side": 1,
+      "message": "it still needs to reupload them to cipd, so you may have seen spew about that. Are the pypi ones dynamically linked to openssl or do they link to it statically?",
+      "parentUuid": "a4994e0b_76c3aa4b",
+      "range": {
+        "startLine": 14,
+        "startChar": 36,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "17f4cb6dfd155b77616818172a65a2ef00080069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7211836e_0e31c98b",
+        "filename": "infra/tools/dockerbuild/wheel_cryptography.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-05-02T23:37:59Z",
+      "side": 1,
+      "message": "seems unfortunate to do this for all platforms. Oh well.",
+      "range": {
+        "startLine": 70,
+        "startChar": 18,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "17f4cb6dfd155b77616818172a65a2ef00080069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
