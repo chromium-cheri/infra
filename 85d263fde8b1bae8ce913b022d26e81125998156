@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8d5f0f8e_ff3cc23d",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-05-02T20:27:55Z",
+      "side": 1,
+      "message": "Then how about StepCommandRE, eg:\nhttps://codesearch.chromium.org/chromium/build/scripts/slave/recipe_modules/chromium_android/tests/git_number.py?rcl\u003da85c4edaacf0ce746b304fef806cf0cdf54367b3\u0026l\u003d20\n\nsomething like\napi.post_process(post_process.StepCommandRE, \u0027download clang sources\u0027, [\u0027.*/build.py\u0027, ...])",
+      "parentUuid": "0dba2b5c_28709ab3",
+      "revId": "85d263fde8b1bae8ce913b022d26e81125998156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42db1d84_482c0312",
         "filename": "recipes/recipes/publish_tarball.py",
         "patchSetId": 6
