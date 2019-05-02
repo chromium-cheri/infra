@@ -16,6 +16,24 @@
       "revId": "25400bcc83151bc6a06ad4d2d10d887cab607b18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b4ef2dd_c319fb2e",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-02T17:50:24Z",
+      "side": 1,
+      "message": "Good point. The metadata directory is still in the issue-detail folder, so it hasn\u0027t completely moved away, but I think you\u0027re right that in principle this component should probably go alongside other issue detail page components and metadata should be a shared folder. \n\nI think I\u0027ll save that for a later CL just to minimize merge conflicts for now, but I think that is definitely where we want our organization to land.",
+      "parentUuid": "7b51ac61_e0c3b6a5",
+      "revId": "25400bcc83151bc6a06ad4d2d10d887cab607b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
