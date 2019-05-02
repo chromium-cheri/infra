@@ -19,7 +19,7 @@ var midnight = time.Date(2006, 8, 2, 0, 0, 0, 0, time.UTC)
 func stringToShifts(in, shiftName string) []rotang.ShiftEntry {
 	var res []rotang.ShiftEntry
 	for tm, c := range in {
-		baseTime := midnight.Add(time.Duration(len(in)-tm) * time.Hour * 24)
+		baseTime := midnight.Add(-time.Duration(len(in)-tm) * time.Hour * 24)
 		res = append(res, rotang.ShiftEntry{
 			Name:      shiftName,
 			StartTime: baseTime,
@@ -75,35 +75,35 @@ func TestMakeFair(t *testing.T) {
 		members string
 		want    string
 	}{{
-		name:    "Simple reverse",
+		name:    "Simple cycle",
 		shifts:  "ABCDEFGHI",
 		members: "ABCDEFGHI",
-		want:    "IHGFEDCBA",
+		want:    "ABCDEFGHI",
 	}, {
 		name:    "Member not in previous",
 		shifts:  "ABCDEGHI",
 		members: "ABCDEFGHI",
-		want:    "FIHGEDCBA",
+		want:    "FABCDEGHI",
 	}, {
 		name:    "Member scheduled multiple times",
 		shifts:  "BCDEFGHIAB",
 		members: "ABCDEFGHI",
-		want:    "AIHGFEDCB",
+		want:    "CDEFGHIAB",
 	}, {
 		name:    "Recent vs multiple times",
-		shifts:  "ABCDEFGHII",
+		shifts:  "AABCDEFGHI",
 		members: "ABCDEFGHI",
-		want:    "HGFEDICBA",
+		want:    "BCDEAFGHI",
 	}, {
 		name:    "Recent and multiple",
 		shifts:  "ABCDEFGHIIA",
 		members: "ABCDEFGHI",
-		want:    "HGFEDCIBA",
+		want:    "BCDEFGHAI",
 	}, {
 		name:    "Recent multiple and not in there",
 		shifts:  "ABCDEGCHIJA",
 		members: "ABCDEFGHIJ",
-		want:    "FJIHGEDBAC",
+		want:    "FBDEGHIJCA",
 	}}
 
 	for _, tst := range tests {
@@ -126,7 +126,7 @@ func TestGenerateFair(t *testing.T) {
 		want      []rotang.ShiftEntry
 	}{
 		{
-			name: "Simple reverse",
+			name: "Simple Cycle",
 			cfg: &rotang.Configuration{
 				Config: rotang.Config{
 					Name: "Test Rota",
@@ -152,45 +152,12 @@ func TestGenerateFair(t *testing.T) {
 					Name: "Test Shift",
 					OnCall: []rotang.ShiftMember{
 						{
-							Email:     "F@F.com",
+							Email:     "A@A.com",
 							ShiftName: "Test Shift",
 						},
 					},
-					StartTime: midnight.Add(2*fullDay + 2*fullDay),                         // Shift skips two days.
-					EndTime:   midnight.Add(fullDay + 5*fullDay + time.Hour*8 + 2*fullDay), // Length of the shift is 5 days.
-					Comment:   "",
-				}, {
-					Name: "Test Shift",
-					OnCall: []rotang.ShiftMember{
-						{
-							Email:     "E@E.com",
-							ShiftName: "Test Shift",
-						},
-					},
-					StartTime: midnight.Add(9*fullDay + 2*fullDay),
-					EndTime:   midnight.Add(8*fullDay + 5*fullDay + time.Hour*8 + 2*fullDay),
-					Comment:   "",
-				}, {
-					Name: "Test Shift",
-					OnCall: []rotang.ShiftMember{
-						{
-							Email:     "D@D.com",
-							ShiftName: "Test Shift",
-						},
-					},
-					StartTime: midnight.Add(16*fullDay + 2*fullDay),
-					EndTime:   midnight.Add(15*fullDay + 5*fullDay + time.Hour*8 + 2*fullDay),
-					Comment:   "",
-				}, {
-					Name: "Test Shift",
-					OnCall: []rotang.ShiftMember{
-						{
-							Email:     "C@C.com",
-							ShiftName: "Test Shift",
-						},
-					},
-					StartTime: midnight.Add(23*fullDay + 2*fullDay),
-					EndTime:   midnight.Add(22*fullDay + 5*fullDay + time.Hour*8 + 2*fullDay),
+					StartTime: midnight.Add(2 * fullDay),
+					EndTime:   midnight.Add(6*fullDay + time.Hour*8), // Length of the shift is 5 days.
 					Comment:   "",
 				}, {
 					Name: "Test Shift",
@@ -200,52 +167,8 @@ func TestGenerateFair(t *testing.T) {
 							ShiftName: "Test Shift",
 						},
 					},
-					StartTime: midnight.Add(30*fullDay + 2*fullDay),
-					EndTime:   midnight.Add(29*fullDay + 5*fullDay + time.Hour*8 + 2*fullDay),
-					Comment:   "",
-				}, {
-					Name: "Test Shift",
-					OnCall: []rotang.ShiftMember{
-						{
-							Email:     "A@A.com",
-							ShiftName: "Test Shift",
-						},
-					},
-					StartTime: midnight.Add(37*fullDay + 2*fullDay),
-					EndTime:   midnight.Add(36*fullDay + 5*fullDay + time.Hour*8 + 2*fullDay),
-					Comment:   "",
-				}, {
-					Name: "Test Shift",
-					OnCall: []rotang.ShiftMember{
-						{
-							Email:     "F@F.com",
-							ShiftName: "Test Shift",
-						},
-					},
-					StartTime: midnight.Add(44*fullDay + 2*fullDay),
-					EndTime:   midnight.Add(43*fullDay + 5*fullDay + time.Hour*8 + 2*fullDay),
-					Comment:   "",
-				}, {
-					Name: "Test Shift",
-					OnCall: []rotang.ShiftMember{
-						{
-							Email:     "E@E.com",
-							ShiftName: "Test Shift",
-						},
-					},
-					StartTime: midnight.Add(51*fullDay + 2*fullDay),
-					EndTime:   midnight.Add(50*fullDay + 5*fullDay + time.Hour*8 + 2*fullDay),
-					Comment:   "",
-				}, {
-					Name: "Test Shift",
-					OnCall: []rotang.ShiftMember{
-						{
-							Email:     "D@D.com",
-							ShiftName: "Test Shift",
-						},
-					},
-					StartTime: midnight.Add(58*fullDay + 2*fullDay),
-					EndTime:   midnight.Add(57*fullDay + 5*fullDay + time.Hour*8 + 2*fullDay),
+					StartTime: midnight.Add(9 * fullDay),
+					EndTime:   midnight.Add(8*fullDay + 5*fullDay + time.Hour*8),
 					Comment:   "",
 				}, {
 					Name: "Test Shift",
@@ -255,8 +178,85 @@ func TestGenerateFair(t *testing.T) {
 							ShiftName: "Test Shift",
 						},
 					},
-					StartTime: midnight.Add(65*fullDay + 2*fullDay),
-					EndTime:   midnight.Add(64*fullDay + 5*fullDay + time.Hour*8 + 2*fullDay),
+					StartTime: midnight.Add(16 * fullDay),
+					EndTime:   midnight.Add(15*fullDay + 5*fullDay + time.Hour*8),
+					Comment:   "",
+				}, {
+					Name: "Test Shift",
+					OnCall: []rotang.ShiftMember{
+						{
+							Email:     "D@D.com",
+							ShiftName: "Test Shift",
+						},
+					},
+					StartTime: midnight.Add(23 * fullDay),
+					EndTime:   midnight.Add(22*fullDay + 5*fullDay + time.Hour*8),
+					Comment:   "",
+				}, {
+					Name: "Test Shift",
+					OnCall: []rotang.ShiftMember{
+						{
+							Email:     "E@E.com",
+							ShiftName: "Test Shift",
+						},
+					},
+					StartTime: midnight.Add(30 * fullDay),
+					EndTime:   midnight.Add(29*fullDay + 5*fullDay + time.Hour*8),
+					Comment:   "",
+				}, {
+					Name: "Test Shift",
+					OnCall: []rotang.ShiftMember{
+						{
+							Email:     "F@F.com",
+							ShiftName: "Test Shift",
+						},
+					},
+					StartTime: midnight.Add(37 * fullDay),
+					EndTime:   midnight.Add(36*fullDay + 5*fullDay + time.Hour*8),
+					Comment:   "",
+				}, {
+					Name: "Test Shift",
+					OnCall: []rotang.ShiftMember{
+						{
+							Email:     "A@A.com",
+							ShiftName: "Test Shift",
+						},
+					},
+					StartTime: midnight.Add(44 * fullDay),
+					EndTime:   midnight.Add(43*fullDay + 5*fullDay + time.Hour*8),
+					Comment:   "",
+				}, {
+					Name: "Test Shift",
+					OnCall: []rotang.ShiftMember{
+						{
+							Email:     "B@B.com",
+							ShiftName: "Test Shift",
+						},
+					},
+					StartTime: midnight.Add(51 * fullDay),
+					EndTime:   midnight.Add(50*fullDay + 5*fullDay + time.Hour*8),
+					Comment:   "",
+				}, {
+					Name: "Test Shift",
+					OnCall: []rotang.ShiftMember{
+						{
+							Email:     "C@C.com",
+							ShiftName: "Test Shift",
+						},
+					},
+					StartTime: midnight.Add(58 * fullDay),
+					EndTime:   midnight.Add(57*fullDay + 5*fullDay + time.Hour*8),
+					Comment:   "",
+				}, {
+					Name: "Test Shift",
+					OnCall: []rotang.ShiftMember{
+						{
+							Email:     "D@D.com",
+							ShiftName: "Test Shift",
+						},
+					},
+					StartTime: midnight.Add(65 * fullDay),
+					EndTime:   midnight.Add(64*fullDay + 5*fullDay + time.Hour*8),
 					Comment:   "",
 				},
 			},
