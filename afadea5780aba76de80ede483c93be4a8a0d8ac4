@@ -317,6 +317,30 @@
       "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0b4315ab_636db919",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-02T00:39:29Z",
+      "side": 1,
+      "message": "Counter.Add is defined to accept the context, then the count, and then all other custom fields:\nhttps://godoc.org/github.com/luci/luci-go/common/tsmon/metric#Counter\n\nLatency.Add is defined similarly.",
+      "parentUuid": "aa00aaab_5b9f2349",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 98,
+        "endChar": 1
+      },
+      "revId": "afadea5780aba76de80ede483c93be4a8a0d8ac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
