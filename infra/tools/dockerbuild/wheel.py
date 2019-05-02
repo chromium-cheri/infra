@@ -484,6 +484,24 @@ SPECS.update({s.spec.tag: s for s in assert_sorted('Cryptography',
         'windows-x64',
       ],
   ),
+  Cryptography('cryptography',
+      source.pypi_sdist('cryptography', '2.3'),
+      source.remote_archive(
+          name='openssl',
+          version='1.1.0f',
+          url='https://www.openssl.org/source/openssl-1.1.0f.tar.gz',
+      ),
+      arch_map={
+        'mac-x64': ['macosx_10_6_intel'],
+      },
+      packaged=[
+        'manylinux-x86',
+        'manylinux-x64',
+        'mac-x64',
+        'windows-x86',
+        'windows-x64',
+      ],
+  ),
 )})
 
 from .wheel_wheel import MultiWheel
