@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4a0ded31_b5d4a7ab",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-02T21:57:32Z",
+      "side": 1,
+      "message": "The function should\u0027ve been moved to the depending CL. This is actually a leftover. Please ignore.",
+      "parentUuid": "004b87e1_7b0630c3",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 168,
+        "endChar": 10
+      },
+      "revId": "c36dfaf5821d25f99c8328c5374a1420e0286b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f046eb5a_38332d46",
         "filename": "appengine/findit/findit_v2/model/compile_failure.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "c36dfaf5821d25f99c8328c5374a1420e0286b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df350f59_b596b56d",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-02T21:57:32Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "f046eb5a_38332d46",
+      "range": {
+        "startLine": 170,
+        "startChar": 4,
+        "endLine": 170,
+        "endChar": 21
+      },
+      "revId": "c36dfaf5821d25f99c8328c5374a1420e0286b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9d4683bb_77537351",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-02T21:57:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a8f5922_bff432ae",
+      "range": {
+        "startLine": 198,
+        "startChar": 42,
+        "endLine": 198,
+        "endChar": 67
+      },
+      "revId": "c36dfaf5821d25f99c8328c5374a1420e0286b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8602ad43_62d54011",
         "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "c36dfaf5821d25f99c8328c5374a1420e0286b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c01be3_a4884e08",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-02T21:57:32Z",
+      "side": 1,
+      "message": "This function is not ready to use. Sorry thought I removed it...",
+      "parentUuid": "8602ad43_62d54011",
+      "range": {
+        "startLine": 17,
+        "startChar": 57,
+        "endLine": 17,
+        "endChar": 78
+      },
+      "revId": "c36dfaf5821d25f99c8328c5374a1420e0286b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "6a8a699b_7482b90c",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-02T21:57:32Z",
+      "side": 1,
+      "message": "changed to _ProcessAndSaveRerunBuildResult",
+      "parentUuid": "51db9407_63f20879",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 28
+      },
+      "revId": "c36dfaf5821d25f99c8328c5374a1420e0286b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "655b6e58_317f50fa",
         "filename": "appengine/findit/findit_v2/services/api.py",
         "patchSetId": 3
@@ -131,6 +251,24 @@
       "revId": "c36dfaf5821d25f99c8328c5374a1420e0286b3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "525c3e77_bed273b8",
+        "filename": "appengine/findit/findit_v2/services/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-02T21:57:32Z",
+      "side": 1,
+      "message": "There\u0027re logs in GetBuildAndContextForAnalysis so I\u0027ll not add more logging here.\n\nAdded logs for below cases.",
+      "parentUuid": "655b6e58_317f50fa",
+      "revId": "c36dfaf5821d25f99c8328c5374a1420e0286b3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
