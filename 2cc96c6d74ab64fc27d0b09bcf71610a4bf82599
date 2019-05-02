@@ -16,6 +16,24 @@
       "revId": "2cc96c6d74ab64fc27d0b09bcf71610a4bf82599",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d8a6f13_b5f7878b",
+        "filename": "go/src/infra/qscheduler/qslib/reconciler/reconciler_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-02T18:43:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0da875d1_db49686c",
+      "revId": "2cc96c6d74ab64fc27d0b09bcf71610a4bf82599",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
