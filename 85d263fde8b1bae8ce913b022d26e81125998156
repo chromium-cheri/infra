@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d813ea2_7f2e753e",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-05-02T19:25:06Z",
+      "side": 1,
+      "message": "We generally try to avoid committing new *.json recipe expectation files. If you\u0027re not looking at the contents of the json file (ie you\u0027re just adding this for code coverage purposes), could you add `api.post_process(post_process.DropExpectation)` here?\n\neg https://codesearch.chromium.org/chromium/infra/recipes/recipes/cros_flash.py?rcl\u003da3fffc0930f82e7653250c3ae68c2642f3db61d0\u0026l\u003d151",
+      "revId": "85d263fde8b1bae8ce913b022d26e81125998156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42db1d84_482c0312",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-05-02T19:25:06Z",
+      "side": 1,
+      "message": "same comment re dropping expectation file",
+      "revId": "85d263fde8b1bae8ce913b022d26e81125998156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
