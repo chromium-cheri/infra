@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbbb750b_fa1258b9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-02T01:26:08Z",
+      "side": 1,
+      "message": "This function is accumulating an uncomfortable number of parameters.\n\nI think this could be rewritten to take in a template fleet.RemoveDutsFromDronesRequest_Item and a slice of hostnames.\n\nConstructing the template could either be inlined in the caller or pulled out to a new helper.\n\nWDYT?",
+      "revId": "3951a9c816ac18702788ce8f37cd4d76fa8d3f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
