@@ -16,6 +16,24 @@
       "revId": "3951a9c816ac18702788ce8f37cd4d76fa8d3f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e73862c_d42405e6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/remove-duts.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-05-02T18:04:00Z",
+      "side": 1,
+      "message": "I like this idea - I\u0027ll go ahead and rewrite this function.",
+      "parentUuid": "fbbb750b_fa1258b9",
+      "revId": "3951a9c816ac18702788ce8f37cd4d76fa8d3f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
