@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce800431_c5b80f2c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-02T01:01:14Z",
+      "side": 1,
+      "message": "Does it make sense to initialize these properties (coming from redux) in the constructor?",
+      "revId": "b18457cb5dd4044003d0d6c37dfa5d36c6a45181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07b17550_02e68c8b",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-02T01:01:14Z",
+      "side": 1,
+      "message": "Nit: This starts with a verb :P\nNot sure what\u0027s the style guide.",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "b18457cb5dd4044003d0d6c37dfa5d36c6a45181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
