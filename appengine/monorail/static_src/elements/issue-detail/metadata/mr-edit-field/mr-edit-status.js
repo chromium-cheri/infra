@@ -12,7 +12,7 @@ import './mr-edit-field.js';
 
 
 /**
- * `<mr-edit-metadata>`
+ * `<mr-edit-status>`
  *
  * Editing form for either an approval or the overall issue.
  *

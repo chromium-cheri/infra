@@ -273,11 +273,12 @@ export class MrEditField extends PolymerElement {
   }
 
   _cloneValues(arr) {
+    if (!arr || !arr.length) return [];
     return [...arr];
   }
 
   _getSingleValue(arr) {
-    return arr.length ? arr[0] : '';
+    return arr && arr.length ? arr[0] : '';
   }
 
   // TODO(zhangtiff): Delete this code once deprecating legacy autocomplete.
