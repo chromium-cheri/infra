@@ -45,6 +45,54 @@
       "revId": "f3d683bf504306768c30c655a278d0a0e0cbb5f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a04ee80_76f273d5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2019-05-02T17:33:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "303e5395_7ad04df1",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 47
+      },
+      "revId": "f3d683bf504306768c30c655a278d0a0e0cbb5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "72a596a8_cb7a42a1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2019-05-02T17:33:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e84382cb_db359c05",
+      "range": {
+        "startLine": 7,
+        "startChar": 31,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "f3d683bf504306768c30c655a278d0a0e0cbb5f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
