@@ -64,6 +64,7 @@ var matchSummaryByRotation = map[string]string{
 	"chrome-ops-devx":         "DevX-Trooper:",
 	"chrome-ops-foundation":   "Foundation-Trooper:",
 	"chrome-ops-sre":          "SRE-Trooper:",
+	"chrome-ops-sysadmin":     "chrome-ops-sysadmin",
 }
 
 type trooperJSON struct {

@@ -32,7 +32,6 @@ func stringToShifts(in, shiftName string) []rotang.ShiftEntry {
 			},
 			Comment: "stringToShifts",
 		})
-
 	}
 	return res
 }
@@ -57,6 +56,14 @@ func stringToShiftMembers(in, shift string) []rotang.ShiftMember {
 		})
 	}
 	return res
+}
+
+func shiftsToString(in []rotang.ShiftEntry) string {
+	var res []byte
+	for _, s := range in {
+		res = append(res, s.OnCall[0].Email[0])
+	}
+	return string(res)
 }
 
 func membersToString(members []rotang.Member) string {
