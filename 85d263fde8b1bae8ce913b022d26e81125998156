@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0dba2b5c_28709ab3",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2019-05-02T19:47:20Z",
+      "side": 1,
+      "message": "But I am looking at it, I\u0027d like to see that it it\u0027s invoking build.py and not update.py.",
+      "parentUuid": "0d813ea2_7f2e753e",
+      "revId": "85d263fde8b1bae8ce913b022d26e81125998156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "42db1d84_482c0312",
         "filename": "recipes/recipes/publish_tarball.py",
         "patchSetId": 6
