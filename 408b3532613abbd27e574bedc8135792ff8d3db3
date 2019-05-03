@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da8d8bce_cc1c7d8f",
+        "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-05-03T01:40:01Z",
+      "side": 1,
+      "message": "try https://clients3.google.com\n\nhttps://www.chromium.org/chromium-os/chromiumos-design-docs/network-portal-detection\n\n\nDoes request have verify_ssl\u003dTrue by default in this version?",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "408b3532613abbd27e574bedc8135792ff8d3db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
