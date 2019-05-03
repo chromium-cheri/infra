@@ -102,6 +102,24 @@
     },
     {
       "key": {
+        "uuid": "09b2cbfc_6e100428",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-03T00:37:11Z",
+      "side": 1,
+      "message": "it is not a big deal, but note that if you want to add another field, i\u0027d have to add it twice\n\nbuildbucket.Builds.ScheduleBuild does not accept Build, but for different reasons",
+      "parentUuid": "ba07a18e_e8c334ae",
+      "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02e78e32_b2f483f6",
         "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
         "patchSetId": 5
