@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fb368f8_35302322",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-field/mr-multi-input.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-03T20:12:36Z",
+      "side": 1,
+      "message": "This is now very unresponsive.\nI click it several times and nothing seems to happen, and then, at some point I see a bunch of new fields.\nI haven\u0027t been able to add another blockedOn field.",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 67
+      },
+      "revId": "311e968e614c12e7d6b4f106b3193a7bd64d2859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
