@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a03f395d_1debbd0b",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-03T02:11:04Z",
+      "side": 1,
+      "message": "not sure what do you expect to see here. Request body is generally readable only once. The data on which decoder broke isn\u0027t here",
+      "range": {
+        "startLine": 67,
+        "startChar": 52,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "d2979cf8a7a30545c5e5f800cd524e86fe529fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
