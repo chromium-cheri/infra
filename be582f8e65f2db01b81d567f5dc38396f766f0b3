@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "536225d4_ecb78882",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-03T17:24:25Z",
+      "side": 1,
+      "message": "if c.accounts {\n   printAccountTables(...)\n} else {\n   fmt.Println(...)\n}",
+      "revId": "be582f8e65f2db01b81d567f5dc38396f766f0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f69a80ff_823701c6",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-03T17:24:25Z",
+      "side": 1,
+      "message": "I don\u0027t think these 3 tests are necessary, and they might actually be more harm than good. The tabular format is not an API of the command, it\u0027s UI feature. It is subject to change and tweaking. But the problem with having these tests is they are effectively \"change detector\" tests that need to be modified for every small modification to the UI or script behavior.\n\nAutomated testing is good when is is built around the expected behaviors of modules and how they interact.",
+      "revId": "be582f8e65f2db01b81d567f5dc38396f766f0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
