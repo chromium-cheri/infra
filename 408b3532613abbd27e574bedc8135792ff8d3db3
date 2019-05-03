@@ -22,6 +22,30 @@
       "revId": "408b3532613abbd27e574bedc8135792ff8d3db3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01009e2_9a3da8fc",
+        "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-03T02:02:24Z",
+      "side": 1,
+      "message": "\u003e try https://clients3.google.com\n\u003e \n\u003e https://www.chromium.org/chromium-os/chromiumos-design-docs/network-portal-detection\n\u003e \n\nDone.\n\n\u003e \n\u003e Does request have verify_ssl\u003dTrue by default in this version?\n\nGood question... I\u0027ve added tests that bad SSL certs are actually recognized. Not sure hitting *.badssl.com from tests is a good idea, but all other alternatives seems significantly more difficult, and I believe this is an important test to have, considering python has a tendency to ignore SSL errors if you sneeze at it.\n\nDo you think it is alright to hit https://*.badssl.com here?",
+      "parentUuid": "da8d8bce_cc1c7d8f",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 61
+      },
+      "revId": "408b3532613abbd27e574bedc8135792ff8d3db3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

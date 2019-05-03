@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0c61e985_e1538b68",
+        "filename": "infra/tools/dockerbuild/.coveragerc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-03T02:02:24Z",
+      "side": 1,
+      "message": "0 works too. The missing piece is that this file is TOTALLY IGNORED in most cases. It is used only when invoking \"test.py test infra/tools/dockerbuild\" explicitly (on bots this happens only on Windows).\n\nI\u0027ve added the exception infra/.coveragerc which is used by CI bots on non-Windows.",
+      "parentUuid": "e0f93afe_9e0780d0",
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0f96eee8_f4984a80",
         "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py",
         "patchSetId": 3
@@ -30,6 +48,24 @@
       "writtenOn": "2019-05-03T01:33:35Z",
       "side": 1,
       "message": "let\u0027s see when Google bans us.",
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "481cc562_b3e16648",
+        "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-03T02:02:24Z",
+      "side": 1,
+      "message": "I\u0027m more worried about network flakes :( But I need some HTTPS with valid cert for a proper end-2-end test...",
+      "parentUuid": "0f96eee8_f4984a80",
       "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "e0ebf8e6_4adf4470",
+        "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-03T02:02:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac34a2b9_213086da",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fea229a9_6619eafc",
         "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py.vpython",
         "patchSetId": 3
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "c187604d_e74207e0",
+        "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py.vpython",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-03T02:02:24Z",
+      "side": 1,
+      "message": "It is easier to copy-paste this in vpython.md doc this way.",
+      "parentUuid": "fea229a9_6619eafc",
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f967fc4d_fd38dc53",
         "filename": "test.py",
         "patchSetId": 3
@@ -90,6 +168,24 @@
       "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e03911f_ed286e16",
+        "filename": "test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-03T02:02:24Z",
+      "side": 1,
+      "message": "No, .coverage is still needed. smoke_test.py is not 100% code covered itself (e.g. self.fail(...) lines are not hit)",
+      "parentUuid": "f967fc4d_fd38dc53",
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
