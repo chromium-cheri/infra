@@ -2,6 +2,24 @@
   "comments": [
     {
       "key": {
+        "uuid": "6512c953_1ae0a4c5",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-03T18:03:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5edc57bf_cb21342f",
+      "revId": "b58f9d7b37ce8cdcf22963708f6bec9d9c2bdef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d922866_e678da44",
         "filename": "appengine/findit/findit_v2/services/projects.py",
         "patchSetId": 4
@@ -16,6 +34,24 @@
       "revId": "b58f9d7b37ce8cdcf22963708f6bec9d9c2bdef9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baca9303_a7832905",
+        "filename": "appengine/findit/findit_v2/services/projects.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-03T18:03:32Z",
+      "side": 1,
+      "message": "I intentionally omit gerrit-host for ChromeOS because currently the commits we processed for ChromeOS are annealing snapshots which don\u0027t have code reviews.",
+      "parentUuid": "1d922866_e678da44",
+      "revId": "b58f9d7b37ce8cdcf22963708f6bec9d9c2bdef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
