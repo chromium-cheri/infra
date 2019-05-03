@@ -22,6 +22,30 @@
       "revId": "311e968e614c12e7d6b4f106b3193a7bd64d2859",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d7f3fe4_94da9716",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-field/mr-multi-input.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-03T21:37:37Z",
+      "side": 1,
+      "message": "Thanks for catching that! This was because I updated replace this.push(\u0027_multiInputs\u0027) with a direct Array push which doesn\u0027t register as a property change. \n\nUpdated demo: https://22742-7c436df-zhangtiff-upgrade-metadata-dot-monorail-staging.appspot.com/p/chromium/issues/detail?id\u003d901467\u0026q\u003downer%3Ame\u0026colspec\u003dID%20Pri%20M%20Stars%20ReleaseBlock%20Component%20Status%20Owner%20Summary%20OS%20Modified",
+      "parentUuid": "4fb368f8_35302322",
+      "range": {
+        "startLine": 81,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 67
+      },
+      "revId": "311e968e614c12e7d6b4f106b3193a7bd64d2859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
