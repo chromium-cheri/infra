@@ -143,6 +143,23 @@
     },
     {
       "key": {
+        "uuid": "1d78d3e2_1ac60639",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-03T23:52:32Z",
+      "side": 1,
+      "message": "Would initializing these fields in the constructor reduce the number of these checks we have to do? I guess the larger question is whether we want to initialize all properties in the constructor.",
+      "revId": "70491237a9307248259916d15daec6004d168a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a57b21_b875a3da",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
         "patchSetId": 11
@@ -177,6 +194,30 @@
       "writtenOn": "2019-05-03T23:19:25Z",
       "side": 1,
       "message": "Lit-element defaults to mapping properties to attributes without dashes. Since attributes are not case sensitive, camel case is optional. My vote is to stick with lit-element\u0027s default mapping to keep things simple, especially since lit also allows directly mapping to camelCase variables names in templates, so it will be nice for custom properties and attributes to have the same binding style. But I\u0027m open to discussing this more.",
+      "parentUuid": "b2a57b21_b875a3da",
+      "range": {
+        "startLine": 232,
+        "startChar": 12,
+        "endLine": 232,
+        "endChar": 33
+      },
+      "revId": "70491237a9307248259916d15daec6004d168a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a5b610_36c8353f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-03T23:52:32Z",
+      "side": 1,
+      "message": "lit-element doesn\u0027t support dashes at all. I\u0027ve been using camelCase for both since it\u0027s awkward to remember the conversion, and I think it works in all cases.",
       "parentUuid": "b2a57b21_b875a3da",
       "range": {
         "startLine": 232,
