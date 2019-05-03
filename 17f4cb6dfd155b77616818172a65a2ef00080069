@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "998b767b_256dffd5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-03T01:04:33Z",
+      "side": 1,
+      "message": "I think they are linked statically. Anyhow, we used PyPI wheels for previous version of \u0027cryptograph\u0027 and they seemed fine.",
+      "parentUuid": "17d551e7_02b443c3",
+      "range": {
+        "startLine": 14,
+        "startChar": 36,
+        "endLine": 15,
+        "endChar": 11
+      },
+      "revId": "17f4cb6dfd155b77616818172a65a2ef00080069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7211836e_0e31c98b",
         "filename": "infra/tools/dockerbuild/wheel_cryptography.py",
         "patchSetId": 5
