@@ -24,6 +24,10 @@ const (
 	fileSkiaTasks       = "infra/bots/tasks.json"
 )
 
+var (
+	dirsSKCMS = []string{"include/third_party/skcms", "third_party/skcms"}
+)
+
 // AutoRollRulesForFilesAndDirs returns an AccountRules instance for an account
 // which should only modify the given set of files and directories.
 func AutoRollRulesForFilesAndDirs(account string, files, dirs []string) AccountRules {
