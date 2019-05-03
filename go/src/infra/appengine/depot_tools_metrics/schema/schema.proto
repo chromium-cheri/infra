@@ -1,0 +1,36 @@
+syntax = "proto3";
+
+package schema;
+
+message HttpRequest {
+  string host = 1;
+  string method = 2;
+  string path = 3;
+  repeated string arguments = 4;
+  int64 status = 5;
+  double response_time = 6;
+}
+
+message SubCommand {
+  string command = 1;
+  repeated string arguments = 2;
+  double execution_time = 3;
+  int64 exit_code = 4;
+}
+
+message Metrics {
+  repeated string arguments = 1;
+  string command = 2;
+  double depot_tools_age = 3;
+  double execution_time = 4;
+  int64 exit_code = 5;
+  string host_arch = 6;
+  string host_os = 7;
+  repeated string project_urls = 8;
+  string python_version = 9;
+  int64 timestamp = 10;
+  repeated HttpRequest http_requests = 11;
+  string git_version = 12;
+  repeated SubCommand sub_commands = 13;
+  int64 metrics_version = 14;
+}
