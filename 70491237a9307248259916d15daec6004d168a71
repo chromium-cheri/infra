@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8ab818b8_80d97df1",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-field/mr-multi-input.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-03T22:56:59Z",
+      "side": 1,
+      "message": "Can you add a comment explaining the purpose of this?",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 26
+      },
+      "revId": "70491237a9307248259916d15daec6004d168a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "14bb02dd_6c6361d8",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-field/mr-multi-input.js",
         "patchSetId": 11
