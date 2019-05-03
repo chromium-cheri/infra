@@ -22,6 +22,30 @@
       "revId": "e39a8bec30543a6ec39508b1fbf242420d4cf3ac",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e0d980_4db961b1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-03T16:56:34Z",
+      "side": 1,
+      "message": "passing in a regular task id (ending in 0) will cause the swarming creation rpc to fail. I don\u0027t think we need to add further validation, as the underlying error message will then be displayed.",
+      "parentUuid": "825cbb7c_a8f58886",
+      "range": {
+        "startLine": 60,
+        "startChar": 38,
+        "endLine": 60,
+        "endChar": 56
+      },
+      "revId": "e39a8bec30543a6ec39508b1fbf242420d4cf3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
