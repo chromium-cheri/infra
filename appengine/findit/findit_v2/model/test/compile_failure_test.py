@@ -104,6 +104,12 @@ class CompileFailureTest(wf_testcase.WaterfallTestCase):
         'compile': ['target1.o', 'target2.o']
     }, analysis.failed_targets)
 
+  def testUpdateCompileFailureAnalysis(self):
+    analysis = self._CreateCompileFailureAnalysis()
+    analysis.Update(status=analysis_status.COMPLETED)
+    analysis = CompileFailureAnalysis.GetVersion(self.build_id)
+    self.assertEqual(analysis_status.COMPLETED, analysis.status)
+
   def _CreateCompileRerunBuild(self, build_id, commit_position, analysis_key):
     build = CompileRerunBuild.Create(
         luci_project='chromium',
