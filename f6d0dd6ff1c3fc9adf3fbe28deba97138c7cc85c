@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "ba07a18e_e8c334ae",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-03T00:17:18Z",
+      "side": 1,
+      "message": "Whether or not other services use this API actually seems irrelevant. Ignore that part.",
+      "parentUuid": "b480fb57_16087f1b",
+      "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "02e78e32_b2f483f6",
         "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
         "patchSetId": 5
