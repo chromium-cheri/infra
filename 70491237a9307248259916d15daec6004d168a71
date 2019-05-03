@@ -160,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "fece60b9_cf3a2f35",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-03T23:59:02Z",
+      "side": 1,
+      "message": "Good point. I didn\u0027t do this during this change, but I do think initializing variables in constructors to limit the amount of null checks we have to do is a good idea. One caveat is that we will still have to do null checks for objects that are nested within other objects, which we do have a good amount of in Monorail\u0027s frontend.",
+      "parentUuid": "1d78d3e2_1ac60639",
+      "revId": "70491237a9307248259916d15daec6004d168a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a57b21_b875a3da",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
         "patchSetId": 11
