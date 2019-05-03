@@ -13,7 +13,6 @@ import (
 
 const (
 	dirLayoutTests = "third_party/blink/web_tests"
-	dirSKCMS       = "third_party/skcms"
 	dirSkiaAPIDocs = "site/user/api"
 
 	fileAFDO            = "chrome/android/profiles/newest.txt"
@@ -22,6 +21,10 @@ const (
 	fileFuchsiaSDKMac   = "build/fuchsia/mac.sdk.sha1"
 	fileSkiaManifest    = "manifest/skia"
 	fileSkiaTasks       = "infra/bots/tasks.json"
+)
+
+var (
+	dirsSKCMS = []string{"include/third_party/skcms", "third_party/skcms"}
 )
 
 // AutoRollRulesForFilesAndDirs returns an AccountRules instance for an account
