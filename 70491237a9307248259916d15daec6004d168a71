@@ -68,6 +68,29 @@
       "revId": "70491237a9307248259916d15daec6004d168a71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a57b21_b875a3da",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-03T23:14:08Z",
+      "side": 1,
+      "message": "do we have consensus on dashes-vs-camelCase for attributes in LitElement land?",
+      "range": {
+        "startLine": 232,
+        "startChar": 12,
+        "endLine": 232,
+        "endChar": 33
+      },
+      "revId": "70491237a9307248259916d15daec6004d168a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
