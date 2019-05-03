@@ -2,9 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package metrics
+package parser
 
 import (
+	"encoding/json"
 	"strings"
 	"testing"
 )
@@ -15,51 +16,60 @@ func TestExtractsMetrics(t *testing.T) {
 		  "python_version": "2.7.13",
 		  "git_version": "2.18.1",
 		  "execution_time": 1000,
-		  "timestamp": 0,
+		  "timestamp": 5678,
 		  "exit_code": 0,
 		  "command": "gclient config",
 		  "depot_tools_age": 1234,
 		  "host_arch": "x86",
 		  "host_os": "linux"}`)
-	expectedStrings := map[string]string{
-		"python_version": "2.7.13",
-		"git_version":    "2.18.1",
-		"command":        "gclient config",
-		"host_arch":      "x86",
-		"host_os":        "linux",
-	}
-	expectedNumbers := map[string]float64{
-		"metrics_version": 1,
-		"execution_time":  1000,
-		"timestamp":       0,
-		"exit_code":       0,
-		"depot_tools_age": 1234,
+
+	var metrics Metrics
+	err := json.NewDecoder(jsonInput).Decode(&metrics)
+	if err != nil {
+		t.Fatalf("failed unexpectedly with %v\n", err)
 	}
 
-	m, err := extractMetrics(jsonInput)
-	if err != nil {
-		t.Fatalf("extractMetrics failed unexpectedly with %v\n", err)
+	if metrics.MetricsVersion != 1 {
+		t.Errorf("unexpected metrics version: %v\n", metrics.MetricsVersion)
 	}
-	for k, v := range expectedStrings {
-		if actualV, ok := m[k].(string); !ok {
-			t.Errorf("Field %v not found, or has the wrong type.", k)
-		} else if actualV != v {
-			t.Errorf("Unexpected value for %v: expected=%v got=%v\n", k, v, actualV)
-		} else {
-			delete(m, k)
-		}
+	if metrics.Timestamp != 5678 {
+		t.Errorf("unexpected timestamp: %v\n", metrics.Timestamp)
 	}
-	for k, v := range expectedNumbers {
-		if actualV, ok := m[k].(float64); !ok {
-			t.Errorf("Field %v not found, or has the wrong type.", k)
-		} else if actualV != v {
-			t.Errorf("Unexpected value for %v: expected=%v got=%v\n", k, v, actualV)
-		} else {
-			delete(m, k)
-		}
+	if metrics.Command != "gclient config" {
+		t.Errorf("unexpected command: %v\n", metrics.Command)
 	}
-	if len(m) != 0 {
-		t.Errorf("Unexpected extra fields: %v\n", m)
+	if len(metrics.Arguments) != 0 {
+		t.Errorf("unexpected arguments: %v\n", metrics.Arguments)
+	}
+	if len(metrics.ProjectURLs) != 0 {
+		t.Errorf("unexpected project urls: %v\n", metrics.ProjectURLs)
+	}
+	if metrics.ExecutionTime != 1000 {
+		t.Errorf("unexpected execution time: %v\n", metrics.ExecutionTime)
+	}
+	if metrics.ExitCode != 0 {
+		t.Errorf("unexpected exit code: %v\n", metrics.ExitCode)
+	}
+	if metrics.HostOS != "linux" {
+		t.Errorf("unexpected host os: %v\n", metrics.HostOS)
+	}
+	if metrics.HostArch != "x86" {
+		t.Errorf("unexpected host arch: %v\n", metrics.HostArch)
+	}
+	if metrics.DepotToolsAge != 1234 {
+		t.Errorf("unexpected depot_tools age: %v\n", metrics.DepotToolsAge)
+	}
+	if metrics.PythonVersion != "2.7.13" {
+		t.Errorf("unexpected python version: %v\n", metrics.PythonVersion)
+	}
+	if metrics.GitVersion != "2.18.1" {
+		t.Errorf("unexpected git version: %v\n", metrics.GitVersion)
+	}
+	if len(metrics.SubCommands) != 0 {
+		t.Errorf("unexpected sub commands: %v\n", metrics.SubCommands)
+	}
+	if len(metrics.HTTPRequests) != 0 {
+		t.Errorf("unexpected http requests: %v\n", metrics.HTTPRequests)
 	}
 }
 
@@ -68,10 +78,6 @@ func TestRejectsBadReports(t *testing.T) {
 		{
 			"malformed input",
 			`{"metrics_version": }`,
-		},
-		{
-			"unknown field",
-			`{"unknown_field": 5.14}`,
 		},
 		{
 			"non integer format version",
@@ -122,10 +128,6 @@ func TestRejectsBadReports(t *testing.T) {
 			`{"git_version": "2.18.5 ogle"}`,
 		},
 		{
-			"unknown sub_command field",
-			`{"sub_commands": [{"unknown_field": "foo"}]}`,
-		},
-		{
 			"unknown sub_command command",
 			`{"sub_commands": [{"command": "foo"}]}`,
 		},
@@ -140,10 +142,6 @@ func TestRejectsBadReports(t *testing.T) {
 		{
 			"invalid sub_command exit_code",
 			`{"sub_commands": [{"exit_code": 1.337}]}`,
-		},
-		{
-			"unknown http_requests field",
-			`{"http_requests": [{"unknown_field": "foo"}]}`,
 		},
 		{
 			"unknown http_requests host",
@@ -171,10 +169,12 @@ func TestRejectsBadReports(t *testing.T) {
 		},
 	}
 	for _, testCase := range testCases {
+		var metrics Metrics
 		jsonInput := strings.NewReader(testCase[1])
-		_, err := extractMetrics(jsonInput)
+		err := json.NewDecoder(jsonInput).Decode(&metrics)
 		if err == nil {
-			t.Errorf("Expected extractMetrics to fail on %v because of %v.", testCase[1], testCase[0])
+			t.Errorf("Expected parsing %v to fail because of %v. Parsed:\n%v",
+				testCase[1], testCase[0], metrics)
 		}
 	}
 }
