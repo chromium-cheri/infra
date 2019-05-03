@@ -22,6 +22,30 @@
       "revId": "d2979cf8a7a30545c5e5f800cd524e86fe529fc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f15e524_d7ce684f",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-03T05:01:31Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "a03f395d_1debbd0b",
+      "range": {
+        "startLine": 67,
+        "startChar": 52,
+        "endLine": 67,
+        "endChar": 66
+      },
+      "revId": "d2979cf8a7a30545c5e5f800cd524e86fe529fc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
