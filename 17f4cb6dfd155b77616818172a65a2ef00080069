@@ -117,6 +117,30 @@
       "revId": "17f4cb6dfd155b77616818172a65a2ef00080069",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bbcabbb_93f1eba4",
+        "filename": "infra/tools/dockerbuild/wheel_cryptography.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-03T01:06:04Z",
+      "side": 1,
+      "message": "See my explanation in the CL message. For most important platforms we use PyPI wheels which presumably are OK. If someone actually needs hardware accelerated crypto for ARM or MIPS, they can try to figure out how to build these wheels themselves...",
+      "parentUuid": "7211836e_0e31c98b",
+      "range": {
+        "startLine": 70,
+        "startChar": 18,
+        "endLine": 70,
+        "endChar": 26
+      },
+      "revId": "17f4cb6dfd155b77616818172a65a2ef00080069",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
