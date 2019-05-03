@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0f93afe_9e0780d0",
+        "filename": "infra/tools/dockerbuild/.coveragerc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:33:35Z",
+      "side": 1,
+      "message": "maybe 1% would work then? :)",
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f96eee8_f4984a80",
+        "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:33:35Z",
+      "side": 1,
+      "message": "let\u0027s see when Google bans us.",
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ac34a2b9_213086da",
+        "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:33:35Z",
+      "side": 1,
+      "message": "G, consistency :)",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fea229a9_6619eafc",
+        "filename": "infra/tools/dockerbuild/test/testdata/check_requests.py.vpython",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:33:35Z",
+      "side": 1,
+      "message": "you could embed this at the top of check_requests.py file.",
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f967fc4d_fd38dc53",
+        "filename": "test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:33:35Z",
+      "side": 1,
+      "message": "i wonder, can you add infra/tools/dockerbuild/test instead to avoid messing with .coverage % ?",
+      "revId": "4e9a976029eedca9a65fdc4989edb3b091c0a349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
