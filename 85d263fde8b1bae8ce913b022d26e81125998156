@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "c6826c80_c8806aeb",
+        "filename": "recipes/recipes/build_from_tarball.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2019-05-03T08:00:45Z",
+      "side": 1,
+      "message": "Thanks for the pointer, trying that.",
+      "parentUuid": "8d5f0f8e_ff3cc23d",
+      "revId": "85d263fde8b1bae8ce913b022d26e81125998156",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42db1d84_482c0312",
         "filename": "recipes/recipes/publish_tarball.py",
         "patchSetId": 6
