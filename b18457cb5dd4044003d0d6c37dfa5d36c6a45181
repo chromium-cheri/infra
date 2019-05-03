@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f09ae28f_98f54aca",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-03T22:38:36Z",
+      "side": 1,
+      "message": "Done. I\u0027m not sure if we should enforce doing so in general, though. Maybe we can decide after seeing more examples.",
+      "parentUuid": "ce800431_c5b80f2c",
+      "revId": "b18457cb5dd4044003d0d6c37dfa5d36c6a45181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "07b17550_02e68c8b",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment-list.js",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2019-05-02T01:01:14Z",
       "side": 1,
       "message": "Nit: This starts with a verb :P\nNot sure what\u0027s the style guide.",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 15
+      },
+      "revId": "b18457cb5dd4044003d0d6c37dfa5d36c6a45181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0cef905_914576e6",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-03T22:38:36Z",
+      "side": 1,
+      "message": "Hahaha it\u0027s weird to just call it comment(). Usually in that case I\u0027d go with something like commentTemplate(), but since the lit-element API already uses render(), maybe it\u0027s better to be consistent with that.",
+      "parentUuid": "07b17550_02e68c8b",
       "range": {
         "startLine": 118,
         "startChar": 2,
