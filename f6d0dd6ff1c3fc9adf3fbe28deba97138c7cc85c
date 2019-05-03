@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2b857474_fe786873",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-03T00:14:06Z",
+      "side": 1,
+      "message": "Removed start_time",
+      "parentUuid": "7785442c_ee01ef9c",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 60,
+        "endChar": 7
+      },
+      "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5641062d_a1f0959b",
         "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
         "patchSetId": 5
@@ -36,6 +60,24 @@
       "writtenOn": "2019-05-02T21:34:26Z",
       "side": 1,
       "message": "why not embed Announcement in CreateAnnouncementRequest? \n\ngo/api-style/standard_methods#create",
+      "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b480fb57_16087f1b",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-03T00:14:06Z",
+      "side": 1,
+      "message": "creator and message_content (I removed \u0027start_time\u0027) are the only things the backend needs from the frontend to create an announcement. \n\nThough, I don\u0027t imagine other apps would be calling this, but why pass an entire Announcement, when only two pieces of information (and platforms) are required?\n\nI\u0027d also need to write convertAnnouncement function to convert the prpc Announcement to my backend struct Announcement before I Put this in datastore. With the current way, I don\u0027t need a convertAnnouncement()\n\nAlso, I\u0027m changing the name to CreateLiveAnnouncement.\n\nBut if it\u0027s a big deal in the API world, I can embed Announcement. LMK",
+      "parentUuid": "5641062d_a1f0959b",
       "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -89,6 +131,30 @@
     },
     {
       "key": {
+        "uuid": "5fd132fb_6cab442a",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-03T00:14:06Z",
+      "side": 1,
+      "message": "Whoops sorry",
+      "parentUuid": "0c488151_b35c65e3",
+      "range": {
+        "startLine": 70,
+        "startChar": 8,
+        "endLine": 70,
+        "endChar": 16
+      },
+      "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d18c85e7_b1810f15",
         "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
         "patchSetId": 5
@@ -112,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "2e8d722c_13483186",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-03T00:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d18c85e7_b1810f15",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 7
+      },
+      "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f883ae52_dbc9c2aa",
         "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
         "patchSetId": 5
@@ -126,6 +216,24 @@
       "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94801496_4b370dcb",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 5
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-03T00:14:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f883ae52_dbc9c2aa",
+      "revId": "f6d0dd6ff1c3fc9adf3fbe28deba97138c7cc85c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
