@@ -1,0 +1,216 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d975b01b_6eece035",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "2019",
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156fa862_3706763b",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "a",
+      "range": {
+        "startLine": 32,
+        "startChar": 26,
+        "endLine": 32,
+        "endChar": 28
+      },
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e24eff2_9fc238c7",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "use",
+      "range": {
+        "startLine": 36,
+        "startChar": 16,
+        "endLine": 36,
+        "endChar": 23
+      },
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa8122a2_13be35b5",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "isn\u0027t it just 1 account?",
+      "range": {
+        "startLine": 36,
+        "startChar": 59,
+        "endLine": 36,
+        "endChar": 60
+      },
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f61336a5_016983a4",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "for a tool, not a library, nothing should be public here, neither structs nor fields.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 37,
+        "endChar": 19
+      },
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac0baea1_1af7a061",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "nit: next line for consistency.",
+      "range": {
+        "startLine": 67,
+        "startChar": 93,
+        "endLine": 67,
+        "endChar": 94
+      },
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c745a588_73c21dd9",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "i don\u0027t know if this is sufficient. If you\u0027ve checked, lgtm.",
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa0e1204_b6df6117",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "just read!",
+      "range": {
+        "startLine": 98,
+        "startChar": 72,
+        "endLine": 98,
+        "endChar": 77
+      },
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "488f02c1_90702282",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "we generally don\u0027t mention internal tools in public code. I suggest moving this CL to internal -- there is no use in it for non-Googlres anwyay.",
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebca6ab4_202916b8",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-03T01:52:28Z",
+      "side": 1,
+      "message": "nit: send it to next line for ease of cpying.",
+      "range": {
+        "startLine": 137,
+        "startChar": 30,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
