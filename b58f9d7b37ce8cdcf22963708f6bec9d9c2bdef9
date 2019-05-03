@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d922866_e678da44",
+        "filename": "appengine/findit/findit_v2/services/projects.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-03T17:00:53Z",
+      "side": 1,
+      "message": "Do we need a gerrit-host for this project?",
+      "revId": "b58f9d7b37ce8cdcf22963708f6bec9d9c2bdef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
