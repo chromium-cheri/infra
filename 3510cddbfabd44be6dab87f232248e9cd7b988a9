@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f7f7127d_e9db17cb",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-03T02:25:52Z",
+      "side": 1,
+      "message": "if someone forgot a url path of a platform, do they create a second announcement?",
+      "revId": "3510cddbfabd44be6dab87f232248e9cd7b988a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21810641_72e17b2b",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 7
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-03T02:25:52Z",
+      "side": 1,
+      "message": "how does a requester know what names can they specify here? where this list is defined?\nwill the server validation this value?",
+      "range": {
+        "startLine": 74,
+        "startChar": 9,
+        "endLine": 74,
+        "endChar": 13
+      },
+      "revId": "3510cddbfabd44be6dab87f232248e9cd7b988a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
