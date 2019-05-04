@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae57bd91_4be6a95f",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-04T00:39:39Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c74360c4_f11c24f5",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "515b643bc6fae51cf28bbca7b64a07e14baa53e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f085c26e_4b6348dc",
         "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "515b643bc6fae51cf28bbca7b64a07e14baa53e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb54da6_d36bb430",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-04T00:39:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f085c26e_4b6348dc",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "515b643bc6fae51cf28bbca7b64a07e14baa53e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,30 @@
       "revId": "515b643bc6fae51cf28bbca7b64a07e14baa53e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c01d078_85777d0d",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-04T00:39:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "193e9387_706187c5",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "515b643bc6fae51cf28bbca7b64a07e14baa53e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
