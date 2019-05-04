@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c74360c4_f11c24f5",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-04T00:16:33Z",
+      "side": 1,
+      "message": "Unrelated comment: Lit offers a static get styles() property with a css template decorator, which we\u0027ve been using as the standard style for adding CSS in Monorail. See: https://lit-element.polymer-project.org/guide/styles \n\nThis style helps a bit with some of the performance issues around CSS in ShadowDOM.",
+      "range": {
+        "startLine": 35,
+        "startChar": 5,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "515b643bc6fae51cf28bbca7b64a07e14baa53e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f085c26e_4b6348dc",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-04T00:16:33Z",
+      "side": 1,
+      "message": "Nit: This does not need to be wrapped in html`${}`. Since you are already inside a dynamic section of a template string, you can instead directly add this.icon_",
+      "range": {
+        "startLine": 56,
+        "startChar": 6,
+        "endLine": 56,
+        "endChar": 25
+      },
+      "revId": "515b643bc6fae51cf28bbca7b64a07e14baa53e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a3f4d4_e3c3994c",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-04T00:16:33Z",
+      "side": 1,
+      "message": "Same comment as above here. Less template strings will make this a bit mroe reeadable I think.",
+      "range": {
+        "startLine": 57,
+        "startChar": 6,
+        "endLine": 57,
+        "endChar": 35
+      },
+      "revId": "515b643bc6fae51cf28bbca7b64a07e14baa53e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "193e9387_706187c5",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-04T00:16:33Z",
+      "side": 1,
+      "message": "Nit: Inconsistency on whether to put _ in front or behind?",
+      "range": {
+        "startLine": 91,
+        "startChar": 6,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "515b643bc6fae51cf28bbca7b64a07e14baa53e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
