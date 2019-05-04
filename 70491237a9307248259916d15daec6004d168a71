@@ -178,6 +178,24 @@
     },
     {
       "key": {
+        "uuid": "fe031a93_8c140dec",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-04T00:01:36Z",
+      "side": 1,
+      "message": "Yes, I was also thinking perhaps we should make the Redux actionCreators or reducers initialize any missing fields in API responses as well. If we do both of these things, maybe we can eliminate all the null checks.",
+      "parentUuid": "fece60b9_cf3a2f35",
+      "revId": "70491237a9307248259916d15daec6004d168a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a57b21_b875a3da",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
         "patchSetId": 11
