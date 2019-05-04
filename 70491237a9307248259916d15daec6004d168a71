@@ -196,6 +196,24 @@
     },
     {
       "key": {
+        "uuid": "4b4ef326_fc989634",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 11
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-04T00:07:52Z",
+      "side": 1,
+      "message": "I like that idea though I wonder if the right way to fill in null API response values would be to do it at the prpcClient level. \n\nie: Since protocol buffers do have schemas, it seems like there should be some method we could use to use those schemas to automatically generate objects. There\u0027s an open bug for this: http://crbug.com/monorail/4235 \n\nAlso seems like something that may be generally useful as shared frontend code. But it seems like it\u0027d take a decent amount of work to create such a tool. \n\nWithout something like that, I\u0027d be worried that trying to initialize the shape of objects in actionCreators could lead to a decent amount of boilerplate that may easily get out of date when devs update the API but forget to update the client object format.",
+      "parentUuid": "fe031a93_8c140dec",
+      "revId": "70491237a9307248259916d15daec6004d168a71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2a57b21_b875a3da",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-approval-card/mr-approval-card.js",
         "patchSetId": 11
