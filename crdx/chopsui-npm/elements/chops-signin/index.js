@@ -53,9 +53,9 @@ export class ChopsSignin extends LitElement {
       ${this.errorMsg?
     html`<div class="error">Error: ${this.errorMsg}</div>` :
     html`${!profile ?
-      html`Signin with Google ${this.icon_}` :
-      html`Signout of ${profile.getEmail()} ${profile.getImageUrl() ?
-        html`<img src="${profile.getImageUrl()}">` :
+      html`${this.icon_}` :
+      html`${profile.getImageUrl() ?
+        html`<img title="Sign out of ${profile.getEmail()}" src="${profile.getImageUrl()}">` :
         html`${this.icon_}`}`}`}
     `;
   }
@@ -100,6 +100,11 @@ export class ChopsSignin extends LitElement {
 
   onUserUpdate_() {
     this.profile = getUserProfileSync();
+    if (this.profile) {
+      this.setAttribute('title', 'Sign out of Google');
+    } else {
+      this.setAttribute('title', 'Sign in with Google');
+    }
   }
 
   onClick_() {
