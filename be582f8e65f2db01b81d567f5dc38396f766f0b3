@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "473faa7f_34239116",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-05-04T19:28:39Z",
+      "side": 1,
+      "message": "Looks like we do not have to support multiple flags like `/qscheduler inspect -tasks -accounts all` here. Rewrite the code to if-else logic as suggested.",
+      "parentUuid": "536225d4_ecb78882",
+      "revId": "be582f8e65f2db01b81d567f5dc38396f766f0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f69a80ff_823701c6",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect_test.go",
         "patchSetId": 10
@@ -33,6 +51,24 @@
       "revId": "be582f8e65f2db01b81d567f5dc38396f766f0b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93ba6b7c_358e3193",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect_test.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-05-04T19:28:39Z",
+      "side": 1,
+      "message": "I was thinking in opposite way that we may need to update this cmd once the protobuf or rpc call is changed. But if we don\u0027t need to check UI compatibility for every single modification, I will remove these tests.",
+      "parentUuid": "f69a80ff_823701c6",
+      "revId": "be582f8e65f2db01b81d567f5dc38396f766f0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
