@@ -168,6 +168,30 @@
     },
     {
       "key": {
+        "uuid": "ccde1f98_26bee2bc",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-04T00:33:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afcd521b_9f9c96ed",
+      "range": {
+        "startLine": 175,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 10
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3da2d1be_20bc2668",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_oncall_info.go",
         "patchSetId": 6
@@ -613,6 +637,30 @@
       "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3127253b_1d5be56c",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-04T00:33:56Z",
+      "side": 1,
+      "message": "Updated the method to just return the list of rotations and enabled state.",
+      "parentUuid": "73c7b096_7d0dbceb",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 39,
+        "endChar": 22
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
