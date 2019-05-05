@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "592baba5_a2bc7d14",
+        "filename": "go/src/infra/appengine/dashboard/frontend/annconverters.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T21:59:47Z",
+      "side": 1,
+      "message": "nit: consider making this a method of Announcement\n\n  func (a *Announcement) ToProto(platforms []*Platform) (*dashpb.Announcement, error)\n\nthen I am not sure you need BundledAnnouncement type\n\nsimilarly, consider \n\n  func (a *Platform) ToProto() (*dashpb.Platform, error)",
+      "revId": "3010f85066da82c4f05e3b83a65b710a26d7793a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35117ef_112f4334",
+        "filename": "go/src/infra/appengine/dashboard/frontend/annconverters.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T21:59:47Z",
+      "side": 1,
+      "message": "\"Only handle errors once\" from https://dave.cheney.net/tag/error-handling\n\nthis logs the error AND returns it. If the caller logs it too, then it is logged twice. Consider only returning and leaving the decision to log to the caller. If you want to provide additional info (\"\"invalid time for EndTime \"), then you could do \n  \n  return nil, fmt.Errorf(\"invalid time for EndTime - %s\", err)\n\nor use https://godoc.org/go.chromium.org/luci/common/errors#Annotate",
+      "revId": "3010f85066da82c4f05e3b83a65b710a26d7793a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
