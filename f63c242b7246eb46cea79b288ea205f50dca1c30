@@ -1,0 +1,267 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f1762b5_94c0e40f",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "nit: might be more readable if this as a \n\n  * list\n  * of\n  * items",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53977a4_9ff63453",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "nit: consider joining these two lines together",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dfab8a4_b075d5fe",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constants.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "https://godoc.org/regexp#MustCompile",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f51017b_3dbc63a0",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constants.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "consider using https://godoc.org/go.chromium.org/luci/common/data/stringset#NewFromSlice everywhere here\n\nthen you don\u0027t have to write for loops in constraints.go",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "306c8ead_535cfc96",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "consider a helper method for checking multiple args. This would reduce number of for loops in this file to one",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3242d168_23305e1f",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "in Go errors must not end with \\n\n\nin Go errors must not start with an upper-case letter",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e325ad00_c5c5e984",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "consider one big switch with many cases, instead of many ifs",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c16aed5_cfe2bf71",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "then...",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9351b410_ff4c00cb",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "did you consider just\n\n  string url",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "724e4f37_aadcd0ce",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "is this equal-separated list of query components? unclear without a comment",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b90b6bf_cdd591c5",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "google.protobuf.Duration",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47315a16_e2826eb3",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "google.protobuf.Timestamp\nbelow too",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad01b02c_346bbc09",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-05T22:34:26Z",
+      "side": 1,
+      "message": "consider adding comments\n\nit is hard to understand what fields mean. For example, it is unclear why there is Metrics.execution_time and Metrics.sub_commands.execution_time. Why there is Metrics.exit_code\n\nin general, I am not sure what Metrics represents",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
