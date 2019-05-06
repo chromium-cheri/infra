@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9df0e3a6_aa81a496",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-06T21:28:39Z",
+      "side": 1,
+      "message": "Optional nit: When disucssing code style with dtu@, Dave suggested that we should consider phasing out compute prefixes. So here I probably would have considered renaming the function to just _showPrivacyDialog. But I\u0027m not 100% on this style rule, so it\u0027s also okay to leave this if you think this is better.",
+      "range": {
+        "startLine": 97,
+        "startChar": 35,
+        "endLine": 97,
+        "endChar": 60
+      },
+      "revId": "c39b52953d20e614975c65d5d5b82864c0c8b76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68d2beb0_ed4ebd3a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-06T21:28:39Z",
+      "side": 1,
+      "message": "Nit: Since this is no longer an observer, does it make sense to rename this to something like togglePrivacyDialog?",
+      "revId": "c39b52953d20e614975c65d5d5b82864c0c8b76e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
