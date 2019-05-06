@@ -16,6 +16,24 @@
       "revId": "0f88fdcdc308c5c7126b99e991d6d62d90c26323",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6debb14_a37489e4",
+        "filename": "go/src/infra/tricium/functions/shellcheck/update_shellcheck_from_cros_sdk.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2019-05-06T19:20:44Z",
+      "side": 1,
+      "message": "I originally went with 512256 since that\u0027s what fetch_shellcheck.sh was already using.  I looked at it briefly and I don\u0027t see any reason we shouldn\u0027t just use the whole hash, so changed to sha512.",
+      "parentUuid": "2fcda5b0_6d3c2156",
+      "revId": "0f88fdcdc308c5c7126b99e991d6d62d90c26323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
