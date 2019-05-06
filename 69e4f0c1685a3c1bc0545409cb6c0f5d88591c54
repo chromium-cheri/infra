@@ -371,6 +371,24 @@
     },
     {
       "key": {
+        "uuid": "2eeb19d9_85c9b707",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1307247
+      },
+      "writtenOn": "2019-05-06T23:53:02Z",
+      "side": 1,
+      "message": "Are you suggesting it should be in a different package/folder entirely? I think this script would be useful for external users as well if they have a deployment of LUCI.",
+      "parentUuid": "488f02c1_90702282",
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ebca6ab4_202916b8",
         "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
         "patchSetId": 3
