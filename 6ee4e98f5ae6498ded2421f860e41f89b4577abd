@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c7582c1a_559b88a4",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-06T19:09:36Z",
+      "side": 1,
+      "message": "Note: I\u0027ve managed to avoid this linter error so far by putting ? html` on the first line of a seciton like this. ie: \n\n${this._canEditIssue ${this._canEditIssue\n  \\\\ template",
+      "parentUuid": "a9122264_b9181ca4",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 8
+      },
+      "revId": "6ee4e98f5ae6498ded2421f860e41f89b4577abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e6ca930_64a8fa8a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-06T19:09:36Z",
+      "side": 1,
+      "message": "Similar tip to above. If you put the end of the ternary statement on the same line as the closing backtick for hte template stirng you can avoid linter errors. ie: \n\n` : \u0027\u0027}",
+      "parentUuid": "378ddc23_d137df78",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 8
+      },
+      "revId": "6ee4e98f5ae6498ded2421f860e41f89b4577abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58516bc6_2dbbe33d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-06T19:09:36Z",
+      "side": 1,
+      "message": "Not sure why it\u0027s happening but when I try editing summary or owner as a constributor with permissions, it only generates a delta if the comment text is not empty. Editing without adding a comment works when I have EditIssue permission.",
+      "range": {
+        "startLine": 701,
+        "startChar": 6,
+        "endLine": 701,
+        "endChar": 33
+      },
+      "revId": "6ee4e98f5ae6498ded2421f860e41f89b4577abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
