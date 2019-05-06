@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
+import sinon from 'sinon';
 import {MrCues} from './mr-cues.js';
 import page from 'page';
 
@@ -35,43 +36,62 @@ suite('mr-cues', () => {
   });
 
   test('anon does not see privacy dialog', () => {
-    assert.isFalse(element._computeShowPrivacyDialog(
-      'unused', 'unused', 'unused'));
+    element.userDisplayName = '';
+    element.prefs = new Map();
+    element.prefsLoaded = true;
+    element.dismissedDialog = false;
+    assert.isFalse(element._showPrivacyDialog);
   });
 
   test('signed in user sees no privacy dialog before prefs load', () => {
     element.userDisplayName = 'user@example.com';
-    assert.isFalse(element._computeShowPrivacyDialog(
-      'unused', false, 'unused'));
+    element.prefs = new Map();
+    element.prefsLoaded = false;
+    element.dismissedDialog = false;
+    assert.isFalse(element._showPrivacyDialog);
   });
 
   test('signed in user sees no privacy dialog if already dismissed', () => {
     element.userDisplayName = 'user@example.com';
-    assert.isFalse(element._computeShowPrivacyDialog(
-      'unused', true, true));
+    element.prefs = new Map();
+    element.prefsLoaded = true;
+    element.dismissedDialog = true;
+    assert.isFalse(element._showPrivacyDialog);
   });
 
   test('signed in user sees no privacy dialog if dismissal pref set', () => {
     element.userDisplayName = 'user@example.com';
-    assert.isFalse(element._computeShowPrivacyDialog(
-      new Map([['privacy_click_through', 'true']]), true, false));
+    element.prefs = new Map([['privacy_click_through', 'true']]);
+    element.prefsLoaded = true;
+    element.dismissedDialog = false;
+    assert.isFalse(element._showPrivacyDialog);
   });
 
   test('signed in user sees privacy dialog if dismissal pref missing', () => {
     element.userDisplayName = 'user@example.com';
-    assert.isTrue(element._computeShowPrivacyDialog(
-      new Map(), true, false));
+    element.prefs = new Map();
+    element.prefsLoaded = true;
+    element.dismissedDialog = false;
+    assert.isTrue(element._showPrivacyDialog);
   });
 
-  test('show or close privacy dialog', () => {
+  test('show or close privacy dialog', async () => {
+    await element.updateComplete;
+    const getterStub = sinon.stub(element, '_showPrivacyDialog');
     const dialog = element.shadowRoot.querySelector('chops-dialog');
 
-    element._showPrivacyDialogChanged(true);
+    getterStub.get(() => true);
+    element.requestUpdate();
+    await element.updateComplete;
 
     assert.isTrue(dialog.opened);
 
-    element._showPrivacyDialogChanged(false);
+    getterStub.get(() => false);
+    element.requestUpdate();
+    await element.updateComplete;
 
     assert.isFalse(dialog.opened);
+
+    getterStub.restore();
   });
 });
