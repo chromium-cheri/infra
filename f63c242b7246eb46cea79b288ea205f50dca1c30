@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a5e8235c_3c69f171",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/README.md",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f1762b5_94c0e40f",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a53977a4_9ff63453",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "282d65fc_96048f3e",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/app.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a53977a4_9ff63453",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "a442ad4e_7ecac271",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constants.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6dfab8a4_b075d5fe",
+      "range": {
+        "startLine": 12,
+        "startChar": 19,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f51017b_3dbc63a0",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constants.go",
         "patchSetId": 9
@@ -79,6 +139,30 @@
       "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "90840787_f680c19b",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constants.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f51017b_3dbc63a0",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 26
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "4bf931a6_39dea298",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "306c8ead_535cfc96",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 15
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3242d168_23305e1f",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
         "patchSetId": 9
@@ -128,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "031e2c10_a5e57fda",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3242d168_23305e1f",
+      "range": {
+        "startLine": 17,
+        "startChar": 42,
+        "endLine": 17,
+        "endChar": 44
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e325ad00_c5c5e984",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
         "patchSetId": 9
@@ -145,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "964dda35_2a4f989b",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e325ad00_c5c5e984",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c16aed5_cfe2bf71",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
         "patchSetId": 9
@@ -159,6 +309,24 @@
       "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65391c2c_862c4dd9",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/constraints.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c16aed5_cfe2bf71",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -202,6 +370,48 @@
     },
     {
       "key": {
+        "uuid": "d8bf2069_60460f00",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9351b410_ff4c00cb",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3e25b955_e5ed6055",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "724e4f37_aadcd0ce",
+      "range": {
+        "startLine": 9,
+        "startChar": 18,
+        "endLine": 9,
+        "endChar": 27
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b90b6bf_cdd591c5",
         "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
         "patchSetId": 9
@@ -222,6 +432,30 @@
       "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96b4d00c_a9e1606d",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Changing this to a google.protobuf.Duration would imply changes to the code reporting this metrics, since when reading from JSON this is a string instead of a double. \nI added a TODO for this.",
+      "parentUuid": "6b90b6bf_cdd591c5",
+      "range": {
+        "startLine": 11,
+        "startChar": 2,
+        "endLine": 11,
+        "endChar": 8
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -248,6 +482,30 @@
     },
     {
       "key": {
+        "uuid": "5ea0aeb3_2854ab27",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "This is a duration.\nAlso, changing it to google.protobuf.Timestamp would change the BQ schema and I don\u0027t want to do that in this change.\nI added a TODO for that.",
+      "parentUuid": "47315a16_e2826eb3",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 8
+      },
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad01b02c_346bbc09",
         "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
         "patchSetId": 9
@@ -262,6 +520,24 @@
       "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "997f659a_57e57d41",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/schema/schema.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-06T06:24:03Z",
+      "side": 1,
+      "message": "Added comments, PTAL.",
+      "parentUuid": "ad01b02c_346bbc09",
+      "revId": "f63c242b7246eb46cea79b288ea205f50dca1c30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
