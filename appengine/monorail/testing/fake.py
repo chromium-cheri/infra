@@ -682,7 +682,7 @@ class AbstractStarService(object):
     self.stars_by_starrer_id = {}
     self.expunged_item_ids = []
 
-  def ExpungeStars(self, _cnxn, item_id):
+  def ExpungeStars(self, _cnxn, item_id, commit=True):
     self.expunged_item_ids.append(item_id)
     old_starrer = self.stars_by_item_id.get(item_id)
     self.stars_by_item_id[item_id] = []
