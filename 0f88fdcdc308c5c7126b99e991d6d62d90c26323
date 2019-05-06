@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fcda5b0_6d3c2156",
+        "filename": "go/src/infra/tricium/functions/shellcheck/update_shellcheck_from_cros_sdk.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-06T15:33:01Z",
+      "side": 1,
+      "message": "TIL about 512/256. But at this point why not just 512?",
+      "revId": "0f88fdcdc308c5c7126b99e991d6d62d90c26323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
