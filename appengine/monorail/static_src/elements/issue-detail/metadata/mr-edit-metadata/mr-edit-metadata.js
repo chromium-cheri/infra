@@ -24,7 +24,10 @@ import * as project from 'elements/reducers/project.js';
 import * as ui from 'elements/reducers/ui.js';
 import '../mr-edit-field/mr-edit-field.js';
 import '../mr-edit-field/mr-edit-status.js';
-import {ISSUE_EDIT_PERMISSION} from 'elements/shared/permissions.js';
+import {ISSUE_EDIT_PERMISSION, ISSUE_EDIT_SUMMARY_PERMISSION,
+  ISSUE_EDIT_STATUS_PERMISSION, ISSUE_EDIT_OWNER_PERMISSION,
+  ISSUE_EDIT_CC_PERMISSION,
+} from 'elements/shared/permissions.js';
 import {fieldDefsWithGroup, fieldDefsWithoutGroup,
   valuesForField} from '../shared/metadata-helpers.js';
 
@@ -171,7 +174,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
           ?hidden=${this.disableAttachments}
         ></mr-upload>
         <div class="input-grid">
-          ${this._canEditIssue ? this._renderEditFields() : ''}
+          ${this._renderEditFields()}
           ${this._renderPresubmitErrorsAndWarnings()}
 
           <span></span>
@@ -277,17 +280,20 @@ export class MrEditMetadata extends connectStore(LitElement) {
     }
 
     return html`
-      ${this._renderSummary()}
-      ${this._renderStatus()}
-      ${this._renderOwner()}
-      ${this._renderCC()}
-      ${this._renderComponents()}
+      ${this._canEditSummary ? this._renderSummary() : ''}
+      ${this._canEditStatus ? this._renderStatus() : ''}
+      ${this._canEditOwner ? this._renderOwner() : ''}
+      ${this._canEditCC ? this._renderCC() : ''}
+      ${this._canEditIssue
+        ? html`
+          ${this._renderComponents()}
 
-      ${this._renderFieldDefs()}
-      ${this._renderRelatedIssues()}
-      ${this._renderLabels()}
+          ${this._renderFieldDefs()}
+          ${this._renderRelatedIssues()}
+          ${this._renderLabels()}
 
-      ${this._renderNicheFieldToggle()}
+          ${this._renderNicheFieldToggle()}`
+        : ''}
     `;
   }
 
@@ -537,6 +543,30 @@ export class MrEditMetadata extends connectStore(LitElement) {
   get _canEditIssue() {
     const issuePermissions = this.issuePermissions || [];
     return issuePermissions.includes(ISSUE_EDIT_PERMISSION);
+  }
+
+  get _canEditSummary() {
+    const issuePermissions = this.issuePermissions || [];
+    return this._canEditIssue
+      || issuePermissions.includes(ISSUE_EDIT_SUMMARY_PERMISSION);
+  }
+
+  get _canEditStatus() {
+    const issuePermissions = this.issuePermissions || [];
+    return this._canEditIssue
+      || issuePermissions.includes(ISSUE_EDIT_STATUS_PERMISSION);
+  }
+
+  get _canEditOwner() {
+    const issuePermissions = this.issuePermissions || [];
+    return this._canEditIssue
+      || issuePermissions.includes(ISSUE_EDIT_OWNER_PERMISSION);
+  }
+
+  get _canEditCC() {
+    const issuePermissions = this.issuePermissions || [];
+    return this._canEditIssue
+      || issuePermissions.includes(ISSUE_EDIT_CC_PERMISSION);
   }
 
   get _ccNames() {
