@@ -11,6 +11,7 @@ import (
 
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/logging"
 	"golang.org/x/net/context"
 )
 
@@ -78,4 +79,39 @@ func ConvertPlatforms(platforms []*Platform) (convertedPlatforms []*dashpb.Platf
 	return
 }
 
-// TODO(jojwang): This file will hold methods that save Announcements and Platforms to datastore.
+// CreateAnnouncement takes announcement information and Platforms to build
+// an Announcement and add Platform.AnnouncementKeys and puts all structs in Datastore.
+//
+// It returns (announcement, platforms, nil) on success, where the structs
+// within announcement and platforms are all in complete final form, (nil, nil, err)
+// on datastore errors.
+func CreateAnnouncement(c context.Context, message string, creator string, platforms []*Platform) (*Announcement, []*Platform, error) {
+	announcement := &Announcement{
+		StartTime: time.Now().UTC(),
+		Message:   message,
+		Creator:   creator,
+	}
+
+	err := datastore.RunInTransaction(c, func(c context.Context) error {
+		if err := datastore.Put(c, announcement); err != nil {
+			logging.Errorf(c, "error writing announcement to datastore: %s", err)
+			return err
+		}
+
+		announcementKey := datastore.NewKey(c, "Announcement", "", announcement.ID, nil)
+		for _, platform := range platforms {
+			platform.AnnouncementKey = announcementKey
+		}
+
+		if err := datastore.Put(c, platforms); err != nil {
+			logging.Errorf(c, "error writing platforms to datastore: %s", err)
+			return err
+		}
+		return nil
+	}, nil)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	return announcement, platforms, nil
+}
