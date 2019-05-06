@@ -63,15 +63,14 @@ suite('mr-cues', () => {
       new Map(), true, false));
   });
 
-  test('show or close privacy dialog', () => {
+  test('show or close privacy dialog', async () => {
+    await element.updateComplete;
     const dialog = element.shadowRoot.querySelector('chops-dialog');
 
     element._showPrivacyDialogChanged(true);
-
     assert.isTrue(dialog.opened);
 
     element._showPrivacyDialogChanged(false);
-
     assert.isFalse(dialog.opened);
   });
 });
