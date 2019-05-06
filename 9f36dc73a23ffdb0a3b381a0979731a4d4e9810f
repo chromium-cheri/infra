@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e87fe5_991e0c3b",
+        "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-06T23:34:10Z",
+      "side": 1,
+      "message": "Nit: Indent?",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 50
+      },
+      "revId": "9f36dc73a23ffdb0a3b381a0979731a4d4e9810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d9918ab_adaf2c52",
+        "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-06T23:34:10Z",
+      "side": 1,
+      "message": "Mostly a question for understanding: Why are these helpers passed in through the function call instead of imported?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "9f36dc73a23ffdb0a3b381a0979731a4d4e9810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1a98bc18_6bcef666",
+        "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-06T23:34:10Z",
+      "side": 1,
+      "message": "Nit: Maybe an extra line break above these functions for slightly easier scannability?",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "9f36dc73a23ffdb0a3b381a0979731a4d4e9810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63edc2d9_fe83e72a",
+        "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-06T23:34:10Z",
+      "side": 1,
+      "message": "Nit: same as above",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "9f36dc73a23ffdb0a3b381a0979731a4d4e9810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
