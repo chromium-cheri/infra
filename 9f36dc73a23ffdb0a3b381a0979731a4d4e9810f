@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "efdb0358_4e39a0ac",
+        "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-06T23:57:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8e87fe5_991e0c3b",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 50
+      },
+      "revId": "9f36dc73a23ffdb0a3b381a0979731a4d4e9810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d9918ab_adaf2c52",
         "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
         "patchSetId": 3
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-06T23:34:10Z",
       "side": 1,
       "message": "Mostly a question for understanding: Why are these helpers passed in through the function call instead of imported?",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 12
+      },
+      "revId": "9f36dc73a23ffdb0a3b381a0979731a4d4e9810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4a60ac3_c7486efc",
+        "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-06T23:57:51Z",
+      "side": 1,
+      "message": "It\u0027s part of the mocha reporter API - this is run using some kind of dependency injection (yuuuuck!) system.  See line 77 where the dependencies are declared with the $inject property.  Agree something based on plain js imports would be easier to grok.",
+      "parentUuid": "4d9918ab_adaf2c52",
       "range": {
         "startLine": 42,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "98db3f8b_8d3ee71f",
+        "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-06T23:57:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a98bc18_6bcef666",
+      "range": {
+        "startLine": 45,
+        "startChar": 24,
+        "endLine": 45,
+        "endChar": 32
+      },
+      "revId": "9f36dc73a23ffdb0a3b381a0979731a4d4e9810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63edc2d9_fe83e72a",
         "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "9f36dc73a23ffdb0a3b381a0979731a4d4e9810f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b5e6c61_9893d410",
+        "filename": "crdx/chopsui-npm/karma-reporter/test-reporter.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-06T23:57:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63edc2d9_fe83e72a",
+      "range": {
+        "startLine": 53,
+        "startChar": 23,
+        "endLine": 53,
+        "endChar": 31
+      },
+      "revId": "9f36dc73a23ffdb0a3b381a0979731a4d4e9810f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
