@@ -12,11 +12,9 @@ import (
 
 	"github.com/golang/protobuf/ptypes/timestamp"
 	"go.chromium.org/gae/service/datastore"
-	"golang.org/x/net/context"
 )
 
 func TestConvertAnnouncement(t *testing.T) {
-	ctx := context.Background()
 	startTS := int64(764797594)
 	endTS := int64(764883994)
 	testCases := []struct {
@@ -76,7 +74,7 @@ func TestConvertAnnouncement(t *testing.T) {
 		},
 	}
 	for i, tc := range testCases {
-		actual, err := tc.ann.ToProto(ctx, tc.platforms)
+		actual, err := tc.ann.ToProto(tc.platforms)
 		if err != nil {
 			t.Errorf("%d: unexpected error - %s", i, err)
 		}
