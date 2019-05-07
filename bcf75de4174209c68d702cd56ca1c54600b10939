@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "559ae104_1d418a5b",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-field-values.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-07T17:35:49Z",
+      "side": 1,
+      "message": "Hmm, I think Tricium\u0027s ESLint is configured wrong here. Filed a bug for this: http://crbug.com/960440",
+      "parentUuid": "28280cb0_1188ab37",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 6
+      },
+      "revId": "bcf75de4174209c68d702cd56ca1c54600b10939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
