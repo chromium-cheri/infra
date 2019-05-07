@@ -20,9 +20,11 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
+	"github.com/golang/protobuf/ptypes/duration"
 	"github.com/golang/protobuf/ptypes/timestamp"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
@@ -30,11 +32,19 @@ import (
 
 const diagnosisTaskLimit = 200
 
+// BotTaskLister is the interface used by Diagnose to list bot tasks.
 type BotTaskLister interface {
 	ListBotTasks(string) clients.BotTasksCursor
 }
 
-func Diagnose(ctx context.Context, sc BotTaskLister, botID string, s fleet.DutState) ([]*fleet.Task, error) {
+// Diagnosis contains information for diagnosing a bot's tasks.
+type Diagnosis struct {
+	Tasks        []*fleet.Task
+	IdleDuration *duration.Duration
+}
+
+// Diagnose returns information about a bot based on its tasks.
+func Diagnose(ctx context.Context, sc BotTaskLister, botID string, s fleet.DutState) (Diagnosis, error) {
 	c := sc.ListBotTasks(botID)
 	p := clients.Pager{Remaining: diagnosisTaskLimit}
 	b := newDiagnosisBuilder(s)
@@ -45,23 +55,28 @@ func Diagnose(ctx context.Context, sc BotTaskLister, botID string, s fleet.DutSt
 		}
 		ts, err := c.Next(ctx, int64(chunk))
 		if err != nil {
-			return b.tasks, errors.Reason("failed to list tasks for bot %s", botID).InternalReason(err.Error()).Err()
+			return b.diagnosis, errors.Reason("failed to list tasks for bot %s", botID).InternalReason(err.Error()).Err()
 		}
 		if len(ts) == 0 {
 			break
 		}
-		if done := b.consume(ts); done {
+		done, errs := b.consume(ts)
+		for _, err := range errs {
+			logging.Infof(ctx, "error processing tasks to diagnose bot %s: %s", botID, err)
+		}
+		if done {
 			break
 		}
 		p.Record(len(ts))
 	}
-	return b.tasks, nil
+	return b.diagnosis, nil
 }
 
 // diagnosisBuilder builds a slice of diagnosis tasks.
 type diagnosisBuilder struct {
 	annotator   stateAnnotator
-	tasks       []*fleet.Task
+	diagnosis   Diagnosis
+	first       bool
 	foundRepair bool
 	foundChange bool
 	done        bool
@@ -77,11 +92,21 @@ func newDiagnosisBuilder(s fleet.DutState) *diagnosisBuilder {
 
 // consume consumes tasks to build a diagnosis.
 // This method returns true if no more tasks are needed.
-func (b *diagnosisBuilder) consume(s []*swarming.SwarmingRpcsTaskResult) bool {
+// This method returns any errors encountered.  Even if errors are
+// returned, the caller should only stop feeding tasks when this
+// method returns true.
+func (b *diagnosisBuilder) consume(s []*swarming.SwarmingRpcsTaskResult) (bool, []error) {
 	if b.done {
-		return true
+		return true, nil
 	}
+	var errs []error
 	for _, t := range s {
+		if !b.first {
+			if err := b.saveIdleDuration(t); err != nil {
+				errs = append(errs, err)
+			}
+			b.first = true
+		}
 		a := b.annotator.annotate(t)
 		// Make it convenient to track that each task is only
 		// added once.
@@ -92,7 +117,7 @@ func (b *diagnosisBuilder) consume(s []*swarming.SwarmingRpcsTaskResult) bool {
 			}
 			// TODO(ayatane): Maybe log conversion errors?
 			ft, _ := convertTask(t, a)
-			b.tasks = append(b.tasks, ft)
+			b.diagnosis.Tasks = append(b.diagnosis.Tasks, ft)
 			added = true
 		}
 		// Add the newest repair task to the diagnosis.
@@ -108,12 +133,21 @@ func (b *diagnosisBuilder) consume(s []*swarming.SwarmingRpcsTaskResult) bool {
 				continue
 			}
 			b.done = true
-			return true
+			return true, errs
 		}
 		b.foundChange = true
 		addTask()
 	}
-	return false
+	return false, errs
+}
+
+func (b *diagnosisBuilder) saveIdleDuration(t *swarming.SwarmingRpcsTaskResult) error {
+	d, err := clients.TimeSinceBotTask(t)
+	if err != nil {
+		return err
+	}
+	b.diagnosis.IdleDuration = d
+	return nil
 }
 
 func isRepair(t *swarming.SwarmingRpcsTaskResult) bool {

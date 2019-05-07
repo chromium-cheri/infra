@@ -47,24 +47,26 @@ func TestDiagnose(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Diagnose returned an error: %#v", err)
 		}
-		want := []*fleet.Task{
-			{
-				Name:        "AdminRepair",
-				StateAfter:  fleet.DutState_RepairFailed,
-				StateBefore: fleet.DutState_RepairFailed,
-				StartedTs:   makeTs(16),
-			},
-			{
-				Name:        "AdminRepair",
-				StateAfter:  fleet.DutState_RepairFailed,
-				StateBefore: fleet.DutState_NeedsRepair,
-				StartedTs:   makeTs(13),
-			},
-			{
-				Name:        "some_test",
-				StateAfter:  fleet.DutState_NeedsRepair,
-				StateBefore: fleet.DutState_Ready,
-				StartedTs:   makeTs(12),
+		want := diagnosis.Diagnosis{
+			Tasks: []*fleet.Task{
+				{
+					Name:        "AdminRepair",
+					StateAfter:  fleet.DutState_RepairFailed,
+					StateBefore: fleet.DutState_RepairFailed,
+					StartedTs:   makeTs(16),
+				},
+				{
+					Name:        "AdminRepair",
+					StateAfter:  fleet.DutState_RepairFailed,
+					StateBefore: fleet.DutState_NeedsRepair,
+					StartedTs:   makeTs(13),
+				},
+				{
+					Name:        "some_test",
+					StateAfter:  fleet.DutState_NeedsRepair,
+					StateBefore: fleet.DutState_Ready,
+					StartedTs:   makeTs(12),
+				},
 			},
 		}
 		if diff := pretty.Compare(want, got); diff != "" {
