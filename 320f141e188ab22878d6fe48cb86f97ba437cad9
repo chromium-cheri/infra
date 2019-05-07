@@ -22,6 +22,30 @@
       "revId": "320f141e188ab22878d6fe48cb86f97ba437cad9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23e9f2d4_328df0bc",
+        "filename": "build/packages/preview_email.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-07T00:08:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd77ab5a_dbb33997",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 17
+      },
+      "revId": "320f141e188ab22878d6fe48cb86f97ba437cad9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
