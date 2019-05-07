@@ -307,6 +307,24 @@
     },
     {
       "key": {
+        "uuid": "189c5f48_becd60af",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-07T00:34:04Z",
+      "side": 1,
+      "message": "i\u0027m just not sure that changing WRITE acls on a bucket implies that any object can be (over)-written.\nAlso, one doesn\u0027t always need write access, sometimes READ is enough.",
+      "parentUuid": "d60f78ed_dbd0a3f4",
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa0e1204_b6df6117",
         "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
         "patchSetId": 3
@@ -383,6 +401,24 @@
       "side": 1,
       "message": "Are you suggesting it should be in a different package/folder entirely? I think this script would be useful for external users as well if they have a deployment of LUCI.",
       "parentUuid": "488f02c1_90702282",
+      "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "11ece994_c7262e2e",
+        "filename": "go/src/infra/tools/migrate_project_scoped/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-07T00:34:04Z",
+      "side": 1,
+      "message": "afaik, we have no such customers today, and all new ones should use project scoped service accounts from day 1.",
+      "parentUuid": "2eeb19d9_85c9b707",
       "revId": "69e4f0c1685a3c1bc0545409cb6c0f5d88591c54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
