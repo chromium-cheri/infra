@@ -26,6 +26,84 @@
     },
     {
       "key": {
+        "uuid": "f7c1bc61_f6e1bb2c",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-07T00:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a790332_a416e625",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "d72a3e92b73c32f8df575600222548478114e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "39fe6a5b_647795ac",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-07T00:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c90c701_aa95b74f",
+      "revId": "d72a3e92b73c32f8df575600222548478114e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "53c8dd5d_2a6f60bc",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-07T00:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03bec6b1_9b38eacc",
+      "revId": "d72a3e92b73c32f8df575600222548478114e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "98a3eb07_9b667c77",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-07T00:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "feb75bf7_da6cfaab",
+      "revId": "d72a3e92b73c32f8df575600222548478114e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "159218d7_4d69c031",
         "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
         "patchSetId": 2
@@ -46,6 +124,78 @@
       "revId": "d72a3e92b73c32f8df575600222548478114e586",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "166ab3a8_ad1ef187",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-07T00:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "159218d7_4d69c031",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 44
+      },
+      "revId": "d72a3e92b73c32f8df575600222548478114e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "81e579af_1961987d",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-07T00:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8bcfdc8_53a7eac0",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 42,
+        "endChar": 8
+      },
+      "revId": "d72a3e92b73c32f8df575600222548478114e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b8c8820f_e91df85b",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-07T00:12:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac28d45f_33fb4454",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "d72a3e92b73c32f8df575600222548478114e586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
