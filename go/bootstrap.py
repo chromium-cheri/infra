@@ -119,6 +119,7 @@ LAYOUT = Layout(
         'go.chromium.org/gae/tools/proto-gae',
         'go.chromium.org/luci/grpc/cmd/...',
         'go.chromium.org/luci/tools/cmd/...',
+        'go.chromium.org/luci/luci_notify/cmd/...',
         'infra/cmd/bqexport',
         'infra/cmd/cloudsqlhelper',
     ],
