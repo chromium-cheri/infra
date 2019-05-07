@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e26efe4_9ab75f5a",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-07T00:01:42Z",
+      "side": 1,
+      "message": "Done\nFYI, this doesn\u0027t happen now.",
+      "parentUuid": "bdfeca8a_64415607",
+      "range": {
+        "startLine": 52,
+        "startChar": 18,
+        "endLine": 52,
+        "endChar": 19
+      },
+      "revId": "1c5e8193e0c1b5c3d6f59b9085e9744cdcf98cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eff888b2_1dcb1f5a",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "1c5e8193e0c1b5c3d6f59b9085e9744cdcf98cd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bcfa810_413d70b6",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-07T00:01:42Z",
+      "side": 1,
+      "message": "Done.\nWasn\u0027t sure if you could get counts from GitPushLatency.",
+      "parentUuid": "eff888b2_1dcb1f5a",
+      "revId": "1c5e8193e0c1b5c3d6f59b9085e9744cdcf98cd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
