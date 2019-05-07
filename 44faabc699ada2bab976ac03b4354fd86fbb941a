@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6cc291d_b17e1c0e",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-07T20:38:18Z",
+      "side": 1,
+      "message": "Do the attribute, notify, and readOnly fields exist in lit-element?",
+      "revId": "44faabc699ada2bab976ac03b4354fd86fbb941a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce1a32c9_a5de4a61",
+        "filename": "crdx/chopsui-npm/elements/chops-signin-aware/chops-signin-aware.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-07T20:38:18Z",
+      "side": 1,
+      "message": "You must call `super.connectedCallback()` for lit-element components (`super.disconnectedCallback()` too)",
+      "revId": "44faabc699ada2bab976ac03b4354fd86fbb941a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
