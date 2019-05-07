@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2bfcc35_f56de641",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-07T02:23:45Z",
+      "side": 1,
+      "message": "If we are to keep Rietveld online, then we need source code around. If we keep source code, we should prevent its bitrot via tests. AFAIU, you are suggesting to delete code. So, are you suggesting of taking it offline, too?\n\nEither way, I\u0027d defer to ajp@ and agable@.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 43
+      },
+      "revId": "f15055c7be712a05820c070a62e88350619acff9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
