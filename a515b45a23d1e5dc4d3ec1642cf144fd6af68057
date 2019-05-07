@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f06f896_e20a75a5",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-07T05:32:44Z",
+      "side": 1,
+      "message": "https://cs.chromium.org/chromium/infra/go/src/infra/appengine/depot_tools_metrics/schema/schema.proto?l\u003d54\n\nThe proto description shows that the unit of the time is ms. JFYI, this is just an annotation, just like the description.\ne.g., https://screenshot.googleplex.com/u1ozPbcDdJn\n\nYou still need to change the unit of the value by div() or mul(). However, I believe that it\u0027s probably the best to keep the Unit with ms for latency. You can change the displayed Units with GMon libraries without losing the precision at collection stage.\n: http://shortn/_RgqLtIcjk9",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
