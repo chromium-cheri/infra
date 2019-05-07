@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e04ac971_12f50c25",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-07T04:21:05Z",
+      "side": 1,
+      "message": "I wonder if this could be generalised such that the latency of all git commands can be reported to a single metric.\n\ne.g.,\nmetric.NewCumulativeDistribution(\n  \"depot_tools_metrics/git/latency\",\n  \"Time it takes to run a git command.\",\n  // e.g., push, pull, \"cl update\", \"cl description\", \"new-branch\", etc.\n  field.String(\"command\"),\n  field.Int(\"exit_code\"),\n  field.String(\"repo\"),\n)\n\n  \nIf then, it becomes easier to compute the overall latency of certain git command groups.\nMash queries can be simpler, and the latency per command can be simply drawn in graphs without a number of Join()s for each command.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "d1a945d0f6eded308d6815083a803fffc8b37b71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
