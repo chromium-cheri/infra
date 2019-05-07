@@ -20,6 +20,7 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
+	"github.com/golang/protobuf/ptypes/duration"
 	"github.com/golang/protobuf/ptypes/timestamp"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
@@ -35,7 +36,16 @@ type BotTaskLister interface {
 	ListBotTasks(string) clients.BotTasksCursor
 }
 
-func Diagnose(ctx context.Context, sc BotTaskLister, botID string, s fleet.DutState) ([]*fleet.Task, error) {
+// Diagnosis contains information for diagnosing a bot's tasks.
+type Diagnosis struct {
+	Tasks []*fleet.Task
+	// IdleDuration is how long the bot was idle since the last
+	// task run.  This is only accurate to the second.
+	IdleDuration *duration.Duration
+}
+
+// Diagnose returns information about a bot based on its tasks.
+func Diagnose(ctx context.Context, sc BotTaskLister, botID string, s fleet.DutState) (Diagnosis, error) {
 	c := sc.ListBotTasks(botID)
 	p := clients.Pager{Remaining: diagnosisTaskLimit}
 	b := newDiagnosisBuilder(s)
@@ -46,23 +56,27 @@ func Diagnose(ctx context.Context, sc BotTaskLister, botID string, s fleet.DutSt
 		}
 		ts, err := c.Next(ctx, int64(chunk))
 		if err != nil {
-			return b.tasks, errors.Reason("failed to list tasks for bot %s", botID).InternalReason(err.Error()).Err()
+			return b.diagnosis, errors.Annotate(err, "diagnose bot %s", botID).Err()
 		}
 		if len(ts) == 0 {
 			break
 		}
-		if done := b.consume(ts); done {
+		done, err := b.consume(ts)
+		if err != nil {
+			return b.diagnosis, errors.Annotate(err, "diagnose bot %s", botID).Err()
+		}
+		if done {
 			break
 		}
 		p.Record(len(ts))
 	}
-	return b.tasks, nil
+	return b.diagnosis, nil
 }
 
 // diagnosisBuilder builds a slice of diagnosis tasks.
 type diagnosisBuilder struct {
 	annotator   stateAnnotator
-	tasks       []*fleet.Task
+	diagnosis   Diagnosis
 	foundRepair bool
 	foundChange bool
 	done        bool
@@ -77,12 +91,14 @@ func newDiagnosisBuilder(s fleet.DutState) *diagnosisBuilder {
 }
 
 // consume consumes tasks to build a diagnosis.
-// This method returns true if no more tasks are needed.
-func (b *diagnosisBuilder) consume(s []*swarming.SwarmingRpcsTaskResult) bool {
+// This method returns true while more tasks are needed.
+// This method returns any error encountered.
+func (b *diagnosisBuilder) consume(s []*swarming.SwarmingRpcsTaskResult) (bool, error) {
 	if b.done {
-		return true
+		return true, nil
 	}
 	for _, t := range s {
+		b.updateIdleDuration(t)
 		a := b.annotator.annotate(t)
 		// Make it convenient to track that each task is only
 		// added once.
@@ -93,7 +109,7 @@ func (b *diagnosisBuilder) consume(s []*swarming.SwarmingRpcsTaskResult) bool {
 			}
 			// TODO(ayatane): Maybe log conversion errors?
 			ft, _ := convertTask(t, a)
-			b.tasks = append(b.tasks, ft)
+			b.diagnosis.Tasks = append(b.diagnosis.Tasks, ft)
 			added = true
 		}
 		// Add the newest repair task to the diagnosis.
@@ -109,12 +125,27 @@ func (b *diagnosisBuilder) consume(s []*swarming.SwarmingRpcsTaskResult) bool {
 				continue
 			}
 			b.done = true
-			return true
+			return false, nil
 		}
 		b.foundChange = true
 		addTask()
 	}
-	return false
+	return true, nil
+}
+
+func (b *diagnosisBuilder) updateIdleDuration(t *swarming.SwarmingRpcsTaskResult) error {
+	d, err := clients.TimeSinceBotTask(t)
+	if err != nil {
+		return err
+	}
+	// Use the new duration if we don't have a duration yet or we
+	// found a shorter idle duration.  This doesn't check for
+	// nanosecond/less than second resolution for simplicity since
+	// we don't need that level of precision.
+	if b.diagnosis.IdleDuration == nil || b.diagnosis.IdleDuration.Seconds > d.Seconds {
+		b.diagnosis.IdleDuration = d
+	}
+	return nil
 }
 
 func isRepair(t *swarming.SwarmingRpcsTaskResult) bool {
