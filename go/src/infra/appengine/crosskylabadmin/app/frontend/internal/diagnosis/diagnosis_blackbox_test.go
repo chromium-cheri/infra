@@ -20,7 +20,7 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/ptypes/timestamp"
-	"github.com/kylelemons/godebug/pretty"
+	"github.com/google/go-cmp/cmp"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
@@ -47,28 +47,30 @@ func TestDiagnose(t *testing.T) {
 		if err != nil {
 			t.Fatalf("Diagnose returned an error: %#v", err)
 		}
-		want := []*fleet.Task{
-			{
-				Name:        "AdminRepair",
-				StateAfter:  fleet.DutState_RepairFailed,
-				StateBefore: fleet.DutState_RepairFailed,
-				StartedTs:   makeTs(16),
-			},
-			{
-				Name:        "AdminRepair",
-				StateAfter:  fleet.DutState_RepairFailed,
-				StateBefore: fleet.DutState_NeedsRepair,
-				StartedTs:   makeTs(13),
-			},
-			{
-				Name:        "some_test",
-				StateAfter:  fleet.DutState_NeedsRepair,
-				StateBefore: fleet.DutState_Ready,
-				StartedTs:   makeTs(12),
+		want := diagnosis.Diagnosis{
+			Tasks: []*fleet.Task{
+				{
+					Name:        "AdminRepair",
+					StateAfter:  fleet.DutState_RepairFailed,
+					StateBefore: fleet.DutState_RepairFailed,
+					StartedTs:   makeTs(16),
+				},
+				{
+					Name:        "AdminRepair",
+					StateAfter:  fleet.DutState_RepairFailed,
+					StateBefore: fleet.DutState_NeedsRepair,
+					StartedTs:   makeTs(13),
+				},
+				{
+					Name:        "some_test",
+					StateAfter:  fleet.DutState_NeedsRepair,
+					StateBefore: fleet.DutState_Ready,
+					StartedTs:   makeTs(12),
+				},
 			},
 		}
-		if diff := pretty.Compare(want, got); diff != "" {
-			t.Errorf("tasks differ -want +got, %s", diff)
+		if diff := cmp.Diff(want, got); diff != "" {
+			t.Errorf("Diagnosis mismatch (-want +got):\n%s", diff)
 		}
 	})
 }
