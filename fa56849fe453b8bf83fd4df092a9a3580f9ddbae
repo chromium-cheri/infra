@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4d8af2c_02b7d505",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-07T16:53:47Z",
+      "side": 1,
+      "message": "Add Returns?",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 5
+      },
+      "revId": "fa56849fe453b8bf83fd4df092a9a3580f9ddbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce395225_02e33da0",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-07T16:53:47Z",
+      "side": 1,
+      "message": "I think this function name should be renamed maybe in a follow up CL as its name doesn\u0027t indicate that it will change |detailed_compile_failures|, but it actually does after checking the definitions.",
+      "range": {
+        "startLine": 40,
+        "startChar": 23,
+        "endLine": 40,
+        "endChar": 42
+      },
+      "revId": "fa56849fe453b8bf83fd4df092a9a3580f9ddbae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
