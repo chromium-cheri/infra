@@ -25,8 +25,10 @@ var (
 	GitPushLatency = metric.NewCumulativeDistribution(
 		"depot_tools_metrics/git_push_latency",
 		"Time it takes to run git push.",
-		&types.MetricMetadata{Units: types.Milliseconds},
-		distribution.DefaultBucketer,
+		&types.MetricMetadata{Units: types.Seconds},
+		// A growth factor if 1.045 with 200 buckets covers up to about 100m,
+		// which is the interval we're interested about.
+		distribution.GeometricBucketer(1.045, 200),
 		field.Int("exit_code"),
 		field.String("repo"),
 	)
