@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b6ec1fb_74346561",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-07T06:07:12Z",
+      "side": 1,
+      "message": "Scott, re your comment on the other CL.\nRight now we don\u0027t collect anything except the git push executed by git-cl upload, and we can\u0027t measure something not executed inside a depot_tools command.\nI think it does make sense to make this metric more general.\n\nMy concern would be with the buckets, since the runtime for different git commands might have different orders of magnitude. WDYT?",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "1277ca55c2981363a6495ef3a0bd3a6533604481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

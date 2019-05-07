@@ -22,6 +22,30 @@
       "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8564c82_d511985f",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-07T06:07:12Z",
+      "side": 1,
+      "message": "The documentation was also wrong. I updated it.",
+      "parentUuid": "7f06f896_e20a75a5",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
