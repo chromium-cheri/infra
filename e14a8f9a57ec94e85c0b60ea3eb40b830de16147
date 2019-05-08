@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f47b81a1_41dec643",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T19:07:22Z",
+      "side": 1,
+      "message": "Nit: Would it be possible to add a max-width to the dialog? On large screens it feels a bit oddly wide. ie: https://screenshot.googleplex.com/4atF9ngX33k.png \n\nYou can use the --chops-dialog-max-width variable to style the max width.",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55857529_f83d44b4",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T19:07:22Z",
+      "side": 1,
+      "message": "Nit: I think this div might be unused, so it might be deletable.",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "966bd5ea_7991471f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T19:07:22Z",
+      "side": 1,
+      "message": "Nit: Indentation + it looks like an unmatching tag?",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 21
+      },
+      "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20562afc_7764629a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T19:07:22Z",
+      "side": 1,
+      "message": "Since we do now have a setPrefs actionCreator, could we use this shared code instead (and above)? See: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/reducers/user.js?l\u003d147 \n\nYou can use it like so: \nstore.dispatch(user.setPrefs(newPrefs));\n\n(From: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/framework/mr-code-font-toggle/mr-code-font-toggle.js?l\u003d79 )",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 7
+      },
+      "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
