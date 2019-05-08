@@ -9,27 +9,27 @@ import {flush} from '@polymer/polymer/lib/utils/flush.js';
 let element;
 let form;
 
-suite('mr-update-issue-hotlists', () => {
-  setup(() => {
+describe('mr-update-issue-hotlists', () => {
+  beforeEach(() => {
     element = document.createElement('mr-update-issue-hotlists');
     document.body.appendChild(element);
 
     form = element.shadowRoot.querySelector('#issueHotlistsForm');
   });
 
-  teardown(() => {
+  afterEach(() => {
     document.body.removeChild(element);
   });
 
-  test('initializes', () => {
+  it('initializes', () => {
     assert.instanceOf(element, MrUpdateIssueHotlists);
   });
 
-  test('no changes', () => {
+  it('no changes', () => {
     assert.deepEqual(element.changes, {added: [], removed: []});
   });
 
-  test('selecting new issues produces changes', () => {
+  it('selecting new issues produces changes', () => {
     element.issueHotlists = [
       {name: 'Hotlist-1', ownerRef: {userId: 12345}},
       {name: 'Hotlist-2', ownerRef: {userId: 12345}},
@@ -51,7 +51,7 @@ suite('mr-update-issue-hotlists', () => {
     });
   });
 
-  test('adding new issue produces changes', () => {
+  it('adding new issue produces changes', () => {
     flush();
     form._newHotlistName.value = 'New-Hotlist';
     assert.deepEqual(element.changes, {
@@ -64,7 +64,7 @@ suite('mr-update-issue-hotlists', () => {
     });
   });
 
-  test('reset changes', () => {
+  it('reset changes', () => {
     element.issueHotlists = [
       {name: 'Hotlist-1', ownerRef: {userId: 12345}},
       {name: 'Hotlist-2', ownerRef: {userId: 12345}},

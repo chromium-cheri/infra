@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import {resetState, store} from 'elements/reducers/base.js';
+debugger;
 
 Mocha.beforeEach(() => {
   store.dispatch(resetState());
