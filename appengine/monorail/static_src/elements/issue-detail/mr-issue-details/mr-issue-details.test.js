@@ -11,8 +11,8 @@ import * as issue from 'elements/reducers/issue.js';
 
 let element;
 
-suite('mr-issue-details', () => {
-  setup(() => {
+describe('mr-issue-details', () => {
+  beforeEach(() => {
     element = document.createElement('mr-issue-details');
     document.body.appendChild(element);
 
@@ -21,12 +21,12 @@ suite('mr-issue-details', () => {
     sinon.spy(issue.update);
   });
 
-  teardown(() => {
+  afterEach(() => {
     document.body.removeChild(element);
     window.prpcClient.call.restore();
   });
 
-  test('initializes', () => {
+  it('initializes', () => {
     assert.instanceOf(element, MrIssueDetails);
   });
 });
