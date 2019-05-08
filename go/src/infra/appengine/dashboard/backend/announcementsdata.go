@@ -7,10 +7,12 @@ package backend
 import (
 	"fmt"
 	dashpb "infra/appengine/dashboard/api/dashboard"
+	"sync"
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/clock"
 	"golang.org/x/net/context"
 )
 
@@ -78,6 +80,8 @@ func ConvertPlatforms(platforms []*Platform) (convertedPlatforms []*dashpb.Platf
 	return
 }
 
+// TODO(jojwang): update this to return dashpb.Announcement
+
 // CreateLiveAnnouncement takes announcement information and Platforms to build
 // an Announcement and adds AnnouncementKeys to all platforms and puts all
 // structs in Datastore.
@@ -85,7 +89,8 @@ func ConvertPlatforms(platforms []*Platform) (convertedPlatforms []*dashpb.Platf
 // It returns (announcement, nil) on success, and (nil, err) on datastore errors.
 func CreateLiveAnnouncement(c context.Context, message, creator string, platforms []*Platform) (*Announcement, error) {
 	announcement := &Announcement{
-		StartTime: time.Now().UTC(),
+		// datastore will only store timestamps precise to microseconds.
+		StartTime: clock.Now(c).UTC().Truncate(time.Microsecond),
 		Message:   message,
 		Creator:   creator,
 	}
@@ -109,3 +114,73 @@ func CreateLiveAnnouncement(c context.Context, message, creator string, platform
 	}
 	return announcement, nil
 }
+
+// GetLiveAnnouncements returns dashpb.Announcements that are not retired.
+// If no platformName is specified, all live Announcements will be returned
+// with all child platforms.
+// If a platformName is specified, only live Announcements ancestor to the
+// platform will be returned and each Announcement.Platforms will only
+// hold the specified platform.
+//
+// It returns (announcements, nil) on success, and (nil, err) on datastore or conversion errors.
+func GetLiveAnnouncements(c context.Context, platformName string) ([]*dashpb.Announcement, error) {
+	var liveAnns []*Announcement
+	annQ := datastore.NewQuery("Announcement").Eq("Retired", false)
+	if err := datastore.GetAll(c, annQ, &liveAnns); err != nil {
+		return nil, fmt.Errorf("error getting Announcement entities - %s", err)
+	}
+
+	platQs := make([]*datastore.Query, len(liveAnns))
+	for i, ann := range liveAnns {
+		annKey := datastore.NewKey(c, "Announcement", "", ann.ID, nil)
+		q := datastore.NewQuery("Platform").Ancestor(annKey)
+		if platformName != "" {
+			q = q.Eq("Name", platformName)
+		}
+		platQs[i] = q
+	}
+
+	type BundledAnnOrError struct {
+		announcement *Announcement
+		platforms    []*Platform
+		err          error
+	}
+	results := make([]*BundledAnnOrError, len(liveAnns))
+	wg := sync.WaitGroup{}
+	for i, q := range platQs {
+		wg.Add(1)
+		go func(i int, q *datastore.Query) {
+			defer wg.Done()
+			platforms := []*Platform{}
+			err := datastore.GetAll(c, q, &platforms)
+			// The process for creating new announcements will not allow
+			// an Announcement with no platforms to be created.
+			// So if no platforms were found in datastore, there must
+			// have been a platformName specified and the current Announcement's
+			// platforms does not include the one we are interested in.
+			if len(platforms) > 0 {
+				results[i] = &BundledAnnOrError{liveAnns[i], platforms, err}
+			}
+		}(i, q)
+	}
+	wg.Wait()
+
+	annProtos := make([]*dashpb.Announcement, 0, len(results))
+	for _, result := range results {
+		if result != nil {
+			if result.err != nil {
+				return nil, fmt.Errorf("error getting Platform entities - %s", result.err)
+			}
+			annProto, err := result.announcement.ToProto(result.platforms)
+			if err != nil {
+				return nil, fmt.Errorf("error converting Announcement - %s", err)
+			}
+			annProtos = append(annProtos, annProto)
+		}
+	}
+	return annProtos, nil
+}
+
+// TODO(jojwang)
+// func GetRetiredAnnouncements(offset int) ([]*dashpb.Announcement, error)
+// func RetireAnnouncement(announcementId int64) error
