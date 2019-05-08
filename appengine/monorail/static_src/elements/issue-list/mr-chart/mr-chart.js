@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import AutoRefreshPrpcClient from 'prpc.js';
+import debounce from 'debounce';
 
 const DEFAULT_NUM_DAYS = 30;
 
@@ -26,14 +27,18 @@ export default class MrChart extends HTMLElement {
     // Set up DOM and initialize chart onto canvas.
     const shadowRoot = this.attachShadow({mode: 'open'});
     shadowRoot.appendChild(this._template().content.cloneNode(true));
-    const ctx = shadowRoot.getElementById('canvas').getContext('2d');
+    this.canvas = shadowRoot.getElementById('canvas');
+    const ctx = this.canvas.getContext('2d');
     this.chart = new window.Chart(ctx, this._chartConfig(this.indices, this.values));
     this.progressBar = shadowRoot.querySelector('progress');
     this.endDateInput = shadowRoot.getElementById('end-date');
     this.unsupportedFieldsEl = shadowRoot.getElementById('unsupported-fields');
     this.searchLimitEl = shadowRoot.getElementById('search-limit-message');
+    this.downloadEl = shadowRoot.querySelector('a#download');
 
     this.dispatchEvent(new Event('chartLoaded'));
+    MrChart.registerBackgroundHelper();
+    this.debouncedUpdateDownload = debounce(this._updateDownloadLink, 100);
 
     // Set up pRPC client.
     this.prpcClient = new AutoRefreshPrpcClient(
@@ -75,8 +80,19 @@ export default class MrChart extends HTMLElement {
         this.endDateInput.disabled = true;
       }
 
+      if (this.downloadEl) {
+        this.debouncedUpdateDownload();
+      }
+
       this._animationFrameRequested = false;
     });
+  }
+
+  _updateDownloadLink() {
+      // Force execution in next event loop to not miss any canvas updates.
+      setTimeout(() => {
+        this.downloadEl.href = this.canvas.toDataURL('image/png;base64');
+      }, 1);
   }
 
   async _fetchData(endDate) {
@@ -240,6 +256,24 @@ export default class MrChart extends HTMLElement {
           transition: width 1s;
           background-color: rgb(54, 162, 235);
         }
+        .actions {
+          margin: 1em 0 0;
+          padding: 1em 0;
+          text-align: center;
+        }
+        /* TODO: Unify this with outer .buttonify */
+        .buttonify {
+          font-size: 100%;
+          background: var(--chops-button-bg);
+          color: var(--chops-button-color) !important;
+          padding: 6.1px 10px;
+          margin-right: .6em;
+          border: var(--chops-button-border);
+          border-radius: var(--chops-button-radius);
+          box-shadow: var(--chops-shadow);
+          cursor: pointer;
+          text-decoration: none;
+        }
       </style>
       <div id="container">
         <canvas id="canvas"></canvas>
@@ -250,9 +284,19 @@ export default class MrChart extends HTMLElement {
             Note: Some results are not being counted.
             Please narrow your query.
           </p>
-          <label for="end-date">Choose end date:</label>
-          <br />
-          <input type="date" id="end-date" name="end-date" value="" />
+          <div>
+            <label for="end-date">Choose end date:</label>
+            <br />
+            <input type="date" id="end-date" name="end-date" value="" />
+          </div>
+          <div class="actions">
+            <a href=""
+              id="download"
+              download="monorail-chart.png"
+              class="buttonify secondary">
+              Download Chart as PNG
+            </a>
+          </div>
         </div>
       </div>
     `;
@@ -328,6 +372,16 @@ export default class MrChart extends HTMLElement {
     return timestamps.map((ts) => (
       (new Date(ts * 1000)).toLocaleDateString('en-US', dateFormat)
     ));
+  }
+
+  // Fill chart background color - this is important when saving as a PNG.
+  static registerBackgroundHelper() {
+    window.Chart.plugins.register({
+      beforeDraw: function(instance) {
+        instance.chart.ctx.fillStyle = 'white';
+        instance.chart.ctx.fillRect(0, 0, instance.chart.width, instance.chart.height);
+      }
+    });
   }
 }
 
