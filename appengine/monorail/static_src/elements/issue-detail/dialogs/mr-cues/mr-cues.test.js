@@ -47,14 +47,14 @@ suite('mr-cues', () => {
   test('signed in user sees no privacy dialog if already dismissed', () => {
     element.userDisplayName = 'user@example.com';
     element.prefsLoaded = true;
-    element.dismissedDialog = true;
+    element.dismissedPrivacyDialog = true;
     assert.isFalse(element._showPrivacyDialog);
   });
 
   test('signed in user sees no privacy dialog if dismissal pref set', () => {
     element.userDisplayName = 'user@example.com';
     element.prefsLoaded = true;
-    element.dismissedDialog = true;
+    element.dismissedPrivacyDialog = true;
     element.prefs = new Map([['privacy_click_through', 'true']]);
     assert.isFalse(element._showPrivacyDialog);
   });
@@ -62,8 +62,49 @@ suite('mr-cues', () => {
   test('signed in user sees privacy dialog if dismissal pref missing', () => {
     element.userDisplayName = 'user@example.com';
     element.prefsLoaded = true;
-    element.dismissedDialog = false;
+    element.dismissedPrivacyDialog = false;
     element.prefs = new Map();
     assert.isTrue(element._showPrivacyDialog);
+  });
+
+  test('anon does not see corp mode dialog', () => {
+    assert.isFalse(element._showCorpModeDialog);
+  });
+
+  test('signed in user sees no corp mode dialog before prefs load', () => {
+    element.userDisplayName = 'user@example.com';
+    element.prefsLoaded = false;
+    assert.isFalse(element._showCorpModeDialog);
+  });
+
+  test('signed in user sees no corp mode dialog if already dismissed', () => {
+    element.userDisplayName = 'user@example.com';
+    element.prefsLoaded = true;
+    element.dismissedCorpModeDialog = true;
+    assert.isFalse(element._showCorpModeDialog);
+  });
+
+  test('signed in user sees no corp mode dialog if dismissal pref set', () => {
+    element.userDisplayName = 'user@example.com';
+    element.prefsLoaded = true;
+    element.dismissedCorpModeDialog = false;
+    element.prefs = new Map([['corp_mode_click_through', 'true']]);
+    assert.isFalse(element._showCorpModeDialog);
+  });
+
+  test('non-corp user sees no corp mode dialog', () => {
+    element.userDisplayName = 'user@example.com';
+    element.prefsLoaded = true;
+    element.dismissedCorpModeDialog = false;
+    element.prefs = new Map();
+    assert.isFalse(element._showCorpModeDialog);
+  });
+
+  test('signed in corp user sees corp mode dialog if dismissal pref missing', () => {
+    element.userDisplayName = 'user@example.com';
+    element.prefsLoaded = true;
+    element.dismissedCorpModeDialog = false;
+    element.prefs = new Map([['public_issue_notice', 'true']]);
+    assert.isTrue(element._showCorpModeDialog);
   });
 });

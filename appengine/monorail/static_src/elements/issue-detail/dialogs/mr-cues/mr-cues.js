@@ -20,7 +20,8 @@ import {SHARED_STYLES} from 'elements/shared/shared-styles.js';
 export class MrCues extends connectStore(LitElement) {
   constructor() {
     super();
-    this.dismissedDialog = false;
+    this.dismissedPrivacyDialog = false;
+    this.dismissedCorpModeDialog = false;
   }
 
   static get properties() {
@@ -28,7 +29,8 @@ export class MrCues extends connectStore(LitElement) {
       userDisplayName: {type: String},
       prefs: {type: Object},
       prefsLoaded: {type: Boolean},
-      dismissedDialog: {type: Boolean},
+      dismissedPrivacyDialog: {type: Boolean},
+      dismissedCorpModeDialog: {type: Boolean},
     };
   }
 
@@ -58,6 +60,7 @@ export class MrCues extends connectStore(LitElement) {
   render() {
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
       <chops-dialog
         id="privacyDialog"
         ?opened=${this._showPrivacyDialog}
@@ -81,7 +84,45 @@ export class MrCues extends connectStore(LitElement) {
 
 
           <div class="edit-actions">
-              <chops-button @click=${this.dismissDialog}>
+              <chops-button @click=${this.dismissPrivacyDialog}>
+              Got it
+            </button>
+          </div>
+        </div>
+      </chops-dialog>
+
+      <chops-dialog
+        id="corpModeDialog"
+        ?opened=${this._showCorpModeDialog}
+        forced>
+        <div class="dialog-content">
+          <h2>This site hosts public issues in public projects</h2>
+
+          <p>This issue tracking tool is used by corporate users, open
+          source contributors, partners, and members of the public.  So,
+          unlike our internal issue tracker, this site makes most
+          issues public, unless the issue is labeled with a Restrict-View-*
+          label, such as Restrict-View-Google.</p>
+
+          <p>Components are not used for permissions.  And, regardless of
+          restriction labels, the issue reporter, owner,
+          and Cc&apos;d users will always be able to view the issue.</p>
+
+          <p>Your account is a member of a user group that indicates that
+          you may have access to confidential information.  To help prevent
+          leaks when working in public projects, the issue tracker UX has
+          been altered for you:</p>
+
+          <ul>
+           <li>When you open a new issue, it will initially have a
+           Restrict-View-Google label.  If you know that your issue does
+           not contain confidential information, please remove the label.</li>
+           <li>When you view public issues, a red banner is shown to remind
+           you that any comments or attachments you post will be public.</li>
+          </ul>
+
+          <div class="edit-actions">
+              <chops-button @click=${this.dismissCorpModeDialog}>
               Got it
             </button>
           </div>
@@ -98,16 +139,33 @@ export class MrCues extends connectStore(LitElement) {
   get _showPrivacyDialog() {
     if (!this.userDisplayName) return false;
     if (!this.prefsLoaded) return false;
-    if (this.dismissedDialog) return false;
+    if (this.dismissedPrivacyDialog) return false;
     if (!this.prefs) return false;
     if (this.prefs.get('privacy_click_through') === 'true') return false;
     return true;
   }
 
-  dismissDialog() {
-    this.dismissedDialog = true;
+  dismissPrivacyDialog() {
+    this.dismissedPrivacyDialog = true;
     window.prpcClient.call('monorail.Users', 'SetUserPrefs', {
       prefs: [{name: 'privacy_click_through', value: 'true'}],
+    });
+  }
+
+  get _showCorpModeDialog() {
+    if (!this.userDisplayName) return false;
+    if (!this.prefsLoaded) return false;
+    if (this.dismissedCorpModeDialog) return false;
+    if (!this.prefs) return false;
+    if (this.prefs.get('public_issue_notice') !== 'true') return false;
+    if (this.prefs.get('corp_mode_click_through') === 'true') return false;
+    return true;
+  }
+
+  dismissCorpModeDialog() {
+    this.dismissedCorpModeDialog = true;
+    window.prpcClient.call('monorail.Users', 'SetUserPrefs', {
+      prefs: [{name: 'corp_mode_click_through', value: 'true'}],
     });
   }
 }
