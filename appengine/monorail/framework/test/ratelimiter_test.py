@@ -5,6 +5,9 @@
 
 """Unit tests for RateLimiter.
 """
+
+from __future__ import division
+
 import unittest
 
 from google.appengine.api import memcache
@@ -257,7 +260,7 @@ class RateLimiterTest(unittest.TestCase):
     self.ratelimiter.CheckStart(request, start_time)
 
     # Take longer than the threshold to process the request.
-    now = start_time + (settings.ratelimiting_cost_thresh_ms + 1) / 1000
+    now = start_time + (settings.ratelimiting_cost_thresh_ms + 1) // 1000
 
     # The request finished, taking longer than the cost
     # threshold.
@@ -416,7 +419,7 @@ class ApiRateLimiterTest(unittest.TestCase):
     # No extra cost charged
     self.assertEqual(0, count)
 
-    now = start_time + settings.api_ratelimiting_cost_thresh_ms / 1000.0 + 1
+    now = start_time + settings.api_ratelimiting_cost_thresh_ms // 1000.0 + 1
     self.ratelimiter.CheckEnd(
         self.client_id, self.client_email, now, start_time)
     counters = memcache.get_multi(keysets[0])

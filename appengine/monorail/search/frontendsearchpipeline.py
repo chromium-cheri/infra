@@ -14,6 +14,8 @@ pagination page can be shown.  Alternatively, this class can determine just the
 position the currently shown issue would occupy in the overall sorted list.
 """
 
+from __future__ import division
+
 import json
 
 import collections
