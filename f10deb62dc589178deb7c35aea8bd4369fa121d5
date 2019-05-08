@@ -45,6 +45,52 @@
       "revId": "f10deb62dc589178deb7c35aea8bd4369fa121d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f689cd7c_1deb2c2e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T23:10:25Z",
+      "side": 1,
+      "message": "Nit: Convert?",
+      "range": {
+        "startLine": 102,
+        "startChar": 29,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "f10deb62dc589178deb7c35aea8bd4369fa121d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1694c5fa_7dc2fb5a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T23:10:25Z",
+      "side": 1,
+      "message": "Nit: Should this be ?hidden?",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "f10deb62dc589178deb7c35aea8bd4369fa121d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
