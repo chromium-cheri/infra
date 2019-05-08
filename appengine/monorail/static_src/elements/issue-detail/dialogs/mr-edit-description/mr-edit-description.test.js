@@ -11,8 +11,8 @@ import * as issue from 'elements/reducers/issue.js';
 
 let element;
 
-suite('mr-edit-descriptions', () => {
-  setup(() => {
+describe('mr-edit-descriptions', () => {
+  beforeEach(() => {
     element = document.createElement('mr-edit-description');
     document.body.appendChild(element);
     element.comments = [
@@ -63,16 +63,16 @@ suite('mr-edit-descriptions', () => {
     sinon.spy(issue.update);
   });
 
-  teardown(() => {
+  afterEach(() => {
     document.body.removeChild(element);
     window.prpcClient.call.restore();
   });
 
-  test('initializes', () => {
+  it('initializes', () => {
     assert.instanceOf(element, MrEditDescription);
   });
 
-  test('selects last issue description', () => {
+  it('selects last issue description', () => {
     element._fieldName = '';
     element.reset();
     flush();
@@ -80,7 +80,7 @@ suite('mr-edit-descriptions', () => {
     assert.equal(element._displayedTitle, 'Description');
   });
 
-  test('selects last survey', () => {
+  it('selects last survey', () => {
     element._fieldName = 'foo';
     element.reset();
     flush();
@@ -88,7 +88,7 @@ suite('mr-edit-descriptions', () => {
     assert.equal(element._displayedTitle, 'foo Survey');
   });
 
-  test('toggle sendEmail', async () => {
+  it('toggle sendEmail', async () => {
     element.reset();
     flush();
     const sendEmail = element.shadowRoot.querySelector('#sendEmail');
