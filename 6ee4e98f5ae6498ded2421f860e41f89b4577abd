@@ -26,6 +26,30 @@
     },
     {
       "key": {
+        "uuid": "8d8a415b_6757a8ed",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-08T00:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7582c1a_559b88a4",
+      "range": {
+        "startLine": 288,
+        "startChar": 0,
+        "endLine": 288,
+        "endChar": 8
+      },
+      "revId": "6ee4e98f5ae6498ded2421f860e41f89b4577abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e6ca930_64a8fa8a",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
         "patchSetId": 3
@@ -50,6 +74,30 @@
     },
     {
       "key": {
+        "uuid": "069409e4_7e5ae54f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-08T00:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e6ca930_64a8fa8a",
+      "range": {
+        "startLine": 296,
+        "startChar": 0,
+        "endLine": 296,
+        "endChar": 8
+      },
+      "revId": "6ee4e98f5ae6498ded2421f860e41f89b4577abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "58516bc6_2dbbe33d",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
         "patchSetId": 3
@@ -70,6 +118,30 @@
       "revId": "6ee4e98f5ae6498ded2421f860e41f89b4577abd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fe4702d_282fc30e",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-08T00:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58516bc6_2dbbe33d",
+      "range": {
+        "startLine": 701,
+        "startChar": 6,
+        "endLine": 701,
+        "endChar": 33
+      },
+      "revId": "6ee4e98f5ae6498ded2421f860e41f89b4577abd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
