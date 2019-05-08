@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28f8463f_4bf17189",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-08T23:04:23Z",
+      "side": 1,
+      "message": "Done, but would it make more sense to set a default less than 100% in chops-dialog.js line 59?",
+      "parentUuid": "f47b81a1_41dec643",
+      "range": {
+        "startLine": 38,
+        "startChar": 26,
+        "endLine": 38,
+        "endChar": 30
+      },
+      "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55857529_f83d44b4",
         "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8b6142c_79d11b24",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-08T23:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55857529_f83d44b4",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 98,
+        "endChar": 36
+      },
+      "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "d5347219_ea71f2ab",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-08T23:04:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "966bd5ea_7991471f",
+      "range": {
+        "startLine": 125,
+        "startChar": 12,
+        "endLine": 127,
+        "endChar": 21
+      },
+      "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20562afc_7764629a",
         "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-05-08T19:07:22Z",
       "side": 1,
       "message": "Since we do now have a setPrefs actionCreator, could we use this shared code instead (and above)? See: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/reducers/user.js?l\u003d147 \n\nYou can use it like so: \nstore.dispatch(user.setPrefs(newPrefs));\n\n(From: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/framework/mr-code-font-toggle/mr-code-font-toggle.js?l\u003d79 )",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 7
+      },
+      "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f89999f8_d6d20bd6",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-08T23:04:23Z",
+      "side": 1,
+      "message": "I didn\u0027t use that because that seems like it would set one pref in JS RAM and drop other prefs.\nHowever, after looking at that code, I did find a way to simplify this element by eliminating booleans that really should have been computed from this.prefs.",
+      "parentUuid": "20562afc_7764629a",
       "range": {
         "startLine": 167,
         "startChar": 4,
