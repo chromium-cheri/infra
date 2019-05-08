@@ -20,7 +20,8 @@ module.exports = function(config) {
     client: {
       mocha: {
         reporter: 'html',
-        ui: 'tdd',
+        ui: 'bdd',
+        require: 'choma',
         checkLeaks: true,
         // prpcClient and __tsMonClient probably shouldn't be allowed to
         // leak between tests, but locating the current source of these
@@ -36,7 +37,7 @@ module.exports = function(config) {
 
     // frameworks to use
     // available frameworks: https://npmjs.org/browse/keyword/karma-adapter
-    frameworks: ['mocha', 'sinon'],
+    frameworks: ['parallel', 'mocha', 'sinon'],
 
 
     // list of files / patterns to load in the browser
@@ -62,11 +63,25 @@ module.exports = function(config) {
       'karma-chrome-launcher',
       'karma-coverage',
       'karma-mocha',
+      'karma-parallel',
       'karma-sinon',
       'karma-sourcemap-loader',
       'karma-spec-reporter',
       'karma-webpack',
     ],
+
+    parallelOptions: {
+      // executors: 4, // Defaults to cpu-count - 1
+      shardStrategy: 'round-robin',
+      // shardStrategy: 'description-length'
+      // shardStrategy: 'custom'
+      // customShardStrategy: function(config) {
+      //   config.executors // number, the executors set above
+      //   config.shardIndex // number, the specific index for the shard currently running
+      //   config.description // string, the name of the top-level describe string. Useful //     for determining how to shard the current specs
+      //   return config.
+      // }
+    },
 
     webpack: {
       // webpack configuration
