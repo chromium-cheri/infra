@@ -22,6 +22,30 @@
       "revId": "535b336abda495818affb91496275f52d6dd24d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f80d85df_1dc8e884",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-related-issues-table/mr-related-issues-table.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T18:29:53Z",
+      "side": 1,
+      "message": "This was originally because I tried inlining get _rerankEnabled. I just saw that it\u0027s not super useful to have it as a separate function anyways, so I inlined the permission check again.",
+      "parentUuid": "ffac8415_d59ef32a",
+      "range": {
+        "startLine": 66,
+        "startChar": 4,
+        "endLine": 66,
+        "endChar": 45
+      },
+      "revId": "535b336abda495818affb91496275f52d6dd24d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
