@@ -187,6 +187,30 @@
       "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "792b3413_0360d20c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-cues/mr-cues.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T23:15:19Z",
+      "side": 1,
+      "message": "Good point - I just realized setPrefs isn\u0027t actually async and only handles setting the result of a request. We should actually probably either refactor that action creator or make a new one that includes the request logic as well and then this code + mr-code-font-toggle can use that to reuse the request logic + have Redux state automatically update on the request response. Perhaps add a TODO.",
+      "parentUuid": "f89999f8_d6d20bd6",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 169,
+        "endChar": 7
+      },
+      "revId": "e14a8f9a57ec94e85c0b60ea3eb40b830de16147",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
