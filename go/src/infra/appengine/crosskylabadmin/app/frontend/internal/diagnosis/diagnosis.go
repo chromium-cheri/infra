@@ -30,6 +30,7 @@ import (
 
 const diagnosisTaskLimit = 200
 
+// BotTaskLister is the interface used by Diagnose to list bot tasks.
 type BotTaskLister interface {
 	ListBotTasks(string) clients.BotTasksCursor
 }
