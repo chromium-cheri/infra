@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "715324b7_9ae8f146",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-account-dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T22:48:21Z",
+      "side": 1,
+      "message": "Nit: Should this use property binding?",
+      "range": {
+        "startLine": 29,
+        "startChar": 19,
+        "endLine": 29,
+        "endChar": 23
+      },
+      "revId": "f10deb62dc589178deb7c35aea8bd4369fa121d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b60feeb_f11de872",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-account-dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-08T22:48:21Z",
+      "side": 1,
+      "message": "Same questions as above here. I guess it works either way for string attributes, but I think I\u0027ve been using property binding for all properties so far for convenience.",
+      "range": {
+        "startLine": 30,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "f10deb62dc589178deb7c35aea8bd4369fa121d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
