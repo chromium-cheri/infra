@@ -1,0 +1,155 @@
+syntax = "proto3";
+
+package findit.findit_result;
+
+
+// Alternative way to identify a build by using
+// luci_project/bucket/builder/build_number.
+message BuildIdentifierByNumber {
+  // Luci project ID, e.g. "chromium". Unique within a LUCI deployment.
+  string project = 1;
+
+  // Bucket name, e.g. "try". Unique within the project.
+  string bucket = 2;
+
+  // Builder name, e.g. "linux-rel". Unique within the bucket.
+  string builder = 3;
+
+  // Build number.
+  int32 number = 4;
+}
+
+
+// Represents a failed build with its failed steps.
+message BuildFailure {
+  // Build id.
+  // Can be used alone to identify a build.
+  int64 build_id = 1;
+
+  // Alternative id to identify a build. Will be ignored if build_id is also
+  // provided.
+  BuildIdentifierByNumber build_alternative_id = 2;
+
+  // Failed steps in the build reported by the client.
+  // Optional. When provided Findit will only respond analysis results of the
+  // requested steps, otherwise respond analysis of the whole build.
+  repeated string failed_steps = 3;
+}
+
+
+message BuildFailureCollection {
+  repeated BuildFailure build_failures = 1;
+}
+
+
+// A landed Git commit hosted on Gitiles.
+message GitilesCommit {
+  // Gitiles hostname, e.g. "chromium.googlesource.com".
+  string gitiles_host = 1;
+
+  // Repository name on the host, e.g. "chromium/src".
+  string gitiles_project = 2;
+
+  // Commit HEX SHA1.
+  string id = 3;
+
+  // Commit ref, e.g. "refs/heads/master".
+  // NOT a branch name: if specified, must start with "refs/".
+  string ref = 4;
+
+  // Defines a total order of commits on the ref.
+  int32 commit_position = 5;
+}
+
+
+// A gitiles commit which is responsible for failures in a build.
+// This commit can be found by Findit's heuristic analysis or rerun-based
+// analysis or both.
+// If Findit reverts it automatically, the revert's information will also
+// be included.
+message Culprit {
+  // Information about the culprit's revert created by Findit, if exists.
+  message Revert {
+    // The revert's code review url.
+    string revert_code_review_url = 1;
+
+    // Flag for the revert's commit status.
+    // This information is useful for users to decide what action to take after
+    // seeing this revert.
+    bool revert_committed = 2;
+  }
+
+  // Information about the commit.
+  GitilesCommit commit = 1;
+
+  // Information about the auto-created revert by Findit for this commit.
+  Revert revert = 2;
+
+  // If the commit is found by Findit's rerun-based analysis.
+  // based on the type of the analysis, different messages should show on SoM.
+  bool found_by_rerun = 3;
+}
+
+
+// Analysis result of one failure:
+// if Findit gets information at test level, the result will be for a single
+// failed test;
+// Otherwise the result will be for a failed step.
+message BuildFailureAnalysisResult {
+  // Information to identify a failure.
+  // Identifier of the failed build. Will be the same as the request.
+  // Build id.
+  // Can be used alone to identify a build.
+  int64 build_id = 1;
+
+  // Alternative id to identify a build.
+  BuildIdentifierByNumber build_alternative_id = 2;
+
+  // Name of the step that contains failures.
+  // This should be the same step name on the build with all the prefixes and
+  // suffixes.
+  // For example:
+  // + browser_tests
+  // + content_browsertests
+  // + content_browsertests on Windows-10-15063
+  string step_name = 3;
+
+  // Name of the fail test. This field will be empty if there's no test level
+  // information or it's a compile failure.
+  string test_name = 4;
+
+  // Url to the analysis page. Currently no result page in Findit v2.
+  // TODO(crbug.com/960650): Returns the link to the result page in v2.
+  string analysis_url = 5;
+
+  // Findit's findings for the specific failure.
+  // Updated regression range.
+  // The latest commit that the failure passed.
+  GitilesCommit last_passed_commit = 6;
+  // The earliest commit that the failure occurred.
+  GitilesCommit first_failed_commit = 7;
+
+  // Commits found by Findit that caused the failure.
+  // For each failure, there should be 0 to 1 commit ('culprit') found by
+  // Findit's rerun-based analysis; but there could be multiple commits
+  // ('suspect's) found by Findit's heuristic analysis. And suspects and culprit
+  // may or may not be the same.
+  repeated Culprit culprits = 8;
+
+  // Does a test fail due to flakiness.
+  // This field is irrelevant to compile failures.
+  bool is_flaky_test = 9;
+
+  // Is analysis on this failure finished.
+  // It's possible that Findit found a culprit for this failure but the analysis
+  // has not finished yet.
+  bool is_finished = 10;
+
+  // Can Findit analyze this failure.
+  bool is_supported = 11;
+}
+
+
+message BuildFailureAnalysisResultCollection {
+  repeated BuildFailureAnalysisResult analysis_results = 1;
+}
