@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3f856554_8e03b38c",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-08T08:18:53Z",
+      "side": 1,
+      "message": "I didn\u0027t know you could do that :)\nI\u0027ll do that when we start reporting more commands.\n\nOut of curiosity, what are the limitations on the number of buckets? Do they count towards the limit on metric fields?",
+      "parentUuid": "61015216_7a2115cd",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "1277ca55c2981363a6495ef3a0bd3a6533604481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34e3c508_6be224c2",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
         "patchSetId": 3
