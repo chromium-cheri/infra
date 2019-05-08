@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "2e3fd998_e367f3af",
+        "filename": "appengine/monorail/karma.conf.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-08T14:12:23Z",
+      "side": 1,
+      "message": "Not actually using choma.  Removed from config above, too.",
+      "parentUuid": "9f5e625c_3736565b",
+      "revId": "90be4e6932a9bb341a14fc611a6f86cdcd9b64fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b4440296_b854ed3d",
         "filename": "appengine/monorail/package.json",
         "patchSetId": 6
@@ -30,6 +48,24 @@
       "writtenOn": "2019-05-08T06:02:56Z",
       "side": 1,
       "message": "Are we using all of these new deps?",
+      "revId": "90be4e6932a9bb341a14fc611a6f86cdcd9b64fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58faf350_37d2aa9f",
+        "filename": "appengine/monorail/package.json",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-08T14:12:23Z",
+      "side": 1,
+      "message": "No, we are not! Thanks, cleaned these up.",
+      "parentUuid": "b4440296_b854ed3d",
       "revId": "90be4e6932a9bb341a14fc611a6f86cdcd9b64fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
