@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c12d4c95_89b6a53f",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 3027,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-08T00:27:53Z",
+      "side": 1,
+      "message": "I\u0027m just realizing that none of these statements have limit clauses.  It\u0027s not likely, but it is possible that one of the deleted accounts could have a huge number of comments, stars, etc.  So many, that the execution of one of these statements makes the site hang.    A simple way to address that might be to just put in a limit\u003d10000 clause.  If any aspect of our data exceeds that limit, then rows would simply be left behind.  That would cause the final deletion of the User row to fail, so the user would exist until the next run, when the next 10000 rows would be removed, until eventually it succeeds.  Or you could put in a loop or retry decorator at some level, but it needs to do a DB commit on each iteration.",
+      "revId": "c46031fb97379505f5794565d4fd005b9059f88a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
