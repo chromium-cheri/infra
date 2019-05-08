@@ -46,6 +46,30 @@
       "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f866fac8_de9531c1",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-08T06:13:42Z",
+      "side": 1,
+      "message": "I tried to find how ExecutionTime is computed and what the unit is, but I couldnt\u0027 find any place setting a value into the field.\n: https://cs.chromium.org/search/?q\u003dExecutionTime+file:%5Einfra/go/src/infra/appengine/depot_tools_metrics/+package:%5Echromium$\u0026type\u003dcs\n\nI still feel that unit sec is too large to be used for measuring latencies. I agree that many of git commands would take longer than 1 sec, but with reporting the values in second, alert may not be able to clearly differentiate the latency differences between 1.5 sec and 1.6 sec. It\u0027d be better to let the presentation layer, which would be Monarch and/or Viceroy, to determine the unit to be used when displaying graphs. With having the unit of the values in the metric with ms, The author of monitoring and Viceroy configs will be able to make an own decision to find the optimal unit to display the rendered graphs.\n\nJust to let you know that int64 should be large enough to contain a Unix timestamp in ms.\n: http://shortn/_T4Y7JqcQnT\n\nApparently, it is large enough for ns, too.\n: https://golang.org/pkg/time/#Time.UnixNano\n\nI\u0027d propose to change the type of ExecutionTime to int64, in schema.proto, if it makes sense. It will be easier to encode the value from protobuf.Duration to int64 after the following TODO done.\n: // TODO(ehmaldonado): Consider converting to google.protobuf.Duration.",
+      "parentUuid": "b8564c82_d511985f",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
