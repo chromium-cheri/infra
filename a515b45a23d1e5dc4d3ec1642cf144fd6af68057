@@ -70,6 +70,30 @@
       "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17851052_8614aaca",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-08T08:13:56Z",
+      "side": 1,
+      "message": "It is computed here:\nhttps://cs.chromium.org/chromium/tools/depot_tools/git_cl.py?q\u003dgit_cl.p\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d2539\n\nIt is the difference between two calls to time.time() in Python, and the units are seconds.\nAll durations and timestamps come from calls to time.time()\n\nShould we leave the units unspecified? Or convert the duration from seconds to ms and report that instead?\nI don\u0027t understand how using ms would let Monarch or Viceroy display the data better. Are they sensible to scaling factors?\n\nDo you suggest we multiply that number by 1000 or 1M and send it as an int64? Would that be better than a protobuf duration?\nI don\u0027t think we\u0027d gain any precision doing so.",
+      "parentUuid": "f866fac8_de9531c1",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
