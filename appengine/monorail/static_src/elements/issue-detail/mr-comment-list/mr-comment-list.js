@@ -57,18 +57,33 @@ export class MrCommentList extends connectStore(LitElement) {
   updated(changedProperties) {
     super.updated(changedProperties);
 
-    if (!this._hideComments) return;
+    console.log('updated', changedProperties, this._hideComments, this.focusId);
+    if (!changedProperties.has('focusId')
+        && !changedProperties.has('comments')) {
+      return;
+    }
 
-    // If any hidden comment is focused, show all hidden comments.
     const hiddenCount =
       _hiddenCount(this.comments.length, this.commentsShownCount);
-    const hiddenComments = this.comments.slice(0, hiddenCount);
-    for (const comment of hiddenComments) {
-      if ('c' + comment.sequenceNum === this.focusId) {
-        this._hideComments = false;
-        break;
+    const commentIndex = this.comments.findIndex((comment) =>
+      'c' + comment.sequenceNum === this.focusId);
+
+    if (commentIndex !== -1 && commentIndex < hiddenCount) {
+      this._hideComments = false;
+    }
+
+    // We have to wait until the comments have been rendered to scroll the
+    // focused comment into view. Otherwise it will be pushed back out of view
+    // as comments are rendered.
+    this.updateComplete.then(() => {
+      const comment = this.shadowRoot.querySelector(`#${this.focusId}`);
+      if (comment) {
+        comment.scrollIntoView();
+        // TODO(ehmaldonado): Get the height from the issue header and scroll
+        // by that amount.
+        window.scrollBy(0, -150);
       }
-    };
+    });
   }
 
   static get styles() {
@@ -100,6 +115,9 @@ export class MrCommentList extends connectStore(LitElement) {
   render() {
     const hiddenCount =
       _hiddenCount(this.comments.length, this.commentsShownCount);
+
+    console.log('render', this._hideComments, this.focusId);
+
     return html`
       <button @click=${this._toggleHide}
           class="toggle"
@@ -124,6 +142,7 @@ export class MrCommentList extends connectStore(LitElement) {
     return html`
       <mr-comment
           .comment=${comment}
+          id=c${comment.sequenceNum}
           headingLevel=${this.headingLevel}
           ?highlighted=${'c' + comment.sequenceNum === this.focusId}
           ?quickMode=${this.quickMode}
