@@ -22,6 +22,53 @@
       "revId": "1277ca55c2981363a6495ef3a0bd3a6533604481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61015216_7a2115cd",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-08T05:53:56Z",
+      "side": 1,
+      "message": "That\u0027s a good point. Well, you could setup metric object for each sub-command with a custom bucketer.\n\ne.g.,\n\nvar GitLatencyMetrics \u003d map[string]CumulativeDistribution{\n  \"push\": metric.NewCumulativeDistribution(\n    \".../git/latency\", distribution.GeometricBucketer(...)),\n  \"pull\": metric.NewCumulativeDistribution(\n    \".../git/latency\", distribution.GeometricBucketer(...)),\n  \"checkout\": metric.NewCumulativeDistribution(\n    \".../git/latency\", distribution.GeometricBucketer(...)),\n  ....\n}",
+      "parentUuid": "7b6ec1fb_74346561",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "1277ca55c2981363a6495ef3a0bd3a6533604481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34e3c508_6be224c2",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-08T05:53:56Z",
+      "side": 1,
+      "message": "nit; I found that the variables/fields/constants for the thing is named with \"SubCommand\" in contants.go, schema.proto and other files.\n\nPlease feel free to change the name to be SubCommand, if it makes more sense.",
+      "range": {
+        "startLine": 33,
+        "startChar": 16,
+        "endLine": 33,
+        "endChar": 23
+      },
+      "revId": "1277ca55c2981363a6495ef3a0bd3a6533604481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
