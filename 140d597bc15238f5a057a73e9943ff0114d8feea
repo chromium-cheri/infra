@@ -46,6 +46,30 @@
       "revId": "140d597bc15238f5a057a73e9943ff0114d8feea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c6e275f_e2193da1",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-09T19:12:50Z",
+      "side": 1,
+      "message": "Absolute paths are configured through Webpack rather than ES modules. It is an extra Webpack dependency in the code, but having absolute paths does make things like moving files around a lot easier. \n\nstatic_src is configured as a root for absolute imports here:  https://cs.chromium.org/chromium/infra/appengine/monorail/webpack.config.js?l\u003d22",
+      "parentUuid": "c27cc65a_00d47f67",
+      "range": {
+        "startLine": 8,
+        "startChar": 26,
+        "endLine": 8,
+        "endChar": 34
+      },
+      "revId": "140d597bc15238f5a057a73e9943ff0114d8feea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
