@@ -94,6 +94,30 @@
       "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cc276349_90b292fe",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-09T01:21:59Z",
+      "side": 1,
+      "message": "To make clearer how does it make its way from git_cl.py to here:\nAfter being computed, it is encoded into JSON [1], sent to this app [2], decoded and loaded into the protobuf [3], and reported it to ts_mon here.\n\n[1] https://cs.chromium.org/chromium/tools/depot_tools/metrics.py?l\u003d188\n[2] https://cs.chromium.org/chromium/tools/depot_tools/upload_metrics.py?l\u003d15\n[3] https://cs.chromium.org/chromium/infra/go/src/infra/appengine/depot_tools_metrics/metrics/app.go?l\u003d65",
+      "parentUuid": "17851052_8614aaca",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
