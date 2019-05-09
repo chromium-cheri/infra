@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33c0d48c_da4d88e6",
+        "filename": "appengine/monorail/package-lock.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-09T22:38:12Z",
+      "side": 1,
+      "message": "Is package-lock.json supposed to be part of this CL?",
+      "revId": "fe5d7fae9d31830743cbb3bcc43468b1b01d5a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
