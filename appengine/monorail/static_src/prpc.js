@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import '@chopsui/prpc-client/prpc-client.js';
+import {PrpcClient} from '@chopsui/prpc-client/prpc-client.js';
 
 /**
  * @fileoverview pRPC-related helper functions.
@@ -11,7 +11,7 @@ export default class AutoRefreshPrpcClient {
   constructor(token, tokenExpiresSec) {
     this.token = token;
     this.tokenExpiresSec = tokenExpiresSec;
-    this.prpcClient = new window.chops.rpc.PrpcClient({
+    this.prpcClient = new PrpcClient({
       insecure: Boolean(location.hostname === 'localhost'),
       fetchImpl: (url, options) => {
         options.credentials = 'same-origin';

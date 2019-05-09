@@ -2,16 +2,13 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// TODO(jeffcarp): Package as an ES module when ready.
-(function(window) {
-
   /**
    * An enum object mapping gRPC code names to integer codes.
    * Reference: https://github.com/grpc/grpc-go/blob/972dbd2/codes/codes.go#L43
    * @readonly
    * @enum {number}
    */
-  const RpcCode = Object.freeze({
+ export const RpcCode = Object.freeze({
     OK: 0,
     CANCELED: 1,
     UNKNOWN: 2,
@@ -42,7 +39,7 @@
    * @return {string|undefined} the code name of the corresponding gRPC code
    * or undefined if not found.
    */
-  function rpcCodeToCodeName(rpcCode) {
+ export function rpcCodeToCodeName(rpcCode) {
     return rpcCodeNames[rpcCode];
   }
 
@@ -50,7 +47,7 @@
    * Class for interacting with a pRPC API.
    * Protocol: https://godoc.org/go.chromium.org/luci/grpc/prpc
    */
-  class PrpcClient {
+ export class PrpcClient {
 
     /**
      * @constructor
@@ -158,7 +155,7 @@
   /**
    * Data class representing an error returned from pRPC-gRPC.
    */
-  class GrpcError extends Error {
+ export class GrpcError extends Error {
 
     /**
      * @constructor
@@ -184,7 +181,7 @@
   /**
    * Data class representing a violation of the pRPC protocol.
    */
-  class ProtocolError extends Error {
+  export class ProtocolError extends Error {
     constructor(httpStatus, description) {
       super();
       if (httpStatus === null) {
@@ -199,10 +196,7 @@
       return `status: ${this.httpStatus} desc: ${this.description}`;
     }
   }
-
-  // Export variables onto window.chops.rpc.
-  window.chops = window.chops || {};
-  window.chops.rpc = window.chops.rpc || {};
+/*
   Object.assign(window.chops.rpc, {
     RpcCode,
     rpcCodeToCodeName,
@@ -210,4 +204,4 @@
     ProtocolError,
     GrpcError,
   });
-})(window);
+*/
