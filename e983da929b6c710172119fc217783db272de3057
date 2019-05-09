@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dfa8f921_18f951dc",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-09T02:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "562702fa_46d2a561",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "e983da929b6c710172119fc217783db272de3057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29978933_97f16890",
         "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "feb2618b_48ee8aad",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-09T02:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "29978933_97f16890",
+      "range": {
+        "startLine": 158,
+        "startChar": 78,
+        "endLine": 158,
+        "endChar": 87
+      },
+      "revId": "e983da929b6c710172119fc217783db272de3057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0798b1a_fc117484",
         "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
         "patchSetId": 4
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "3f7abfc9_dd3afc5a",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-09T02:59:30Z",
+      "side": 1,
+      "message": "Done. Except I think you meant .Get() not .First()?",
+      "parentUuid": "b0798b1a_fc117484",
+      "revId": "e983da929b6c710172119fc217783db272de3057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a66f8072_1d41896b",
         "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
         "patchSetId": 4
@@ -79,6 +145,24 @@
       "revId": "e983da929b6c710172119fc217783db272de3057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "730e282b_31bf67bf",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-09T02:59:30Z",
+      "side": 1,
+      "message": "moved this length check to right before the conversion.",
+      "parentUuid": "a66f8072_1d41896b",
+      "revId": "e983da929b6c710172119fc217783db272de3057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
