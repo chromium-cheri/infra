@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e90fa0aa_be7b2770",
+        "filename": "appengine/findit/findit_v2/model/proto/findit_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-09T23:39:59Z",
+      "side": 1,
+      "message": "Borrowing from BuildBucket here, just call these \"host\", \"project\", and \"position\".",
+      "revId": "5fe23deaed9a06662952f7fb649fe92fdc82b8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db41423b_771107eb",
+        "filename": "appengine/findit/findit_v2/model/proto/findit_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-09T23:39:59Z",
+      "side": 1,
+      "message": "Consider replacing this with a generic GerritReview message (located outside the Culprit message), which can be used to link to any review rather than just reverts, in case that becomes easier in the future. This could also be modeled after BuildBucket\u0027s GerritChange message.",
+      "revId": "5fe23deaed9a06662952f7fb649fe92fdc82b8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51db94f0_551716a9",
+        "filename": "appengine/findit/findit_v2/model/proto/findit_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-09T23:39:59Z",
+      "side": 1,
+      "message": "This (and revert_committed, below) don\u0027t need to include \"revert\" in their name since they\u0027re inside a Revert message.",
+      "range": {
+        "startLine": 74,
+        "startChar": 11,
+        "endLine": 74,
+        "endChar": 33
+      },
+      "revId": "5fe23deaed9a06662952f7fb649fe92fdc82b8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4aa3fba_da944051",
+        "filename": "appengine/findit/findit_v2/model/proto/findit_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-09T23:39:59Z",
+      "side": 1,
+      "message": "This is a bit opaque. I spoke with Nodir and he\u0027s in favor of using the embedded markdown system, so that SoM and other systems don\u0027t have to do complex analysis of the various bits here and instead can just render a piece of findings markdown.",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 26
+      },
+      "revId": "5fe23deaed9a06662952f7fb649fe92fdc82b8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2fad787_c5adc088",
+        "filename": "appengine/findit/findit_v2/model/proto/findit_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-09T23:39:59Z",
+      "side": 1,
+      "message": "As noted above, let\u0027s also include a markdown field in the response.",
+      "range": {
+        "startLine": 121,
+        "startChar": 0,
+        "endLine": 123,
+        "endChar": 26
+      },
+      "revId": "5fe23deaed9a06662952f7fb649fe92fdc82b8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227410d4_9b7ce30f",
+        "filename": "appengine/findit/findit_v2/model/proto/findit_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-09T23:39:59Z",
+      "side": 1,
+      "message": "I don\u0027t see anything in the Culprit message to distinguish between \"culprits\" and \"suspects\". Is that indicated anywhere? Is the only indication \"if there\u0027s more than 1, they must be suspects\"?",
+      "range": {
+        "startLine": 132,
+        "startChar": 0,
+        "endLine": 137,
+        "endChar": 32
+      },
+      "revId": "5fe23deaed9a06662952f7fb649fe92fdc82b8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56d07d85_783c23df",
+        "filename": "appengine/findit/findit_v2/model/proto/findit_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-09T23:39:59Z",
+      "side": 1,
+      "message": "Does a findit analysis have multiple states other than finished? What about scheduled, started, failed, etc? Should this be an enum instead?",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 146,
+        "endChar": 24
+      },
+      "revId": "5fe23deaed9a06662952f7fb649fe92fdc82b8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6db20a77_90a32573",
+        "filename": "appengine/findit/findit_v2/model/proto/findit_result.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-09T23:39:59Z",
+      "side": 1,
+      "message": "See comment above, this could be a status like NOT_SUPPORTED instead of a separate boolean.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 25
+      },
+      "revId": "5fe23deaed9a06662952f7fb649fe92fdc82b8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
