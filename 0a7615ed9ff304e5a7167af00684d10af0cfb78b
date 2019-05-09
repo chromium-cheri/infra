@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "470cd9db_3025780c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis/diagnosis.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-05-09T22:26:33Z",
+      "side": 1,
+      "message": "Change this too as long as you\u0027re flipping the return value of consume.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 6
+      },
+      "revId": "0a7615ed9ff304e5a7167af00684d10af0cfb78b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
