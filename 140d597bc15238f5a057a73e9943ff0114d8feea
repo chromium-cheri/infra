@@ -22,6 +22,30 @@
       "revId": "140d597bc15238f5a057a73e9943ff0114d8feea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c27cc65a_00d47f67",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-09T19:10:24Z",
+      "side": 1,
+      "message": "Huh, I misunderstood how ES6 imports resolve relative vs. absolute paths.  \n\nDone.",
+      "parentUuid": "0b225764_97ae7660",
+      "range": {
+        "startLine": 8,
+        "startChar": 26,
+        "endLine": 8,
+        "endChar": 34
+      },
+      "revId": "140d597bc15238f5a057a73e9943ff0114d8feea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
