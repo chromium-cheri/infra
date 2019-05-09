@@ -22,6 +22,30 @@
       "revId": "f57041f70adb1e03b358a25e29245d06d1e51497",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "561a7356_f27e3ac3",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T06:12:51Z",
+      "side": 1,
+      "message": "sg. As you know based on my prior reviews, I\u0027m very much in favor :)",
+      "parentUuid": "9eeb294a_ae0c8c47",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 22
+      },
+      "revId": "f57041f70adb1e03b358a25e29245d06d1e51497",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
