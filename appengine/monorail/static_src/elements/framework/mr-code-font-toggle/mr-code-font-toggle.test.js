@@ -25,12 +25,17 @@ describe('mr-code-font-toggle', () => {
     assert.instanceOf(element, MrCodeFontToggle);
   });
 
-  it('toggle font', () => {
+  it('toggle font', async () => {
     element.userDisplayName = 'test@example.com';
-    const chopsToggle = element.shadowRoot.querySelector('chops-toggle');
-    const label = chopsToggle.shadowRoot.querySelector('label');
 
-    label.click(); // Toggle it on.
+    await element.updateComplete;
+
+    const chopsToggle = element.shadowRoot.querySelector('chops-toggle');
+
+    chopsToggle.click(); // Toggle it on.
+    await element.updateComplete;
+    await element.updateComplete;
+
     assert.deepEqual(prpcClient.call.getCall(0).args, [
       'monorail.Users',
       'SetUserPrefs',
@@ -39,7 +44,10 @@ describe('mr-code-font-toggle', () => {
     assert.isTrue(prpcClient.call.calledOnce);
 
     element.prefs = new Map([['code_font', 'true']]);
-    label.click(); // Toggle it off.
+    chopsToggle.click(); // Toggle it off.
+    await element.updateComplete;
+    await element.updateComplete;
+
     assert.deepEqual(prpcClient.call.getCall(1).args, [
       'monorail.Users',
       'SetUserPrefs',
