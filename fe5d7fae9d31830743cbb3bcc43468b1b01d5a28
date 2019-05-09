@@ -16,6 +16,24 @@
       "revId": "fe5d7fae9d31830743cbb3bcc43468b1b01d5a28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6295e83d_d89ff3a8",
+        "filename": "appengine/monorail/package-lock.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2896,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-09T22:43:54Z",
+      "side": 1,
+      "message": "Nope, this was just something NPM did automatically. I went ahead and reset it.",
+      "parentUuid": "33c0d48c_da4d88e6",
+      "revId": "fe5d7fae9d31830743cbb3bcc43468b1b01d5a28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
