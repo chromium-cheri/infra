@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a40367c_499b9228",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-09T16:59:08Z",
+      "side": 1,
+      "message": "Name is unique among platforms that share the same ancestor Announcement.\n\nBut Name is not unique among all Platforms and I thought this was the required level of uniqueness for a field to be the $id.\n\nDid I get this wrong?",
+      "parentUuid": "89828beb_8f7769c4",
+      "revId": "9c4934adc701e383ea42c0cca8bba22a85c30114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3db4723a_793917d3",
         "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
         "patchSetId": 6
