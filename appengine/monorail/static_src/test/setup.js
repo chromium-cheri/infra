@@ -7,3 +7,4 @@ import {resetState, store} from 'elements/reducers/base.js';
 Mocha.beforeEach(() => {
   store.dispatch(resetState());
 });
+

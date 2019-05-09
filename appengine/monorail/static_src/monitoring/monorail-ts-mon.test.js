@@ -19,6 +19,7 @@ describe('MonorailTSMon', () => {
 
   afterEach(() => {
     delete window.CS_env;
+    delete window.chops;
   });
 
   describe('constructor', () => {

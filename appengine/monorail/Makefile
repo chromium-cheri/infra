@@ -95,7 +95,7 @@ clean_deps:
 	rm -rf node_modules
 
 node_deps:
-	npm ci
+	npm install
 
 karma: node_deps
 	npx karma start --debug --coverage
