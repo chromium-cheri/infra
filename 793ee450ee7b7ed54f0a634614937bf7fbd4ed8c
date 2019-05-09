@@ -1,0 +1,40 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d20b8046_3e7810fb",
+        "filename": "appengine/monorail/karma.conf.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-09T19:18:54Z",
+      "side": 1,
+      "message": "This was because our tests now currently catch global leaks - a lot of tests set CS_env which caused failures but those failures are unrelated to this change.",
+      "parentUuid": "8e5450f0_7e86789c",
+      "revId": "793ee450ee7b7ed54f0a634614937bf7fbd4ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9d195b9f_70cfe9f0",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-09T19:18:54Z",
+      "side": 1,
+      "message": "Note: I didn\u0027t fix this linter error because I couldn\u0027t find a way to indent this nicely that didn\u0027t ESLint didn\u0027t complain about.",
+      "parentUuid": "d9a8f683_98abd779",
+      "revId": "793ee450ee7b7ed54f0a634614937bf7fbd4ed8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
