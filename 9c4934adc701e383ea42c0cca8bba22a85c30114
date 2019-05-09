@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9a4a16f3_2dfc071b",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-09T17:02:22Z",
+      "side": 1,
+      "message": "entity name must be unique within its parent. In this case, the parent is Announcement. The full entity key includes parent key as prefix, so for platforms the full key is (Announcement, \u003cannouncement id\u003e, Platform, \u003cplatform id\u003e) which is unique",
+      "parentUuid": "3a40367c_499b9228",
+      "revId": "9c4934adc701e383ea42c0cca8bba22a85c30114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3db4723a_793917d3",
         "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
         "patchSetId": 6
