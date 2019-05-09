@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "562702fa_46d2a561",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-09T01:56:13Z",
+      "side": 1,
+      "message": "datastore.KeyForObj(c, a)",
+      "range": {
+        "startLine": 39,
+        "startChar": 16,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "e983da929b6c710172119fc217783db272de3057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29978933_97f16890",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-09T01:56:13Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 158,
+        "startChar": 78,
+        "endLine": 158,
+        "endChar": 87
+      },
+      "revId": "e983da929b6c710172119fc217783db272de3057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0798b1a_fc117484",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-09T01:56:13Z",
+      "side": 1,
+      "message": "consider https://godoc.org/go.chromium.org/luci/common/errors#LazyMultiError\n\nyou can call Assign in L171, then call .First() after the wg.Wait()\n\nthen you don\u0027t need platformsOnError type",
+      "revId": "e983da929b6c710172119fc217783db272de3057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a66f8072_1d41896b",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-09T01:56:13Z",
+      "side": 1,
+      "message": "it is empty if err is not nil, which means err is always ignored",
+      "revId": "e983da929b6c710172119fc217783db272de3057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
