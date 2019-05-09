@@ -237,8 +237,8 @@ suite('autolink', () => {
   suite('user email component functions', () => {
     const {extractRefs, refRegs, replacer} = components.get('02-user-emails');
     const str = 'We should ask User1@gmail.com to confirm.';
-    const match = refRegs[0].exec(str);
     refRegs[0].lastIndex = 0;
+    const match = refRegs[0].exec(str);
 
     test('Extract user email', () => {
       const actualEmail = extractRefs(match, 'unusedProjectName');
@@ -299,7 +299,7 @@ suite('autolink', () => {
     });
 
     test('test implied link regex string', () => {
-      const impliedLinkRE = refRegs[2];
+      const impliedLinkRE = refRegs[3];
       const str = 'incomplete.com .help.com hey.net/other="(blah)"';
       let match;
       let actualMatches = [];
@@ -311,7 +311,7 @@ suite('autolink', () => {
     });
 
     test('test full link regex string', () => {
-      const isLinkRE = refRegs[3];
+      const isLinkRE = refRegs[2];
       const str =
         'https://www.go.com ' +
         'nospacehttps://www.blah.com http://website.net/other="(}])"><)';
@@ -326,8 +326,8 @@ suite('autolink', () => {
     });
 
     test('Replace URL plain text', () => {
-      const match = refRegs[2].exec('link here: (website.net/other="here").');
-      refRegs[2].lastIndex = 0;
+      refRegs[3].lastIndex = 0;
+      const match = refRegs[3].exec('link here: (website.net/other="here").');
       const actualTextRuns = replacer(match);
       assert.deepEqual(
         actualTextRuns,
@@ -341,8 +341,9 @@ suite('autolink', () => {
     });
 
     test('Replace URL existing http', () => {
-      const match = refRegs[3].exec('link here: (https://website.net/other="here").');
-      refRegs[3].lastIndex = 0;
+      refRegs[2].lastIndex = 0;
+      const match = refRegs[2].exec(
+        'link here: (https://website.net/other="here").');
       const actualTextRuns = replacer(match);
       assert.deepEqual(
         actualTextRuns,
@@ -355,8 +356,8 @@ suite('autolink', () => {
     });
 
     test('Replace URL with short-link as substring', () => {
-      const match = refRegs[3].exec('https://website.net/who/me/yes/you');
-      refRegs[3].lastIndex = 0;
+      refRegs[2].lastIndex = 0;
+      const match = refRegs[2].exec('https://website.net/who/me/yes/you');
       const actualTextRuns = replacer(match);
 
       assert.deepEqual(
@@ -373,8 +374,8 @@ suite('autolink', () => {
     });
 
     test('Replace short-link plain text', () => {
-      const match = refRegs[0].exec('link here: (who/me).');
       refRegs[0].lastIndex = 0;
+      const match = refRegs[0].exec('link here: (who/me).');
       const actualTextRuns = replacer(match);
       assert.deepEqual(
         actualTextRuns,
@@ -388,8 +389,8 @@ suite('autolink', () => {
     });
 
     test('Replace short-link plain text initial characters', () => {
-      const match = refRegs[0].exec('link here: who/me');
       refRegs[0].lastIndex = 0;
+      const match = refRegs[0].exec('link here: who/me');
       const actualTextRuns = replacer(match);
       assert.deepEqual(
         actualTextRuns,
@@ -402,8 +403,8 @@ suite('autolink', () => {
     });
 
     test('Replace URL existing http', () => {
-      const match = refRegs[0].exec('link here: (http://who/me).');
       refRegs[0].lastIndex = 0;
+      const match = refRegs[0].exec('link here: (http://who/me).');
       const actualTextRuns = replacer(match);
       assert.deepEqual(
         actualTextRuns,
@@ -418,8 +419,8 @@ suite('autolink', () => {
 
     test('Replace URL short link', () => {
       ['go', 'g', 'shortn', 'who', 'teams'].forEach((prefix) => {
-        const match = refRegs[0].exec(`link here: (${prefix}/abcd).`);
         refRegs[0].lastIndex = 0;
+        const match = refRegs[0].exec(`link here: (${prefix}/abcd).`);
         const actualTextRuns = replacer(match);
         assert.deepEqual(
           actualTextRuns,
@@ -435,8 +436,8 @@ suite('autolink', () => {
 
     test('Replace URL numeric short link', () => {
       ['b', 't', 'o', 'omg', 'cl', 'cr'].forEach((prefix) => {
-        const match = refRegs[1].exec(`link here: (${prefix}/1234).`);
         refRegs[1].lastIndex = 0;
+        const match = refRegs[1].exec(`link here: (${prefix}/1234).`);
         const actualTextRuns = replacer(match);
         assert.deepEqual(
           actualTextRuns,
@@ -494,9 +495,9 @@ suite('autolink', () => {
 
     test('replace revision refs plain text', () => {
       const str = 'r63b72a71d5fbce6739c51c3846dd94bd62b91091';
+      refRegs[0].lastIndex = 0;
       const match = refRegs[0].exec(str);
       const actualTextRuns = replacer(match);
-      refRegs[0].lastIndex = 0;
       assert.deepEqual(
         actualTextRuns,
         [{
