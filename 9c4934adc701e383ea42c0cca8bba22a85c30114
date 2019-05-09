@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "cc2bb8b0_7bc31a96",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-09T20:51:58Z",
+      "side": 1,
+      "message": "Made Name the id.\nUpdated QueryPlatformsForAnnouncements -\u003e GetAllAnnouncementsPlatforms\n\nGetLiveAnnouncements now returns all announcement platforms even when platformName is specified.",
+      "parentUuid": "9a4a16f3_2dfc071b",
+      "revId": "9c4934adc701e383ea42c0cca8bba22a85c30114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3db4723a_793917d3",
         "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
         "patchSetId": 6
@@ -66,6 +84,24 @@
       "writtenOn": "2019-05-09T16:50:39Z",
       "side": 1,
       "message": "optional: forgot to mention that there is parallel.FanOutIn https://godoc.org/go.chromium.org/luci/common/sync/parallel#FanOutIn\n\nwhere error handling and waiting is taken care of\n\nerr \u003d parallel.FanOutIn(func(workC chan\u003c- func() error) {\n  for i, ann :\u003d range announcements {\n    i :\u003d i\n    ann :\u003d ann\n    workC \u003c- func() (err error) {\n      allPlatforms[i], err \u003d ann.getPlatforms(c, basePlatformQuery)\n      return\n    }\n  }\n})\nif err !\u003d nil {\n  return err\n}",
+      "revId": "9c4934adc701e383ea42c0cca8bba22a85c30114",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "daf3c114_6aafd3dc",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-09T20:51:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3db4723a_793917d3",
       "revId": "9c4934adc701e383ea42c0cca8bba22a85c30114",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
