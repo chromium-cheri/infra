@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b225764_97ae7660",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-09T02:27:06Z",
+      "side": 1,
+      "message": "Optional nit: What do you think about using absolute imports rather than relative ones for this? ie: in this case you could do: \n\nimport {prpcClient} from \u0027prpc-client-instance.js\u0027;\n\n(Also adding a .js suffix since we use that for all of our other internal imports in Monorail) \n\nWe\u0027re a bit inconsistent with relative vs. absolute imports but my rough rule of thumb has been to use absolute importas whenever you need \u003e 2 levels of going down the directory structure and more often especially for imports that are inherently global to the element importing, where the location of the export isn\u0027t expected to move in tandem with the importing code.",
+      "range": {
+        "startLine": 8,
+        "startChar": 26,
+        "endLine": 8,
+        "endChar": 34
+      },
+      "revId": "140d597bc15238f5a057a73e9943ff0114d8feea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
