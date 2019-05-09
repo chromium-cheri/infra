@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25e3b513_049bcfa9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-09T00:31:48Z",
+      "side": 1,
+      "message": "Name inspired by https://godoc.org/golang.org/x/time/rate#Limiter.AllowN\n\nI don\u0027t have any better name in mind.",
+      "revId": "95fe461e1a9457a2aedbed72ff6c9f1ba6cd1d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
