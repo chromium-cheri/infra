@@ -1,0 +1,440 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c55f9aa1_55bf0923",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "Setting this to 5 minutes will not increase load on rotang, but would allow to ignore prediction of shift\u0027s end (ie who cares if this app assignes items 5 minutes after actual end of shift?)",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa09fa6d_b68220cd",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "don\u0027t name return value + rewrite this in simpler way (but I admit a few more lines, but upside you don\u0027t need to unnecessarily declare types up front)\n\nassigneeSrcs, err :\u003d assigner.Assignees()\nif err !\u003d nil{\n  return nil, nil, err\n}\nccSrcs, err :\u003d ...\nif err !\u003d nil{\n  return nil, nil, err\n}\n\nsimilarly below.",
+      "range": {
+        "startLine": 47,
+        "startChar": 88,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46e86655_cd32abe2",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "same, don\u0027t declare this here, instead split L75 into two lines.",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "119d194d_8a887bab",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "ok, but swapping L89 condition is more common flow in Go:\n\nif item, err :\u003d ...; err !\u003d nil {\n  return err\n}\nreturn json.Unmarshall(...)\n\n\n\nUpdate based on comment below: probably should be changed to:\n\n  switch item, err :\u003d ...;{\n  case err \u003d\u003d ErrCacheMiss:\n    return nil, nil\n  case err !\u003d nil:\n    return nil, err\n  default:\n    return shift, json.Unmarhsal(...)\n  }",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 11
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b35482ef_b6153c71",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "setShiftCache would follow memcache semantics.\n(get / set  or load/save, but don\u0027t mix :))",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 19
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2843504e_b00a38c3",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "see L38 comment, i think you simplify by not worrying about this prediction and L109..L118 can be removed, too.",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 54
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13440fd5_11829b6a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "generally good idea to urlencode.",
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33c063d6_687eacbb",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "lookup",
+      "range": {
+        "startLine": 128,
+        "startChar": 17,
+        "endLine": 128,
+        "endChar": 23
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ddb185a_8e697bc9",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "2 errors are possible:\n * cache key not found. This is absolutely normal and expected. Not worth logging at all.\n * json decoding failed. This is very unexpected. Worth logging to GAE logging for sure, and maybe to task log, too -- though I think that part is irrelevant to task execution itself.\n\nSo, consider changing getCachedShift logic to \"return nil, nil\" in case cache has no key. Then, code here can do:\nswitch err :\u003d getcacheShift(..); {\ncase err !\u003d nil:\n  // log it\ncase shift !\u003d nil:\n  return shift, nil\n}",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "634d202e_5e286e49",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 133,
+        "startChar": 41,
+        "endLine": 133,
+        "endChar": 51
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72c6d76a_9027fb94",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "i\u0027d add a TODO a line above to migrate to new prpc API once it\u0027s available.",
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae398dbd_c98e711e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 139,
+        "startChar": 59,
+        "endLine": 139,
+        "endChar": 62
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f33eee09_9298de40",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "Querying",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 11
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd1c80f_2c5ac4df",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "this definitely belongs to GAE logging. It may also be OK to add it to task.\n\nNote: if task.WriteLog automaticlaly writes to GAE log too, then it\u0027s fine to keep as is.",
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00696659_329bc17f",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "pattern: generally, avoid such declarations -- the only reason you did it here was to avoid creating shadow err. However, there isn\u0027t really a reason to avoid doing so, since you\u0027d immediately bail if err !\u003d nil, and otherwise carying around nil `err` is harmless\n\nso, remove named return values + change next line to `shift, err :\u003d findShift()`",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98407986_de627316",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "is this actually possible? or are you trying to be robust against bad output from rota-ng?",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 21
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b554e3b0_e087dfc9",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "👍",
+      "range": {
+        "startLine": 225,
+        "startChar": 1,
+        "endLine": 225,
+        "endChar": 15
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "687a7b28_b45b5d8e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "skipping",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68b2ca5a_e5d5f909",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "if you predeclare nUpdated on L26, you can add a defer to L26 too:\n\nnUpdated :\u003d 0\ndefer func(){\n  switch{\n  case err \u003d nil:\n    task.WasNoopSuccess \u003d nUpdated \u003d\u003d 0\n    task.Status \u003d Succeeded\n  case c.Err() !\u003d deadlineExceeded:\n    task.Status \u003d Failed\n  case nUpdated \u003e 0:\n    // as long as at least one ...\n    task.Status \u003d Succeeded\n  default:\n    task.status \u003d aborted\n}()\n\n... \n\nreturn err\n\n\nreducing your copy-pasta.\nThis, however, means you could outsource some code to a func (i dunno how to name it, so just \u0027work\u0027):\n \n\nfunc SearchAndUpdate(...) ... { \n  func work() (nUpdated int, err error){\n    ...\n  }\n  switch nUpdated, err :\u003d work(); {\n    // SAME as above deferred switch.\n  }\n}",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d673b08f_d19884f7",
+        "filename": "go/src/infra/appengine/arquebus/app/util/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:30:44Z",
+      "side": 1,
+      "message": "once rotang has prpc interface, you\u0027d be able to use auto-generated mocks with much less custom code.",
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
