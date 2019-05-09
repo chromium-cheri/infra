@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d3dc9a6_bb85d488",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-09T02:21:09Z",
+      "side": 1,
+      "message": "I can\u0027t help but wonder if there\u0027s a better way we could be doing this. ie: lit element fires updateComplete each time an individual comment is rendered, so in theory we should know when all other comments have finished rendering. \n\nHowever, I think any of the solutions I can think of would be significantly more complex than simply waiting one frame. So I support doing it this way for pragmatism.",
+      "revId": "4226cc9048c7f82bbb1631b4e6fab3de75d00f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
