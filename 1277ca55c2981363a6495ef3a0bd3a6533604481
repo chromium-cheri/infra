@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "dbab845e_b97d358d",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-09T03:09:33Z",
+      "side": 1,
+      "message": "\u003e\u003e what are the limitations on the number of buckets?\nI am not aware of any limitations on the number of buckets.\n\n\u003e\u003e Do they count towards the limit on metric fields?\nNo, distribution is not supported for metric field values, but only metric data values.\nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/tsmon/ts_mon_proto/metrics.proto?l\u003d46-63\u0026rcl\u003d45c3b32c57bba5fd125eccb7a3a14a037fa9b796",
+      "parentUuid": "3f856554_8e03b38c",
+      "range": {
+        "startLine": 27,
+        "startChar": 3,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "1277ca55c2981363a6495ef3a0bd3a6533604481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "34e3c508_6be224c2",
         "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
         "patchSetId": 3

@@ -118,6 +118,30 @@
       "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0e4b3db3_32c84f75",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/monitoring.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-09T03:09:33Z",
+      "side": 1,
+      "message": "Ah, I see. Thanks for the links. I didn\u0027t know that the numbers were coming from python time.time(). After reading all the linked code, I can understand how this unit annotation change was made. Please discard my previous comment.",
+      "parentUuid": "cc276349_90b292fe",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 45
+      },
+      "revId": "a515b45a23d1e5dc4d3ec1642cf144fd6af68057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
