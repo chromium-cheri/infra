@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1271f38f_dcfd8e87",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:35:07Z",
+      "side": 1,
+      "message": "I am not aware of the blanket \"shouldn\u0027t be used\". Using it for logging and/or getting time of day isn\u0027t unreasonable. These aren\u0027t blocking RPCs (presumably). \n\nSo, I don\u0027t think this CL is justified.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 0
+      },
+      "revId": "aaa1c71395562c0c3be599680c8f4d6c5c907d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99ad5745_82b4237b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-09T07:35:07Z",
+      "side": 1,
+      "message": "oh, btw, now I see that you arent\u0027 logging to GAE logs -- consider adding on the fly gae logging here too.",
+      "revId": "aaa1c71395562c0c3be599680c8f4d6c5c907d1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
