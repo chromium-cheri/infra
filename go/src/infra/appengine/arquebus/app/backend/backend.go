@@ -168,14 +168,14 @@ func startTaskRun(c context.Context, assignerID string, taskID int64) (assigner 
 		switch {
 		case assigner.IsDrained:
 			task.Status = model.TaskStatus_Cancelled
-			task.WriteLog(c, "the assigner has been drained; cancelling")
+			task.WriteLog("the assigner has been drained; cancelling")
 			task.Ended = now
 
 		case nextSch.Before(now.Add(maxIssueUpdatesExecutionTime)):
 			// It's either the task is stale or the remaining time is not long
 			// enough to have the maximum issue update execution time.
 			task.Status = model.TaskStatus_Cancelled
-			task.WriteLog(c, ""+
+			task.WriteLog(""+
 				"stale task or the remaining time before the next schedule "+
 				"is too short; there should be at least %s left; cancelling",
 				maxIssueUpdatesExecutionTime)

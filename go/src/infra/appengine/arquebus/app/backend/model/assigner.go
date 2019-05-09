@@ -253,7 +253,7 @@ func EnsureScheduledTasks(c context.Context, assignerID string) ([]*Task, error)
 			Status:        TaskStatus_Scheduled,
 		}
 		// Just to show a log entry for a newly created task in UI.
-		newTask.WriteLog(c, "Task created for assigner %s", assignerID)
+		newTask.WriteLog("Task created for assigner %s", assignerID)
 		tasks = append(tasks, newTask)
 	}
 

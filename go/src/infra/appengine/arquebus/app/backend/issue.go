@@ -25,7 +25,7 @@ import (
 func searchAndUpdateIssues(c context.Context, assigner *model.Assigner, task *model.Task) error {
 	assignee, ccs, err := findAssigneeAndCCs(c, assigner, task)
 	if err != nil {
-		task.WriteLog(c, "Failed to find assignees and ccs; %s", err.Error())
+		task.WriteLog("Failed to find assignees and ccs; %s", err.Error())
 		if c.Err() == context.DeadlineExceeded {
 			task.Status = model.TaskStatus_Aborted
 		} else {
@@ -37,8 +37,7 @@ func searchAndUpdateIssues(c context.Context, assigner *model.Assigner, task *mo
 	if assignee == nil && ccs == nil {
 		// early stop if there is no one available to assign or cc issues to.
 		task.WriteLog(
-			c,
-			"No one was available to be assigned or cc-ed; "+
+			"No one was available to be assigned or cc-ed; " +
 				"skip searching and updating issues.",
 		)
 		task.WasNoopSuccess = true
@@ -47,7 +46,7 @@ func searchAndUpdateIssues(c context.Context, assigner *model.Assigner, task *mo
 	}
 
 	if issues, err := searchIssues(c, assigner, task); err != nil {
-		task.WriteLog(c, "Failed to search issues; %s", err.Error())
+		task.WriteLog("Failed to search issues; %s", err.Error())
 		if c.Err() == context.DeadlineExceeded {
 			task.Status = model.TaskStatus_Aborted
 		} else {
@@ -77,7 +76,7 @@ func searchAndUpdateIssues(c context.Context, assigner *model.Assigner, task *mo
 
 func searchIssues(c context.Context, assigner *model.Assigner, task *model.Task) ([]*monorail.Issue, error) {
 	// TODO(crbug/849469) implement me
-	task.WriteLog(c, "No issues has been found.")
+	task.WriteLog("No issues has been found.")
 	return nil, nil
 }
 
@@ -87,6 +86,6 @@ func updateIssues(c context.Context, assigner *model.Assigner, task *model.Task,
 		// TODO(crbug/849469) implement me
 		nUpdated++
 	}
-	task.WriteLog(c, "%d issues have been updated.", nUpdated)
+	task.WriteLog("%d issues have been updated.", nUpdated)
 	return nUpdated, nil
 }

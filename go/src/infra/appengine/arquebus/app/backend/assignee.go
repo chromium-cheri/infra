@@ -77,7 +77,7 @@ func resolveUserSources(c context.Context, task *model.Task, sources []config.Us
 			}
 			users = append(users, userRefs...)
 		} else if email := source.GetEmail(); email != "" {
-			task.WriteLog(c, "Found Monorail User %s", email)
+			task.WriteLog("Found Monorail User %s", email)
 			users = append(users, &monorail.UserRef{DisplayName: email})
 		}
 	}
@@ -130,7 +130,7 @@ func findShift(c context.Context, task *model.Task, rotation string) (*oncallShi
 	if err == nil {
 		return &shift, nil
 	}
-	task.WriteLog(c, "Cache lookup for shift has been failed: %s", err.Error())
+	task.WriteLog("Cache lookup for shift has been failed: %s", err.Error())
 	req, err := http.NewRequest(http.MethodGet, u, nil)
 	if err != nil {
 		return nil, err
@@ -141,7 +141,7 @@ func findShift(c context.Context, task *model.Task, rotation string) (*oncallShi
 	req = req.WithContext(c)
 	client := &http.Client{Transport: urlfetch.Get(c)}
 	task.WriteLog(
-		c, "Query the current shift information for rotation %s", rotation,
+		"Query the current shift information for rotation %s", rotation,
 	)
 
 	resp, err := client.Do(req)
@@ -155,7 +155,7 @@ func findShift(c context.Context, task *model.Task, rotation string) (*oncallShi
 	}
 	if err := saveShiftCache(c, u, &shift); err != nil {
 		// ignore cache save failures, but log the error.
-		task.WriteLog(c, "Failed to cache the shift; %s", err.Error())
+		task.WriteLog("Failed to cache the shift; %s", err.Error())
 	}
 
 	return &shift, nil
@@ -174,7 +174,7 @@ func findOncallers(c context.Context, task *model.Task, oncall *config.Oncall) (
 				DisplayName: shift.Primary},
 			)
 			task.WriteLog(
-				c, "Found primary oncaller %s of %s: ",
+				"Found primary oncaller %s of %s: ",
 				shift.Primary, oncall.Rotation,
 			)
 		}
@@ -185,7 +185,7 @@ func findOncallers(c context.Context, task *model.Task, oncall *config.Oncall) (
 					DisplayName: secondary},
 				)
 				task.WriteLog(
-					c, "Found secondary oncaller %s of %s: ",
+					"Found secondary oncaller %s of %s: ",
 					secondary, oncall.Rotation,
 				)
 			}
