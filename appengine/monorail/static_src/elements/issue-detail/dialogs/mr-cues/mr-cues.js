@@ -8,6 +8,7 @@ import * as user from 'elements/reducers/user.js';
 import 'elements/chops/chops-button/chops-button.js';
 import 'elements/chops/chops-dialog/chops-dialog.js';
 import {SHARED_STYLES} from 'elements/shared/shared-styles.js';
+import {prpcClient} from '../../../../prpc-client-instance';
 
 /**
  * `<mr-cues>`
@@ -106,7 +107,7 @@ export class MrCues extends connectStore(LitElement) {
 
   dismissDialog() {
     this.dismissedDialog = true;
-    window.prpcClient.call('monorail.Users', 'SetUserPrefs', {
+    prpcClient.call('monorail.Users', 'SetUserPrefs', {
       prefs: [{name: 'privacy_click_through', value: 'true'}],
     });
   }
