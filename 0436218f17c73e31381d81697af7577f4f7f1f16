@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5660d373_1757875b",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-10T21:09:03Z",
+      "side": 1,
+      "message": "what if someone needs the entity? also it is inconsistent that the func accepts an entity but returns a proto.\nit is pretty easy for the caller to call ToProto, so I think this code was better before the CL",
+      "revId": "0436218f17c73e31381d81697af7577f4f7f1f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85c6f114_2389b2a4",
+        "filename": "go/src/infra/appengine/dashboard/frontend/announcementsservice.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-10T21:09:03Z",
+      "side": 1,
+      "message": "consider moving this into a service decorator\nsee https://godoc.org/github.com/luci/luci-go/grpc/cmd/svcdec\nusage: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/cipd/api/cipd/v1/gen.go?type\u003dcs\u0026q\u003dsvcdec+f:luci\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d16\ngenerated struct: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/cipd/api/cipd/v1/storageserver_dec.go?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\naccess control implemented in a decorator: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/cipd/appengine/impl/cas/acled.go?q\u003dprelude\u0026l\u003d37",
+      "range": {
+        "startLine": 27,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 2
+      },
+      "revId": "0436218f17c73e31381d81697af7577f4f7f1f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be7ee4ec_f766e309",
+        "filename": "go/src/infra/appengine/dashboard/frontend/announcementsservice.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-10T21:09:03Z",
+      "side": 1,
+      "message": "there are multiple kinds of identities in luci and only one of them has Email.\nConsider just `string(userIdentity)` here\nthat\u0027s what luci services do",
+      "range": {
+        "startLine": 40,
+        "startChar": 91,
+        "endLine": 40,
+        "endChar": 96
+      },
+      "revId": "0436218f17c73e31381d81697af7577f4f7f1f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
