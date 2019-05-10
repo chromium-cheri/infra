@@ -9,6 +9,8 @@ import '@polymer/app-layout/app-toolbar/app-toolbar.js';
 import '@polymer/app-layout/app-scroll-effects/app-scroll-effects.js';
 import '@polymer/app-layout/app-scroll-effects/effects/waterfall.js';
 import '@polymer/iron-ajax/iron-ajax.js';
+import '@polymer/paper-tabs/paper-tabs.js';
+import '@polymer/paper-tabs/paper-tab.js';
 import {timeOut} from '@polymer/polymer/lib/utils/async.js';
 import {html} from '@polymer/polymer/lib/utils/html-tag.js';
 import {PolymerElement} from '@polymer/polymer/polymer-element.js';
@@ -16,6 +18,7 @@ import {PolymerElement} from '@polymer/polymer/polymer-element.js';
 import 'last-updated-message.js';
 import 'tree-status.js';
 import 'status-table.js';
+import 'chops-announcements.js';
 
 
 /**
@@ -74,39 +77,39 @@ export class ChopsdashApp extends PolymerElement {
                    logout-url="[[logoutUrl]]"
                    user="[[user]]"></chops-login>
         </app-toolbar>
+        <paper-tabs id="tab" selected={{selectedTab}}>
+          <paper-tab>DASHBOARD</paper-tab>
+          <paper-tab>ANNOUNCEMENTS</paper-tab>
+        </paper-tabs>
       </app-header>
       <div class="content">
         <tree-status></tree-status>
-        <!-- TODO(jojwang): Only the second table is showing up because none of our services have SLAs.
-          When there are both tables become visible on the dashboard make it clear to users
-          that one table is for services covered by an SLA and one is not.-->
-        <template is="dom-if" if="[[services.length]]">
-          <div class="table">
-            <status-table services="[[services]]" latest-date-ts="{{latestDateTs}}" is-googler="[[isGoogler]]">
-            </status-table>
-          </div>
-        </template>
-        <template is="dom-if" if="[[nonSLAServices.length]]">
-          <div class="table">
-            <status-table services="[[nonSLAServices]]" latest-date-ts="{{latestDateTs}}" is-googler="[[isGoogler]]">
-            </status-table>
-          </div>
-        </template>
-        <p class="subtext">
-          <i class="green circle"></i> No issues<br/>
-          <i class="yellow circle"></i> Slow or experiencing disruptions<br/>
-          <i class="red circle"></i> Service outage<br/>
+        <template is="dom-if" if="[[_tabIsSelected(selectedTab, '0')]]">
+          <template is="dom-if" if="[[services.length]]">
+            <div class="table">
+              <status-table services="[[services]]" latest-date-ts="{{latestDateTs}}" is-googler="[[isGoogler]]">
+              </status-table>
+            </div>
+          </template>
           <p class="subtext">
-            Click
-            <a href="https://chromium.googlesource.com/infra/infra/+/master/doc/status_dash_def.md">
-              here
-            </a>
-            for more detailed status definitions.
+            <i class="green circle"></i> No issues<br/>
+            <i class="yellow circle"></i> Slow or experiencing disruptions<br/>
+            <i class="red circle"></i> Service outage<br/>
+            <p class="subtext">
+              Click
+              <a href="https://chromium.googlesource.com/infra/infra/+/master/doc/status_dash_def.md">
+                here
+              </a>
+              for more detailed status definitions.
+            </p>
           </p>
-        </p>
-        <p class="subtext">
-          All dates shown are using the local timezone unless otherwise specified.
-        </p>
+          <p class="subtext">
+            All dates shown are using the local timezone unless otherwise specified.
+          </p>
+        </template>
+        <template is="dom-if" if="[[_tabIsSelected(selectedTab, '1')]]">
+          <chops-announcements></chops-announcements>
+        </template>
       </div>
     `;
   }
@@ -152,8 +155,16 @@ export class ChopsdashApp extends PolymerElement {
       },
       user: {
         type: String,
-      }
+      },
+      selectedTab: {
+	type: String,
+	value: '0',
+      },
     }
+  }
+
+  _tabIsSelected(selected, index) {
+    return selected == index
   }
 
   _refreshData() {
