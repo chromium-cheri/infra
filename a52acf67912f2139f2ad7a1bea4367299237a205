@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5190857f_ed3455a3",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T18:57:51Z",
+      "side": 1,
+      "message": "Did this code ever do anything? The first line of _checkedChange will just do:\n`if (this.checked \u003d\u003d\u003d this.checked) return;`",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0558a74b_ad259835",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-timestamp/chops-timestamp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T18:57:51Z",
+      "side": 1,
+      "message": "What if we compute this in _displayedTime so we don\u0027t need an extra property and `update()` method?",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8b88fc4_e2acd5d8",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-timestamp/chops-timestamp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T18:57:51Z",
+      "side": 1,
+      "message": "`this.title` doesn\u0027t exist anymore.",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0484955_34c450bc",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-toggle/chops-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T18:57:51Z",
+      "side": 1,
+      "message": "I think the previous value of checked is `changedProperties.get(\u0027checked\u0027)`",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "beab1377_3c4fd82f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-code-font-toggle/mr-code-font-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T18:57:51Z",
+      "side": 1,
+      "message": "nit: these assignments seem unnecessary",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
