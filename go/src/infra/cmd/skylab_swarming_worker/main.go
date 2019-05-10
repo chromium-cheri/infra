@@ -33,6 +33,7 @@ import (
 	"io"
 	"log"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 
@@ -58,6 +59,9 @@ func main() {
 	}
 	log.Printf("Exited successfully")
 }
+
+// Do-nothing command for lucifer
+var NoOpCommand *exec.Cmd
 
 type args struct {
 	taskName            string
@@ -167,6 +171,10 @@ func runLuciferTask(i *harness.Info, a *args, logdogOutput io.Writer, ta lucifer
 		if err := runAdminTask(i, n, logdogOutput, ta); err != nil {
 			return errors.Wrap(err, "run admin task")
 		}
+	} else if isReservationTask(a.taskName) {
+		if err := runReservationTask(i, a, logdogOutput, ta); err != nil {
+			return errors.Wrap(err, "run reservation task")
+		}
 	} else if isDeployTask(a.taskName) {
 		if err := runDeployTask(i, a.deployActions, logdogOutput, ta); err != nil {
 			return errors.Wrap(err, "run deploy task")
@@ -187,6 +195,11 @@ func getAdminTask(name string) (task string, ok bool) {
 		return strings.TrimPrefix(name, "admin_"), true
 	}
 	return "", false
+}
+
+// isReservationTask is a dummy at the moment
+func isReservationTask(_ string) bool {
+	return false
 }
 
 // isDeployTask determines if the given task name corresponds to a deploy task.
@@ -224,6 +237,54 @@ func runTest(i *harness.Info, a *args, logdogOutput io.Writer, ta lucifer.TaskAr
 	}
 	if lr.TestsFailed > 0 {
 		return errors.Errorf("%d tests failed", lr.TestsFailed)
+	}
+	return nil
+}
+
+// runReservationTask manages prejob tasks for a multi-DUT task's additional
+// DUTs, holds the host and DUT reserved for the duration of the reservation,
+// then performs hostinfo updates and cleanup after the test.completes or cancels
+func runReservationTask(i *harness.Info, a *args, logdogOutput io.Writer, ta lucifer.TaskArgs) (err error) {
+	// TODO(jkop): Not implemented yet, see go/fatreservation
+	defer reservation.SignalStop(i)
+
+	// TODO(ayatane): Always reboot before a reservation for now.
+	tc := prejobTaskControl{
+		runReset:     true,
+		rebootBefore: RebootAlways,
+	}
+	r := lucifer.ReservationTaskArgs{
+		TaskArgs: ta,
+		Host:     i.DUTName,
+		Task:     a.taskName,
+		// TODO(ayatane): hostDirty, hostProtected not implemented
+		PrejobTask:       choosePrejobTask(tc, true, false),
+		XProvisionLabels: a.xProvisionLabels,
+	}
+
+	var cmd *exec.Cmd
+	if r.PrejobTask != constants.NoTask || len(r.XProvisionLabels) > 0 {
+		cmd = lucifer.ReservationTaskPrejobCommand(i.LuciferConfig(), r)
+	} else {
+		cmd = NoOpCommand
+	}
+	f := event.ForwardAbortSignal(r.AbortSock)
+	defer f.Close()
+	_, err = runLuciferCommand(i, logdogOutput, cmd)
+	if err != nil {
+		return errors.Wrap(err, "prejob lucifer run failed")
+	}
+
+	// TODO(jkop): Not implemented yet, see go/fatreservation
+	reservation.rpc.Notify(i, r)
+
+	// TODO(jkop): Not implemented yet, see go/fatreservation
+	reservation.SignalWait(i)
+
+	cmd2 := lucifer.ReservationTaskPostjobCommand(i.LuciferConfig(), r)
+	_, err = runLuciferCommand(i, logdogOutput, cmd2)
+	if err != nil {
+		return errors.Wrap(err, "postjob lucifer run failed")
 	}
 	return nil
 }

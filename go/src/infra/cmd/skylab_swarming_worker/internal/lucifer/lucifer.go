@@ -125,6 +125,46 @@ func AdminTaskCommand(c Config, a AdminTaskArgs) *exec.Cmd {
 	return cmd
 }
 
+// Args needed for a reservation task
+type ReservationTaskArgs struct {
+	AdminTaskArgs
+	PrejobTask       constants.AdminTaskType
+	XProvisionLabels []string
+}
+
+// ReservationTaskPrejobCommand handles job selection and command assembly for the tasks needed
+// to be run for a reserved host before it is ready for the multi-DUT test it is reserved for.
+func ReservationTaskPrejobCommand(c Config, a ReservationTaskArgs) *exec.Cmd {
+
+	if len(a.XProvisionLabels) == 0 {
+		// No provision needed, do prejob task
+		adminArgs := a.AdminTaskArgs
+		adminArgs.Task = strings.ToLower(a.PrejobTask.String())
+		return AdminTaskCommand(c, adminArgs)
+	}
+
+	p := filepath.Join(c.BinDir, "lucifer")
+
+	args := make([]string, 0, 20)
+	args = append(args, "provision")
+	args = append(args, "-autotestdir", c.AutotestPath)
+	args = appendCommonArgs(args, a.TaskArgs)
+
+	args = append(args, "-host", a.Host)
+	args = append(args, "-task-name", a.Task)
+
+	if a.PrejobTask != constants.NoTask {
+		args = append(args, "-x-prejob-task", strings.ToLower(a.PrejobTask.String()))
+	}
+	args = append(args, "-x-provision-labels", strings.Join(a.XProvisionLabels, ","))
+
+	cmd := exec.Command(p, args...)
+	return cmd
+}
+func ReservationTaskPostjobCommand(c Config, a ReservationTaskArgs) *exec.Cmd {
+	return exec.Command("")
+}
+
 // DeployTaskArgs contains the arguments for creating a lucifer deploytask
 // command.
 type DeployTaskArgs struct {
