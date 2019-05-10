@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5ce94809_90610db6",
+        "filename": "infra/tools/dockerbuild/dockcross.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-10T07:19:48Z",
+      "side": 1,
+      "message": "seems like a huge bump.",
+      "range": {
+        "startLine": 385,
+        "startChar": 3,
+        "endLine": 385,
+        "endChar": 19
+      },
+      "revId": "a46af5a2c3d7c03ad2dd1dd5d0eca004199fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22880fe2_52c864db",
+        "filename": "infra/tools/dockerbuild/platform.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-10T07:19:48Z",
+      "side": 1,
+      "message": "I\u0027ll soon be shouting like Balmer \u0027 \u0027.join([\u0027attrs!\u0027]*100)",
+      "revId": "a46af5a2c3d7c03ad2dd1dd5d0eca004199fc7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
