@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "a44af985_a4b453c5",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-timestamp/chops-timestamp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-10T23:48:21Z",
+      "side": 1,
+      "message": "(Marking as resolved)",
+      "parentUuid": "9c4f1e9d_53256fb2",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8b88fc4_e2acd5d8",
         "filename": "appengine/monorail/static_src/elements/chops/chops-timestamp/chops-timestamp.js",
         "patchSetId": 1
@@ -119,6 +137,24 @@
       "side": 1,
       "message": "Hmm, seems like declaring properties is mostly for triggering updates.",
       "parentUuid": "9e5778cb_00ad1a5d",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60faae15_7df5f733",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-timestamp/chops-timestamp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-10T23:48:21Z",
+      "side": 1,
+      "message": "Thanks for bringing up that point. Upon thinking about it more, I decided to switch this to use setAttribute instead of binding to a property.",
+      "parentUuid": "86969607_14001e9e",
       "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -210,6 +246,24 @@
       "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4eaed98_c3939f37",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-code-font-toggle/mr-code-font-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-10T23:48:21Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ba5cd52d_2b3676ed",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
