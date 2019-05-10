@@ -63,7 +63,7 @@ suite('chospdash-app', () => {
             '"services":[], ' +
             '"nonslaServices":[]}',
       ]);
-    element.$.ajax.generateRequest();
+    element._refreshData();
     server.respond();
 
     flush(() => {
