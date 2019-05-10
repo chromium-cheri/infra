@@ -168,6 +168,12 @@ class WorkEnv(object):
       raise permissions.PermissionException(
           'User is not allowed to edit this hotlist')
 
+  def _AssertUserCanAdministerHotlist(self, hotlist):
+    if not permisisons.CanAdminister(
+        self.mc.auth.effective_ids, self.mc.perms, hotlist):
+      raise permissions.PermissionException(
+          'User is not allowed to make admin changes to this hotlist')
+
   ### Site methods
 
   # FUTURE: GetSiteReadOnlyState()
@@ -1727,6 +1733,36 @@ class WorkEnv(object):
   # FUTURE: DeleteGroup()
 
   ### Hotlist methods
+
+  def TransferHotlistOwnership(
+      self, hotlist, new_owner_id, remain_editor=True):
+    """Transfers ownership of a hotlist to a new owner.
+
+    Args:
+      hotlist: hotlist to be updated.
+      new_owner_id: the user id of the new owner.
+      remain_editor: True if the old hotlist owners should remain on the
+        hotlist as an editor.
+
+    Raises:
+      PermissionException: Signed in user does not have permission to make
+        this change.
+    """
+    if not self.mc.auth.user_id:
+      raise permissions.PermissionException('Anon cannot make changes')
+    self._AssertUserCanAdministerHotlist(self, hotlist)
+    if self.services.features.LookupHotlistIDs(
+        self.mc.cnxn, [hotlist.name], [new_owner_id]):
+      raise exceptions.InputException(
+          'This user already owns a hotlist with this name')
+
+    (_, editor_ids, follower_ids) = hotlist_helpers.MembersWithoutGivenIDs(
+        hotlist, [new_owner_id] + hotlist.owner_ids)
+    if remain_editor:
+      editor_ids.extend(hotlist.owner_ids)
+    self.services.features.UpdateHotlistRoles(
+        self.mc.cnxn, hotlist.hotlist_id, [new_owner_id],
+        editor_ids, follower_ids, commit=commit)
 
   def ExpungeHotlists(self, _hotlist_ids):
     # self.services.star.ExpungeHotlistsInStar
