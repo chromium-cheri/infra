@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "86969607_14001e9e",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-timestamp/chops-timestamp.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T21:27:27Z",
+      "side": 1,
+      "message": "Hmm, seems like declaring properties is mostly for triggering updates.",
+      "parentUuid": "9e5778cb_00ad1a5d",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0484955_34c450bc",
         "filename": "appengine/monorail/static_src/elements/chops/chops-toggle/chops-toggle.js",
         "patchSetId": 1
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "I\u0027ve been doing this style just in case we wanted to move these functions back into helpers that have variables passed in as arguments down the road. But it\u0027s easy to change either way. WDYT about switching to object destructuring instead? ie: \n\nconst {prefs, initialValue} \u003d this;",
       "parentUuid": "beab1377_3c4fd82f",
+      "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba5cd52d_2b3676ed",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-code-font-toggle/mr-code-font-toggle.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T21:27:27Z",
+      "side": 1,
+      "message": "Eh, all ways are fine.",
+      "parentUuid": "8baf4537_ddb16f80",
       "revId": "a52acf67912f2139f2ad7a1bea4367299237a205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
