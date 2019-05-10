@@ -9,6 +9,7 @@ import * as issue from './issue.js';
 import * as project from './project.js';
 import * as user from './user.js';
 import * as ui from './ui.js';
+import * as env from './env.js';
 
 // Actions
 const RESET_STATE = 'RESET_STATE';
@@ -18,7 +19,7 @@ const RESET_STATE = 'RESET_STATE';
   issue: Object,
   project: Object,
   user: Object,
-
+  env: Object,
   ui: Object,
 }
 */
@@ -28,7 +29,7 @@ const reducer = combineReducers({
   issue: issue.reducer,
   project: project.reducer,
   user: user.reducer,
-
+  env: env.reducer,
   ui: ui.reducer,
 });
 

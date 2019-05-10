@@ -1,24 +1,18 @@
 import {assert} from 'chai';
 import sinon from 'sinon';
 
-import MonorailTSMon, {PAGE_TYPES} from './monorail-ts-mon.js';
+import {getGlobalClient, generateClientId} from './monorail-ts-mon.js';
 
 describe('MonorailTSMon', () => {
   let mts;
 
   beforeEach(() => {
-    window.CS_env = {
+    const env = {
       token: 'rutabaga-token',
       tokenExpiresSec: 1234,
-      app_version: 'rutabaga-version',
+      appVersion: 'rutabaga-version',
     };
-    window.chops = {rpc: {PrpcClient: sinon.spy()}};
-    MonorailTSMon.prototype.disableAfterNextFlush = sinon.spy();
-    mts = new MonorailTSMon();
-  });
-
-  afterEach(() => {
-    delete window.CS_env;
+    mts = getGlobalClient(env);
   });
 
   describe('constructor', () => {
@@ -29,14 +23,10 @@ describe('MonorailTSMon', () => {
     it('sets a client ID', () => {
       assert.isNotNull(mts.clientId);
     });
-
-    it('disables sending after next flush', () => {
-      sinon.assert.calledOnce(mts.disableAfterNextFlush);
-    });
   });
 
   it('generateClientId', () => {
-    const clientID = MonorailTSMon.generateClientId();
+    const clientID = generateClientId();
     assert.isNaN(clientID);
     const clientIDNum = parseInt(clientID, 32);
     assert.isNotNaN(clientIDNum);
@@ -77,11 +67,11 @@ describe('MonorailTSMon', () => {
   describe('recordPageLoadTiming', () => {
     beforeEach(() => {
       mts.pageLoadMetric = {add: sinon.spy()};
-      sinon.stub(MonorailTSMon, 'isPageVisible').callsFake(() => (true));
+      sinon.stub(mts, 'isPageVisible').callsFake(() => (true));
     });
 
     afterEach(() => {
-      MonorailTSMon.isPageVisible.restore();
+      mts.isPageVisible.restore();
     });
 
     it('records page load on issue list page', () => {
@@ -129,8 +119,8 @@ describe('MonorailTSMon', () => {
     });
 
     it('records page load on issue detail page if under threshold', () => {
-      MonorailTSMon.isPageVisible.restore();
-      sinon.stub(MonorailTSMon, 'isPageVisible').callsFake(() => (false));
+      mts.isPageVisible.restore();
+      sinon.stub(mts, 'isPageVisible').callsFake(() => (false));
       window.performance = {
         timing: {
           navigationStart: 1000,
@@ -154,12 +144,8 @@ describe('MonorailTSMon', () => {
 
   describe('getGlobalClient', () => {
     it('only creates one global client', () => {
-      delete window.__tsMonClient;
-      const client1 = MonorailTSMon.getGlobalClient();
-      assert.equal(client1, window.__tsMonClient);
-
-      const client2 = MonorailTSMon.getGlobalClient();
-      assert.equal(client2, window.__tsMonClient);
+      const client1 = getGlobalClient();
+      const client2 = getGlobalClient();
       assert.equal(client2, client1);
     });
   });

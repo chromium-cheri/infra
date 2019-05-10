@@ -2,22 +2,19 @@ import {assert} from 'chai';
 import sinon from 'sinon';
 
 import ClientLogger from './client-logger.js';
-import MonorailTSMon from './monorail-ts-mon.js';
 
 describe('ClientLogger', () => {
   const startedKey = 'ClientLogger.rutabaga.started';
   let c;
 
   beforeEach(() => {
-    window.CS_env = {
+    const env = {
       token: 'rutabaga-token',
       tokenExpiresSec: 1234,
-      app_version: 'rutabaga-version',
+      appVersion: 'rutabaga-version',
     };
-    window.chops = {rpc: {PrpcClient: sinon.spy()}};
     window.ga = sinon.spy();
-    MonorailTSMon.prototype.disableAfterNextFlush = sinon.spy();
-    c = new ClientLogger('rutabaga');
+    c = new ClientLogger('rutabaga', env);
   });
 
   afterEach(() => {
@@ -119,7 +116,8 @@ describe('ClientLogger', () => {
 
       sinon.assert.calledOnce(autocompleteMetric.add);
       assert.isNumber(autocompleteMetric.add.getCall(0).args[0]);
-      assert.isString(autocompleteMetric.add.getCall(0).args[1].get('client_id'));
+      assert.isString(
+        autocompleteMetric.add.getCall(0).args[1].get('client_id'));
       assert.equal(autocompleteMetric.add.getCall(0).args[1].get('host_name'),
         'rutabaga-version');
     });
