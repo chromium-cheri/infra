@@ -1728,6 +1728,21 @@ class WorkEnv(object):
 
   ### Hotlist methods
 
+  def TransferHotlistOwnership(
+      self, hostlist_id, new_owner_id, remain_editor=True):
+    """Transfers ownership of a hotlist to a new owner.
+
+    Args:
+      hotlist_id: id of the hotlist being changed.
+      new_owner_id: the user id of the new owner.
+      remain_editor: True if the old hotlist owners should remain on the
+        hotlist as an editor.
+
+    Raises:
+      PermissionException: Signed in user does not have permission to make
+        this change.
+    """
+
   def ExpungeHotlists(self, _hotlist_ids):
     # self.services.star.ExpungeHotlistsInStar
     # self.services.user.ExpungeHotlistsInUsers
