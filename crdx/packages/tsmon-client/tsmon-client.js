@@ -2,12 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-(function(window) {
-  "use strict";
   const FLUSH_THRESHOLD_MS = 60 * 1000;
 
   // ValueType enum:
-  const ValueType = Object.freeze({
+ export const ValueType = Object.freeze({
     NON_CUMULATIVE_INT: 0,
     CUMULATIVE_INT: 1,
     NON_CUMULATIVE_FLOAT: 2,
@@ -19,7 +17,7 @@
   });
 
   // FieldType enum:
-  const FieldType = Object.freeze({
+ export const FieldType = Object.freeze({
     STRING: 1, // These begin at 1 instead of 0. Shrug.
     INT: 2,
     BOOL: 3
@@ -76,7 +74,7 @@
     let stringTest = tsm.string('frontend/string_test');
     stringTest.set('foo');
   */
-  class TSMonClient {
+  export class TSMonClient {
     /**
      * @constructor
      */
@@ -449,7 +447,7 @@
   /**
    * A base class for different metric types.
    */
-  class TSMetric {
+  export class TSMetric {
     /**
      * @constructor
      * @param {TSMonClient} tsMon
@@ -476,7 +474,7 @@
     }
   }
 
-  class TSAdder extends TSMetric {
+  export class TSAdder extends TSMetric {
     /**
      * @param {*} v value
      * @param {Map<String, *>} fields map of field name to field value
@@ -486,7 +484,7 @@
     }
   }
 
-  class TSSetter extends TSMetric {
+export  class TSSetter extends TSMetric {
     /**
      * @param {*} v value
      * @param {Map<String, *>} fields map of field name to field value
@@ -496,7 +494,7 @@
     }
   }
 
-  class TSCumulativeDistribution extends TSAdder {
+ export class TSCumulativeDistribution extends TSAdder {
     constructor(tsMon, vt, name, desc, metadata, fields, bucketer) {
       super(tsMon, vt, name, desc, metadata, fields);
       this.bucketer = bucketer || TSMonClient.geometricBucketer();
@@ -507,7 +505,7 @@
     }
   }
 
-  class TSNonCumulativeDistribution extends TSSetter {
+export  class TSNonCumulativeDistribution extends TSSetter {
     constructor(tsMon, vt, name, desc, metadata, fields, bucketer) {
       super(tsMon, vt, name, desc, metadata, fields);
       this.bucketer = bucketer || TSMonClient.geometricBucketer();
@@ -521,7 +519,7 @@
 
 
   /** Distribution is a value type for distribution metrics. */
-  class Distribution {
+export  class Distribution {
     constructor(bucketer) {
       this.bucketer = bucketer;
       this.sum = 0;
@@ -538,7 +536,7 @@
     }
   }
 
-  class Bucketer {
+export  class Bucketer {
     constructor(width, growthFactor, numFiniteBuckets, opt_scale) {
       this.width = width;
       if (numFiniteBuckets < 0) {
@@ -617,14 +615,3 @@
       return [this._lowerBounds[bucket], this._lowerBounds[bucket + 1]];
     }
   }
-
-  // Export variables onto window.chops.tsmon.
-  window.chops = window.chops || {};
-  window.chops.tsmon = window.chops.tsmon || {};
-  Object.assign(window.chops.tsmon, {
-    Distribution,
-    TSMonClient,
-    ValueType,
-    FieldType
-  });
-})(window);
