@@ -4,8 +4,6 @@
 
 import {assert} from 'chai';
 import {MrIssueMetadata} from './mr-issue-metadata.js';
-import {flush} from '@polymer/polymer/lib/utils/flush';
-
 
 let element;
 
@@ -23,7 +21,7 @@ describe('mr-issue-metadata', () => {
     assert.instanceOf(element, MrIssueMetadata);
   });
 
-  it('labels render', () => {
+  it('labels render', async () => {
     element.issue = {
       labelRefs: [
         {label: 'test'},
@@ -35,7 +33,7 @@ describe('mr-issue-metadata', () => {
       ['test', {label: 'test', docstring: 'this is a docstring'}],
     ]);
 
-    flush();
+    await element.updateComplete;
 
     const labels = element.shadowRoot.querySelectorAll('.label');
 
