@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b6e25f4_a8956990",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-10T22:06:05Z",
+      "side": 1,
+      "message": "The intermediate variable here doesn\u0027t seem to be providing any value.  Just do\n\n task :\u003d taskInfo{\n   Name: c.image + \"-\" + suiteName,\n }\n if c.taskName !\u003d \"\" {\n    task.Name \u003d c.taskName\n }\n\nOr flip it around",
+      "revId": "d7bf4147e6895fc9e023f304cbae6ed6e7742381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
