@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import AutoRefreshPrpcClient from 'prpc.js';
+import {prpcClient} from 'prpc-client-instance.js';
 
 const DEFAULT_NUM_DAYS = 30;
 
@@ -34,10 +34,6 @@ export default class MrChart extends HTMLElement {
     this.searchLimitEl = shadowRoot.getElementById('search-limit-message');
 
     this.dispatchEvent(new Event('chartLoaded'));
-
-    // Set up pRPC client.
-    this.prpcClient = new AutoRefreshPrpcClient(
-      window.CS_env.token, window.CS_env.tokenExpiresSec);
 
     // Get initial date.
     const endDate = MrChart.getEndDate();
@@ -140,7 +136,7 @@ export default class MrChart extends HTMLElement {
         query: query,
         cannedQuery: cannedQuery,
       };
-      const callPromise = this.prpcClient.call('monorail.Issues',
+      const callPromise = prpcClient.call('monorail.Issues',
         'IssueSnapshot', message);
       return callPromise.then((response) => {
         resolve({

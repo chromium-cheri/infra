@@ -22,10 +22,7 @@ module.exports = function(config) {
         reporter: 'html',
         ui: 'bdd',
         checkLeaks: true,
-        // __tsMonClient probably shouldn't be allowed to
-        // leak between tests, but locating the current source of these
-        // leaks has proven quite difficult.
-        globals: ['CS_env', '__tsMonClient', 'ga', 'Color', 'Chart'],
+        globals: ['ga', 'Color', 'Chart'],
       },
     },
 
