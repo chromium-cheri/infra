@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66d40655_f385531f",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/prpc.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-10T23:14:03Z",
+      "side": 1,
+      "message": "FYI after this lands: https://chromium-review.googlesource.com/c/infra/infra/+/1604256 and we update the npm version for @chopsui/prpc-client, you should switch this to use something like \n\nimport {PrpcClient} from \u0027@chopsui/prpc-client\u0027;\n\nand remove references to window.chops.*, just calling `new PrpcClient(...)` etc.\n\nJust FYI; this is fine for now.",
+      "revId": "b01891325460a00e9554dc8dcb0d45abd866d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473b46b8_1722bb6b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-10T23:14:03Z",
+      "side": 1,
+      "message": "tab char?",
+      "revId": "b01891325460a00e9554dc8dcb0d45abd866d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
