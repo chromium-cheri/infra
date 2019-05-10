@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1331d217_9149f0ed",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 15
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-10T23:21:08Z",
+      "side": 1,
+      "message": "GetLiveAnnouncements and GetAllAnnouncementsPlatforms both return []*dashpb.Announcement. \nI did that because it seemed like the most ideal way to keep all the platforms tied to the correct announcement. Otherwise I would have returned BundledAnnouncements.\n\nTo keep everything consistent I thought CreateLiveAnnouncement should also return dashpb.Announcement.\n\nWhat\u0027s your opinion on GetLiveAnnouncements returning the proto forms?",
+      "parentUuid": "5660d373_1757875b",
+      "revId": "0436218f17c73e31381d81697af7577f4f7f1f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "85c6f114_2389b2a4",
         "filename": "go/src/infra/appengine/dashboard/frontend/announcementsservice.go",
         "patchSetId": 15
