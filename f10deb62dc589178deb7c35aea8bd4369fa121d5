@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "89dc6f1a_215721da",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-account-dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T01:04:30Z",
+      "side": 1,
+      "message": "I\u0027ve been using attribute bindings wherever I can. I don\u0027t know what the \"right\" thing is, it\u0027ll come down to a style decision.",
+      "parentUuid": "8b60feeb_f11de872",
+      "range": {
+        "startLine": 30,
+        "startChar": 10,
+        "endLine": 30,
+        "endChar": 14
+      },
+      "revId": "f10deb62dc589178deb7c35aea8bd4369fa121d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f689cd7c_1deb2c2e",
         "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-dropdown.js",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "642ed11a_a577c1d9",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T01:04:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f689cd7c_1deb2c2e",
+      "range": {
+        "startLine": 102,
+        "startChar": 29,
+        "endLine": 102,
+        "endChar": 45
+      },
+      "revId": "f10deb62dc589178deb7c35aea8bd4369fa121d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1694c5fa_7dc2fb5a",
         "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-dropdown.js",
         "patchSetId": 2
@@ -91,6 +139,30 @@
       "revId": "f10deb62dc589178deb7c35aea8bd4369fa121d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1abb91b_40084636",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-dropdown/mr-dropdown.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-10T01:04:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1694c5fa_7dc2fb5a",
+      "range": {
+        "startLine": 109,
+        "startChar": 20,
+        "endLine": 109,
+        "endChar": 27
+      },
+      "revId": "f10deb62dc589178deb7c35aea8bd4369fa121d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
