@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b618cde3_61c804ac",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-comment-content.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-10T22:26:23Z",
+      "side": 1,
+      "message": "I think this is quite a bit nicer with a switch. Thanks!",
+      "revId": "96a47100bf8a17fa4e2b96975d4b682dcf72175a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3b9f0d4c_a8c52068",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-comment-content/mr-description.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-10T22:26:23Z",
+      "side": 1,
+      "message": "I like the idea of moving non class helpers outside of the class code. I haven\u0027t been doing it myself, but I might start doing that as well.",
+      "range": {
+        "startLine": 96,
+        "startChar": 0,
+        "endLine": 96,
+        "endChar": 34
+      },
+      "revId": "96a47100bf8a17fa4e2b96975d4b682dcf72175a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
