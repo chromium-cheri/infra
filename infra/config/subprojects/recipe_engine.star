@@ -65,6 +65,8 @@ recipes.roll_trybots(
         'skiabuildbot',
     ],
     cq_group = 'recipes-py cq',
+    # TODO(tandrii): make this default for rollres and remove from here.
+    os = 'Ubuntu-16.04',
 )
 
 
