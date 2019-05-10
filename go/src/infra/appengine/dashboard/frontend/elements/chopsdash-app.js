@@ -12,6 +12,7 @@ import '@polymer/iron-ajax/iron-ajax.js';
 import {timeOut} from '@polymer/polymer/lib/utils/async.js';
 import {html} from '@polymer/polymer/lib/utils/html-tag.js';
 import {PolymerElement} from '@polymer/polymer/polymer-element.js';
+import PrpcClient from 'prpc.js';
 
 import 'last-updated-message.js';
 import 'tree-status.js';
@@ -53,17 +54,6 @@ export class ChopsdashApp extends PolymerElement {
       }
     </style>
     <link rel="stylesheet" type="text/css" href="/static/icons.css">
-    <iron-ajax
-      id="ajax"
-      url="/prpc/dashboard.ChopsServiceStatus/GetAllServicesData"
-      method="POST"
-      content-type="application/json"
-      accept="json"
-      json-prefix=")]}'"
-      on-response="_refreshCountdown"
-      handle-as="json"
-      last-response="{{ajaxResponse}}"
-      ></iron-ajax>
     <div id="app">
       <app-header reveals effects="waterfall">
         <app-toolbar>
@@ -114,11 +104,15 @@ export class ChopsdashApp extends PolymerElement {
 
   ready() {
     super.ready();
-    this._refreshData();
+    //this._refreshData();
   }
 
   static get properties() {
     return {
+      prpcClient: {
+	type: Object,
+	value: new PrpcClient(),
+      },
       isGoogler: {
         type: Boolean,
         value: false,
@@ -143,12 +137,10 @@ export class ChopsdashApp extends PolymerElement {
       // Services that are not covered by an SLA.
       nonSLAServices: {
         type: Array,
-        computed: '_updateNonSLAServices(ajaxResponse)'
       },
       // Services covered by an SLA.
       services: {
         type: Array,
-        computed: '_updateServices(ajaxResponse)'
       },
       user: {
         type: String,
@@ -157,9 +149,15 @@ export class ChopsdashApp extends PolymerElement {
   }
 
   _refreshData() {
-    let body = {uptoTime: Math.floor(this.latestDateTs / 1000)};
-    this.$.ajax.body = JSON.stringify(body);
-    this.$.ajax.generateRequest();
+    const message = {uptoTime: Math.floor(this.latestDateTs / 1000)};
+    const promise = this.prpcClient.call(
+	'dashboard.ChopsServiceStatus', 'GetAllServicesData', message)
+    promise.then((resp) => {
+      this.nonSLAServices = resp.nonslaServices;
+      this.services = resp.services;
+    }, (error) => {
+      console.log(error);
+    });
   }
 
   _refreshCountdown() {
@@ -178,14 +176,6 @@ export class ChopsdashApp extends PolymerElement {
         this.set('lastUpdated.relativeTime', lastRefresh + 1);
         this._countdown(lastRefresh + 1); }, update_message_time);
     }
-  }
-
-  _updateServices(jsonData) {
-    return jsonData.services;
-  }
-
-  _updateNonSLAServices(jsonData) {
-    return jsonData.nonslaServices;
   }
 }
 customElements.define(ChopsdashApp.is, ChopsdashApp);
