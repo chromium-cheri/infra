@@ -404,6 +404,30 @@
     },
     {
       "key": {
+        "uuid": "45648044_4aaeb43f",
+        "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-10T00:23:39Z",
+      "side": 1,
+      "message": "Updated the Rotations to ListRotations. \n\nAs for getting all of the configuration and \u0027Get\u0027\n\nThis CL is for the \"OncallInfo\" service, this should be Read-Only, usable by other applications to get OncallInformation. \n\nWith this one in there will be other RPC services added for administrators, members and shift owners. That\u0027s where full information and CRUD interfaces could be added.",
+      "parentUuid": "7bc22d30_a0a91623",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 55
+      },
+      "revId": "dda8885d0804afb152628b8f9c8b8c94247529e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7a782fcd_22720c65",
         "filename": "go/src/infra/appengine/rotang/proto/oncallinfo/oncallinfo.proto",
         "patchSetId": 6
