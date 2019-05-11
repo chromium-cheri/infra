@@ -1,0 +1,81 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0572a132_1e825927",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-11T02:43:23Z",
+      "side": 1,
+      "message": "Convert",
+      "range": {
+        "startLine": 118,
+        "startChar": 16,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3766a84_538c4cc0",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-11T02:43:23Z",
+      "side": 1,
+      "message": "I\u0027d try to split this one.",
+      "parentUuid": "7a014579_c77e75b6",
+      "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "05eb6635_a1c09a86",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-11T02:43:23Z",
+      "side": 1,
+      "message": "I\u0027d try to split this somehow.",
+      "parentUuid": "294c4f2c_a7d9a59b",
+      "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ae5f53d0_e51c4ede",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-11T02:43:23Z",
+      "side": 1,
+      "message": "\u003e Line 190 exceeds the maximum line length of 80.\n\u003e To disable, add: // eslint-disable-line max-len\n\nPlease Fix",
+      "parentUuid": "aba0c394_ec2bc24c",
+      "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
