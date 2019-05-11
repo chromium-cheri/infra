@@ -123,9 +123,12 @@ class BuildRequest(_BuildRequestBase):
             ),
         ),
         critical=sbr.critical,
-        exe=sbr.exe,
     )
     build_proto.create_time.FromDatetime(now)
+
+    if sbr.exe.cipd_version:
+      build_proto.exe.cipd_version = sbr.exe.cipd_version
+      build_proto.exe.cipd_version_canary = sbr.exe.cipd_version
 
     if sbr.HasField('gitiles_commit'):
       build_proto.input.gitiles_commit.CopyFrom(sbr.gitiles_commit)

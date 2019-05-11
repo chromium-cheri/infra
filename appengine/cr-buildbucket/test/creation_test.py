@@ -151,6 +151,11 @@ class CreationTest(testing.AppengineTestCase):
     build = self.add(dict(critical=common_pb2.YES))
     self.assertEqual(build.proto.critical, common_pb2.YES)
 
+  def test_exe_version(self):
+    build = self.add(dict(exe=dict(cipd_version='old')))
+    self.assertEqual(build.proto.exe.cipd_version, 'old')
+    self.assertEqual(build.proto.exe.cipd_version_canary, 'old')
+
   def test_properties(self):
     props = {'foo': 'bar', 'qux': 1}
     prop_struct = bbutil.dict_to_struct(props)
