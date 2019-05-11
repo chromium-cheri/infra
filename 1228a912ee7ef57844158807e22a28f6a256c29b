@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "130a9a78_5a55fbac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-11T01:39:36Z",
+      "side": 1,
+      "message": "+dburger, +jclinton: how likely do 2 child builds (with the same parent build) both fail at build_packages but with different targets?\n\nIf you\u0027d expect that to be very rare, we could potentially group failures at step level.",
+      "range": {
+        "startLine": 14,
+        "startChar": 2,
+        "endLine": 14,
+        "endChar": 21
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9a0959d_b37eab9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-11T01:39:36Z",
+      "side": 1,
+      "message": "+dburger, +jclinton, this is the approach I have in mind right now. Though there\u0027re other alternatives like:\n1. if any failure finds a matching group, Findit will not start a new analysis and use the matching group directly.\n2. if any failure doesn\u0027t find a matching group, Findit will start an analysis for all the compile failures, and not use the matching group(s).\n\nLet me know which one makes the most sense to you. \n\nI think the decision is also based on how likely 2 builds fail to compile different targets within the same regression range.",
+      "range": {
+        "startLine": 16,
+        "startChar": 93,
+        "endLine": 16,
+        "endChar": 176
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
