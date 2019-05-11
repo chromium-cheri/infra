@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c806509f_f6c7b20c",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-11T00:04:47Z",
+      "side": 1,
+      "message": "This is how it\u0027s done in autolink.py\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/features/autolink.py?l\u003d588",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 17
+      },
+      "revId": "b041c694683a3bae656480d7f001d5701521beff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
