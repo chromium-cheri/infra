@@ -22,6 +22,30 @@
       "revId": "977e3f189a2fa4376fc9e9097f6ebcd5874e8917",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a77eeaf9_2478676d",
+        "filename": "go/src/infra/appengine/arquebus/app/config/config.proto",
+        "patchSetId": 6
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-12T08:18:48Z",
+      "side": 1,
+      "message": "Done. I will capitalize the task status enums in a separate CL, e.g., Succeeded, Failed, etc",
+      "parentUuid": "56db3dc1_13e5279d",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 47,
+        "endChar": 3
+      },
+      "revId": "977e3f189a2fa4376fc9e9097f6ebcd5874e8917",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
