@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "209972c7_515447ca",
+        "filename": "go/src/infra/appengine/rotang/pkg/algo/random.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-05-13T16:38:49Z",
+      "side": 1,
+      "message": "\u003e \"consideres\" is a possible misspelling of \"considered\" or \"considers\".\n\nPlease Fix",
+      "parentUuid": "6915fd98_bc1f4787",
+      "range": {
+        "startLine": 23,
+        "startChar": 41,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "bde19af2d9a3274c73e1895cf919fad1b902027d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
