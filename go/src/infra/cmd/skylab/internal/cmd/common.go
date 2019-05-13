@@ -194,7 +194,7 @@ var retryableCodes = map[int]bool{
 // a retryable googleapi.Error error code.
 //
 // The function is retried up to maxAttempts times, or until the supplied
-// context expires.
+// context expires, with 1s sleeps between tries.
 //
 // If any attempt returns a non-retryable error or a non-googleapi error,
 // then that error is returned.
@@ -203,19 +203,13 @@ var retryableCodes = map[int]bool{
 //
 // TODO(akeshet): Don't roll our own retry function if we can avoid it. Or, if
 // we really must roll our own, add exponential backoff to it.
-func withGoogleAPIRetries(ctx context.Context, maxAttempts int, f func() error) error {
+func withGoogleAPIRetries(ctx context.Context, maxAttempts int, f func(context.Context) error) error {
 	if maxAttempts < 1 {
 		panic("maxAttempts must be >1")
 	}
 	var err error
 	for i := 0; i < maxAttempts; i++ {
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		default:
-		}
-
-		err = f()
+		err = f(ctx)
 		if err == nil {
 			return nil
 		}
@@ -226,6 +220,11 @@ func withGoogleAPIRetries(ctx context.Context, maxAttempts int, f func() error) 
 		if retryableCodes[apiErr.Code] {
 			return err
 		}
+		select {
+		case <-ctx.Done():
+			return ctx.Err()
+		case <-time.After(1 * time.Second):
+		}
 	}
 	return err
 }
@@ -234,7 +233,7 @@ func withGoogleAPIRetries(ctx context.Context, maxAttempts int, f func() error) 
 // transient errors.
 func swarmingCreateTaskWithRetries(ctx context.Context, s *swarming.Service, req *swarming.SwarmingRpcsNewTaskRequest) (*swarming.SwarmingRpcsTaskRequestMetadata, error) {
 	var resp *swarming.SwarmingRpcsTaskRequestMetadata
-	createTask := func() error {
+	createTask := func(ctx context.Context) error {
 		var err error
 		resp, err = s.Tasks.New(req).Context(ctx).Do()
 		return err
