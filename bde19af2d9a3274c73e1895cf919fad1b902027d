@@ -23,6 +23,30 @@
       "revId": "bde19af2d9a3274c73e1895cf919fad1b902027d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "def171fd_9c483d0d",
+        "filename": "go/src/infra/appengine/rotang/pkg/algo/random.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-13T23:10:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "209972c7_515447ca",
+      "range": {
+        "startLine": 23,
+        "startChar": 41,
+        "endLine": 23,
+        "endChar": 51
+      },
+      "revId": "bde19af2d9a3274c73e1895cf919fad1b902027d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
