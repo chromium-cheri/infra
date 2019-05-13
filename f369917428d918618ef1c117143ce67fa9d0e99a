@@ -16,6 +16,24 @@
       "revId": "f369917428d918618ef1c117143ce67fa9d0e99a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cb23a57_874db9d5",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-05-13T21:35:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c96702aa_4fc72a65",
+      "revId": "f369917428d918618ef1c117143ce67fa9d0e99a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
