@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83a29110_19f4a4d5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/announcementsservice.go",
+        "patchSetId": 16
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-13T17:17:59Z",
+      "side": 1,
+      "message": "nit: consider placing before announcementsPrelude. I find it more readable this way",
+      "revId": "89fd54e67b905d7f3e10bbfbaec0d41b9c2fff0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
