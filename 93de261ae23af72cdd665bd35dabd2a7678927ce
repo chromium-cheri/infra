@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "354f6b8b_d890fda3",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-13T19:20:19Z",
+      "side": 1,
+      "message": "Done, also added a test for this.",
+      "parentUuid": "0572a132_1e825927",
+      "range": {
+        "startLine": 118,
+        "startChar": 16,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3766a84_538c4cc0",
         "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
         "patchSetId": 1
@@ -37,6 +61,24 @@
       "side": 1,
       "message": "I\u0027d try to split this one.",
       "parentUuid": "7a014579_c77e75b6",
+      "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e187c064_16df5533",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-13T19:20:19Z",
+      "side": 1,
+      "message": "I tried several different thigns to split this one, but wasn\u0027t able to find anything that didn;t end up with ES Lint trying to indent the code oddly. Went ahead and moved these into variables.",
+      "parentUuid": "b3766a84_538c4cc0",
       "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -79,6 +121,24 @@
     },
     {
       "key": {
+        "uuid": "c4d19dab_df845a9e",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-13T19:20:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae5f53d0_e51c4ede",
+      "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1eff5ef0_bb46696c",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
         "patchSetId": 1
@@ -99,6 +159,30 @@
       "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "673970f5_34784829",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-13T19:20:19Z",
+      "side": 1,
+      "message": "This was a bug that existed prior to the upgrade that changing to lit-element revealed. Basically, when rendering the component list in mr-metadata, there would be a null reference error because and array of 2 components might be passed in as [null, null] if the componentDefs for those components weren\u0027t fetched yet. \n\nThis didn\u0027t cause problems before in Polymer because Polymer did null checks on all template variables but Lit-element doesn\u0027t, so we have to be a bit more strict.",
+      "parentUuid": "1eff5ef0_bb46696c",
+      "range": {
+        "startLine": 400,
+        "startChar": 70,
+        "endLine": 400,
+        "endChar": 78
+      },
+      "revId": "93de261ae23af72cdd665bd35dabd2a7678927ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
