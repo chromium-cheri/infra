@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "28be932e_1e2c0122",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-13T23:24:09Z",
+      "side": 1,
+      "message": "+1, I think the particular case we\u0027re trying to solve especially benefits from it.",
+      "parentUuid": "eea8389a_212557a9",
+      "range": {
+        "startLine": 197,
+        "startChar": 28,
+        "endLine": 197,
+        "endChar": 34
+      },
+      "revId": "daee686350c23205ce55dda9989f81c56a6ab737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f88b142a_7a2417fb",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
         "patchSetId": 1
@@ -82,6 +106,30 @@
       "writtenOn": "2019-05-13T21:14:32Z",
       "side": 1,
       "message": "case default:\n  sleep ... seems confusing to mix an eval\u0027d sleep on the default clause ... unless this is a go idiom",
+      "range": {
+        "startLine": 226,
+        "startChar": 9,
+        "endLine": 226,
+        "endChar": 13
+      },
+      "revId": "daee686350c23205ce55dda9989f81c56a6ab737",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d14cc15e_5fd2253a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-13T23:24:09Z",
+      "side": 1,
+      "message": "Your example would not respect cancellation during the sleep.\n\nAs written, we wait either for cancellation or the sleep to elapse, whichever comes first.\nYour example would check for cancellation once and then sleep, during which cancellation is not checked.\n\nThe API is designed for this use case, see the example\n\nhttps://godoc.org/time#After",
+      "parentUuid": "5f46261f_cb7d2179",
       "range": {
         "startLine": 226,
         "startChar": 9,
