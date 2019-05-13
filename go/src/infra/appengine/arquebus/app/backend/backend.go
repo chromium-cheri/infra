@@ -221,7 +221,9 @@ func runAssignerTaskHandler(c context.Context, tqTask proto.Message) error {
 	// If errors occur within searchAndUpdateIssues(), that means either
 	// Monorail is flaky or unavailable. searchAndUpdateIssues() just marks
 	// the Task as failed, and the Task run ends here without retries.
-	issueUpdateErr := searchAndUpdateIssues(c, assigner, task)
+	timedCtx, cancel := context.WithTimeout(c, maxIssueUpdatesExecutionTime)
+	defer cancel()
+	issueUpdateErr := searchAndUpdateIssues(timedCtx, assigner, task)
 	if err := endTaskRun(c, task); err != nil {
 		// If datastore.Put() fails, ignore the error. Returning the error
 		// will cause the TQ task retried and searchAndUpdateIssues() will

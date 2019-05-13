@@ -17,25 +17,76 @@ package backend
 import (
 	"context"
 
-	"go.chromium.org/luci/common/clock"
-
 	"infra/appengine/arquebus/app/backend/model"
+	"infra/monorailv2/api/api_proto"
 )
 
 // searchAndUpdateIssues searches and update issues for the Assigner.
 func searchAndUpdateIssues(c context.Context, assigner *model.Assigner, task *model.Task) error {
-	defer func() { task.Ended = clock.Now(c).UTC() }()
-	assignees, ccs, err := findAssigneeAndCCs(c, assigner)
+	assignee, ccs, err := findAssigneeAndCCs(c, assigner, task)
 	if err != nil {
-		task.Status = model.TaskStatus_Failed
+		task.WriteLog(c, "Failed to find assignees and ccs; %s", err.Error())
+		if c.Err() == context.DeadlineExceeded {
+			task.Status = model.TaskStatus_Aborted
+		} else {
+			task.Status = model.TaskStatus_Failed
+		}
 		return err
 	}
-	if assignees == nil && ccs == nil {
+
+	if assignee == nil && ccs == nil {
 		// early stop if there is no one available to assign or cc issues to.
-		task.WriteLog(c, "No assignee was available.")
+		task.WriteLog(
+			c,
+			"No one was available to be assigned or cc-ed; "+
+				"skipping issue searches and updates.",
+		)
 		task.WasNoopSuccess = true
+		task.Status = model.TaskStatus_Succeeded
+		return nil
+	}
+
+	if issues, err := searchIssues(c, assigner, task); err != nil {
+		task.WriteLog(c, "Failed to search issues; %s", err.Error())
+		if c.Err() == context.DeadlineExceeded {
+			task.Status = model.TaskStatus_Aborted
+		} else {
+			task.Status = model.TaskStatus_Failed
+		}
+		return err
+	} else if nUpdated, err := updateIssues(c, assigner, task, issues, assignee, ccs); err != nil {
+		if c.Err() == context.DeadlineExceeded {
+			// As long as at least one issue has been updated, then it should
+			// be TaskStatus_Succeeded.
+			if nUpdated > 0 {
+				task.Status = model.TaskStatus_Succeeded
+			} else {
+				task.Status = model.TaskStatus_Aborted
+			}
+		} else {
+			task.Status = model.TaskStatus_Failed
+		}
+		return err
+	} else {
+		task.WasNoopSuccess = nUpdated == 0
 	}
 
 	task.Status = model.TaskStatus_Succeeded
 	return nil
+}
+
+func searchIssues(c context.Context, assigner *model.Assigner, task *model.Task) ([]*monorail.Issue, error) {
+	// TODO(crbug/849469) implement me
+	task.WriteLog(c, "No issues have been found.")
+	return nil, nil
+}
+
+func updateIssues(c context.Context, assigner *model.Assigner, task *model.Task, issues []*monorail.Issue, assignee *monorail.UserRef, ccs []*monorail.UserRef) (int, error) {
+	nUpdated := 0
+	for range issues {
+		// TODO(crbug/849469) implement me
+		nUpdated++
+	}
+	task.WriteLog(c, "%d issues have been updated.", nUpdated)
+	return nUpdated, nil
 }
