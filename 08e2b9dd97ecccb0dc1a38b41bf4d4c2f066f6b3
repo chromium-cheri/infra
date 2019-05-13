@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "fb94ee23_6d3e4120",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Good suggestion. Updated.\n\nHere are more context about the cache duration. I want to use the cache to make Arquebus resilient from outages from external services. If RotaNG supported all the options that I want, I would have implemented the following logic.\n\n(1) Each Task Run handler may fetch and query at least 3 shifts, including the current one and 2 more upcoming ones, in case of cache miss. The expiration of each cache entry will be set with the end time of the shift.\n\n(2) A separate cron will run regularly, like every hour.\nThe cron is to periodically check and validate if all the shift caches contain up-to-date information. It will also fetch and query shift information for upcoming periods. As a result,\n- cache entries will be automatically updated with 1 hour delay, in case someone changes the current shift,\n- failures to fetch shift information will not cause Assignment Tasks failed, otherwise the failures continue to happen for 2 or 3 days,\n\nThe current logic with 30 mins of max cache duration wouldn\u0027t be long enough to make Arquebus more resilient from RotaNG outages. I updated it to be 5 mins to simplify the logic. Once RotaNG start providing APIs for more information, I will consider implementing the logic with a longer period of cache duration.",
+      "parentUuid": "c55f9aa1_55bf0923",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa09fa6d_b68220cd",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eda9fd2_0d59cee6",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done, but with one exception - var assignee *monorail.UserRef",
+      "parentUuid": "aa09fa6d_b68220cd",
+      "range": {
+        "startLine": 47,
+        "startChar": 88,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "161a8ae2_05ed7964",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46e86655_cd32abe2",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 33
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "119d194d_8a887bab",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
         "patchSetId": 2
@@ -91,6 +163,30 @@
       "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be647ebb_8d4e7b2c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done, but the check for ErrCacheMiss is performed in findShift(). It\u0027s because of json.Unmarshal(), which requires a pointer of a valid memory piece. After some code plays, I found that having the check of ErrCacheMiss inside findShift() results in the simplest code.",
+      "parentUuid": "119d194d_8a887bab",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 11
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "13e247a4_2ff3c5bc",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "(Y) Thanks! updated.",
+      "parentUuid": "b35482ef_b6153c71",
+      "range": {
+        "startLine": 95,
+        "startChar": 5,
+        "endLine": 95,
+        "endChar": 19
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2843504e_b00a38c3",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
         "patchSetId": 2
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "f24f9cd7_e08f1353",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2843504e_b00a38c3",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 54
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13440fd5_11829b6a",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
         "patchSetId": 2
@@ -154,6 +298,24 @@
       "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66678384_d36f869f",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13440fd5_11829b6a",
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -177,6 +339,30 @@
       "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20d39c80_a562f52d",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33c063d6_687eacbb",
+      "range": {
+        "startLine": 128,
+        "startChar": 17,
+        "endLine": 128,
+        "endChar": 23
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -226,6 +412,54 @@
     },
     {
       "key": {
+        "uuid": "55ecb8f8_1d26525b",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "\u003e\u003e consider changing getCachedShift logic to \"return nil, nil\" in case cache has no key.\n\nI found that the code gets simpler if getCachedShift() returns err only, mainly because both json.Unmarshal() and json.Decoder.Decode() require a non-nil memory pointer.\n\n------------------------------------------------------\nfunc getCachedShift(c context.Context, key string)  (*oncallShift, error) {\n  // declare shift locally to pass it to json.Unmarshal().\n  var shift oncallShift\n  item, err :\u003d memcache.GetKey(c, key)\n  if err !\u003d nil {\n    return nil, err\n  } else if err !\u003d memcahe.ErrCacheMiss {\n    return nil, nil\n  }\n  err \u003d json.Unmarshal(item.Value(), \u0026shift)\n  if err !\u003d nil {\n    return nil, err\n  }\n}\n\nfunc findShift(...) {\n  // Note that the type of the below shift is *oncallShift\n  switch shift, err :\u003d getCachedShift(...); {\n  case err !\u003d nil:\n    // log\n  case shift !\u003d nil:\n    return shift, nil\n  }\n  // cache miss. Let\u0027s send a query to RotaNG.\n  req, _ ;\u003d http.NewRequest(...)\n  ...\n\n  // This is another declaration of oncallShift.\n  // The below var should be declared again because the above shift is just a nil pointer.\n  var shift oncallShift\n  resp, err :\u003d client.Do(req)\n  decoder :\u003d json.NewDecoder(resp.Body)\n  if err :\u003d decoder.Decode(\u0026shift)\n     ...\n  ..\n}\n\nHowever, with the check of memcache.ErrCacheMiss inside findShift(), the total number of lines get a bit smaller, and I found that the code of findShift() looks more intuitive because it explicitly handles the cache miss, where it invokes task.WriteLog(c, \"Shift cache lookup failed.\")",
+      "parentUuid": "4ddb185a_8e697bc9",
+      "range": {
+        "startLine": 133,
+        "startChar": 1,
+        "endLine": 133,
+        "endChar": 14
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dd43a4c8_f41b94b3",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "634d202e_5e286e49",
+      "range": {
+        "startLine": 133,
+        "startChar": 41,
+        "endLine": 133,
+        "endChar": 51
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72c6d76a_9027fb94",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
         "patchSetId": 2
@@ -240,6 +474,24 @@
       "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "597bfc4e_33ed3c5c",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72c6d76a_9027fb94",
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -266,6 +518,30 @@
     },
     {
       "key": {
+        "uuid": "d7f07ae4_73606191",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae398dbd_c98e711e",
+      "range": {
+        "startLine": 139,
+        "startChar": 59,
+        "endLine": 139,
+        "endChar": 62
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f33eee09_9298de40",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
         "patchSetId": 2
@@ -289,6 +565,30 @@
     },
     {
       "key": {
+        "uuid": "f79ac5ed_d34df290",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f33eee09_9298de40",
+      "range": {
+        "startLine": 144,
+        "startChar": 6,
+        "endLine": 144,
+        "endChar": 11
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fbd1c80f_2c5ac4df",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
         "patchSetId": 2
@@ -303,6 +603,24 @@
       "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5e923c0_b6c33f6f",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbd1c80f_2c5ac4df",
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -329,6 +647,30 @@
     },
     {
       "key": {
+        "uuid": "3c735a96_6a94f0b6",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00696659_329bc17f",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 23
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98407986_de627316",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
         "patchSetId": 2
@@ -349,6 +691,30 @@
       "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6d370c9_022bbefb",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Good catch. You are right that the check is not required for shift.secondaries. Removed.",
+      "parentUuid": "98407986_de627316",
+      "range": {
+        "startLine": 183,
+        "startChar": 6,
+        "endLine": 183,
+        "endChar": 21
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -398,6 +764,30 @@
     },
     {
       "key": {
+        "uuid": "4a62bd01_3d3a4aa0",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "687a7b28_b45b5d8e",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 9
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68b2ca5a_e5d5f909",
         "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
         "patchSetId": 2
@@ -421,6 +811,30 @@
     },
     {
       "key": {
+        "uuid": "5ed30080_b6d26abe",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Updated. PTAL.",
+      "parentUuid": "68b2ca5a_e5d5f909",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d673b08f_d19884f7",
         "filename": "go/src/infra/appengine/arquebus/app/util/util.go",
         "patchSetId": 2
@@ -435,6 +849,24 @@
       "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6879d82_9e60ce2b",
+        "filename": "go/src/infra/appengine/arquebus/app/util/util.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-13T15:23:48Z",
+      "side": 1,
+      "message": "Thanks for the info. I will remove these if I replace the http GET() with prpc.",
+      "parentUuid": "d673b08f_d19884f7",
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
