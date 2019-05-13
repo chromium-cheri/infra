@@ -1731,11 +1731,31 @@ class WorkEnv(object):
 
   ### Hotlist methods
 
+  def expungeUsersInHotlists(self, user_ids):
+    hotlists_by_id = self.services.features.LookupUserHotlists(
+        self.mc.cnxn, user_ids)
+    for _hotlist_id, hotlist in hotlists_by_id.iteritems():
+      if not set(hotlist.owner_ids).isdisjoint(user_ids):
+        candidate_new_owners = [user_id for user_id in hotlist.editor_ids
+                                if user_id not in user_ids]
+        for candidate_id in candidate_new_owners:
+          try:
+            self.services.features.TransferHotlistOwnership(
+                self.mc.cnxn, hotlist, candidate_id, False, commit=False)
+            break
+          except exceptions.InputException:
+            continue
+    self.services.features.ExpungeUsersInHotlists(self.mc.cnxn, user_ids)
+    self.ExpungeHotlists(unowned_hotlist_ids)
+
+
   def ExpungeHotlists(self, _hotlist_ids):
     # self.services.star.ExpungeHotlistsInStar
     # self.services.user.ExpungeHotlistsInUsers
     # self.services.features.ExpungeHotlists
     return
+
+  # FUTURE: TransferHotlistOwnership()
 
   def CreateHotlist(
       self, name, summary, description, editor_ids, issue_ids, is_private):
