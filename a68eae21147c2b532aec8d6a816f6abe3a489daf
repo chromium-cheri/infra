@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "70b10c18_ddf15115",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-14T19:57:49Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem very maintainable and reliable to me, this change seems fine for now, but in long term, I think it will be better to automatically obtain these, or at least have some tests at ChromeOS side to make sure that FindIt wont\u0027 be broken unnoticed in the future.",
+      "revId": "a68eae21147c2b532aec8d6a816f6abe3a489daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
