@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8d8ffd82_abf7cd3c",
+        "filename": "appengine/monorail/services/template_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-14T17:04:22Z",
+      "side": 1,
+      "message": "I think you need a condition for the update, otherwise it will clear out the owners on all templates.",
+      "revId": "f97e2590dfb8283c148a16f3405ef4c5eb04ee00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
