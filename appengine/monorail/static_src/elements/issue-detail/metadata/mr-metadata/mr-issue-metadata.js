@@ -190,7 +190,7 @@ export class MrIssueMetadata extends connectStore(LitElement) {
         </div>
       `: ''}
 
-      ${this.user ? html`
+      ${this.user && this.user.userId ? html`
         <div class="bottom-section-cell">
           <h3>Your Hotlists:</h3>
           <div class="bottom-section-content">
