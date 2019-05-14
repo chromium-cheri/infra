@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import {flush} from '@polymer/polymer/lib/utils/flush.js';
-import {assert} from 'chai';
+import {assert, expect} from 'chai';
 import sinon from 'sinon';
 import {MrIssuePage} from './mr-issue-page.js';
 import {store} from 'elements/reducers/base.js';
@@ -195,5 +195,26 @@ describe('mr-issue-page', () => {
 
     const link = movedElement.querySelector('.new-location');
     assert.equal(link.getAttribute('href'), '/p/hello/issues/detail?id=10');
+  });
+
+  it('moving to a restricted issue', () => {
+    element.fetchingIssue = false;
+    element.issue = {localId: 111};
+
+    flush();
+
+    element.issue = {localId: 222};
+    element.fetchIssueError = 'error';
+
+    populateElementReferences();
+    flush();
+
+    assert.isNull(loadingElement);
+    assert.isNotNull(fetchErrorElement);
+    assert.isNull(deletedElement);
+    assert.isNull(movedElement);
+    // TODO(ehmaldonado): Replace with isNull once mr-issue-page is converted to
+    // lit-element.
+    assert.equal(window.getComputedStyle(issueElement).display, 'none');
   });
 });
