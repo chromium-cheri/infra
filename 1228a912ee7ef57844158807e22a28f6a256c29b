@@ -45,6 +45,121 @@
       "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c97f05b6_4231e686",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-14T17:01:11Z",
+      "side": 1,
+      "message": "Add a comma at the end to be consistent?",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d69b23a5_3bbb9910",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-14T17:01:11Z",
+      "side": 1,
+      "message": "Remove the extra space?",
+      "range": {
+        "startLine": 122,
+        "startChar": 40,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "992c2904_2c5fcde5",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-14T17:01:11Z",
+      "side": 1,
+      "message": "Upper case.",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 17
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f73649b3_05ad2fba",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-14T17:01:11Z",
+      "side": 1,
+      "message": "Is the newline intentional? I believe it can wrap some of the words on the next line.",
+      "range": {
+        "startLine": 128,
+        "startChar": 56,
+        "endLine": 128,
+        "endChar": 61
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49703769_26c0950c",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-14T17:01:11Z",
+      "side": 1,
+      "message": "Maybe turn these comments into logging? I believe it will be easier for debugging in the future.",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 68
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
