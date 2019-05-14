@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b953bb24_ad420840",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-14T22:03:42Z",
+      "side": 1,
+      "message": "This multiplier sets the rate of increasing exponential backoff.",
+      "parentUuid": "65fe6b0f_80ce180f",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 12
+      },
+      "revId": "b6e5803ca4a88e4c8097505b715b9499acac9336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "905844aa_0cfdb412",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "e762b83b_84c953de",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-14T22:03:42Z",
+      "side": 1,
+      "message": "Nil here is just an irrelevant/unwanted callback parameter. Most other callers of method also pass nil in the same way.",
+      "parentUuid": "905844aa_0cfdb412",
+      "revId": "b6e5803ca4a88e4c8097505b715b9499acac9336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "022805bf_d1d07ca8",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
         "patchSetId": 3
@@ -53,6 +95,30 @@
       "writtenOn": "2019-05-14T17:04:17Z",
       "side": 1,
       "message": "how is this tested?",
+      "range": {
+        "startLine": 236,
+        "startChar": 5,
+        "endLine": 236,
+        "endChar": 34
+      },
+      "revId": "b6e5803ca4a88e4c8097505b715b9499acac9336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fad3a4f1_9c3a1d5b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-14T22:03:42Z",
+      "side": 1,
+      "message": "Will add a unittest for swarmingCallWithRetries",
+      "parentUuid": "022805bf_d1d07ca8",
       "range": {
         "startLine": 236,
         "startChar": 5,
@@ -85,6 +151,30 @@
       "revId": "b6e5803ca4a88e4c8097505b715b9499acac9336",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97b66425_d1a1183a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-14T22:03:42Z",
+      "side": 1,
+      "message": "I want the tagging logic to be reusable and agnostic to which particular swarming RPC we are calling.",
+      "parentUuid": "b2a98cd0_d61af9ff",
+      "range": {
+        "startLine": 240,
+        "startChar": 44,
+        "endLine": 240,
+        "endChar": 46
+      },
+      "revId": "b6e5803ca4a88e4c8097505b715b9499acac9336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
