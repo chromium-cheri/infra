@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4d79bf7_393d8414",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-14T02:45:07Z",
+      "side": 1,
+      "message": "given the comment, i\u0027d expect:\n\nif issueUpdateErr !nil \u0026\u0026 timedCtx.Err() ....",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 4
+      },
+      "revId": "c865609c24b41ab97c78c11f43f85d47b83378c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
