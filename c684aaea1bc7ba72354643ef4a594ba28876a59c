@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6da6b7dc_de0c0860",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-14T16:13:47Z",
+      "side": 1,
+      "message": "Question: What prevents using isNull() here? It looks like some of the tests above do check for isNull() on issueElement, so I wonder what makes this case different.",
+      "revId": "c684aaea1bc7ba72354643ef4a594ba28876a59c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
