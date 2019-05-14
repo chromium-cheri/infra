@@ -130,7 +130,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
 
     self.patch(
         'swarming._get_task_template_async',
-        return_value=future(('rev', self.task_template, False))
+        return_value=future(('rev', self.task_template))
     )
 
   def test_get_builders(self):
@@ -303,6 +303,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                         'exe': {},
                         'input': {},
                         'createTime': '2015-11-30T00:00:00Z',
+                        'canary': 'NO',
                     },
                 },
                 '$recipe_engine/runtime': {
