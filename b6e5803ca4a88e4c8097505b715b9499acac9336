@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65fe6b0f_80ce180f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-05-14T17:04:17Z",
+      "side": 1,
+      "message": "200 here and drop the 100 from Delay?",
+      "range": {
+        "startLine": 205,
+        "startChar": 2,
+        "endLine": 205,
+        "endChar": 12
+      },
+      "revId": "b6e5803ca4a88e4c8097505b715b9499acac9336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "905844aa_0cfdb412",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-05-14T17:04:17Z",
+      "side": 1,
+      "message": "nit: name the nil variable for readability",
+      "revId": "b6e5803ca4a88e4c8097505b715b9499acac9336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022805bf_d1d07ca8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-05-14T17:04:17Z",
+      "side": 1,
+      "message": "how is this tested?",
+      "range": {
+        "startLine": 236,
+        "startChar": 5,
+        "endLine": 236,
+        "endChar": 34
+      },
+      "revId": "b6e5803ca4a88e4c8097505b715b9499acac9336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2a98cd0_d61af9ff",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-05-14T17:04:17Z",
+      "side": 1,
+      "message": "do the tagging here to avoid the extra wrap?",
+      "range": {
+        "startLine": 240,
+        "startChar": 44,
+        "endLine": 240,
+        "endChar": 46
+      },
+      "revId": "b6e5803ca4a88e4c8097505b715b9499acac9336",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
