@@ -22,6 +22,30 @@
       "revId": "c865609c24b41ab97c78c11f43f85d47b83378c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f287940_91692fda",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-14T04:03:31Z",
+      "side": 1,
+      "message": "Nice catch. Done",
+      "parentUuid": "a4d79bf7_393d8414",
+      "range": {
+        "startLine": 245,
+        "startChar": 1,
+        "endLine": 247,
+        "endChar": 4
+      },
+      "revId": "c865609c24b41ab97c78c11f43f85d47b83378c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
