@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "776af0e1_4cafd4f0",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-14T18:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c97f05b6_4231e686",
+      "range": {
+        "startLine": 62,
+        "startChar": 10,
+        "endLine": 62,
+        "endChar": 35
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d69b23a5_3bbb9910",
         "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
         "patchSetId": 2
@@ -91,6 +115,30 @@
       "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d6b26b5_1c41c406",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-14T18:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d69b23a5_3bbb9910",
+      "range": {
+        "startLine": 122,
+        "startChar": 40,
+        "endLine": 122,
+        "endChar": 41
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +188,54 @@
     },
     {
       "key": {
+        "uuid": "f2b7d6f5_eddc5f57",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-14T18:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73649b3_05ad2fba",
+      "range": {
+        "startLine": 128,
+        "startChar": 56,
+        "endLine": 128,
+        "endChar": 61
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "94062c0f_2a6fe109",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-14T18:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992c2904_2c5fcde5",
+      "range": {
+        "startLine": 128,
+        "startChar": 16,
+        "endLine": 128,
+        "endChar": 17
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49703769_26c0950c",
         "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
         "patchSetId": 2
@@ -160,6 +256,30 @@
       "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fd47ebf_d7b7e900",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-14T18:38:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49703769_26c0950c",
+      "range": {
+        "startLine": 182,
+        "startChar": 8,
+        "endLine": 182,
+        "endChar": 68
+      },
+      "revId": "1228a912ee7ef57844158807e22a28f6a256c29b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
