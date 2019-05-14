@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c16b4816_17d85a31",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-14T02:33:30Z",
+      "side": 1,
+      "message": "Thanks for suggestion. I will consider the option.",
+      "parentUuid": "13b8f000_e04e3a7d",
+      "range": {
+        "startLine": 38,
+        "startChar": 25,
+        "endLine": 38,
+        "endChar": 41
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa09fa6d_b68220cd",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee.go",
         "patchSetId": 2
@@ -871,6 +895,30 @@
       "side": 1,
       "message": "I really like new version 👍",
       "parentUuid": "5ed30080_b6d26abe",
+      "range": {
+        "startLine": 58,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 3
+      },
+      "revId": "08e2b9dd97ecccb0dc1a38b41bf4d4c2f066f6b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2818a1b8_31390f66",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-14T02:33:30Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. I updated this a bit to properly handle the context timeout error.\nPTAL again. Thanks",
+      "parentUuid": "22b5e4ec_347a70a1",
       "range": {
         "startLine": 58,
         "startChar": 2,
