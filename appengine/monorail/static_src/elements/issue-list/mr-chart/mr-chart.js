@@ -34,6 +34,7 @@ export default class MrChart extends HTMLElement {
     this.searchLimitEl = shadowRoot.getElementById('search-limit-message');
 
     this.dispatchEvent(new Event('chartLoaded'));
+    MrChart.registerBackgroundHelper();
 
     // Set up pRPC client.
     this.prpcClient = new AutoRefreshPrpcClient(
@@ -328,6 +329,16 @@ export default class MrChart extends HTMLElement {
     return timestamps.map((ts) => (
       (new Date(ts * 1000)).toLocaleDateString('en-US', dateFormat)
     ));
+  }
+
+  // Fill chart background color - this is important when saving as a PNG.
+  static registerBackgroundHelper() {
+    window.Chart.plugins.register({
+      beforeDraw: function(instance) {
+        instance.chart.ctx.fillStyle = 'white';
+        instance.chart.ctx.fillRect(0, 0, instance.chart.width, instance.chart.height);
+      }
+    });
   }
 }
 
