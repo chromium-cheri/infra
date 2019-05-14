@@ -11,6 +11,7 @@ from components import utils
 import gae_ts_mon
 
 from legacy import api_common
+from proto import common_pb2
 import buildtags
 import config
 import model
@@ -53,7 +54,7 @@ _BUILD_FIELDS = {
     'canary': BuildMetricField(
         value_type=bool,
         field_type=gae_ts_mon.BooleanField,
-        getter=lambda b: b.canary,
+        getter=lambda b: b.proto.canary == common_pb2.YES,
     ),
     'cancelation_reason': str_attr_field('cancelation_reason'),
     'failure_reason': str_attr_field('failure_reason'),
