@@ -208,7 +208,7 @@ func endTaskRun(c context.Context, task *model.Task, nIssuesUpdated int, issueUp
 	default:
 		// TODO(crbug/849469): replace Task.WasNoopSuccess with
 		// Task.nIssuesUpdated.
-		task.WasNoopSuccess = nIssuesUpdated == 0
+		task.WasNoopSuccess = true
 		task.Status = model.TaskStatus_Succeeded
 	}
 	task.Ended = clock.Now(c).UTC()
@@ -244,7 +244,7 @@ func runAssignerTaskHandler(c context.Context, tqTask proto.Message) error {
 	)
 	// if the error was due to the context timeout, override issueUpdateErr
 	// with it so that endTaskRun() can recognize the timeout error.
-	if timedCtx.Err() == context.DeadlineExceeded {
+	if err != nil && timedCtx.Err() == context.DeadlineExceeded {
 		issueUpdateErr = context.DeadlineExceeded
 	}
 
