@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a4ee14a1_530e483f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-15T22:17:17Z",
+      "side": 1,
+      "message": "Ack, I owe a followup on top of the refactor to add comprehensive tests for all cases.\n\nsounds good?",
+      "parentUuid": "cdbc66ae_1f835380",
+      "range": {
+        "startLine": 324,
+        "startChar": 5,
+        "endLine": 324,
+        "endChar": 21
+      },
+      "revId": "e4b8f7ebef7314589a64034aed95f47478073af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ea2371f1_816c8e26",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming_test.go",
         "patchSetId": 2
