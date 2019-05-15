@@ -11,6 +11,7 @@ from components import utils
 import gae_ts_mon
 
 from legacy import api_common
+from proto import common_pb2
 import buildtags
 import config
 import model
