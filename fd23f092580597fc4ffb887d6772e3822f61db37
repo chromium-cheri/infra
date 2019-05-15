@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8642b083_ec97d017",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-15T19:20:56Z",
+      "side": 1,
+      "message": "This was broken before this change, making it so that you could no longer focus the searchbox with a keystroke.",
+      "revId": "fd23f092580597fc4ffb887d6772e3822f61db37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
