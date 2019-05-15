@@ -17,6 +17,24 @@
       "revId": "ff4110ff22a8b8ccc15ac82d1757289638073390",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5d8e145_c41d520e",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-15T14:59:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b86fa76_f3937a87",
+      "revId": "ff4110ff22a8b8ccc15ac82d1757289638073390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
