@@ -16,6 +16,24 @@
       "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2c60076_08eca4d6",
+        "filename": "go/src/infra/appengine/arquebus/app/devcfg/services/dev/config-template.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-15T06:14:38Z",
+      "side": 1,
+      "message": "It\u0027s because this is a reference config.\n\nEngineers may not read the config protos and/or the entire section of documents provided, but likely copy, paste, and modify an existing config. If this template is referenced in a doc, so that this could be used as a starting point for config writers, then I believe that it\u0027s good to include all possible fields.\n\nI didn\u0027t necessarily add field descriptions in this file. If a config writer is curious about the intent of a config field and needs to make a decision to keep it or not, the one would probably find the document to find the intent of the field.\n\nAdded a TODO for \"adding a link to the reference doc of Arquebus config\"",
+      "parentUuid": "7dae2d5d_af22a318",
+      "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
