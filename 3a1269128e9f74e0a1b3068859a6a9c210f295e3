@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "953a866e_5e859fe3",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-upload/mr-upload.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-15T22:47:06Z",
+      "side": 0,
+      "message": "Is this intentional?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "3a1269128e9f74e0a1b3068859a6a9c210f295e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87796e1_358aa692",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-upload/mr-upload.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-15T22:47:06Z",
+      "side": 0,
+      "message": "Is this no longer supported?",
+      "range": {
+        "startLine": 315,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 15
+      },
+      "revId": "3a1269128e9f74e0a1b3068859a6a9c210f295e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
