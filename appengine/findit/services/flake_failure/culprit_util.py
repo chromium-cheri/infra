@@ -32,10 +32,15 @@ for introducing flakiness in the tests as shown on:
 https://analysis.chromium.org/p/chromium/flake-portal/analysis/culprit?key={}
 
 If the results are correct, please either revert this CL, disable, or fix the
-flaky test.""")
+flaky test. 
 
-_NOTIFICATION_WITH_BUG_TEMPLATE = textwrap.dedent("""
 {}
+
+If it is a false positive, please report the failure to 
+{}
+""")
+
+_BUG_TEMPLATE = textwrap.dedent("""
 
 Bug: https://bugs.chromium.org/p/chromium/issues/detail?id={}
 """)
@@ -53,13 +58,15 @@ def _GenerateMessageText(culprit, bug_id):
   Returns:
     message (str): The body of the notification to send.
   """
-  main_message = _NOTIFICATION_MESSAGE_TEMPLATE.format(
-      culprit.commit_position or culprit.revision, culprit.key.urlsafe())
 
-  if bug_id is None:
-    return main_message
+  false_positive_bug_link = gerrit._CreateFalsePositiveBugLink(
+      culprit.GetCulpritLink(), culprit.revision)
 
-  return _NOTIFICATION_WITH_BUG_TEMPLATE.format(main_message, bug_id)
+  associated_bug = _BUG_TEMPLATE.format(bug_id) if bug_id else ''
+
+  return _NOTIFICATION_MESSAGE_TEMPLATE.format(
+      culprit.commit_position or culprit.revision, culprit.key.urlsafe(),
+      associated_bug, false_positive_bug_link)
 
 
 def AbortCreateAndSubmitRevert(parameters, runner_id):

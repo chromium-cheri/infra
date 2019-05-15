@@ -46,6 +46,22 @@ def _GetCodeReview(code_review_data):
       code_review_data['review_server_host'])
 
 
+def _CreateFalsePositiveBugLink(culprit_link, revision):
+  false_positive_bug_query = urllib.urlencode({
+      'status': 'Available',
+      'labels': 'Test-Findit-Wrong',
+      'components': 'Tools>Test>FindIt',
+      'summary': 'Wrongly blame %s' % revision,
+      'comment': 'Detail is %s' % culprit_link
+  })
+
+  false_positive_bug_link = (
+      'https://bugs.chromium.org/p/chromium/issues/entry?%s') % (
+          false_positive_bug_query)
+
+  return false_positive_bug_link
+
+
 def _AddReviewers(revision, culprit, codereview, revert_change_id, submitted):
   """Adds sheriffs to reviewers and sends messages.
 
@@ -63,16 +79,17 @@ def _AddReviewers(revision, culprit, codereview, revert_change_id, submitted):
                   culprit.key.urlsafe() if culprit else '')
     return
 
-  false_positive_bug_query = urllib.urlencode({
-      'status': 'Available',
-      'labels': 'Test-Findit-Wrong',
-      'components': 'Tools>Test>FindIt',
-      'summary': 'Wrongly blame %s' % revision,
-      'comment': 'Detail is %s' % culprit_link
-  })
-  false_positive_bug_link = (
-      'https://bugs.chromium.org/p/chromium/issues/entry?%s') % (
-          false_positive_bug_query)
+  false_positive_bug_link = _CreateFalsePositiveBugLink(culprit_link, revision)
+  # false_positive_bug_query = urllib.urlencode({
+  #     'status': 'Available',
+  #     'labels': 'Test-Findit-Wrong',
+  #     'components': 'Tools>Test>FindIt',
+  #     'summary': 'Wrongly blame %s' % revision,
+  #     'comment': 'Detail is %s' % culprit_link
+  # })
+  # false_positive_bug_link = (
+  #     'https://bugs.chromium.org/p/chromium/issues/entry?%s') % (
+  #         false_positive_bug_query)
 
   auto_revert_bug_query = urllib.urlencode({
       'status': 'Available',
