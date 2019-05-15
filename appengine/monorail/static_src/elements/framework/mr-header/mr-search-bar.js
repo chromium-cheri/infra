@@ -170,21 +170,21 @@ export class MrSearchBar extends LitElement {
           <i class="material-icons">arrow_drop_down</i>
           <select id="can" name="can" @change=${this._redirectOnSelect} aria-label="Search scope">
             <optgroup label="Search within">
-              <option value="1" ?selected=${this.defaultCan === '1'}>All issues</option>
-              <option value="2" ?selected=${this.defaultCan === '2'}>Open issues</option>
-              <option value="3" ?selected=${this.defaultCan === '3'}>Open and owned by me</option>
-              <option value="4" ?selected=${this.defaultCan === '4'}>Open and reported by me</option>
-              <option value="5" ?selected=${this.defaultCan === '5'}>Open and starred by me</option>
-              <option value="8" ?selected=${this.defaultCan === '8'}>Open with comment by me</option>
-              <option value="6" ?selected=${this.defaultCan === '6'}>New issues</option>
-              <option value="7" ?selected=${this.defaultCan === '7'}>Issues to verify</option>
+              <option value="1" .selected=${this.defaultCan === '1'}>All issues</option>
+              <option value="2" .selected=${this.defaultCan === '2'}>Open issues</option>
+              <option value="3" .selected=${this.defaultCan === '3'}>Open and owned by me</option>
+              <option value="4" .selected=${this.defaultCan === '4'}>Open and reported by me</option>
+              <option value="5" .selected=${this.defaultCan === '5'}>Open and starred by me</option>
+              <option value="8" .selected=${this.defaultCan === '8'}>Open with comment by me</option>
+              <option value="6" .selected=${this.defaultCan === '6'}>New issues</option>
+              <option value="7" .selected=${this.defaultCan === '7'}>Issues to verify</option>
             </optgroup>
             <optgroup label="Project queries" ?hidden=${!this.userDisplayName}>
               ${this.projectSavedQueries && this.projectSavedQueries.map((query) => html`
                 <option
                   class="project-query"
                   value=${query.queryId}
-                  ?selected=${this.defaultCan === query.queryId}
+                  .selected=${this.defaultCan === query.queryId}
                 >${query.name}</option>
               `)}
               <option data-href="/p/${this.projectName}/adminViews">Manage project queries...</option>
@@ -194,7 +194,7 @@ export class MrSearchBar extends LitElement {
                 <option
                   class="user-query"
                   value=${query.queryId}
-                  ?selected=${this.defaultCan === query.queryId}
+                  .selected=${this.defaultCan === query.queryId}
                 >${query.name}</option>
               `)}
               <option data-href="/u/${this.userDisplayName}/queries">Manage my saved queries...</option>
@@ -235,6 +235,10 @@ export class MrSearchBar extends LitElement {
       userSavedQueries: {type: Array},
       queryParams: {type: Object},
       keptQueryParams: {type: Array},
+      _boundFocus: {
+        type: Object,
+        hasChanged: () => false,
+      },
     };
   }
 
@@ -261,14 +265,14 @@ export class MrSearchBar extends LitElement {
 
     // Global event listeners. Make sure to unbind these when the
     // element disconnects.
-
-    window.addEventListener('focus-search', this.focus);
+    this._boundFocus = this.focus.bind(this);
+    window.addEventListener('focus-search', this._boundFocus);
   }
 
   disconnectedCallback() {
     super.disconnectedCallback();
 
-    window.removeEventListener('focus-search', this.focus);
+    window.removeEventListener('focus-search', this._boundFocus);
   }
 
   updated(changedProperties) {
