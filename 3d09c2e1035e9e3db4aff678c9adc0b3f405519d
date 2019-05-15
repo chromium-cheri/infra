@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ff590ec_98f9b7e2",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1029,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-15T16:02:51Z",
+      "side": 1,
+      "message": "I think a break statement would be good here.  Otherwise, if there are 4 editors, it will call TransferHotlistOwnership() 4 times.",
+      "revId": "3d09c2e1035e9e3db4aff678c9adc0b3f405519d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbe88b70_c8f4ed5a",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1031,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-15T16:02:51Z",
+      "side": 1,
+      "message": "This should probably be \"pass\", just in case any code is ever added after this try-except.",
+      "revId": "3d09c2e1035e9e3db4aff678c9adc0b3f405519d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
