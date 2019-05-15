@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e3f67e8b_8a49a9ec",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/prpc.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-15T19:21:21Z",
+      "side": 1,
+      "message": "Is there anything blocking updating @chopsui/prpc-client now that the CL is merged? If no, i will wait. Otherwise I won\u0027t wait?",
+      "parentUuid": "66d40655_f385531f",
+      "revId": "b01891325460a00e9554dc8dcb0d45abd866d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "473b46b8_1722bb6b",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.js",
         "patchSetId": 6
