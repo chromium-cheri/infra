@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7ed2c5a0_50e6bdc0",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/prpc.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-15T20:17:29Z",
+      "side": 1,
+      "message": "just updated @chopsui/prpc-client npm version to 1.0.0 for those changes. Try it out?",
+      "parentUuid": "e3f67e8b_8a49a9ec",
+      "revId": "b01891325460a00e9554dc8dcb0d45abd866d64a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "473b46b8_1722bb6b",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/tree-status.js",
         "patchSetId": 6
