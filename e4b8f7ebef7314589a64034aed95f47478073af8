@@ -117,6 +117,30 @@
       "revId": "e4b8f7ebef7314589a64034aed95f47478073af8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9613036b_05790784",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-15T23:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ea2371f1_816c8e26",
+      "range": {
+        "startLine": 59,
+        "startChar": 16,
+        "endLine": 59,
+        "endChar": 25
+      },
+      "revId": "e4b8f7ebef7314589a64034aed95f47478073af8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
