@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "edc5152a_e5259e42",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2019-05-15T00:06:40Z",
+      "side": 1,
+      "message": "Removed. Thanks for the explanation.",
+      "parentUuid": "126244ba_0866343a",
+      "range": {
+        "startLine": 62,
+        "startChar": 1,
+        "endLine": 62,
+        "endChar": 23
+      },
+      "revId": "e732091055955ba7388fcde0ebf21ec2889afd8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0dab908_8bcd65d9",
         "filename": "go/src/infra/cmd/mac_toolchain/main.go",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "3edb7fbd_22b81774",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2019-05-15T00:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0dab908_8bcd65d9",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 97,
+        "endChar": 56
+      },
+      "revId": "e732091055955ba7388fcde0ebf21ec2889afd8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bebdedd_70457739",
         "filename": "go/src/infra/cmd/mac_toolchain/main.go",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "e732091055955ba7388fcde0ebf21ec2889afd8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b2ca76d_cf0a7032",
+        "filename": "go/src/infra/cmd/mac_toolchain/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2019-05-15T00:06:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bebdedd_70457739",
+      "range": {
+        "startLine": 238,
+        "startChar": 3,
+        "endLine": 238,
+        "endChar": 59
+      },
+      "revId": "e732091055955ba7388fcde0ebf21ec2889afd8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
