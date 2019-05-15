@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9e890c8e_28cf8a1a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-15T19:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77a9c4c7_1f2fe9ec",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "22f644c372ee83ed5c802d6bdebed44fe4bf7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c02db601_0feb6d3b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/common_test.go",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "22f644c372ee83ed5c802d6bdebed44fe4bf7ff8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44d7d323_de87a51d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-15T19:55:56Z",
+      "side": 1,
+      "message": "Modified to use an injected test clock.",
+      "parentUuid": "c02db601_0feb6d3b",
+      "revId": "22f644c372ee83ed5c802d6bdebed44fe4bf7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
