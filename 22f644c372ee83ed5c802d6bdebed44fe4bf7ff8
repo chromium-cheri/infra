@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "77a9c4c7_1f2fe9ec",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-15T17:59:06Z",
+      "side": 1,
+      "message": "Tests should identify what they are testing.  I\u0027ve recently been doing:\n\n func TestFuncNamedFoo(t) {\n   t.Run(\"case 1\", ...)\n   t.Run(\"case 2\", ...)\n }\n\nBecause go test groups subtests nicely.  This is fine too:\n\nfunc TestFuncNamedFoo_case1(t) \nfunc TestFuncNamedFoo_case2(t)",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "22f644c372ee83ed5c802d6bdebed44fe4bf7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c02db601_0feb6d3b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-15T17:59:06Z",
+      "side": 1,
+      "message": "I have a concern about the test, that may not be actionable currently.\n\nTests that rely on sleeps artificially inflate test runtime.\n\nI know that the sleep is fairly small in this case, but ideally we would be able to avoid the sleep completely in a way that doesn\u0027t overly complicate the public API/behavior of the function that we\u0027re testing, nor relies on the internal implementation (i.e., avoid mocking).",
+      "revId": "22f644c372ee83ed5c802d6bdebed44fe4bf7ff8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
