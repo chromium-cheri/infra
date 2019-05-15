@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5f6e8c4_66af167b",
+        "filename": "appengine/monorail/services/usergroup_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-15T16:09:03Z",
+      "side": 1,
+      "message": "Just something to think about: There may be a complicated interaction with user group sync for deleted users who are members of a group.  Both this code and the user group sync will presumably make the same change, in different ways at different times.  There may be a scenario where Monorail acts first to delete user U entirely, and then user group sync could add back that same user, and then monorail would delete it again on the next wipeout cron job run.",
+      "revId": "0174bb90103e542defcee977f34bfca2add1938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
