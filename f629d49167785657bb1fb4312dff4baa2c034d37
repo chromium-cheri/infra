@@ -34,6 +34,24 @@
       "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7ae9912d_bd5397df",
+        "filename": "go/src/infra/appengine/arquebus/app/devcfg/services/dev/config-template.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-15T06:40:18Z",
+      "side": 1,
+      "message": "good thinking. My point, however, was that you should write something inside \"\", like\n\ncomment: \"Hi devx oncall! I\u0027m assigning this issue to you, sorry. Yours truly, Arquebus\"",
+      "parentUuid": "c2c60076_08eca4d6",
+      "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
