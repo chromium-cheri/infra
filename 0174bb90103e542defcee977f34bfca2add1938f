@@ -16,6 +16,24 @@
       "revId": "0174bb90103e542defcee977f34bfca2add1938f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c424055_e6dc7419",
+        "filename": "appengine/monorail/services/usergroup_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 564,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-15T18:54:23Z",
+      "side": 1,
+      "message": "Good point. \nBut sounds like the only way this could happen is if the user asks us to delete them from monorail but they are not deleting their GAIA account?\nIf we\u0027re getting a \"delete this user request\" from wipeout, then we can assume that their membership to google any groups will also be deleted and that they won\u0027t show up in the next group sync.\n\nIf we get a request from a user to delete their monorail user data, then we could just tell them that we will delete everything, however if they are or become members of any synced groups, their accounts will reappear in our DB, although all of their data will still be deleted.",
+      "parentUuid": "c5f6e8c4_66af167b",
+      "revId": "0174bb90103e542defcee977f34bfca2add1938f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
