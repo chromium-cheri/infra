@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b86fa76_f3937a87",
+        "filename": "appengine/cr-buildbucket/metrics.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-15T00:19:12Z",
+      "side": 1,
+      "message": "\u003e Unused common_pb2 imported from proto.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "1c92465b_105863c2",
+      "revId": "ff4110ff22a8b8ccc15ac82d1757289638073390",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
