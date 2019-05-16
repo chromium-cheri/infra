@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "2638b639_5aac2ec5",
+        "filename": "appengine/monorail/static_src/webpacked-scripts-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-16T20:56:57Z",
+      "side": 1,
+      "message": "Yes, oddly enough. This is the \"template\" that the \u003cscript\u003e tags get appended to.  This message will appear at the top of the generated ezt files as a warning to would-be editors.\n\nSo even though it says \"don\u0027t commit this\", it .. still. .. needs to be committed. :)",
+      "parentUuid": "35226fda_7769831d",
+      "revId": "715e39c7137490dcf658b8be8727c6a5bdd70bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b2d2eb3d_d5a1a7d6",
         "filename": "appengine/monorail/webpack.config.js",
         "patchSetId": 3
@@ -92,6 +110,30 @@
       "revId": "715e39c7137490dcf658b8be8727c6a5bdd70bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "113d6ea6_e0806112",
+        "filename": "appengine/monorail/webpack.config.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-16T20:56:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2d2eb3d_d5a1a7d6",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "715e39c7137490dcf658b8be8727c6a5bdd70bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
