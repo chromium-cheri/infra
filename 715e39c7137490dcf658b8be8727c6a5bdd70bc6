@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "ce6987e4_727b7855",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-16T21:31:17Z",
+      "side": 1,
+      "message": "I am able to repro something, but it is not the same that we saw in monorail before, maybe because distinct file names don\u0027t trigger the GAE bug we saw.  So, let\u0027s give it a try without [version_base] and just pay careful attention to user complaints about JS errors.\n\nI set up a test app: gae-cache-split.appspot.com with versions 1 and 2.  Versions 1 contains no JS at all.  Version 2 has 40 JS files with different file names loaded from the same page.  I ran \u0027wget\u0027 in a loop to send some traffic to the app, and gradually increases the traffic split from 10% to 90%.  In the logs for version 1, I do see some requests for JS files, even though those requests should have gone to version 2.  That is similar to the GAE bug we saw with monorail that motivated [version_base].  However, surprisingly, in this situation they are not 404, instead they are response code 204, and wget seems to have gotten the files.\nhttps://screenshot.googleplex.com/VP3N3atXYcP",
+      "parentUuid": "8f5882be_288df940",
+      "revId": "715e39c7137490dcf658b8be8727c6a5bdd70bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35226fda_7769831d",
         "filename": "appengine/monorail/static_src/webpacked-scripts-template.html",
         "patchSetId": 3
