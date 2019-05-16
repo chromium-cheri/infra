@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e22362dc_d0a4d4dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-05-16T18:59:00Z",
+      "side": 1,
+      "message": "It should work fine, just like any other newly added static resources.  E.g. if you add a new png file to /static and reference it from index.html, it\u0027ll get served properly once the deploy script completes.\n\nIIUC the problem [version_base] is that the filenames didn\u0027t change with new versions, and simply adding request parameters to static resources won\u0027t bust caching on GAE side.",
+      "parentUuid": "a836e7b0_d902a278",
+      "revId": "715e39c7137490dcf658b8be8727c6a5bdd70bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35226fda_7769831d",
         "filename": "appengine/monorail/static_src/webpacked-scripts-template.html",
         "patchSetId": 3
