@@ -15,10 +15,11 @@ import (
 
 func TestSearchAndUpdateIssues(t *testing.T) {
 	t.Parallel()
+	registerTaskHandlers()
 	assignerID := "test-assigner"
 
 	Convey("searchAndUpdateIssues", t, func() {
-		c := util.CreateTestContext()
+		c := util.CreateTestContextWithTQ(Dispatcher())
 		c = config.SetConfig(c, &config.Config{
 			AccessGroup:      "engineers",
 			MonorailHostname: "example.com",

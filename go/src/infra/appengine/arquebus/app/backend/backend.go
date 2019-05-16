@@ -34,7 +34,7 @@ var (
 	// maxIssueUpdatesExecutionTime is the maximum duration that a single Task
 	// run can spend for issue searches and updates.
 	maxIssueUpdatesExecutionTime = time.Second * 40
-	dispatcher                   = tq.Dispatcher{BaseURL: "/internal/tq/"}
+	dispatcher                   *tq.Dispatcher
 
 	// nRetriesForSavingTaskEntity is the maximum number of trasnsactions that
 	// should be attempted to save Task entity in endTaskRun().
@@ -50,21 +50,22 @@ var (
 // Dispatcher returns the dispatcher instance to be used by all other
 // modules to interact with the backend module.
 func Dispatcher() *tq.Dispatcher {
-	return &dispatcher
+	return dispatcher
 }
 
 // InstallHandlers installs TaskQueue handlers into a given task queue.
 func InstallHandlers(r *router.Router, m router.MiddlewareChain) {
-	registerTaskHandlers(Dispatcher())
+	registerTaskHandlers()
 	Dispatcher().InstallRoutes(r, m)
 }
 
-func registerTaskHandlers(dispatcher *tq.Dispatcher) {
-	dispatcher.RegisterTask(
+func registerTaskHandlers() {
+	dispatcher = &tq.Dispatcher{BaseURL: "/internal/tq/"}
+	Dispatcher().RegisterTask(
 		&ScheduleAssignerTask{}, scheduleAssignerTaskHandler,
 		"schedule-assigners", nil,
 	)
-	dispatcher.RegisterTask(
+	Dispatcher().RegisterTask(
 		&RunAssignerTask{}, runAssignerTaskHandler,
 		"run-assigners", nil,
 	)

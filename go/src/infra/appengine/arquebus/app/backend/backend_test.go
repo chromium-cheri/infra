@@ -56,11 +56,11 @@ func triggerRunTaskHandler(c context.Context, assignerID string, taskID int64) *
 
 func TestBackend(t *testing.T) {
 	t.Parallel()
+	registerTaskHandlers()
 	assignerID := "test-assigner"
-	registerTaskHandlers(Dispatcher())
 
 	Convey("scheduleAssignerTaskHandler", t, func() {
-		c := util.CreateTestContext()
+		c := util.CreateTestContextWithTQ(Dispatcher())
 		createAssigner(c, assignerID)
 		tasks := triggerScheduleTaskHandler(c, assignerID)
 		So(tasks, ShouldNotBeNil)
@@ -77,7 +77,7 @@ func TestBackend(t *testing.T) {
 	})
 
 	Convey("runAssignerTaskHandler", t, func() {
-		c := util.CreateTestContext()
+		c := util.CreateTestContextWithTQ(Dispatcher())
 		createAssigner(c, assignerID)
 		tasks := triggerScheduleTaskHandler(c, assignerID)
 		So(tasks, ShouldNotBeNil)

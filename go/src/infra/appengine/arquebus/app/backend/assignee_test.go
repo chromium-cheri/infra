@@ -78,10 +78,11 @@ func createRawUserSources(sources ...*config.UserSource) [][]byte {
 
 func TestAssignee(t *testing.T) {
 	t.Parallel()
+	registerTaskHandlers()
 	assignerID := "test-assigner"
 
 	Convey("findAssigneeAndCCs", t, func() {
-		c := util.CreateTestContext()
+		c := util.CreateTestContextWithTQ(Dispatcher())
 		c = config.SetConfig(c, &config.Config{
 			AccessGroup:      "engineers",
 			MonorailHostname: "example.com",
