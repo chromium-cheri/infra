@@ -70,6 +70,24 @@
       "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "063571c1_bb82cef9",
+        "filename": "go/src/infra/appengine/arquebus/app/devcfg/services/dev/config-template.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-16T17:35:58Z",
+      "side": 1,
+      "message": "I see. Consider renaming it to additional_comment or additional_instruction and explain it\u0027ll be just part of the text in the .proto then.",
+      "parentUuid": "101888d4_069c350c",
+      "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
