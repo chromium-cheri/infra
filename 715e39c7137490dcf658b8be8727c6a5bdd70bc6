@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35226fda_7769831d",
+        "filename": "appengine/monorail/static_src/webpacked-scripts-template.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-16T16:26:34Z",
+      "side": 1,
+      "message": "Should this be committed?",
+      "revId": "715e39c7137490dcf658b8be8727c6a5bdd70bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2d2eb3d_d5a1a7d6",
+        "filename": "appengine/monorail/webpack.config.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-16T16:26:34Z",
+      "side": 1,
+      "message": "Naming nit: Should this be its own directory instead of just a prefix? That would make it easier to delete/ignore the whole directory if needed.",
+      "range": {
+        "startLine": 30,
+        "startChar": 33,
+        "endLine": 30,
+        "endChar": 51
+      },
+      "revId": "715e39c7137490dcf658b8be8727c6a5bdd70bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
