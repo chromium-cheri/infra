@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ffc3f5ce_80314e9e",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-16T21:56:20Z",
+      "side": 1,
+      "message": "Done. Thanks for finding this! This was an issue with approval surveys as well.",
+      "parentUuid": "4b9a0380_fb575722",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "2ccb53707fc38479a9fb762274d124d137e989c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "01d3da80_63579b1a",
         "filename": "appengine/monorail/static_src/elements/shared/converters.js",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "2ccb53707fc38479a9fb762274d124d137e989c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef16e1e_68e5c58a",
+        "filename": "appengine/monorail/static_src/elements/shared/converters.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-16T21:56:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01d3da80_63579b1a",
+      "range": {
+        "startLine": 83,
+        "startChar": 34,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "2ccb53707fc38479a9fb762274d124d137e989c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
