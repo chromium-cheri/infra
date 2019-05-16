@@ -22,6 +22,30 @@
       "revId": "ad5893fff092fa51f8580f63810eafc443b41ebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f45e0a56_e75323d4",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-16T21:07:15Z",
+      "side": 0,
+      "message": "Nope: This was an ESLint autofix. Moved this to one line.",
+      "parentUuid": "bc09cde3_f678e1c9",
+      "range": {
+        "startLine": 139,
+        "startChar": 4,
+        "endLine": 139,
+        "endChar": 18
+      },
+      "revId": "ad5893fff092fa51f8580f63810eafc443b41ebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
