@@ -52,6 +52,24 @@
       "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "101888d4_069c350c",
+        "filename": "go/src/infra/appengine/arquebus/app/devcfg/services/dev/config-template.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-16T08:52:50Z",
+      "side": 1,
+      "message": "Added. JFYI, all issue update comments are posted with the default template,\nwhich includes\n- greeting message\n- the link of the Task run to show how the assignment was done,\n- a short instruction to stop Arquebus updating the issue\n(by adding label:Arquebus-Opt-Out)\n- etc\n\nThis is an optional message that can be used, if a team wants to add the team specific message into the posted comment. Often, the message includes the response SLO.\ne.g.,\n- \"The normal Codesearch ticket response SLO is 1 business day.\"\n- \"The normal response SLO for Foundation alerts with P2 is 10 business days.\"\n- etc.\n\nSuch a message with response SLO is mainly useful for bug triage rotation, though.",
+      "parentUuid": "7ae9912d_bd5397df",
+      "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
