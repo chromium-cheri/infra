@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32e5448b_ccd40660",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis/diagnosis_blackbox_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-16T19:11:12Z",
+      "side": 1,
+      "message": "nit: seq is a perplexing name, here and in the helper.",
+      "revId": "b96d4ecb1b78de996d5c3843a2e7ebe197017807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
