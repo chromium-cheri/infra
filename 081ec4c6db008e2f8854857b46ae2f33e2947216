@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dffb1261_96ab21a2",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-16T18:14:28Z",
+      "side": 1,
+      "message": "Is this a boolean? If so, please rename it to something more obvious, such as: should_group_failures.",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 16
+      },
+      "revId": "081ec4c6db008e2f8854857b46ae2f33e2947216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a66df5d_3cf1e17c",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/pre_compile_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-16T18:14:28Z",
+      "side": 1,
+      "message": "I\u0027m confused about this method, should a later build have lager build number?\n\nAdditionally, if build1 is NOT-None and build2 is None, I think this method will error out.",
+      "range": {
+        "startLine": 262,
+        "startChar": 0,
+        "endLine": 266,
+        "endChar": 0
+      },
+      "revId": "081ec4c6db008e2f8854857b46ae2f33e2947216",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
