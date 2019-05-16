@@ -16,6 +16,24 @@
       "revId": "736ce6f63700a8e028072fdc4ef05db2ca5d0f6f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "904685bc_5238a299",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-16T21:30:57Z",
+      "side": 1,
+      "message": "Ack, in the past I had been including Bug: on refactor CLs, not sure if that is net good or not.  It ends up spamming the bug with apparently unrelated refactor CL comments.",
+      "parentUuid": "882421ea_fc79f61b",
+      "revId": "736ce6f63700a8e028072fdc4ef05db2ca5d0f6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
