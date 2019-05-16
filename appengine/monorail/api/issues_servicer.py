@@ -577,7 +577,8 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
           mc.cnxn, self.services, request.issue_delta, config, None,
           ignore_missing_objects=True)
       tracker_bizobj.ApplyIssueDelta(
-          mc.cnxn, self.services.issue, proposed_issue, issue_delta, config)
+          mc.cnxn, self.services.issue, mc.auth.user_id, proposed_issue,
+          issue_delta, config)
 
     with mc.profiler.Phase('applying rules'):
       _, traces = filterrules_helpers.ApplyFilterRules(

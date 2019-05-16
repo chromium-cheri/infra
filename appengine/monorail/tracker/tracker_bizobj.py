@@ -933,7 +933,7 @@ def ApplyFieldValueChanges(issue, config, fvs_add, fvs_remove, fields_clear):
   return amendments
 
 
-def ApplyIssueDelta(cnxn, issue_service, issue, delta, config):
+def ApplyIssueDelta(cnxn, issue_service, reporter_id, issue, delta, config):
   """Apply an issue delta to an issue in RAM.
 
   Args:
@@ -995,14 +995,32 @@ def ApplyIssueDelta(cnxn, issue_service, issue, delta, config):
     old_blocked_on = issue.blocked_on_iids
     blocked_on_add = [iid for iid in delta.blocked_on_add
                       if iid not in old_blocked_on]
+    add_issues = issue_service.GetIssues(cnxn, blocked_on_add)
     add_refs = [
         (ref_issue.project_name, ref_issue.local_id)
-        for ref_issue in issue_service.GetIssues(cnxn, delta.blocked_on_add)]
+        for ref_issue in add_issues]
+    # Add a comment to the newly added issues saying they are now blocking
+    # this issue.
+    for add_issue in add_issues:
+      issue_service.CreateIssueComment(
+          cnxn, add_issue, reporter_id, content='',
+          amendments=[MakeBlockingAmendment(
+              [(issue.project_name, issue.local_id)], [],
+              default_project_name=add_issue.project_name)])
     blocked_on_rm = [iid for iid in delta.blocked_on_remove
                      if iid in old_blocked_on]
+    remove_issues = issue_service.GetIssues(cnxn, blocked_on_rm)
     remove_refs = [
         (ref_issue.project_name, ref_issue.local_id)
-        for ref_issue in issue_service.GetIssues(cnxn, blocked_on_rm)]
+        for ref_issue in remove_issues]
+    # Add a comment to the newly removed issues saying they are no longer
+    # blocking this issue.
+    for remove_issue in remove_issues:
+      issue_service.CreateIssueComment(
+          cnxn, remove_issue, reporter_id, content='',
+          amendments=[MakeBlockingAmendment(
+              [], [(issue.project_name, issue.local_id)],
+              default_project_name=remove_issue.project_name)])
     amendments.append(MakeBlockedOnAmendment(
         add_refs, remove_refs, default_project_name=issue.project_name))
     blocked_on = [iid for iid in old_blocked_on + blocked_on_add
@@ -1015,13 +1033,31 @@ def ApplyIssueDelta(cnxn, issue_service, issue, delta, config):
     old_blocking = issue.blocking_iids
     blocking_add = [iid for iid in delta.blocking_add
                     if iid not in old_blocking]
+    add_issues = issue_service.GetIssues(cnxn, blocking_add)
     add_refs = [(ref_issue.project_name, ref_issue.local_id)
-                for ref_issue in issue_service.GetIssues(cnxn, blocking_add)]
+                for ref_issue in add_issues]
+    # Add a comment to the newly added issues saying they are now blocked on
+    # this issue.
+    for add_issue in add_issues:
+      issue_service.CreateIssueComment(
+          cnxn, add_issue, reporter_id, content='',
+          amendments=[MakeBlockedOnAmendment(
+              [(issue.project_name, issue.local_id)], [],
+              default_project_name=add_issue.project_name)])
     blocking_remove = [iid for iid in delta.blocking_remove
                        if iid in old_blocking]
+    remove_issues = issue_service.GetIssues(cnxn, blocking_remove)
     remove_refs = [
         (ref_issue.project_name, ref_issue.local_id)
-        for ref_issue in issue_service.GetIssues(cnxn, blocking_remove)]
+        for ref_issue in remove_issues]
+    # Add a comment to the newly removed issues saying they are no longer
+    # blocked on this issue.
+    for remove_issue in remove_issues:
+      issue_service.CreateIssueComment(
+          cnxn, remove_issue, reporter_id, content='',
+          amendments=[MakeBlockedOnAmendment(
+              [], [(issue.project_name, issue.local_id)],
+              default_project_name=remove_issue.project_name)])
     amendments.append(MakeBlockingAmendment(
         add_refs, remove_refs, default_project_name=issue.project_name))
     blocking_refs = [iid for iid in old_blocking + blocking_add

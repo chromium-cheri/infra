@@ -1822,7 +1822,7 @@ class IssueService(object):
       is_description=False, timestamp=None, kept_attachments=None):
     # Return a bogus amendments list if any of the fields changed
     amendments, _ = tracker_bizobj.ApplyIssueDelta(
-        cnxn, self, issue, delta, config)
+        cnxn, self, reporter_id, issue, delta, config)
 
     if not amendments and (not comment or not comment.strip()):
       return [], None

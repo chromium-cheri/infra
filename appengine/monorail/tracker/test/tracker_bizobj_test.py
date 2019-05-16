@@ -1129,7 +1129,7 @@ class BizobjTest(unittest.TestCase):
     delta = tracker_pb2.IssueDelta()
 
     amendments, impacted_iids = tracker_bizobj.ApplyIssueDelta(
-        self.cnxn, self.services.issue, issue, delta, self.config)
+        self.cnxn, self.services.issue, 1234, issue, delta, self.config)
 
     self.assertEqual('New', issue.status)
     self.assertEqual(111, issue.owner_id)
@@ -1170,7 +1170,7 @@ class BizobjTest(unittest.TestCase):
       merged_into=ref_issue_72.issue_id, summary='New summary')
 
     actual_amendments, actual_impacted_iids = tracker_bizobj.ApplyIssueDelta(
-        self.cnxn, self.services.issue, issue, delta, self.config)
+        self.cnxn, self.services.issue, 1234, issue, delta, self.config)
 
     self.assertEqual('Duplicate', issue.status)
     self.assertEqual(999, issue.owner_id)
@@ -1211,7 +1211,7 @@ class BizobjTest(unittest.TestCase):
       merged_into=78907)
 
     actual_amendments, actual_impacted_iids = tracker_bizobj.ApplyIssueDelta(
-        self.cnxn, self.services.issue, issue, delta, self.config)
+        self.cnxn, self.services.issue, 1234, issue, delta, self.config)
 
     self.assertEqual([78905], issue.blocked_on_iids)
     self.assertEqual([78906], issue.blocking_iids)
@@ -1271,7 +1271,7 @@ class BizobjTest(unittest.TestCase):
         field_vals_remove=[fv_b1_p2], fields_clear=[3])
 
     actual_amendments, actual_impacted_iids = tracker_bizobj.ApplyIssueDelta(
-        self.cnxn, self.services.issue, issue, delta, self.config)
+        self.cnxn, self.services.issue, 1234, issue, delta, self.config)
     self.assertEqual(
       [tracker_bizobj.MakeFieldAmendment(
           1, self.config, ['2', '3'], [], phase_name='Phase-1'),
@@ -1312,7 +1312,7 @@ class BizobjTest(unittest.TestCase):
       field_vals_add=[fv_a2], field_vals_remove=[fv_b1], fields_clear=[3, 4])
 
     actual_amendments, actual_impacted_iids = tracker_bizobj.ApplyIssueDelta(
-        self.cnxn, self.services.issue, issue, delta, self.config)
+        self.cnxn, self.services.issue, 1234, issue, delta, self.config)
 
     self.assertEqual([fv_a1, fv_a2], issue.field_values)
     self.assertEqual(['Hot'], issue.labels)

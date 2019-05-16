@@ -1451,7 +1451,7 @@ class IssueService(object):
 
     # Store each updated value in the issue PB, and compute Update PBs
     amendments, impacted_iids = tracker_bizobj.ApplyIssueDelta(
-        cnxn, self, issue, delta, config)
+        cnxn, self, reporter_id, issue, delta, config)
     iids_to_invalidate.update(impacted_iids)
 
     # If this was a no-op with no comment, bail out and don't save,
