@@ -60,11 +60,18 @@ export class MrLaunchOverview extends connectStore(LitElement) {
     };
   }
 
+  constructor() {
+    super();
+    this.approvals = [];
+    this.phases = [];
+    this.hidden = true;
+  }
+
   stateChanged(state) {
     if (!issue.issue(state)) return;
 
-    this.approvals = issue.issue(state).approvalValues;
-    this.phases = issue.issue(state).phases;
+    this.approvals = issue.issue(state).approvalValues || [];
+    this.phases = issue.issue(state).phases || [];
   }
 
   update(changedProperties) {

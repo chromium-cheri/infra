@@ -17,6 +17,7 @@ import '../mr-comment-list/mr-comment-list.js';
 import 'elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js';
 import 'elements/issue-detail/metadata/mr-metadata/mr-metadata.js';
 import {SHARED_STYLES} from 'elements/shared/shared-styles.js';
+import {commentListToDescriptionList} from 'elements/shared/converters.js';
 
 const APPROVER_RESTRICTED_STATUSES = new Set(
   ['NA', 'Approved', 'NotApproved']);
@@ -296,10 +297,10 @@ export class MrApprovalCard extends connectStore(LitElement) {
     }
     const commentsByApproval = issue.commentsByApprovalName(state);
     if (commentsByApproval && this.fieldName
-      && commentsByApproval.has(this.fieldName)) {
-      this.comments = commentsByApproval.get(this.fieldName);
-
-      this._allSurveys = this.comments.filter((c) => c.descriptionNum);
+        && commentsByApproval.has(this.fieldName)) {
+      const comments = commentsByApproval.get(this.fieldName);
+      this.comments = comments.slice(1);
+      this._allSurveys = commentListToDescriptionList(comments);
     }
     this.focusId = ui.focusId(state);
     this.user = user.user(state);
