@@ -88,6 +88,24 @@
       "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "142c1df1_4ada7cab",
+        "filename": "go/src/infra/appengine/arquebus/app/devcfg/services/dev/config-template.cfg",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-16T22:21:07Z",
+      "side": 1,
+      "message": "This is a property of an Assigner config. This represents the comment of the given assigner only, and the comment Arquebus comment template is not visible to config writers, either.\n\n# this is pseudo code just to explain the intent\narquebus_comment \u003d \"\"\"\n  Issue update by Arquebus\n  - \u003ca href\u003d\"https://arquebus/assigner/%{assigner.ID}\u003e%{assigner.ID}\u003c/a\u003e\n  - Task: \u003ca href\u003d\"https://.../task/%{task.ID}\u003e%{task.ID}\u003c/a\u003e\n  \n  To stop Arquebus updating this issue, please add label \"Arquebus-Ops-Out\".\n  ----------------\n  %{assigner.comment}\n\"\"\"\n\nKeeping the property name with comment, the property holds the assigner specific comment only. I\u0027m not sure if prefix \"additional_\" is necessary.",
+      "parentUuid": "063571c1_bb82cef9",
+      "revId": "f629d49167785657bb1fb4312dff4baa2c034d37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
