@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "710569ed_9cb9b477",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-16T23:46:12Z",
+      "side": 1,
+      "message": "Good catch! done.",
+      "parentUuid": "52525f40_24609298",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32c423bc_022d5d03",
         "filename": "go/src/infra/appengine/arquebus/app/backend/assignee_test.go",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "6b5b0042_a61dae40",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-16T23:46:12Z",
+      "side": 1,
+      "message": "I wished I could do it, but cyclic import stopped me doing so. :D\n\nregisterTaskHandler() and setDispatcher() are a method of backend module. util package cannot import backend, as backend also import util. I have looked at other projects, such as som, scheduler, etc, but I have seen the pattern of unit tests just setting up and invoking CreateTaskQueues() inside.\n\nI struggled to have the util.CreateTestContextWithTQ() setting up a complete test TQ with all the registered handlers. For example, declaring dispatcher inside appengine.Init() and the dispatcher is passed to all the package init functions(), such as InstallHandlers(). In fact, that\u0027s how dispatcher is created and shared amount packages in luci/scheduler. However, even with the flow, I encountered the same problem, as long as util is imported by all other packages.\n\nWell, currently, the number of unit tests invoking regosterTaskHandlers() is not a lot, and, indeed, they are all the unit tests in backend package. If the number grows and it becomes maintenance burden, then I will consider to find a way of having CreateTEstContextWithTQ() building a complete map of TQ handlers, but I believe that the change in this CL is a good stop, as of this moment.",
+      "parentUuid": "32c423bc_022d5d03",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fe8e388_fe21dc3f",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 9
@@ -68,6 +116,30 @@
       "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05736538_99604f91",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-16T23:46:12Z",
+      "side": 1,
+      "message": "Done with keeping the new key type declared.\n\n- presubmit gives me the following error\n\u003e\u003e backend.go:58:9: should not use basic type string as key in context.WithValue",
+      "parentUuid": "7fe8e388_fe21dc3f",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +189,54 @@
     },
     {
       "key": {
+        "uuid": "0a515223_813bc82a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-16T23:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254b4da0_a38ab7ed",
+      "range": {
+        "startLine": 61,
+        "startChar": 23,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "74cbc112_e81b5cce",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-16T23:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d92a711_35a6c105",
+      "range": {
+        "startLine": 61,
+        "startChar": 37,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a073be92_05991235",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 9
@@ -131,6 +251,24 @@
       "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd1a0cf6_cad03501",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-16T23:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a073be92_05991235",
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
