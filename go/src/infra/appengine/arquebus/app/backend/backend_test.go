@@ -37,6 +37,7 @@ func createAssigner(c context.Context, id string) *model.Assigner {
 }
 
 func triggerScheduleTaskHandler(c context.Context, id string) []*model.Task {
+	registerTaskHandlers()
 	req := &ScheduleAssignerTask{AssignerId: id}
 	So(scheduleAssignerTaskHandler(c, req), ShouldBeNil)
 	_, tasks, err := GetAssignerWithTasks(c, id, 99999, true)
@@ -57,7 +58,6 @@ func triggerRunTaskHandler(c context.Context, assignerID string, taskID int64) *
 func TestBackend(t *testing.T) {
 	t.Parallel()
 	assignerID := "test-assigner"
-	registerTaskHandlers(Dispatcher())
 
 	Convey("scheduleAssignerTaskHandler", t, func() {
 		c := util.CreateTestContext()
