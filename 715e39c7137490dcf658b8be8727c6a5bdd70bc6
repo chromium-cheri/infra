@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "a836e7b0_d902a278",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-16T17:51:47Z",
+      "side": 1,
+      "message": "How would this cope with GAE\u0027s flakey traffic splitting?  In your demo URL, the app version is in the URL, but during the time we have split traffic GAE routes some requests to the old version and some to the new version unless we use [version_base] for at least the domain part of the URL.",
+      "revId": "715e39c7137490dcf658b8be8727c6a5bdd70bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35226fda_7769831d",
         "filename": "appengine/monorail/static_src/webpacked-scripts-template.html",
         "patchSetId": 3
