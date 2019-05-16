@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3c2086c6_88ea7709",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-upload/mr-upload.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-16T02:27:21Z",
+      "side": 0,
+      "message": "Nope! Undone. :)",
+      "parentUuid": "953a866e_5e859fe3",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 53,
+        "endChar": 11
+      },
+      "revId": "3a1269128e9f74e0a1b3068859a6a9c210f295e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a87796e1_358aa692",
         "filename": "appengine/monorail/static_src/elements/framework/mr-upload/mr-upload.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "3a1269128e9f74e0a1b3068859a6a9c210f295e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a974100f_3c10c485",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-upload/mr-upload.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-16T02:27:21Z",
+      "side": 0,
+      "message": "Yup, this is gone. We might be able to find better ways to replace this later, but this is gone from the core library. Here\u0027s some advice from https://43081j.com/2018/08/future-of-polymer on this: \n\n\"If you were using Polymer to observe deep changes like sub-properties of objects and splices of arrays, you can consider one of the following solutions:\n\nUse a state store\nUse something like immutable so deep changes will create a new object and thus trigger a re-render\nImplement (or use a library) a deep-comparison method to behave as a dirty check.\"",
+      "parentUuid": "a87796e1_358aa692",
+      "range": {
+        "startLine": 315,
+        "startChar": 4,
+        "endLine": 315,
+        "endChar": 15
+      },
+      "revId": "3a1269128e9f74e0a1b3068859a6a9c210f295e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
