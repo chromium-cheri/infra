@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b9a0380_fb575722",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-16T21:02:48Z",
+      "side": 1,
+      "message": "First comment is a description and should not be included.",
+      "range": {
+        "startLine": 50,
+        "startChar": 20,
+        "endLine": 50,
+        "endChar": 33
+      },
+      "revId": "2ccb53707fc38479a9fb762274d124d137e989c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d3da80_63579b1a",
+        "filename": "appengine/monorail/static_src/elements/shared/converters.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-16T21:02:48Z",
+      "side": 1,
+      "message": "This is insufficient. The first comment is always a description even if not marked as such:\nhttps://23037-ad5893f-zhangtiff-mr-issue-detail-dot-monorail-staging.appspot.com/p/chromium/issues/detail?id\u003d55581",
+      "range": {
+        "startLine": 83,
+        "startChar": 34,
+        "endLine": 83,
+        "endChar": 48
+      },
+      "revId": "2ccb53707fc38479a9fb762274d124d137e989c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
