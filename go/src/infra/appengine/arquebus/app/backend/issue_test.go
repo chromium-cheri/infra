@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/luci/appengine/tq"
 
 	"infra/appengine/arquebus/app/config"
 	"infra/appengine/arquebus/app/util"
@@ -18,7 +19,11 @@ func TestSearchAndUpdateIssues(t *testing.T) {
 	assignerID := "test-assigner"
 
 	Convey("searchAndUpdateIssues", t, func() {
-		c := util.CreateTestContext()
+		d := &tq.Dispatcher{BaseURL: dispatcher.BaseURL}
+		registerTaskHandlers(d)
+		c := util.CreateTestContextWithTQ(d)
+		c = setDispatcher(c, d)
+
 		c = config.SetConfig(c, &config.Config{
 			AccessGroup:      "engineers",
 			MonorailHostname: "example.com",

@@ -25,8 +25,9 @@ import (
 
 	"go.chromium.org/gae/impl/memory"
 	"go.chromium.org/gae/service/datastore"
-	"go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/gae/service/urlfetch"
+	"go.chromium.org/luci/appengine/tq"
+	"go.chromium.org/luci/appengine/tq/tqtesting"
 )
 
 var (
@@ -93,13 +94,17 @@ func CreateTestContext() context.Context {
 	c := memory.Use(context.Background())
 	SetupTaskIndexes(c)
 
-	tq := taskqueue.GetTestable(c)
-	tq.CreateQueue("schedule-assigners")
-	tq.CreateQueue("run-assigners")
-
 	c = urlfetch.Set(c, &MockHTTPTransport{
 		Responses: map[string]string{},
 	})
+	return c
+}
+
+// CreateTestContextWithTQ creates a test context with testable TaskQueues.
+func CreateTestContextWithTQ(dispatcher *tq.Dispatcher) context.Context {
+	c := CreateTestContext()
+	tq := tqtesting.GetTestable(c, dispatcher)
+	tq.CreateQueues()
 	return c
 }
 
