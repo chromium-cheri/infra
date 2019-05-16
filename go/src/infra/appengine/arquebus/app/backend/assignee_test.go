@@ -15,6 +15,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/gae/service/urlfetch"
+	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/clock/testclock"
 
 	"infra/appengine/arquebus/app/config"
@@ -81,7 +82,11 @@ func TestAssignee(t *testing.T) {
 	assignerID := "test-assigner"
 
 	Convey("findAssigneeAndCCs", t, func() {
-		c := util.CreateTestContext()
+		d := &tq.Dispatcher{}
+		registerTaskHandlers(d)
+		c := util.CreateTestContextWithTQ(d)
+		c = setDispatcher(c, d)
+
 		c = config.SetConfig(c, &config.Config{
 			AccessGroup:      "engineers",
 			MonorailHostname: "example.com",
