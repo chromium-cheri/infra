@@ -13,6 +13,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/appengine/tq"
 	"go.chromium.org/luci/common/clock"
 
 	"infra/appengine/arquebus/app/backend/model"
@@ -57,10 +58,13 @@ func triggerRunTaskHandler(c context.Context, assignerID string, taskID int64) *
 func TestBackend(t *testing.T) {
 	t.Parallel()
 	assignerID := "test-assigner"
-	registerTaskHandlers(Dispatcher())
 
 	Convey("scheduleAssignerTaskHandler", t, func() {
-		c := util.CreateTestContext()
+		d := &tq.Dispatcher{BaseURL: dispatcher.BaseURL}
+		registerTaskHandlers(d)
+		c := util.CreateTestContextWithTQ(d)
+		c = setDispatcher(c, d)
+
 		createAssigner(c, assignerID)
 		tasks := triggerScheduleTaskHandler(c, assignerID)
 		So(tasks, ShouldNotBeNil)
@@ -77,7 +81,11 @@ func TestBackend(t *testing.T) {
 	})
 
 	Convey("runAssignerTaskHandler", t, func() {
-		c := util.CreateTestContext()
+		d := &tq.Dispatcher{BaseURL: dispatcher.BaseURL}
+		registerTaskHandlers(d)
+		c := util.CreateTestContextWithTQ(d)
+		c = setDispatcher(c, d)
+
 		createAssigner(c, assignerID)
 		tasks := triggerScheduleTaskHandler(c, assignerID)
 		So(tasks, ShouldNotBeNil)
