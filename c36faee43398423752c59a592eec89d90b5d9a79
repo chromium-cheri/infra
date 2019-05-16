@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "52525f40_24609298",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-16T18:57:09Z",
+      "side": 1,
+      "message": "(I think BaseURL isn\u0027t relevant to your test here, and it certainly doesn\u0027t need to equal that of global dispatcher)",
+      "range": {
+        "startLine": 85,
+        "startChar": 1,
+        "endLine": 85,
+        "endChar": 50
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c423bc_022d5d03",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-16T18:57:09Z",
+      "side": 1,
+      "message": "if you are making dedicated util func, then this should be simply\n\nc :\u003d util.CreateTestContextWithTQ()\n\nand CreateTestContextWithTQ() should do the rest.",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fe8e388_fe21dc3f",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-16T18:57:09Z",
+      "side": 1,
+      "message": "minor: this is fine, but requires declation of type first.\nYou can simplify by declaring a string and using its memory address as a key:\n\nvar dispatcherCtxKey \u003d \"tq dispatcher\"   // note, it\u0027d keep it right before getDispatcher, not in the general var() section.\n\nfunc GetDispatcher(...)\n  return c.Value(\u0026dispatcherCtxKey).(*tq.Dispatcher)\n}",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254b4da0_a38ab7ed",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-16T18:57:09Z",
+      "side": 1,
+      "message": "installS",
+      "range": {
+        "startLine": 61,
+        "startChar": 23,
+        "endLine": 61,
+        "endChar": 24
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d92a711_35a6c105",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-16T18:57:09Z",
+      "side": 1,
+      "message": "er",
+      "range": {
+        "startLine": 61,
+        "startChar": 37,
+        "endLine": 61,
+        "endChar": 38
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a073be92_05991235",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-16T18:57:09Z",
+      "side": 1,
+      "message": "create dispatcher here then:\ndispatcher \u003d \u0026tq.Dispatcher{BaseURL: \"/internal/tq/\"}",
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
