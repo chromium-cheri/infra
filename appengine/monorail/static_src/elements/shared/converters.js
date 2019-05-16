@@ -77,3 +77,8 @@ export function issueRefsToStrings(arr, projectName) {
   if (!arr || !arr.length) return [];
   return arr.map((ref) => issueRefToString(ref, projectName));
 }
+
+export function commentListToDescriptionList(comments) {
+  if (!comments) return [];
+  return comments.filter((c) => c.descriptionNum);
+}
