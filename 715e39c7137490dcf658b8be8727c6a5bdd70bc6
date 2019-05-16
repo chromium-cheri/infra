@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "8f5882be_288df940",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-16T21:19:32Z",
+      "side": 1,
+      "message": "We always had cache busting, even before adding the app version to the URL.  And, cache busting seemed to work up until we started doing traffic splitting during deployments.  Then, we saw requests from the new version of the app being routed to GAE instances that were still running the old version, resulting in the wrong version being served and causing JS errors.  I\u0027ll try to put together a minimal app that demonstrates the problem.  Maybe, we will get lucky, and it will not occur if cache busting is in the file name rather than the query string.",
+      "parentUuid": "f87b58b3_0e2cfedf",
+      "revId": "715e39c7137490dcf658b8be8727c6a5bdd70bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "35226fda_7769831d",
         "filename": "appengine/monorail/static_src/webpacked-scripts-template.html",
         "patchSetId": 3
