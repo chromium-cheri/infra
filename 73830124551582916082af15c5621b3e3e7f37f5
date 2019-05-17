@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4768930d_db29e385",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-17T15:47:17Z",
+      "side": 1,
+      "message": "Please add a TODO for checking project.only_owners_remove_restrictions.",
+      "revId": "73830124551582916082af15c5621b3e3e7f37f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
