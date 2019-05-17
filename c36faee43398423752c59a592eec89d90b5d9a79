@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "20ea7e84_a6d32dc1",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/assignee_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-17T00:57:58Z",
+      "side": 1,
+      "message": "\u003e\u003e ... create a local func to remove duplication\n\nAh, I don\u0027t know why I couldn\u0027t think of it. Currently, CreateTsstContextWithTQ() is only used in package backend. I removed it to backend_test.go and put all the others, as you suggested. Thanks for a good suggestion.",
+      "parentUuid": "1b3235e0_54eefd5c",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7fe8e388_fe21dc3f",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 9
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "are you sure you used it as \u0026fooBar ?",
       "parentUuid": "05736538_99604f91",
+      "range": {
+        "startLine": 51,
+        "startChar": 1,
+        "endLine": 52,
+        "endChar": 42
+      },
+      "revId": "c36faee43398423752c59a592eec89d90b5d9a79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "630d3acd_09cad12e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-17T00:57:58Z",
+      "side": 1,
+      "message": "Ah, I didn\u0027t. :D\nUpdated.",
+      "parentUuid": "9d1265b6_866fd403",
       "range": {
         "startLine": 51,
         "startChar": 1,
