@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e73170ea_2e8021f1",
+        "filename": "appengine/monorail/static_src/elements/ezt/mr-bulk-approval-update/mr-bulk-approval-update.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-17T16:04:22Z",
+      "side": 1,
+      "message": "Could this conditional be avoided by initializing responseMessage to \u0027\u0027?",
+      "revId": "d79d6ecb781af906a931ef43d6ba5bfa7591f71c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
