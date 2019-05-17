@@ -11,6 +11,7 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
@@ -36,6 +37,7 @@ func announcementsPrelude(ctx context.Context, methodName string, _req proto.Mes
 	}
 	if acl != "*" {
 		userIdentity := auth.CurrentIdentity(ctx)
+		logging.Infof(ctx, "%+v", userIdentity)
 		if userIdentity == identity.AnonymousIdentity {
 			return nil, status.Error(codes.Unauthenticated, "user is not logged in")
 		}
@@ -53,7 +55,7 @@ func announcementsPrelude(ctx context.Context, methodName string, _req proto.Mes
 type announcementsServiceImpl struct{}
 
 func (s *announcementsServiceImpl) CreateLiveAnnouncement(ctx context.Context, req *dashpb.CreateLiveAnnouncementRequest) (*dashpb.CreateLiveAnnouncementResponse, error) {
-	if len(req.Platforms) > 0 {
+	if len(req.Platforms) == 0 {
 		return nil, status.Error(codes.InvalidArgument, "no platforms specified")
 	}
 	ingestedPlatforms := IngestPlatforms(req.Platforms)
