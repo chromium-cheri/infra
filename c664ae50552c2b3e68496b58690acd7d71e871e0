@@ -46,6 +46,30 @@
       "revId": "c664ae50552c2b3e68496b58690acd7d71e871e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a5fe1f2_cfda04ac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-05-17T21:07:23Z",
+      "side": 1,
+      "message": "I was also referring to the prompt line below, sorry for not making it clear. That should probably depend on the json flag as there\u0027s nobody to ack the prompt if the command is triggered by the suite runner (yes, it can be triggered with \"yes\" but that seems like the wrong way to do it).",
+      "parentUuid": "d54cfe1e_6164c0d1",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "c664ae50552c2b3e68496b58690acd7d71e871e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
