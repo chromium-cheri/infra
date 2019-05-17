@@ -22,6 +22,30 @@
       "revId": "c664ae50552c2b3e68496b58690acd7d71e871e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d54cfe1e_6164c0d1",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/rerun-tasks.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-17T18:16:29Z",
+      "side": 1,
+      "message": "good point; will write this to stderr instead, rather than make it depend on the json flag",
+      "parentUuid": "695f220c_32903587",
+      "range": {
+        "startLine": 100,
+        "startChar": 0,
+        "endLine": 103,
+        "endChar": 2
+      },
+      "revId": "c664ae50552c2b3e68496b58690acd7d71e871e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
