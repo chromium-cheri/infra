@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "235ae868_71db8081",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-17T20:19:14Z",
+      "side": 1,
+      "message": "nit: trailing space, same below.\n\nRemember to run `make format` before submitting your code.",
+      "range": {
+        "startLine": 35,
+        "startChar": 11,
+        "endLine": 35,
+        "endChar": 12
+      },
+      "revId": "b74a74a5fc370a4bdde9315900d252abb92f16ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66db5634_e997a9cf",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-17T20:19:14Z",
+      "side": 1,
+      "message": "Nit: to improve readability, could you change the template to be like \ntextwrap.dedent(\"\"\"\nFindit (https://goo.gl/kROfz5) identified this CL at revision {culprit_revision} as the culprit\nfor introducing flakiness in the tests as shown on:\nhttps://analysis.chromium.org/p/chromium/flake-portal/analysis/culprit?key\u003d{culprit_urlsafe_key}\n\nIf the results are correct, please either revert this CL, disable, or fix the\nflaky test. \n\n{flake_bug_link}\n\nIf it is a false positive, please report the failure to \n{findit_wrong_bug_link}\n\"\"\")?\n\nSo that will use the template, we can do it like:\n _NOTIFICATION_MESSAGE_TEMPLATE.format(\n      culprit_revision\u003dculprit.commit_position or culprit.revision, culprit_urlsafe_key\u003dculprit.key.urlsafe(),\n      flake_bug_link\u003dassociated_bug, findit_wrong_bug_link\u003dfalse_positive_bug_link)",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "b74a74a5fc370a4bdde9315900d252abb92f16ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7853c716_edee52d3",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-17T20:19:14Z",
+      "side": 1,
+      "message": "since this function is called outside of gerrit, remove the leading \u0027_\u0027 from function name: function name with \u0027_\u0027 means the function is private.",
+      "range": {
+        "startLine": 64,
+        "startChar": 35,
+        "endLine": 64,
+        "endChar": 62
+      },
+      "revId": "b74a74a5fc370a4bdde9315900d252abb92f16ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2883028_de2923a8",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-17T20:19:14Z",
+      "side": 1,
+      "message": "Function naming nit: rename it to \u0027CreateFinditWrongBugLink\u0027?",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "b74a74a5fc370a4bdde9315900d252abb92f16ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03146198_9890b33f",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-17T20:19:14Z",
+      "side": 1,
+      "message": "I would suggest to make the component an argument. \n\nFor build failures, the component should be \u0027Tools\u003eTest\u003eFindIt\u0027,\nbut for flake, the component should be \u0027Tools\u003eTest\u003eFindIt\u003eFlakiness\u0027,",
+      "range": {
+        "startLine": 54,
+        "startChar": 20,
+        "endLine": 54,
+        "endChar": 39
+      },
+      "revId": "b74a74a5fc370a4bdde9315900d252abb92f16ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24fdac78_9ed89d26",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-17T20:19:14Z",
+      "side": 1,
+      "message": "this can be replaced by culprit_link as well",
+      "range": {
+        "startLine": 338,
+        "startChar": 4,
+        "endLine": 338,
+        "endChar": 58
+      },
+      "revId": "b74a74a5fc370a4bdde9315900d252abb92f16ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
