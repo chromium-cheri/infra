@@ -205,7 +205,7 @@ def ConvertFieldValue(field_id, field_name, value, field_type,
   fv = issue_objects_pb2.FieldValue(
       field_ref=ConvertFieldRef(field_id, field_name, field_type,
                                 approval_name),
-      value=str(value),
+      value=unicode(value),
       is_derived=is_derived)
   if phase_name:
     fv.phase_ref.phase_name = phase_name
