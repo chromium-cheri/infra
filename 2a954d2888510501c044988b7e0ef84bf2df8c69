@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "992a15e1_618e9799",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-17T23:15:04Z",
+      "side": 0,
+      "message": "Note: Polymer-Resin\u0027s features are bundled by default with the lit-element core library. I intentionally avoided upgrading mr-app until the end to make sure Resin was still included for legacy PolymerElements.",
+      "revId": "2a954d2888510501c044988b7e0ef84bf2df8c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
