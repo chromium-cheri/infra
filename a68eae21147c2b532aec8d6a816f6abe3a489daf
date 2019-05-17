@@ -16,6 +16,24 @@
       "revId": "a68eae21147c2b532aec8d6a816f6abe3a489daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1d94c6b_ba3927bc",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-17T17:35:06Z",
+      "side": 1,
+      "message": "I\u0027ve talked with cros team to add step name in build_compile_failure_output.\n\nSo this change is on-hold waiting for that change",
+      "parentUuid": "70b10c18_ddf15115",
+      "revId": "a68eae21147c2b532aec8d6a816f6abe3a489daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
