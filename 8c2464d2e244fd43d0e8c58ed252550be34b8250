@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d271a68e_106f8a82",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/pre_compile_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-17T17:15:02Z",
+      "side": 1,
+      "message": "If build1 is NOT None, build2 is None, following code will result in an exception, I think this should be handled.",
+      "range": {
+        "startLine": 262,
+        "startChar": 29,
+        "endLine": 262,
+        "endChar": 35
+      },
+      "revId": "8c2464d2e244fd43d0e8c58ed252550be34b8250",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
