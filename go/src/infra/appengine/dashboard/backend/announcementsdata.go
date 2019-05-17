@@ -18,12 +18,13 @@ import (
 
 // Announcement contains details of an announcement
 type Announcement struct {
-	ID        int64 `gae:"$id"`
-	Retired   bool
-	StartTime time.Time
-	EndTime   time.Time
-	Message   string
-	Creator   string
+	ID            int64 `gae:"$id"`
+	Retired       bool
+	StartTime     time.Time
+	EndTime       time.Time
+	Message       string
+	Creator       string
+	PlatformNames []string
 }
 
 // Platform contains information for where and how an ancestor Announcement should be displayed.
@@ -94,11 +95,16 @@ func ConvertPlatforms(platforms []*Platform) (convertedPlatforms []*dashpb.Platf
 //
 // It returns (announcement, nil) on success, and (nil, err) on datastore errors.
 func CreateLiveAnnouncement(c context.Context, message, creator string, platforms []*Platform) (*dashpb.Announcement, error) {
+	pNames := make([]string, len(platforms))
+	for i, p := range platforms {
+		pNames[i] = p.Name
+	}
 	announcement := &Announcement{
 		// datastore will only store timestamps precise to microseconds.
-		StartTime: clock.Now(c).UTC().Truncate(time.Microsecond),
-		Message:   message,
-		Creator:   creator,
+		StartTime:     clock.Now(c).UTC().Truncate(time.Microsecond),
+		Message:       message,
+		Creator:       creator,
+		PlatformNames: pNames,
 	}
 	err := datastore.RunInTransaction(c, func(c context.Context) error {
 		if err := datastore.Put(c, announcement); err != nil {
@@ -129,28 +135,13 @@ func CreateLiveAnnouncement(c context.Context, message, creator string, platform
 func GetLiveAnnouncements(c context.Context, platformName string) ([]*dashpb.Announcement, error) {
 	var liveAnns []*Announcement
 	annQ := datastore.NewQuery("Announcement").Eq("Retired", false)
+	if platformName != "" {
+		annQ = annQ.Eq("PlatformNames", platformName)
+	}
 	if err := datastore.GetAll(c, annQ, &liveAnns); err != nil {
 		return nil, fmt.Errorf("error getting Announcement entities - %s", err)
 	}
-
-	finalAnns := liveAnns
-	if platformName != "" {
-		finalAnns = make([]*Announcement, 0, len(liveAnns))
-		pKeys := make([]*datastore.Key, len(liveAnns))
-		for i, ann := range liveAnns {
-			pKeys[i] = datastore.NewKey(c, "Platform", platformName, 0, datastore.KeyForObj(c, ann))
-		}
-		existsR, err := datastore.Exists(c, pKeys)
-		if err != nil {
-			return nil, fmt.Errorf("error checking for platform existence - %s", err)
-		}
-		for i, ann := range liveAnns {
-			if existsR.Get(0, i) {
-				finalAnns = append(finalAnns, ann)
-			}
-		}
-	}
-	return GetAllAnnouncementsPlatforms(c, finalAnns)
+	return GetAllAnnouncementsPlatforms(c, liveAnns)
 }
 
 // GetAllAnnouncementsPlatforms takes Announcements that have incomplete or empty
