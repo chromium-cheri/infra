@@ -16,6 +16,24 @@
       "revId": "d79d6ecb781af906a931ef43d6ba5bfa7591f71c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67b26e9c_0cce036c",
+        "filename": "appengine/monorail/static_src/elements/ezt/mr-bulk-approval-update/mr-bulk-approval-update.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-17T20:28:43Z",
+      "side": 1,
+      "message": "Done, thanks for noticing this!",
+      "parentUuid": "e73170ea_2e8021f1",
+      "revId": "d79d6ecb781af906a931ef43d6ba5bfa7591f71c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
