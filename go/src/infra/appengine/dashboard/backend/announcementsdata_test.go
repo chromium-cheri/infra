@@ -12,13 +12,17 @@ import (
 
 	"github.com/golang/protobuf/ptypes/timestamp"
 	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/clock/testclock"
 
 	. "github.com/smartystreets/goconvey/convey"
 )
 
 var chickenAnn = &Announcement{Message: "chicken is missing", Creator: "farmer1"}
 var cowAnn = &Announcement{Message: "cow is missing", Creator: "farmer2"}
-var retiredAnn = &Announcement{Message: "fox is missing", Creator: "farmer3", Retired: true}
+var retiredAnn1 = &Announcement{Message: "fox is missing", Creator: "farmer3", Retired: true}
+var retiredAnn2 = &Announcement{Message: "rooster is missing", Creator: "farmer", Retired: true}
+var retiredAnn3 = &Announcement{Message: "flatulent cows", Creator: "farmer", Retired: true}
+var retiredAnns = []*Announcement{retiredAnn1, retiredAnn2, retiredAnn3}
 
 var chickBarnPlat = &Platform{Name: "barn"}
 var chickHousePlat = &Platform{Name: "house", URLPaths: []string{"kitchen/*"}}
@@ -123,32 +127,50 @@ func TestCreateLiveAnnouncement(t *testing.T) {
 				existsR, _ := datastore.Exists(ctx, pKey)
 				So(existsR.All(), ShouldBeTrue)
 			}
-			existsR, _ := datastore.Exists(ctx, annKey)
-			So(existsR.All(), ShouldBeTrue)
+			announcement := &Announcement{ID: ann.Id}
+			err = datastore.Get(ctx, announcement)
+			So(err, ShouldBeNil)
+			expected := &Announcement{
+				ID:            ann.Id,
+				Message:       "Cow cow cow",
+				Creator:       "cowman",
+				StartTime:     testclock.TestRecentTimeUTC.Round(time.Microsecond),
+				PlatformNames: []string{"monorail", "som"},
+			}
+			So(expected, ShouldResemble, announcement)
 		})
 	})
 }
 
-func TestGetLiveAnnouncements(t *testing.T) {
-	Convey("GetLiveAnnouncements", t, func() {
-		ctx := newTestContext()
-		datastore.Put(ctx, retiredAnn)
-		cowProto, _ := CreateLiveAnnouncement(ctx, cowAnn.Message, cowAnn.Creator, cowPlats)
-		chickenProto, _ := CreateLiveAnnouncement(ctx, chickenAnn.Message, chickenAnn.Creator, chickenPlats)
+func TestGetAnnouncements(t *testing.T) {
+	ctx := newTestContext()
+	datastore.Put(ctx, retiredAnns)
+	datastore.Put(ctx)
+	cowProto, _ := CreateLiveAnnouncement(ctx, cowAnn.Message, cowAnn.Creator, cowPlats)
+	chickenProto, _ := CreateLiveAnnouncement(ctx, chickenAnn.Message, chickenAnn.Creator, chickenPlats)
+	Convey("GetAnnouncements live", t, func() {
+
 		Convey("get all live announcements", func() {
-			anns, err := GetLiveAnnouncements(ctx, "")
+			anns, err := GetAnnouncements(ctx, "", false, -1, -1)
 			So(err, ShouldBeNil)
 			So(anns, ShouldResemble, []*dashpb.Announcement{cowProto, chickenProto})
 		})
 		Convey("get live announcements for house", func() {
-			anns, err := GetLiveAnnouncements(ctx, "house")
+			anns, err := GetAnnouncements(ctx, "house", false, -1, -1)
 			So(err, ShouldBeNil)
 			So(anns, ShouldResemble, []*dashpb.Announcement{chickenProto})
 		})
 		Convey("get live announcements for barn", func() {
-			anns, err := GetLiveAnnouncements(ctx, "barn")
+			anns, err := GetAnnouncements(ctx, "barn", false, -1, -1)
 			So(err, ShouldBeNil)
 			So(anns, ShouldResemble, []*dashpb.Announcement{cowProto, chickenProto})
+		})
+	})
+	Convey("GetAnnouncements retired", t, func() {
+		Convey("get all retired announcements", func() {
+			anns, err := GetAnnouncements(ctx, "", true, -1, -1)
+			So(err, ShouldBeNil)
+			So(anns, ShouldResemble)
 		})
 	})
 }
