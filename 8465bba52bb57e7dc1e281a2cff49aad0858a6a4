@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "45e10199_e735423a",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-18T00:37:32Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "72293621_dc4d29c4",
+      "revId": "8465bba52bb57e7dc1e281a2cff49aad0858a6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1b9e4c4b_f6e5d2d8",
         "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "8465bba52bb57e7dc1e281a2cff49aad0858a6a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ac0e113_5d0160da",
+        "filename": "go/src/infra/appengine/dashboard/backend/announcementsdata.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-18T00:37:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b9e4c4b_f6e5d2d8",
+      "revId": "8465bba52bb57e7dc1e281a2cff49aad0858a6a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
