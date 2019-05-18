@@ -39,6 +39,30 @@
       "revId": "2a954d2888510501c044988b7e0ef84bf2df8c69",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8febab95_f7c0bdcc",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-18T00:18:46Z",
+      "side": 0,
+      "message": "This one was made obsolete by Sean\u0027s webpack chunking cl: https://chromium-review.googlesource.com/c/infra/infra/+/1614361",
+      "parentUuid": "a004627d_ae4feed5",
+      "range": {
+        "startLine": 152,
+        "startChar": 4,
+        "endLine": 152,
+        "endChar": 65
+      },
+      "revId": "2a954d2888510501c044988b7e0ef84bf2df8c69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
