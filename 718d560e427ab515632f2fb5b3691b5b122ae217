@@ -143,6 +143,30 @@
       "revId": "718d560e427ab515632f2fb5b3691b5b122ae217",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d187595_a5f85af4",
+        "filename": "recipes/recipes/recipe_roll_tryjob.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-19T08:21:52Z",
+      "side": 1,
+      "message": "ah, i see. Much better now.",
+      "parentUuid": "1cc2b2ce_6287762e",
+      "range": {
+        "startLine": 188,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 16
+      },
+      "revId": "718d560e427ab515632f2fb5b3691b5b122ae217",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
