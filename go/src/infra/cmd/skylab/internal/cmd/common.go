@@ -215,6 +215,14 @@ func swarmingTagErrorIfTransient(err error) error {
 	if err == nil {
 		return err
 	}
+
+	// TLS timeouts are often transient. Unfortunately, this error type is
+	// not exported by the http package, so it is necessary to inspect
+	// error message.
+	if strings.Contains(err.Error(), "TLS handshake timeout") {
+		return transient.Tag.Apply(err)
+	}
+
 	apiErr, ok := err.(*googleapi.Error)
 	if !ok {
 		return err
@@ -222,6 +230,7 @@ func swarmingTagErrorIfTransient(err error) error {
 	if !swarmingRetryableCodes[apiErr.Code] {
 		return err
 	}
+
 	return transient.Tag.Apply(err)
 }
 
