@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "38edfa52_b93727e3",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-20T18:48:46Z",
+      "side": 1,
+      "message": "I might confuse you. But what I meant was \u0027https://analysis.chromium.org/p/chromium/flake-portal/analysis/culprit?key\u003d{culprit_urlsafe_key}\u0027 is culprit_link.",
+      "parentUuid": "60f72ed1_84a797ce",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 96
+      },
+      "revId": "4df883ee510b4dd639f8bbf63f495cae74c25bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d531935_64f482fd",
         "filename": "appengine/findit/services/flake_failure/culprit_util.py",
         "patchSetId": 4
