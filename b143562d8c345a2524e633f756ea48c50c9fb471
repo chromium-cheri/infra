@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fb3ec97f_e39eb65d",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-20T09:28:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "866a55e5_02466b4e",
+      "revId": "b143562d8c345a2524e633f756ea48c50c9fb471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35285041_fbefde42",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 6
@@ -39,6 +57,30 @@
       "revId": "b143562d8c345a2524e633f756ea48c50c9fb471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7c7daa6_c31a42fd",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-20T09:28:10Z",
+      "side": 1,
+      "message": "Good point. Done with utilizing one of the existing functions, written for frontend package.",
+      "parentUuid": "35285041_fbefde42",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "b143562d8c345a2524e633f756ea48c50c9fb471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
