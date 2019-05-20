@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ea5dbf8_a9dea56b",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-20T17:39:21Z",
+      "side": 1,
+      "message": "Missed this before, this is actually culprit.GetCulpritLink()",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 96
+      },
+      "revId": "4df883ee510b4dd639f8bbf63f495cae74c25bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d531935_64f482fd",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-20T17:39:21Z",
+      "side": 1,
+      "message": "\u0027Tools\u003eTest\u003eFindIt\u003eFlakiness\u0027",
+      "range": {
+        "startLine": 65,
+        "startChar": 7,
+        "endLine": 65,
+        "endChar": 30
+      },
+      "revId": "4df883ee510b4dd639f8bbf63f495cae74c25bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10d8f92a_8d74c8e8",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-20T17:39:21Z",
+      "side": 1,
+      "message": "\u0027components\u0027: component",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 37
+      },
+      "revId": "4df883ee510b4dd639f8bbf63f495cae74c25bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a271f5d8_5fccfb2b",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-20T17:39:21Z",
+      "side": 1,
+      "message": "\u0027Tools\u003eTest\u003eFindIt\u0027.",
+      "range": {
+        "startLine": 80,
+        "startChar": 53,
+        "endLine": 80,
+        "endChar": 73
+      },
+      "revId": "4df883ee510b4dd639f8bbf63f495cae74c25bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "665cbca8_03c70f66",
+        "filename": "appengine/findit/services/gerrit.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-20T17:39:21Z",
+      "side": 1,
+      "message": "Same here.\n\nYou can also consider making the components constants",
+      "range": {
+        "startLine": 325,
+        "startChar": 53,
+        "endLine": 325,
+        "endChar": 73
+      },
+      "revId": "4df883ee510b4dd639f8bbf63f495cae74c25bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
