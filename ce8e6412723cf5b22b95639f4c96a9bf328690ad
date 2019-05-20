@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ac9f525d_9c2bc27f",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-20T18:52:57Z",
+      "side": 1,
+      "message": "If bug_id is None, then this will be an empty string, which means that there will be 3 empty lines between \u0027...or fix the flaky test\u0027 and \u0027If it is a false positive, ...\u0027\n\nIs that the expected behavior?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "ce8e6412723cf5b22b95639f4c96a9bf328690ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
