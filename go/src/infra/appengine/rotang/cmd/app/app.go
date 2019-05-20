@@ -245,6 +245,10 @@ func init() {
 		Service: h,
 		Prelude: checkAPIAccess,
 	})
+	apb.RegisterRotationAdminServer(&api, &apb.DecoratedRotationAdmin{
+		Service: h,
+		Prelude: checkAPIAccess,
+	})
 	discovery.Enable(&api)
 	api.InstallHandlers(r, standard.Base())
 
@@ -284,6 +288,7 @@ func init() {
 	r.GET("/cron/email", tmw, h.JobEmail)
 	r.GET("/cron/schedule", tmw, h.JobSchedule)
 	r.GET("/cron/eventupdate", tmw, h.JobEventUpdate)
+	r.GET("/cron/external", tmw, h.JobExternal)
 
 	http.DefaultServeMux.Handle("/", r)
 }
