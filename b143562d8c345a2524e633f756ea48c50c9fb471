@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "866a55e5_02466b4e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-20T08:47:40Z",
+      "side": 1,
+      "message": "nit: move right above setMonorailClient\nelse if you want to keep all vars above, then merge L53-54 into var() section right above.",
+      "revId": "b143562d8c345a2524e633f756ea48c50c9fb471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35285041_fbefde42",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-20T08:47:40Z",
+      "side": 1,
+      "message": "there is no good reason to continue if monorail client isn\u0027t set.\ndo something like \nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/milo/frontend/middleware.go?type\u003dcs\u0026q\u003dwithAccessClientMiddleware\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d520",
+      "range": {
+        "startLine": 97,
+        "startChar": 2,
+        "endLine": 102,
+        "endChar": 3
+      },
+      "revId": "b143562d8c345a2524e633f756ea48c50c9fb471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
