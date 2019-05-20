@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "0a884f65_c63c5003",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-05-20T21:26:43Z",
+      "side": 1,
+      "message": "Oh I think I misunderstood. I now replaced that entire URL with {culprit_link}. I hope that\u0027s what you meant.",
+      "parentUuid": "38edfa52_b93727e3",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 96
+      },
+      "revId": "4df883ee510b4dd639f8bbf63f495cae74c25bd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5d531935_64f482fd",
         "filename": "appengine/findit/services/flake_failure/culprit_util.py",
         "patchSetId": 4

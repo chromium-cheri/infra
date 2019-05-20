@@ -46,6 +46,30 @@
       "revId": "ce8e6412723cf5b22b95639f4c96a9bf328690ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "646a7fed_266c1ddc",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-05-20T21:26:43Z",
+      "side": 1,
+      "message": "I now fixed it so there will only be one empty line by eliminating the spaces in the _NOTIFICATION_MESSAGE_TEMPLATE.\nThanks for pointing that out.\n\nI chose not to make separate templates because the bug link went in the middle and I didn\u0027t want to split up the main message. But if my fix doesn\u0027t work I will create 3 separate templates.",
+      "parentUuid": "12ea7f23_7991b89a",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 16
+      },
+      "revId": "ce8e6412723cf5b22b95639f4c96a9bf328690ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
