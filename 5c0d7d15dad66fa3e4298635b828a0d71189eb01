@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57e0863d_23c8a08f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-20T18:36:10Z",
+      "side": 1,
+      "message": "Optional nit: I\u0027ve been inconsistent about this myself, but if you want you can use attribute binding here to avoid having to do \u003d${true}. ie: \n\n\u003cmr-cue signedIn\u003e\u003c/mr-cue\u003e\n\nEvaluates signedIn to true through HTML attributes.",
+      "range": {
+        "startLine": 168,
+        "startChar": 10,
+        "endLine": 168,
+        "endChar": 27
+      },
+      "revId": "5c0d7d15dad66fa3e4298635b828a0d71189eb01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
