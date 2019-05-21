@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1281be24_931d0f60",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-21T00:38:04Z",
+      "side": 1,
+      "message": "Can\u0027t you check for https://golang.org/pkg/net/#Error\n\nhttps://github.com/golang/go/blob/170b8b4b12be50eeccbcdadb8523fb4fc670ca72/src/net/http/transport.go#L2500\n\n if err, ok :\u003d err.(net.Errror); ok {\n    if err.Temporary() || err.Timeout()",
+      "revId": "5f1928bd1e07bf34b1bf45ef2888d8a646def2b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
