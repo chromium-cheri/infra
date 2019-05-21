@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "530b5001_0930d859",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/common_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T02:06:20Z",
+      "side": 1,
+      "message": "make(map[K]V) \u003d\u003d\u003d\u003e  map[K]V{}",
+      "range": {
+        "startLine": 164,
+        "startChar": 19,
+        "endLine": 164,
+        "endChar": 64
+      },
+      "revId": "2c7ff28af7938205c0be9c47182958fb58fcded8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37430a04_1111b20e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/common_test.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T02:06:20Z",
+      "side": 1,
+      "message": "just \nreturn map[genIssueKey()]\n\nif not found, it\u0027ll return nil.",
+      "range": {
+        "startLine": 188,
+        "startChar": 1,
+        "endLine": 191,
+        "endChar": 11
+      },
+      "revId": "2c7ff28af7938205c0be9c47182958fb58fcded8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
