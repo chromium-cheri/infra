@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9d36e2b_3172de77",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-21T16:23:55Z",
+      "side": 1,
+      "message": "TIL, that disabled input fields are not submitted.  Funny that I never came across that before.\n\nWhat\u0027s the difference in logic here?  The conditions look the same.  Why didn\u0027t the old version work?",
+      "revId": "b67bd780e0b5a6bf1b6f5d8a07cbd8085b6816a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
