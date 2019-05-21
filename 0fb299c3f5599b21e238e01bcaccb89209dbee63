@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5796015d_71dfa894",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-21T06:43:19Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "634eff0e_fb4650a7",
+      "range": {
+        "startLine": 158,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "0fb299c3f5599b21e238e01bcaccb89209dbee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42164305_f78c36c3",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "0fb299c3f5599b21e238e01bcaccb89209dbee63",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38669cd5_f2c13896",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-21T06:43:19Z",
+      "side": 1,
+      "message": "True , just me being a bit lazy. \n\nSimplified it.",
+      "parentUuid": "42164305_f78c36c3",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "0fb299c3f5599b21e238e01bcaccb89209dbee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
