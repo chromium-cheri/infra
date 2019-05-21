@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f4112878_d8819893",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-21T22:21:25Z",
+      "side": 0,
+      "message": "app-location was unused because it was never actually imported.",
+      "revId": "2768ca4802e09df85013e8d9e1de2eeed52830d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
