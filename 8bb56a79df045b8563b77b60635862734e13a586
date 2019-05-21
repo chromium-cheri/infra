@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "70bec620_5c54e9aa",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T06:32:21Z",
+      "side": 1,
+      "message": "I had no doubt you thought about this -- please add a TODO with a link to this comment :)\n\nI think cheap detection of bad config is storing list of previously successfully updated issue numbers and logging + tsmon-ing if the same issue is updated again.",
+      "parentUuid": "5079d189_7886924e",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "8bb56a79df045b8563b77b60635862734e13a586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98a733d3_e121dc78",
         "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
         "patchSetId": 1
