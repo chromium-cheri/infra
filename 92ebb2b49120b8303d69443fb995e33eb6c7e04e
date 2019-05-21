@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ef3f096_5707541d",
+        "filename": "appengine/monorail/registerpages.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-21T22:26:01Z",
+      "side": 0,
+      "message": "Please remove https://cs.chromium.org/chromium/infra/appengine/monorail/framework/urls.py?l\u003d71 too.",
+      "range": {
+        "startLine": 216,
+        "startChar": 13,
+        "endLine": 216,
+        "endChar": 29
+      },
+      "revId": "92ebb2b49120b8303d69443fb995e33eb6c7e04e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
