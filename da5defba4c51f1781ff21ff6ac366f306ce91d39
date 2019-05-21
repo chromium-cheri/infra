@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f033df3e_87d52bfa",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T07:51:32Z",
+      "side": 1,
+      "message": "!",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 5
+      },
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa6d2912_f1875071",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T07:51:32Z",
+      "side": 1,
+      "message": "👍 i missed that too on first ps.",
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3488ebfa_61bbec91",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T07:51:32Z",
+      "side": 1,
+      "message": "instead of `else{}` do `continue` above.",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 10
+      },
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f281d62b_f7789972",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T07:51:32Z",
+      "side": 1,
+      "message": "in this case, i\u0027d name return value as a form of a documentation:\n(delta ..., actionable bool)",
+      "range": {
+        "startLine": 136,
+        "startChar": 157,
+        "endLine": 136,
+        "endChar": 158
+      },
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c83c911c_df471c8f",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T07:51:32Z",
+      "side": 1,
+      "message": "... then here you can write:\n\nactionable \u003d true",
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdc0f5cf_2ede0ac2",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T07:51:32Z",
+      "side": 1,
+      "message": "also here:\n\nactionable \u003d true",
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "215cf65a_8d7b3944",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-21T07:51:32Z",
+      "side": 1,
+      "message": "... and this can be deleted, leaving just return.",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 65
+      },
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
