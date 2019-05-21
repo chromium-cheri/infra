@@ -290,7 +290,7 @@ def GenTests(api):
     test('find_manual_roll_missing')
     + api.step_data('train recipes', retcode=1)
     + api.post_check(lambda check, steps: check(
-        MANUAL_CHANGE_FOOTER in steps['MISSING FOOTER IN CL MESSAGE'].step_text
+        MANUAL_CHANGE_FOOTER in steps['herpy derpy'].step_text
     ))
   )
 
