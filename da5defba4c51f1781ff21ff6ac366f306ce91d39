@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "20360319_cecdcc2e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T08:38:26Z",
+      "side": 1,
+      "message": "I spent 10 mins to find why unit tests all succeeded without !.\nIt was because the conditions that I didn\u0027t reverse the conditional statement put in the return statement of createIssueDelta(). :D\n\nThanks for catching this",
+      "parentUuid": "f033df3e_87d52bfa",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 5
+      },
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa6d2912_f1875071",
         "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
         "patchSetId": 5
@@ -65,6 +89,30 @@
     },
     {
       "key": {
+        "uuid": "f94c88b5_f441b8cf",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3488ebfa_61bbec91",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 113,
+        "endChar": 10
+      },
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f281d62b_f7789972",
         "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
         "patchSetId": 5
@@ -88,6 +136,30 @@
     },
     {
       "key": {
+        "uuid": "a915c9bb_e0d7a1c2",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f281d62b_f7789972",
+      "range": {
+        "startLine": 136,
+        "startChar": 157,
+        "endLine": 136,
+        "endChar": 158
+      },
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c83c911c_df471c8f",
         "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
         "patchSetId": 5
@@ -105,6 +177,24 @@
     },
     {
       "key": {
+        "uuid": "f136528c_7c4c7bee",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c83c911c_df471c8f",
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdc0f5cf_2ede0ac2",
         "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
         "patchSetId": 5
@@ -119,6 +209,24 @@
       "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23de5b03_4bb67927",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdc0f5cf_2ede0ac2",
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +250,30 @@
       "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79e06695_dee9fc14",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T08:38:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "215cf65a_8d7b3944",
+      "range": {
+        "startLine": 150,
+        "startChar": 8,
+        "endLine": 150,
+        "endChar": 65
+      },
+      "revId": "da5defba4c51f1781ff21ff6ac366f306ce91d39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
