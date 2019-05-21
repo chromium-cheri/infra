@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2087cae_f4216454",
+        "filename": "appengine/monorail/tracker/issuebulkedit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-21T23:51:08Z",
+      "side": 1,
+      "message": "You don\u0027t need the square brackets.  The set constructor can accept an iterator.  And, you could use the {} notation for sets.  So,\nissue_list_iids \u003d {issue.issue_id for issue in issue_list}",
+      "revId": "b6dd5672e7dc57e7fe488ca54c2111d7d9e78040",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
