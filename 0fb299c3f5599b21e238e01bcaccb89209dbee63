@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "634eff0e_fb4650a7",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T05:21:27Z",
+      "side": 1,
+      "message": "nit; If this assumes that all email addresses are google accounts, and doesn\u0027t validate the input, then wouldn\u0027t it be better to strings.Split(shift.Oncall[0].Email, \"@\")[0]?",
+      "range": {
+        "startLine": 158,
+        "startChar": 13,
+        "endLine": 158,
+        "endChar": 31
+      },
+      "revId": "0fb299c3f5599b21e238e01bcaccb89209dbee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42164305_f78c36c3",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T05:21:27Z",
+      "side": 1,
+      "message": "I think this could be simplified more\n\nfunc (..) legacyTrooper(...) {\n  updated :\u003d clock.Now(ctx.Context)\n  ...\n\n  // early stop for \"None\"\n  if len(shift.Oncall) \u003d\u003d 0 {\n    return \"None\", nil\n  }\n\n  // oncallers without hostname\n  var oncallers []string\n  var secondaries []string\n  for _, o :\u003d range shift.Oncall {\n    oncallers \u003d append(oncallers, strings.TrimSuffix(o.Email, googleEmailSuffix))\n  }\n\n  switch file {\n  case \"trooper.js\":\n    str \u003d oncallers[0]\n    if len(oncallers) \u003e 1 {\n      str \u003d fmt.Sprintf(\"%s, secondary:%s\", str, strings.Join(oncallers[1:], \", \"))\n    }\n    return str\n\n  case \"current_trooper.json\", \"trooper.json\":\n    ...\n    tr :\u003d \u0026trooperJSON{\n      Primary: oncallers[0],\n      UnixTS:  updated.Unix(),\n    }\n    if len(oncallers)\u003e 1 {\n      tr.Secondary: oncallers[1:]\n    }\n    return ...\n\n  case \"current_troopers.txt\":\n    return strings.Join(oncallers, \",\"), nil\n\n  default:\n    return \"\", ....\n}",
+      "range": {
+        "startLine": 140,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 3
+      },
+      "revId": "0fb299c3f5599b21e238e01bcaccb89209dbee63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
