@@ -16,6 +16,24 @@
       "revId": "b67bd780e0b5a6bf1b6f5d8a07cbd8085b6816a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebd3e3ea_e5e37322",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-21T16:25:11Z",
+      "side": 1,
+      "message": "Ah, from looking at the issue, I see it now.  The old version did work for this form, but it was missing form fields that other code assumed existed.",
+      "parentUuid": "f9d36e2b_3172de77",
+      "revId": "b67bd780e0b5a6bf1b6f5d8a07cbd8085b6816a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
