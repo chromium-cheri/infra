@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcca7f60_d819b3a0",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handle_legacy.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T07:07:51Z",
+      "side": 1,
+      "message": "You may remove this, if this is no longer used.",
+      "range": {
+        "startLine": 128,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 39
+      },
+      "revId": "51597387a6a7994bed1a7e31f9cf7e828fde1cbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
