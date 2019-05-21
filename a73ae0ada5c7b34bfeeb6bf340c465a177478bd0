@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2798f5d_5acf4eeb",
+        "filename": "appengine/findit/services/flake_failure/culprit_util.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-21T16:19:13Z",
+      "side": 1,
+      "message": "Please remove",
+      "range": {
+        "startLine": 42,
+        "startChar": 61,
+        "endLine": 42,
+        "endChar": 62
+      },
+      "revId": "a73ae0ada5c7b34bfeeb6bf340c465a177478bd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
