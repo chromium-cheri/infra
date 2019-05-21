@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5079d189_7886924e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-21T06:19:42Z",
+      "side": 1,
+      "message": "Good catch. It\u0027s the part that I haven\u0027t been able to find a cool solution for.\n\n* All search queries should have criteria to filter out the updated issues.\n\n(1) typical trooper rotations,\nThe intent of creating an Arquebus config is to assign unassigned tickets to the current oncall/trooper.\n\nThus, the search query should include \"-has:owner\". At L126, the logic changes the status to \"Assigned\" with an owner from the assignee source. With doing so, an assigned issue will not be appeared in the response of monorail.ListIssues().\n\n(2) CC-ing the current trooper of the relevant bug-triage rotation. (aka dev-oncall)\nLet\u0027s say that there is a monorail bug triage rotation. They don\u0027t necessarily monitor the health of the services, but Monorail engineers monitor components under Monorail.\n\nIf a Monorail alert fires, the current trooper of the Monorail bug triage rotation may want to get CC-ed. Thee team can create an Arquebus config, but the search query should include a special email address to filter out updated issues.\n\ne.g.,\n\nassigners {\n  id: \"monorail-bug-triage-rotation\"\n  description: \"This is to cc the current trooper of monorail bug triage rotation to Monorail Alerts.\"\n  IssueQuery: {\n    q: \"Ops-Alerts\u003dDevX -cc:monorail-bug-triage-rotation-alerts@example.org\",\n    ProjectName: \"chromium\"\n  }\n  ccs: {oncall: {rotation: \"monorail-bug-triage\", position: PRIMARY}}\n  # please make sure that this email is filtered within the search query.\n  ccs: {email: \"monorail-bug-triage-alerts@example.org\"}\n}\n\n(3) CC-ing the stakeholders.\nProbably for CQ and Luci,\n\nassigners {\n  id: \"cq-cc-stakeholders\",\n  description: \"this is to cc the stakeholders of a given CQ job when there is an issue in CQ.\"\n  IssueQuery: {\n    q: \"Ops-Alerts\u003dFoundation -cc:cq-alerts@example.net\"\n  }\n\n  # Alerts can add labels for the name of the CQ job alerted.\n  # We need some magic to map between CQ-job and Owner/Stakeholder.\n  #\n  ccs: {cq_owner{from_label: \"cq-job\"}}\n}\n\n---------------------------------\nI tried to find a way of handling this in a more safe and automated way. However, all the considered solutions were either too restricted or too relaxed.\n\nRight now, Arquebus is relying on config writers to write search queries carefully, and this is so manual and easy to be broken. Later, when I have collected a sufficient number of use cases, there is a need of providing a better, automated, safe solution than the current solution, then I will likely provide more robust solutions.\n\nLikely, it will probably end up with providing macros for writing configs easier.\nArquebus config writers can use macros to automate search queries instead of manually writing the free-form text query by themselves.\n\ne.g.,\n\nassigners {\n  id: \"foo\"\n  // no more IssueQuery\n  // IssueQuery: { ... }\n\n  // but...TrooperRotation automatically populates values for\n  // IssueQuery, CCs, Assignees, etc with the standard template.\n  // the search query will include \"-has:owner\" or whatever filter that are necessary.\n  TrooperRotation: \"MyServiceRotation\"\n}\n\nI will add inline-comments.",
+      "parentUuid": "f51176c4_6b8c2161",
+      "range": {
+        "startLine": 77,
+        "startChar": 3,
+        "endLine": 77,
+        "endChar": 16
+      },
+      "revId": "8bb56a79df045b8563b77b60635862734e13a586",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98a733d3_e121dc78",
         "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
         "patchSetId": 1
