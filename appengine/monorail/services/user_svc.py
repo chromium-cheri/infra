@@ -28,7 +28,6 @@ DISMISSEDCUES_TABLE_NAME = 'DismissedCues'
 HOTLISTVISITHISTORY_TABLE_NAME = 'HotlistVisitHistory'
 LINKEDACCOUNT_TABLE_NAME = 'LinkedAccount'
 LINKEDACCOUNTINVITE_TABLE_NAME = 'LinkedAccountInvite'
-USERCOMMITS_TABLE_NAME = 'UserCommits'
 
 USER_COLS = [
     'user_id', 'email', 'is_site_admin', 'notify_issue_change',

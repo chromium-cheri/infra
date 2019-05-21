@@ -69,7 +69,6 @@ from sitewide import userprofile
 from sitewide import usersettings
 from sitewide import userclearbouncing
 from sitewide import userupdates
-from sitewide import usercommits
 
 from tracker import componentcreate
 from tracker import componentdetail
