@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42178cba_b395b7c9",
+        "filename": "appengine/monorail/package.json",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-22T18:52:22Z",
+      "side": 1,
+      "message": "Random question: Are we okay with using file installation for cases like Monorail? I believe we discussed in an FE meeting before and came to the conclusion that it was generally not recommended. But I do think it\u0027s quite convenient.",
+      "revId": "e6aeb4fd30e0fbf6c64c0aae0c338c452aa31866",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
