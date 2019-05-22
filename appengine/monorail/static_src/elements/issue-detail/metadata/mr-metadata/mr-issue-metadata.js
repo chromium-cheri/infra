@@ -121,7 +121,10 @@ export class MrIssueMetadata extends connectStore(LitElement) {
               star
             </i>
           `: html`
-            <i class="material-icons" title="Click to star this issue">
+            <i
+              class="material-icons"
+              title="${this.user && this.user.userId ? 'Click' : 'Log in'} to star this issue"
+            >
               star_border
             </i>
           `}
@@ -271,8 +274,8 @@ export class MrIssueMetadata extends connectStore(LitElement) {
   }
 
   get _canStar() {
-    const {fetchingIsStarred, starringIssue} = this;
-    return !(fetchingIsStarred || starringIssue);
+    const {fetchingIsStarred, starringIssue, user} = this;
+    return user && user.userId && !fetchingIsStarred && !starringIssue;
   }
 
   get _hotlistsByRole() {
