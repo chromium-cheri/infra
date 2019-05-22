@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dbd3d086_e7f1ebdc",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-22T01:25:30Z",
+      "side": 1,
+      "message": "Questions:\n\n1. Is it always true that an earlier build\u0027s id will be smaller than a later build\u0027s id? \n\n2. Assuming 1 is true, so if I have a query with start_build_id 80000000000000090 and end_build_id 80000000000000100, based on the code here q.build_high will be 80000000000000091 and q.build_low will be 80000000000000099 (so high is smaller than low), and that seems confusing.",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 52
+      },
+      "revId": "6b7c57bc8600137db03d2d64c9eaff9b5a4efd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
