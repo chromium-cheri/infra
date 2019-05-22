@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98d3f712_4d0bbc56",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-22T18:34:09Z",
+      "side": 1,
+      "message": "Optional comment: If you use attribute binding instead of property binding you can do \n\n\u003cmr-cue cuePrefName\u003d\"search_for_numbers\" centered\u003e\u003c/mr-cue\u003e\n\ninstead if you want. It\u0027s not super important which style we use in this case, but that\u0027s also an option for binding constants.",
+      "range": {
+        "startLine": 38,
+        "startChar": 14,
+        "endLine": 38,
+        "endChar": 50
+      },
+      "revId": "500d667b6bf499532af1c8289da6d2979f4a6071",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
