@@ -27,8 +27,10 @@ describe('mr-click-throughs', () => {
   });
 
   it('stateChanged', () => {
-    const state = {user: {currentUser:
-      {prefs: new Map(), prefsLoaded: false}}};
+    const state = {
+      user: {currentUser: {prefs: new Map(), prefsLoaded: false}},
+      project: {projectIsRestricted: false},
+    };
     element.stateChanged(state);
     assert.deepEqual(element.prefs, new Map());
     assert.isFalse(element.prefsLoaded);
@@ -90,7 +92,11 @@ describe('mr-click-throughs', () => {
   });
 
   it('corp user sees no corp mode dialog in members-only project', () => {
-    window.CS_env = {projectIsRestricted: true};
+    const state = {
+      user: {currentUser: {prefs: new Map(), prefsLoaded: false}},
+      project: {projectIsRestricted: true},
+    };
+    element.stateChanged(state);
     element.userDisplayName = 'user@example.com';
     element.prefsLoaded = true;
     element.prefs = new Map([['public_issue_notice', 'true']]);

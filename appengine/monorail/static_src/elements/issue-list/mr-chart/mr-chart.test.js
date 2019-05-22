@@ -2,7 +2,7 @@ import {assert} from 'chai';
 import sinon from 'sinon';
 
 import MrChart from 'elements/issue-list/mr-chart/mr-chart.js';
-import AutoRefreshPrpcClient from 'prpc.js';
+import AutoRefreshPrpcClient from '../../../prpc';
 
 // TODO(jeffcarp): Export prefix from prpc-client and use that.
 const xssiPrefix = ')]}\'';
@@ -31,11 +31,6 @@ const beforeEachElement = () => {
 
 describe('mr-chart', () => {
   beforeEach(() => {
-    window.CS_env = {
-      token: 'rutabaga-token',
-      tokenExpiresSec: 0,
-      app_version: 'rutabaga-version',
-    };
     sinon.stub(AutoRefreshPrpcClient, 'isTokenExpired').callsFake(() => false);
     sinon.stub(window, 'fetch').callsFake(() => {
       return new Promise((resolve, reject) => {

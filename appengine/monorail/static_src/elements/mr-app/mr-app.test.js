@@ -5,12 +5,7 @@
 import {assert} from 'chai';
 import {MrApp} from './mr-app.js';
 
-
 let element;
-
-window.CS_env = {
-  token: 'foo-token',
-};
 
 describe('mr-app', () => {
   beforeEach(() => {
