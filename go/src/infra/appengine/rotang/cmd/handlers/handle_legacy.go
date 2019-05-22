@@ -126,6 +126,8 @@ func (h *State) legacyTrooperByRotation(ctx *router.Context, file string) (strin
 	return buf.String(), nil
 }
 
+const googleEmailSuffix = "@google.com"
+
 func (h *State) legacyTrooper(ctx *router.Context, file string) (string, error) {
 	updated := clock.Now(ctx.Context)
 	shift, err := h.shiftStore(ctx.Context).Oncall(ctx.Context, clock.Now(ctx.Context), cciRota)
