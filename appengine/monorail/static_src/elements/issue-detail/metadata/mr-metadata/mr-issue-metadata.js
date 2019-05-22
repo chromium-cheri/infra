@@ -271,8 +271,8 @@ export class MrIssueMetadata extends connectStore(LitElement) {
   }
 
   get _canStar() {
-    const {fetchingIsStarred, starringIssue} = this;
-    return !(fetchingIsStarred || starringIssue);
+    const {fetchingIsStarred, starringIssue, user} = this;
+    return user && user.userId && !fetchingIsStarred && !starringIssue;
   }
 
   get _hotlistsByRole() {
