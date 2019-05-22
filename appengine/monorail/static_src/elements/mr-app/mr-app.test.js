@@ -4,7 +4,8 @@
 
 import {assert} from 'chai';
 import {MrApp} from './mr-app.js';
-
+import {store} from 'elements/reducers/base.js';
+import {reportDirtyForm} from '../reducers/ui.js';
 
 let element;
 
@@ -37,5 +38,18 @@ describe('mr-app', () => {
     assert.isDefined(issuePage, 'issue page is defined');
     assert.equal(issuePage.issueRef.projectName, 'chromium');
     assert.equal(issuePage.issueRef.localId, 234);
+  });
+
+  it('reflects changes to redux store', async () => {
+    store.dispatch(reportDirtyForm('some-form-name', true));
+    assert.deepEqual(['some-form-name'], element.dirtyForms);
+
+    store.dispatch(reportDirtyForm('some-other-form-name', true));
+    assert.deepEqual(['some-form-name', 'some-other-form-name'],
+      element.dirtyForms);
+
+    store.dispatch(reportDirtyForm('some-form-name', false));
+    store.dispatch(reportDirtyForm('some-other-form-name', false));
+    assert.deepEqual([], element.dirtyForms);
   });
 });
