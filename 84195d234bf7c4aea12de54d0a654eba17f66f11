@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7a317fa_208a3f8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-22T22:38:48Z",
+      "side": 1,
+      "message": "because",
+      "range": {
+        "startLine": 21,
+        "startChar": 40,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85625698_1a82cb0e",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-22T22:38:48Z",
+      "side": 1,
+      "message": "Is not clear what this means. Maybe rename it to MAX_COMMENT_AGE and add some comments?",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bac27b8e_d0f5e548",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-22T22:38:48Z",
+      "side": 1,
+      "message": "This comment is wrong. The table is 7 rows x 13 columns.\nAlso, what about using repeat for rows an columns instead?\ngrid-template-rows: repeat(7, auto);",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 73
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed2f83d_0c7db5c8",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-22T22:38:48Z",
+      "side": 1,
+      "message": "Maybe something like\nconst commentAge \u003d Math.floor(...);\nif (commentAge \u003c MAX_COMMENT_AGE) {  \n  const pos \u003d MAX_COMMENT_AGE - commentAge - 1;\n  activityArray[pos].commentCount++;\n}",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "202051b7_09d6ac85",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-22T22:38:48Z",
+      "side": 1,
+      "message": "If Math.floor(...) is always \u003e\u003d 0, and activityArray.length is always \u003d DAYS_AGO, then \nday \u003d DAYS_AGO - 1 - Math.floor(...) \u003c DAYS_AGO \u003d activityArray.length\nSo this is always true.\n\nI think what you want to check is day \u003e\u003d 0.\n\nCould you add a test for comments way in the past?",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 36
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e332fc4_8636efd9",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-22T22:38:48Z",
+      "side": 1,
+      "message": "Could we make it so that empty rows are not displayed?",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce73358_a567e1e2",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-22T22:38:48Z",
+      "side": 1,
+      "message": "Remove?",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
