@@ -311,6 +311,7 @@ class Servlet(webapp2.RequestHandler):
             " 'strict-dynamic'"  # Allows <script nonce> to load more.
             " %(version_base)s/static/dist/"
             " 'self' 'nonce-%(nonce)s'; "
+            "worker-src 'self'; "
             "child-src 'none'; "
             "frame-src 'none'; "
             "img-src %(scheme)s data: blob: ; "

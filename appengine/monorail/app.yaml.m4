@@ -61,6 +61,10 @@ handlers:
   http_headers:
     Access-Control-Allow-Origin: '*'
 
+- url: /service-worker.js
+  static_files: static/js/service-worker.js
+  upload: static/js/service-worker.js
+
 - url: /static
   static_dir: static
 
