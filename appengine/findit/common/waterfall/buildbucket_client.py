@@ -390,7 +390,11 @@ def SearchV2BuildsOnBuilder(builder,
     fields (google.protobuf.FieldMask): Mask for the paths to get, as not all
         fields are populated by default.
   """
-  predicate = BuildPredicate(builder=builder, status=status)
+  if status:
+    predicate = BuildPredicate(builder=builder, status=status)
+  else:
+    predicate = BuildPredicate(builder=builder)
+
   if create_time_range:
     if create_time_range[0]:  # pragma: no cover.
       # Left bound specified.
