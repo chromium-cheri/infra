@@ -25,7 +25,6 @@ from services import caches
 USER_TABLE_NAME = 'User'
 USERPREFS_TABLE_NAME = 'UserPrefs'
 DISMISSEDCUES_TABLE_NAME = 'DismissedCues'
-HOTLISTVISITHISTORY_TABLE_NAME = 'HotlistVisitHistory'
 LINKEDACCOUNT_TABLE_NAME = 'LinkedAccount'
 LINKEDACCOUNTINVITE_TABLE_NAME = 'LinkedAccountInvite'
 
@@ -38,7 +37,6 @@ USER_COLS = [
     'last_visit_timestamp', 'email_bounce_timestamp', 'vacation_message']
 USERPREFS_COLS = ['user_id', 'name', 'value']
 DISMISSEDCUES_COLS = ['user_id', 'cue']
-HOTLISTVISITHISTORY_COLS = ['hotlist_id', 'user_id', 'viewed']
 LINKEDACCOUNT_COLS = ['parent_id', 'child_id']
 LINKEDACCOUNTINVITE_COLS = ['parent_id', 'child_id']
 
@@ -191,8 +189,6 @@ class UserService(object):
     self.user_tbl = sql.SQLTableManager(USER_TABLE_NAME)
     self.userprefs_tbl = sql.SQLTableManager(USERPREFS_TABLE_NAME)
     self.dismissedcues_tbl = sql.SQLTableManager(DISMISSEDCUES_TABLE_NAME)
-    self.hotlistvisithistory_tbl = sql.SQLTableManager(
-        HOTLISTVISITHISTORY_TABLE_NAME)
     self.linkedaccount_tbl = sql.SQLTableManager(LINKEDACCOUNT_TABLE_NAME)
     self.linkedaccountinvite_tbl = sql.SQLTableManager(
         LINKEDACCOUNTINVITE_TABLE_NAME)
@@ -472,43 +468,6 @@ class UserService(object):
 
     # Write the user settings to the database.
     self.UpdateUser(cnxn, user_id, user)
-
-  def GetRecentlyVisitedHotlists(self, cnxn, user_id):
-    recent_hotlist_rows = self.hotlistvisithistory_tbl.Select(
-        cnxn, cols=['hotlist_id'], user_id=[user_id],
-        order_by=[('viewed DESC', [])], limit=10)
-    return [row[0] for row in recent_hotlist_rows]
-
-  def AddVisitedHotlist(self, cnxn, user_id, hotlist_id, commit=True):
-    self.hotlistvisithistory_tbl.Delete(
-        cnxn, hotlist_id=hotlist_id, user_id=user_id, commit=False)
-    self.hotlistvisithistory_tbl.InsertRows(
-        cnxn, HOTLISTVISITHISTORY_COLS,
-        [(hotlist_id, user_id, int(time.time()))],
-        commit=commit)
-
-  def ExpungeHotlistsFromHistory(self, cnxn, hotlist_ids, commit=True):
-    self.hotlistvisithistory_tbl.Delete(
-        cnxn, hotlist_id=hotlist_ids, commit=commit)
-
-  def ExpungeUsersHotlistsHistory(self, cnxn, user_ids, commit=True):
-    self.hotlistvisithistory_tbl.Delete(cnxn, user_id=user_ids, commit=commit)
-
-  def TrimUserVisitedHotlists(self, cnxn, commit=True):
-    """For any user who has visited more than 10 hotlists, trim history."""
-    user_id_rows = self.hotlistvisithistory_tbl.Select(
-        cnxn, cols=['user_id'], group_by=['user_id'],
-        having=[('COUNT(*) > %s', [10])], limit=1000)
-
-    for user_id in [row[0] for row in user_id_rows]:
-       viewed_hotlist_rows = self.hotlistvisithistory_tbl.Select(
-          cnxn, cols=['viewed'], user_id=user_id,
-          order_by=[('viewed DESC', [])])
-       if len(viewed_hotlist_rows) > 10:
-         cut_off_date = viewed_hotlist_rows[9][0]
-         self.hotlistvisithistory_tbl.Delete(
-             cnxn, user_id=user_id, where=[('viewed < %s', [cut_off_date])],
-             commit=commit)
 
   ### Linked account invites
 

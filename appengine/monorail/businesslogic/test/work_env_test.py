@@ -3117,7 +3117,7 @@ class WorkEnvTest(unittest.TestCase):
             owner_ids=[222], editor_ids=[333], is_private=True)]
 
     for hotlist in hotlists:
-      self.work_env.services.user.AddVisitedHotlist(
+      self.work_env.services.features.AddVisitedHotlist(
           self.cnxn, 111, hotlist.hotlist_id)
 
     self.SignIn()

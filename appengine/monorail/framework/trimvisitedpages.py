@@ -13,4 +13,4 @@ class TrimVisitedPages(jsonfeed.InternalTask):
 
   def HandleRequest(self, mr):
     """Delete old RecentHotlist2User rows when there are too many"""
-    self.services.user.TrimUserVisitedHotlists(mr.cnxn)
+    self.services.features.TrimUserVisitedHotlists(mr.cnxn)
