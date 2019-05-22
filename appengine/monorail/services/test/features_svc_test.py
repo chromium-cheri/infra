@@ -36,6 +36,8 @@ def MakeFeaturesService(cache_manager, my_mox):
   features_service.hotlist_tbl = my_mox.CreateMock(sql.SQLTableManager)
   features_service.hotlist2issue_tbl = my_mox.CreateMock(sql.SQLTableManager)
   features_service.hotlist2user_tbl = my_mox.CreateMock(sql.SQLTableManager)
+  features_service.hotlistvisithistory_tbl = my_mox.CreateMock(
+      sql.SQLTableManager)
   return features_service
 
 
@@ -106,7 +108,7 @@ class FeaturesServiceTest(unittest.TestCase):
         'quickeditmostrecent_tbl', 'savedquery_tbl',
         'savedqueryexecutesinproject_tbl', 'project2savedquery_tbl',
         'filterrule_tbl', 'hotlist_tbl', 'hotlist2issue_tbl',
-        'hotlist2user_tbl']:
+        'hotlist2user_tbl', 'hotlistvisithistory_tbl']:
       setattr(self.features_service, table_var, self.MakeMockTable())
 
   def tearDown(self):
@@ -804,6 +806,74 @@ assert_called_once_with(self.cnxn, user_id=user_ids, commit=commit)
     self.features_service.UpdateHotlistRoles(
         self.cnxn, 456, [111, 222], [333], [])
     self.mox.VerifyAll()
+
+  def SetUpGetRecentlyVisitedHotlists(self):
+    self.features_service.hotlistvisithistory_tbl.Select(
+        self.cnxn, cols=['hotlist_id'], user_id=[111],
+        order_by=[('viewed DESC', [])], limit=10).AndReturn(
+            ((123,), (234,)))
+
+  def testGetRecentlyVisitedHotlists(self):
+    self.SetUpGetRecentlyVisitedHotlists()
+    self.mox.ReplayAll()
+    recent_hotlist_rows = self.features_service.GetRecentlyVisitedHotlists(
+        self.cnxn, 111)
+    self.mox.VerifyAll()
+    self.assertEqual(recent_hotlist_rows, [123, 234])
+
+  def SetUpAddVisitedHotlist(self):
+    self.features_service.hotlistvisithistory_tbl.Delete(
+        self.cnxn, hotlist_id=123, user_id=111, commit=False)
+    self.features_service.hotlistvisithistory_tbl.InsertRows(
+        self.cnxn, user_svc.HOTLISTVISITHISTORY_COLS,
+        [(123, 111, int(time.time()))],
+        commit=False)
+
+  def testAddVisitedHotlist(self):
+    self.SetUpAddVisitedHotlist()
+    self.mox.ReplayAll()
+    self.features_service.AddVisitedHotlist(self.cnxn, 111, 123, commit=False)
+    self.mox.VerifyAll()
+
+  def SetUpTrimUserVisitedHotlists(self, user_ids):
+    self.features_service.hotlistvisithistory_tbl.Select(
+        self.cnxn, cols=['user_id'], group_by=['user_id'],
+        having=[('COUNT(*) > %s', [10])], limit=1000).AndReturn((
+            (111,), (222,), (333,)))
+    ts = int(time.time())
+    for user_id in user_ids:
+      self.features_service.hotlistvisithistory_tbl.Select(
+          self.cnxn, cols=['viewed'], user_id=user_id,
+          order_by=[('viewed DESC', [])]).AndReturn([
+              (ts,), (ts,), (ts,), (ts,), (ts,), (ts,),
+              (ts,), (ts,), (ts,), (ts,), (ts+1,)])
+      self.features_service.hotlistvisithistory_tbl.Delete(
+          self.cnxn, user_id=user_id, where=[('viewed < %s', [ts])],
+          commit=False)
+
+  def testTrimUserVisitedHotlists(self):
+    self.SetUpTrimUserVisitedHotlists([111, 222, 333])
+    self.mox.ReplayAll()
+    self.features_service.TrimUserVisitedHotlists(self.cnxn, commit=False)
+    self.mox.VerifyAll()
+
+  def testExpungeHotlistsFromHistory(self):
+    self.features_service.hotlistvisithistory_tbl.Delete = mock.Mock()
+    hotlist_ids = [123, 223]
+    self.features_service.ExpungeHotlistsFromHistory(
+        self.cnxn, hotlist_ids, commit=False)
+    self.features_service.hotlistvisithistory_tbl.\
+      Delete.assert_called_once_with(
+          self.cnxn, hotlist_id=hotlist_ids, commit=False)
+
+  def testExpungeUsersHotlistsHistory(self):
+    self.features_service.hotlistvisithistory_tbl.Delete = mock.Mock()
+    user_ids = [111L, 222L]
+    self.features_service.ExpungeUsersHotlistsHistory(
+        self.cnxn, user_ids, commit=False)
+    self.features_service.hotlistvisithistory_tbl.\
+      Delete.assert_called_once_with(
+          self.cnxn, user_id=user_ids, commit=False)
 
   def SetUpUpdateHotlistItems(self, cnxn, hotlist_id, remove, added_tuples):
     self.features_service.hotlist2issue_tbl.Delete(

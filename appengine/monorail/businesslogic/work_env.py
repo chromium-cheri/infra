@@ -1847,7 +1847,7 @@ class WorkEnv(object):
 
     with self.mc.profiler.Phase(
         'get recently visited hotlists for user %r' % self.mc.auth.user_id):
-      hotlist_ids = self.services.user.GetRecentlyVisitedHotlists(
+      hotlist_ids = self.services.features.GetRecentlyVisitedHotlists(
           self.mc.cnxn, self.mc.auth.user_id)
       hotlists_by_id = self.services.features.GetHotlists(
           self.mc.cnxn, hotlist_ids)

@@ -415,7 +415,7 @@ class FeaturesServicerTest(unittest.TestCase):
             owner_ids=[333], editor_ids=[222], is_private=True)]
 
     for hotlist in hotlists:
-      self.services.user.AddVisitedHotlist(
+      self.services.features.AddVisitedHotlist(
           self.cnxn, 111, hotlist.hotlist_id)
 
     request = features_pb2.ListRecentlyVisitedHotlistsRequest()

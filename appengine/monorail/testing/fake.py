@@ -448,7 +448,6 @@ class UserService(object):
     self.users_by_email = {}
     self.users_by_id = {}
     self.test_users = {}
-    self.visited_hotlists = {} # user_id:[(hotlist_id, viewed), ...]
     self.invite_rows = []
     self.linked_account_rows = []
     self.prefs_dict = {}  # {user_id: UserPrefs}
@@ -654,21 +653,6 @@ class UserService(object):
     userprefs.prefs = [upv for upv in userprefs.prefs
                        if upv.name not in names_to_overwrite]
     userprefs.prefs.extend(pref_values)
-
-  def GetRecentlyVisitedHotlists(self, _cnxn, user_id):
-    try:
-      return self.visited_hotlists[user_id]
-    except KeyError:
-      return []
-
-  def AddVisitedHotlist(self, _cnxn, user_id, hotlist_id, commit=True):
-    try:
-      user_visited_tuples = self.visited_hotlists[user_id]
-      self.visited_hotlists[user_id] = [
-          hid for hid in user_visited_tuples if hid != hotlist_id]
-    except KeyError:
-      self.visited_hotlists[user_id] = []
-    self.visited_hotlists[user_id].append(hotlist_id)
 
 class AbstractStarService(object):
   """Fake StarService."""
@@ -2050,6 +2034,7 @@ class FeaturesService(object):
     self.hotlists_by_id = {}
     self.hotlists_id_by_user = {}  # user_id => [hotlist_id, hotlist_id, ...]
     self.hotlists_id_by_issue = {}  # issue_id => [hotlist_id, hotlist_id, ...]
+    self.visited_hotlists = {} # user_id:[(hotlist_id, viewed), ...]
 
     # saved queries
     self.saved_queries = []  # [(pid, uid, sq), ...]
@@ -2313,6 +2298,21 @@ class FeaturesService(object):
           self.hotlists_id_by_user[user_id].append(hotlist_id)
       except KeyError:
         self.hotlists_id_by_user[user_id] = [hotlist_id]
+
+  def GetRecentlyVisitedHotlists(self, _cnxn, user_id):
+    try:
+      return self.visited_hotlists[user_id]
+    except KeyError:
+      return []
+
+  def AddVisitedHotlist(self, _cnxn, user_id, hotlist_id, commit=True):
+    try:
+      user_visited_tuples = self.visited_hotlists[user_id]
+      self.visited_hotlists[user_id] = [
+          hid for hid in user_visited_tuples if hid != hotlist_id]
+    except KeyError:
+      self.visited_hotlists[user_id] = []
+    self.visited_hotlists[user_id].append(hotlist_id)
 
   def DeleteHotlist(self, cnxn, hotlist_id, commit=True):
     hotlist = self.hotlists_by_id.pop(hotlist_id, None)

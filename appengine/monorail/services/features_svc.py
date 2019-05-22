@@ -37,6 +37,7 @@ FILTERRULE_TABLE_NAME = 'FilterRule'
 HOTLIST_TABLE_NAME = 'Hotlist'
 HOTLIST2ISSUE_TABLE_NAME = 'Hotlist2Issue'
 HOTLIST2USER_TABLE_NAME = 'Hotlist2User'
+HOTLISTVISITHISTORY_TABLE_NAME = 'HotlistVisitHistory'
 
 
 QUICKEDITHISTORY_COLS = [
@@ -53,6 +54,7 @@ HOTLIST_ABBR_COLS = ['id', 'name', 'summary', 'is_private']
 HOTLIST2ISSUE_COLS = [
     'hotlist_id', 'issue_id', 'rank', 'adder_id', 'added', 'note']
 HOTLIST2USER_COLS = ['hotlist_id', 'user_id', 'role_name']
+HOTLISTVISITHISTORY_COLS = ['hotlist_id', 'user_id', 'viewed']
 
 
 # Regex for parsing one action in the filter rule consequence storage syntax.
@@ -162,6 +164,8 @@ class FeaturesService(object):
     self.hotlist_tbl = sql.SQLTableManager(HOTLIST_TABLE_NAME)
     self.hotlist2issue_tbl = sql.SQLTableManager(HOTLIST2ISSUE_TABLE_NAME)
     self.hotlist2user_tbl = sql.SQLTableManager(HOTLIST2USER_TABLE_NAME)
+    self.hotlistvisithistory_tbl = sql.SQLTableManager(
+        HOTLISTVISITHISTORY_TABLE_NAME)
 
     self.saved_query_cache = caches.RamCache(
         cache_manager, 'user', max_size=1000)
@@ -1004,6 +1008,44 @@ class FeaturesService(object):
     hotlist.owner_ids = owner_ids
     hotlist.editor_ids = editor_ids
     hotlist.follower_ids = follower_ids
+
+  ### Users' Recently Visited Hotlists
+  def GetRecentlyVisitedHotlists(self, cnxn, user_id):
+    recent_hotlist_rows = self.hotlistvisithistory_tbl.Select(
+        cnxn, cols=['hotlist_id'], user_id=[user_id],
+        order_by=[('viewed DESC', [])], limit=10)
+    return [row[0] for row in recent_hotlist_rows]
+
+  def AddVisitedHotlist(self, cnxn, user_id, hotlist_id, commit=True):
+    self.hotlistvisithistory_tbl.Delete(
+        cnxn, hotlist_id=hotlist_id, user_id=user_id, commit=False)
+    self.hotlistvisithistory_tbl.InsertRows(
+        cnxn, HOTLISTVISITHISTORY_COLS,
+        [(hotlist_id, user_id, int(time.time()))],
+        commit=commit)
+
+  def ExpungeHotlistsFromHistory(self, cnxn, hotlist_ids, commit=True):
+    self.hotlistvisithistory_tbl.Delete(
+        cnxn, hotlist_id=hotlist_ids, commit=commit)
+
+  def ExpungeUsersHotlistsHistory(self, cnxn, user_ids, commit=True):
+    self.hotlistvisithistory_tbl.Delete(cnxn, user_id=user_ids, commit=commit)
+
+  def TrimUserVisitedHotlists(self, cnxn, commit=True):
+    """For any user who has visited more than 10 hotlists, trim history."""
+    user_id_rows = self.hotlistvisithistory_tbl.Select(
+        cnxn, cols=['user_id'], group_by=['user_id'],
+        having=[('COUNT(*) > %s', [10])], limit=1000)
+
+    for user_id in [row[0] for row in user_id_rows]:
+       viewed_hotlist_rows = self.hotlistvisithistory_tbl.Select(
+          cnxn, cols=['viewed'], user_id=user_id,
+          order_by=[('viewed DESC', [])])
+       if len(viewed_hotlist_rows) > 10:
+         cut_off_date = viewed_hotlist_rows[9][0]
+         self.hotlistvisithistory_tbl.Delete(
+             cnxn, user_id=user_id, where=[('viewed < %s', [cut_off_date])],
+             commit=commit)
 
   def DeleteHotlist(self, cnxn, hotlist_id, commit=True):
     hotlist = self.GetHotlist(cnxn, hotlist_id, use_cache=False)
