@@ -7,6 +7,7 @@ syntax = "proto3";
 package dashboard;
 
 import "google/protobuf/timestamp.proto";
+import "google/protobuf/empty.proto";
 
 // The ChromeOps statuses service definition.
 service ChopsServiceStatus {
@@ -57,6 +58,8 @@ message ChopsService {
 // The ChromeOps Announcements service definition.
 service ChopsAnnouncements {
   rpc CreateLiveAnnouncement (CreateLiveAnnouncementRequest) returns (CreateLiveAnnouncementResponse) {}
+  rpc RetireAnnouncement (RetireAnnouncementRequest) returns (google.protobuf.Empty) {}
+  rpc GetAnnouncements (GetAnnouncementsRequest) returns (GetAnnouncementsResponse) {}
 }
 
 message CreateLiveAnnouncementRequest {
@@ -66,6 +69,23 @@ message CreateLiveAnnouncementRequest {
 
 message CreateLiveAnnouncementResponse {
   Announcement announcement = 1;
+}
+
+message RetireAnnouncementRequest {
+  int64 id = 1;
+}
+
+message GetAnnouncementsRequest {
+  string platformName = 1;
+  bool retired = 2;
+  // A limit <= 0 will be ignored.
+  int32 limit = 3;
+  // An offset < 0, will be ignored.
+  int32 offset = 4;
+}
+
+message GetAnnouncementsResponse {
+  repeated Announcement announcements = 1;
 }
 
 // Platform represents a ChOps frontend service (eg. "monorail", "gerrit" for chromium) in
