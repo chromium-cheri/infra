@@ -35,6 +35,7 @@ export class MrApp extends connectStore(LitElement) {
         .loginUrl=${this.loginUrl}
         .logoutUrl=${this.logoutUrl}
       ></mr-header>
+      <mr-cue .cuePrefName=${'search_for_numbers'} centered></mr-cue>
       <main></main>
     `;
   }

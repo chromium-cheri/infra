@@ -165,7 +165,6 @@ export class MrEditMetadata extends connectStore(LitElement) {
             rel="stylesheet">
       <form id="editForm">
         <mr-cue
-          signedIn
           .cuePrefName=${'code_of_conduct'}></mr-cue>
         <textarea
           id="commentText"
