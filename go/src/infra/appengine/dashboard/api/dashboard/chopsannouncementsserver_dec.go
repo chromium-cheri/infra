@@ -6,6 +6,8 @@ import (
 	"context"
 
 	proto "github.com/golang/protobuf/proto"
+
+	empty "github.com/golang/protobuf/ptypes/empty"
 )
 
 type DecoratedChopsAnnouncements struct {
@@ -36,6 +38,40 @@ func (s *DecoratedChopsAnnouncements) CreateLiveAnnouncement(c context.Context, 
 	}
 	if s.Postlude != nil {
 		err = s.Postlude(c, "CreateLiveAnnouncement", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedChopsAnnouncements) RetireAnnouncement(c context.Context, req *RetireAnnouncementRequest) (rsp *empty.Empty, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(c, "RetireAnnouncement", req)
+		if err == nil {
+			c = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.RetireAnnouncement(c, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(c, "RetireAnnouncement", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedChopsAnnouncements) GetAnnouncements(c context.Context, req *GetAnnouncementsRequest) (rsp *GetAnnouncementsResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(c, "GetAnnouncements", req)
+		if err == nil {
+			c = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.GetAnnouncements(c, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(c, "GetAnnouncements", rsp, err)
 	}
 	return
 }

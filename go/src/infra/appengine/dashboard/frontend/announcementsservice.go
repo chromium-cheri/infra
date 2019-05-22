@@ -10,6 +10,7 @@ import (
 	"infra/appengine/dashboard/backend"
 
 	"github.com/golang/protobuf/proto"
+	"github.com/golang/protobuf/ptypes/empty"
 	"go.chromium.org/luci/auth/identity"
 	"go.chromium.org/luci/server/auth"
 	"golang.org/x/net/context"
@@ -53,7 +54,7 @@ func announcementsPrelude(ctx context.Context, methodName string, _req proto.Mes
 type announcementsServiceImpl struct{}
 
 func (s *announcementsServiceImpl) CreateLiveAnnouncement(ctx context.Context, req *dashpb.CreateLiveAnnouncementRequest) (*dashpb.CreateLiveAnnouncementResponse, error) {
-	if len(req.Platforms) > 0 {
+	if len(req.Platforms) == 0 {
 		return nil, status.Error(codes.InvalidArgument, "no platforms specified")
 	}
 	ingestedPlatforms := IngestPlatforms(req.Platforms)
@@ -66,4 +67,26 @@ func (s *announcementsServiceImpl) CreateLiveAnnouncement(ctx context.Context, r
 	return &dashpb.CreateLiveAnnouncementResponse{
 		Announcement: announcement,
 	}, nil
+}
+
+func (s *announcementsServiceImpl) RetireAnnouncement(ctx context.Context, req *dashpb.RetireAnnouncementRequest) (*empty.Empty, error) {
+	if req.AnnouncementId == 0 {
+		return nil, status.Error(codes.InvalidArgument, "Id field was empty")
+	}
+	if err := backend.RetireAnnouncement(ctx, req.AnnouncementId); err != nil {
+		return nil, status.Errorf(codes.Internal, "error retiring announcement - %s", err)
+	}
+	return &empty.Empty{}, nil
+}
+
+func (s *announcementsServiceImpl) GetAnnouncements(ctx context.Context, req *dashpb.GetAnnouncementsRequest) (*dashpb.GetAnnouncementsResponse, error) {
+	// If Limit is 0, set to -1 so it is ignored and no limit is applied.
+	if req.Limit == 0 {
+		req.Limit = -1
+	}
+	anns, err := backend.GetAnnouncements(ctx, req.PlatformName, req.Retired, req.Limit, req.Offset)
+	if err != nil {
+		return nil, status.Errorf(codes.Internal, "error getting announcements - %s", err)
+	}
+	return &dashpb.GetAnnouncementsResponse{Announcements: anns}, nil
 }
