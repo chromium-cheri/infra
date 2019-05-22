@@ -46,6 +46,30 @@
       "revId": "6b7c57bc8600137db03d2d64c9eaff9b5a4efd73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bb9765d_6a7b6cd2",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-22T01:35:33Z",
+      "side": 1,
+      "message": "So I guess in your comment it should be \"unlike BuildRange, build_low/build_high encapsulates the fact that build ids are decreasing.\"? \n\nThough I\u0027m still wondering why build_low/build_high are defined like that because there\u0027s no confusion for create_time_low/create_time_high above.",
+      "parentUuid": "2e50bca9_5e54f32d",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 52
+      },
+      "revId": "6b7c57bc8600137db03d2d64c9eaff9b5a4efd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
