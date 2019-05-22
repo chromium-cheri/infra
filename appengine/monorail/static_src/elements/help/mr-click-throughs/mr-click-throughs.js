@@ -5,6 +5,7 @@
 import {LitElement, html, css} from 'lit-element';
 import {store, connectStore} from 'elements/reducers/base.js';
 import * as user from 'elements/reducers/user.js';
+import * as project from 'elements/reducers/project.js';
 import 'elements/chops/chops-button/chops-button.js';
 import 'elements/chops/chops-dialog/chops-dialog.js';
 import {SHARED_STYLES} from 'elements/shared/shared-styles.js';
@@ -121,6 +122,7 @@ export class MrClickThroughs extends connectStore(LitElement) {
   stateChanged(state) {
     this.prefs = user.user(state).prefs;
     this.prefsLoaded = user.user(state).prefsLoaded;
+    this.projectIsRestricted = project.project(state).projectIsRestricted;
   }
 
   get _showPrivacyDialog() {
@@ -137,7 +139,7 @@ export class MrClickThroughs extends connectStore(LitElement) {
 
   get _showCorpModeDialog() {
     // TODO(jrobbins): Replace this with a API call that gets the project.
-    if (window.CS_env.projectIsRestricted) return false;
+    if (this.projectIsRestricted) return false;
     if (!this.userDisplayName) return false;
     if (!this.prefsLoaded) return false;
     if (!this.prefs) return false;

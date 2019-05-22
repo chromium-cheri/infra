@@ -4,7 +4,7 @@
  * license that can be found in the LICENSE file.
  */
 
-import MonorailTSMon from './monorail-ts-mon.js';
+import {getGlobalClient} from './monorail-ts-mon.js';
 
 /*
 ClientLogger is a JavaScript library for tracking events with Google Analytics
@@ -45,9 +45,9 @@ This would record the following metrics:
 */
 
 export default class ClientLogger {
-  constructor(category) {
+  constructor(category, env) {
     this.category = category;
-    this.tsMon = MonorailTSMon.getGlobalClient();
+    this.tsMon = getGlobalClient(env);
 
     const categoryKey = `ClientLogger.${category}.started`;
     const startedEvtsStr = sessionStorage[categoryKey];
@@ -74,7 +74,7 @@ export default class ClientLogger {
     // due to form validation issues.  Start a new timer, or keep
     // the original?
 
-    let startedEvent = this.startedEvents[eventName] || {
+    const startedEvent = this.startedEvents[eventName] || {
       time: new Date().getTime(),
     };
 
