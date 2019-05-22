@@ -22,6 +22,30 @@
       "revId": "6b7c57bc8600137db03d2d64c9eaff9b5a4efd73",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e50bca9_5e54f32d",
+        "filename": "appengine/cr-buildbucket/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-22T01:29:01Z",
+      "side": 1,
+      "message": "1. Key of an earlier build is always greater.\n\n2. This code translates from API-level order (start means earlier, end means later) to datastore-level keys (low means a later and high means earlier, because in datastore keys are decreasing). I tried to explain this in the comment. How can I improve it?",
+      "parentUuid": "dbd3d086_e7f1ebdc",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 52
+      },
+      "revId": "6b7c57bc8600137db03d2d64c9eaff9b5a4efd73",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
