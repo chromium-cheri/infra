@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14185e6c_74b95e54",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-22T18:22:33Z",
+      "side": 1,
+      "message": "I\u0027m confused about this, are we only getting 1 build by default? However, the signature of the method indicates that it\u0027s getting a list of recent builds.",
+      "range": {
+        "startLine": 129,
+        "startChar": 6,
+        "endLine": 129,
+        "endChar": 25
+      },
+      "revId": "fbf1f965104cf1463e2e93115c8d54f72b4cb27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbd4768b_1df98ddc",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-22T18:22:33Z",
+      "side": 1,
+      "message": "GetProjectAndBucketForMaster\n\nOr maybe make this function takes master_name + builder_name and then returns (project, bucket, builder)",
+      "range": {
+        "startLine": 387,
+        "startChar": 4,
+        "endLine": 387,
+        "endChar": 27
+      },
+      "revId": "fbf1f965104cf1463e2e93115c8d54f72b4cb27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2804132d_6495611c",
+        "filename": "appengine/findit/waterfall/buildbot.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-05-22T18:22:33Z",
+      "side": 1,
+      "message": "a long-term solution",
+      "range": {
+        "startLine": 393,
+        "startChar": 48,
+        "endLine": 393,
+        "endChar": 63
+      },
+      "revId": "fbf1f965104cf1463e2e93115c8d54f72b4cb27f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
