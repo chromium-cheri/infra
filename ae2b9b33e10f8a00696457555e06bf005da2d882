@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a98ddb54_4df9f56d",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-23T19:15:40Z",
+      "side": 1,
+      "message": "Style: should have two blank lines before top-level declaration.",
+      "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b180fe4_5c97ae7d",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-23T19:15:40Z",
+      "side": 1,
+      "message": "Style: Same.",
+      "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "127979cb_4f6d4f3e",
+        "filename": "appengine/monorail/features/send_notifications.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-23T19:15:40Z",
+      "side": 1,
+      "message": "Style: Need 2 blank lines.",
+      "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0c475c6_cc2f84e9",
+        "filename": "appengine/monorail/templates/project/rules-deleted-notification-email.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-23T19:15:40Z",
+      "side": 1,
+      "message": "You can add a final newline.  We do have some EZT files that lack the final newline, but this one can have it.",
+      "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
