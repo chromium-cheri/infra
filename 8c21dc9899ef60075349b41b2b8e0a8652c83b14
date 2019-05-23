@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4a1a62d_02b66917",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-23T01:47:31Z",
+      "side": 1,
+      "message": "Should be all owners have an entity in DsMember?",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e94ebc9_e578dd15",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-23T01:47:31Z",
+      "side": 1,
+      "message": "Could you add validation checks?\ne.g.,\n- is \"   \" a valid rotation name?\n- is \"foo.com\" a valid owner email address?",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d8dbae_48f09806",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-23T01:47:31Z",
+      "side": 1,
+      "message": "What if the error was not codes.NotFound?\nstatus.Errorf(codes.AlreadyExists, \"...\") wouldn\u0027t be a correct error code, and confuse engineers who read logs for tracing issues.",
+      "range": {
+        "startLine": 27,
+        "startChar": 74,
+        "endLine": 28,
+        "endChar": 94
+      },
+      "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30b0fd34_e626f69e",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-23T01:47:31Z",
+      "side": 1,
+      "message": "Check for codes.AlreadyExists and CreateRotaConfig() are not executed within the same transaction. What if multiple requests for the same rotation are sent in parallel?\n\nAlso, I found that pkg/datastore/datastore,go:CreateRotaConfig() checks for codes.AlreadyExists. Then, this may not be necessary?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 102
+      },
+      "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
