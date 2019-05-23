@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5b4c3b42_fda16ed3",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/chops-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T19:27:13Z",
+      "side": 1,
+      "message": "Using Ben\u0027s charts is still the plan AFAIK. In this case, I mostly wanted to separate Chart rendering into a separate component to make the code more maintainable. \n\nWhile there are no plans to make Chart.js a standard chops-wide library, I thought that starting a chops-chart component, even if it initially used Chart.js could allow us to move more towards making our own library. ie: if chart drawing is separated out into its own component, we can replace that component more easily in the future.",
+      "parentUuid": "da5fb1f7_fc1b783e",
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52d50233_1f0d9dc0",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 1
@@ -65,6 +83,30 @@
     },
     {
       "key": {
+        "uuid": "205502a5_4d9dcd04",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T19:27:13Z",
+      "side": 1,
+      "message": "Yup, lit-element does work in connectedCallback, so it\u0027s important to call super.connectedCallback(): https://github.com/Polymer/lit-element/blob/master/src/lit-element.ts#L198",
+      "parentUuid": "e35c6df1_ac484185",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d137b14_e27e2b5c",
         "filename": "appengine/monorail/templates/tracker/issue-chart-body.ezt",
         "patchSetId": 1
@@ -76,6 +118,30 @@
       "writtenOn": "2019-05-23T19:07:21Z",
       "side": 1,
       "message": "Questions:\n1. Is this change to make the attribute align with our style guidelines?\n2. Out of curiosity, is this also interoperable with the hyphenated version?",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "105b6701_bf0fb186",
+        "filename": "appengine/monorail/templates/tracker/issue-chart-body.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T19:27:13Z",
+      "side": 1,
+      "message": "This change is because lit-element uses this style of attribute mapping by default. ie: all properties are reflected to attributes with the same name unless you replicitly configure them otherwise. \n\nSo it\u0027s a style decision to match the style lit-element uses since all of our other lit-elements use this style of attribute naming, just becuase it\u0027s the lit-element default. \n\nSee: https://lit-element.polymer-project.org/guide/properties#observed-attributes for more info\n\nI don\u0027t feel too strongly about this style myself, but I figure if this is the default, we might as well align on it for consistency and to make less work for ourselves.",
+      "parentUuid": "9d137b14_e27e2b5c",
       "range": {
         "startLine": 1,
         "startChar": 10,
