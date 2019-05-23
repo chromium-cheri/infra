@@ -102,6 +102,30 @@
     },
     {
       "key": {
+        "uuid": "1057d35f_7e0bc41d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T23:07:15Z",
+      "side": 1,
+      "message": "Sorry, forgot to respond to this earlier - I like having separate objects because it allows binding them to chops-chart separately. But yeah, we can move things around later if need be.",
+      "parentUuid": "9a0c6866_e9a5430a",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 59
+      },
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e35c6df1_ac484185",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 1
