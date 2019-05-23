@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bd45665_8c3df3fb",
+        "filename": "appengine/monorail/framework/sql.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 493,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-23T22:05:12Z",
+      "side": 1,
+      "message": "MySQL does not seem to accept OFFSET in DELETE statements.\nhttps://dev.mysql.com/doc/refman/5.5/en/delete.html",
+      "revId": "5a05809ea0040cf22efce82aeef3d0553b01e052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
