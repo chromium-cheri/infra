@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "8ef01c07_bbc8da83",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/chops-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-23T22:29:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure sure it would ever be easy to replace one charting library with another.  However, I do like the division of the code into two element classes.  Worst case, we end up having this as the \"standard simple\" chart element and then there is a separate \"standard powerful\" chart element.",
+      "parentUuid": "5b4c3b42_fda16ed3",
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52d50233_1f0d9dc0",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 1
