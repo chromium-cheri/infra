@@ -17,6 +17,24 @@
       "revId": "f69a44c7d646e849adbe2d31e254d7dde3eab997",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f18ac63d_b405d112",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T23:15:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a9b2796_99a767bd",
+      "revId": "f69a44c7d646e849adbe2d31e254d7dde3eab997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
