@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9da1c97b_e75b61fd",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-23T22:24:41Z",
+      "side": 1,
+      "message": "Many useful Analyzers implemented in Go are located in [tricium/functions/](../functions/).",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 13
+      },
+      "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
