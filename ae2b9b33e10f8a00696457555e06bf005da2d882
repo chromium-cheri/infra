@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "379cd5a2_2b35d28c",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 855,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-23T20:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a98ddb54_4df9f56d",
+      "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b180fe4_5c97ae7d",
         "filename": "appengine/monorail/features/notify.py",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b34a6b8_23d8e453",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 920,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-23T20:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b180fe4_5c97ae7d",
+      "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "6cfe2050_aef5b011",
+        "filename": "appengine/monorail/features/send_notifications.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-23T20:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "127979cb_4f6d4f3e",
+      "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0c475c6_cc2f84e9",
         "filename": "appengine/monorail/templates/project/rules-deleted-notification-email.ezt",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b085c5ce_f5461786",
+        "filename": "appengine/monorail/templates/project/rules-deleted-notification-email.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-23T20:59:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0c475c6_cc2f84e9",
+      "revId": "ae2b9b33e10f8a00696457555e06bf005da2d882",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
