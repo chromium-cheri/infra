@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da5fb1f7_fc1b783e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/chops-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-23T19:07:21Z",
+      "side": 1,
+      "message": "I was under the impression that benjhayden@\u0027s charts would become the Chops-wide charting library - are we planning on using charts.js anywhere else?",
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52d50233_1f0d9dc0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-23T19:07:21Z",
+      "side": 1,
+      "message": "If chart.js keeps these two as one object, I think in this case it might be worth keeping them as the same object, unless I\u0027m missing something here.",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 59
+      },
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e35c6df1_ac484185",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-23T19:07:21Z",
+      "side": 1,
+      "message": "Is this necessary in LitElement? (good to know)",
+      "range": {
+        "startLine": 145,
+        "startChar": 4,
+        "endLine": 145,
+        "endChar": 30
+      },
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d137b14_e27e2b5c",
+        "filename": "appengine/monorail/templates/tracker/issue-chart-body.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-23T19:07:21Z",
+      "side": 1,
+      "message": "Questions:\n1. Is this change to make the attribute align with our style guidelines?\n2. Out of curiosity, is this also interoperable with the hyphenated version?",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
