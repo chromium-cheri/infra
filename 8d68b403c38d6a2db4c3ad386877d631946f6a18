@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c2c57208_8ed433b2",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_schedule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-23T05:28:06Z",
+      "side": 1,
+      "message": "If\n(1) allShifts will be passed to g.Generate(), and\n(2) the shifts returned from allShifts() always includes all the shifts returned from ShiftsFromTo(), \n\nthen could AllShifts() invoked in L45? and L66 could be removed?",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 100
+      },
+      "revId": "8d68b403c38d6a2db4c3ad386877d631946f6a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8afd7495_3ec7efc6",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_schedule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-23T05:28:06Z",
+      "side": 1,
+      "message": "could you put an inline comment to describe the intent of doing this?\nIt doesn\u0027t look intuitive that this function\n(1) invoke ShiftsFromTo() to get the generator and the current shift, and then\n(2) invoke AllShifts() to pass all the existing shifts to the generator extracted from the return value of ShiftsFromTo().",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 2
+      },
+      "revId": "8d68b403c38d6a2db4c3ad386877d631946f6a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
