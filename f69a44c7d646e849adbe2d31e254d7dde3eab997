@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3a9b2796_99a767bd",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-23T21:41:44Z",
+      "side": 1,
+      "message": "\u003e Line 42 exceeds the maximum line length of 80.\n\u003e To disable, add: // eslint-disable-line max-len\n\nPlease Fix",
+      "parentUuid": "5f8b9cee_840125c0",
+      "revId": "f69a44c7d646e849adbe2d31e254d7dde3eab997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
