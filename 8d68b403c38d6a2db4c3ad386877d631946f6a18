@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "58bf48be_d1ea527b",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_schedule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-23T05:55:28Z",
+      "side": 1,
+      "message": "Need the both. \n\nshifts contains current shifts, it\u0027s used to figure out if an extension is needed. \nallShifts is to feed the generator.",
+      "parentUuid": "c2c57208_8ed433b2",
+      "range": {
+        "startLine": 45,
+        "startChar": 1,
+        "endLine": 45,
+        "endChar": 100
+      },
+      "revId": "8d68b403c38d6a2db4c3ad386877d631946f6a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8afd7495_3ec7efc6",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_schedule.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8d68b403c38d6a2db4c3ad386877d631946f6a18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "803ad44f_f7527beb",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/job_schedule.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-23T05:55:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8afd7495_3ec7efc6",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 69,
+        "endChar": 2
+      },
+      "revId": "8d68b403c38d6a2db4c3ad386877d631946f6a18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
