@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b60c825_74b2b173",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-23T21:32:51Z",
+      "side": 1,
+      "message": "nit: sort",
+      "revId": "b081ce03672435a92c8eb5429c27ffcd5715e099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4410cd57_5f2d50c8",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-23T21:32:51Z",
+      "side": 1,
+      "message": "returning Announcement might be more useful",
+      "range": {
+        "startLine": 61,
+        "startChar": 62,
+        "endLine": 61,
+        "endChar": 83
+      },
+      "revId": "b081ce03672435a92c8eb5429c27ffcd5715e099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c081adbd_cb7c317b",
+        "filename": "go/src/infra/appengine/dashboard/api/dashboard/dashboard.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-05-23T21:32:51Z",
+      "side": 1,
+      "message": "this is easy to confuse with singular GetAnnouncement (this is how I read this name initially)\nconsider ListAnnouncements or SearchAnnouncements https://cloud.google.com/apis/design/standard_methods",
+      "range": {
+        "startLine": 62,
+        "startChar": 6,
+        "endLine": 62,
+        "endChar": 9
+      },
+      "revId": "b081ce03672435a92c8eb5429c27ffcd5715e099",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
