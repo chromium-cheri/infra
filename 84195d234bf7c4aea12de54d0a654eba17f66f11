@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "d7ed32a7_14c0c80b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T20:37:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7a317fa_208a3f8b",
+      "range": {
+        "startLine": 21,
+        "startChar": 40,
+        "endLine": 21,
+        "endChar": 47
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "85625698_1a82cb0e",
         "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
         "patchSetId": 2
@@ -68,6 +92,30 @@
       "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ed7292a_8a672386",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T20:37:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85625698_1a82cb0e",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 14
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "659b2c4e_5f52fcfa",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T20:37:13Z",
+      "side": 1,
+      "message": "Good catch. Deleted this comment and switched to repeat for both templates. I think there was originally meant to be a \"months\" row at some point but that never got added.",
+      "parentUuid": "bac27b8e_d0f5e548",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 73
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ed2f83d_0c7db5c8",
         "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
         "patchSetId": 2
@@ -114,6 +186,30 @@
       "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cbaecd4f_a080ebbb",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T20:37:13Z",
+      "side": 1,
+      "message": "Done. Thanks! That\u0027s a lot cleaner.",
+      "parentUuid": "8ed2f83d_0c7db5c8",
+      "range": {
+        "startLine": 115,
+        "startChar": 12,
+        "endLine": 115,
+        "endChar": 15
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "282cced2_85801854",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-activity-table.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T20:37:13Z",
+      "side": 1,
+      "message": "Added tests. This check was added before I reversed the direction days were added in the Array. (in the old code, the Array was reversed at the end)",
+      "parentUuid": "202051b7_09d6ac85",
+      "range": {
+        "startLine": 117,
+        "startChar": 10,
+        "endLine": 117,
+        "endChar": 36
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e332fc4_8636efd9",
         "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
         "patchSetId": 2
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "5f912c9b_2ff9381e",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T20:37:13Z",
+      "side": 1,
+      "message": "I think I\u0027d rather leave them for now. The empty rows are comments that only have deltas, and eventually, we should make the deltas display.",
+      "parentUuid": "8e332fc4_8636efd9",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 27
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fce73358_a567e1e2",
         "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
         "patchSetId": 2
@@ -183,6 +327,30 @@
       "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a3b8a4e_de148984",
+        "filename": "appengine/monorail/static_src/elements/chdir/mr-profile-page/mr-profile-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-23T20:37:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fce73358_a567e1e2",
+      "range": {
+        "startLine": 149,
+        "startChar": 0,
+        "endLine": 149,
+        "endChar": 35
+      },
+      "revId": "84195d234bf7c4aea12de54d0a654eba17f66f11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
