@@ -78,6 +78,30 @@
     },
     {
       "key": {
+        "uuid": "9a0c6866_e9a5430a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-23T22:56:06Z",
+      "side": 1,
+      "message": "(the use case I was thinking of here was in the off-chance you\u0027d need to change any of the values in CHART_OPTIONS dynamically - I don\u0027t think that\u0027s necessary now and if we need to do it later we can update how this works)",
+      "parentUuid": "52d50233_1f0d9dc0",
+      "range": {
+        "startLine": 105,
+        "startChar": 8,
+        "endLine": 106,
+        "endChar": 59
+      },
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e35c6df1_ac484185",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 1
@@ -169,6 +193,30 @@
       "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "261ed9a9_96b77db9",
+        "filename": "appengine/monorail/templates/tracker/issue-chart-body.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-23T22:56:06Z",
+      "side": 1,
+      "message": "Sgtm \u0026 TIL, thanks for the explanation!",
+      "parentUuid": "105b6701_bf0fb186",
+      "range": {
+        "startLine": 1,
+        "startChar": 10,
+        "endLine": 1,
+        "endChar": 21
+      },
+      "revId": "d34eaa4b2c4da8a3ed5304b9c07120f796e97431",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
