@@ -22,6 +22,30 @@
       "revId": "34e03c2879649593e6343d41d50a4c5c7e124713",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "157872df_f4e38ba9",
+        "filename": "appengine/findit/templates/build_failure.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-23T04:17:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06b0e532_f958a192",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 67
+      },
+      "revId": "34e03c2879649593e6343d41d50a4c5c7e124713",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
