@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a4513111_9a3ea964",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-24T18:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b2b94ff4_5ccf4be0",
+      "revId": "052ea6166d30091f7cf8ea217954c0a1a0795065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb394c76_a02f0d00",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/lease-dut.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "8709d4f3_5390da8e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-24T18:51:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb394c76_a02f0d00",
+      "revId": "052ea6166d30091f7cf8ea217954c0a1a0795065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2db228a_e031e232",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/lease-dut.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "052ea6166d30091f7cf8ea217954c0a1a0795065",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69539f35_8821970e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-05-24T18:51:01Z",
+      "side": 1,
+      "message": "Overlooked, thanks",
+      "parentUuid": "d2db228a_e031e232",
+      "revId": "052ea6166d30091f7cf8ea217954c0a1a0795065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
