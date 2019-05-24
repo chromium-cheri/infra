@@ -61,20 +61,29 @@ def get_host_uptime():  # pragma: no cover
   return uptime / 60
 
 
-def update_docker(canary, version='18.06.3~ce~3-0~ubuntu'):  # pragma: no cover
+def update_docker(canary, package_version):  # pragma: no cover
   """Update the docker package prior to reboot.
 
   This will automatically keep the docker package up to date and running prior
   to reboot will ensure that no containers are running, so no disruptions. This
   will also remove older docker packages (docker-engine) automatically.
 
-  If the bot is a docker_canary, then the latest version of docker-ce will be
-  installed, otherwise the pinned version= version will be installed.
-
   Args:
       canary: (bool) If this is a canary host or not.
-      version: (str) The version of docker-ce to ensure is installed.
+      package_version: (str) Docker package version to ensure is installed.
   """
+  if canary or package_version == 'latest':
+    # This will cause apt to install the latest version.
+    logging.info('Ensuring the latest version of docker-ce is installed.')
+    package_with_version = 'docker-ce'
+  else:
+    if package_version == 'installed':
+      # Puppet will ensure the correct version is installed.
+      return True
+    else:
+      logging.info('Ensuring %s is installed.', package_with_version)
+      package_with_version = 'docker-ce=%s' % package_version
+
   # Not doing a lot of dpkg/apt-cache checking here as the runtime to just try
   # an install is only 1.1 seconds.
   try:
@@ -82,11 +91,6 @@ def update_docker(canary, version='18.06.3~ce~3-0~ubuntu'):  # pragma: no cover
   except subprocess.CalledProcessError:
     # We don't care enough to abort reboot here, only if install fails.
     logging.exception('Unable to apt-get update.')
-
-  if canary:
-    package_with_version = 'docker-ce'
-  else:
-    package_with_version = 'docker-ce=%s' % version
 
   try:
     subprocess.check_call(['/usr/bin/apt-get', 'install', '-y',
@@ -97,8 +101,9 @@ def update_docker(canary, version='18.06.3~ce~3-0~ubuntu'):  # pragma: no cover
   return True
 
 
-def reboot_host(canary=False, skip_update=False):  # pragma: no cover
-  if not skip_update and not update_docker(canary):
+# pragma: no cover
+def reboot_host(canary=False, package_version='installed', skip_update=False):
+  if not skip_update and not update_docker(canary, package_version):
     logging.warning('Not rebooting, something went wrong.')
     return
 
@@ -169,7 +174,7 @@ def reboot_gracefully(args, running_containers):
           'Drain exceeds grace period of %d min. Rebooting host now '
           'despite %d running containers.', args.reboot_grace_period,
           len(running_containers))
-      reboot_host(args.canary)
+      reboot_host(args.canary, args.package_version)
     else:
       logging.debug(
           'Still %d containers running. Shutting them down first.',
@@ -178,7 +183,7 @@ def reboot_gracefully(args, running_containers):
         c.kill_swarming_bot()
   else:
     logging.debug('No running containers. Rebooting host now.')
-    reboot_host(args.canary)
+    reboot_host(args.canary, args.package_version)
   return True
 
 
@@ -233,7 +238,7 @@ def launch_containers(
       c.kill_swarming_bot()
     if rebooting_host and not running_containers:
       os.remove(BOT_REBOOT_FILE)
-      reboot_host(args.canary)
+      reboot_host(args.canary, args.package_version)
   else:
     for cd in draining_container_descriptors:
       c = docker_client.get_container(cd)
@@ -309,6 +314,14 @@ def add_launch_arguments(parser):  # pragma: no cover
   parser.add_argument(
       '--max-container-uptime', type=int, default=60 * 4,
       help='Max uptime of a container, in minutes.')
+  parser.add_argument(
+      '--package-version', default='installed',
+      help='The docker package version to ensure is installed. Values are: '
+           'installed: ensure the package is installed, '
+           'latest: ensure the latest version of the package is installed, '
+           'or the actual version to be ensured is installed (ex: '
+           '18.06.3~ce~3-0~ubuntu). These values align with the values from '
+           'the puppet module that generates this flag.')
   parser.add_argument(
       '--reboot-grace-period', type=int, default=60 * 4,
       help='How long to wait (in minutes) for swarming bots to gracefully '
