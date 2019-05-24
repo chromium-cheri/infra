@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f54f033e_ef6fbf6c",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-05-24T06:39:03Z",
+      "side": 1,
+      "message": "Limitation: for each test Findit only stores one component.",
+      "range": {
+        "startLine": 454,
+        "startChar": 6,
+        "endLine": 454,
+        "endChar": 61
+      },
+      "revId": "8b746f4689a661bb417d82e6738b72b11f693d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
