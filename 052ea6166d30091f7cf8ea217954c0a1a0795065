@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b2b94ff4_5ccf4be0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-24T17:54:44Z",
+      "side": 1,
+      "message": "\"This subcommand\u0027s behavior is subject to change without notice. Do not build automation around this subcommand.\"",
+      "revId": "052ea6166d30091f7cf8ea217954c0a1a0795065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb394c76_a02f0d00",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-24T17:54:44Z",
+      "side": 1,
+      "message": "This is cryptic from the point of view of the user. Instead, should say something like \"DUT leased until time XXX\".",
+      "revId": "052ea6166d30091f7cf8ea217954c0a1a0795065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2db228a_e031e232",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/lease-dut.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-05-24T17:54:44Z",
+      "side": 1,
+      "message": "in this case, I think WaitforCapacity should be false. Thus, if the user gives an nonexistant dut name, the task will immediately terminate with no capacity.",
+      "revId": "052ea6166d30091f7cf8ea217954c0a1a0795065",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
