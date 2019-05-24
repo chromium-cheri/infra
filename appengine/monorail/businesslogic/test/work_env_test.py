@@ -2352,9 +2352,10 @@ class WorkEnvTest(unittest.TestCase):
     user6 = self.services.user.TestAddUser('test6@example.com', 666)
     with self.work_env as we:
       # We ignore emails that are empty or belong to non-existent users.
-      users = we.ListReferencedUsers(
+      users, linked_user_ids = we.ListReferencedUsers(
           ['test4@example.com', 'test5@example.com', 'test6@example.com', ''])
       self.assertItemsEqual(users, [user5, user6])
+      self.assertEqual(linked_user_ids, [])
 
   def testStarUser_Normal(self):
     """We can star and unstar a user."""
