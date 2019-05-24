@@ -22,6 +22,30 @@
       "revId": "48db2e4706ea9f3f82161ac956e9644246b6ee9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8ef85c2_1f5f37c4",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-24T18:59:40Z",
+      "side": 1,
+      "message": "You can whitelist this global here to allow it to be used for testing: https://cs.chromium.org/chromium/infra/appengine/monorail/karma.conf.js?l\u003d28 \n\nIt\u0027s not the best practice ever, but given how the legacy autocomplete code works, I think other options would take a lot of work.",
+      "parentUuid": "18132dab_c8d6f9bc",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "48db2e4706ea9f3f82161ac956e9644246b6ee9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
