@@ -16,6 +16,9 @@ let deletedElement;
 let movedElement;
 let issueElement;
 
+// TODO(ehmaldonado): Remove once the old autocomplete code is deprecated.
+window.TKR_fetchOptions = () => {};
+
 function populateElementReferences() {
   loadingElement = element.shadowRoot.querySelector('#loading');
   fetchErrorElement = element.shadowRoot.querySelector('#fetch-error');
