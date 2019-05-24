@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95b83485_284c0bbf",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-24T00:24:27Z",
+      "side": 1,
+      "message": "Nit: Perhaps add a TODO to delete this once we deprecate the old autocomplete code.",
+      "range": {
+        "startLine": 308,
+        "startChar": 8,
+        "endLine": 308,
+        "endChar": 31
+      },
+      "revId": "2d9e954d005c62e1bd9cbd1770295f1dd65ecafa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
