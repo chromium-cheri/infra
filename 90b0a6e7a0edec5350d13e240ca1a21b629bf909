@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e3f59677_f1df2671",
+        "filename": "appengine/monorail/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-24T00:12:46Z",
+      "side": 1,
+      "message": "These are in package.json, so they should already be installed as part of \u0027make serve\u0027.",
+      "revId": "90b0a6e7a0edec5350d13e240ca1a21b629bf909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44c5781f_8dddfd84",
+        "filename": "appengine/monorail/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-24T00:12:46Z",
+      "side": 1,
+      "message": "Lol maybe something more like \"Monorail Issue Tracker\"",
+      "range": {
+        "startLine": 2,
+        "startChar": 27,
+        "endLine": 2,
+        "endChar": 44
+      },
+      "revId": "90b0a6e7a0edec5350d13e240ca1a21b629bf909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b6fd33_68e74b00",
+        "filename": "appengine/monorail/package.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-05-24T00:12:46Z",
+      "side": 1,
+      "message": "I don\u0027t see any references to shadycss in the code.",
+      "revId": "90b0a6e7a0edec5350d13e240ca1a21b629bf909",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
