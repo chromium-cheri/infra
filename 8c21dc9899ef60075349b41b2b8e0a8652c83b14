@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f778f5b4_0337ce95",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-24T02:38:59Z",
+      "side": 1,
+      "message": "You can be an owner of a rotation witout being a member.",
+      "parentUuid": "d4a1a62d_02b66917",
+      "range": {
+        "startLine": 23,
+        "startChar": 14,
+        "endLine": 23,
+        "endChar": 29
+      },
+      "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0e94ebc9_e578dd15",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c171cf9_cc82db03",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-24T02:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e94ebc9_e578dd15",
+      "range": {
+        "startLine": 17,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cc927456_675241ac",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-24T02:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09d8dbae_48f09806",
+      "range": {
+        "startLine": 27,
+        "startChar": 74,
+        "endLine": 28,
+        "endChar": 94
+      },
+      "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "30b0fd34_e626f69e",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11bac082_e475f0fc",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_rota_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-05-24T02:38:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "30b0fd34_e626f69e",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 102
+      },
+      "revId": "8c21dc9899ef60075349b41b2b8e0a8652c83b14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
