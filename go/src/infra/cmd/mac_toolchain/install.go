@@ -86,7 +86,7 @@ func getXcodePath(ctx context.Context) string {
 }
 
 func setXcodePath(ctx context.Context, xcodeAppPath string) error {
-	err := RunCommand(ctx, "sudo", "/usr/bin/xcode-select", "-s", xcodeAppPath)
+	err := RunCommand(ctx, "sudo", "-S", "/usr/bin/xcode-select", "-s", xcodeAppPath)
 	if err != nil {
 		return errors.Annotate(err, "failed xcode-select -s %s", xcodeAppPath).Err()
 	}
@@ -120,7 +120,7 @@ func RunWithXcodeSelect(ctx context.Context, xcodeAppPath string, f func() error
 
 func acceptLicense(ctx context.Context, xcodeAppPath string) error {
 	err := RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
-		return RunCommand(ctx, "sudo", "/usr/bin/xcodebuild", "-license", "accept")
+		return RunCommand(ctx, "sudo", "-S", "/usr/bin/xcodebuild", "-license", "accept")
 	})
 	if err != nil {
 		return errors.Annotate(err, "failed to accept new license").Err()
@@ -169,7 +169,8 @@ func finalizeInstallLegacy(ctx context.Context, xcodeAppPath, xcodeVersion, pack
 	return RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
 		for _, p := range packages {
 			pkgPath := filepath.Join(packageDir, p)
-			err := RunCommand(ctx, "sudo", installCmd(pkgPath)...)
+			cmdArgs := append([]string{"-S"}, installCmd(pkgPath)...)
+			err := RunCommand(ctx, "sudo", cmdArgs...)
 			if err != nil {
 				return errors.Annotate(err, "failed to install Xcode package %s", pkgPath).Err()
 			}
@@ -186,7 +187,7 @@ func finalizeInstall(ctx context.Context, xcodeAppPath, xcodeVersion, packageIns
 		return nil
 	}
 	return RunWithXcodeSelect(ctx, xcodeAppPath, func() error {
-		err := RunCommand(ctx, "sudo", "/usr/bin/xcodebuild", "-runFirstLaunch")
+		err := RunCommand(ctx, "sudo", "-S", "/usr/bin/xcodebuild", "-runFirstLaunch")
 		if err != nil {
 			return errors.Annotate(err, "failed to install Xcode packages").Err()
 		}
@@ -200,7 +201,7 @@ func enableDeveloperMode(ctx context.Context) error {
 		return errors.Annotate(err, "failed to run /usr/sbin/DevToolsSecurity -status").Err()
 	}
 	if !strings.Contains(out, "Developer mode is currently enabled.") {
-		err = RunCommand(ctx, "sudo", "/usr/sbin/DevToolsSecurity", "-enable")
+		err = RunCommand(ctx, "sudo", "-S", "/usr/sbin/DevToolsSecurity", "-enable")
 		if err != nil {
 			return errors.Annotate(err, "failed to run sudo /usr/sbin/DevToolsSecurity -enable").Err()
 		}

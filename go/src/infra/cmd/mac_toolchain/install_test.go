@@ -60,6 +60,7 @@ func TestInstallXcode(t *testing.T) {
 
 			So(s.Calls[5].Executable, ShouldEqual, "sudo")
 			So(s.Calls[5].Args, ShouldResemble, []string{
+				"-S",
 				"/usr/sbin/DevToolsSecurity",
 				"-enable",
 			})
@@ -97,13 +98,13 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[2].Args, ShouldResemble, []string{"-p"})
 
 			So(s.Calls[3].Executable, ShouldEqual, "sudo")
-			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-old.app"})
+			So(s.Calls[3].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "testdata/Xcode-old.app"})
 
 			So(s.Calls[4].Executable, ShouldEqual, "sudo")
-			So(s.Calls[4].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
+			So(s.Calls[4].Args, ShouldResemble, []string{"-S", "/usr/bin/xcodebuild", "-runFirstLaunch"})
 
 			So(s.Calls[5].Executable, ShouldEqual, "sudo")
-			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "original/Xcode.app"})
+			So(s.Calls[5].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "original/Xcode.app"})
 
 			So(s.Calls[6].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
 			So(s.Calls[6].Args, ShouldResemble, []string{"-status"})
@@ -133,6 +134,7 @@ func TestInstallXcode(t *testing.T) {
 
 			So(s.Calls[3].Executable, ShouldEqual, "sudo")
 			So(s.Calls[3].Args, ShouldResemble, []string{
+				"-S",
 				"/usr/sbin/DevToolsSecurity",
 				"-enable",
 			})
@@ -170,7 +172,7 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[4].Args, ShouldResemble, []string{"-status"})
 
 			So(s.Calls[5].Executable, ShouldEqual, "sudo")
-			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/sbin/DevToolsSecurity", "-enable"})
+			So(s.Calls[5].Args, ShouldResemble, []string{"-S", "/usr/sbin/DevToolsSecurity", "-enable"})
 		})
 
 		Convey("for new license, ios", func() {
@@ -201,13 +203,13 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[1].Args, ShouldResemble, []string{"-p"})
 
 			So(s.Calls[2].Executable, ShouldEqual, "sudo")
-			So(s.Calls[2].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-new.app"})
+			So(s.Calls[2].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "testdata/Xcode-new.app"})
 
 			So(s.Calls[3].Executable, ShouldEqual, "sudo")
-			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-license", "accept"})
+			So(s.Calls[3].Args, ShouldResemble, []string{"-S", "/usr/bin/xcodebuild", "-license", "accept"})
 
 			So(s.Calls[4].Executable, ShouldEqual, "sudo")
-			So(s.Calls[4].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "old/xcode/path"})
+			So(s.Calls[4].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "old/xcode/path"})
 
 			So(s.Calls[5].Executable, ShouldEqual, "/usr/bin/xcodebuild")
 			So(s.Calls[5].Args, ShouldResemble, []string{"-checkFirstLaunchStatus"})
@@ -217,7 +219,7 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[6].Args, ShouldResemble, []string{"-status"})
 
 			So(s.Calls[7].Executable, ShouldEqual, "sudo")
-			So(s.Calls[7].Args, ShouldResemble, []string{"/usr/sbin/DevToolsSecurity", "-enable"})
+			So(s.Calls[7].Args, ShouldResemble, []string{"-S", "/usr/sbin/DevToolsSecurity", "-enable"})
 		})
 
 		Convey("for legacy Xcode version on a mac bot", func() {
@@ -249,46 +251,46 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[1].Args, ShouldResemble, []string{"-p"})
 
 			So(s.Calls[2].Executable, ShouldEqual, "sudo")
-			So(s.Calls[2].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-legacy.app"})
+			So(s.Calls[2].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "testdata/Xcode-legacy.app"})
 
 			So(s.Calls[3].Executable, ShouldEqual, "sudo")
-			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-license", "accept"})
+			So(s.Calls[3].Args, ShouldResemble, []string{"-S", "/usr/bin/xcodebuild", "-license", "accept"})
 
 			So(s.Calls[4].Executable, ShouldEqual, "sudo")
-			So(s.Calls[4].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "old/xcode/path"})
+			So(s.Calls[4].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "old/xcode/path"})
 
 			So(s.Calls[5].Executable, ShouldEqual, "/usr/bin/xcode-select")
 			So(s.Calls[5].Args, ShouldResemble, []string{"-p"})
 
 			So(s.Calls[6].Executable, ShouldEqual, "sudo")
-			So(s.Calls[6].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-legacy.app"})
+			So(s.Calls[6].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "testdata/Xcode-legacy.app"})
 
 			So(s.Calls[7].Executable, ShouldEqual, "sudo")
 			So(s.Calls[7].Args, ShouldResemble, []string{
-				"testdata/dummy_installer", "--package-path",
+				"-S", "testdata/dummy_installer", "--package-path",
 				filepath.Join("testdata", "Xcode-legacy.app", "Contents", "Resources", "Packages", "MobileDevice.pkg"),
 			})
 
 			So(s.Calls[8].Executable, ShouldEqual, "sudo")
 			So(s.Calls[8].Args, ShouldResemble, []string{
-				"testdata/dummy_installer", "--package-path",
+				"-S", "testdata/dummy_installer", "--package-path",
 				filepath.Join("testdata", "Xcode-legacy.app", "Contents", "Resources", "Packages", "MobileDeviceDevelopment.pkg"),
 			})
 
 			So(s.Calls[9].Executable, ShouldEqual, "sudo")
 			So(s.Calls[9].Args, ShouldResemble, []string{
-				"testdata/dummy_installer", "--package-path",
+				"-S", "testdata/dummy_installer", "--package-path",
 				filepath.Join("testdata", "Xcode-legacy.app", "Contents", "Resources", "Packages", "XcodeSystemResources.pkg"),
 			})
 
 			So(s.Calls[10].Executable, ShouldEqual, "sudo")
-			So(s.Calls[10].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "old/xcode/path"})
+			So(s.Calls[10].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "old/xcode/path"})
 
 			So(s.Calls[11].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
 			So(s.Calls[11].Args, ShouldResemble, []string{"-status"})
 
 			So(s.Calls[12].Executable, ShouldEqual, "sudo")
-			So(s.Calls[12].Args, ShouldResemble, []string{"/usr/sbin/DevToolsSecurity", "-enable"})
+			So(s.Calls[12].Args, ShouldResemble, []string{"-S", "/usr/sbin/DevToolsSecurity", "-enable"})
 
 		})
 
@@ -320,49 +322,49 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[1].Args, ShouldResemble, []string{"-p"})
 
 			So(s.Calls[2].Executable, ShouldEqual, "sudo")
-			So(s.Calls[2].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-legacy.app"})
+			So(s.Calls[2].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "testdata/Xcode-legacy.app"})
 
 			So(s.Calls[3].Executable, ShouldEqual, "sudo")
-			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-license", "accept"})
+			So(s.Calls[3].Args, ShouldResemble, []string{"-S", "/usr/bin/xcodebuild", "-license", "accept"})
 
 			So(s.Calls[4].Executable, ShouldEqual, "sudo")
-			So(s.Calls[4].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "old/xcode/path"})
+			So(s.Calls[4].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "old/xcode/path"})
 
 			So(s.Calls[5].Executable, ShouldEqual, "/usr/bin/xcode-select")
 			So(s.Calls[5].Args, ShouldResemble, []string{"-p"})
 
 			So(s.Calls[6].Executable, ShouldEqual, "sudo")
-			So(s.Calls[6].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-legacy.app"})
+			So(s.Calls[6].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "testdata/Xcode-legacy.app"})
 
 			So(s.Calls[7].Executable, ShouldEqual, "sudo")
 			So(s.Calls[7].Args, ShouldResemble, []string{
-				"installer", "-package",
+				"-S", "installer", "-package",
 				filepath.Join("testdata", "Xcode-legacy.app", "Contents", "Resources", "Packages", "MobileDevice.pkg"),
 				"-target", "/",
 			})
 
 			So(s.Calls[8].Executable, ShouldEqual, "sudo")
 			So(s.Calls[8].Args, ShouldResemble, []string{
-				"installer", "-package",
+				"-S", "installer", "-package",
 				filepath.Join("testdata", "Xcode-legacy.app", "Contents", "Resources", "Packages", "MobileDeviceDevelopment.pkg"),
 				"-target", "/",
 			})
 
 			So(s.Calls[9].Executable, ShouldEqual, "sudo")
 			So(s.Calls[9].Args, ShouldResemble, []string{
-				"installer", "-package",
+				"-S", "installer", "-package",
 				filepath.Join("testdata", "Xcode-legacy.app", "Contents", "Resources", "Packages", "XcodeSystemResources.pkg"),
 				"-target", "/",
 			})
 
 			So(s.Calls[10].Executable, ShouldEqual, "sudo")
-			So(s.Calls[10].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "old/xcode/path"})
+			So(s.Calls[10].Args, ShouldResemble, []string{"-S", "/usr/bin/xcode-select", "-s", "old/xcode/path"})
 
 			So(s.Calls[11].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
 			So(s.Calls[11].Args, ShouldResemble, []string{"-status"})
 
 			So(s.Calls[12].Executable, ShouldEqual, "sudo")
-			So(s.Calls[12].Args, ShouldResemble, []string{"/usr/sbin/DevToolsSecurity", "-enable"})
+			So(s.Calls[12].Args, ShouldResemble, []string{"-S", "/usr/sbin/DevToolsSecurity", "-enable"})
 
 		})
 	})
