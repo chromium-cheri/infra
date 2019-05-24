@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18132dab_c8d6f9bc",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-24T18:30:39Z",
+      "side": 1,
+      "message": "Not sure if this is the best way.\nI tried putting this in beforeEach, and unsetting it in afterEach, but it complains about leaking globals. And sinon doesn\u0027t stub undefined properties...",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 23
+      },
+      "revId": "48db2e4706ea9f3f82161ac956e9644246b6ee9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
