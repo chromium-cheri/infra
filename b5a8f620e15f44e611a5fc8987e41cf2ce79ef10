@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3791e255_efd1abb8",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-05-24T23:50:50Z",
+      "side": 1,
+      "message": "I can\u0027t remove it.  It\u0027s translating puppet\u0027s resource ensure statuses to apt.\n\npackage_with_version \u003d\u003d \u0027docker-ce\u0027: install the latest docker-ce.\npackage_with_version \u003d\u003d \u0027docker-ce\u003d$ver\u0027: install docker-ce\u003d$ver.\n\nThe only way to prevent apt from changing the version installed is to tell it to install that same version (find it with dpkg --list) or to not run apt at all.  return there prevents apt from doing anything and puppet can just make sure the package is installed.  This \u0027installed\u0027 condition shouldn\u0027t happen, but if it does I think it\u0027s safer to just leave it all alone?",
+      "parentUuid": "fd224a06_92b5c5bb",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "b5a8f620e15f44e611a5fc8987e41cf2ce79ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed2f6a57_d95d5576",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b5a8f620e15f44e611a5fc8987e41cf2ce79ef10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3ddb7a1_a8c75e49",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-05-24T23:50:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed2f6a57_d95d5576",
+      "range": {
+        "startLine": 318,
+        "startChar": 9,
+        "endLine": 318,
+        "endChar": 24
+      },
+      "revId": "b5a8f620e15f44e611a5fc8987e41cf2ce79ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
