@@ -29,7 +29,7 @@ deps = {
 
   "infra/go/src/go.chromium.org/luci":
      "{chromium_git}/infra/luci/luci-go@" +
-     "2a673ef77172da4a42e765cde185f5dd3cf4776c",
+     "dcaa142a8a0821e14ebcfd466f47410442f618fb",
 
   "infra/go/src/go.chromium.org/gae":
      "{chromium_git}/infra/luci/gae@" +
