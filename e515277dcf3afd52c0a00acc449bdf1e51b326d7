@@ -22,6 +22,30 @@
       "revId": "e515277dcf3afd52c0a00acc449bdf1e51b326d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1879039d_dd07d1b2",
+        "filename": "go/src/infra/appengine/arquebus/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-05-28T06:29:55Z",
+      "side": 1,
+      "message": "yeah, that\u0027s fine. You don\u0027t have to but you may keep the line above.\nIf I receive a CL for this app, I\u0027m 99% likely to delegate it to you, unless it\u0027s an emergency :)",
+      "parentUuid": "f119838e_1a88ca26",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "e515277dcf3afd52c0a00acc449bdf1e51b326d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
