@@ -34,6 +34,24 @@
       "revId": "3e5c1569631247e43dd015357018c441ab96826e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f37b80d_1294ea59",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-05-28T20:51:31Z",
+      "side": 1,
+      "message": "(but I\u0027ll let vadim weigh in, as I think he mostly wrote this)",
+      "parentUuid": "cae1b900_c1a581a8",
+      "revId": "3e5c1569631247e43dd015357018c441ab96826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
