@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "60c87ef2_84ed686a",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-28T22:29:41Z",
+      "side": 1,
+      "message": "err... this should be infra-continuous-win10-64",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 26
+      },
+      "revId": "533af2337c105bfd9e691a019c14a3c184802f8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
