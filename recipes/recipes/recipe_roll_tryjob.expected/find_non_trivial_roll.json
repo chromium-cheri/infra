@@ -299,7 +299,8 @@
       "-O",
       "recipe_engine=[CACHE]/builder/recipe_engine/recipe_engine",
       "test",
-      "train"
+      "train",
+      "--no-docs"
     ],
     "name": "train recipes"
   },
@@ -307,7 +308,10 @@
     "cmd": [
       "git",
       "diff",
-      "--exit-code"
+      "--exit-code",
+      "--",
+      ".",
+      ":(exclude)some/path/README.recipes.md"
     ],
     "cwd": "[CACHE]/builder/depot_tools/depot_tools",
     "infra_step": true,

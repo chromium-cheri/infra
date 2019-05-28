@@ -59,7 +59,7 @@ This means that your upstream CL (this one) will require MANUAL CODE CHANGES
 in the downstream repo {down_id!r}. Best practice is to prepare all downstream
 changes before landing the upstream CL, using:
 
-    {down_id}/{down_recipes} -O {up_id}=/path/to/local/{up_id} test train
+    {down_id}/{down_recipes_py} -O {up_id}=/path/to/local/{up_id} test train
 
 When that CL has been reviewed, you can land this upstream change. Once the
 upstream change lands, roll it into your downstream CL:
@@ -135,14 +135,14 @@ def _find_footer(api, repo_id):
   return found_set.pop() if found_set else None, False
 
 
-def _find_recipes_py(api, repo_path):
+def _recipe_relpath(api, repo_path):
   recipes_cfg = api.file.read_json(
       'parse recipes.cfg',
       repo_path.join('infra', 'config', 'recipes.cfg'),
       test_data={
         'recipes_path': 'some/path',
       })
-  return api.path.join(recipes_cfg.get('recipes_path', ''), 'recipes.py')
+  return recipes_cfg.get('recipes_path', '')
 
 
 def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
@@ -174,16 +174,20 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
       patch=False, name="downstream")
 
   expected_footer = None
-  recipes_relpath = _find_recipes_py(api, downstream_checkout)
+  recipes_relpath = _recipe_relpath(api, downstream_checkout)
+  recipes_py = api.path.join(recipes_relpath, 'recipes.py')
+  readme_md = '/'.join([recipes_relpath, 'README.recipes.md'])
   try:
     api.python('train recipes',
-        downstream_checkout.join(recipes_relpath),
-        ['-O', '%s=%s' % (upstream_id, upstream_checkout), 'test', 'train'])
+        downstream_checkout.join(recipes_py),
+        ['-O', '%s=%s' % (upstream_id, upstream_checkout), 'test', 'train',
+         '--no-docs'])
 
     with api.context(cwd=downstream_checkout):
       # This has the benefit of showing the expectation diff to the user.
       dirty_check = api.git(
-          'diff', '--exit-code', name='post-train diff', ok_ret='any')
+          'diff', '--exit-code', '--', '.', ':(exclude)'+readme_md,
+          name='post-train diff', ok_ret='any')
 
     if dirty_check.retcode != 0:
       dirty_check.presentation.status = 'FAILURE'
@@ -224,7 +228,7 @@ def RunSteps(api, upstream_id, upstream_url, downstream_id, downstream_url):
           footer=expected_footer,
           up_id=upstream_id,
           down_id=downstream_id,
-          down_recipes=recipes_relpath,
+          down_recipes_py=recipes_py,
       ))
 
 
