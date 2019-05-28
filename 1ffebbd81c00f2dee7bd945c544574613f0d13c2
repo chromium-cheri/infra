@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03cf16e3_fe7a9b52",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1111144
+      },
+      "writtenOn": "2019-05-28T07:21:54Z",
+      "side": 1,
+      "message": "Declined",
+      "range": {
+        "startLine": 59,
+        "startChar": 34,
+        "endLine": 59,
+        "endChar": 42
+      },
+      "revId": "1ffebbd81c00f2dee7bd945c544574613f0d13c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39a66b91_dd483bc7",
+        "filename": "go/src/infra/appengine/rotang/cmd/app/app.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1111144
+      },
+      "writtenOn": "2019-05-28T07:21:54Z",
+      "side": 1,
+      "message": "or",
+      "range": {
+        "startLine": 67,
+        "startChar": 24,
+        "endLine": 67,
+        "endChar": 26
+      },
+      "revId": "1ffebbd81c00f2dee7bd945c544574613f0d13c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
