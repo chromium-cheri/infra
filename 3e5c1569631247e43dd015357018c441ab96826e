@@ -52,6 +52,24 @@
       "revId": "3e5c1569631247e43dd015357018c441ab96826e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68bc6811_872222b5",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-28T20:52:23Z",
+      "side": 1,
+      "message": "It\u0027s not the builder name, it\u0027s the platform. It\u0027s be cause I made a typo, I meant:\n\n  # When Windows 386 is specifically requested, we know we\u0027re running on 64 bits.\n  # Running the test is safe.\n  run_test \u003d plat \u003d\u003d \u0027windows-386\u0027",
+      "parentUuid": "cae1b900_c1a581a8",
+      "revId": "3e5c1569631247e43dd015357018c441ab96826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
