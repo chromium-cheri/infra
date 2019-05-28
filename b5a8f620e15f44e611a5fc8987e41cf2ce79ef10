@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "0b2cb3f0_b7ac04dc",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-05-28T22:02:09Z",
+      "side": 1,
+      "message": "It\u0027s essentially setup that way now, just with that docker_version version being set as a default class parameter (nodes.yaml can override it).\n\nIf this latest patchset doesn\u0027t make sense either, then lets take this offline and figure it out.",
+      "parentUuid": "adce9010_04b93601",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 82,
+        "endChar": 17
+      },
+      "revId": "b5a8f620e15f44e611a5fc8987e41cf2ce79ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ed2f6a57_d95d5576",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 1
