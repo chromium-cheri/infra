@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7388e303_6218beac",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-05-28T21:32:00Z",
+      "side": 1,
+      "message": "The host machine isn\u0027t a bot in the strictest sense (ie: there\u0027s no swarming bot running for the host), so \"host_bot\" doesn\u0027t make much sense. Also, the name of the var doesn\u0027t indicate that it\u0027s only there to track out_of_date_bots, which is unfortunate.\n\nCan you come up with a cleaner name?",
+      "revId": "7ebfde5eb3532251889c2a3a91e51b931b496945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03abf037_90688c08",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-05-28T21:32:00Z",
+      "side": 1,
+      "message": "Use a collections.defaultdict so you can get rid of the conditional",
+      "range": {
+        "startLine": 303,
+        "startChar": 0,
+        "endLine": 307,
+        "endChar": 0
+      },
+      "revId": "7ebfde5eb3532251889c2a3a91e51b931b496945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de4ed60b_dcc45686",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-05-28T21:32:00Z",
+      "side": 1,
+      "message": "Collect what is filtered out here, then log them in a step log link of the prev step. That\u0027ll make it easier to debug if something goes wrong.",
+      "revId": "7ebfde5eb3532251889c2a3a91e51b931b496945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe4eb806_69dc6f36",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 317,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-05-28T21:32:00Z",
+      "side": 1,
+      "message": "itervalues()",
+      "range": {
+        "startLine": 317,
+        "startChar": 14,
+        "endLine": 317,
+        "endChar": 23
+      },
+      "revId": "7ebfde5eb3532251889c2a3a91e51b931b496945",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
