@@ -58,13 +58,13 @@ CIPD_PACKAGE_BUILDERS = {
   'infra-continuous-mac-10.12-64': [],
   'infra-continuous-mac-10.13-64': ['native'],
 
-  # Windows builders each build and test for their own bitness.
-  'infra-continuous-win-32': ['native'],
+  # Windows builders each build and test for their respective bitness.
+  'infra-continuous-win-32': ['windows-386'],
   'infra-continuous-win-64': ['native'],
 
   # Internal builders, they use exact same recipe.
   'infra-internal-continuous-trusty-64': ['native', 'linux-arm', 'linux-arm64'],
-  'infra-internal-continuous-win-32': ['native'],
+  'infra-internal-continuous-win-32': ['windows-386'],
   'infra-internal-continuous-win-64': ['native'],
   'infra-internal-continuous-mac-10.10-64': [],
   'infra-internal-continuous-mac-10.11-64': [],
@@ -92,12 +92,12 @@ CIPD_PACKAGE_BUILDERS = {
     'linux-s390x',       # ~40 sec
   ],
   'infra-packager-mac-64': ['native'],
-  'infra-packager-win-32': ['native'],
+  'infra-packager-win-32': ['windows-386'],
   'infra-packager-win-64': ['native'],
 
   'infra-internal-packager-linux-64': ['native', 'linux-arm', 'linux-arm64'],
   'infra-internal-packager-mac-64': ['native'],
-  'infra-internal-packager-win-32': ['native'],
+  'infra-internal-packager-win-32': ['windows-386'],
   'infra-internal-packager-win-64': ['native'],
 }
 
