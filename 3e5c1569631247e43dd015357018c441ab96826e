@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "582a375c_ce0942f7",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-28T21:37:52Z",
+      "side": 1,
+      "message": "let\u0027s remove infra-continious-win-32 completely:\n\n  \u0027infra-continuous-win-64\u0027: [\u0027native\u0027, \u0027windows-386\u0027],\n\nThere\u0027s really no sense in having a separate bot anymore. It did make sense when we ran tests on it. But if infra-continious-win-32 is 64bit, then might just as well run tests on infra-continuous-win-64. I think such builder will still be fast enough to end before Linux cross-compiling builders.",
+      "range": {
+        "startLine": 67,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 40
+      },
+      "revId": "3e5c1569631247e43dd015357018c441ab96826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "873b35f3_a177328d",
         "filename": "recipes/recipes/infra_continuous.py",
         "patchSetId": 2
@@ -103,6 +126,24 @@
       "side": 1,
       "message": "I still disagree; I think making it an explicit part of the builder declaration is desirable.\n\nIMO all the declarations should really be properties anyway, so there\u0027d be goos, goarch, run_tests, and then this wouldn\u0027t be a discussion.",
       "parentUuid": "68bc6811_872222b5",
+      "revId": "3e5c1569631247e43dd015357018c441ab96826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d58d813_00c1d257",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-05-28T21:37:52Z",
+      "side": 1,
+      "message": "Considering this is limited to this file only (and it is rather small), I don\u0027t think it makes a real difference what option is used. For the sake of concreteness, I like explicit option more. In fact, maybe we should remove skip_if_cross_compiling completely and instead have e.g.\n\n\u0027infra-packager-linux-xc1\u0027: [\n    \u0027linux-386:test\u0027,    \n    \u0027linux-arm:no-test\u0027,    \n    \u0027linux-arm64:no-test\u0027,\n  ],",
+      "parentUuid": "2439e72a_ea62f216",
       "revId": "3e5c1569631247e43dd015357018c441ab96826e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
