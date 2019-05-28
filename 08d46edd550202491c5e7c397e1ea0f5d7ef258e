@@ -16,6 +16,24 @@
       "revId": "08d46edd550202491c5e7c397e1ea0f5d7ef258e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "856b4693_b473d6e7",
+        "filename": "recipes/recipes/infra_continuous.expected/public-ci-win.json",
+        "patchSetId": 1
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-05-28T20:44:00Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "eb61a11f_f6e9b18a",
+      "revId": "08d46edd550202491c5e7c397e1ea0f5d7ef258e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
