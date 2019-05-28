@@ -16,6 +16,24 @@
       "revId": "5925a92e05a546a926a99c9c991ab02c3526ba51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37789901_992cdd2c",
+        "filename": "go/check.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-05-28T21:38:23Z",
+      "side": 1,
+      "message": "Nope, that was accidental, I\u0027ll now remove this.",
+      "parentUuid": "cbeb0c5f_30acb272",
+      "revId": "5925a92e05a546a926a99c9c991ab02c3526ba51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
