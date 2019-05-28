@@ -1,0 +1,93 @@
+// Copyright 2019 The LUCI Authors.
+//
+// Licensed under the Apache License, Version 2.0 (the "License");
+// you may not use this file except in compliance with the License.
+// You may obtain a copy of the License at
+//
+//      http://www.apache.org/licenses/LICENSE-2.0
+//
+// Unless required by applicable law or agreed to in writing, software
+// distributed under the License is distributed on an "AS IS" BASIS,
+// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+// See the License for the specific language governing permissions and
+// limitations under the License.
+syntax = "proto3";
+package crostfe;
+
+// Client-facing request for a single or collection of tests or suites
+// to be run.
+message Request {
+
+    // Parameters that are scoped to the entire request.
+    message Params {
+        message ProvisionSpec {
+            oneof chromeos_version {
+                // Explicit fully-specified chromeos version
+                // e.g. "grunt-paladin/R76-12233.0.0-rc2"
+                string chromeos_version_explicit = 1;
+
+                // Board-agnostic specification of chromeos version. Schema
+                // still to be determined. e.g. "$B-paladin/R76-12233.0.0-rc2"
+                // See crbug.com/920726
+                string chromeos_version_boardless = 2;
+            }
+
+            string firmware_version = 3;
+        }
+
+        repeated ProvisionSpec provision_versions = 1;
+
+        string quota_account = 2;
+
+        // Dependency labels to be applied to all test requests.
+        // Should not include board or model labels, instead set board or model
+        // parameters.
+        repeated string uniform_dependencies = 3;
+
+        string board = 4;
+
+        string model = 5;
+
+        // Note: copied from chrome.chromeos_infra.skylab.proto.inventory
+        // device.proto.
+        enum ManagedPool {
+            INVALID = 0;
+            CQ = 1;
+            BVT = 2;
+            SUITES = 3;
+            CTS = 4;
+            PERBUILD = 5;
+            CONTINUOUS = 6;
+            PRESUBMIT = 7;
+            QUOTA = 8;
+        }
+
+        oneof pool {
+            ManagedPool pool_managed = 6;
+
+            string pool_unmanaged = 7;
+        }   
+    }
+
+    message NamedSuite {
+        string suite_name = 1;
+
+        // todo: add SuiteRetryParameters
+    }
+
+    message NamedTest {
+        string test_name = 1;
+
+        // todo: add multi-bot and peripheral parameters.
+    }
+
+    message Spec {
+        oneof spec {
+            NamedSuite spec_named_suite = 1;
+            NamedTest spec_named_test = 2;
+            // todo: add NamedTestPlan
+        }
+    }
+
+    repeated Spec specs = 1;
+}
