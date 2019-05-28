@@ -63,7 +63,15 @@ export function componentRefsToStrings(componentRefs) {
 export function issueStringToRef(defaultProjectName, idStr) {
   if (!idStr) return {};
 
+  // TODO(CL): test this
+  // If the string includes a slash, it's an external tracker ref.
+  if (idStr.includes('/')) {
+    console.log('YEAS', {extIdentifier: idStr})
+    return {extIdentifier: idStr};
+  }
+
   const matches = idStr.match(ISSUE_ID_REGEX);
+  console.log('matches', matches)
   if (!matches) {
     throw new UserInputError(
       `Invalid issue ref: ${idStr}. Expected [projectName:]issueId.`);
@@ -84,6 +92,10 @@ export function issueStringToBlockingRef(projectName, localId, idStr) {
 
 export function issueRefToString(ref, projectName) {
   if (!ref) return '';
+	// TODO(CL): Test this
+	if (ref.hasOwnProperty('extIdentifier')) {
+		return ref.extIdentifier;
+	}
   if (projectName && projectName.length
       && equalsIgnoreCase(ref.projectName, projectName)) {
     return `${ref.localId}`;

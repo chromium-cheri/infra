@@ -532,11 +532,20 @@ def IngestIssueRefs(cnxn, issue_refs, services):
   project_names_to_id = services.project.LookupProjectIDs(cnxn, project_names)
   project_local_id_pairs = []
   for ref in issue_refs:
+    if ref.ext_identifier:
+      # For external tracker refs, validate that the tracker is supported.
+      # TODO(CL): Validate that the external tracker is supported
+      # TODO(CL): Test this
+      if '/' not in ref.ext_identifier:
+        raise exceptions.InvalidExternalIssueReference()
+      continue
+
     if ref.project_name in project_names_to_id:
       pair = (project_names_to_id[ref.project_name], ref.local_id)
       project_local_id_pairs.append(pair)
     else:
       raise exceptions.NoSuchProjectException()
+  # IN THE MIDDLE OF: adding a breakout here if there's an ext_identifier
   issue_ids, misses = services.issue.LookupIssueIDs(
       cnxn, project_local_id_pairs)
   if misses:
