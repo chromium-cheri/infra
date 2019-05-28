@@ -88,6 +88,24 @@
       "revId": "3e5c1569631247e43dd015357018c441ab96826e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2439e72a_ea62f216",
+        "filename": "recipes/recipes/infra_continuous.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-05-28T20:53:53Z",
+      "side": 1,
+      "message": "I still disagree; I think making it an explicit part of the builder declaration is desirable.\n\nIMO all the declarations should really be properties anyway, so there\u0027d be goos, goarch, run_tests, and then this wouldn\u0027t be a discussion.",
+      "parentUuid": "68bc6811_872222b5",
+      "revId": "3e5c1569631247e43dd015357018c441ab96826e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
