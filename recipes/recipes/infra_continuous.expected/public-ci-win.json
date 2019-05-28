@@ -153,12 +153,16 @@
       "--builder",
       "infra-continuous-win-32"
     ],
+    "env": {
+      "GOARCH": "386",
+      "GOOS": "windows"
+    },
     "env_prefixes": {
       "PATH": [
         "C:\\infra-system\\bin"
       ]
     },
-    "name": "cipd - build packages"
+    "name": "[GOOS:windows GOARCH:386]cipd - build packages"
   },
   {
     "cmd": [
@@ -166,12 +170,16 @@
       "-u",
       "[CACHE]\\infra_gclient_with_go\\infra\\build\\test_packages.py"
     ],
+    "env": {
+      "GOARCH": "386",
+      "GOOS": "windows"
+    },
     "env_prefixes": {
       "PATH": [
         "C:\\infra-system\\bin"
       ]
     },
-    "name": "cipd - test packages integrity"
+    "name": "[GOOS:windows GOARCH:386]cipd - test packages integrity"
   },
   {
     "jsonResult": null,

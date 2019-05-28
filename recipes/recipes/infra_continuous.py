@@ -35,6 +35,11 @@ DEPS = [
 # CIPD packages for. 'native' means "do not cross-compile, build for the host
 # platform". Targeting 'native' will also usually build non-go based packages.
 #
+# Additionally, a variant may have a sequence of options appended to it,
+# separated by colons. e.g. 'VARIANT:option:option'. Currently the supported
+# options are:
+#   * 'cross_test' - Run the tests even when we're instructed to cross-compile.
+#
 # If the builder is not in this set, or the list of GOOS-GOARCH for it is empty,
 # it won't be used for building CIPD packages.
 #
@@ -58,13 +63,13 @@ CIPD_PACKAGE_BUILDERS = {
   'infra-continuous-mac-10.12-64': [],
   'infra-continuous-mac-10.13-64': ['native'],
 
-  # Windows builders each build and test for their own bitness.
-  'infra-continuous-win-32': ['native'],
+  # Windows builders each build and test for their respective bitness.
+  'infra-continuous-win-32': ['windows-386:cross_test'],
   'infra-continuous-win-64': ['native'],
 
   # Internal builders, they use exact same recipe.
   'infra-internal-continuous-trusty-64': ['native', 'linux-arm', 'linux-arm64'],
-  'infra-internal-continuous-win-32': ['native'],
+  'infra-internal-continuous-win-32': ['windows-386'],
   'infra-internal-continuous-win-64': ['native'],
   'infra-internal-continuous-mac-10.10-64': [],
   'infra-internal-continuous-mac-10.11-64': [],
@@ -92,12 +97,12 @@ CIPD_PACKAGE_BUILDERS = {
     'linux-s390x',       # ~40 sec
   ],
   'infra-packager-mac-64': ['native'],
-  'infra-packager-win-32': ['native'],
+  'infra-packager-win-32': ['windows-386'],
   'infra-packager-win-64': ['native'],
 
   'infra-internal-packager-linux-64': ['native', 'linux-arm', 'linux-arm64'],
   'infra-internal-packager-mac-64': ['native'],
-  'infra-internal-packager-win-32': ['native'],
+  'infra-internal-packager-win-32': ['windows-386'],
   'infra-internal-packager-win-64': ['native'],
 }
 
@@ -192,13 +197,19 @@ def build_main(api, checkout, buildername, project_name, repo_url, rev):
         venv=True)
 
     for plat in CIPD_PACKAGE_BUILDERS.get(buildername, []):
+      options = plat.split(':')
+      plat = options.pop(0)
+
       if plat == 'native':
         goos, goarch = None, None
+        always_test = True
       else:
         goos, goarch = plat.split('-', 1)
+        always_test = 'cross_test' in options
+
       with api.infra_cipd.context(api.path['checkout'], goos, goarch):
         api.infra_cipd.build()
-        api.infra_cipd.test(skip_if_cross_compiling=True)
+        api.infra_cipd.test(skip_if_cross_compiling=not always_test)
         if is_packager:
           if api.runtime.is_experimental:
             api.step('no CIPD package upload in experimental mode', cmd=None)
