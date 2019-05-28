@@ -547,7 +547,7 @@ class UserGroupService(object):
 
   # TODO(jrobbins): re-implement FindUntrustedGroups()
 
-  def ExpungeUsersInGroups(self, cnxn, ids):
+  def ExpungeUsersInGroups(self, cnxn, ids, limit=None):
     """Wipes the given user from the groups system.
     The given user_ids may to members or groups, or groups themselves.
     The groups and all their members will be deleted. The users will be
@@ -557,12 +557,16 @@ class UserGroupService(object):
     operations. This method will not make any changes to in-memory data.
     """
     # Delete any groups
-    self.usergroupprojects_tbl.Delete(cnxn, group_id=ids, commit=False)
-    self.usergroupsettings_tbl.Delete(cnxn, group_id=ids, commit=False)
-    self.usergroup_tbl.Delete(cnxn, group_id=ids, commit=False)
+    # Note: limit is applied for usergroupprojects because group_id references
+    # UserGroupSettings's group_id, which references User.
+    self.usergroupprojects_tbl.Delete(
+        cnxn, group_id=ids, commit=False, limit=limit)
+    self.usergroupsettings_tbl.Delete(
+        cnxn, group_id=ids, commit=False, limit=limit)
+    self.usergroup_tbl.Delete(cnxn, group_id=ids, commit=False, limit=limit)
 
     # Delete any group members
-    self.usergroup_tbl.Delete(cnxn, user_id=ids, commit=False)
+    self.usergroup_tbl.Delete(cnxn, user_id=ids, commit=False, limit=limit)
 
 
 class UserGroupDAG(object):
