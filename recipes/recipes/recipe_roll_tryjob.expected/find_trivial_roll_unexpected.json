@@ -311,7 +311,10 @@
     "cmd": [
       "git",
       "diff",
-      "--exit-code"
+      "--exit-code",
+      "--",
+      ".",
+      ":(exclude)some/path/README.recipes.md"
     ],
     "cwd": "[CACHE]/builder/depot_tools/depot_tools",
     "infra_step": true,
