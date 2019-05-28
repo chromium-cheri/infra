@@ -22,6 +22,30 @@
       "revId": "74009993f33295ddea4193d35c7bb169966893b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b84cf67_95c6ae2b",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-05-28T21:39:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcc054d2_a5d7f8d4",
+      "range": {
+        "startLine": 19,
+        "startChar": 12,
+        "endLine": 19,
+        "endChar": 20
+      },
+      "revId": "74009993f33295ddea4193d35c7bb169966893b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
