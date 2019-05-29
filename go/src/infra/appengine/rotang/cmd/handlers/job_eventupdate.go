@@ -71,6 +71,21 @@ func (h *State) eventUpdate(ctx *router.Context, cfg *rotang.Configuration, t ti
 			return err
 		}
 
+		if len(resShift.OnCall) < len(s.OnCall) {
+			memberSet := make(map[string]struct{})
+			for _, m := range resShift.OnCall {
+				memberSet[m.Email] = struct{}{}
+			}
+			var memberChanged []string
+			for _, m := range s.OnCall {
+				if _, ok := memberSet[m.Email]; !ok {
+					memberChanged = append(memberChanged, m.Email)
+				}
+			}
+			if err := h.sendEventDeclined(ctx, cfg, &s, memberChanged); err != nil {
+				logging.Warningf(ctx.Context, "sending EventDeclined email for rota: %q failed: %v", cfg.Config.Name, err)
+			}
+		}
 		if len(s.OnCall) > 0 && len(resShift.OnCall) == 0 {
 			// Only send a mail out if this was changed in the calendar.
 			// This gives that if an owner removes all OnCallers from a shift
