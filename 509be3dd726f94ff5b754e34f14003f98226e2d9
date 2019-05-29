@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34e41c33_4a8cdbbc",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-29T20:23:19Z",
+      "side": 1,
+      "message": "Tiffany, what do you think?",
+      "parentUuid": "ba04f7f3_a752830a",
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7ef0c93_f3a7ccb2",
         "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "742c7018_69886569",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-29T20:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7ef0c93_f3a7ccb2",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "7e1ce9b3_02a5f845",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-29T20:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43220290_83afad12",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15fb22e1_12848142",
         "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
         "patchSetId": 2
@@ -85,6 +151,30 @@
       "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef2ebe3_43f1e41e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-29T20:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15fb22e1_12848142",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +215,48 @@
       "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8ff90d_df5d8852",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-29T20:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d042441d_502dae94",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 45
+      },
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "31db8eec_dac4c766",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-29T20:23:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a48f5656_3bc2551d",
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
