@@ -46,6 +46,30 @@
       "revId": "e515277dcf3afd52c0a00acc449bdf1e51b326d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "691c3aa1_4fefd73c",
+        "filename": "go/src/infra/appengine/arquebus/OWNERS",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-29T01:40:41Z",
+      "side": 1,
+      "message": "I found that the top-level infra OWNERS can also approve CLs for emergency patches, if necessary, as long as this OWNERS doesn\u0027t have \"set noparent\"\n: https://chromium.googlesource.com/infra/infra.git/+/refs/heads/master/OWNERS\n\nRemoved tandrii@ from the list, but thanks for your consideration.",
+      "parentUuid": "1879039d_dd07d1b2",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 0
+      },
+      "revId": "e515277dcf3afd52c0a00acc449bdf1e51b326d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
