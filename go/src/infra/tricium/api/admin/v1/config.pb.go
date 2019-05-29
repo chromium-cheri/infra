@@ -10,6 +10,8 @@ import (
 	fmt "fmt"
 	proto "github.com/golang/protobuf/proto"
 	grpc "google.golang.org/grpc"
+	codes "google.golang.org/grpc/codes"
+	status "google.golang.org/grpc/status"
 	v1 "infra/tricium/api/v1"
 	math "math"
 )
@@ -340,6 +342,17 @@ type ConfigServer interface {
 	// GenerateWorkflow is in "Config" just because generating a workflow
 	// requires a valid project config and service config combination.
 	GenerateWorkflow(context.Context, *GenerateWorkflowRequest) (*GenerateWorkflowResponse, error)
+}
+
+// UnimplementedConfigServer can be embedded to have forward compatible implementations.
+type UnimplementedConfigServer struct {
+}
+
+func (*UnimplementedConfigServer) Validate(ctx context.Context, req *ValidateRequest) (*ValidateResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method Validate not implemented")
+}
+func (*UnimplementedConfigServer) GenerateWorkflow(ctx context.Context, req *GenerateWorkflowRequest) (*GenerateWorkflowResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GenerateWorkflow not implemented")
 }
 
 func RegisterConfigServer(s prpc.Registrar, srv ConfigServer) {

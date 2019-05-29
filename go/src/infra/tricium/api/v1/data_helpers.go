@@ -27,6 +27,14 @@ const (
 
 	// GitFileDetailsPath stores the path to the GIT_FILE_DETAILS data type file.
 	GitFileDetailsPath = "tricium/data/git_file_details.json"
+
+	// CommitMessagePath is the "magic path" to indicate the commit message.
+	//
+	// When this path is used in Results, it signifies that the comment should
+	// apply to the commit message text instead of a real file path. This is
+	// the special path used by Tricium and is not necessarily the same Gerrit's
+	// necessarily the same as Gerrit's magic path for the commit message.
+	CommitMessagePath = ""
 )
 
 // GetPathForDataType returns the file path to use for the provided Tricium data type.
