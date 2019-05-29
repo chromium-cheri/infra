@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "a92fc8b4_a18a5122",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T00:51:35Z",
+      "side": 1,
+      "message": "Also I would format the title like this:\n\n    [Monorail] Charts: add frequency, default to 1\n\nNotes:\n- For Monorail CLs I usually add [Monorail] as a prefix\n- If I\u0027m working on a feature (like Charts), I add that next\n- I usually phrase my CL titles as an imperative (past tense is OK too)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 35
+      },
+      "revId": "c0728415356451ad82adc04eb6906e116cb375fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "bd0aeab8_4d100ed9",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 1
