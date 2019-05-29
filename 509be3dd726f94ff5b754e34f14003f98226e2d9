@@ -19,6 +19,75 @@
     },
     {
       "key": {
+        "uuid": "f7ef0c93_f3a7ccb2",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-29T19:00:33Z",
+      "side": 1,
+      "message": "Nit: I think these could be combined into just the host element to avoid having to create an extra div. \n\nAnother advantage to making .fadeout into the :host element is that it will allow other components to change the styles on the snackbar directly. ie: in case another component wants to change the background color or something.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 22,
+        "endChar": 14
+      },
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43220290_83afad12",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-29T19:00:33Z",
+      "side": 1,
+      "message": "Nit: space after?",
+      "range": {
+        "startLine": 27,
+        "startChar": 21,
+        "endLine": 27,
+        "endChar": 22
+      },
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15fb22e1_12848142",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-29T19:00:33Z",
+      "side": 1,
+      "message": "One consideration: Rather than using a keyframe to do this, I think we should consider using JavaScript to control when the element is hidden or not. \n\nie: a rough sketch of how this could work \n- The element maps the \"hidden\" attribute to a property with reflect: true \n- A property is set that defines how long the element is auto-dismissed during, set to 10s or whatever by default. \n- the updated() lifecycle callback function is extended and listens for a change on \"hidden\".  (docs: https://lit-element.polymer-project.org/guide/lifecycle#updated)\n- When hidden is changed to false, the updated() function sets a timer to automatically hide the element after some given time offset. \n\nThis approach takes a bit more work up front, but I think it will be more maintainable in the long run: \n\n- It will allow us to customize timing control more, making disabling timing based dismissal in some cases if we want. \n- Allowing timing customization will make this component easier to turn into a shared component across Chops. \n- It decouples visual animations from the logic of whether the snackbar is hidden or visible, making it easier for us to customize animations separately in the future. ie: if we wanted to add a fadeout effect. \n- It exposes an external API for making the snackbar hidden or visible - components using the snackbar can potentially directly set the snackbar to hidden themselves if they want, ie: if we wanted the snackbar to change based on, for example, whether a request was in flight.  \n- Within the element iself, instead of doing dom manipulation to hide the snackbar, we can do this.hidden \u003d true|false\n\nThoughts?",
+      "range": {
+        "startLine": 33,
+        "startChar": 6,
+        "endLine": 33,
+        "endChar": 26
+      },
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a48f5656_3bc2551d",
         "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
         "patchSetId": 2
@@ -30,6 +99,29 @@
       "writtenOn": "2019-05-29T18:58:03Z",
       "side": 1,
       "message": "There is a tiny bit of code here that could have a unit test.",
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d042441d_502dae94",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-29T19:00:33Z",
+      "side": 1,
+      "message": "Note: If .fadeout becomes the :host element, this could be shortened to just \n\nthis.style.display \u003d \u0027none\u0027;",
+      "range": {
+        "startLine": 55,
+        "startChar": 4,
+        "endLine": 55,
+        "endChar": 45
+      },
       "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
