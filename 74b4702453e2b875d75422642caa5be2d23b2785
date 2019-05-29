@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c22aa79_4e66f12b",
+        "filename": "3pp/cpython3/python_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-05-29T23:06:00Z",
+      "side": 1,
+      "message": "I would just skip the sqlite version comparison, just make sure that `import sqlite3; sqlite3.sqlite_version_info` returns SOMETHING. I think the goal was really just to make sure that the python that we\u0027re packaging has sqlite.",
+      "range": {
+        "startLine": 76,
+        "startChar": 2,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "74b4702453e2b875d75422642caa5be2d23b2785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
