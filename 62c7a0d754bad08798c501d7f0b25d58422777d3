@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "24e7abb0_097962af",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T01:26:04Z",
+      "side": 1,
+      "message": "Since this method isn\u0027t called anywhere, it\u0027s probably better to include it in a later CL",
+      "range": {
+        "startLine": 162,
+        "startChar": 2,
+        "endLine": 162,
+        "endChar": 18
+      },
+      "revId": "62c7a0d754bad08798c501d7f0b25d58422777d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7775e9f_16f19e01",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T01:26:04Z",
+      "side": 1,
+      "message": "Can you update this to reflect the test case? (e.g. maybe \"tests frequency greater than 1\")",
+      "range": {
+        "startLine": 267,
+        "startChar": 10,
+        "endLine": 267,
+        "endChar": 40
+      },
+      "revId": "62c7a0d754bad08798c501d7f0b25d58422777d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
