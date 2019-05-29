@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "65876048_41cce462",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-05-29T20:52:52Z",
+      "side": 1,
+      "message": "If the idea is to present a clearer picture to the reader than \"go read the proto source\" then a more detailed schema would be nice as these descriptions aren\u0027t super helpful (what exactly is the \"file metadata\"? \"basically a list of comments\", is it a list of comments or isn\u0027t it?).\n\nA pointer to sample data sets for all types would be really helpful since there\u0027s no way to actually generate data to feed to your Analyzer locally in most(?) cases (no full end to end local dev setup for gerrit -\u003e tricium). A developer has to guess at exact format and hand generate samples for their local input testing before tossing on a server to see if they were right or not.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9da1c97b_e75b61fd",
         "filename": "go/src/infra/tricium/docs/contribute.md",
         "patchSetId": 2
@@ -18,6 +41,29 @@
         "startChar": 0,
         "endLine": 49,
         "endChar": 13
+      },
+      "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9a9d19_b93b740d",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-05-29T20:52:52Z",
+      "side": 1,
+      "message": "Link to how to set this up, or note that instructions are pending would be great",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 73
       },
       "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
