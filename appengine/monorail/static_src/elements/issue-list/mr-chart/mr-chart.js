@@ -75,6 +75,38 @@ export default class MrChart extends LitElement {
         font-weight: bold;
         color: orange;
       }
+      div#options #align {
+        display: flex;
+      }
+      div#options #align #frequency {
+        display: inline-block;
+        width: 50%;
+      }
+      div#options #align #frequency #two-toggle {
+        font-size: 95%;
+        text-align: center;
+        display: flex;
+        margin-bottom: 5px; 
+      }
+      div#options #align #time {
+        display: inline-block;
+        width: 100%;
+      }
+      .choice-checked {
+        padding: 4px 10px;
+        background: var(--chops-choice-bg);
+        color: var(--chops-choice-color);
+        text-decoration: none;
+        display: inline-block;
+        width: 50%;
+      }
+      .choice {
+        padding: 4px 10px;
+        background: var(--chops-blue-50);
+        color: var(--chops-choice-color);
+        text-decoration: none;
+        display: inline-block;
+      }
       p#search-limit-message {
         display: none;
         font-size: 1.25em;
@@ -100,6 +132,7 @@ export default class MrChart extends LitElement {
 
   render() {
     const doneLoading = this.progress === 1;
+    const isDaily = this.frequency === 1;
     return html`
       <chops-chart
         type="line"
@@ -119,16 +152,33 @@ export default class MrChart extends LitElement {
           Note: Some results are not being counted.
           Please narrow your query.
         </p>
-        <label for="end-date">Choose end date:</label>
-        <br />
-        <input
-          type="date"
-          id="end-date"
-          name="end-date"
-          .value=${this.endDate && this.endDate.toISOString().substr(0, 10)}
-          ?disabled=${!doneLoading}
-          @change=${this._onEndDateChanged}
-        />
+        <div id="align">
+          <div id="frequency">
+            <label for="two-toggle">Choose frequency:</label>
+            <div id="two-toggle">
+              <chops-button class="${isDaily ? 'choice': 'choice-checked'}"
+                @click="javascript:${this._changeFrequencyToDaily}">
+                Daily
+              </chops-button>
+              <chops-button class="${!isDaily ? 'choice': 'choice-checked'}"
+                @click="javascript:${this._changeFrequencyToWeekly}">
+                Weekly
+              </chops-button>
+            </div>
+          </div>
+          <div id="time">
+            <label for="end-date">Choose end date:</label>
+            <br />
+            <input
+              type="date"
+              id="end-date"
+              name="end-date"
+              .value=${this.endDate && this.endDate.toISOString().substr(0, 10)}
+              ?disabled=${!doneLoading}
+              @change=${this._onEndDateChanged}
+            />
+          </div>
+        </div>
       </div>
     `;
   }
@@ -246,6 +296,20 @@ export default class MrChart extends LitElement {
         fill: false,
       }],
     };
+  }
+
+  _changeFrequencyToDaily() {
+    if (this.frequency == 7) {
+      this.frequency = 1;
+      this._fetchData(this.endDate);
+    }
+  }
+
+  _changeFrequencyToWeekly() {
+    if (this.frequency == 1) {
+      this.frequency = 7;
+      this._fetchData(this.endDate);
+    }
   }
 
   // Move first, last, and median to the beginning of the array, recursively.
