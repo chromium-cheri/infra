@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "41497a8d_f3e5f73e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-29T20:31:38Z",
+      "side": 1,
+      "message": "I think that sounds fine to me. A snackbar is definitely a generally useful component to have across services.",
+      "parentUuid": "34e41c33_4a8cdbbc",
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f7ef0c93_f3a7ccb2",
         "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
         "patchSetId": 2

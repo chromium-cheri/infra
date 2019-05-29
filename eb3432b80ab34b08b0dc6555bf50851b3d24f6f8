@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13b37779_860d41d4",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-29T20:31:38Z",
+      "side": 1,
+      "message": "\u003e Missing trailing comma.\n\u003e To disable, add: // eslint-disable-line comma-dangle\n\nPlease Fix",
+      "parentUuid": "cc98f0c8_e56fdd78",
+      "revId": "eb3432b80ab34b08b0dc6555bf50851b3d24f6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "213c1453_fd496cb6",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-29T20:31:38Z",
+      "side": 1,
+      "message": "Nit: Missed this earlier, but one general point: I\u0027d recommend always attaching click handlers to \u003cbutton\u003e elements over generic block/inline elements if you can. \n\nThis helps with accessibility because native buitton elements support keyboard controlsby default (ie: tab to focus and enter/space to trigger the click handler). \n\nYou can wrap the icon in a button element and attach the click handler to the button. \n\nExample code: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/framework/mr-upload/mr-upload.js?l\u003d126",
+      "range": {
+        "startLine": 67,
+        "startChar": 32,
+        "endLine": 67,
+        "endChar": 52
+      },
+      "revId": "eb3432b80ab34b08b0dc6555bf50851b3d24f6f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
