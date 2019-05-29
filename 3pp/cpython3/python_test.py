@@ -74,6 +74,9 @@ class TestPython(unittest.TestCase):
     self.assertEqual(rv, 0)
 
   def test_sqlite_version(self):
+    # sqlite3 is built separately on Linux and Mac, ensure its version matches.
+    if self._is_windows:
+      return
     script = (
         'import sqlite3; '
         'print(".".join(str(x) for x in sqlite3.sqlite_version_info))')
