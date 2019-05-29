@@ -64,7 +64,14 @@ If this revision lies on a ref other than 'HEAD', you may provide the
 ref to fetch after the revision by separating it with a comma, e.g.
 'host.name/to/repo=deadbeef,refs/other/thing'. Note that most repos configure
 'HEAD' to symlink to 'refs/heads/master'. See e.g.
-https://stackoverflow.com/a/8841024`)
+https://stackoverflow.com/a/8841024
+
+You may also provide a glob ref, which will create bundles for all matching
+refs, e.g.:
+'host.name/to/repo=FETCH_HEAD,refs/other/*'.
+would create bundles for refs/other/thing1, refs/other/thing2, etc.
+Note that this only makes sense with a revision of 'FETCH_HEAD', which will
+bundle the latest commit on each matched branch.`)
 
 			ret.Flags.StringVar(&ret.localDest, "local", "",
 				`Set to a non-empty path, and this tool will produce CIPD packages in that local directory.
@@ -258,99 +265,106 @@ func (c *cmdBundle) run(ctx context.Context) error {
 				}
 				ctx := logging.SetField(ctx, "repo", repoName)
 
-				resolvedSpec, err := repo.resolveSpec(ctx, spec)
-				logging.Infof(ctx, "got revision/ref: %q -> %q", spec, resolvedSpec)
+				resolvedSpecs, err := repo.resolveSpec(ctx, spec)
+				for _, resolvedSpec := range resolvedSpecs {
+					logging.Infof(ctx, "got revision/ref: %q -> %q", spec, resolvedSpec)
 
-				pkgName := ""
-				if strings.Contains(repoName, "internal") {
-					pkgName = fmt.Sprintf("%s/%s", c.packageNameInternalPrefix, repoName)
-				} else {
-					pkgName = fmt.Sprintf("%s/%s", c.packageNamePrefix, repoName)
-				}
-
-				if err := cipd_common.ValidatePackageName(pkgName); err != nil {
-					return errors.Reason("bug: %q doesn't result in a valid CIPD package", repoName).Err()
-				}
-				pkgVers := "git_revision:" + resolvedSpec.revision
-				pkgRefArgs := []string{"-ref", spec.ref}
-				if resolvedSpec.ref != spec.ref {
-					pkgRefArgs = append(pkgRefArgs, "-ref", resolvedSpec.ref)
-				}
-
-				if c.localDest == "" && c.cipd.serverQuiet(ctx, "resolve", pkgName, "-version", pkgVers) == nil {
-					logging.Infof(ctx, "CIPD already has `%s %s`", pkgName, pkgVers)
-
-					if spec.isPinned() {
-						// if the user requested a pinned revision, don't presume that we
-						// need to move a ref for them.
-						return nil
+					pkgName := ""
+					if strings.Contains(repoName, "internal") {
+						pkgName = fmt.Sprintf("%s/%s", c.packageNameInternalPrefix, repoName)
+					} else {
+						pkgName = fmt.Sprintf("%s/%s", c.packageNamePrefix, repoName)
 					}
 
-					// We just got the "freshest" value for these refs, so set them in CIPD.
-					cmd := append([]string{
-						"set-ref",
-						pkgName,
-						"-version", pkgVers,
-					}, pkgRefArgs...)
-					return c.cipd.server(ctx, cmd...)
-				}
-
-				// Get initial repo checkout
-				logging.Infof(ctx, "fetching: %v", resolvedSpec)
-				if err = repo.git(ctx, "init"); err == nil {
-					if err = repo.ensureFetched(ctx, resolvedSpec); err == nil {
-						err = repo.git(ctx, "checkout", resolvedSpec.revision)
+					if err := cipd_common.ValidatePackageName(pkgName); err != nil {
+						return errors.Reason("bug: %q doesn't result in a valid CIPD package", repoName).Err()
 					}
-				}
-				if err != nil {
-					return err
-				}
-
-				// recipes spec+bundle
-				logging.Infof(ctx, "recipes fetch + bundle")
-				var r recipes
-				if r, err = newRecipes(repoDir); err == nil {
-					if err = r.run(ctx, "fetch"); err == nil {
-						err = r.run(ctx, "bundle", "--destination", bundleDir)
+					pkgVers := "git_revision:" + resolvedSpec.revision
+					pkgRefArgs := []string{"-ref", spec.ref}
+					if resolvedSpec.ref != spec.ref {
+						pkgRefArgs = append(pkgRefArgs, "-ref", resolvedSpec.ref)
 					}
-				}
-				if err != nil {
-					return err
-				}
-				logging.Infof(ctx, "finished bundling")
 
-				commonArgs := []string{
-					"-name", pkgName,
-					"-in", bundleDir,
-				}
+					if c.localDest == "" && c.cipd.serverQuiet(ctx, "resolve", pkgName, "-version", pkgVers) == nil {
+						logging.Infof(ctx, "CIPD already has `%s %s`", pkgName, pkgVers)
 
-				// package or package+upload
-				if c.localDest != "" {
-					pkgFile := fmt.Sprintf("%s_%s.zip", pathSquisher.Replace(pkgName), resolvedSpec.revision)
-					cmd := []string{
-						"pkg-build",
-						"-install-mode", "copy",
-						"-out", filepath.Join(c.localDest, pkgFile),
+						if spec.isPinned() {
+							// if the user requested a pinned revision, don't presume that we
+							// need to move a ref for them.
+							return nil
+						}
+
+						// We just got the "freshest" value for these refs, so set them in CIPD.
+						cmd := append([]string{
+							"set-ref",
+							pkgName,
+							"-version", pkgVers,
+						}, pkgRefArgs...)
+						return c.cipd.server(ctx, cmd...)
 					}
-					cmd = append(cmd, commonArgs...)
-					if err = c.cipd.local(ctx, cmd...); err != nil {
+
+					// Get initial repo checkout
+					logging.Infof(ctx, "fetching: %v", resolvedSpec)
+					if err = repo.git(ctx, "init"); err == nil {
+						if err = repo.ensureFetched(ctx, resolvedSpec); err == nil {
+							err = repo.git(ctx, "checkout", resolvedSpec.revision)
+						}
+					}
+					if err != nil {
 						return err
 					}
-					logging.Infof(ctx, "finished cipd pkg-build: %q", pkgFile)
-				} else {
-					cmd := []string{
-						"create",
-						"-install-mode", "copy",
-						"-tag", pkgVers,
+
+					// recipes spec+bundle
+					logging.Infof(ctx, "recipes fetch + bundle")
+					var r recipes
+					// The destination dir must be empty, so make sure it's recreated
+					// between specs.
+					if err = os.RemoveAll(bundleDir); err == nil {
+						err = os.MkdirAll(bundleDir, 0777)
 					}
-					cmd = append(cmd, commonArgs...)
-					if !spec.isPinned() {
-						cmd = append(cmd, pkgRefArgs...)
+					if r, err = newRecipes(repoDir); err == nil {
+						if err = r.run(ctx, "fetch"); err == nil {
+							err = r.run(ctx, "bundle", "--destination", bundleDir)
+						}
 					}
-					if err = c.cipd.server(ctx, cmd...); err != nil {
+					if err != nil {
 						return err
 					}
-					logging.Infof(ctx, "finished cipd create: `%s %s`", pkgName, pkgVers)
+					logging.Infof(ctx, "finished bundling")
+
+					commonArgs := []string{
+						"-name", pkgName,
+						"-in", bundleDir,
+					}
+
+					// package or package+upload
+					if c.localDest != "" {
+						pkgFile := fmt.Sprintf("%s_%s.zip", pathSquisher.Replace(pkgName), resolvedSpec.revision)
+						cmd := []string{
+							"pkg-build",
+							"-install-mode", "copy",
+							"-out", filepath.Join(c.localDest, pkgFile),
+						}
+						cmd = append(cmd, commonArgs...)
+						if err = c.cipd.local(ctx, cmd...); err != nil {
+							return err
+						}
+						logging.Infof(ctx, "finished cipd pkg-build: %q", pkgFile)
+					} else {
+						cmd := []string{
+							"create",
+							"-install-mode", "copy",
+							"-tag", pkgVers,
+						}
+						cmd = append(cmd, commonArgs...)
+						if !spec.isPinned() {
+							cmd = append(cmd, pkgRefArgs...)
+						}
+						if err = c.cipd.server(ctx, cmd...); err != nil {
+							return err
+						}
+						logging.Infof(ctx, "finished cipd create: `%s %s`", pkgName, pkgVers)
+					}
 				}
 				return nil
 			}
