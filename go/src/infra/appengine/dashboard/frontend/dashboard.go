@@ -42,6 +42,9 @@ func newRPCServer() *prpc.Server {
 		AccessControl: func(c context.Context, origin string) bool {
 			return true
 		},
+		Authenticator: &auth.Authenticator{
+			Methods: []auth.Method{server.CookieAuth},
+		},
 	}
 }
 
