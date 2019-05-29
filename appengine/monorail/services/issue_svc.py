@@ -1901,6 +1901,7 @@ class IssueService(object):
       # just "deleted" by the commenter.
       self.SoftDeleteComment(cnxn, issue, comment_pb,
           reporter_id, services.user, is_spam=True)
+    amendments.sort()
     return amendments, comment_pb
 
   def RelateIssues(self, cnxn, issue_relation_dict, commit=True):
@@ -2235,7 +2236,7 @@ class IssueService(object):
     for amendment in amendments:
       key = amendment.field, amendment.custom_field_name
       fields_dict.setdefault(key, []).append(amendment)
-    for (field, _custom_name), amendments in fields_dict.iteritems():
+    for (field, _custom_name), amendments in sorted(fields_dict.iteritems()):
       new_amendment = tracker_pb2.Amendment()
       new_amendment.field = field
       for amendment in amendments:
