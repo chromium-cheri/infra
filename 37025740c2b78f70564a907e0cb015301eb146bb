@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68203ba0_88f1995f",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-29T21:52:10Z",
+      "side": 1,
+      "message": "The most common way to refer to comments is to write #cXX, so I think we should support that too.",
+      "range": {
+        "startLine": 15,
+        "startChar": 27,
+        "endLine": 15,
+        "endChar": 74
+      },
+      "revId": "37025740c2b78f70564a907e0cb015301eb146bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
