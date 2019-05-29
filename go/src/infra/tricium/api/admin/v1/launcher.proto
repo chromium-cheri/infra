@@ -32,6 +32,9 @@ message LaunchRequest {
 
   // File metadata from the root of the Git repository.
   repeated tricium.Data.File files = 5;
+
+  // Commit message text.
+  string commit_message = 6;
 }
 
 message LaunchResponse {
