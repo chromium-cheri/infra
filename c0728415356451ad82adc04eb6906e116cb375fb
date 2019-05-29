@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd0aeab8_4d100ed9",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T00:48:52Z",
+      "side": 1,
+      "message": "Can you put a comma here? (style guide)",
+      "range": {
+        "startLine": 55,
+        "startChar": 30,
+        "endLine": 55,
+        "endChar": 31
+      },
+      "revId": "c0728415356451ad82adc04eb6906e116cb375fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a8e26b0_9497a7ba",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T00:48:52Z",
+      "side": 1,
+      "message": "Can you add a couple tests for makeTimestamps to test this new functionality?",
+      "range": {
+        "startLine": 268,
+        "startChar": 9,
+        "endLine": 268,
+        "endChar": 23
+      },
+      "revId": "c0728415356451ad82adc04eb6906e116cb375fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
