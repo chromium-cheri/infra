@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "32f4b9c3_b95ddf12",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-snackbar/chops-snackbar.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-29T21:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b074cb_25fe92f3",
+      "revId": "b9f3181b12f9055156f653fac5276a2136eb2447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dbbf4781_2f552326",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-snackbar/chops-snackbar.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-29T21:37:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eb239585_6606cec4",
+      "range": {
+        "startLine": 5,
+        "startChar": 16,
+        "endLine": 5,
+        "endChar": 22
+      },
+      "revId": "b9f3181b12f9055156f653fac5276a2136eb2447",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
