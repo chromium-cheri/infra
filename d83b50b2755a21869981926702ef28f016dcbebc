@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a86e0cc5_eb0e5e69",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T23:41:56Z",
+      "side": 1,
+      "message": "Nit: extra space here",
+      "range": {
+        "startLine": 89,
+        "startChar": 27,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7934846c_5f1959a5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T23:41:56Z",
+      "side": 1,
+      "message": "I think this is unnecessary - I don\u0027t think you can set the width of inline elements.",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "133cefc5_fa86758d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T23:41:56Z",
+      "side": 1,
+      "message": "It looks like you might be able to avoid some repetition by splitting out these two classes, i.e.:\n\n    .choice {\n        ...\n    }\n    .choice .checked {\n        ...\n    }",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "449ae1d1_ae22f117",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T23:41:56Z",
+      "side": 1,
+      "message": "I\u0027m trying to think of the best way to convey to users what these buttons do via this label text... here\u0027s what I can think of:\n\n1. Choose frequency\n2. Choose resolution\n3. X-axis resolution\n\nWhat do you think?",
+      "range": {
+        "startLine": 157,
+        "startChar": 36,
+        "endLine": 157,
+        "endChar": 52
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4af39f8_f5bc81b0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-29T23:41:56Z",
+      "side": 1,
+      "message": "Does this condition need to be here?",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 30
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
