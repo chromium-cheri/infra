@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0acece2_8ace45ba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2019-05-29T21:56:02Z",
+      "side": 1,
+      "message": "Missing a project prefix, thus this went to https://crbug.com/5352",
+      "revId": "6d8f5e1d5857481abe0ce48f972ab5421fe244be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
