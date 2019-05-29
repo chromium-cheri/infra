@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ba04f7f3_a752830a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-29T18:58:03Z",
+      "side": 1,
+      "message": "Maybe this should be ChopsSnackbar.",
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48f5656_3bc2551d",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-snackbar/mr-snackbar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-29T18:58:03Z",
+      "side": 1,
+      "message": "There is a tiny bit of code here that could have a unit test.",
+      "revId": "509be3dd726f94ff5b754e34f14003f98226e2d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
