@@ -16,6 +16,7 @@ import {prpcClient} from 'prpc.js';
 import 'last-updated-message.js';
 import 'tree-status.js';
 import 'status-table.js';
+import 'chops-announcements.js';
 
 
 /**
@@ -100,6 +101,7 @@ export class ChopsdashApp extends PolymerElement {
   static get properties() {
     return {
       isGoogler: Boolean,
+      isTrooper: Boolean,
       lastUpdated: {
         type: Object,
         value: {time: moment(Date.now()).format('M/DD/YYYY, h:mm a'), relativeTime: 0}
