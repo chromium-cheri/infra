@@ -6,6 +6,7 @@ package main
 
 import (
 	"os/exec"
+	"path/filepath"
 	"strings"
 
 	"go.chromium.org/luci/common/errors"
@@ -37,7 +38,7 @@ func (g *gitRepo) hasCommit(ctx context.Context, commit string) bool {
 
 // resolveSpec resolves any symbolic ref to a concrete ref, and resolves the
 // current commit ID of that ref.
-func (g *gitRepo) resolveSpec(ctx context.Context, spec fetchSpec) (ret fetchSpec, err error) {
+func (g *gitRepo) resolveSpec(ctx context.Context, spec fetchSpec) (ret []fetchSpec, err error) {
 	logging.Debugf(ctx, "gitRepo.resolveRef")
 	cmd := exec.CommandContext(ctx, "git", "ls-remote", "--symref", "https://"+g.remoteRepo, spec.ref)
 	out, err := cmd.CombinedOutput()
@@ -54,25 +55,37 @@ func (g *gitRepo) resolveSpec(ctx context.Context, spec fetchSpec) (ret fetchSpe
 		return
 	}
 
-	ret = spec
+	ret = make([]fetchSpec, 0, len(lines))
 	for _, line := range lines {
+		ret = append(ret, spec)
 		logging.Debugf(ctx, "parsing: %q", line)
 		toks := strings.SplitN(line, "\t", 2)
 		if len(toks) != 2 {
 			logging.Debugf(ctx, "skipping line without tab")
 			continue
 		}
-		if toks[1] != spec.ref {
+		// Git's ref globbing logic is close enough to filepath's globbing logic,
+		// so just use that to verify 'ls-remote' glob matches.
+		matched, _ := filepath.Match(spec.ref, toks[1])
+		if !matched {
+			logging.Debugf(ctx, "%q != %q", toks[1], spec.ref)
 			logging.Debugf(ctx, "skipping line without HEAD")
 			continue
 		}
 		if !strings.HasPrefix(toks[0], "ref: ") {
 			if !spec.isPinned() {
-				ret.revision = toks[0]
+				ret[len(ret)-1].revision = toks[0]
+			}
+			// Replace any glob ref with the resolved ref.
+			if toks[1] != spec.ref {
+				ret[len(ret)-1].ref = toks[1]
 			}
 		} else {
-			ret.ref = strings.TrimPrefix(toks[0], "ref: ")
+			ret[len(ret)-1].ref = strings.TrimPrefix(toks[0], "ref: ")
 		}
+	}
+	if len(ret) == 0 {
+		ret = append(ret, spec)
 	}
 	return
 }
