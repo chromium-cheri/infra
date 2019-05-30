@@ -95,6 +95,7 @@ func ConvertPlatforms(platforms []*Platform) (convertedPlatforms []*dashpb.Platf
 //
 // It returns (announcement, nil) on success, and (nil, err) on datastore errors.
 func CreateLiveAnnouncement(c context.Context, message, creator string, platforms []*Platform) (*dashpb.Announcement, error) {
+	//annListKey := datastore.NewKey(c, "AnnouncementList", announcementListKey, 0, nil)
 	announcement := &Announcement{
 		// datastore will only store timestamps precise to microseconds.
 		StartTime: clock.Now(c).UTC().Truncate(time.Microsecond),
@@ -148,6 +149,7 @@ func ListAnnouncements(c context.Context, announcementIDs ...int64) ([]*dashpb.A
 //
 // It returns (announcements, nil) on success, and (nil, err) on datastore or conversion errors.
 func SearchAnnouncements(c context.Context, platformName string, retired bool, limit, offset int32) ([]*dashpb.Announcement, error) {
+	//annListKey := datastore.NewKey(c, "AnnouncementList", announcementListKey, 0, nil)
 	annQ := datastore.NewQuery("Announcement").Eq("Retired", retired).Limit(limit).Offset(offset)
 	if platformName != "" {
 		annQ = annQ.Eq("PlatformNames", platformName)
