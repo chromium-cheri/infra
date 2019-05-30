@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "397dfd80_fe7c5624",
+        "filename": "go/src/infra/tricium/api/admin/v1/launcher.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-30T18:28:31Z",
+      "side": 1,
+      "message": "I prefer could, since it doesn\u0027t imply either way. It\u0027s a bit pedantic but still prefer that :)",
+      "parentUuid": "ddc2dd4a_291c2370",
+      "revId": "de11441f099f108a8c536bd04ac86811bea5df5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "706ab11c_f61f8cb3",
         "filename": "go/src/infra/tricium/api/v1/data.proto",
         "patchSetId": 4
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "Yeah -- in this version of this change, I defined tricium.CommitMessagePath separately from gerrit.commitMessagePath since \"/COMMIT_MSG\" is a Gerrit thing.\n\nIf I remove the constant and say that empty string means \"commit message\", then over in the common/gerrit/gerrit.go, we\u0027d have something like:\n\n\tif comment.Path \u003d\u003d \"\" {\n\t\tpath \u003d commitMessagePath\n\t}\n\ninstead of:\n\n\tif comment.Path \u003d\u003d tricium.CommitMessagePath {\n\t\tpath \u003d commitMessagePath\n\t}",
       "parentUuid": "706ab11c_f61f8cb3",
+      "range": {
+        "startLine": 161,
+        "startChar": 44,
+        "endLine": 161,
+        "endChar": 61
+      },
+      "revId": "de11441f099f108a8c536bd04ac86811bea5df5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01d6d23d_4ddafd0f",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-30T18:28:31Z",
+      "side": 1,
+      "message": "Which I think is probably fine.",
+      "parentUuid": "5617dbe3_f9c973d8",
       "range": {
         "startLine": 161,
         "startChar": 44,
