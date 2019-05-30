@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1fd78e8b_8a6b61ec",
+        "filename": "go/src/infra/tricium/appengine/common/isolate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-30T23:24:36Z",
+      "side": 1,
+      "message": "Please wait a tiny bit before using this namespace, I need to push something first.\n\nIn practice you\u0027ll use \"sha256-flate\". In the meantime use \"default-gzip\".",
+      "revId": "db1755e553b87d2abf83f52180c411830d583373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4074baa8_790b9f19",
+        "filename": "go/src/infra/tricium/appengine/common/isolate.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-30T23:24:36Z",
+      "side": 1,
+      "message": "You can remove the todo",
+      "revId": "db1755e553b87d2abf83f52180c411830d583373",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
