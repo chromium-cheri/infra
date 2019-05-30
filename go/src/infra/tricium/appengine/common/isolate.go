@@ -26,6 +26,7 @@ import (
 const (
 	isolateDevServerURL  = "https://isolateserver-dev.appspot.com"
 	isolateProdServerURL = "https://isolateserver.appspot.com"
+	isolateNamespace     = "sha256"
 )
 
 // IsolateAPI defines the interface to the isolate server.
@@ -86,7 +87,7 @@ func (s isolateServer) IsolateGitFileDetails(c context.Context, serverURL string
 		isIso: false,
 	}
 	// TODO(qyearsley): Fix.
-	h := isolated.GetHash(isolatedclient.DefaultNamespace)
+	h := isolated.GetHash(isolateNamespace)
 	chunks[0].file = &isolated.File{
 		Digest: isolated.HashBytes(h, chunks[0].data),
 		Mode:   &mode,
@@ -129,7 +130,7 @@ func (s isolateServer) IsolateWorker(c context.Context, serverURL string, worker
 	// TODO(qyearsley): Include command deadline.
 	mode := 0444
 	// TODO(qyearsley): Fix.
-	h := isolated.GetHash(isolatedclient.DefaultNamespace)
+	h := isolated.GetHash(isolateNamespace)
 	iso := isolated.New(h)
 	switch wi := worker.Impl.(type) {
 	case *admin.Worker_Recipe:
@@ -170,7 +171,7 @@ func (s isolateServer) LayerIsolates(c context.Context, serverURL, isolatedInput
 		return "", errors.Annotate(err, "failed to fetch output isolate").Err()
 	}
 	// TODO(qyearsley): Fix.
-	h := isolated.GetHash(isolatedclient.DefaultNamespace)
+	h := isolated.GetHash(isolateNamespace)
 	iso := isolated.New(h)
 	iso.Files = outIso.Files
 	iso.Includes = []isolated.HexDigest{isolated.HexDigest(isolatedInput)}
@@ -278,7 +279,7 @@ func (s isolateServer) createIsolateClient(c context.Context, serverURL string) 
 		return nil, errors.Annotate(err, "failed to setup anonymous transport for isolate client").Err()
 	}
 	return isolatedclient.New(&http.Client{Transport: anonTransport}, &http.Client{Transport: authTransport},
-		serverURL, isolatedclient.DefaultNamespace, nil, nil), nil
+		serverURL, isolateNamespace, nil, nil), nil
 }
 
 type isoChunk struct {
