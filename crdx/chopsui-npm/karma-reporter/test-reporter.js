@@ -27,14 +27,6 @@ const ChOpsJSONReporter = function(
     baseReporterDecorator, config, helper, logger) {
   const log = logger.create('chopsui-json-reporter');
   baseReporterDecorator(this);
-  const history = {
-    interrupted: false,
-    num_failures_by_type: {},
-    path_delimiter: '/',
-    seconds_since_epoch: new Date().getTime()/1000,
-    tests: {},
-    version: 3,
-  };
   const reporterConfig = config.chopsUiReporter || {};
   const stdout = typeof reporterConfig.stdout !== 'undefined' ?
     reporterConfig.stdout : true;
@@ -42,6 +34,18 @@ const ChOpsJSONReporter = function(
     ? helper.normalizeWinPath(path.resolve(
       config.basePath, reporterConfig.outputFile))
     : null;
+  const builderName = reporterConfig.builderName || 'infra-try-frontend';
+  const buildNumber = reporterConfig.buildNumber || new Date().getTime();
+  const history = {
+    builder_name: builderName,
+    build_number: buildNumber,
+    interrupted: false,
+    num_failures_by_type: {},
+    path_delimiter: '/',
+    seconds_since_epoch: new Date().getTime()/1000,
+    tests: {},
+    version: 3,
+  };
 
   this.onSpecComplete = function(browser, result) {
     const res = nest([...result.suite, result.description], history.tests);
