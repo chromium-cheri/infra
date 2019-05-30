@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "38439d4d_603300f1",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T00:34:19Z",
+      "side": 1,
+      "message": "Let\u0027s not allow spaces between the c and the comment number for now.",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "402cec66ccba7f6a53916a31607cf8bb8b3d2b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ea74806_a3256936",
+        "filename": "appengine/monorail/static_src/autolink.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T00:34:19Z",
+      "side": 1,
+      "message": "Nit: Test",
+      "range": {
+        "startLine": 708,
+        "startChar": 7,
+        "endLine": 708,
+        "endChar": 8
+      },
+      "revId": "402cec66ccba7f6a53916a31607cf8bb8b3d2b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "850e39a8_8afab6ec",
+        "filename": "appengine/monorail/static_src/autolink.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T00:34:19Z",
+      "side": 1,
+      "message": "do",
+      "range": {
+        "startLine": 757,
+        "startChar": 58,
+        "endLine": 757,
+        "endChar": 60
+      },
+      "revId": "402cec66ccba7f6a53916a31607cf8bb8b3d2b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d888f4ab_c646f5e7",
+        "filename": "appengine/monorail/static_src/autolink.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T00:34:19Z",
+      "side": 1,
+      "message": "Nit: Check",
+      "range": {
+        "startLine": 757,
+        "startChar": 7,
+        "endLine": 757,
+        "endChar": 8
+      },
+      "revId": "402cec66ccba7f6a53916a31607cf8bb8b3d2b5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
