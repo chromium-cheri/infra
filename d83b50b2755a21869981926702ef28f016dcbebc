@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ed278de8_4229491e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-30T00:07:32Z",
+      "side": 1,
+      "message": "Note: Depending on which text editor you use, you can probably configure your editor to automatically strip trailing spaces from lines when you save - that can save you from the trouble of having to remember to remove them manually.",
+      "parentUuid": "a86e0cc5_eb0e5e69",
+      "range": {
+        "startLine": 89,
+        "startChar": 27,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7934846c_5f1959a5",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 2
@@ -87,6 +111,52 @@
         "startChar": 36,
         "endLine": 157,
         "endChar": 52
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfc9b6d8_14401361",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-30T00:07:32Z",
+      "side": 1,
+      "message": "Note: In lit-html, you don\u0027t need to put javascript: in front of click handlers. You can just do: \n\n@click\u003d${this._changeFrequencyToDaily}",
+      "range": {
+        "startLine": 160,
+        "startChar": 24,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38468b78_b7af2e0d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-30T00:07:32Z",
+      "side": 1,
+      "message": "Same comment as above.",
+      "range": {
+        "startLine": 164,
+        "startChar": 24,
+        "endLine": 164,
+        "endChar": 35
       },
       "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
