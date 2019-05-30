@@ -12,6 +12,7 @@ import (
 	"github.com/golang/protobuf/ptypes"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
 	"golang.org/x/net/context"
 )
@@ -152,6 +153,7 @@ func SearchAnnouncements(c context.Context, platformName string, retired bool, l
 	if platformName != "" {
 		annQ = annQ.Eq("PlatformNames", platformName)
 	}
+	logging.Infof(c, "%+v", annQ)
 	var announcements []*Announcement
 	if err := datastore.GetAll(c, annQ, &announcements); err != nil {
 		return nil, fmt.Errorf("error getting Announcement entities - %s", err)

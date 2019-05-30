@@ -11,6 +11,7 @@ import (
 
 	"github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/auth/identity"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"golang.org/x/net/context"
 	"google.golang.org/grpc/codes"
@@ -24,8 +25,7 @@ var perMethodACL = map[string]string{
 	"CreateLiveAnnouncement":      announcementGroup,
 	"RetireAnnouncement":          announcementGroup,
 	"UpdateAnnouncementPlatforms": announcementGroup,
-	"GetLiveAnnouncements":        "*",
-	"GetRetiredAnnouncements":     "*",
+	"SearchAnnouncements":         "*",
 }
 
 func announcementsPrelude(ctx context.Context, methodName string, _req proto.Message) (context.Context, error) {
@@ -88,9 +88,12 @@ func (s *announcementsServiceImpl) SearchAnnouncements(ctx context.Context, req 
 	if req.Limit == 0 {
 		req.Limit = -1
 	}
+	logging.Infof(ctx, "request: %+v", req)
 	anns, err := backend.SearchAnnouncements(ctx, req.PlatformName, req.Retired, req.Limit, req.Offset)
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "error getting announcements - %s", err)
 	}
+
+	logging.Infof(ctx, "anns: %+v", anns)
 	return &dashpb.SearchAnnouncementsResponse{Announcements: anns}, nil
 }
