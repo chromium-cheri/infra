@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "69a8ed1b_16f8ee9d",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-05-30T21:39:17Z",
+      "side": 1,
+      "message": "Got it, now done in latest patchset.",
+      "parentUuid": "01d6d23d_4ddafd0f",
+      "range": {
+        "startLine": 161,
+        "startChar": 44,
+        "endLine": 161,
+        "endChar": 61
+      },
+      "revId": "de11441f099f108a8c536bd04ac86811bea5df5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1f113af_db6f9770",
         "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
         "patchSetId": 4
