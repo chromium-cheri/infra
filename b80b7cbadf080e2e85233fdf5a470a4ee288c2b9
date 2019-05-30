@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "92ccb4eb_4787f3dd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T21:40:54Z",
+      "side": 1,
+      "message": "Remove space.",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "b80b7cbadf080e2e85233fdf5a470a4ee288c2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd3e5893_c2d6bfcb",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T21:40:54Z",
+      "side": 1,
+      "message": "These files are not part of this CL.",
+      "revId": "b80b7cbadf080e2e85233fdf5a470a4ee288c2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546bacbb_47d594ba",
+        "filename": "appengine/monorail/static_src/autolink.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T21:40:54Z",
+      "side": 1,
+      "message": "This should not be part of localId: \"1234#c2\" is not a valid issue number.",
+      "range": {
+        "startLine": 22,
+        "startChar": 69,
+        "endLine": 22,
+        "endChar": 72
+      },
+      "revId": "b80b7cbadf080e2e85233fdf5a470a4ee288c2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
