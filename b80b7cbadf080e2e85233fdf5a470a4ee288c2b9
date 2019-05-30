@@ -42,6 +42,47 @@
     },
     {
       "key": {
+        "uuid": "3e21af57_788216c3",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-30T22:35:48Z",
+      "side": 1,
+      "message": "Note: You can remove unrelated files from a Git commit by running: \n\ngit checkout origin/master -- services/issue_svc.py\n\n(And you can do that for each unrelated file)\n\nIn the future, one trick to make working with branches easier is to use `git new-branch new-branch-name` \n\ngit new-branch is a utility provided by depot_tools that makes a new branch that\u0027s based on master, rather than any of your local branches, to help make sure you start from a clean checkout when doing new work.",
+      "parentUuid": "cd3e5893_c2d6bfcb",
+      "revId": "b80b7cbadf080e2e85233fdf5a470a4ee288c2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "346514d5_8911a17a",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-30T22:35:48Z",
+      "side": 1,
+      "message": "Nice job tracing through the autolinking code to get to this point - localIds in Monorail are the number ids for issues, and the comment number isn\u0027t really part of the localId, so, while this approach seems to fix the bug, it\u0027s not quite right because it adds extra data that\u0027s not part of the localId to the localId field. \n\nI\u0027d recommend creating a new commentNum ref or something similar and explicitly adding that to the URL for issues later down the road. That way, localIds don\u0027t get mixed up just in case other code requires a valid localId to work.",
+      "range": {
+        "startLine": 148,
+        "startChar": 4,
+        "endLine": 148,
+        "endChar": 73
+      },
+      "revId": "b80b7cbadf080e2e85233fdf5a470a4ee288c2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "546bacbb_47d594ba",
         "filename": "appengine/monorail/static_src/autolink.test.js",
         "patchSetId": 1
