@@ -24,8 +24,7 @@ var perMethodACL = map[string]string{
 	"CreateLiveAnnouncement":      announcementGroup,
 	"RetireAnnouncement":          announcementGroup,
 	"UpdateAnnouncementPlatforms": announcementGroup,
-	"GetLiveAnnouncements":        "*",
-	"GetRetiredAnnouncements":     "*",
+	"SearchAnnouncements":         "*",
 }
 
 func announcementsPrelude(ctx context.Context, methodName string, _req proto.Message) (context.Context, error) {
@@ -92,5 +91,6 @@ func (s *announcementsServiceImpl) SearchAnnouncements(ctx context.Context, req 
 	if err != nil {
 		return nil, status.Errorf(codes.Internal, "error getting announcements - %s", err)
 	}
+
 	return &dashpb.SearchAnnouncementsResponse{Announcements: anns}, nil
 }
