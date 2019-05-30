@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d13d0e34_e4f2b73d",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-05-30T22:56:40Z",
+      "side": 1,
+      "message": "spaces around the +",
+      "range": {
+        "startLine": 420,
+        "startChar": 32,
+        "endLine": 420,
+        "endChar": 33
+      },
+      "revId": "55ebd1fdb89ff74601ccc3d99183e437ea79196c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2ba27d5_d3fc8509",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 486,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-05-30T22:56:40Z",
+      "side": 1,
+      "message": "random_seed should make the random.sample deterministic, so this shouldn\u0027t be needed",
+      "range": {
+        "startLine": 485,
+        "startChar": 0,
+        "endLine": 486,
+        "endChar": 59
+      },
+      "revId": "55ebd1fdb89ff74601ccc3d99183e437ea79196c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
