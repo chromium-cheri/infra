@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "44c7f00c_1408514d",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-30T22:39:47Z",
+      "side": 1,
+      "message": "To remove unrelated files from a change (reset them to the version on master), you can do: \n\ngit checkout origin/master -- static_src/autolink.js\n\nAnd you can do that for each file you need to remove. \n\nAnother tip is that if you want to create a new branch that\u0027s based on master and doesn\u0027t include any of your local changes, you can run: \n\ngit new-branch new-branch-name\n\nAnd that will create a fresh new branch without any other changes you\u0027ve made locally on it.",
+      "parentUuid": "ae304845_18858454",
+      "revId": "0295a7dd5e0347c0eaba35a5ac90fcfd1fbd9f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4c766054_c505cd9f",
         "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
         "patchSetId": 2
@@ -35,6 +53,29 @@
         "startChar": 20,
         "endLine": 214,
         "endChar": 21
+      },
+      "revId": "0295a7dd5e0347c0eaba35a5ac90fcfd1fbd9f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26fec45d_1e8741b7",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-30T22:39:47Z",
+      "side": 1,
+      "message": "One tip: For trailing spaces, you can configure your editor to automatically strip trailing spaces from lines when you save a file. That will save you from having to manually strip trailing spaces. \n\nIn VS code, if you search for trailing spaces in your settings, you should be able to find this setting.",
+      "range": {
+        "startLine": 214,
+        "startChar": 30,
+        "endLine": 214,
+        "endChar": 31
       },
       "revId": "0295a7dd5e0347c0eaba35a5ac90fcfd1fbd9f0a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
