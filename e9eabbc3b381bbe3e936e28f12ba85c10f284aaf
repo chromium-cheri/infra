@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2207ea1_e3f5b84b",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T23:32:12Z",
+      "side": 1,
+      "message": "I felt it made more sense for this to be here, since it uses a lot of object properties.",
+      "range": {
+        "startLine": 211,
+        "startChar": 6,
+        "endLine": 211,
+        "endChar": 21
+      },
+      "revId": "e9eabbc3b381bbe3e936e28f12ba85c10f284aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "926e1b89_59e49aa7",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T23:32:12Z",
+      "side": 1,
+      "message": "Not sure about the exact wording. Open to suggestions :)",
+      "range": {
+        "startLine": 239,
+        "startChar": 9,
+        "endLine": 239,
+        "endChar": 39
+      },
+      "revId": "e9eabbc3b381bbe3e936e28f12ba85c10f284aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
