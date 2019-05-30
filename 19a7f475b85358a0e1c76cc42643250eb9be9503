@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8e1aa442_cb0c4926",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2019-05-30T03:54:04Z",
+      "side": 1,
+      "message": "This switch has only 1 case.  Use an if statement instead?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "19a7f475b85358a0e1c76cc42643250eb9be9503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c051dc_2b06179b",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1284623
+      },
+      "writtenOn": "2019-05-30T03:54:04Z",
+      "side": 1,
+      "message": "I\u0027m really not a fan of the go style for unit tests :/  Oh well.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 28
+      },
+      "revId": "19a7f475b85358a0e1c76cc42643250eb9be9503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
