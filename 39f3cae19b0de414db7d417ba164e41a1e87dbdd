@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02481a06_3fcbf5b2",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-30T21:16:51Z",
+      "side": 1,
+      "message": "I\u0027d prefer `if len(comment.Path) \u003d\u003d 0 {` as discussed. I don\u0027t like depending on the magic string, and the \"no path\" is clear.",
+      "revId": "39f3cae19b0de414db7d417ba164e41a1e87dbdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
