@@ -15,6 +15,13 @@ describe('autolink', () => {
       assert.deepEqual(ref, [{projectName: 'monorail', localId: '1234'}]);
     });
 
+    it('Extract crbug project and local ids, with comment', () => {
+      const match = refRegs[0].exec('https://crbug.com/monorail/1234#c2');
+      refRegs[0].lastIndex = 0;
+      const ref = extractRefs(match);
+      assert.deepEqual(ref, [{projectName: 'monorail', localId: '1234#c2'}]);
+    });
+
     it('Extract crbug default project name', () => {
       const match = refRegs[0].exec('http://crbug.com/1234');
       refRegs[0].lastIndex = 0;
