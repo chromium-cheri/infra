@@ -10,6 +10,7 @@ const CRBUG_DEFAULT_PROJECT = 'chromium';
 const CRBUG_LINK_RE = /(\b(https?:\/\/)?crbug\.com\/)((\b[-a-z0-9]+)(\/))?(\d+)\b(\#c[0-9]+)?/gi;
 const CRBUG_LINK_RE_PROJECT_GROUP = 4;
 const CRBUG_LINK_RE_ID_GROUP = 6;
+const CRBUG_LINK_RE_COMMENT_GROUP = 7;
 const ISSUE_TRACKER_RE = /(\b(issues?|bugs?)[ \t]*(:|=|\b))([ \t]*((\b[-a-z0-9]+)[:\#])?(\#?)(\d+)\b(,?[ \t]*(and|or)?)?)+/gi;
 const PROJECT_LOCALID_RE = /((\b(issue|bug)[ \t]*(:|=)?[ \t]*)?((\b[-a-z0-9]+)[:\#])?(\#?)(\d+))/gi;
 const PROJECT_LOCALID_RE_PROJECT_GROUP = 6;
@@ -142,7 +143,11 @@ function LookupReferencedUsers(emails, componentName) {
 function ExtractCrbugProjectAndIssueIds(match, _currentProjectName) {
   // When crbug links don't specify a project, the default project is Chromium.
   const projectName = match[CRBUG_LINK_RE_PROJECT_GROUP] || CRBUG_DEFAULT_PROJECT;
-  const localId = match[CRBUG_LINK_RE_ID_GROUP];
+  let tempLocalId = match[CRBUG_LINK_RE_ID_GROUP];
+  if (match[CRBUG_LINK_RE_COMMENT_GROUP] != undefined) {
+    tempLocalId = tempLocalId.concat(match[CRBUG_LINK_RE_COMMENT_GROUP]);
+  }
+  const localId = tempLocalId;
   return [{projectName: projectName, localId: localId}];
 }
 
