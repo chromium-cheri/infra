@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2b0e8e72_9d869ab1",
+        "filename": "go/src/infra/tricium/api/admin/v1/launcher.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-30T18:06:49Z",
+      "side": 1,
+      "message": "s/will/could/ ?\nIt could still be the git_ref commit?",
+      "revId": "de11441f099f108a8c536bd04ac86811bea5df5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "706ab11c_f61f8cb3",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-30T18:06:49Z",
+      "side": 1,
+      "message": "This is not obvious where it\u0027s defined. I\u0027d recommend putting the string directly, \"/COMMIT_MSG\".\n\nSadly, this is piggy backing on a gerrit string, but I don\u0027t think it\u0027s too much of a big deal, since we could have picked whatever. In practice, path \u003d\u003d \"\" would probably be fine too, maybe even a better idea.",
+      "range": {
+        "startLine": 161,
+        "startChar": 44,
+        "endLine": 161,
+        "endChar": 61
+      },
+      "revId": "de11441f099f108a8c536bd04ac86811bea5df5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1f113af_db6f9770",
+        "filename": "go/src/infra/tricium/appengine/gerrit/poll.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-30T18:06:49Z",
+      "side": 1,
+      "message": "This made me think, eventually we may want to add more infos like CommitInfo.Author and things like that. Just thinking out loud.",
+      "revId": "de11441f099f108a8c536bd04ac86811bea5df5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
