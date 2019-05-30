@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae304845_18858454",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T22:26:08Z",
+      "side": 1,
+      "message": "These files are not part of this CL.\nPlease remove.",
+      "revId": "0295a7dd5e0347c0eaba35a5ac90fcfd1fbd9f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c766054_c505cd9f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-30T22:26:08Z",
+      "side": 1,
+      "message": "Nit: remove spaces and space at the end.\nDo you get presubmit warnings when you upload the change?",
+      "range": {
+        "startLine": 214,
+        "startChar": 20,
+        "endLine": 214,
+        "endChar": 21
+      },
+      "revId": "0295a7dd5e0347c0eaba35a5ac90fcfd1fbd9f0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
