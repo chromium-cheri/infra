@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "9b919096_782b77c2",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2019-05-30T19:05:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bbded943_39dcdc8b",
+      "revId": "8385e72031e6854ac0210b118ac636c938afea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "823c404d_1f7efcef",
         "filename": "go/src/infra/tools/recipe_bundler/git.go",
         "patchSetId": 3
@@ -57,6 +75,30 @@
       "revId": "8385e72031e6854ac0210b118ac636c938afea38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e2244af_bcd1c013",
+        "filename": "go/src/infra/tools/recipe_bundler/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2019-05-30T19:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "823c404d_1f7efcef",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 7
+      },
+      "revId": "8385e72031e6854ac0210b118ac636c938afea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -83,6 +125,30 @@
     },
     {
       "key": {
+        "uuid": "80f0dd40_de6ba67d",
+        "filename": "go/src/infra/tools/recipe_bundler/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2019-05-30T19:05:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a029cce_634a0452",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 40,
+        "endChar": 33
+      },
+      "revId": "8385e72031e6854ac0210b118ac636c938afea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38f6f553_fe63d766",
         "filename": "go/src/infra/tools/recipe_bundler/git.go",
         "patchSetId": 3
@@ -94,6 +160,30 @@
       "writtenOn": "2019-05-30T03:18:39Z",
       "side": 1,
       "message": "maybe doc in fetchSpec which bit is allowed to be a glob",
+      "range": {
+        "startLine": 41,
+        "startChar": 74,
+        "endLine": 41,
+        "endChar": 83
+      },
+      "revId": "8385e72031e6854ac0210b118ac636c938afea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c201821_a4eb5340",
+        "filename": "go/src/infra/tools/recipe_bundler/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2019-05-30T19:05:31Z",
+      "side": 1,
+      "message": "I added a description/example to the \"-r\" help text. You want something on the fetchSpec struct too?",
+      "parentUuid": "38f6f553_fe63d766",
       "range": {
         "startLine": 41,
         "startChar": 74,
@@ -126,6 +216,30 @@
       "revId": "8385e72031e6854ac0210b118ac636c938afea38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e89e1b3_f01555c6",
+        "filename": "go/src/infra/tools/recipe_bundler/git.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2019-05-30T19:05:31Z",
+      "side": 1,
+      "message": "Oops, that was actually debugging I meant to remove, but we probably do need a better debug statement below. Done.",
+      "parentUuid": "744db4fb_73c447db",
+      "range": {
+        "startLine": 71,
+        "startChar": 11,
+        "endLine": 71,
+        "endChar": 17
+      },
+      "revId": "8385e72031e6854ac0210b118ac636c938afea38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
