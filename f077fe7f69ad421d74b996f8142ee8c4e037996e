@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "0bc61800_85f85c5c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-30T21:22:41Z",
+      "side": 1,
+      "message": "I think it\u0027s more standard to do:\n\nBug: monorail:5636, monorail:5635",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 18
+      },
+      "revId": "f077fe7f69ad421d74b996f8142ee8c4e037996e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6e5917c_5afb7b35",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 7
