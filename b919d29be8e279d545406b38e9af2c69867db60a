@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12ee6541_74fd5a1e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-31T22:35:12Z",
+      "side": 1,
+      "message": "Why is retired a table property? Isn\u0027t it individual announcements (rows) that would be retired or not? I\u0027m probably totally forgetting something, but not sure what.",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "b919d29be8e279d545406b38e9af2c69867db60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b667f40_e8db5a63",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-31T22:35:12Z",
+      "side": 1,
+      "message": "What happens if this call responds with an error?",
+      "revId": "b919d29be8e279d545406b38e9af2c69867db60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f88164_ec0c204b",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-31T22:35:12Z",
+      "side": 1,
+      "message": "You might consider replacing the constant 4 with some variables\n\nexpectedNumCells \u003d 3 + element.isTrooper ? 1 : 0;\nexpectedNumRows \u003d ANN.length + 1;\n\nWith a few benefits:\n(1) We don\u0027t repeat the \u00274\u0027 when it is semantically the same and need to change multiple places if it changes (only cells in this case).\n(2) We capture the real expectations (rows \u003d header + number of announcements, cells \u003d 3 + 1 only if trooper). And the _why_ of that expectation is more clear to the user.\n(3) It\u0027s more obvious that the 4 value for rows and cells is a coincidence\n\nYou could consider abstracting this across tests, or with methods, but I think that might be overkill and I don\u0027t like making tests too dependent and share too much data. But it wouldn\u0027t be terrible.",
+      "revId": "b919d29be8e279d545406b38e9af2c69867db60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54c455a5_cb270f49",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-05-31T22:35:12Z",
+      "side": 1,
+      "message": "Should you assert somewhere that element.isTrooper defaults to false?",
+      "revId": "b919d29be8e279d545406b38e9af2c69867db60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
