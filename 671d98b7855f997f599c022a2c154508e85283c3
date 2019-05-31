@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5dc6b89a_8d82ebc5",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-31T19:49:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9460afc5_901a4606",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "671d98b7855f997f599c022a2c154508e85283c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dca825a8_6c73dbb7",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "792afd47_c6fcee63",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-31T19:49:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dca825a8_6c73dbb7",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "671d98b7855f997f599c022a2c154508e85283c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "233b2e58_bb6e8fbc",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "671d98b7855f997f599c022a2c154508e85283c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "764ce225_4cb6b7d6",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-05-31T19:49:40Z",
+      "side": 1,
+      "message": "ah great, thanks! \n\nI don\u0027t foresee needing to add more date formatting code for this particular project and this isn\u0027t a lot of code. So I don\u0027t think the need is huge here. But when it is moved to chopsui I would definitely change my code here to use it.",
+      "parentUuid": "233b2e58_bb6e8fbc",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "671d98b7855f997f599c022a2c154508e85283c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
