@@ -81,6 +81,30 @@
       "revId": "1c875b73283bd5c18794361e92bd1d859177e65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f466b146_8f137bb7",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-31T23:24:59Z",
+      "side": 1,
+      "message": "don\u0027t bother",
+      "parentUuid": "02a2ffba_1153f31a",
+      "range": {
+        "startLine": 120,
+        "startChar": 13,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "1c875b73283bd5c18794361e92bd1d859177e65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
