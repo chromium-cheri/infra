@@ -12,21 +12,29 @@ describe('autolink', () => {
       const match = refRegs[0].exec('https://crbug.com/monorail/1234');
       refRegs[0].lastIndex = 0;
       const ref = extractRefs(match);
-      assert.deepEqual(ref, [{projectName: 'monorail', localId: '1234'}]);
+      assert.deepEqual(ref, [{projectName: 'monorail', localId: '1234'}, '']);
+    });
+
+    it('Extract crbug project and local ids, with comment', () => {
+      const match = refRegs[0].exec('https://crbug.com/monorail/1234#c2');
+      refRegs[0].lastIndex = 0;
+      const ref = extractRefs(match);
+      assert.deepEqual(ref, [{projectName: 'monorail', localId: '1234'},
+        '#c2']);
     });
 
     it('Extract crbug default project name', () => {
       const match = refRegs[0].exec('http://crbug.com/1234');
       refRegs[0].lastIndex = 0;
       const ref = extractRefs(match);
-      assert.deepEqual(ref, [{projectName: 'chromium', localId: '1234'}]);
+      assert.deepEqual(ref, [{projectName: 'chromium', localId: '1234'}, '']);
     });
 
     it('Extract crbug passed project name is ignored', () => {
       const match = refRegs[0].exec('https://crbug.com/1234');
       refRegs[0].lastIndex = 0;
       const ref = extractRefs(match, 'foo');
-      assert.deepEqual(ref, [{projectName: 'chromium', localId: '1234'}]);
+      assert.deepEqual(ref, [{projectName: 'chromium', localId: '1234'}, '']);
     });
 
     it('Replace crbug with found components', () => {
@@ -169,6 +177,7 @@ describe('autolink', () => {
         ],
       };
       const actualTextRuns = replacer(match, components, 'chromium');
+      console.log(actualTextRuns[1]);
       assert.deepEqual(
         actualTextRuns,
         [
