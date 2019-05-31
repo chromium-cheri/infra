@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cc9aa94e_0250f375",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-05-31T18:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86e0cc5_eb0e5e69",
+      "range": {
+        "startLine": 89,
+        "startChar": 27,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7934846c_5f1959a5",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4bb2f6_ac7cf4fa",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-05-31T18:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7934846c_5f1959a5",
+      "range": {
+        "startLine": 93,
+        "startChar": 8,
+        "endLine": 93,
+        "endChar": 20
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "a9221a1b_fbf27841",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-05-31T18:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "133cefc5_fa86758d",
+      "range": {
+        "startLine": 95,
+        "startChar": 14,
+        "endLine": 95,
+        "endChar": 21
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "449ae1d1_ae22f117",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 2
@@ -115,6 +187,30 @@
       "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5c2f2e3_6dd26ed5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-05-31T18:09:38Z",
+      "side": 1,
+      "message": "I usually understand resolution as for images... Is it a common expression here?",
+      "parentUuid": "449ae1d1_ae22f117",
+      "range": {
+        "startLine": 157,
+        "startChar": 36,
+        "endLine": 157,
+        "endChar": 52
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "f7cb2e5e_cef70368",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-05-31T18:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfc9b6d8_14401361",
+      "range": {
+        "startLine": 160,
+        "startChar": 24,
+        "endLine": 160,
+        "endChar": 35
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38468b78_b7af2e0d",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 2
@@ -164,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "c8e548fa_09cffaa2",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-05-31T18:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38468b78_b7af2e0d",
+      "range": {
+        "startLine": 164,
+        "startChar": 24,
+        "endLine": 164,
+        "endChar": 35
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b4af39f8_f5bc81b0",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 2
@@ -184,6 +328,30 @@
       "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56ba1511_63be39a4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-05-31T18:09:38Z",
+      "side": 1,
+      "message": "I suppose it would be more efficient to only call fetch when necessary?",
+      "parentUuid": "b4af39f8_f5bc81b0",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 30
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
