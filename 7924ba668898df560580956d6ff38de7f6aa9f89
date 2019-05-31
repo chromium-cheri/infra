@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "242fa1c4_bb0b065e",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-31T18:28:34Z",
+      "side": 1,
+      "message": "This is not needed and causes an error in the console.",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 0
+      },
+      "revId": "7924ba668898df560580956d6ff38de7f6aa9f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "daa0070a_bcab2079",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-31T18:28:34Z",
+      "side": 1,
+      "message": "I\u0027d simply call this commentId. There is no need to assign this to a constant variable.",
+      "range": {
+        "startLine": 203,
+        "startChar": 2,
+        "endLine": 203,
+        "endChar": 24
+      },
+      "revId": "7924ba668898df560580956d6ff38de7f6aa9f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ff8d4e4_8fc81f4d",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-31T18:28:34Z",
+      "side": 1,
+      "message": "!\u003d\u003d",
+      "range": {
+        "startLine": 204,
+        "startChar": 41,
+        "endLine": 204,
+        "endChar": 43
+      },
+      "revId": "7924ba668898df560580956d6ff38de7f6aa9f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bda6bde1_7fa7c733",
+        "filename": "appengine/monorail/static_src/autolink.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-05-31T18:28:34Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 180,
+        "startChar": 6,
+        "endLine": 180,
+        "endChar": 37
+      },
+      "revId": "7924ba668898df560580956d6ff38de7f6aa9f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
