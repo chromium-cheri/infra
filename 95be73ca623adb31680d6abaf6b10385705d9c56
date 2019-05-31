@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5fb7fb2c_d6ea19fa",
+        "filename": "appengine/monorail/framework/ts_mon_js.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-31T23:35:57Z",
+      "side": 1,
+      "message": "Just to be super clear can this have \u0027charts\u0027 in the name? Maybe:\n\n    CHARTS_SWITCH_DATE_RANGE_METRIC",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 24
+      },
+      "revId": "95be73ca623adb31680d6abaf6b10385705d9c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "028fd0c1_00547457",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-31T23:35:57Z",
+      "side": 1,
+      "message": "I think this should be after the call to _fetchData (since it\u0027s not as important)",
+      "revId": "95be73ca623adb31680d6abaf6b10385705d9c56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
