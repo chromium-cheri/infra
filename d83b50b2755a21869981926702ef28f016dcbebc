@@ -214,6 +214,30 @@
     },
     {
       "key": {
+        "uuid": "0c2fcf20_03befc7f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-31T18:29:27Z",
+      "side": 1,
+      "message": "I think using resolution this way makes sense logically, but it still wouldn\u0027t be 100% clear to people. But the newest patchset gets around this problem, so we\u0027re good.",
+      "parentUuid": "f5c2f2e3_6dd26ed5",
+      "range": {
+        "startLine": 157,
+        "startChar": 36,
+        "endLine": 157,
+        "endChar": 52
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bfc9b6d8_14401361",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 2
@@ -343,6 +367,30 @@
       "side": 1,
       "message": "I suppose it would be more efficient to only call fetch when necessary?",
       "parentUuid": "b4af39f8_f5bc81b0",
+      "range": {
+        "startLine": 302,
+        "startChar": 4,
+        "endLine": 302,
+        "endChar": 30
+      },
+      "revId": "d83b50b2755a21869981926702ef28f016dcbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a3aa4f2b_001b16a7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-31T18:29:27Z",
+      "side": 1,
+      "message": "Got it, sounds good (for this condition and the updated one in the newest patchest).",
+      "parentUuid": "56ba1511_63be39a4",
       "range": {
         "startLine": 302,
         "startChar": 4,
