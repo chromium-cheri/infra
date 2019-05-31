@@ -102,7 +102,8 @@ ATTACHMENT_COLS = [
 ISSUERELATION_COLS = ['issue_id', 'dst_issue_id', 'kind', 'rank']
 ABBR_ISSUERELATION_COLS = ['dst_issue_id', 'rank']
 DANGLINGRELATION_COLS = [
-    'issue_id', 'dst_issue_project', 'dst_issue_local_id', 'kind']
+    'issue_id', 'dst_issue_project', 'dst_issue_local_id',
+    'ext_issue_identifier', 'kind']
 ISSUEUPDATE_COLS = [
     'id', 'issue_id', 'comment_id', 'field', 'old_value', 'new_value',
     'added_user_id', 'removed_user_id', 'custom_field_name']
@@ -341,14 +342,14 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
         if kind == 'blockedon':
           dst_issue.blocking_iids.append(issue_id)
 
-    for issue_id, dst_issue_proj, dst_issue_id, kind in dangling_relation_rows:
+    for issue_id, dst_issue_proj, dst_issue_id, ext_id, kind in dangling_relation_rows:
       src_issue = results_dict.get(issue_id)
       if kind == 'blockedon':
         src_issue.dangling_blocked_on_refs.append(
-            tracker_bizobj.MakeDanglingIssueRef(dst_issue_proj, dst_issue_id))
+            tracker_bizobj.MakeDanglingIssueRef(dst_issue_proj, dst_issue_id, ext_id))
       elif kind == 'blocking':
         src_issue.dangling_blocking_refs.append(
-            tracker_bizobj.MakeDanglingIssueRef(dst_issue_proj, dst_issue_id))
+            tracker_bizobj.MakeDanglingIssueRef(dst_issue_proj, dst_issue_id, ext_id))
       else:
         logging.warn('unhandled danging relation kind %r', kind)
         continue
@@ -1246,10 +1247,17 @@ class IssueService(object):
         blocking_rows.append((dst_issue_id, issue.issue_id, 'blockedon'))
       for dst_ref in issue.dangling_blocked_on_refs:
         dangling_relation_rows.append((
-            issue.issue_id, dst_ref.project, dst_ref.issue_id, 'blockedon'))
+            issue.issue_id, dst_ref.project, dst_ref.issue_id,
+            dst_ref.ext_issue_identifier, 'blockedon'))
       for dst_ref in issue.dangling_blocking_refs:
+        print '\n'*10
+        print 'DST_REF'
+        print dst_ref
+        print '\n'*10
+        time.sleep(10)
         dangling_relation_rows.append((
-            issue.issue_id, dst_ref.project, dst_ref.issue_id, 'blocking'))
+            issue.issue_id, dst_ref.project, dst_ref.issue_id,
+            dst_ref.ext_issue_identifier, 'blocking'))
       if issue.merged_into:
         relation_rows.append((
             issue.issue_id, issue.merged_into, 'mergedinto', None))
@@ -1268,6 +1276,7 @@ class IssueService(object):
         cnxn, issue_id=[issue.issue_id for issue in issues], commit=False)
     self.issuerelation_tbl.InsertRows(
         cnxn, ISSUERELATION_COLS, relation_rows, ignore=True, commit=commit)
+    # TODO(CL): Figure out how delete works with ext refs...
     self.danglingrelation_tbl.Delete(
         cnxn, issue_id=[issue.issue_id for issue in issues], commit=False)
     self.danglingrelation_tbl.InsertRows(
@@ -1466,6 +1475,13 @@ class IssueService(object):
     # update the modified_timestamp for any comment added, even if it was
     # just a text comment with no issue fields changed.
     issue.modified_timestamp = timestamp
+
+    print '*'*50
+    print issue
+    print '*'*50
+    print delta
+    print '*'*50
+    time.sleep(5)
 
     # Update the closed timestamp before filter rules so that rules
     # can test for closed_timestamp, and also after filter rules

@@ -828,7 +828,8 @@ def MakeIssueDelta(
     status, owner_id, cc_ids_add, cc_ids_remove, comp_ids_add, comp_ids_remove,
     labels_add, labels_remove, field_vals_add, field_vals_remove, fields_clear,
     blocked_on_add, blocked_on_remove, blocking_add, blocking_remove,
-    merged_into, summary):
+    merged_into, summary, ext_blocked_on_add, ext_blocked_on_remove,
+    ext_blocking_add, ext_blocking_remove):
   """Construct an IssueDelta object with the given fields, iff non-None."""
   delta = tracker_pb2.IssueDelta(
       cc_ids_add=cc_ids_add, cc_ids_remove=cc_ids_remove,
@@ -837,7 +838,11 @@ def MakeIssueDelta(
       field_vals_add=field_vals_add, field_vals_remove=field_vals_remove,
       fields_clear=fields_clear,
       blocked_on_add=blocked_on_add, blocked_on_remove=blocked_on_remove,
-      blocking_add=blocking_add, blocking_remove=blocking_remove)
+      blocking_add=blocking_add, blocking_remove=blocking_remove,
+      ext_blocked_on_add=ext_blocked_on_add,
+      ext_blocked_on_remove=ext_blocked_on_remove,
+      ext_blocking_add=ext_blocking_add,
+      ext_blocking_remove=ext_blocking_remove)
   if status is not None:
     delta.status = status
   if owner_id is not None:
@@ -1028,6 +1033,38 @@ def ApplyIssueDelta(cnxn, issue_service, issue, delta, config):
                      if iid not in blocking_remove]
     issue.blocking_iids = blocking_refs
     impacted_iids.update(blocking_add + blocking_remove)
+
+  # Update external issue references.
+  if delta.ext_blocked_on_add or delta.ext_blocked_on_remove:
+    # TODO(CL): Validate these refs are correctly formed?
+
+    add_refs = [
+        tracker_pb2.DanglingIssueRef(ext_issue_identifier=ext_id)
+        for ext_id in delta.ext_blocked_on_add]
+    # TODO(CL): Update using the same algorithm as above
+    issue.dangling_blocked_on_refs += add_refs
+
+    remove_refs = [
+        tracker_pb2.DanglingIssueRef(ext_issue_identifier=ext_id)
+        for ext_id in delta.ext_blocked_on_remove]
+    # TODO(CL): Update using the same algorithm as above
+    # issue.dangling_blocked_on_refs -= remove_refs
+
+  # Update external issue references.
+  if delta.ext_blocking_add or delta.ext_blocking_remove:
+    # TODO(CL): Validate these refs are correctly formed?
+
+    add_refs = [
+        tracker_pb2.DanglingIssueRef(ext_issue_identifier=ext_id)
+        for ext_id in delta.ext_blocking_add]
+    # TODO(CL): Update using the same algorithm as above
+    issue.dangling_blocking_refs += add_refs
+
+    remove_refs = [
+        tracker_pb2.DanglingIssueRef(ext_issue_identifier=ext_id)
+        for ext_id in delta.ext_blocking_remove]
+    # TODO(CL): Update using the same algorithm as above
+    # issue.dangling_blocking_refs -= remove_refs
 
   if (delta.merged_into is not None and
       delta.merged_into != issue.merged_into):
@@ -1431,11 +1468,12 @@ def GetAmendmentFieldName(amendment):
     return field_name.capitalize()
 
 
-def MakeDanglingIssueRef(project_name, issue_id):
+def MakeDanglingIssueRef(project_name, issue_id, ext_id=''):
   """Create a DanglingIssueRef pb."""
   ret = tracker_pb2.DanglingIssueRef()
   ret.project = project_name
   ret.issue_id = issue_id
+  ret.ext_issue_identifier = ext_id
   return ret
 
 
