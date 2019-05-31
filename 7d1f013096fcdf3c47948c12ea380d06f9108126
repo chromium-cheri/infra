@@ -236,6 +236,30 @@
       "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bf121331_0e2d10ba",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-05-31T18:35:07Z",
+      "side": 1,
+      "message": "A go link is fine in public document but it\u0027s still annoying. In practice I don\u0027t expect yet a lot of external affluence so it\u0027s probably fine.",
+      "parentUuid": "365ad53a_a0b1628f",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 73
+      },
+      "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
