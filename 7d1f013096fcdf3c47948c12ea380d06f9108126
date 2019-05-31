@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "2c45f1ae_28f98ef1",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-05-31T18:23:41Z",
+      "side": 1,
+      "message": "Ah, it was supposed to be git_file_details.json instead of git-file-details.json, now fixed.",
+      "parentUuid": "6912b18a_c1e3a72c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9da1c97b_e75b61fd",
         "filename": "go/src/infra/tricium/docs/contribute.md",
         "patchSetId": 2
@@ -188,6 +212,30 @@
       "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365ad53a_a0b1628f",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-05-31T18:23:41Z",
+      "side": 1,
+      "message": "Added a link for googlers (I assume it\u0027s OK to mention a go link in a public document...?)",
+      "parentUuid": "6f470d45_cddc2f5c",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 73
+      },
+      "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
