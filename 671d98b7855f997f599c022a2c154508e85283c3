@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9460afc5_901a4606",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-31T18:03:33Z",
+      "side": 1,
+      "message": "Nit: This isn\u0027t case sensitive anyways, but usually it\u0027s a bit more standard to just use a lowercase t",
+      "range": {
+        "startLine": 29,
+        "startChar": 26,
+        "endLine": 29,
+        "endChar": 27
+      },
+      "revId": "671d98b7855f997f599c022a2c154508e85283c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dca825a8_6c73dbb7",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-31T18:03:33Z",
+      "side": 1,
+      "message": "Style nit: Most of the time, it\u0027s better to use a small number of different font sizes instead of lots of small variations - that makes it easier to make sure font sizes look consistent across the UI which can help give a simple and clean look. \n\nOn Monorail, I was able to get away with just having one large font and one small font. For Chops Dash, I think you could probably pick one size (maybe like 12 px or so?) for a small font and use that. For readability reasons, I also generally would try recommend avoiding using fonts smaller than ~12px on the web.\n\nCSS variables can be used to make it easy to share a few font sizes across the UI.",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 24
+      },
+      "revId": "671d98b7855f997f599c022a2c154508e85283c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "233b2e58_bb6e8fbc",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-05-31T18:03:33Z",
+      "side": 1,
+      "message": "FYI: There\u0027s a lit-element version of chops-timestamp available inside Monorail\u0027s codebase: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/chops/chops-timestamp/chops-timestamp.js \n\nIt\u0027s not been moved to ChopsUI and shared yet, but you can use that to get relative time and/or avoid having to add formatting code. \n\nMaybe for now you can add a TODO to switch this to chops-timestamp later. I mostly haven\u0027t moved it yet because there hasn\u0027t seemed to be a super big need for it yet. But if it\u0027s a component that would be useful to your earlier, I can publish it.",
+      "range": {
+        "startLine": 118,
+        "startChar": 2,
+        "endLine": 118,
+        "endChar": 24
+      },
+      "revId": "671d98b7855f997f599c022a2c154508e85283c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
