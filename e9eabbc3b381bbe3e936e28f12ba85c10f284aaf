@@ -45,6 +45,47 @@
       "revId": "e9eabbc3b381bbe3e936e28f12ba85c10f284aaf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ece5a3a2_d6277d92",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-31T01:24:23Z",
+      "side": 1,
+      "message": "How about just \"Hide original email\"?  It doesn\u0027t explain exactly what is happening, but it is clearly the menu choice that will take the user back to the state that they were in previously.",
+      "parentUuid": "926e1b89_59e49aa7",
+      "range": {
+        "startLine": 239,
+        "startChar": 9,
+        "endLine": 239,
+        "endChar": 39
+      },
+      "revId": "e9eabbc3b381bbe3e936e28f12ba85c10f284aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f7b295_990cf0fc",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-05-31T01:24:23Z",
+      "side": 1,
+      "message": "This one could be \"Show original email\".  The term \"original\" is not so descriptive on its own, but it is the term used in gmail so users who know enough to want to use it may be familiar with it.",
+      "revId": "e9eabbc3b381bbe3e936e28f12ba85c10f284aaf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
