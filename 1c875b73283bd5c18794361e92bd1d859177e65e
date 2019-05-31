@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "27120661_cc8c5075",
+        "filename": "go/src/infra/tricium/appengine/common/gerrit/gerrit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-05-31T23:24:07Z",
+      "side": 1,
+      "message": "Right, this is now done :-)",
+      "parentUuid": "43b8fb2b_ffe879f1",
+      "revId": "1c875b73283bd5c18794361e92bd1d859177e65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eab6438d_0760d0d3",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "1c875b73283bd5c18794361e92bd1d859177e65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a2ffba_1153f31a",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-05-31T23:24:07Z",
+      "side": 1,
+      "message": "This will involve lots more changes in the test, and there\u0027s other potential refactoring that could be done here (unrelated to this change) so I\u0027ll leave a TODO and do this refactoring in a separate future CL.",
+      "parentUuid": "eab6438d_0760d0d3",
+      "range": {
+        "startLine": 120,
+        "startChar": 13,
+        "endLine": 120,
+        "endChar": 30
+      },
+      "revId": "1c875b73283bd5c18794361e92bd1d859177e65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
