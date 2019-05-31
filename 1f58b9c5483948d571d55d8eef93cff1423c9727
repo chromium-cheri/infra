@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5888ea46_515e6940",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-05-31T02:27:45Z",
+      "side": 1,
+      "message": "L192 joins messages[] with \"\\n\".\n\nActually, I\u0027d consider the following statements. I don\u0027t think use of fmt.Sprintf() for string concatenation makes meaningful performance difference in this block.\n\nmessages :\u003d []string{\n  \"Issue update by Arquebus.\",\n  \"Task details: %s\" + taskURL,\n  fmt.Sprintf(\n    \"To stop Arquebus updating this issue, please add the label %q.\",\n    OptOutLabel,\n  ),\n}",
+      "range": {
+        "startLine": 180,
+        "startChar": 40,
+        "endLine": 180,
+        "endChar": 42
+      },
+      "revId": "1f58b9c5483948d571d55d8eef93cff1423c9727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
