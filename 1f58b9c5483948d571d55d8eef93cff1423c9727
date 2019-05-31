@@ -22,6 +22,30 @@
       "revId": "1f58b9c5483948d571d55d8eef93cff1423c9727",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d16e5bed_07513205",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-05-31T17:54:54Z",
+      "side": 1,
+      "message": "That looks better. Done.",
+      "parentUuid": "5888ea46_515e6940",
+      "range": {
+        "startLine": 180,
+        "startChar": 40,
+        "endLine": 180,
+        "endChar": 42
+      },
+      "revId": "1f58b9c5483948d571d55d8eef93cff1423c9727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
