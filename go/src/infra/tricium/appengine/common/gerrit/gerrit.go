@@ -224,6 +224,7 @@ func fetchResponse(c context.Context, url string, headers map[string]string) ([]
 func createRobotComment(c context.Context, runID int64, comment tricium.Data_Comment) *robotCommentInput {
 	// An empty string path from the analyzer signifies that the comment is on
 	// the commit message. In Gerrit, to indicate this, a "magic path" is used.
+	// TODO(qyearsley): We also need to use this magic path in replacement structs.
 	path := comment.Path
 	if len(comment.Path) == 0 {
 		path = commitMessagePath
