@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "6912b18a_c1e3a72c",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1302648
+      },
+      "writtenOn": "2019-05-31T17:22:40Z",
+      "side": 1,
+      "message": "The git file details example at the preview seems to be a broken link for me",
+      "parentUuid": "ee2b3753_71945e8c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9da1c97b_e75b61fd",
         "filename": "go/src/infra/tricium/docs/contribute.md",
         "patchSetId": 2
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "The instructions to get this to actually work are a little complicated, and are currently in go/tricium-playbook - most of that doc can be public though, and could be converted to markdown and added alongside these docs. The part about doing a complete run with a local devserver requires getting permissions for project \"tricium-dev\".\n\nDo you think that it would be useful to put most of that doc here, given that it was originally written only with Tricium contributors in mind?",
       "parentUuid": "7d9a9d19_b93b740d",
+      "range": {
+        "startLine": 280,
+        "startChar": 22,
+        "endLine": 280,
+        "endChar": 73
+      },
+      "revId": "7d1f013096fcdf3c47948c12ea380d06f9108126",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f470d45_cddc2f5c",
+        "filename": "go/src/infra/tricium/docs/contribute.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1302648
+      },
+      "writtenOn": "2019-05-31T17:22:40Z",
+      "side": 1,
+      "message": "It is complicated but certainly doesn\u0027t hurt to link the doc and let people decide if they want to dig into it or not. Without some sort way to run locally, test data sets, generators, validators, or similar items I imagine it\u0027ll be difficult to get much traction with non-infra devs to create analyzers.",
+      "parentUuid": "90332aa9_b211213f",
       "range": {
         "startLine": 280,
         "startChar": 22,
