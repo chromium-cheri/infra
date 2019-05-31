@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdb9f96c_5aa2c337",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-05-31T17:28:47Z",
+      "side": 1,
+      "message": "I think it might align better with front-end practices to pass the dateRange argument to the function directly, e.g.:\n\n        @click\u003d\"${this._setDateRange(180)}\"",
+      "range": {
+        "startLine": 153,
+        "startChar": 28,
+        "endLine": 153,
+        "endChar": 34
+      },
+      "revId": "d61045f665d20b69ff2409f7fe92e966b51843de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
