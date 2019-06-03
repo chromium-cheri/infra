@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1448a9de_b674d488",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chops-announcements.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-03T18:45:03Z",
+      "side": 1,
+      "message": "Best practices nit: In this case it doesn\u0027t really make a difference, but I\u0027d recommend moving this request to connectedCallback() or firstUpdated() rather than the constructor. \n\nI usually recommend against doing significant work in the constructor because it can be hard to reason about (ie: having stuff happen when you create an object rather than at some more specific point later).",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "c65751501fd90432c85614c4fe1629aaff095fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69e1a57a_3f4ab820",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/shared-styles.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-03T18:45:03Z",
+      "side": 1,
+      "message": "Optional nit: CSS variables might be an easier way to share this sort of style - See: https://developer.mozilla.org/en-US/docs/Web/CSS/Using_CSS_custom_properties \n\nYou can define CSS variables in the root of your app and they penetrate shadowDOM, so you don\u0027t need to pass in shared styles around as much. Also, depending on how you\u0027re using the styles, you might be able to reduce the number of classes you have to add to each element with CSS variables.",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "c65751501fd90432c85614c4fe1629aaff095fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
