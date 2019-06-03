@@ -34,6 +34,24 @@
       "revId": "a68eae21147c2b532aec8d6a816f6abe3a489daf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0449632f_52cb75fa",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-03T19:15:36Z",
+      "side": 1,
+      "message": "I\u0027ll submit this change as it is for now. Will do a separate change when step name is included in the failure output",
+      "parentUuid": "b1d94c6b_ba3927bc",
+      "revId": "a68eae21147c2b532aec8d6a816f6abe3a489daf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
