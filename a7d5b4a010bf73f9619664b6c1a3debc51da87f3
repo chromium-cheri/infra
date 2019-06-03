@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "397c134b_112b80f0",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-06-03T19:31:10Z",
+      "side": 1,
+      "message": "try to maintain the same style/format of the log names",
+      "range": {
+        "startLine": 312,
+        "startChar": 37,
+        "endLine": 312,
+        "endChar": 55
+      },
+      "revId": "a7d5b4a010bf73f9619664b6c1a3debc51da87f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21e2fe8e_2039e282",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-06-03T19:31:10Z",
+      "side": 1,
+      "message": "you could restructure this w/ sets, and just use basic set operations to get the difference",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 31
+      },
+      "revId": "a7d5b4a010bf73f9619664b6c1a3debc51da87f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
