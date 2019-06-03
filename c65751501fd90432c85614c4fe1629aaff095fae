@@ -93,6 +93,30 @@
       "revId": "c65751501fd90432c85614c4fe1629aaff095fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "680176c3_97e1dbe4",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/shared-styles.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-03T22:41:41Z",
+      "side": 1,
+      "message": "SG. FYI, mostly as a point of sharing info, there are also some CSS style guides out there that do recommend against the usage of classes to create small styles. ie: https://maintainablecss.com/chapters/semantics/ \n\nBut it\u0027s kinda subjective - in some cases, I think using classes to share specific styles is much more convenient, so I support keeping things this way if it feels better this way.",
+      "parentUuid": "66cb2852_ceca4f34",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "c65751501fd90432c85614c4fe1629aaff095fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
