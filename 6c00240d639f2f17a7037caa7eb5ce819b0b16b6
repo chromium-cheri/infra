@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4d48320b_fea9ec61",
+        "filename": "crdx/chopsui-npm/elements/chops-button/chops-button.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-03T21:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffe83724_c09c4ab7",
+      "range": {
+        "startLine": 12,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bccc8d26_b926ca8d",
         "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
         "patchSetId": 14
@@ -45,6 +69,30 @@
       "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f43a3b56_e3a9b595",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-03T21:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bccc8d26_b926ca8d",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "e55d35a3_742630a2",
+        "filename": "crdx/chopsui-npm/elements/chops-radio-group/chops-radio-group.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-03T21:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99dbf3d3_8b119f9a",
+      "range": {
+        "startLine": 41,
+        "startChar": 40,
+        "endLine": 41,
+        "endChar": 56
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "89783144_cfe51568",
         "filename": "crdx/chopsui-npm/elements/chops-radio-group/chops-radio-group.js",
         "patchSetId": 14
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "cd9e1559_b6a3ee72",
+        "filename": "crdx/chopsui-npm/elements/chops-radio-group/chops-radio-group.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-03T21:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89783144_cfe51568",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "42333b0c_c3151edc",
         "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.js",
         "patchSetId": 14
@@ -114,6 +210,30 @@
       "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200cc47b_c965e093",
+        "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-03T21:17:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42333b0c_c3151edc",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
