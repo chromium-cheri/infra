@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffe83724_c09c4ab7",
+        "filename": "crdx/chopsui-npm/elements/chops-button/chops-button.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-03T19:46:48Z",
+      "side": 1,
+      "message": "What do you think about changing variables like --primary-color-light to be more in the style of --chops-button-color? \n\nMy reasoning here is to allow our components to make less assumptions about how the apps using them have their variables set up. ie: Not all apps might want their buttons to be the same color as their primary accent color.",
+      "range": {
+        "startLine": 12,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 51
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccc8d26_b926ca8d",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-03T19:46:48Z",
+      "side": 1,
+      "message": "Nit: Most ChopsUI elements have so far been putting the _ in the beginning of method names rather than the end. So if we can, I think we should stick with that style. \n\n(I know this is the style in Perf Dashboard, but I think we should try to make ChopsUI elements consistent within themselves if we want.)",
+      "range": {
+        "startLine": 92,
+        "startChar": 26,
+        "endLine": 92,
+        "endChar": 35
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99dbf3d3_8b119f9a",
+        "filename": "crdx/chopsui-npm/elements/chops-radio-group/chops-radio-group.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-03T19:46:48Z",
+      "side": 1,
+      "message": "Would it make sense to make this event just \"change\" for consistency with native event naming? I guess you\u0027d have to stopPropagation on onItemChange_ to make that work, which feels kind of weird. \n\nBut I feel like that sort of fits the behavior I\u0027d expect. ie: the group catches the children\u0027s changes then turns it into a single unified change. Thoughts?",
+      "range": {
+        "startLine": 41,
+        "startChar": 40,
+        "endLine": 41,
+        "endChar": 56
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89783144_cfe51568",
+        "filename": "crdx/chopsui-npm/elements/chops-radio-group/chops-radio-group.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-03T19:46:48Z",
+      "side": 1,
+      "message": "Could we wrap all of this code in \n\nif (changedProperties.has(\u0027selected\u0027)) {} \n\n? \n\nI know currently selected is the only property, but I could see myself adding more properties in the future without realizing that those properties might trigger unrelated changes.",
+      "range": {
+        "startLine": 38,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 8
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42333b0c_c3151edc",
+        "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-03T19:46:48Z",
+      "side": 1,
+      "message": "Nit: One less level of indentation?",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 9
+      },
+      "revId": "6c00240d639f2f17a7037caa7eb5ce819b0b16b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
