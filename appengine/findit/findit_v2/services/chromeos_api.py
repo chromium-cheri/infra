@@ -4,6 +4,7 @@
 """Defines the chromeos-specific APIs required by Findit."""
 
 from collections import defaultdict
+import json
 import logging
 
 from google.protobuf import json_format
@@ -91,7 +92,8 @@ class ChromeOSProjectAPI(ProjectAPI):
     for failure in build_compile_failure_output.get('failures', []):
       # Joins targets in a str for faster look up when looking for the same
       # failures in previous builds.
-      output_targets = frozenset(failure['output_targets'])
+      output_targets = frozenset(
+          [json.loads(t)['packageName'] for t in failure['output_targets']])
       failures_dict[output_targets] = {
           'rule': failure.get('rule'),
           'first_failed_build': build_info,

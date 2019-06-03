@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 from datetime import datetime
+import json
 
 from buildbucket_proto.build_pb2 import Build
 from buildbucket_proto.build_pb2 import BuilderID
@@ -78,8 +79,14 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
     build.input.gitiles_commit.id = 'git_sha'
     build.output.properties['build_compile_failure_output'] = {
         'failures': [{
-            'output_targets': ['chromeos/target1'],
-            'rule': 'emerge'
+            'output_targets': [
+                json.dumps({
+                    'category': 'chromeos-base',
+                    'packageName': 'chromeos/target1'
+                })
+            ],
+            'rule':
+                'emerge'
         },]
     }
     step = Step()
