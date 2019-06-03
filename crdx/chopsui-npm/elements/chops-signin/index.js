@@ -23,8 +23,8 @@ import {LitElement, html, svg} from 'lit-element/lit-element.js';
 export class ChopsSignin extends LitElement {
   connectedCallback() {
     super.connectedCallback();
-    this.addEventListener('click', this.onClick_.bind(this));
-    window.addEventListener('user-update', this.onUserUpdate_.bind(this));
+    this.addEventListener('click', this._onClick.bind(this));
+    window.addEventListener('user-update', this._onUserUpdate.bind(this));
     this.clientIdChanged();
   }
 
@@ -97,7 +97,7 @@ export class ChopsSignin extends LitElement {
     </svg>`;
   }
 
-  onUserUpdate_() {
+  _onUserUpdate() {
     this.profile = getUserProfileSync();
     if (this.profile) {
       this.setAttribute('title', 'Sign out of Google');
@@ -106,7 +106,7 @@ export class ChopsSignin extends LitElement {
     }
   }
 
-  onClick_() {
+  _onClick() {
     return authInitializedPromise.then(function() {
       const auth = gapi.auth2.getAuthInstance();
       if (auth.currentUser.get().isSignedIn()) {
