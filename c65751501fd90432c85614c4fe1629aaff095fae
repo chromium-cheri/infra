@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "09502ff0_3c018fa9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chops-announcements.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-03T22:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1448a9de_b674d488",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 32
+      },
+      "revId": "c65751501fd90432c85614c4fe1629aaff095fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "69e1a57a_3f4ab820",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/shared-styles.js",
         "patchSetId": 15
@@ -45,6 +69,30 @@
       "revId": "c65751501fd90432c85614c4fe1629aaff095fae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66cb2852_ceca4f34",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/shared-styles.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-03T22:33:07Z",
+      "side": 1,
+      "message": "Thanks, I prefer as-is for now and this is a small app. \nI don\u0027t mind importing SHARED_STYLES everywhere if that means I can just add the class name to the element without adding more CSS stuff in the file.",
+      "parentUuid": "69e1a57a_3f4ab820",
+      "range": {
+        "startLine": 9,
+        "startChar": 4,
+        "endLine": 9,
+        "endChar": 20
+      },
+      "revId": "c65751501fd90432c85614c4fe1629aaff095fae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
