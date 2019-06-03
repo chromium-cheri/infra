@@ -35,7 +35,7 @@ test('clientId set, no error message', async () => {
 });
 
 test('update user', () => {
-  element.onUserUpdate_();
+  element._onUserUpdate();
   assert.equal(element.title, 'Sign in with Google');
 });
 
