@@ -131,7 +131,7 @@ export class TSMonClient {
     // Maps metric name to list of values grouped by field settings.
     const metricsByName = new Map();
     // Group measurements by metric name.
-    for (const [key, value] of values) {
+    for (const [key, value] of this._metricValues) {
       let measurement = JSON.parse(key);
       // Re-build the fields map out of the canonicalized array key.
       if (measurement.fields) {
@@ -263,12 +263,11 @@ export class TSMonClient {
       });
     }
     let current = this._metricValues.get(key);
-
     if (cumulative) {
       if (current.value instanceof Distribution) {
         current.value.add(value);
       } else {
-        current += value;
+        current.value += value;
       }
     } else {
       if (current.value instanceof Distribution) {
@@ -278,6 +277,7 @@ export class TSMonClient {
       }
     }
     this._metricValues.set(key, current);
+    console.log(this._metricValues);
   }
 
   /**
