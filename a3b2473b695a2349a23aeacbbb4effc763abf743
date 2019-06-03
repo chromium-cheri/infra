@@ -1,0 +1,157 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64a8f475_f250df96",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-03T21:30:03Z",
+      "side": 1,
+      "message": "OOC - Does LitElement magic ensure this doesn\u0027t get called when the checkbox is disabled?",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0902f2b8_380616c6",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.test.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-03T21:30:03Z",
+      "side": 1,
+      "message": "From a black box perspective... should you also test that clicking a checked box unchecks it?",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf7284bf_ada685a0",
+        "filename": "crdx/chopsui-npm/elements/chops-input/chops-input.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-03T21:30:03Z",
+      "side": 1,
+      "message": "My JavaScript is rusty, and I\u0027m not 100% sure what we\u0027re supporting... but I think if you defined _onClick as an arrow function you could avoid this bind, i.e.,\n\n_onClick \u003d async () \u003d\u003e {\n ...\n}\n\nFrom there maybe you could even register this in the template definition like you did change handlers?",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0730e99_fd48a6aa",
+        "filename": "crdx/chopsui-npm/elements/chops-input/chops-input.test.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-03T21:30:03Z",
+      "side": 1,
+      "message": "Is it possible to test updating value, or how you handle native input?",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b96956f0_060483f8",
+        "filename": "crdx/chopsui-npm/elements/chops-loading/chops-loading.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-03T21:30:03Z",
+      "side": 1,
+      "message": "Should there be documentation somewhere about what this loading indicator looks like? Otherwise people just have to read through the CSS animations to figure it out.\n\nWill we want multiple styles of loading indicator in the future?",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6362803e_48804e96",
+        "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-03T21:30:03Z",
+      "side": 1,
+      "message": "Given the similarities to checkbox, should they share any code?",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ca30a3d_4bd1be2f",
+        "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-03T21:30:03Z",
+      "side": 1,
+      "message": "I\u0027m curious, why does checkbox include \"detail: {event}\" in the event but this switch (and other components do not?",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a75fea6_15a39e93",
+        "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.test.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-03T21:30:03Z",
+      "side": 1,
+      "message": "Should there be tests for change event dispatch, or nativeInput handling?",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80fc3bdd_5ee2205a",
+        "filename": "crdx/chopsui-npm/elements/chops-textarea/chops-textarea.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-03T21:30:03Z",
+      "side": 1,
+      "message": "If my previous suggestions about avoid click bind were good, they would apply here to. But if not, then it should be ignored here as well :P",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
