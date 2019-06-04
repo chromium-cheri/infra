@@ -34,6 +34,41 @@
       "revId": "4caa5787cccadbb51415697e1500b9e0b62d1ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b77cc65e_1ada77bb",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-04T22:43:36Z",
+      "side": 1,
+      "message": "OK, the point of fake.py is really to share code between multiple unit tests (some of which don\u0027t focus on that particular service method).  If these expunge function really are only reachable via one code path, then testing them here with mocks is OK.",
+      "parentUuid": "c6e183b6_8831c9a5",
+      "revId": "4caa5787cccadbb51415697e1500b9e0b62d1ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e84ee8e_78025b24",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2880,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-04T22:43:36Z",
+      "side": 1,
+      "message": "The comment says \"test correct calls made\", but it looks like you are making the calls, not asserting that they were made.",
+      "revId": "4caa5787cccadbb51415697e1500b9e0b62d1ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
