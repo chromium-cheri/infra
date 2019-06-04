@@ -4,9 +4,9 @@
  * license that can be found in the LICENSE file.
  */
 
-import '@chopsui/tsmon-client/tsmon-client.js';
+import {TSMonClient} from '@chopsui/tsmon-client';
 
-const TSMonClient = window.chops.tsmon.TSMonClient;
+export const tsMonClient = new TSMonClient();
 import AutoRefreshPrpcClient from 'prpc.js';
 
 const TS_MON_JS_PATH = '/_/jstsmon.do';

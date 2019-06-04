@@ -330,3 +330,25 @@ suite('flush', () => {
     ));
   });
 });
+
+suite('cumulative nondistribution: counter', () => {
+  test('add', () => {
+    const metricFields = new Map(Object.entries({
+      'some_string': TSMonClient.stringField('some_string'),
+      'some_bool': TSMonClient.boolField('some_bool'),
+      'some_int': TSMonClient.intField('some_int'),
+    }));
+    const counter_test = tsm.counter('frontend/counter_test', 'test counter',
+      null, metricFields);
+    const measurementFields = new Map(Object.entries({
+      "some_string": "foo",
+      "some_bool": true,
+      "some_int": 42,
+    }));
+    assert.equal(0, counter_test.value);
+    counter_test.add(1, fields);
+    assert.equal(1, counter_test.value);
+    counter_test.add(1, fields);
+    assert.equal(2, counter_test.value);
+  });
+});
