@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "ee908b0f_f6d49420",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-04T23:57:29Z",
+      "side": 1,
+      "message": "It turns out not needed by using getTSMonClient",
+      "parentUuid": "906c6e66_8def3cc8",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "69ce007d23d4a3b6cbfa998945f70835d172cc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b7548a6a_fdd6b145",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 3
