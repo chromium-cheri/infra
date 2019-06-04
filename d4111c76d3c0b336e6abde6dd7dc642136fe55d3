@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "27d79209_cb1b7a55",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1319240
+      },
+      "writtenOn": "2019-06-04T05:12:37Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the comment be \"dict of {email: user_id} of [...]\"?",
+      "revId": "d4111c76d3c0b336e6abde6dd7dc642136fe55d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
