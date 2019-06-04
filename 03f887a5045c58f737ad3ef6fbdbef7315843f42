@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a70a49c_83de53b1",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-04T22:51:35Z",
+      "side": 1,
+      "message": "nope, they still recommend 500 rows :) Just remove the comment.",
+      "range": {
+        "startLine": 86,
+        "startChar": 35,
+        "endLine": 86,
+        "endChar": 38
+      },
+      "revId": "03f887a5045c58f737ad3ef6fbdbef7315843f42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
