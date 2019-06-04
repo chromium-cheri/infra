@@ -12,7 +12,10 @@
         },
         {
           "project": "chromeos",
-          "bucket": "postsubmit"
+          "bucket": "postsubmit",
+          "builders": [
+            "reef-postsubmit"
+          ]
         }
       ]
     },
