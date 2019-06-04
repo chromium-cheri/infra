@@ -2797,6 +2797,22 @@ class WorkEnvTest(unittest.TestCase):
   # FUTURE: DeleteUser()
   # FUTURE: ListStarredUsers()
 
+  def testExpungeUsers(self):
+    """Test user data correctly expunged."""
+    self.services.config = mock.Mock(spec=config_svc.ConfigService)
+    self.services.issue = mock.Mock(spec=issue_svc.IssueService)
+    self.services.user = mock.Mock(spec=user_svc.UserService)
+    self.services.project = mock.Mock(spec=project_svc.ProjectService)
+    self.services.issue_star = mock.Mock(spec=star_svc.IssueStarService)
+    self.services.project_star = mock.Mock(spec=star_svc.ProjectStarService)
+    self.services.user_star = mock.Mock(spec=star_svc.UserStarService)
+    self.services.hotlist_star = mock.Mock(spec=star_svc.HotlistStarService)
+    self.services.features = mock.Mock(spec=features_svc.FeaturesService)
+    self.services.usergroup = mock.Mock(spec=usergroup_svc.UserGroupService)
+    self.services.template = mock.Mock(spec=template_svc.TemplateService)
+    self.services.spam = mock.Mock(spec=spam_svc.SpamService)
+
+
   # FUTURE: CreateGroup()
   # FUTURE: ListGroups()
   # FUTURE: UpdateGroup()

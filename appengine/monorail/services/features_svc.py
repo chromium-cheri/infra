@@ -551,7 +551,7 @@ class FeaturesService(object):
     changes to in-memory data.
     Args:
       cnxn: connection to SQL database.
-      emails_by_id: dict of {user_id: email} of all users we want to
+      emails_by_id: dict of {email: user_id} of all users we want to
         expunge
 
     Returns:
@@ -559,7 +559,7 @@ class FeaturesService(object):
       Rules that will be deleted for containing the given emails.
     """
     where_conds = []
-    for user_id, email in emails_by_id.iteritems():
+    for email, user_id in emails_by_id.iteritems():
       fmt_email = '%%%s%%' % email
       notify_str = '%%add_notify:%s%%' % email
       cc_id_str = '%%add_cc_id:%s%%' % user_id
