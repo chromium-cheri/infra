@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1eb01c16_0f30dadc",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-04T01:50:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1aa442_cb0c4926",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 26
+      },
+      "revId": "19a7f475b85358a0e1c76cc42643250eb9be9503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1c051dc_2b06179b",
         "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin_test.go",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-05-30T03:54:04Z",
       "side": 1,
       "message": "I\u0027m really not a fan of the go style for unit tests :/  Oh well.",
+      "range": {
+        "startLine": 234,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 28
+      },
+      "revId": "19a7f475b85358a0e1c76cc42643250eb9be9503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "678b536b_40207992",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/rpc_member_admin_test.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-04T01:50:58Z",
+      "side": 1,
+      "message": "Hah .. Yep they\u0027re quite the polar opposite from C++ for sure.",
+      "parentUuid": "e1c051dc_2b06179b",
       "range": {
         "startLine": 234,
         "startChar": 0,
