@@ -63,7 +63,7 @@ class CronExportBuildsExperimental(CronExportBuilds):
 
 
 def _process_pull_task_batch(queue_name, dataset):
-  """Exports up to 500 builds to BigQuery.
+  """Exports up to 300 builds to BigQuery.
 
   Leases pull tasks, fetches build entities and inserts them into BigQuery.
 
@@ -83,8 +83,8 @@ def _process_pull_task_batch(queue_name, dataset):
   lease_deadline = now + lease_duration
   q = taskqueue.Queue(queue_name)
   # https://cloud.google.com/bigquery/quotas#streaming_inserts
-  # says "We recommend using about 500 rows per request".
-  tasks = q.lease_tasks(lease_duration.total_seconds(), 500)
+  # says "We recommend using about 300 rows per request".
+  tasks = q.lease_tasks(lease_duration.total_seconds(), 300)
   if not tasks:
     return
 
