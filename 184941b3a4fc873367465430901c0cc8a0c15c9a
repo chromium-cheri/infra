@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "82de7750_ab8ddc7a",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-04T00:36:07Z",
+      "side": 1,
+      "message": "We\u0027re not supposed to use the \"L\" suffix on these numbers any more.  Please update all occurances in this file.  It was just a project-specific coding style detail to help highlight which ID numbers were intended to be user IDs.  However, it is not allowed in python 3.",
+      "revId": "184941b3a4fc873367465430901c0cc8a0c15c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
