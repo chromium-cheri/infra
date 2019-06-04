@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a5a71d7_ece140dc",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-04T16:10:55Z",
+      "side": 1,
+      "message": "Why not use testing.fake classes?",
+      "revId": "4caa5787cccadbb51415697e1500b9e0b62d1ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
