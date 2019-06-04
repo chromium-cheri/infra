@@ -495,7 +495,7 @@ assert_called_once_with(self.cnxn, user_id=user_ids, commit=commit, limit=50)
     self.mox.VerifyAll()
 
   def testExpungeFilterRulesByUser(self):
-    emails = {333L: 'chicken@farm.test', 222L: 'cow@fart.test'}
+    emails = {'chicken@farm.test': 333L, 'cow@fart.test': 222L}
     rows = [
         (1, 45, 'owner:cow@fart.test', 'add_label:happy-cows'),
         (1, 46, 'owner:cow@fart.test', 'add_label:balloon'),
