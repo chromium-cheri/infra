@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "49407451_b77082ef",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-04T03:12:59Z",
+      "side": 1,
+      "message": "This is used to determine if the table should have the 4th \u003cth\u003e (to hold the \u0027RETIRE\u0027 buttons.)\n\nOf course, we could just always have 4 columns and just have the columns blank for rows that shouldn\u0027t have the button. But I currently don\u0027t see a need for having a table show live and retired announcements at the same time. So I didn\u0027t do it. I\u0027m undecided on where/how I want to show retired announcements. I could end up with all live/retired announcements to be show in one expandable table. I\u0027ll change this if/when that happens.",
+      "parentUuid": "12ee6541_74fd5a1e",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "b919d29be8e279d545406b38e9af2c69867db60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b667f40_e8db5a63",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
         "patchSetId": 3
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "2d94c03c_bca17fa9",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-04T03:12:59Z",
+      "side": 1,
+      "message": "I forgot to add TODOs here, but there are several other places in the code where errors are not caught in prpc.calls. I\u0027m resolving all of these together in an upcoming CL with shared styles.",
+      "parentUuid": "0b667f40_e8db5a63",
+      "revId": "b919d29be8e279d545406b38e9af2c69867db60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d5f88164_ec0c204b",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.test.js",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "b919d29be8e279d545406b38e9af2c69867db60a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc24dc23_8bb4b0e6",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-04T03:12:59Z",
+      "side": 1,
+      "message": "I love these points, thanks!",
+      "parentUuid": "d5f88164_ec0c204b",
+      "revId": "b919d29be8e279d545406b38e9af2c69867db60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
