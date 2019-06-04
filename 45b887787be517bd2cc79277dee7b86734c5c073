@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "872871a6_c65ed88e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-04T18:05:54Z",
+      "side": 1,
+      "message": "I guess these formulas are still repeated a lot... I defer to you if you\u0027d like to make a method to compute or not. Could take in the list of announcements or something to make it more data agnostic.",
+      "revId": "45b887787be517bd2cc79277dee7b86734c5c073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
