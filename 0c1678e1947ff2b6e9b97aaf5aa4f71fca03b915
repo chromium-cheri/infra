@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ddf200a_af243624",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-06-04T03:42:41Z",
+      "side": 1,
+      "message": "Dimensions usually have more rows than other columns. If we print it into the same table, other columns seems too sparse. Not sure if this is good for usability. Some solutions I am thinking:\n- only print dut_* labels.\n- add a sub-sub-command to output dimension details.\nAny input?",
+      "range": {
+        "startLine": 214,
+        "startChar": 3,
+        "endLine": 220,
+        "endChar": 4
+      },
+      "revId": "0c1678e1947ff2b6e9b97aaf5aa4f71fca03b915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
