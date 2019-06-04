@@ -16,6 +16,24 @@
       "revId": "4caa5787cccadbb51415697e1500b9e0b62d1ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e183b6_8831c9a5",
+        "filename": "appengine/monorail/businesslogic/test/work_env_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 2815,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-04T18:33:03Z",
+      "side": 1,
+      "message": "I didn\u0027t use fake classes because I didn\u0027t see the point. ExpungeUsers is almost 100% calls to service level methods. \nNothing further down the process depends on modifications made by these service Expunge... Methods, which might require us to write testing.fake versions so that the method calling them can be properly tested.\n\nI feel like if we create and use testing.fake Expunge methods here, we would really just be testing the correctness of these fake functions.\n\nIf you think we should create and use fake Expunge methods, I\u0027m fine with that.",
+      "parentUuid": "8a5a71d7_ece140dc",
+      "revId": "4caa5787cccadbb51415697e1500b9e0b62d1ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
