@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b27fd0e_15603329",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-06-04T00:17:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "397c134b_112b80f0",
+      "range": {
+        "startLine": 312,
+        "startChar": 37,
+        "endLine": 312,
+        "endChar": 55
+      },
+      "revId": "a7d5b4a010bf73f9619664b6c1a3debc51da87f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "21e2fe8e_2039e282",
         "filename": "recipes/recipes/cros_flash_scheduler.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "a7d5b4a010bf73f9619664b6c1a3debc51da87f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f713f250_d50bb556",
+        "filename": "recipes/recipes/cros_flash_scheduler.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-06-04T00:17:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21e2fe8e_2039e282",
+      "range": {
+        "startLine": 313,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 31
+      },
+      "revId": "a7d5b4a010bf73f9619664b6c1a3debc51da87f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
