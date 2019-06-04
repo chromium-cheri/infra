@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "263771a5_1293942e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-04T18:11:18Z",
+      "side": 1,
+      "message": "Ok. I think this is just a case of confusing naming then. \"retired\" to me reads like it\u0027s saying \"is the table retired or not\" a poor persons \"isRetired\" if you were going for Java like naming.  If this was something like \"showRetireColumn\" then it\u0027d be really clear what you\u0027re controlling and why it\u0027s a table level property and not a row / per announcement thing. Especially when we don\u0027t have extensive documentation explaining each property and method, good naming can help self-document. I at least, tend to try to guess at meaning and function from names. So when it\u0027s easy to get it wrong I get confused at first.",
+      "parentUuid": "49407451_b77082ef",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "b919d29be8e279d545406b38e9af2c69867db60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0b667f40_e8db5a63",
         "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
         "patchSetId": 3
