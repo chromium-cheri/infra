@@ -16,6 +16,24 @@
       "revId": "45b887787be517bd2cc79277dee7b86734c5c073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d9efa8_7f31e279",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-04T18:42:15Z",
+      "side": 1,
+      "message": "I don\u0027t mind some repetition in tests. I\u0027d prefer to keep this instantly understandable rather than call a common function that readers would have to scroll around for.",
+      "parentUuid": "872871a6_c65ed88e",
+      "revId": "45b887787be517bd2cc79277dee7b86734c5c073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
