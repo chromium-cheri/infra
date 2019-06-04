@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bed86fae_d58d2bbc",
+        "filename": "crdx/chopsui-npm/elements/chops-button/chops-button.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-04T22:21:31Z",
+      "side": 1,
+      "message": "Nit: Rather than naming these variables like and dark would it make sense to make them text and bg color? \n\nI\u0027m thinking that if someone wanted a light colored button with dark text, then the light/darkness would be switched, which feels odd.",
+      "range": {
+        "startLine": 12,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "604f27adf962c7cb065e25773482b528f1c46361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be769022_6301ab5f",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-04T22:21:31Z",
+      "side": 1,
+      "message": "FYI, this is something that can be done later, maybe when we merge components, but for Monorail\u0027s checkbox we had to add some additional focus styles to make sure the checkbox still visually showed when the use selected it for focus: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/chops/chops-checkbox/chops-checkbox.js?l\u003d55",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "604f27adf962c7cb065e25773482b528f1c46361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12392ebe_648997ff",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-04T22:21:31Z",
+      "side": 1,
+      "message": "The relationship between the dark color and the bg/fg color here is a bit unclear to me. Would it be possible to simplify these variables to a list that represents the different states clearly? ie: \n\n--chops-checkbox-background-color\n--chops-checkbox-border-color\n\n--chops-checkbox-checked-color",
+      "range": {
+        "startLine": 53,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "604f27adf962c7cb065e25773482b528f1c46361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f009c1_0751b1a0",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-04T22:21:31Z",
+      "side": 1,
+      "message": "Thanks for changing the style on these elements as well.",
+      "revId": "604f27adf962c7cb065e25773482b528f1c46361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
