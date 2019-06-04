@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "906c6e66_8def3cc8",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-04T23:50:58Z",
+      "side": 1,
+      "message": "Is \"MonorailTSMon\" used anywhere as a variable? If this import is only added to get the side effects from monorail-ts-mon.js, then you can potentially do just: \n\nimport \u0027../../../monitoring/monorail-ts-mon.js\u0027",
+      "range": {
+        "startLine": 7,
+        "startChar": 7,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "69ce007d23d4a3b6cbfa998945f70835d172cc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e9e4af9_1b49ee0f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-04T23:50:58Z",
+      "side": 1,
+      "message": "Nit: semicolon",
+      "range": {
+        "startLine": 7,
+        "startChar": 65,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "69ce007d23d4a3b6cbfa998945f70835d172cc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7548a6a_fdd6b145",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-04T23:50:58Z",
+      "side": 1,
+      "message": "This is probably out of scope for this CL, but in the future, we could potentially update window.getTSMonClient to export using ES modules instead of setting globals on window.",
+      "range": {
+        "startLine": 307,
+        "startChar": 6,
+        "endLine": 307,
+        "endChar": 29
+      },
+      "revId": "69ce007d23d4a3b6cbfa998945f70835d172cc5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
