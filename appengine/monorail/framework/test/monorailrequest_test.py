@@ -152,13 +152,14 @@ class MonorailRequestUnitTest(unittest.TestCase):
     self.assert_(isinstance(value, int))
     self.assertEqual(notice_id, value)
 
-  def testGetIntParam_ConvertsQueryParamToLong(self):
+  def testGetIntParam_ConvertsLongQueryParamToInt(self):
+    # Previously tested converting to long(), updated to int() for Py3.
     notice_id = 12345678901234567890
     mr = testing_helpers.MakeMonorailRequest(
         path='/foo?notice=%s' % notice_id)
 
     value = mr.GetIntParam('notice')
-    self.assertTrue(isinstance(value, long))
+    self.assertTrue(isinstance(value, int))
     self.assertEqual(notice_id, value)
 
   def testGetIntListParam_NoParam(self):
