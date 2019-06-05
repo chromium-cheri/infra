@@ -4,9 +4,12 @@
 
 import {LitElement, html, css} from 'lit-element';
 import {prpcClient} from 'prpc-client-instance.js';
+
 import './chops-chart.js';
 
 const DEFAULT_NUM_DAYS = 90;
+const SECONDS_IN_DAY = 24 * 60 * 60;
+const MAX_QUERY_SIZE = 90;
 const CHART_OPTIONS = {
   animation: false,
   responsive: true,
@@ -52,6 +55,8 @@ export default class MrChart extends LitElement {
       values: {type: Array},
       unsupportedFields: {type: Array},
       searchLimitReached: {type: Boolean},
+      maxQuerySizeReached: {type: Boolean},
+      dateRangeNotLegal: {type: Boolean},
       dateRange: {type: Number},
       frequency: {type: Number},
     };
@@ -68,7 +73,7 @@ export default class MrChart extends LitElement {
         max-width: 100%;
       }
       div#options {
-        max-width: 480px;
+        max-width: 720px;
         margin: 2em auto;
         text-align: center;
       }
@@ -88,7 +93,7 @@ export default class MrChart extends LitElement {
         text-align: center;
         margin-bottom: 5px;
       }
-      div#options #align #time {
+      div#options #align .time {
         display: inline-block;
         width: 50%;
       }
@@ -102,7 +107,7 @@ export default class MrChart extends LitElement {
       .choice.checked {
         background: var(--chops-blue-50);
       }
-      p#search-limit-message {
+      p .warning-message {
         display: none;
         font-size: 1.25em;
         padding: 0.25em;
@@ -142,9 +147,15 @@ export default class MrChart extends LitElement {
           value=${this.progress}
           ?hidden=${doneLoading}
         >Loading chart...</progress>
-        <p id="search-limit-message" ?hidden=${!this.searchLimitReached}>
+        <p class="warning-message" ?hidden=${!this.searchLimitReached}>
           Note: Some results are not being counted.
           Please narrow your query.
+        </p>
+        <p class="warning-message" ?hidden=${!this.maxQuerySizeReached}>
+          Your query is too wide. Only showing ${MAX_QUERY_SIZE} weeks from end date.
+        </p>
+        <p class="warning-message" ?hidden=${!this.dateRangeNotLegal}>
+          Your requested date range does not exist. Showing ${MAX_QUERY_SIZE} days from end date.
         </p>
         <div id="align">
           <div id="frequency">
@@ -164,15 +175,27 @@ export default class MrChart extends LitElement {
               </chops-button>
             </div>
           </div>
-          <div id="time">
+          <div class="time">
+            <label for="start-date">Choose start date:</label>
+            <br />
+            <input
+              type="date"
+              id="start_date"
+              name="start_date"
+              .value=${this.startDate && this.startDate.toISOString().substr(0, 10)}
+              ?disabled=${!(doneLoading || this.maxQuerySizeReached || this.dateRangeNotLegal)}
+              @change=${this._onEndDateChanged}
+            />
+          </div>
+          <div class="time">
             <label for="end-date">Choose end date:</label>
             <br />
             <input
               type="date"
-              id="end-date"
-              name="end-date"
+              id="end_date"
+              name="end_date"
               .value=${this.endDate && this.endDate.toISOString().substr(0, 10)}
-              ?disabled=${!doneLoading}
+              ?disabled=${!(doneLoading || this.maxQuerySizeReached || this.dateRangeNotLegal)}
               @change=${this._onEndDateChanged}
             />
           </div>
@@ -187,8 +210,11 @@ export default class MrChart extends LitElement {
     this.values = [];
     this.indices = [];
     this.unsupportedFields = [];
-    this.endDate = MrChart.getEndDate();
-    this.dateRange = 90;
+    this.startDate = MrChart.getDateFromToday('start_date',DEFAULT_NUM_DAYS+1);
+    this.endDate = MrChart.getDateFromToday('end_date');
+    this.dateRange = Math.floor((this.endDate - this.startDate) / (1000 * SECONDS_IN_DAY));
+    this.dateRangeNotLegal = this.dateRange < 0 ? true : false;
+    this.maxQuerySizeReached = this.dateRange >= MAX_QUERY_SIZE * 7 ? true : false;
     this.frequency = 7;
   }
 
@@ -204,23 +230,54 @@ export default class MrChart extends LitElement {
     await import(/* webpackChunkName: "chartjs" */ 'chart.js/dist/Chart.min.js');
 
     this.dispatchEvent(new Event('chartLoaded'));
-    this._fetchData(this.endDate);
+    this._fetchData(this.startDate, this.endDate);
   }
 
+  // Fetch corresponding data when start date or end date changes
   _onEndDateChanged(e) {
     const value = e.target.value;
-    this.endDate = MrChart.dateStringToDate(value);
-    this._fetchData(this.endDate);
+    const id = e.target.id;
 
+    //TODO: add protection to invalid queries
+    if (e.target.id == 'end_date')
+      this.endDate = MrChart.dateStringToDate(value);
+    else
+      this.startDate = MrChart.dateStringToDate(value);
+
+    this._fetchData(this.startDate, this.endDate);
     const urlParams = MrChart.getSearchParams();
 
     // TODO(zhangtiff): Integrate with frontend routing once charts is part of the SPA.
-    urlParams.set('end_date', value);
+    urlParams.set(e.target.id, value);
     const newUrl = `${location.protocol}//${location.host}${location.pathname}?${urlParams.toString()}`;
     window.history.pushState({}, '', newUrl);
   }
 
-  async _fetchData(endDate) {
+  async _fetchData(startDate, endDate) {
+    this.dateRange = Math.floor((this.endDate - this.startDate) / (1000 * SECONDS_IN_DAY));
+    this.frequency = this.dateRange === 30 ? 1 : 7;
+
+    if (this.dateRange < 0) {
+      this.frequency = 7;
+      this.dateRangeNotLegal = true;
+      this.maxQuerySizeReached = false;
+      this.dateRange = MAX_QUERY_SIZE;
+    } else {
+      this.dateRangeNotLegal = false;
+      if (this.dateRange >= MAX_QUERY_SIZE * 7) {
+        this.frequency = 7;
+        this.maxQuerySizeReached = true;
+        this.dateRange = MAX_QUERY_SIZE * 7;
+      } else {
+        this.maxQuerySizeReached = false;
+        if (this.dateRange < MAX_QUERY_SIZE) {
+          this.frequency = 1;
+        } else {
+          this.frequency = 7;
+        }
+      }
+    }
+
     // Reset chart variables except indices.
     this.progress = 0.05;
 
@@ -300,9 +357,10 @@ export default class MrChart extends LitElement {
   // Change date range and frequency based on button clicked
   _setDateRange(dateRange) {
     if (this.dateRange !== dateRange) {
-      this.dateRange = dateRange;
-      this.frequency = dateRange === 30 ? 1 : 7;
-      this._fetchData(this.endDate);
+      const d = new Date();
+      d.setDate(this.endDate.getDate() - dateRange);
+      this.startDate = d;
+      this._fetchData(this.startDate, this.endDate);
     }
   }
 
@@ -328,10 +386,9 @@ export default class MrChart extends LitElement {
       throw new Error('endDate required');
     }
     const endTimeSeconds = Math.round(endDate.getTime() / 1000);
-    const secondsInDay = 24 * 60 * 60;
     const timestampsChronological = [];
     for (let i = 0; i < numDays; i += frequency) {
-      timestampsChronological.unshift(endTimeSeconds - (secondsInDay * i));
+      timestampsChronological.unshift(endTimeSeconds - (SECONDS_IN_DAY * i));
     }
     return timestampsChronological;
   }
@@ -357,15 +414,16 @@ export default class MrChart extends LitElement {
   }
 
   // Returns a Date taken from end_date URL param, defaults to current date.
-  static getEndDate() {
+  static getDateFromToday(paramID, diff=0) {
     const urlParams = MrChart.getSearchParams();
-    if (urlParams.has('end_date')) {
-      const date = MrChart.dateStringToDate(urlParams.get('end_date'));
+    if (urlParams.has(paramID)) {
+      const date = MrChart.dateStringToDate(urlParams.get(paramID));
       if (date) {
         return date;
       }
     }
     const today = new Date();
+    today.setDate(today.getDate() - diff);
     today.setHours(23);
     today.setMinutes(59);
     today.setSeconds(59);
