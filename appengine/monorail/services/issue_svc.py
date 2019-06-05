@@ -102,7 +102,8 @@ ATTACHMENT_COLS = [
 ISSUERELATION_COLS = ['issue_id', 'dst_issue_id', 'kind', 'rank']
 ABBR_ISSUERELATION_COLS = ['dst_issue_id', 'rank']
 DANGLINGRELATION_COLS = [
-    'issue_id', 'dst_issue_project', 'dst_issue_local_id', 'kind']
+    'issue_id', 'dst_issue_project', 'dst_issue_local_id',
+    'ext_issue_identifier', 'kind']
 ISSUEUPDATE_COLS = [
     'id', 'issue_id', 'comment_id', 'field', 'old_value', 'new_value',
     'added_user_id', 'removed_user_id', 'custom_field_name']
@@ -341,14 +342,14 @@ class IssueTwoLevelCache(caches.AbstractTwoLevelCache):
         if kind == 'blockedon':
           dst_issue.blocking_iids.append(issue_id)
 
-    for issue_id, dst_issue_proj, dst_issue_id, kind in dangling_relation_rows:
+    for issue_id, dst_issue_proj, dst_issue_id, ext_id, kind in dangling_relation_rows:
       src_issue = results_dict.get(issue_id)
       if kind == 'blockedon':
         src_issue.dangling_blocked_on_refs.append(
-            tracker_bizobj.MakeDanglingIssueRef(dst_issue_proj, dst_issue_id))
+            tracker_bizobj.MakeDanglingIssueRef(dst_issue_proj, dst_issue_id, ext_id))
       elif kind == 'blocking':
         src_issue.dangling_blocking_refs.append(
-            tracker_bizobj.MakeDanglingIssueRef(dst_issue_proj, dst_issue_id))
+            tracker_bizobj.MakeDanglingIssueRef(dst_issue_proj, dst_issue_id, ext_id))
       else:
         logging.warn('unhandled danging relation kind %r', kind)
         continue
@@ -1093,6 +1094,10 @@ class IssueService(object):
         delta = {key: val for key, val in delta.iteritems()
                  if key in update_cols}
       self.issue_tbl.Update(cnxn, delta, id=issue.issue_id, commit=False)
+    print '*' * 200
+    print 'STEP TF UP KYLE'
+    print '(in UpdateIssues)'
+    print issues
 
     if not update_cols:
       self._UpdateIssuesLabels(cnxn, issues, commit=False)
@@ -1245,11 +1250,31 @@ class IssueService(object):
       for dst_issue_id in issue.blocking_iids:
         blocking_rows.append((dst_issue_id, issue.issue_id, 'blockedon'))
       for dst_ref in issue.dangling_blocked_on_refs:
-        dangling_relation_rows.append((
-            issue.issue_id, dst_ref.project, dst_ref.issue_id, 'blockedon'))
+        print '\n'*10
+        print 'in _UpdateIssuesRelation...'
+        print dst_ref
+        print '\n'*10
+        if dst_ref.ext_issue_identifier:
+          dangling_relation_rows.append((
+              issue.issue_id, dst_ref.ext_issue_identifier, 0,
+              dst_ref.ext_issue_identifier, 'blockedon'))
+        else:
+          dangling_relation_rows.append((
+              issue.issue_id, dst_ref.project, dst_ref.issue_id,
+              None, 'blockedon'))
       for dst_ref in issue.dangling_blocking_refs:
-        dangling_relation_rows.append((
-            issue.issue_id, dst_ref.project, dst_ref.issue_id, 'blocking'))
+        print '\n'*10
+        print 'in _UpdateIssuesRelation...'
+        print dst_ref
+        print '\n'*10
+        if dst_ref.ext_issue_identifier:
+          dangling_relation_rows.append((
+              issue.issue_id, dst_ref.ext_issue_identifier, 0,
+              dst_ref.ext_issue_identifier, 'blocking'))
+        else:
+          dangling_relation_rows.append((
+              issue.issue_id, dst_ref.project, dst_ref.issue_id,
+              dst_ref.ext_issue_identifier, 'blocking'))
       if issue.merged_into:
         relation_rows.append((
             issue.issue_id, issue.merged_into, 'mergedinto', None))
@@ -1268,8 +1293,13 @@ class IssueService(object):
         cnxn, issue_id=[issue.issue_id for issue in issues], commit=False)
     self.issuerelation_tbl.InsertRows(
         cnxn, ISSUERELATION_COLS, relation_rows, ignore=True, commit=commit)
+    # TODO(CL): Figure out how delete works with ext refs...
+    print 'OSTENSIBLY DELETING...'
     self.danglingrelation_tbl.Delete(
         cnxn, issue_id=[issue.issue_id for issue in issues], commit=False)
+
+    print 'dangling_relation_rows'
+    print dangling_relation_rows
     self.danglingrelation_tbl.InsertRows(
         cnxn, DANGLINGRELATION_COLS, dangling_relation_rows, ignore=True,
         commit=commit)
@@ -1454,6 +1484,16 @@ class IssueService(object):
         cnxn, self, issue, delta, config)
     iids_to_invalidate.update(impacted_iids)
 
+    print '*'*200
+    print 'DELTA:' + '-'*50
+    print delta
+    print '\n'*4
+    print 'AMENDMENTS:' + '-'*50
+    print amendments
+    print 'ISSUE:' + '-'*50
+    print issue
+    print '*'*200
+
     # If this was a no-op with no comment, bail out and don't save,
     # invalidate, or re-index anything.
     if (not amendments and (not comment or not comment.strip()) and
@@ -1487,8 +1527,20 @@ class IssueService(object):
     if old_components != set(issue.component_ids):
       issue.component_modified_timestamp = timestamp
 
+    print '*'*200
+    print 'ABOUT TO UPDATE ISSUE: -------------------------------'
+    print issue
+    print '*'*200
+
     # Store the issue in SQL.
     self.UpdateIssue(cnxn, issue, commit=False, invalidate=False)
+
+    print '*'*50
+    print issue
+    print '*'*50
+    print delta
+    print '*'*50
+
 
     comment_pb = self.CreateIssueComment(
         cnxn, issue, reporter_id, comment, amendments=amendments,

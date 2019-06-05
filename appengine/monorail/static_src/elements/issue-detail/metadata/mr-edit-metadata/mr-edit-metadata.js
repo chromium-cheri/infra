@@ -779,6 +779,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
       });
     }
 
+    console.log('delta', result)
     return result;
   }
 

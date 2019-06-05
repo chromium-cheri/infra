@@ -127,7 +127,6 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
       users_by_id = framework_views.MakeAllUserViews(
           mc.cnxn, self.services.user, users_involved_in_issue)
       framework_views.RevealAllEmailsToMembers(mc.auth, project, users_by_id)
-
     with mc.profiler.Phase('converting to response objects'):
       response = issues_pb2.IssueResponse()
       response.issue.CopyFrom(converters.ConvertIssue(
