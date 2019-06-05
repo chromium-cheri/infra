@@ -1,0 +1,76 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "914187f1_bd054632",
+        "filename": "3pp/ncurses/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-06-05T00:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "143b3f86_9cfbc853",
+      "range": {
+        "startLine": 50,
+        "startChar": 2,
+        "endLine": 50,
+        "endChar": 6
+      },
+      "revId": "ace5b2c26f95585a0910674ab36291fcb2d1d0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "82e1d517_e1248434",
+        "filename": "3pp/ncurses/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-06-05T00:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82c66f46_4c56a6c0",
+      "range": {
+        "startLine": 50,
+        "startChar": 43,
+        "endLine": 50,
+        "endChar": 54
+      },
+      "revId": "ace5b2c26f95585a0910674ab36291fcb2d1d0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ce163a6c_72ed01ed",
+        "filename": "3pp/ncurses/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-06-05T00:26:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14abbddd_1adf520a",
+      "range": {
+        "startLine": 50,
+        "startChar": 62,
+        "endLine": 50,
+        "endChar": 72
+      },
+      "revId": "ace5b2c26f95585a0910674ab36291fcb2d1d0b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
