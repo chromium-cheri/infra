@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "3ee8044f_4e33bcc6",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-05T19:34:25Z",
+      "side": 1,
+      "message": "only at most one of -bots and -tasks -accounts can be specified it seems; script should error out if user supplies both.",
+      "revId": "0c1678e1947ff2b6e9b97aaf5aa4f71fca03b915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8ddf200a_af243624",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
         "patchSetId": 6
@@ -22,6 +39,30 @@
       "revId": "0c1678e1947ff2b6e9b97aaf5aa4f71fca03b915",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa419f85_c7d7fcc3",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-05T19:34:25Z",
+      "side": 1,
+      "message": "The current format is fine for now.",
+      "parentUuid": "8ddf200a_af243624",
+      "range": {
+        "startLine": 214,
+        "startChar": 3,
+        "endLine": 220,
+        "endChar": 4
+      },
+      "revId": "0c1678e1947ff2b6e9b97aaf5aa4f71fca03b915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
