@@ -28,6 +28,11 @@ func getApplication() *cli.Application {
 		Commands: []*subcommands.Command{
 			subcommands.CmdHelp,
 			cmd.Enumerate,
+			cmd.SkylabBackend,
+		},
+		EnvVars: map[string]subcommands.EnvVarDefinition{
+			"SWARMING_SERVER":    {ShortDesc: "Swarming server in which to create child skylab tasks."},
+			"SWARMING_AUTH_JSON": {ShortDesc: "Path to swarming auth json credentials."},
 		},
 	}
 }
