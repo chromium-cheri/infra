@@ -132,6 +132,23 @@
       "revId": "2ac87378de7e69f0655cacfb99c9a6a295a9a272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "00d0e0e0_73b9b726",
+        "filename": "third_party_packages/ncurses/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-06-05T01:28:05Z",
+      "side": 1,
+      "message": "gcc-4.9 isn\u0027t available when compiling for linux-arm64:\nhttps://ci.chromium.org/p/infra-internal/builders/prod/3pp%20linux-arm64/1397",
+      "revId": "2ac87378de7e69f0655cacfb99c9a6a295a9a272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
