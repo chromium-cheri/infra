@@ -90,7 +90,7 @@ describe('mr-chart', () => {
       sinon.stub(MrChart, 'makeTimestamps').callsFake((endDate) => {
         return originalMakeTimestamps(endDate, 1, 6);
       });
-      sinon.stub(MrChart, 'getEndDate').callsFake(() => {
+      sinon.stub(MrChart, 'getDateFromToday').callsFake((endDate) => {
         return new Date(Date.UTC(2018, 10, 3, 23, 59, 59));
       });
 
@@ -101,7 +101,7 @@ describe('mr-chart', () => {
     afterEach(() => {
       MrChart.getSearchParams.restore();
       MrChart.makeTimestamps.restore();
-      MrChart.getEndDate.restore();
+      MrChart.getDateFromToday.restore();
     });
 
     it('makes a series of XHR calls', async () => {
@@ -163,6 +163,51 @@ describe('mr-chart', () => {
     });
   });
 
+  describe('start date change detection', () => {
+    beforeEach(async () => {
+      await chartLoadedPromise;
+
+      sinon.spy(window.history, 'pushState');
+      sinon.spy(element, '_fetchData');
+    });
+
+    afterEach(() => {
+      element._fetchData.restore();
+      window.history.pushState.restore();
+    });
+
+    it('illegal query: start_date is greater than end_date', async () => {
+      await element.updateComplete;
+
+      const startDateInput = element.shadowRoot.querySelector('#start_date');
+      startDateInput.value = '2019-11-06';
+
+      const event = new Event('change');
+      startDateInput.dispatchEvent(event);
+
+      sinon.assert.calledOnce(element._fetchData);
+      assert.equal(element.dateRange, 90);
+      assert.equal(element.frequency, 7);
+      assert.equal(element.dateRangeNotLegal, true);
+    });
+
+    it('illegal query: end_date - start_date requires more than 90 queries',
+      async () => {
+        await element.updateComplete;
+
+        const startDateInput = element.shadowRoot.querySelector('#start_date');
+        startDateInput.value = '2016-10-03';
+
+        const event = new Event('change');
+        startDateInput.dispatchEvent(event);
+
+        sinon.assert.calledOnce(element._fetchData);
+        assert.equal(element.dateRange, 90 * 7);
+        assert.equal(element.frequency, 7);
+        assert.equal(element.maxQuerySizeReached, true);
+      });
+  });
+
   describe('end date change detection', () => {
     beforeEach(async () => {
       await chartLoadedPromise;
@@ -179,7 +224,7 @@ describe('mr-chart', () => {
     it('changes URL param when end_date input changes', async () => {
       await element.updateComplete;
 
-      const endDateInput = element.shadowRoot.querySelector('#end-date');
+      const endDateInput = element.shadowRoot.querySelector('#end_date');
       endDateInput.value = '2017-10-02';
 
       const event = new Event('change');
@@ -190,8 +235,6 @@ describe('mr-chart', () => {
         sinon.match('end_date=2017-10-02'));
 
       sinon.assert.calledOnce(element._fetchData);
-      const endDate = new Date(Date.UTC(2017, 9, 2, 23, 59, 59));
-      sinon.assert.calledWith(element._fetchData, endDate);
     });
   });
 
@@ -203,22 +246,29 @@ describe('mr-chart', () => {
     it('visible based on loading progress', async () => {
       await element.updateComplete;
       const progressBar = element.shadowRoot.querySelector('progress');
-      const endDateInput = element.shadowRoot.querySelector('#end-date');
+      const startDateInput = element.shadowRoot.querySelector('#start_date');
+      const endDateInput = element.shadowRoot.querySelector('#end_date');
 
       assert.isFalse(progressBar.hasAttribute('hidden'));
       assert.equal(progressBar.value, 0.05);
-      assert.isTrue(endDateInput.disabled);
+      // assert.isTrue(endDateInput.disabled);
 
-      const endDate = new Date(Date.UTC(2018, 10, 3, 23, 59, 59));
-      await element._fetchData(endDate);
+      startDateInput.value = '2017-10-03';
+      endDateInput.value = '2018-10-03';
+
+      const event = new Event('change');
+      startDateInput.dispatchEvent(event);
+      endDateInput.dispatchEvent(event);
+
+      await element._fetchData();
       await element.updateComplete;
 
       assert.isTrue(progressBar.hasAttribute('hidden'));
       assert.equal(progressBar.value, 1);
       assert.isFalse(endDateInput.disabled);
 
-      const endDate2 = new Date(Date.UTC(2018, 5, 3, 23, 59, 59));
-      const fetchDataPromise = element._fetchData(endDate2);
+      element.endDate = new Date(Date.UTC(2018, 5, 3, 23, 59, 59));
+      const fetchDataPromise = element._fetchData();
       await element.updateComplete;
 
       // Values are reset on second call.
@@ -234,7 +284,6 @@ describe('mr-chart', () => {
       assert.isFalse(endDateInput.disabled);
     });
   });
-
 
   describe('static methods', () => {
     describe('sortInBisectOrder', () => {
@@ -313,7 +362,7 @@ describe('mr-chart', () => {
       });
     });
 
-    describe('getEndDate', () => {
+    describe('getDateFromToday', () => {
       let clock;
 
       beforeEach(() => {
@@ -335,7 +384,7 @@ describe('mr-chart', () => {
         // Time sanity check.
         assert.equal(Math.round(expectedDate.getTime() / 1e3), 1541289599);
 
-        const actual = MrChart.getEndDate();
+        const actual = MrChart.getDateFromToday('end_date');
         assert.equal(actual.getTime(), expectedDate.getTime());
       });
 
@@ -347,7 +396,8 @@ describe('mr-chart', () => {
         expectedDate.setMinutes(59);
         expectedDate.setSeconds(59);
 
-        assert.equal(MrChart.getEndDate().getTime(), expectedDate.getTime());
+        assert.equal(MrChart.getDateFromToday('end_date').getTime(),
+          expectedDate.getTime());
       });
 
       it('returns EOD of URL param is empty', () => {
@@ -360,7 +410,8 @@ describe('mr-chart', () => {
         expectedDate.setMinutes(59);
         expectedDate.setSeconds(59);
 
-        assert.equal(MrChart.getEndDate().getTime(), expectedDate.getTime());
+        assert.equal(MrChart.getDateFromToday('end_date').getTime(),
+          expectedDate.getTime());
       });
     });
 
