@@ -90,7 +90,7 @@ export class MrIssuePage extends connectStore(LitElement) {
           background: var(--monorail-metadata-toggled-bg);
           border-right: var(--chops-normal-border);
           border-bottom: var(--chops-normal-border);
-          width: 16%;
+          width: 24em;
           min-width: 256px;
           flex-grow: 0;
           flex-shrink: 0;
