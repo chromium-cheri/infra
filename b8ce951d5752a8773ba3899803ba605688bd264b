@@ -22,6 +22,30 @@
       "revId": "b8ce951d5752a8773ba3899803ba605688bd264b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4b487c3_1504b9e4",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/pre_compile_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 427,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-05T20:34:54Z",
+      "side": 1,
+      "message": "See docstring of the function. \n\nfailures_with_existing_group[step_ui_name][output_target] saves the group_build_id of the failed output_target",
+      "parentUuid": "b6a6ed9f_b8d5bca1",
+      "range": {
+        "startLine": 426,
+        "startChar": 14,
+        "endLine": 427,
+        "endChar": 26
+      },
+      "revId": "b8ce951d5752a8773ba3899803ba605688bd264b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
