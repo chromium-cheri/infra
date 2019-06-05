@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f65e5e91_9fb4ad58",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-05T23:31:37Z",
+      "side": 1,
+      "message": "Instead of having this as a property, could you compute this as a variable at the beginning of the render() function using the data you already have?",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "49cd4302ec4ddbd146fc95b456283afec972fd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36aed1ae_40b79b73",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-05T23:31:37Z",
+      "side": 1,
+      "message": "Not sure if people will immediately get what \u0027wide\u0027 means here - what about \"Your date range is too long\"?",
+      "range": {
+        "startLine": 154,
+        "startChar": 10,
+        "endLine": 154,
+        "endChar": 32
+      },
+      "revId": "49cd4302ec4ddbd146fc95b456283afec972fd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ce2e12a_d23a1b7a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-05T23:31:37Z",
+      "side": 1,
+      "message": "Should be \u003d\u003d\u003d\n\n(usually we use \u003d\u003d\u003d everywhere to avoid the pitfalls of \u003d\u003d)",
+      "range": {
+        "startLine": 237,
+        "startChar": 20,
+        "endLine": 237,
+        "endChar": 22
+      },
+      "revId": "49cd4302ec4ddbd146fc95b456283afec972fd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54b13637_3bf51219",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-05T23:31:37Z",
+      "side": 1,
+      "message": "Could this maybe be \"protection against illegal queries\"?\n\nAlso it might be helpful to add a couple more comments below, like:\n\n// Case where start_date is after end_date\n\n// Case where the specified date range is too long",
+      "range": {
+        "startLine": 254,
+        "startChar": 50,
+        "endLine": 254,
+        "endChar": 79
+      },
+      "revId": "49cd4302ec4ddbd146fc95b456283afec972fd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b4f26ce_cecfeeed",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-05T23:31:37Z",
+      "side": 1,
+      "message": "Nit: extra space at end of line here",
+      "range": {
+        "startLine": 414,
+        "startChar": 60,
+        "endLine": 414,
+        "endChar": 61
+      },
+      "revId": "49cd4302ec4ddbd146fc95b456283afec972fd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca390b07_bb990b0a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-05T23:31:37Z",
+      "side": 1,
+      "message": "Nit: delete 1 D here",
+      "range": {
+        "startLine": 415,
+        "startChar": 32,
+        "endLine": 415,
+        "endChar": 34
+      },
+      "revId": "49cd4302ec4ddbd146fc95b456283afec972fd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae250a97_43318af4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-05T23:31:37Z",
+      "side": 1,
+      "message": "Do you think it\u0027d be cleaner to break this out into 2 helper methods? One to get the date from the URL params, and one to subtract the diff from it?",
+      "range": {
+        "startLine": 417,
+        "startChar": 0,
+        "endLine": 429,
+        "endChar": 13
+      },
+      "revId": "49cd4302ec4ddbd146fc95b456283afec972fd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
