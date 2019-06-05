@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "52c5b101_0102ac74",
+        "filename": "crdx/chopsui-npm/elements/chops-button/chops-button.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bed86fae_d58d2bbc",
+      "range": {
+        "startLine": 12,
+        "startChar": 30,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "604f27adf962c7cb065e25773482b528f1c46361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be769022_6301ab5f",
         "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
         "patchSetId": 20
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "50fe82dd_cb4efccd",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "I\u0027ll leave the CSS up to you if that\u0027s ok.",
+      "parentUuid": "be769022_6301ab5f",
+      "range": {
+        "startLine": 15,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 23
+      },
+      "revId": "604f27adf962c7cb065e25773482b528f1c46361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12392ebe_648997ff",
         "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
         "patchSetId": 20
@@ -68,6 +116,30 @@
       "revId": "604f27adf962c7cb065e25773482b528f1c46361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1eb3ce_b7a15cd8",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 20
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12392ebe_648997ff",
+      "range": {
+        "startLine": 53,
+        "startChar": 24,
+        "endLine": 53,
+        "endChar": 51
+      },
+      "revId": "604f27adf962c7cb065e25773482b528f1c46361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

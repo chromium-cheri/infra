@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "8ddb8eed_563dab7f",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Clicking a disabled checkbox does not dispatch the change event.\nhttps://jsbin.com/fejikapale/edit?html,js,console,output",
+      "parentUuid": "64a8f475_f250df96",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0902f2b8_380616c6",
         "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.test.js",
         "patchSetId": 17
@@ -33,6 +51,24 @@
       "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a16641_0815608a",
+        "filename": "crdx/chopsui-npm/elements/chops-checkbox/chops-checkbox.test.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0902f2b8_380616c6",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "46eb854f_5fde4192",
+        "filename": "crdx/chopsui-npm/elements/chops-input/chops-input.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf7284bf_ada685a0",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b0730e99_fd48a6aa",
         "filename": "crdx/chopsui-npm/elements/chops-input/chops-input.test.js",
         "patchSetId": 17
@@ -67,6 +121,24 @@
       "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aec251c_d51095dc",
+        "filename": "crdx/chopsui-npm/elements/chops-input/chops-input.test.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0730e99_fd48a6aa",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "ea356b93_c6b3cdd4",
+        "filename": "crdx/chopsui-npm/elements/chops-loading/chops-loading.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Added comments and demos.",
+      "parentUuid": "b96956f0_060483f8",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6362803e_48804e96",
         "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.js",
         "patchSetId": 17
@@ -98,6 +188,24 @@
       "writtenOn": "2019-06-03T21:30:03Z",
       "side": 1,
       "message": "Given the similarities to checkbox, should they share any code?",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f95589b_7aaf67a3",
+        "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Probably!\n\nTiffany, I\u0027m not sure of the best way to make the tests handle this dependency. WDYT of aliasing @chopsui/chops-checkbox in karma.conf.js, and avoiding calling customElements.define() again chops-checkbox in chops-checkbox.js?",
+      "parentUuid": "6362803e_48804e96",
       "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "1d1de1f8_7c3b0ff8",
+        "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "That was just what chromeperf needed, no good reason. :-)\nChopsSwitch now extends ChopsCheckbox.",
+      "parentUuid": "2ca30a3d_4bd1be2f",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a75fea6_15a39e93",
         "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.test.js",
         "patchSetId": 17
@@ -138,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "2df20ec9_65bfd4fe",
+        "filename": "crdx/chopsui-npm/elements/chops-switch/chops-switch.test.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a75fea6_15a39e93",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "80fc3bdd_5ee2205a",
         "filename": "crdx/chopsui-npm/elements/chops-textarea/chops-textarea.js",
         "patchSetId": 17
@@ -152,6 +296,24 @@
       "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15638d41_74a6a0ef",
+        "filename": "crdx/chopsui-npm/elements/chops-textarea/chops-textarea.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-06-05T19:18:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80fc3bdd_5ee2205a",
+      "revId": "a3b2473b695a2349a23aeacbbb4effc763abf743",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
