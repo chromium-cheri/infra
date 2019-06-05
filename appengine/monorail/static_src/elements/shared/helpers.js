@@ -45,3 +45,12 @@ export function equalsIgnoreCase(a, b) {
   if (!a || !b) return false;
   return a.toLowerCase() === b.toLowerCase();
 }
+
+export function userIsMember(userRef, projectName, usersProjects) {
+  if (!userRef || !userRef.displayName || !projectName) return false;
+  const userProjects = usersProjects.get(userRef.displayName);
+  if (!userProjects) return false;
+  return userProjects.ownerOf.includes(projectName) ||
+    userProjects.memberOf.includes(projectName) ||
+    userProjects.contributorTo.includes(projectName);
+}
