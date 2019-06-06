@@ -12,7 +12,6 @@ import (
 	"io"
 	"io/ioutil"
 	"log"
-	"net"
 	"net/http"
 	"os"
 	"strings"
@@ -24,9 +23,6 @@ import (
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/strpair"
 	"go.chromium.org/luci/common/errors"
-	"go.chromium.org/luci/common/retry"
-	"go.chromium.org/luci/common/retry/transient"
-	"google.golang.org/api/googleapi"
 
 	"infra/cmd/skylab/internal/flagx"
 	"infra/cmd/skylab/internal/site"
@@ -185,102 +181,6 @@ func toKeyvalMap(keyvals []string) (map[string]string, error) {
 		m[k] = v
 	}
 	return m, nil
-}
-
-// swarmingRetryableCodes defines error codes from swarming RPCs that are to be
-// considered transient and retryable.
-//
-// TODO(akeshet): This is duplicate with respect to package tasker.
-// Once all calls are ported to that client, delete this copy.
-var swarmingRetryableCodes = map[int]bool{
-	http.StatusInternalServerError: true, // 500
-	http.StatusBadGateway:          true, // 502
-	http.StatusServiceUnavailable:  true, // 503
-	http.StatusGatewayTimeout:      true, // 504
-	http.StatusInsufficientStorage: true, // 507
-}
-
-// swarmingRetryParams defines the retry strategy for handling transient errors
-// from swarming RPCs.
-//
-// TODO(akeshet): This is duplicate with respect to package tasker.
-// Once all calls are ported to that client, delete this copy.
-func swarmingRetryParams() retry.Iterator {
-	return &retry.ExponentialBackoff{
-		Limited: retry.Limited{
-			Delay:   500 * time.Millisecond,
-			Retries: 5,
-		},
-		Multiplier: 2,
-	}
-}
-
-// swarmingTagErrorIfTransient applies tags to swarming RPC errors that are
-// transient and should be retried.
-//
-// TODO(akeshet): This is duplicate with respect to package tasker.
-// Once all calls are ported to that client, delete this copy.
-func swarmingTagErrorIfTransient(err error) error {
-	if err == nil {
-		return err
-	}
-
-	if e, ok := err.(net.Error); ok && e.Temporary() {
-		return transient.Tag.Apply(err)
-	}
-
-	if e, ok := err.(*googleapi.Error); ok && swarmingRetryableCodes[e.Code] {
-		return transient.Tag.Apply(err)
-	}
-
-	return err
-}
-
-// swarmingCallWithRetries calls the given function, retrying transient swarming
-// errors, with swarming-appropriate backoff and delay.
-//
-// TODO(akeshet): This is duplicate with respect to package tasker.
-// Once all calls are ported to that client, delete this copy.
-func swarmingCallWithRetries(ctx context.Context, f func() error) error {
-	taggedFunc := func() error {
-		return swarmingTagErrorIfTransient(f())
-	}
-	return retry.Retry(ctx, transient.Only(swarmingRetryParams), taggedFunc, nil)
-}
-
-func getSwarmingResultsForTags(ctx context.Context, s *swarming.Service, tags []string) ([]*swarming.SwarmingRpcsTaskResult, error) {
-	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
-	defer cf()
-	var results *swarming.SwarmingRpcsTaskList
-	getResults := func() error {
-		var err error
-		results, err = s.Tasks.List().Tags(tags...).Context(ctx).Do()
-		return err
-	}
-	if err := swarmingCallWithRetries(ctx, getResults); err != nil {
-		return nil, errors.Annotate(err, fmt.Sprintf("get swarming result for tags %s", tags)).Err()
-	}
-
-	return results.Items, nil
-}
-
-func getSwarmingRequestsForIds(ctx context.Context, IDs []string, s *swarming.Service) ([]*swarming.SwarmingRpcsTaskRequest, error) {
-	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
-	defer cf()
-	requests := make([]*swarming.SwarmingRpcsTaskRequest, len(IDs))
-	for i, ID := range IDs {
-		var request *swarming.SwarmingRpcsTaskRequest
-		getRequest := func() error {
-			var err error
-			request, err = s.Task.Request(ID).Context(ctx).Do()
-			return err
-		}
-		if err := swarmingCallWithRetries(ctx, getRequest); err != nil {
-			return nil, errors.Annotate(err, fmt.Sprintf("rerun task %s", ID)).Err()
-		}
-		requests[i] = request
-	}
-	return requests, nil
 }
 
 func prompt(s string) bool {

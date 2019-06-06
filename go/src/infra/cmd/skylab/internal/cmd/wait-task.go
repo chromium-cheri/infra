@@ -140,25 +140,6 @@ func sleepOrCancel(ctx context.Context, duration time.Duration) error {
 	}
 }
 
-func getSwarmingStdoutsForIds(ctx context.Context, IDs []string, s *swarming.Service) ([]*swarming.SwarmingRpcsTaskOutput, error) {
-	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
-	defer cf()
-	results := make([]*swarming.SwarmingRpcsTaskOutput, len(IDs))
-	for i, ID := range IDs {
-		var result *swarming.SwarmingRpcsTaskOutput
-		getResult := func() error {
-			var err error
-			result, err = s.Task.Stdout(ID).Context(ctx).Do()
-			return err
-		}
-		if err := swarmingCallWithRetries(ctx, getResult); err != nil {
-			return nil, errors.Annotate(err, fmt.Sprintf("get swarming stdout for task %s", ID)).Err()
-		}
-		results[i] = result
-	}
-	return results, nil
-}
-
 func asTaskResult(s *swarming.SwarmingRpcsTaskResult) *taskResult {
 	return &taskResult{
 		Name:  s.Name,
@@ -175,7 +156,7 @@ func postWaitTask(ctx context.Context, taskID string, s *swarming.Service, w io.
 	if err != nil {
 		return err
 	}
-	stdouts, err := getSwarmingStdoutsForIds(ctx, []string{taskID}, s)
+	stdouts, err := tasker.NewClient(s).GetOutputs(ctx, []string{taskID})
 	if err != nil {
 		return err
 	}

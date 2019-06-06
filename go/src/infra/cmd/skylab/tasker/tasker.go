@@ -66,6 +66,77 @@ func (c *Client) GetResults(ctx context.Context, IDs []string) ([]*swarming.Swar
 	return results, nil
 }
 
+// GetResultsForTags gets results for tasks that match all the given tags.
+func (c *Client) GetResultsForTags(ctx context.Context, tags []string) ([]*swarming.SwarmingRpcsTaskResult, error) {
+	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
+	defer cf()
+	var results *swarming.SwarmingRpcsTaskList
+	getResults := func() error {
+		var err error
+		results, err = c.SwarmingService.Tasks.List().Tags(tags...).Context(ctx).Do()
+		return err
+	}
+	if err := swarmingCallWithRetries(ctx, getResults); err != nil {
+		return nil, errors.Annotate(err, fmt.Sprintf("get swarming result for tags %s", tags)).Err()
+	}
+
+	return results.Items, nil
+}
+
+// GetRequests gets the task requests for the given task IDs.
+func (c *Client) GetRequests(ctx context.Context, IDs []string) ([]*swarming.SwarmingRpcsTaskRequest, error) {
+	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
+	defer cf()
+	requests := make([]*swarming.SwarmingRpcsTaskRequest, len(IDs))
+	for i, ID := range IDs {
+		var request *swarming.SwarmingRpcsTaskRequest
+		getRequest := func() error {
+			var err error
+			request, err = c.SwarmingService.Task.Request(ID).Context(ctx).Do()
+			return err
+		}
+		if err := swarmingCallWithRetries(ctx, getRequest); err != nil {
+			return nil, errors.Annotate(err, fmt.Sprintf("rerun task %s", ID)).Err()
+		}
+		requests[i] = request
+	}
+	return requests, nil
+}
+
+// GetState gets the state of the given task.
+func (c *Client) GetState(ctx context.Context, ID string) (*swarming.SwarmingRpcsTaskStates, error) {
+	var result *swarming.SwarmingRpcsTaskStates
+	getState := func() error {
+		var err error
+		result, err = c.SwarmingService.Tasks.GetStates().TaskId(ID).Context(ctx).Do()
+		return err
+	}
+	if err := swarmingCallWithRetries(ctx, getState); err != nil {
+		return nil, errors.Annotate(err, fmt.Sprintf("get task state for task ID %s", ID)).Err()
+	}
+	return result, nil
+}
+
+// GetOutputs gets the task outputs for the given IDs.
+func (c *Client) GetOutputs(ctx context.Context, IDs []string) ([]*swarming.SwarmingRpcsTaskOutput, error) {
+	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
+	defer cf()
+	results := make([]*swarming.SwarmingRpcsTaskOutput, len(IDs))
+	for i, ID := range IDs {
+		var result *swarming.SwarmingRpcsTaskOutput
+		getResult := func() error {
+			var err error
+			result, err = c.SwarmingService.Task.Stdout(ID).Context(ctx).Do()
+			return err
+		}
+		if err := swarmingCallWithRetries(ctx, getResult); err != nil {
+			return nil, errors.Annotate(err, fmt.Sprintf("get swarming stdout for task %s", ID)).Err()
+		}
+		results[i] = result
+	}
+	return results, nil
+}
+
 // swarmingRetryableCodes defines error codes from swarming RPCs that are to be
 // considered transient and retryable.
 var swarmingRetryableCodes = map[int]bool{
