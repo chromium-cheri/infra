@@ -22,6 +22,30 @@
       "revId": "e8ba2180824bd5f6b7d6eee2cb9ce1befa8b08e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e21042e_59e41b55",
+        "filename": "appengine/monorail/tracker/issuedetailezt.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-06T16:32:37Z",
+      "side": 1,
+      "message": "It\u0027s just microsecond resolution.  Millisecond resolution would have been good enough, especially because of the potential for clock skew between different app server instances.  It was an arbitrary choice in 2006.  Changing it would just take a couple of steps because users can have existing forms open.  Eventually, we\u0027ll phase out midair collisions and do all API calls that send deltas or small overwriting changes rather than trying to save a whole business object.",
+      "parentUuid": "d3301ae3_e50e7748",
+      "range": {
+        "startLine": 398,
+        "startChar": 41,
+        "endLine": 398,
+        "endChar": 48
+      },
+      "revId": "e8ba2180824bd5f6b7d6eee2cb9ce1befa8b08e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
