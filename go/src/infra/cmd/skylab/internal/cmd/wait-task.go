@@ -17,6 +17,8 @@ import (
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+
+	"infra/cmd/skylab/tasker"
 )
 
 // WaitTask subcommand: wait for a task to finish.
@@ -103,7 +105,7 @@ func (c *waitTaskRun) innerRun(a subcommands.Application, args []string, env sub
 func waitTask(ctx context.Context, taskID string, s *swarming.Service) error {
 	sleepInterval := time.Duration(15 * time.Second)
 	for {
-		results, err := getSwarmingResultsForIds(ctx, []string{taskID}, s)
+		results, err := tasker.NewClient(s).GetResults(ctx, []string{taskID})
 		if err != nil {
 			return err
 		}
@@ -169,7 +171,7 @@ func asTaskResult(s *swarming.SwarmingRpcsTaskResult) *taskResult {
 }
 
 func postWaitTask(ctx context.Context, taskID string, s *swarming.Service, w io.Writer) error {
-	results, err := getSwarmingResultsForIds(ctx, []string{taskID}, s)
+	results, err := tasker.NewClient(s).GetResults(ctx, []string{taskID})
 	if err != nil {
 		return err
 	}
@@ -177,7 +179,7 @@ func postWaitTask(ctx context.Context, taskID string, s *swarming.Service, w io.
 	if err != nil {
 		return err
 	}
-	childs, err := getSwarmingResultsForIds(ctx, results[0].ChildrenTaskIds, s)
+	childs, err := tasker.NewClient(s).GetResults(ctx, results[0].ChildrenTaskIds)
 	if err != nil {
 		return err
 	}

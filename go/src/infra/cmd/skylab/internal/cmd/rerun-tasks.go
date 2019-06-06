@@ -89,7 +89,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 
 	var originalTasks []*swarming.SwarmingRpcsTaskResult
 	if len(c.taskIds) > 0 {
-		if originalTasks, err = getSwarmingResultsForIds(ctx, c.taskIds, s); err != nil {
+		if originalTasks, err = tasker.NewClient(s).GetResults(ctx, c.taskIds); err != nil {
 			return err
 		}
 	} else {

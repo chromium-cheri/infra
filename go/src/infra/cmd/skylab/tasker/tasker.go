@@ -8,11 +8,13 @@ package tasker
 
 import (
 	"context"
+	"fmt"
 	"net"
 	"net/http"
 	"time"
 
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
+	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
 	"go.chromium.org/luci/common/retry/transient"
 	"google.golang.org/api/googleapi"
@@ -42,6 +44,26 @@ func (c *Client) CreateTask(ctx context.Context, req *swarming.SwarmingRpcsNewTa
 		return nil, err
 	}
 	return resp, nil
+}
+
+// GetResults gets results for the tasks with given IDs.
+func (c *Client) GetResults(ctx context.Context, IDs []string) ([]*swarming.SwarmingRpcsTaskResult, error) {
+	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
+	defer cf()
+	results := make([]*swarming.SwarmingRpcsTaskResult, len(IDs))
+	for i, ID := range IDs {
+		var r *swarming.SwarmingRpcsTaskResult
+		getResult := func() error {
+			var err error
+			r, err = c.SwarmingService.Task.Result(ID).Context(ctx).Do()
+			return err
+		}
+		if err := swarmingCallWithRetries(ctx, getResult); err != nil {
+			return nil, errors.Annotate(err, fmt.Sprintf("get swarming result for task %s", ID)).Err()
+		}
+		results[i] = r
+	}
+	return results, nil
 }
 
 // swarmingRetryableCodes defines error codes from swarming RPCs that are to be
