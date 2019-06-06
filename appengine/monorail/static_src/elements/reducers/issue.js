@@ -341,9 +341,6 @@ export const isOpen = createSelector(
 const blockingIssueRefs = createSelector(
   issue, (issue) => issue && issue.blockingIssueRefs || []);
 
-const blockedOnIssueRefs = createSelector(
-  issue, (issue) => issue && issue.blockedOnIssueRefs || []);
-
 export const blockingIssues = createSelector(
   blockingIssueRefs, relatedIssues,
   (blockingRefs, relatedIssues) => blockingRefs.map((ref) => {
@@ -355,16 +352,23 @@ export const blockingIssues = createSelector(
   })
 );
 
-export const blockedOnIssues = createSelector(
-  blockedOnIssueRefs, relatedIssues,
-  (blockedOnRefs, relatedIssues) => blockedOnRefs.map((ref) => {
+export const blockedOnIssues = createSelector(issue, relatedIssues,
+    (issue, relatedIssues) => {
+  let refs = issue.blockedOnIssueRefs || [];
+  if (issue.relatedIssues) {
+    refs = refs.concat(issue.relatedIssues);
+  }
+  if (issue.danglingBlockedOnRefs) {
+    refs = refs.concat(issue.danglingBlockedOnRefs);
+  }
+  return refs.map((ref) => {
     const key = issueRefToString(ref);
     if (relatedIssues.has(key)) {
       return relatedIssues.get(key);
     }
     return ref;
   })
-);
+});
 
 export const mergedInto = createSelector(
   issue, relatedIssues,

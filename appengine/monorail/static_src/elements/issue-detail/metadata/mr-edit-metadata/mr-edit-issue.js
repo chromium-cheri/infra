@@ -51,8 +51,10 @@ export class MrEditIssue extends connectStore(LitElement) {
         .components=${issue.componentRefs}
         .fieldDefs=${this._fieldDefs}
         .fieldValues=${issue.fieldValues}
-        .blockedOn=${issue.blockedOnIssueRefs}
-        .blocking=${issue.blockingIssueRefs}
+        .blockedOn=${(issue.blockedOnIssueRefs ||
+            []).concat(issue.danglingBlockedOnRefs || [])}
+        .blocking=${(issue.blockingIssueRefs ||
+            []).concat(issue.danglingBlockingRefs || [])}
         .mergedInto=${issue.mergedIntoIssueRef}
         .labelNames=${this._labelNames}
         .derivedLabels=${this._derivedLabels}

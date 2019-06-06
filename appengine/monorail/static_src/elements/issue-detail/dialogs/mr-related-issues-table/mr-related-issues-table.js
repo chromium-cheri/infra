@@ -151,7 +151,8 @@ export class MrRelatedIssuesTable extends connectStore(LitElement) {
   get _rows() {
     const blockedOn = this.sortedBlockedOn;
     if (!blockedOn) return [];
-    return blockedOn.map((issue) => {
+    // TODO(CL): Remove this filter and actually handle these
+    return blockedOn.filter((a) => a).map((issue) => {
       const isClosed = issue.statusRef ? !issue.statusRef.meansOpen : false;
       const row = {
         draggable: !isClosed,
