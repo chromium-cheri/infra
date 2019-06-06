@@ -23,6 +23,7 @@ import (
 
 	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab_swarming_worker/worker"
+	"infra/libs/skylab/swarming_tasker"
 )
 
 const showTaskLimit = 5
@@ -80,19 +81,22 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 
 	siteEnv := c.envFlags.Env()
 	ctx := cli.GetContext(a, c, env)
-
-	s, err := newSwarmingService(ctx, c.authFlags, siteEnv)
+	h, err := httpClient(ctx, &c.authFlags)
+	if err != nil {
+		return errors.Annotate(err, "failed to create http client").Err()
+	}
+	client, err := swarming_tasker.New(ctx, h, siteEnv.Wrapped())
 	if err != nil {
 		return err
 	}
 
 	var originalTasks []*swarming.SwarmingRpcsTaskResult
 	if len(c.taskIds) > 0 {
-		if originalTasks, err = getSwarmingResultsForIds(ctx, c.taskIds, s); err != nil {
+		if originalTasks, err = client.GetResults(ctx, c.taskIds); err != nil {
 			return err
 		}
 	} else {
-		if originalTasks, err = getSwarmingResultsForTags(ctx, s, c.tags); err != nil {
+		if originalTasks, err = client.GetResultsForTags(ctx, c.tags); err != nil {
 			return err
 		}
 		if !c.includePassed {
@@ -109,7 +113,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 	for i, r := range originalTasks {
 		originalIDs[i] = r.TaskId
 	}
-	originalRequests, err := getSwarmingRequestsForIds(ctx, originalIDs, s)
+	originalRequests, err := client.GetRequests(ctx, originalIDs)
 	if err != nil {
 		return err
 	}
@@ -127,7 +131,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 	defer cf()
 	originalToRerunID := make(map[string]string)
 	for id, r := range newRequests {
-		resp, err := swarmingCreateTaskWithRetries(ctx, s, r)
+		resp, err := client.CreateTask(ctx, r)
 		if err != nil {
 			return errors.Annotate(err, fmt.Sprintf("rerun task %s", id)).Err()
 		}

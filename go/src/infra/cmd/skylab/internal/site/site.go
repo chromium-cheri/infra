@@ -25,13 +25,13 @@ type Environment struct {
 }
 
 // Wrapped returns the environment wrapped in a helper type to satisfy
-// the worker.Environment interface.
+// the worker.Environment interface and swarming_tasker.Environment interface.
 func (e Environment) Wrapped() EnvWrapper {
 	return EnvWrapper{e: e}
 }
 
 // EnvWrapper wraps Environment to satisfy the worker.Environment
-// interface.
+// interface and swarming_tasker.Environment interface.
 type EnvWrapper struct {
 	e Environment
 }
@@ -49,6 +49,11 @@ func (e EnvWrapper) LogDogHost() string {
 // GenerateLogPrefix implements worker.Environment.
 func (e EnvWrapper) GenerateLogPrefix() string {
 	return "skylab/" + uuid.New().String()
+}
+
+// SwarmingService implements swarming_tasker.Environment.
+func (e EnvWrapper) SwarmingService() string {
+	return e.e.SwarmingService
 }
 
 // Prod is the environment for prod.

@@ -17,6 +17,7 @@ import (
 
 	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab_swarming_worker/worker"
+	"infra/libs/skylab/swarming_tasker"
 )
 
 // Repair subcommand: Repair hosts.
@@ -50,14 +51,18 @@ func (c *repairRun) Run(a subcommands.Application, args []string, env subcommand
 
 func (c *repairRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
 	ctx := cli.GetContext(a, c, env)
+	h, err := httpClient(ctx, &c.authFlags)
+	if err != nil {
+		return errors.Annotate(err, "failed to create http client").Err()
+	}
 	e := c.envFlags.Env()
-	s, err := newSwarmingService(ctx, c.authFlags, e)
+	client, err := swarming_tasker.New(ctx, h, e.Wrapped())
 	if err != nil {
 		return errors.Annotate(err, "failed to create Swarming client").Err()
 	}
 
 	for _, host := range args {
-		id, err := createRepairTask(ctx, s, e, host)
+		id, err := createRepairTask(ctx, client, e, host)
 		if err != nil {
 			return err
 		}
@@ -66,7 +71,7 @@ func (c *repairRun) innerRun(a subcommands.Application, args []string, env subco
 	return nil
 }
 
-func createRepairTask(ctx context.Context, s *swarming.Service, e site.Environment, host string) (taskID string, err error) {
+func createRepairTask(ctx context.Context, t *swarming_tasker.Client, e site.Environment, host string) (taskID string, err error) {
 	c := worker.Command{TaskName: "admin_repair"}
 	c.Config(worker.Env(e.Wrapped()))
 	slices := []*swarming.SwarmingRpcsTaskSlice{{
@@ -95,7 +100,7 @@ func createRepairTask(ctx context.Context, s *swarming.Service, e site.Environme
 	}
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
-	resp, err := swarmingCreateTaskWithRetries(ctx, s, r)
+	resp, err := t.CreateTask(ctx, r)
 	if err != nil {
 		return "", errors.Annotate(err, "failed to create task").Err()
 	}

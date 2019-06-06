@@ -19,6 +19,7 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
+	"infra/libs/skylab/swarming_tasker"
 )
 
 // CreateSuite subcommand: create a suite task.
@@ -112,9 +113,13 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 		"label-pool:"+c.pool,
 		"priority:"+strconv.Itoa(c.priority))
 
-	s, err := newSwarmingService(ctx, c.authFlags, e)
+	h, err := httpClient(ctx, &c.authFlags)
 	if err != nil {
-		return errors.Annotate(err, "failed to create Swarming client").Err()
+		return errors.Annotate(err, "failed to create http client").Err()
+	}
+	client, err := swarming_tasker.New(ctx, h, e.Wrapped())
+	if err != nil {
+		return errors.Annotate(err, "failed to create client").Err()
 	}
 
 	task := taskInfo{
@@ -124,7 +129,7 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 		task.Name = c.taskName
 	}
 
-	task.ID, err = createSuiteTask(ctx, s, task.Name, c.priority, slices, tags)
+	task.ID, err = createSuiteTask(ctx, client, task.Name, c.priority, slices, tags)
 	if err != nil {
 		return errors.Annotate(err, "create suite").Err()
 	}
@@ -217,7 +222,7 @@ func getRunSuiteCmd(board string, model string, pool string, image string, suite
 	return cmd
 }
 
-func createSuiteTask(ctx context.Context, s *swarming.Service, taskName string, priority int, slices []*swarming.SwarmingRpcsTaskSlice, tags []string) (taskID string, err error) {
+func createSuiteTask(ctx context.Context, t *swarming_tasker.Client, taskName string, priority int, slices []*swarming.SwarmingRpcsTaskSlice, tags []string) (taskID string, err error) {
 	req := &swarming.SwarmingRpcsNewTaskRequest{
 		Name:       taskName,
 		Tags:       tags,
@@ -226,7 +231,7 @@ func createSuiteTask(ctx context.Context, s *swarming.Service, taskName string, 
 	}
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
-	resp, err := swarmingCreateTaskWithRetries(ctx, s, req)
+	resp, err := t.CreateTask(ctx, req)
 	if err != nil {
 		return "", errors.Annotate(err, "create suite").Err()
 	}

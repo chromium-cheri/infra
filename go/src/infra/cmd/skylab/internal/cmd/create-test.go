@@ -19,6 +19,7 @@ import (
 
 	"infra/cmd/skylab/internal/site"
 	"infra/cmd/skylab_swarming_worker/worker"
+	"infra/libs/skylab/swarming_tasker"
 )
 
 // CreateTest subcommand: create a test task.
@@ -175,14 +176,18 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 	}
 
 	ctx := cli.GetContext(a, c, env)
-	s, err := newSwarmingService(ctx, c.authFlags, e)
+	h, err := httpClient(ctx, &c.authFlags)
+	if err != nil {
+		return errors.Annotate(err, "failed to create http client").Err()
+	}
+	client, err := swarming_tasker.New(ctx, h, e.Wrapped())
 	if err != nil {
 		return err
 	}
 
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
-	resp, err := swarmingCreateTaskWithRetries(ctx, s, req)
+	resp, err := client.CreateTask(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "create test").Err()
 	}
