@@ -12,7 +12,7 @@
         },
         {
           "project": "chromeos",
-          "bucket": "postsubmit"
+          "bucket": "postsubmit",
           "builders": [
             "amd64-generic-postsubmit",
             "arkham-postsubmit",
@@ -141,7 +141,7 @@
             "wizpig-postsubmit",
             "wolf-postsubmit",
             "wooten-postsubmit",
-            "zork-postsubmit",
+            "zork-postsubmit"
           ]
         }
       ]
