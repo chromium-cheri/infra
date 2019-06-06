@@ -74,7 +74,11 @@ func (c *waitTaskRun) innerRun(a subcommands.Application, args []string, env sub
 
 	siteEnv := c.envFlags.Env()
 	ctx := cli.GetContext(a, c, env)
-	s, err := newSwarmingService(ctx, c.authFlags, siteEnv)
+	h, err := httpClient(ctx, &c.authFlags)
+	if err != nil {
+		return errors.Annotate(err, "failed to create http client").Err()
+	}
+	client, err := tasker.New(ctx, h, siteEnv.Wrapped())
 	if err != nil {
 		return err
 	}
@@ -88,24 +92,24 @@ func (c *waitTaskRun) innerRun(a subcommands.Application, args []string, env sub
 	}
 	defer taskWaitCancel()
 
-	if err = waitTask(taskWaitCtx, taskID, s); err != nil {
+	if err = waitTask(taskWaitCtx, taskID, client); err != nil {
 		if err == context.DeadlineExceeded {
 			return errors.New("timed out waiting for task to complete")
 		}
 		return err
 	}
 
-	return postWaitTask(ctx, taskID, s, a.GetOut())
+	return postWaitTask(ctx, taskID, client, a.GetOut())
 }
 
 // waitTask waits until the task with the given ID has completed.
 //
 // It returns an error if the given context was cancelled or in case of swarming
 // rpc failures (after transient retry).
-func waitTask(ctx context.Context, taskID string, s *swarming.Service) error {
+func waitTask(ctx context.Context, taskID string, t *tasker.Client) error {
 	sleepInterval := time.Duration(15 * time.Second)
 	for {
-		results, err := tasker.NewClient(s).GetResults(ctx, []string{taskID})
+		results, err := t.GetResults(ctx, []string{taskID})
 		if err != nil {
 			return err
 		}
@@ -151,16 +155,16 @@ func asTaskResult(s *swarming.SwarmingRpcsTaskResult) *taskResult {
 	}
 }
 
-func postWaitTask(ctx context.Context, taskID string, s *swarming.Service, w io.Writer) error {
-	results, err := tasker.NewClient(s).GetResults(ctx, []string{taskID})
+func postWaitTask(ctx context.Context, taskID string, t *tasker.Client, w io.Writer) error {
+	results, err := t.GetResults(ctx, []string{taskID})
 	if err != nil {
 		return err
 	}
-	stdouts, err := tasker.NewClient(s).GetOutputs(ctx, []string{taskID})
+	stdouts, err := t.GetOutputs(ctx, []string{taskID})
 	if err != nil {
 		return err
 	}
-	childs, err := tasker.NewClient(s).GetResults(ctx, results[0].ChildrenTaskIds)
+	childs, err := t.GetResults(ctx, results[0].ChildrenTaskIds)
 	if err != nil {
 		return err
 	}

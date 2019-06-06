@@ -89,23 +89,6 @@ func httpClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) {
 	return c, nil
 }
 
-const swarmingAPISuffix = "_ah/api/swarming/v1/"
-
-func newSwarmingService(ctx context.Context, auth authcli.Flags, env site.Environment) (*swarming.Service, error) {
-	cl, err := httpClient(ctx, &auth)
-	if err != nil {
-		return nil, errors.Annotate(err, "create swarming client").Err()
-	}
-
-	s, err := swarming.New(cl)
-	if err != nil {
-		return nil, errors.Annotate(err, "create swarming client").Err()
-	}
-
-	s.BasePath = env.SwarmingService + swarmingAPISuffix
-	return s, nil
-}
-
 type taskInfo struct {
 	Name string `json:"task_name"`
 	ID   string `json:"task_id"`
