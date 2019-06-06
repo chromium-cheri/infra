@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cee76a31_a6baeafe",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/index.js",
+        "patchSetId": 23
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-06T18:18:48Z",
+      "side": 1,
+      "message": "I know this is a nit on code from before this change, so feel free to ignore this for now: But when adding global event listeners in an element, we should take care to make sure to always remove those event listeners when the element disconnects, to avoid having lingering event listeners from disconnecting and reconnecting elements.",
+      "range": {
+        "startLine": 27,
+        "startChar": 4,
+        "endLine": 27,
+        "endChar": 27
+      },
+      "revId": "97b123b6c0a27a518550550e23e1a830c721e089",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
