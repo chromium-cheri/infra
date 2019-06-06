@@ -13,6 +13,8 @@ import (
 	"net/http"
 	"time"
 
+	"go.chromium.org/luci/auth"
+	"go.chromium.org/luci/auth/client/authcli"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/retry"
@@ -26,9 +28,53 @@ type Client struct {
 	SwarmingService *swarming.Service
 }
 
-// NewClient returns a new client.
-func NewClient(s *swarming.Service) *Client {
-	return &Client{s}
+// Environment defines skylab-swarming environment variables.
+type Environment interface {
+	SwarmingService() string
+}
+
+// NewClientFromEnv creates a new tasker client, with given authentication and
+// environment variables.
+func NewClientFromEnv(ctx context.Context, f authcli.Flags, e Environment) (*Client, error) {
+	service, err := newSwarmingService(ctx, &f, e)
+	if err != nil {
+		return nil, err
+	}
+	return &Client{service}, nil
+}
+
+// httpClient returns an HTTP client with authentication set up.
+//
+// TODO(akeshet): This function is duplicate with respect to a similar on in
+// package cmd. Delete the duplication.
+func httpClient(ctx context.Context, f *authcli.Flags) (*http.Client, error) {
+	o, err := f.Options()
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get auth options").Err()
+	}
+	a := auth.NewAuthenticator(ctx, auth.OptionalLogin, o)
+	c, err := a.Client()
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to create HTTP client").Err()
+	}
+	return c, nil
+}
+
+const swarmingAPISuffix = "_ah/api/swarming/v1/"
+
+func newSwarmingService(ctx context.Context, auth *authcli.Flags, e Environment) (*swarming.Service, error) {
+	cl, err := httpClient(ctx, auth)
+	if err != nil {
+		return nil, errors.Annotate(err, "create swarming client").Err()
+	}
+
+	s, err := swarming.New(cl)
+	if err != nil {
+		return nil, errors.Annotate(err, "create swarming client").Err()
+	}
+
+	s.BasePath = e.SwarmingService() + swarmingAPISuffix
+	return s, nil
 }
 
 // CreateTask creates a swarming task based on the given request.
