@@ -15,7 +15,7 @@ from __future__ import absolute_import
 
 import sys
 
-MAX_RANKING = sys.maxint
+MAX_RANKING = sys.maxsize
 MIN_RANKING = 0
 
 def GetInsertRankings(lower, higher, moved_ids):

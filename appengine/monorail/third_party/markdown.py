@@ -1,4 +1,5 @@
 #!/usr/bin/python
+from __future__ import print_function
 import re, md5, sys, string
 
 """markdown.py: A Markdown-styled-text to HTML converter in Python.
@@ -254,7 +255,7 @@ class _Markdown:
             title = self.titles.get(link_id, None)
                 
 
-            if self.urls.has_key(link_id):
+            if link_id in self.urls:
                 url = self.urls[link_id]
                 url = url.replace("*", self.escapetable["*"])
                 url = url.replace("_", self.escapetable["_"])
@@ -336,12 +337,12 @@ class _Markdown:
                 link_id = alt_text.lower()
 
             alt_text = alt_text.replace('"', "&quot;")
-            if self.urls.has_key(link_id):
+            if link_id in self.urls:
                 url = self.urls[link_id]
                 url = url.replace("*", self.escapetable["*"])
                 url = url.replace("_", self.escapetable["_"])
                 res = '''<img src="%s" alt="%s"''' % (htmlquote(url), htmlquote(alt_text))
-                if self.titles.has_key(link_id):
+                if link_id in self.titles:
                     title = self.titles[link_id]
                     title = title.replace("*", self.escapetable["*"])
                     title = title.replace("_", self.escapetable["_"])
@@ -559,7 +560,7 @@ class _Markdown:
 
         for g in xrange(len(grafs)):
             t = grafs[g].strip() #@@?
-            if not self.html_blocks.has_key(t):
+            if t not in self.html_blocks:
                 t = self._RunSpanGamut(t)
                 t = self.r_tabbed.sub(r"<p>", t)
                 t += "</p>"
@@ -567,7 +568,7 @@ class _Markdown:
 
         for g in xrange(len(grafs)):
             t = grafs[g].strip()
-            if self.html_blocks.has_key(t):
+            if t in self.html_blocks:
                 grafs[g] = self.html_blocks[t]
         
         return "\n\n".join(grafs)
@@ -672,6 +673,6 @@ markdown = Markdown
 
 if __name__ == '__main__':
     if len(sys.argv) > 1:
-        print Markdown(open(sys.argv[1]).read())
+        print(Markdown(open(sys.argv[1]).read()))
     else:
-        print Markdown(sys.stdin.read())
+        print(Markdown(sys.stdin.read()))

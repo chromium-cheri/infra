@@ -10,6 +10,8 @@ from __future__ import absolute_import
 import copy
 import logging
 
+import six
+
 from google.protobuf import empty_pb2
 
 import settings
@@ -152,7 +154,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     with mc.profiler.Phase('reveal emails to members'):
       projects = self.services.project.GetProjectsByName(
           mc.cnxn, request.project_names)
-      for _, p in projects.iteritems():
+      for _, p in six.iteritems(projects):
         framework_views.RevealAllEmailsToMembers(
             mc.auth, p, pipeline.users_by_id)
 
@@ -359,7 +361,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     # A dictionary {comment_id: [reporter_id]} of users who have reported the
     # comment as spam.
     comment_reporters = {}
-    for project_id, project_issues in issues_by_project.iteritems():
+    for project_id, project_issues in six.iteritems(issues_by_project):
       mc.LookupLoggedInUserPerms(project_dict[project_id])
       issue_perms_dict.update({
           issue.issue_id: permissions.UpdateIssuePermissions(
@@ -544,7 +546,7 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     snapshot_counts = [
       issues_pb2.IssueSnapshotCount(dimension=key, count=result)
-      for key, result in results.iteritems()
+      for key, result in six.iteritems(results)
     ]
     response = issues_pb2.IssueSnapshotResponse()
     response.snapshot_count.extend(snapshot_counts)

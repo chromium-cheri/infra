@@ -1957,7 +1957,7 @@ class WorkEnvTest(unittest.TestCase):
           789, idx, 'sum', 'New', 111, project_name='proj', issue_id=1000+idx))
       self.services.issue.TestAddIssue(issues[-1])
       parent_issue.blocked_on_iids.append(issues[-1].issue_id)
-      next_rank = sys.maxint
+      next_rank = sys.maxsize
       if parent_issue.blocked_on_ranks:
         next_rank = parent_issue.blocked_on_ranks[-1] - 1
       parent_issue.blocked_on_ranks.append(next_rank)
@@ -1980,7 +1980,7 @@ class WorkEnvTest(unittest.TestCase):
           789, idx, 'sum', 'New', 111, project_name='proj', issue_id=1000+idx))
       self.services.issue.TestAddIssue(issues[-1])
       parent_issue.blocked_on_iids.append(issues[-1].issue_id)
-      next_rank = sys.maxint
+      next_rank = sys.maxsize
       if parent_issue.blocked_on_ranks:
         next_rank = parent_issue.blocked_on_ranks[-1] - 1
       parent_issue.blocked_on_ranks.append(next_rank)
@@ -3564,31 +3564,31 @@ class WorkEnvTest(unittest.TestCase):
   def setUpExpungeUsersFromStars(self):
     config = fake.MakeTestConfig(789, [], [])
     self.work_env.services.project_star.SetStarsBatch(
-        self.cnxn, 789, [222L, 444L, 555L], True)
+        self.cnxn, 789, [222, 444, 555], True)
     self.work_env.services.issue_star.SetStarsBatch(
-        self.cnxn, self.services, config, 78901, [222L, 444L, 666L], True)
+        self.cnxn, self.services, config, 78901, [222, 444, 666], True)
     self.work_env.services.hotlist_star.SetStarsBatch(
-        self.cnxn, 1678, [222L, 444L, 555L], True)
+        self.cnxn, 1678, [222, 444, 555], True)
     self.work_env.services.user_star.SetStarsBatch(
-        self.cnxn, 888L, [222L, 333L, 777L], True)
+        self.cnxn, 888, [222, 333, 777], True)
     self.work_env.services.user_star.SetStarsBatch(
-        self.cnxn, 999L, [111L, 222L, 333L], True)
+        self.cnxn, 999, [111, 222, 333], True)
 
   def testExpungeUsersFromStars(self):
     self.setUpExpungeUsersFromStars()
-    user_ids = [999L, 222L, 555L]
+    user_ids = [999, 222, 555]
     self.work_env.expungeUsersFromStars(user_ids)
     self.assertEqual(
         self.work_env.services.project_star.LookupItemStarrers(self.cnxn, 789),
-        [444L])
+        [444])
     self.assertEqual(
         self.work_env.services.issue_star.LookupItemStarrers(self.cnxn, 78901),
-        [444L, 666L])
+        [444, 666])
     self.assertEqual(
         self.work_env.services.hotlist_star.LookupItemStarrers(self.cnxn, 1678),
-        [444L])
+        [444])
     self.assertEqual(
-        self.work_env.services.user_star.LookupItemStarrers(self.cnxn, 888L),
-        [333L, 777L])
+        self.work_env.services.user_star.LookupItemStarrers(self.cnxn, 888),
+        [333, 777])
     self.assertEqual(
-        self.work_env.services.user_star.expunged_item_ids, [999L, 222L, 555L])
+        self.work_env.services.user_star.expunged_item_ids, [999, 222, 555])

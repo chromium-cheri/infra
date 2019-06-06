@@ -1554,7 +1554,7 @@ class IssueService(object):
     if blocked_on:
       issue.blocked_on_iids.extend(blocked_on)
       issue.blocked_on_ranks.extend(
-          range(sys.maxint - 1, sys.maxint - len(blocked_on) - 1, -1))
+          range(sys.maxsize - 1, sys.maxsize - len(blocked_on) - 1, -1))
     if blocking:
       issue.blocking.extend(blocking)
 
@@ -1706,7 +1706,7 @@ class IssueService(object):
     issue.component_ids = component_ids
 
     issue.blocked_on_iids.extend(blocked_on)
-    next_rank = sys.maxint
+    next_rank = sys.maxsize
     if issue.blocked_on_ranks:
       next_rank = issue.blocked_on_ranks[-1] - 1
     issue.blocked_on_ranks.extend(
@@ -2187,7 +2187,7 @@ class FeaturesService(object):
       items_sorted = sorted(hotlist.items, key=lambda item: item.rank)
       rank_base = items_sorted[-1].rank + 10
     else:
-      rank_base = 1L
+      rank_base = 1
 
     new_hotlist_items = [
         features_pb2.MakeHotlistItem(

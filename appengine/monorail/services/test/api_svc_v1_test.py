@@ -1518,7 +1518,7 @@ class MonorailApiTest(testing.EndpointsTestCase):
         'API', self.config)
     self.assertIsNotNone(component_def)
     self.assertEqual('', component_def.docstring)
-    self.assertEqual([1L, 2L], component_def.cc_ids)
+    self.assertEqual([1, 2], component_def.cc_ids)
     self.assertTrue(component_def.deprecated)
 
     cd_dict = {
