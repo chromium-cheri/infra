@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/skylab/internal/site"
+	"infra/cmd/skylab/tasker"
 	"infra/cmd/skylab_swarming_worker/worker"
 )
 
@@ -95,7 +96,7 @@ func createRepairTask(ctx context.Context, s *swarming.Service, e site.Environme
 	}
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
-	resp, err := swarmingCreateTaskWithRetries(ctx, s, r)
+	resp, err := tasker.NewClient(s).CreateTask(ctx, r)
 	if err != nil {
 		return "", errors.Annotate(err, "failed to create task").Err()
 	}

@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
+	"infra/cmd/skylab/tasker"
 	"infra/cmd/skylab_swarming_worker/worker"
 )
 
@@ -127,7 +128,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 	defer cf()
 	originalToRerunID := make(map[string]string)
 	for id, r := range newRequests {
-		resp, err := swarmingCreateTaskWithRetries(ctx, s, r)
+		resp, err := tasker.NewClient(s).CreateTask(ctx, r)
 		if err != nil {
 			return errors.Annotate(err, fmt.Sprintf("rerun task %s", id)).Err()
 		}
