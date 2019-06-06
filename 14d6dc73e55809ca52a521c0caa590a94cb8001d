@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5653ec42_8f82e5cc",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-06T20:42:54Z",
+      "side": 1,
+      "message": "Style nit: to be consistent can this else have {} around it as well?",
+      "range": {
+        "startLine": 238,
+        "startChar": 4,
+        "endLine": 238,
+        "endChar": 8
+      },
+      "revId": "14d6dc73e55809ca52a521c0caa590a94cb8001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b793c2ae_cb2d15ed",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-06T20:42:54Z",
+      "side": 1,
+      "message": "Tiny nit: for consistency can you put this and the comment below on their own lines?",
+      "range": {
+        "startLine": 268,
+        "startChar": 47,
+        "endLine": 268,
+        "endChar": 49
+      },
+      "revId": "14d6dc73e55809ca52a521c0caa590a94cb8001d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
