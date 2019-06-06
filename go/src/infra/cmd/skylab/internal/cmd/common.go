@@ -248,25 +248,6 @@ func swarmingCallWithRetries(ctx context.Context, f func() error) error {
 	return retry.Retry(ctx, transient.Only(swarmingRetryParams), taggedFunc, nil)
 }
 
-func getSwarmingResultsForIds(ctx context.Context, IDs []string, s *swarming.Service) ([]*swarming.SwarmingRpcsTaskResult, error) {
-	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
-	defer cf()
-	results := make([]*swarming.SwarmingRpcsTaskResult, len(IDs))
-	for i, ID := range IDs {
-		var r *swarming.SwarmingRpcsTaskResult
-		getResult := func() error {
-			var err error
-			r, err = s.Task.Result(ID).Context(ctx).Do()
-			return err
-		}
-		if err := swarmingCallWithRetries(ctx, getResult); err != nil {
-			return nil, errors.Annotate(err, fmt.Sprintf("get swarming result for task %s", ID)).Err()
-		}
-		results[i] = r
-	}
-	return results, nil
-}
-
 func getSwarmingResultsForTags(ctx context.Context, s *swarming.Service, tags []string) ([]*swarming.SwarmingRpcsTaskResult, error) {
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
