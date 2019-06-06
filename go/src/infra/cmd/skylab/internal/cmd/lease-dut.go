@@ -76,12 +76,7 @@ func (c *leaseDutRun) innerRun(a subcommands.Application, args []string, env sub
 	fmt.Fprintf(a.GetOut(), "Waiting for task to start; lease isn't active yet\n")
 poll:
 	for {
-		var result *swarming.SwarmingRpcsTaskStates
-		err = swarmingCallWithRetries(ctx, func() error {
-			var err error
-			result, err = s.Tasks.GetStates().TaskId(id).Context(ctx).Do()
-			return err
-		})
+		result, err := tasker.NewClient(s).GetTaskState(ctx, id)
 		if err != nil {
 			return err
 		}

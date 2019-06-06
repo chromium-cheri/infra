@@ -93,7 +93,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 			return err
 		}
 	} else {
-		if originalTasks, err = getSwarmingResultsForTags(ctx, s, c.tags); err != nil {
+		if originalTasks, err = tasker.NewClient(s).GetResultsForTags(ctx, c.tags); err != nil {
 			return err
 		}
 		if !c.includePassed {
@@ -110,7 +110,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 	for i, r := range originalTasks {
 		originalIDs[i] = r.TaskId
 	}
-	originalRequests, err := getSwarmingRequestsForIds(ctx, originalIDs, s)
+	originalRequests, err := tasker.NewClient(s).GetRequests(ctx, originalIDs)
 	if err != nil {
 		return err
 	}
