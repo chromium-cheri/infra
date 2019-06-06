@@ -189,6 +189,9 @@ func toKeyvalMap(keyvals []string) (map[string]string, error) {
 
 // swarmingRetryableCodes defines error codes from swarming RPCs that are to be
 // considered transient and retryable.
+//
+// TODO(akeshet): This is duplicate with respect to package tasker.
+// Once all calls are ported to that client, delete this copy.
 var swarmingRetryableCodes = map[int]bool{
 	http.StatusInternalServerError: true, // 500
 	http.StatusBadGateway:          true, // 502
@@ -199,6 +202,9 @@ var swarmingRetryableCodes = map[int]bool{
 
 // swarmingRetryParams defines the retry strategy for handling transient errors
 // from swarming RPCs.
+//
+// TODO(akeshet): This is duplicate with respect to package tasker.
+// Once all calls are ported to that client, delete this copy.
 func swarmingRetryParams() retry.Iterator {
 	return &retry.ExponentialBackoff{
 		Limited: retry.Limited{
@@ -211,6 +217,9 @@ func swarmingRetryParams() retry.Iterator {
 
 // swarmingTagErrorIfTransient applies tags to swarming RPC errors that are
 // transient and should be retried.
+//
+// TODO(akeshet): This is duplicate with respect to package tasker.
+// Once all calls are ported to that client, delete this copy.
 func swarmingTagErrorIfTransient(err error) error {
 	if err == nil {
 		return err
@@ -229,27 +238,14 @@ func swarmingTagErrorIfTransient(err error) error {
 
 // swarmingCallWithRetries calls the given function, retrying transient swarming
 // errors, with swarming-appropriate backoff and delay.
+//
+// TODO(akeshet): This is duplicate with respect to package tasker.
+// Once all calls are ported to that client, delete this copy.
 func swarmingCallWithRetries(ctx context.Context, f func() error) error {
 	taggedFunc := func() error {
 		return swarmingTagErrorIfTransient(f())
 	}
 	return retry.Retry(ctx, transient.Only(swarmingRetryParams), taggedFunc, nil)
-}
-
-// swarmingCreateTaskWithRetries calls swarming's NewTaskRequest rpc, retrying
-// transient errors.
-func swarmingCreateTaskWithRetries(ctx context.Context, s *swarming.Service, req *swarming.SwarmingRpcsNewTaskRequest) (*swarming.SwarmingRpcsTaskRequestMetadata, error) {
-	var resp *swarming.SwarmingRpcsTaskRequestMetadata
-	createTask := func() error {
-		var err error
-		resp, err = s.Tasks.New(req).Context(ctx).Do()
-		return err
-	}
-
-	if err := swarmingCallWithRetries(ctx, createTask); err != nil {
-		return nil, err
-	}
-	return resp, nil
 }
 
 func getSwarmingResultsForIds(ctx context.Context, IDs []string, s *swarming.Service) ([]*swarming.SwarmingRpcsTaskResult, error) {

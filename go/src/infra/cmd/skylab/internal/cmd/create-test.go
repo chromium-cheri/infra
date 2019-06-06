@@ -18,6 +18,7 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
+	"infra/cmd/skylab/tasker"
 	"infra/cmd/skylab_swarming_worker/worker"
 )
 
@@ -182,7 +183,7 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
-	resp, err := swarmingCreateTaskWithRetries(ctx, s, req)
+	resp, err := tasker.NewClient(s).CreateTask(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "create test").Err()
 	}
