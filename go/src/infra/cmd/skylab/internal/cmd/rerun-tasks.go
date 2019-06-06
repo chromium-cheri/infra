@@ -82,18 +82,18 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 	siteEnv := c.envFlags.Env()
 	ctx := cli.GetContext(a, c, env)
 
-	s, err := newSwarmingService(ctx, c.authFlags, siteEnv)
+	client, err := tasker.NewClientFromEnv(ctx, c.authFlags, siteEnv.Wrapped())
 	if err != nil {
 		return err
 	}
 
 	var originalTasks []*swarming.SwarmingRpcsTaskResult
 	if len(c.taskIds) > 0 {
-		if originalTasks, err = tasker.NewClient(s).GetResults(ctx, c.taskIds); err != nil {
+		if originalTasks, err = client.GetResults(ctx, c.taskIds); err != nil {
 			return err
 		}
 	} else {
-		if originalTasks, err = tasker.NewClient(s).GetResultsForTags(ctx, c.tags); err != nil {
+		if originalTasks, err = client.GetResultsForTags(ctx, c.tags); err != nil {
 			return err
 		}
 		if !c.includePassed {
@@ -110,7 +110,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 	for i, r := range originalTasks {
 		originalIDs[i] = r.TaskId
 	}
-	originalRequests, err := tasker.NewClient(s).GetRequests(ctx, originalIDs)
+	originalRequests, err := client.GetRequests(ctx, originalIDs)
 	if err != nil {
 		return err
 	}
@@ -128,7 +128,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 	defer cf()
 	originalToRerunID := make(map[string]string)
 	for id, r := range newRequests {
-		resp, err := tasker.NewClient(s).CreateTask(ctx, r)
+		resp, err := client.CreateTask(ctx, r)
 		if err != nil {
 			return errors.Annotate(err, fmt.Sprintf("rerun task %s", id)).Err()
 		}
