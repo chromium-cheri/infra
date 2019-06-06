@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "a6d89cb0_359f9b14",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-06T18:33:29Z",
+      "side": 1,
+      "message": "Random question: Could this be \u003c\u003d 0? What\u0027s the expected behavior if there\u0027s a 0-sized date range?",
+      "range": {
+        "startLine": 255,
+        "startChar": 23,
+        "endLine": 255,
+        "endChar": 24
+      },
+      "revId": "49cd4302ec4ddbd146fc95b456283afec972fd3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6b4f26ce_cecfeeed",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 12
