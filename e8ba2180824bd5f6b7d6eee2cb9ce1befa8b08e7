@@ -46,6 +46,30 @@
       "revId": "e8ba2180824bd5f6b7d6eee2cb9ce1befa8b08e7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99082c3_14848483",
+        "filename": "appengine/monorail/tracker/issuedetailezt.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-06-06T17:52:49Z",
+      "side": 1,
+      "message": "Ooh got it, thanks for the explanation! Confirmed that this will work with Python 2 integers. It\u0027ll overflow on 01/10/294247 @ 4:00am (UTC). I\u0027m pretty sure we\u0027ll complete our Python 3 upgrade before then 😂.\n\n(Python 2 max_int) / 1e6 to unix time is\n2^63-1 / 1e6 \u003d 9.223372e+18 \u003d 01/10/294247",
+      "parentUuid": "0e21042e_59e41b55",
+      "range": {
+        "startLine": 398,
+        "startChar": 41,
+        "endLine": 398,
+        "endChar": 48
+      },
+      "revId": "e8ba2180824bd5f6b7d6eee2cb9ce1befa8b08e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
