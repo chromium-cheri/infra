@@ -65,6 +65,7 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 	// recent build.
 	buildsByBuilderID := map[string][]*bbpb.Build{}
 	for _, build := range allRecentBuilds {
+		logging.Warningf(ctx, "looking at build %v for builder %v", build.Number, build.Builder.Builder)
 		builderKey := builderIDToStr(build.Builder)
 		if _, ok := buildsByBuilderID[builderKey]; !ok {
 			buildsByBuilderID[builderKey] = []*bbpb.Build{}
@@ -101,6 +102,7 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 
 			latestStepFailures := stepSet(
 				filterNestedSteps(alertableStepFailures(latestBuild)))
+			logging.Warningf(ctx, "latest is %v", latestStepFailures)
 
 			// buildsByFailingStep contains one key for each failing step in latestBuild.
 			// values are slices of Build records representing continuous build runs of that failure,
@@ -111,7 +113,9 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 
 			// Now scan through earilier builds looking for the first instances of each step failure identified.
 			// Note that runs of step failures may begin at different times.
+			logging.Warningf(ctx, "looking at %d builds", len(recentBuilds))
 			for _, build := range recentBuilds {
+				logging.Warningf(ctx, "looking at build %v for builder %v", build.Number, build.Builder.Builder)
 
 				allAttemptedSteps := stepSet(build.Steps)
 				alertableFailures := alertableStepFailures(build)
@@ -141,7 +145,9 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 				// fails and prevents tests from running, then we haven't learned anything about
 				// whether the tests are still failing. If in build X-2 the tests are still failing,
 				// we want that to be part of the same run of failures that started in build X.
+				before := terminatingFailures
 				terminatingFailures = terminatingFailures.Intersect(allAttemptedSteps)
+				logging.Warningf(ctx, "step failures %v term before %v after %v", before, terminatingFailures, stepFailures)
 				for stepName := range terminatingFailures {
 					if _, ok := lastPassingByStep[stepName]; !ok {
 						lastPassingByStep[stepName] = build
@@ -249,7 +255,8 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 					fmt.Sprintf("%s@{#%d}", earliestRev.Branch, earliestRev.Position),
 					fmt.Sprintf("%s@{#%d}", latestRev.Branch, latestRev.Position),
 				},
-				Revisions: []string{earliestRev.GitHash},
+				Revisions: []string{earliestRev.GitHash, latestRev.GitHash},
+				URL: "https://chrome-internal.googlesource.com/chromeos/manifest-internal",
 			})
 		}
 
@@ -369,6 +376,14 @@ func masterAndBuilderFromInputProperties(build *bbpb.Build) (*messages.MasterLoc
 // TODO: expand this func to return a map of repo name to commit position.
 // For now, it's just chromium.
 func commitRevFromOutputProperties(build *bbpb.Build) (*messages.RevisionSummary, error) {
+	if build.Input != nil && build.Input.GitilesCommit != nil{
+		gc := build.Input.GitilesCommit
+		ret := &messages.RevisionSummary{
+			GitHash: gc.Id,
+			Branch: gc.Ref,
+		}
+		return ret, nil
+	}
 	if build.Output == nil || build.Output.Properties == nil {
 		return nil, fmt.Errorf("build output and/or properties not set")
 	}

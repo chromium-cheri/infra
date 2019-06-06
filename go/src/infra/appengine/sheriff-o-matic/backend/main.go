@@ -51,7 +51,7 @@ func withServiceClients(ctx *router.Context, next router.Handler) {
 
 func getTrees(c context.Context) map[string]*model.BuildBucketTree {
 	// TODO: Replace this with a link to the latest revision, once this is checked in.
-	b, err := client.GetGitilesCached(c, "https://chromium.googlesource.com/infra/infra/+/master/go/src/infra/appengine/sheriff-o-matic/config/tree-builders.json?format=text")
+	b, err := client.GetGitilesCached(c, "https://chromium.googlesource.com/infra/infra/+/146eb0139d8518974590aef8e13f7170bbbd2ce5/go/src/infra/appengine/sheriff-o-matic/config/tree-builders.json?format=text")
 	if err != nil {
 		logging.Errorf(c, "Couldn't load tree config json: %v", err)
 		return nil

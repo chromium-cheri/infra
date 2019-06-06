@@ -53,6 +53,7 @@ func (bc *buildbucketClient) LatestBuilds(ctx context.Context, builderIDs []*bbp
 	err := parallel.WorkPool(workers, func(workC chan<- func() error) {
 		for _, builderID := range builderIDs {
 			builderID := builderID
+			logging.Infof(ctx, "builder ID %v", builderID)
 			workC <- func() error {
 				out := r{
 					builderID: builderID,

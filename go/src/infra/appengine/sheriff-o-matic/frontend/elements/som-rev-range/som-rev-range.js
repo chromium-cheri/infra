@@ -43,7 +43,8 @@ class SomRevRange extends Polymer.Element {
     }
     let start = this._regressionStart(this.range);
     let end = this._regressionEnd(this.range);
-    let url = `/api/v1/revrange/${start}/${end}`;
+    //let url = `/api/v1/revrange/${start}/${end}`;
+		let url =  this.range.url + "+log/" + this.range.revisions[0] + "^.." + this.range.revisions[this.range.revisions.length - 1] + "?format=JSON"
     this.$.loadingMessage.hidden = false;
     fetch(url).then(
         (resp) => {
@@ -90,7 +91,12 @@ class SomRevRange extends Polymer.Element {
       return '';
     }
 
-    return this._parseCommitPosition(range.positions[0]);
+    if (range.positions[0]) {
+      return this._parseCommitPosition(range.positions[0]);
+    }
+    else {
+      return range.revisions[0];
+    }
   }
 
   _regressionEnd(range) {
@@ -98,8 +104,12 @@ class SomRevRange extends Polymer.Element {
       return '';
     }
 
-    return this._parseCommitPosition(
-        range.positions[range.positions.length - 1]);
+    if (range.positions[0]) {
+      return this._parseCommitPosition(range.positions[range.positions.length - 1]);
+    }
+    else {
+      return range.revisions[range.positions.length - 1];
+    }
   }
 
   _regressionRange(range) {
