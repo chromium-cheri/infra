@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9e46cf42_706951ee",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-06T21:25:50Z",
+      "side": 1,
+      "message": "Would it be possible to make this \"auto\" instead of \"scroll\" so that the scrollbar doesn\u0027t show up unless the content is larger than the container?",
+      "range": {
+        "startLine": 118,
+        "startChar": 10,
+        "endLine": 118,
+        "endChar": 29
+      },
+      "revId": "3f2d975745349788d6561dd22bee3d75876bf09a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
