@@ -176,14 +176,18 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 	}
 
 	ctx := cli.GetContext(a, c, env)
-	s, err := newSwarmingService(ctx, c.authFlags, e)
+	h, err := httpClient(ctx, &c.authFlags)
+	if err != nil {
+		return errors.Annotate(err, "failed to create http client").Err()
+	}
+	client, err := tasker.New(ctx, h, e.Wrapped())
 	if err != nil {
 		return err
 	}
 
 	ctx, cf := context.WithTimeout(ctx, 60*time.Second)
 	defer cf()
-	resp, err := tasker.NewClient(s).CreateTask(ctx, req)
+	resp, err := client.CreateTask(ctx, req)
 	if err != nil {
 		return errors.Annotate(err, "create test").Err()
 	}

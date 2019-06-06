@@ -25,9 +25,31 @@ type Client struct {
 	SwarmingService *swarming.Service
 }
 
-// NewClient returns a new client.
-func NewClient(s *swarming.Service) *Client {
-	return &Client{s}
+// Environment defines skylab-swarming environment variables.
+type Environment interface {
+	SwarmingService() string
+}
+
+// New creates a new tasker client, with given http client and
+// environment variables.
+func New(ctx context.Context, h *http.Client, e Environment) (*Client, error) {
+	service, err := newSwarmingService(ctx, h, e)
+	if err != nil {
+		return nil, err
+	}
+	return &Client{service}, nil
+}
+
+const swarmingAPISuffix = "_ah/api/swarming/v1/"
+
+func newSwarmingService(ctx context.Context, h *http.Client, e Environment) (*swarming.Service, error) {
+	s, err := swarming.New(h)
+	if err != nil {
+		return nil, errors.Annotate(err, "create swarming client").Err()
+	}
+
+	s.BasePath = e.SwarmingService() + swarmingAPISuffix
+	return s, nil
 }
 
 // CreateTask creates a swarming task based on the given request,
