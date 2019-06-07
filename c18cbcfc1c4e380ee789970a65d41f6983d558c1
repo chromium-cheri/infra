@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68d61131_de930e61",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-07T19:03:36Z",
+      "side": 1,
+      "message": "This link 404s for me",
+      "revId": "c18cbcfc1c4e380ee789970a65d41f6983d558c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52071524_a1cf7a18",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-07T19:03:36Z",
+      "side": 1,
+      "message": "maybe log a warning that the first method for fetching commit revision failed. Although that could spam a ton",
+      "revId": "c18cbcfc1c4e380ee789970a65d41f6983d558c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4ce68678_3013933c",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-07T19:03:36Z",
+      "side": 1,
+      "message": "Maybe change to \"There is currently no way\". It\u0027s possible they\u0027ll want this in the future? Not super important though.",
+      "revId": "c18cbcfc1c4e380ee789970a65d41f6983d558c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d71c2e95_63cc79ee",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-07T19:03:36Z",
+      "side": 1,
+      "message": "maybe change these to the chromeos repo",
+      "range": {
+        "startLine": 1041,
+        "startChar": 82,
+        "endLine": 1041,
+        "endChar": 94
+      },
+      "revId": "c18cbcfc1c4e380ee789970a65d41f6983d558c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b519f69_707dcaf7",
+        "filename": "go/src/infra/monitoring/messages/alerts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-07T19:03:36Z",
+      "side": 1,
+      "message": "Document these. It can say something like \"Added to make chromeos work\", but there should be something here.",
+      "revId": "c18cbcfc1c4e380ee789970a65d41f6983d558c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
