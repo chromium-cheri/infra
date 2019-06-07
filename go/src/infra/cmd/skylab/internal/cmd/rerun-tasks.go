@@ -22,8 +22,8 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
-	"infra/cmd/skylab_swarming_worker/worker"
 	"infra/libs/skylab/swarming_tasker"
+	"infra/libs/skylab/swarming_worker"
 )
 
 const showTaskLimit = 5
@@ -179,10 +179,10 @@ func getNewRequests(taskIDs []string, originalRequests []*swarming.SwarmingRpcsT
 
 // createRerunRequest modifies a request to produce rerun a Skylab task.
 func createRerunRequest(original *swarming.SwarmingRpcsTaskRequest, originalID string, preserveParent bool, siteEnv site.Environment) (*swarming.SwarmingRpcsNewTaskRequest, error) {
-	newURL := worker.GenerateLogDogURL(siteEnv.Wrapped())
+	newURL := swarming_worker.GenerateLogDogURL(siteEnv.Wrapped())
 	for _, s := range original.TaskSlices {
 		cmd := s.Properties.Command
-		if cmd[0] != worker.DefaultPath {
+		if cmd[0] != swarming_worker.DefaultPath {
 			return nil, fmt.Errorf("task was not a Skylab task")
 		}
 

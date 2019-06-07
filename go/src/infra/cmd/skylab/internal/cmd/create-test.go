@@ -18,8 +18,8 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
-	"infra/cmd/skylab_swarming_worker/worker"
 	"infra/libs/skylab/swarming_tasker"
+	"infra/libs/skylab/swarming_worker"
 )
 
 // CreateTest subcommand: create a test task.
@@ -150,13 +150,13 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 
 	e := c.envFlags.Env()
 
-	cmd := worker.Command{
+	cmd := swarming_worker.Command{
 		TaskName:   taskName,
 		ClientTest: c.client,
 		Keyvals:    keyvals,
 		TestArgs:   c.testArgs,
 	}
-	cmd.Config(worker.Env(e.Wrapped()))
+	cmd.Config(swarming_worker.Env(e.Wrapped()))
 	slices, err := getSlices(cmd, provisionableLabels, dimensions, c.timeoutMins)
 	if err != nil {
 		return errors.Annotate(err, "create test").Err()
@@ -220,7 +220,7 @@ func taskSlice(command []string, dimensions []*swarming.SwarmingRpcsStringPair, 
 }
 
 // getSlices generates and returns the set of swarming task slices for the given test task.
-func getSlices(cmd worker.Command, provisionableDimensions []string, dimensions []string, timeoutMins int) ([]*swarming.SwarmingRpcsTaskSlice, error) {
+func getSlices(cmd swarming_worker.Command, provisionableDimensions []string, dimensions []string, timeoutMins int) ([]*swarming.SwarmingRpcsTaskSlice, error) {
 	slices := make([]*swarming.SwarmingRpcsTaskSlice, 1, 2)
 
 	basePairs, err := toPairs(dimensions)

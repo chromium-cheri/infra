@@ -16,8 +16,8 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/cmd/skylab/internal/site"
-	"infra/cmd/skylab_swarming_worker/worker"
 	"infra/libs/skylab/swarming_tasker"
+	"infra/libs/skylab/swarming_worker"
 )
 
 // Repair subcommand: Repair hosts.
@@ -72,8 +72,8 @@ func (c *repairRun) innerRun(a subcommands.Application, args []string, env subco
 }
 
 func createRepairTask(ctx context.Context, t *swarming_tasker.Client, e site.Environment, host string) (taskID string, err error) {
-	c := worker.Command{TaskName: "admin_repair"}
-	c.Config(worker.Env(e.Wrapped()))
+	c := swarming_worker.Command{TaskName: "admin_repair"}
+	c.Config(swarming_worker.Env(e.Wrapped()))
 	slices := []*swarming.SwarmingRpcsTaskSlice{{
 		ExpirationSecs: 600,
 		Properties: &swarming.SwarmingRpcsTaskProperties{

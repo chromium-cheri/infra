@@ -2,10 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package worker implements a constructor for skylab_swarming_worker
+// Package swarming_worker implements a constructor for skylab_swarming_worker
 // commands.  This package is intended to be used by package that need
 // to construct a command line for running skylab_swarming_worker.
-package worker
+package swarming_worker
 
 import (
 	"encoding/json"
