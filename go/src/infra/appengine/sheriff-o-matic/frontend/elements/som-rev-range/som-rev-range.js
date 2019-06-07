@@ -41,9 +41,11 @@ class SomRevRange extends Polymer.Element {
     if (this.range && this.range.positions) {
       this.range.positions.sort();
     }
-    let start = this._regressionStart(this.range);
-    let end = this._regressionEnd(this.range);
-    let url = `/api/v1/revrange/${start}/${end}`;
+    const start = this._regressionRefStart(this.range);
+    const end = this._regressionRefEnd(this.range);
+    const host = 'chrome-internal'; // this.range.host;
+    const project = this.range.project.replace('/', '^');
+    const url = `/api/v1/revrange/${start}/${end}/${host}/${project}`;
     this.$.loadingMessage.hidden = false;
     fetch(url).then(
         (resp) => {
@@ -85,6 +87,20 @@ class SomRevRange extends Polymer.Element {
     return message.split('\n')[0];
   }
 
+  _regressionRefStart(range) {
+    if (!range || (!range.revisions || range.revisions.length == 0)) {
+      return '';
+    }
+    return range.revisions[0];
+  }
+
+  _regressionRefEnd(range) {
+    if (!range || (!range.revisions || range.revisions.length == 0)) {
+      return '';
+    }
+    return range.revisions[range.revisions.length - 1];
+  }
+
   _regressionStart(range) {
     if (!range || (!range.positions || range.positions.length == 0)) {
       return '';
@@ -106,21 +122,47 @@ class SomRevRange extends Polymer.Element {
     if (!range) {
       return '';
     }
-    range.positions.sort();
 
-    let start = this._regressionStart(range);
-    let end = this._regressionEnd(range);
+    let start, end;
+    if (range.positions && range.positions.length > 0) {
+      range.positions.sort();
 
-    if (start && end) {
-      return `${start} - ${end}`;
+      start = this._regressionStart(range);
+      end = this._regressionEnd(range);
+    } else if (range.revisions && range.revisions.length > 0) {
+      range.revisions.sort();
+
+      // Get the first 7 characters of start and end revisions.
+      start = this._regressionRefStart(range).slice(-7);
+      end = this._regressionRefEnd(range).slice(-7);
     }
 
+    if (start && end) {
+      return `${start} - ${end}`
+    }
     return start;
   }
 
   _regressionRangeLink(range) {
-    if (!range || !range.positions) {
+    if (!range) {
       return '';
+    }
+    // Note: A range with revisions instead of positions means
+    // range data was gathered from builds' input gitilescommit.
+    // gitilescommit contains host, repo and revisions, but no commit
+    // positions. Range data gathered from builds' outputs only reliably
+    // have commit positions and only chromium builds' data are fetched from
+    // build outputs. For now, if range contains positions, we assume
+    // they are for chromium builds and we use test-results to produce
+    // the git url given the commit positions.
+    if (!range.positions || range.positions.length == 0) {
+      if (!range.revisions || range.revisions.length == 0) {
+	return '';
+      }
+      const start = range.revisions[0];
+      const rev_length = range.revisions.length;
+      const end = rev_length > 1 ? range.revisions[rev_length - 1] : start;
+      return `${range.host}/${range.repo}/+log/${start}^..${end}`
     }
     let end = this._parseCommitPosition(range.positions[0]);
     let start = end;
