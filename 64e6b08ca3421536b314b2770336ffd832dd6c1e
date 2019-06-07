@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bb3925b_79a16339",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-07T23:02:08Z",
+      "side": 1,
+      "message": "Describe why we\u0027re doing this.",
+      "revId": "64e6b08ca3421536b314b2770336ffd832dd6c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76576057_1d7329f6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-07T23:02:08Z",
+      "side": 1,
+      "message": "This sentence is a bit confusing to read. Can you reword? Maybe split into two sentences.",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 156,
+        "endChar": 20
+      },
+      "revId": "64e6b08ca3421536b314b2770336ffd832dd6c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc2754c2_192ceba0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-07T23:02:08Z",
+      "side": 1,
+      "message": "Why is this special cased? Can\u0027t we just do range.revisions[revLength - 1] always?",
+      "revId": "64e6b08ca3421536b314b2770336ffd832dd6c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
