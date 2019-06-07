@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "4840cd18_6dad11e4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41a323eb_452a4b5d",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 15
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "022a0ddb_a6489a33",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -96,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "9255ed19_650f38dc",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "This is a (partial) swarming client, nothing more. Namespace collision with the swarming API is not as bad as you think. For instance, the autogenerate API binding can be imported with an explicit swarmingAPI name: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/milo/buildsource/buildbucket/pools.go?type\u003dcs\u0026q\u003dswarmingapi+file:go/src/+case:no\u0026sq\u003df:%5E(infra%7Cbuild)/+package:chromium\u0026g\u003d0\u0026l\u003d25 Following that, I used swarming as the package name in crosskylabadmin as well.\n\nI\u0027m happy with a different more descriptive name. `tasker` isn\u0027t very helpful.\n\nAlso, simply move it to internal/ in this CL, or as a new CL immediately on top of this stack. (btw, git should let you move a file very easily with `git rebase -i`, without any merge conflicts. The package name change should also not create any conflicts)",
+      "parentUuid": "32a4d0a1_32333137",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdf6a1ed_d91f8e3c",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -116,6 +164,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f012ec51_f7997051",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdf6a1ed_d91f8e3c",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -284,6 +356,30 @@
     },
     {
       "key": {
+        "uuid": "6b42ad8a_704ebada",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "Why not? It\u0027s not adding any value here. Retryable is obvious from the name. The fact that they are considered transient is not useful when reading this definition. I\u0027ll find that out when I see their use.",
+      "parentUuid": "84cf7ee3_267d8ca9",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eaacbf2d_e16fb1cb",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -295,6 +391,30 @@
       "writtenOn": "2019-06-07T16:00:47Z",
       "side": 1,
       "message": "s/swarmingRetryableCodes/retryableCodes\n\nAlso, this belongs closer to the defintion of swarmingTagErrorIfTransient() (or isTransient() suggested below)",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d73cf04e_b45776dd",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "Still open.",
+      "parentUuid": "eaacbf2d_e16fb1cb",
       "range": {
         "startLine": 49,
         "startChar": 4,
@@ -354,6 +474,30 @@
     },
     {
       "key": {
+        "uuid": "34547a51_b1264b6c",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "bbc483b4_faba70c5",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c3bd758_73805601",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -398,6 +542,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "709c0ab5_accb414b",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "You are extracting some helpers from an existing package into a well-defined package for more general use. You should clean up the API in the process (a follow up CL on top of stack is OK, but that\u0027ll be repeated work, imo) since it will be used more widely.",
+      "parentUuid": "bf0602c3_b807f5e0",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -448,6 +616,30 @@
     },
     {
       "key": {
+        "uuid": "9b170398_6a02c2e9",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "My suggestion stands. This package wants become a common library, so it needs to do better than it did as a hidden away implementation detail.",
+      "parentUuid": "71f90745_f055f72d",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4099849c_439f7188",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -495,6 +687,30 @@
     },
     {
       "key": {
+        "uuid": "f78de306_916599f7",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "My suggestion stands. This package wants become a common library, so it needs to do better than it did as a hidden away implementation detail.",
+      "parentUuid": "5cbe70de_330b6cb1",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "252c3f32_ef821b98",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -539,6 +755,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cdced29a_34f5cab8",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T20:21:17Z",
+      "side": 1,
+      "message": "My suggestion stands. This package wants become a common library, so it needs to do better than it did as a hidden away implementation detail.",
+      "parentUuid": "09c21cf8_2be9567c",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
