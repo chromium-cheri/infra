@@ -22,6 +22,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 
 	"infra/libs/skylab/swarming_tasker"
+	"infra/cmd/cros_test_platform/internal/skylab_backend"
 )
 
 // SkylabBackend subcommand: Run a set of enumerated tests against skylab backend.
@@ -90,6 +91,8 @@ func (c *skylabBackendRun) innerRun(a subcommands.Application, args []string, en
 		return err
 	}
 
+	
+
 	response, err := c.handleRequest(a.GetErr(), request, client)
 	if err != nil {
 		return err
@@ -120,8 +123,10 @@ func httpClient(ctx context.Context, env *config.Environment_Swarming) (*http.Cl
 	return c, nil
 }
 
-func (c *skylabBackendRun) handleRequest(output io.Writer, req *steps.BackendRequest, t *swarming_tasker.Client) (*steps.BackendResponse, error) {
+func (c *skylabBackendRun) handleRequest(ctx contest.Context, output io.Writer, req *steps.BackendRequest, t *swarming_tasker.Client) (*steps.BackendResponse, error) {
 	for _, test := range req.Enumeration.Tests {
+		r := skylab_backend.NewTest(test)
+		r.CreateTask(ctx, t
 		fmt.Fprintf(output, "would have emitted task for %s", test.Name)
 	}
 	response := &steps.BackendResponse{}
