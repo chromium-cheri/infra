@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "ce00e484_a8d7f46c",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T20:39:49Z",
+      "side": 1,
+      "message": "Renamed later in the stack, to swarming_tasker.",
+      "parentUuid": "9255ed19_650f38dc",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fdf6a1ed_d91f8e3c",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -380,6 +404,30 @@
     },
     {
       "key": {
+        "uuid": "bfdea6ff_7ce5c9e1",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T20:39:49Z",
+      "side": 1,
+      "message": "addressed in followup.",
+      "parentUuid": "6b42ad8a_704ebada",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eaacbf2d_e16fb1cb",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -424,6 +472,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "168e4d54_6343fb2a",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T20:39:49Z",
+      "side": 1,
+      "message": "addressed in followup.",
+      "parentUuid": "d73cf04e_b45776dd",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -569,6 +641,30 @@
     },
     {
       "key": {
+        "uuid": "6d3a6667_6b0e446c",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T20:39:49Z",
+      "side": 1,
+      "message": "addressed in followup CL.",
+      "parentUuid": "709c0ab5_accb414b",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15cadeae_a767deb7",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -637,6 +733,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "741b3da1_fc0cced9",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T20:39:49Z",
+      "side": 1,
+      "message": "addressed in followup",
+      "parentUuid": "9b170398_6a02c2e9",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -711,6 +831,30 @@
     },
     {
       "key": {
+        "uuid": "1d4293d1_3cb854fd",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T20:39:49Z",
+      "side": 1,
+      "message": "addressed in followup",
+      "parentUuid": "f78de306_916599f7",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "252c3f32_ef821b98",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -779,6 +923,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f7026c3_7826228f",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T20:39:49Z",
+      "side": 1,
+      "message": "addressed in followup",
+      "parentUuid": "cdced29a_34f5cab8",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
