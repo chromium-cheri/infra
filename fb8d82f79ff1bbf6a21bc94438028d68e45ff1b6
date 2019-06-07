@@ -22,6 +22,30 @@
       "revId": "fb8d82f79ff1bbf6a21bc94438028d68e45ff1b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06e724c7_68985867",
+        "filename": "3pp/cpython3/install.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-06-07T01:31:06Z",
+      "side": 1,
+      "message": "ads;fkj done",
+      "parentUuid": "479fb852_3828d81d",
+      "range": {
+        "startLine": 140,
+        "startChar": 32,
+        "endLine": 140,
+        "endChar": 34
+      },
+      "revId": "fb8d82f79ff1bbf6a21bc94438028d68e45ff1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
