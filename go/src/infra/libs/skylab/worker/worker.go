@@ -11,6 +11,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"strings"
+
+	"github.com/google/uuid"
 )
 
 // DefaultPath is the default path for skylab_swarming_worker.
@@ -90,7 +92,7 @@ type Option func(*Command)
 type Environment interface {
 	LUCIProject() string
 	LogDogHost() string
-	GenerateLogPrefix() string
+	LogPrefix() string
 }
 
 // Env returns an option used to configure a worker command for a
@@ -107,7 +109,7 @@ func GenerateLogDogURL(e Environment) string {
 	u := logDogURL{
 		Host:    e.LogDogHost(),
 		Project: e.LUCIProject(),
-		Prefix:  e.GenerateLogPrefix(),
+		Prefix:  e.LogPrefix() + uuid.New().String(),
 	}
 	return u.String()
 }

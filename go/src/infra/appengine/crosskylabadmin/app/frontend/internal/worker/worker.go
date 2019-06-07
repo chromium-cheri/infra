@@ -19,8 +19,6 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/google/uuid"
-
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/libs/skylab/worker"
@@ -96,9 +94,9 @@ func (e *environment) LogDogHost() string {
 	return e.Tasker.LogdogHost
 }
 
-// GenerateLogPrefix implements worker.Environment interface.
-func (e *environment) GenerateLogPrefix() string {
-	return uuid.New().String()
+// LogPrefix implements worker.Environment interface.
+func (e *environment) LogPrefix() string {
+	return ""
 }
 
 var taskName = map[fleet.TaskType]string{

@@ -6,6 +6,7 @@ package worker
 
 import (
 	"reflect"
+	"regexp"
 	"testing"
 )
 
@@ -43,7 +44,7 @@ func (e basicEnv) LogDogHost() string {
 	return e.logDogHost
 }
 
-func (e basicEnv) GenerateLogPrefix() string {
+func (e basicEnv) LogPrefix() string {
 	return e.logPrefix
 }
 
@@ -53,12 +54,12 @@ func TestEnv(t *testing.T) {
 	e := basicEnv{
 		logDogHost:  "luci-logdog.appspot.com",
 		luciProject: "chromeos",
-		logPrefix:   "skylab/83e6fa19-2cb0-4cc2-88b6-fb217a6cbb23",
+		logPrefix:   "skylab/",
 	}
 	var c Command
 	c.Config(Env(e))
-	const wantURL = "logdog://luci-logdog.appspot.com/chromeos/skylab/83e6fa19-2cb0-4cc2-88b6-fb217a6cbb23/+/annotations"
-	if c.LogDogAnnotationURL != wantURL {
-		t.Errorf("LogdogAnnotationURL = %#v; want %#v", c.LogDogAnnotationURL, wantURL)
+	regex := `^logdog://luci-logdog\.appspot\.com/chromeos/skylab/.*/\+/annotations$`
+	if !regexp.MustCompile(regex).Match([]byte(c.LogDogAnnotationURL)) {
+		t.Errorf("LogdogAnnotationURL = %#v; doesn't match regexp %#v", c.LogDogAnnotationURL, regex)
 	}
 }

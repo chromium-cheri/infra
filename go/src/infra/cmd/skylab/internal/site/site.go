@@ -9,7 +9,6 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/google/uuid"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/grpc/prpc"
@@ -46,9 +45,9 @@ func (e EnvWrapper) LogDogHost() string {
 	return e.e.LogDogHost
 }
 
-// GenerateLogPrefix implements worker.Environment.
-func (e EnvWrapper) GenerateLogPrefix() string {
-	return "skylab/" + uuid.New().String()
+// LogPrefix implements worker.Environment.
+func (e EnvWrapper) LogPrefix() string {
+	return "skylab/"
 }
 
 // Prod is the environment for prod.
