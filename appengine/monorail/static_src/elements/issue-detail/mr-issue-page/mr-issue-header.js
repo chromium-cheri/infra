@@ -157,9 +157,6 @@ export class MrIssueHeader extends connectStore(LitElement) {
               .userDisplayName=${this.userDisplayName}
             ></mr-code-font-toggle>
           </div>
-          ${this._canEditIssue ? html`
-            <a @click=${this._openEditDescription}>Edit description</a>
-          `: ''}
         </div>
         ${this._issueOptions.length ? html`
           <mr-dropdown
@@ -201,10 +198,6 @@ export class MrIssueHeader extends connectStore(LitElement) {
     this.isRestricted = restrictions && Object.keys(restrictions).length;
   }
 
-  get _canEditIssue() {
-    return this.issuePermissions.includes(ISSUE_EDIT_PERMISSION);
-  }
-
   get _issueOptions() {
     // We create two edit Arrays for the top and bottom half of the menu,
     // to be separated by a separator in the UI.
@@ -241,11 +234,18 @@ export class MrIssueHeader extends connectStore(LitElement) {
       }
     }
 
-    if (permissions.includes(ISSUE_EDIT_PERMISSION) && templates.length) {
+    if (permissions.includes(ISSUE_EDIT_PERMISSION)) {
       editOptions.push({
-        text: 'Convert issue template',
-        handler: this._openConvertIssue.bind(this),
+        text: 'Edit description',
+        handler: this._openEditDescription.bind(this),
       });
+
+      if (templates.length) {
+        editOptions.push({
+          text: 'Convert issue template',
+          handler: this._openConvertIssue.bind(this),
+        });
+      }
     }
 
     if (editOptions.length && riskyOptions.length) {

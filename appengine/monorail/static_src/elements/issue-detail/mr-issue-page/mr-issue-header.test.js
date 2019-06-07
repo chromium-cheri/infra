@@ -93,7 +93,8 @@ describe('mr-issue-header', () => {
 
     await element.updateComplete;
 
-    assert.isNotNull(element.shadowRoot.querySelector('a'));
+    assert.isDefined(findOptionWithText(element._issueOptions,
+      'Edit description'));
   });
 
   it('no edit description link without edit issue permission', async () => {
@@ -101,7 +102,8 @@ describe('mr-issue-header', () => {
 
     await element.updateComplete;
 
-    assert.isNull(element.shadowRoot.querySelector('a'));
+    assert.isUndefined(findOptionWithText(element._issueOptions,
+      'Edit description'));
   });
 });
 
