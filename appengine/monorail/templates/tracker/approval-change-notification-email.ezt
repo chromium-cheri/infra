@@ -8,6 +8,8 @@
   ]Attachments:
 [for comment.attachments]        [comment.attachments.filename]: [domain_url][comment.attachments.downloadurl]&inline=1
 [end][end]
+[detail_url]
+
 [if-any comment.content][#
   ][for comment.text_runs][include "render-plain-text.ezt" comment.text_runs][end][#
 ][else](No comment was entered for this change.)[#
