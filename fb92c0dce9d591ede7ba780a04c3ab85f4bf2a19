@@ -1,0 +1,280 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "26134b19_50f1c670",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "Can you add bug references instead?",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 15
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "022a0ddb_a6489a33",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "- An external package does not belong inside infra/cmd/skylab/..., even temporarily.\n- Feel free to begin by refactoring common logic into infra/cmd/skylab/internal/..., then find a new home (outside of /infra/cmd/skylab) for it.\n\nI looked at the full stack of CLs related to this refactoring, and my conclusion is that you\u0027re extracting a nicer Swarming client (it is unrelated to Skylab per-say, definitely not related to SSW).\nTasker is a bad name for this. The name conflicts with crosskylabadmin.Tasker service (I thought this was a client for that), which, btw, is also badly named. Mea culpa.\nHow about `swarming` ;) \n\u0027cause that\u0027s what it is. Many of your functions below are prefixed with \"swarming\". You were also trying to implicitly name this package swarming ;)\n\nBut after suggesting that name, I looked at another package called swarming: https://cs.chromium.org/chromium/infra/go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go ... is that what you want?\n\nOnce again, I think it is a good start to refactor this into /infra/cmd/skylab/internal/swarming, but (a) not sure this is the best package to be the common swarming client with cros_test_platform vs the one from crosskylabadmin (b) it definitely shouldn\u0027t live in /infra/cmd/skylab/ if it is shared.\n\nYou decide which client package you want to share. The crosskylabadmin one is more extensive and already used for mocks based testing. OTOH, that one might be a bit specific to crosskylabadmin use-case while you want something more general.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdf6a1ed_d91f8e3c",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "nit: This qualification is more useful on the function CreateTask, rather than here.",
+      "range": {
+        "startLine": 22,
+        "startChar": 1,
+        "endLine": 22,
+        "endChar": 54
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8a42bb2_c5cec26c",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "Mention retry behavior because it\u0027s non-trivial.",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 65
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b33f5596_d27f5436",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "Name this CreateTaskWithRetries to clarify intent at callsite.",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "161d682d_764c917a",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "I\u0027d drop this docstring.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaacbf2d_e16fb1cb",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "s/swarmingRetryableCodes/retryableCodes\n\nAlso, this belongs closer to the defintion of swarmingTagErrorIfTransient() (or isTransient() suggested below)",
+      "range": {
+        "startLine": 49,
+        "startChar": 4,
+        "endLine": 49,
+        "endChar": 26
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03fcdfb9_ee708b2d",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "I\u0027d drop the docstring.\n\nsuggestion: Instead, I like to document the worst case timeout as a result of this retry strategy, or even the exact times at which retries will occur \n\n  // Retry after .5, 1, 2, 4, 8 seconds (i.e., total 16.5 seconds worst case).",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c3bd758_73805601",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "doesn\u0027t add anything. Internal functions don\u0027t need docstrings as a rule. If they do, it suggests that the functions are not clear in their intent. Break them up / name them better to avoid docstring.",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15cadeae_a767deb7",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "s/swarmingTagErrorIfTransient/tagTransientErrors/",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4099849c_439f7188",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "This function does two things: (1) determine if the error is transient (2) tag such errors. If you break it into two functions, you can use a simple switch:\n\n  func tagTransientErrors(err error) error {\n    if isTransient(err) {\n      return transient.Tag.Apply(err)\n    }\n    return err\n  }\n\n  func isTransient(err error) bool {\n    switch ierr :\u003d err.(type) {\n      case nil:\n        return false\n      case net.Error:\n        return ierr.Temporary()\n      ...\n      default:\n        return false\n    }\n  }",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "252c3f32_ef821b98",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:00:47Z",
+      "side": 1,
+      "message": "just name this callWithRetries() Everything in this package is about Swarming.\n\nAlso, this should be defined just after CreateTask() to allow top-to-bottom read of the code.",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
