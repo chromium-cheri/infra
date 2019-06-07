@@ -762,6 +762,8 @@ class NotifyApprovalChangeTask(notify_helpers.NotifyTaskBase):
       self, hostport, issue, project, approval_value, approval_name,
       comment, users_by_id, user_ids_from_fields, perms):
     """Formulate emails to be sent."""
+    detail_url = framework_helpers.IssueCommentURL(
+        hostport, project, issue.local_id, seq_num=comment.sequence)
 
     # TODO(jojwang): avoid need to make MonorailRequest and autolinker
     # for comment_view OR make make tracker_views._ParseTextRuns public
@@ -786,6 +788,7 @@ class NotifyApprovalChangeTask(notify_helpers.NotifyTaskBase):
         'approval_url': approval_url,
         'commenter': commenter_view,
         'comment': comment_view,
+        'detail_url': detail_url,
         }
     subject = '%s Approval: %s (Issue %s)' % (
         approval_name, issue.summary, issue.local_id)
