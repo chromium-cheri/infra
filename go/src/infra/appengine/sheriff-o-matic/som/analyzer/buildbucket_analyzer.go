@@ -6,6 +6,7 @@ import (
 	"infra/appengine/sheriff-o-matic/som/client"
 	"infra/monitoring/messages"
 	"net/url"
+	"regexp"
 	"strings"
 	"sync"
 	"time"
@@ -18,6 +19,8 @@ import (
 )
 
 const reasonWorkerPoolSize = 10
+
+var hostURLRE = regexp.MustCompile(`http[s]?://(?P<Host>[a-z]+(\-[a-z]+)*)\.googlesource\.com`)
 
 func stepSet(s []*bbpb.Step) stringset.Set {
 	steps := stringset.New(0)
@@ -196,15 +199,23 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 					alertedBuilder.LatestPassing = int64(lastPassing.Number)
 					firstFailingRev, err := commitRevFromOutputProperties(firstFailure)
 					if err != nil {
-						logging.Errorf(ctx, "getting commit rev: %v %#v", err, firstFailure)
-					} else {
+						firstFailingRev, err = commitRevFromInput(firstFailure)
+						if err != nil {
+							logging.Errorf(ctx, "getting commit rev: %v %#v", err, firstFailure)
+						}
+					}
+					if err == nil {
 						alertedBuilder.FirstFailingRev = firstFailingRev
 					}
 
 					lastPassingRev, err := commitRevFromOutputProperties(lastPassing)
 					if err != nil {
-						logging.Errorf(ctx, "getting commit rev: %v %#v", err, lastPassing)
-					} else {
+						lastPassingRev, err = commitRevFromInput(lastPassing)
+						if err != nil {
+							logging.Errorf(ctx, "getting commit rev: %v %#v", err, lastPassing)
+						}
+					}
+					if err == nil {
 						alertedBuilder.LatestPassingRev = lastPassingRev
 					}
 				} else {
@@ -249,7 +260,9 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 					fmt.Sprintf("%s@{#%d}", earliestRev.Branch, earliestRev.Position),
 					fmt.Sprintf("%s@{#%d}", latestRev.Branch, latestRev.Position),
 				},
-				Revisions: []string{earliestRev.GitHash},
+				Revisions: []string{earliestRev.GitHash, latestRev.GitHash},
+				Host:      earliestRev.Host,
+				Project:   earliestRev.Project,
 			})
 		}
 
@@ -290,6 +303,7 @@ func (a *Analyzer) BuildBucketAlerts(ctx context.Context, builderIDs []*bbpb.Bui
 			bf := bf
 			bf.Reason = &messages.Reason{Raw: reason}
 			ret = append(ret, bf)
+			logging.Infof(ctx, "%+v", bf)
 		}
 	}
 
@@ -380,6 +394,8 @@ func commitRevFromOutputProperties(build *bbpb.Build) (*messages.RevisionSummary
 
 	ret := &messages.RevisionSummary{
 		GitHash: revField.GetStringValue(),
+		Host:    "chromium",
+		Project: "chromium/src",
 	}
 
 	cpField, ok := build.Output.Properties.Fields["got_revision_cp"]
@@ -392,6 +408,23 @@ func commitRevFromOutputProperties(build *bbpb.Build) (*messages.RevisionSummary
 		ret.Position = pos
 	}
 
+	return ret, nil
+}
+
+func commitRevFromInput(build *bbpb.Build) (*messages.RevisionSummary, error) {
+	if build.Input == nil || build.Input.GitilesCommit == nil {
+		return nil, fmt.Errorf("build input and/or gitilescommit not set")
+	}
+
+	ret := &messages.RevisionSummary{
+		GitHash: build.Input.GitilesCommit.Id,
+		Project: build.Input.GitilesCommit.Project,
+		Branch:  build.Input.GitilesCommit.Ref,
+	}
+	matches := hostURLRE.FindStringSubmatch(build.Input.GitilesCommit.Host)
+	if len(matches) >= 2 {
+		ret.Host = matches[1]
+	}
 	return ret, nil
 }
 
