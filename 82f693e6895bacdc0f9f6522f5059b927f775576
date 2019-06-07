@@ -1,0 +1,147 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa691d67_bd484773",
+        "filename": "appengine/monorail/api/converters.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-07T18:42:52Z",
+      "side": 1,
+      "message": "Is this the best way to handle external refs? Other ways I can think of:\n\n1. Pass the shortlink string as the issue_ref_pair, then if `isinstance(issue_ref_pair, str)`, assign it to ref.ext_identifier.\n2. Expand issue_ref_pair to be issue_ref_triple with an optional third item being the shortlink.",
+      "range": {
+        "startLine": 215,
+        "startChar": 20,
+        "endLine": 215,
+        "endChar": 45
+      },
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fce890fb_993d2bfa",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-07T18:42:52Z",
+      "side": 1,
+      "message": "I added these as new fields because blocked_on_add, etc. are all IntegerFields, and these need to hold strings. Lmk if there\u0027s a more elegant way to achieve this.",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 63
+      },
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d82c3825_a3ecb71e",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-07T18:42:52Z",
+      "side": 1,
+      "message": "I think this was incorrect.",
+      "range": {
+        "startLine": 1668,
+        "startChar": 8,
+        "endLine": 1668,
+        "endChar": 10
+      },
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3841b797_873b01f4",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-07T18:42:52Z",
+      "side": 1,
+      "message": "In order to fit within MySQL\u0027s maximum possible key size, I had to reduce the ext_issue_identifier column to be max 256 bytes. I realize this isn\u0027t great.\n\nAn alternative is to overload the dst_issue_project column and use it to store the shortlink. This would require no changes to the primary key, though we\u0027d probably want to expand it from VARCHAR(80) to 1024 or 2056.",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "99818783_15d67d0d",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-07T18:42:52Z",
+      "side": 1,
+      "message": "I have to update the primary key of the DanglingIssueRelation table because currently adding external issues causes a uniqueness constraint error (since ext_issue_identifier is the same).\n\nA way to get around this without changing the primary key could be to mirror the ext_issue_identifier field in the dst_issue_project column, though that feels like a hack.\n\nAnother alternative is the idea I put above - to overload (or rename) the dst_issue_project column.\n\nA third idea I just thought of is we could change the dst_issue_local_id column to be a string-typed column, then store the ID part of the shortlink in there. Or the entire shortlink in there, and put just \u0027b\u0027 or \u0027gh\u0027 in the project column. Lots of options.",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51583f9c_b09ec990",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-07T18:42:52Z",
+      "side": 1,
+      "message": "(see discussion in previous file)",
+      "range": {
+        "startLine": 331,
+        "startChar": 2,
+        "endLine": 337,
+        "endChar": 92
+      },
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e28f5d9_9cb4f2fb",
+        "filename": "appengine/monorail/services/test/issue_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-07T18:42:52Z",
+      "side": 1,
+      "message": "TODO(jeffcarp): add external-issue-specific tests.",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
