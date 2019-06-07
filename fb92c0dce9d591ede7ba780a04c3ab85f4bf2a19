@@ -117,6 +117,30 @@
     },
     {
       "key": {
+        "uuid": "c4693075_3ff676b9",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-07T16:04:40Z",
+      "side": 1,
+      "message": "EDIT: nvm, this is only retrying transient Swarming service errors, not failed tasks. CreateTask() is accurate.\n\nStill mention in the docstring that transient service errors are handled internally.",
+      "parentUuid": "b33f5596_d27f5436",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "161d682d_764c917a",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
