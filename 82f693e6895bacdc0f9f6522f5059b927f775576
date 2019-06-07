@@ -25,6 +25,23 @@
     },
     {
       "key": {
+        "uuid": "1914a33f_1bce4890",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-07T21:13:08Z",
+      "side": 1,
+      "message": "How about naming this file just federated.py.  In the future, we might have more logic here than just references.  E.g., mapping from ext_id to a full URL.  E.g., polling github issues and updating some info in our DB when such an issue changes status.",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fce890fb_993d2bfa",
         "filename": "appengine/monorail/proto/tracker_pb2.py",
         "patchSetId": 1
@@ -36,6 +53,30 @@
       "writtenOn": "2019-06-07T18:42:52Z",
       "side": 1,
       "message": "I added these as new fields because blocked_on_add, etc. are all IntegerFields, and these need to hold strings. Lmk if there\u0027s a more elegant way to achieve this.",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 63
+      },
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e02f2100_0938abcc",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-07T21:13:08Z",
+      "side": 1,
+      "message": "I think this is the way to go.\n\nJust now I was trying to imagine an alternative design in which any external issue that is referenced creates a row in the Issue table and therefore gets an integer issue_id value.  That might have some advantages by adding less complexity to ast2select and chart queries, and it would give us a place to store issue data mirrored from issues hosted on github.  However, it seems like that would be a pretty big change, and the benefits would not be relevant to buganizer integration.",
+      "parentUuid": "fce890fb_993d2bfa",
       "range": {
         "startLine": 229,
         "startChar": 2,
@@ -71,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "fe3d7c33_171ab455",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-07T21:13:08Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d82c3825_a3ecb71e",
+      "range": {
+        "startLine": 1668,
+        "startChar": 8,
+        "endLine": 1668,
+        "endChar": 10
+      },
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3841b797_873b01f4",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 1
@@ -88,6 +153,24 @@
     },
     {
       "key": {
+        "uuid": "decb9169_ac535159",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-07T21:13:08Z",
+      "side": 1,
+      "message": "256 is probably OK.    I don\u0027t like the idea of overloading dst_issue_project, if anything, I\u0027d rather leave that as-is for now and then eventually convert all codesite references to use ext_issue_identifier so that we could drop columns dst_issue_project and dst_issue_local_id, and define a CodesiteTracker class as the second subclass of FederatedTrackerBase.",
+      "parentUuid": "3841b797_873b01f4",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "99818783_15d67d0d",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 1
@@ -99,6 +182,24 @@
       "writtenOn": "2019-06-07T18:42:52Z",
       "side": 1,
       "message": "I have to update the primary key of the DanglingIssueRelation table because currently adding external issues causes a uniqueness constraint error (since ext_issue_identifier is the same).\n\nA way to get around this without changing the primary key could be to mirror the ext_issue_identifier field in the dst_issue_project column, though that feels like a hack.\n\nAnother alternative is the idea I put above - to overload (or rename) the dst_issue_project column.\n\nA third idea I just thought of is we could change the dst_issue_local_id column to be a string-typed column, then store the ID part of the shortlink in there. Or the entire shortlink in there, and put just \u0027b\u0027 or \u0027gh\u0027 in the project column. Lots of options.",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca64588b_8e318589",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-07T21:13:08Z",
+      "side": 1,
+      "message": "I like what you have here.",
+      "parentUuid": "99818783_15d67d0d",
       "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -139,6 +240,23 @@
       "writtenOn": "2019-06-07T18:42:52Z",
       "side": 1,
       "message": "TODO(jeffcarp): add external-issue-specific tests.",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503563c4_35a2af52",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-07T21:13:08Z",
+      "side": 1,
+      "message": "A TODO is fine here for this CL.  But, it needs a unit test.",
       "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
