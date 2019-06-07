@@ -2,9 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package tasker implements a client for creating skylab-swarming tasks and
+// Package swarming_tasker implements a client for creating skylab-swarming tasks and
 // getting their results.
-package tasker
+package swarming_tasker
 
 import (
 	"context"

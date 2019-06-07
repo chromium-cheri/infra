@@ -18,7 +18,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
-	"infra/cmd/skylab/tasker"
+	"infra/libs/skylab/swarming_tasker"
 )
 
 // WaitTask subcommand: wait for a task to finish.
@@ -78,7 +78,7 @@ func (c *waitTaskRun) innerRun(a subcommands.Application, args []string, env sub
 	if err != nil {
 		return errors.Annotate(err, "failed to create http client").Err()
 	}
-	client, err := tasker.New(ctx, h, siteEnv.Wrapped())
+	client, err := swarming_tasker.New(ctx, h, siteEnv.Wrapped())
 	if err != nil {
 		return err
 	}
@@ -106,7 +106,7 @@ func (c *waitTaskRun) innerRun(a subcommands.Application, args []string, env sub
 //
 // It returns an error if the given context was cancelled or in case of swarming
 // rpc failures (after transient retry).
-func waitTask(ctx context.Context, taskID string, t *tasker.Client) error {
+func waitTask(ctx context.Context, taskID string, t *swarming_tasker.Client) error {
 	sleepInterval := time.Duration(15 * time.Second)
 	for {
 		results, err := t.GetResults(ctx, []string{taskID})
@@ -155,7 +155,7 @@ func asTaskResult(s *swarming.SwarmingRpcsTaskResult) *taskResult {
 	}
 }
 
-func postWaitTask(ctx context.Context, taskID string, t *tasker.Client, w io.Writer) error {
+func postWaitTask(ctx context.Context, taskID string, t *swarming_tasker.Client, w io.Writer) error {
 	results, err := t.GetResults(ctx, []string{taskID})
 	if err != nil {
 		return err

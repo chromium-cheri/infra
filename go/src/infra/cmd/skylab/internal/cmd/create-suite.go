@@ -19,7 +19,7 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
-	"infra/cmd/skylab/tasker"
+	"infra/libs/skylab/swarming_tasker"
 )
 
 // CreateSuite subcommand: create a suite task.
@@ -117,7 +117,7 @@ func (c *createSuiteRun) innerRun(a subcommands.Application, args []string, env 
 	if err != nil {
 		return errors.Annotate(err, "failed to create http client").Err()
 	}
-	client, err := tasker.New(ctx, h, e.Wrapped())
+	client, err := swarming_tasker.New(ctx, h, e.Wrapped())
 	if err != nil {
 		return errors.Annotate(err, "failed to create client").Err()
 	}
@@ -222,7 +222,7 @@ func getRunSuiteCmd(board string, model string, pool string, image string, suite
 	return cmd
 }
 
-func createSuiteTask(ctx context.Context, t *tasker.Client, taskName string, priority int, slices []*swarming.SwarmingRpcsTaskSlice, tags []string) (taskID string, err error) {
+func createSuiteTask(ctx context.Context, t *swarming_tasker.Client, taskName string, priority int, slices []*swarming.SwarmingRpcsTaskSlice, tags []string) (taskID string, err error) {
 	req := &swarming.SwarmingRpcsNewTaskRequest{
 		Name:       taskName,
 		Tags:       tags,

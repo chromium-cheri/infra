@@ -22,8 +22,8 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
-	"infra/cmd/skylab/tasker"
 	"infra/cmd/skylab_swarming_worker/worker"
+	"infra/libs/skylab/swarming_tasker"
 )
 
 const showTaskLimit = 5
@@ -85,7 +85,7 @@ func (c *rerunTasksRun) innerRun(a subcommands.Application, args []string, env s
 	if err != nil {
 		return errors.Annotate(err, "failed to create http client").Err()
 	}
-	client, err := tasker.New(ctx, h, siteEnv.Wrapped())
+	client, err := swarming_tasker.New(ctx, h, siteEnv.Wrapped())
 	if err != nil {
 		return err
 	}

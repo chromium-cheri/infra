@@ -18,8 +18,8 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
-	"infra/cmd/skylab/tasker"
 	"infra/cmd/skylab_swarming_worker/worker"
+	"infra/libs/skylab/swarming_tasker"
 )
 
 // CreateTest subcommand: create a test task.
@@ -180,7 +180,7 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 	if err != nil {
 		return errors.Annotate(err, "failed to create http client").Err()
 	}
-	client, err := tasker.New(ctx, h, e.Wrapped())
+	client, err := swarming_tasker.New(ctx, h, e.Wrapped())
 	if err != nil {
 		return err
 	}
