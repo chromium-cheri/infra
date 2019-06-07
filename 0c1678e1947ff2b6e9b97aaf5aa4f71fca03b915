@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "62e00ae2_aa116b3e",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-06-07T15:06:59Z",
+      "side": 1,
+      "message": "I could not find a smart way to count the enabled flags. Add a new func to iterate those flags and print error if the sum \u003e 1.",
+      "parentUuid": "3ee8044f_4e33bcc6",
+      "revId": "0c1678e1947ff2b6e9b97aaf5aa4f71fca03b915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8ddf200a_af243624",
         "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
         "patchSetId": 6
@@ -54,6 +72,30 @@
       "side": 1,
       "message": "The current format is fine for now.",
       "parentUuid": "8ddf200a_af243624",
+      "range": {
+        "startLine": 214,
+        "startChar": 3,
+        "endLine": 220,
+        "endChar": 4
+      },
+      "revId": "0c1678e1947ff2b6e9b97aaf5aa4f71fca03b915",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7cbffc74_af9cd3bf",
+        "filename": "go/src/infra/cmd/qscheduler/internal/cmd/inspect.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1336288
+      },
+      "writtenOn": "2019-06-07T15:06:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa419f85_c7d7fcc3",
       "range": {
         "startLine": 214,
         "startChar": 3,
