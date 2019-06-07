@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "41a323eb_452a4b5d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "this is fixed in an already written CL.",
+      "parentUuid": "26134b19_50f1c670",
+      "range": {
+        "startLine": 193,
+        "startChar": 8,
+        "endLine": 193,
+        "endChar": 15
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "022a0ddb_a6489a33",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a4d0a1_32333137",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "I was trying to avoid the name swarming. This package provides a way to create and query for tasks. The collision against the swarming package is worse than the collision against the Tasker package or service.\n\nWill move the package to a new location in separate CL after stack is landed, too complex to do at now with the rest of the stack ahead.",
+      "parentUuid": "022a0ddb_a6489a33",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93d37ef9_5b801d24",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8a42bb2_c5cec26c",
+      "range": {
+        "startLine": 32,
+        "startChar": 32,
+        "endLine": 32,
+        "endChar": 65
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "ead14eb2_816fc62e",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c4693075_3ff676b9",
+      "range": {
+        "startLine": 33,
+        "startChar": 17,
+        "endLine": 33,
+        "endChar": 27
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "161d682d_764c917a",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -161,6 +257,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84cf7ee3_267d8ca9",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "nack",
+      "parentUuid": "161d682d_764c917a",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 38
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -210,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "bbc483b4_faba70c5",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "nack\n\nI don\u0027t want to document some worst case timeout either, because that will become outdated if the parameters are changed.",
+      "parentUuid": "03fcdfb9_ee708b2d",
+      "range": {
+        "startLine": 57,
+        "startChar": 0,
+        "endLine": 58,
+        "endChar": 22
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c3bd758_73805601",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -230,6 +374,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf0602c3_b807f5e0",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "nack.\n\nThis function is copied directly from the other package. Can take TODO to rename or drop strings if you think it matters.",
+      "parentUuid": "0c3bd758_73805601",
+      "range": {
+        "startLine": 69,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 35
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -256,6 +424,30 @@
     },
     {
       "key": {
+        "uuid": "71f90745_f055f72d",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "nack, copied from other package.",
+      "parentUuid": "15cadeae_a767deb7",
+      "range": {
+        "startLine": 71,
+        "startChar": 5,
+        "endLine": 71,
+        "endChar": 32
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4099849c_439f7188",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -279,6 +471,30 @@
     },
     {
       "key": {
+        "uuid": "5cbe70de_330b6cb1",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "nack, copied from other package.",
+      "parentUuid": "4099849c_439f7188",
+      "range": {
+        "startLine": 76,
+        "startChar": 1,
+        "endLine": 78,
+        "endChar": 2
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "252c3f32_ef821b98",
         "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
         "patchSetId": 1
@@ -299,6 +515,30 @@
       "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09c21cf8_2be9567c",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:40:23Z",
+      "side": 1,
+      "message": "nack copied from other package. Can take a renaming pass later in the stack.",
+      "parentUuid": "252c3f32_ef821b98",
+      "range": {
+        "startLine": 89,
+        "startChar": 5,
+        "endLine": 89,
+        "endChar": 28
+      },
+      "revId": "fb92c0dce9d591ede7ba780a04c3ab85f4bf2a19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
