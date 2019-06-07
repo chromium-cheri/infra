@@ -163,6 +163,30 @@
       "revId": "683f55a18a978fa10e29f16198f70ddc2ce396e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31d3b83a_9a1e5c9f",
+        "filename": "go/src/infra/cmd/skylab/tasker/tasker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-07T17:45:32Z",
+      "side": 1,
+      "message": "I don\u0027t understand the question.\n\nThis is a test of the swarmingCallWithRetries retry behavior.",
+      "parentUuid": "ec40eda1_5fbd90c9",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 31
+      },
+      "revId": "683f55a18a978fa10e29f16198f70ddc2ce396e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
