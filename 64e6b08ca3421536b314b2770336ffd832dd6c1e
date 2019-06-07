@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "00791797_1c1c17c4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-07T23:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bb3925b_79a16339",
+      "revId": "64e6b08ca3421536b314b2770336ffd832dd6c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76576057_1d7329f6",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "43c268e4_95feded0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-07T23:12:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76576057_1d7329f6",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 156,
+        "endChar": 20
+      },
+      "revId": "64e6b08ca3421536b314b2770336ffd832dd6c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fc2754c2_192ceba0",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
         "patchSetId": 5
@@ -56,6 +98,24 @@
       "revId": "64e6b08ca3421536b314b2770336ffd832dd6c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77ae1309_e89842f3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-07T23:12:30Z",
+      "side": 1,
+      "message": "Fixed. No good reason. Was just copying the position logic below.",
+      "parentUuid": "fc2754c2_192ceba0",
+      "revId": "64e6b08ca3421536b314b2770336ffd832dd6c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
