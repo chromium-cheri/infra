@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "97c9e176_0ce3ac3b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-07T19:07:11Z",
+      "side": 1,
+      "message": "Sorry, wrong link. Fixed",
+      "parentUuid": "68d61131_de930e61",
+      "revId": "c18cbcfc1c4e380ee789970a65d41f6983d558c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "52071524_a1cf7a18",
         "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
         "patchSetId": 8
