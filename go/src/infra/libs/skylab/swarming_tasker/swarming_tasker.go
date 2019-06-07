@@ -62,7 +62,7 @@ func (c *Client) CreateTask(ctx context.Context, req *swarming.SwarmingRpcsNewTa
 		return err
 	}
 
-	if err := swarmingCallWithRetries(ctx, createTask); err != nil {
+	if err := callWithRetries(ctx, createTask); err != nil {
 		return nil, err
 	}
 	return resp, nil
@@ -81,7 +81,7 @@ func (c *Client) GetResults(ctx context.Context, IDs []string) ([]*swarming.Swar
 			r, err = c.SwarmingService.Task.Result(ID).Context(ctx).Do()
 			return err
 		}
-		if err := swarmingCallWithRetries(ctx, getResult); err != nil {
+		if err := callWithRetries(ctx, getResult); err != nil {
 			return nil, errors.Annotate(err, fmt.Sprintf("get swarming result for task %s", ID)).Err()
 		}
 		results[i] = r
@@ -100,7 +100,7 @@ func (c *Client) GetResultsForTags(ctx context.Context, tags []string) ([]*swarm
 		results, err = c.SwarmingService.Tasks.List().Tags(tags...).Context(ctx).Do()
 		return err
 	}
-	if err := swarmingCallWithRetries(ctx, getResults); err != nil {
+	if err := callWithRetries(ctx, getResults); err != nil {
 		return nil, errors.Annotate(err, fmt.Sprintf("get swarming result for tags %s", tags)).Err()
 	}
 
@@ -120,7 +120,7 @@ func (c *Client) GetRequests(ctx context.Context, IDs []string) ([]*swarming.Swa
 			request, err = c.SwarmingService.Task.Request(ID).Context(ctx).Do()
 			return err
 		}
-		if err := swarmingCallWithRetries(ctx, getRequest); err != nil {
+		if err := callWithRetries(ctx, getRequest); err != nil {
 			return nil, errors.Annotate(err, fmt.Sprintf("rerun task %s", ID)).Err()
 		}
 		requests[i] = request
@@ -137,7 +137,7 @@ func (c *Client) GetTaskState(ctx context.Context, ID string) (*swarming.Swarmin
 		result, err = c.SwarmingService.Tasks.GetStates().TaskId(ID).Context(ctx).Do()
 		return err
 	}
-	if err := swarmingCallWithRetries(ctx, getState); err != nil {
+	if err := callWithRetries(ctx, getState); err != nil {
 		return nil, errors.Annotate(err, fmt.Sprintf("get task state for task ID %s", ID)).Err()
 	}
 	return result, nil
@@ -156,7 +156,7 @@ func (c *Client) GetTaskOutputs(ctx context.Context, IDs []string) ([]*swarming.
 			result, err = c.SwarmingService.Task.Stdout(ID).Context(ctx).Do()
 			return err
 		}
-		if err := swarmingCallWithRetries(ctx, getResult); err != nil {
+		if err := callWithRetries(ctx, getResult); err != nil {
 			return nil, errors.Annotate(err, fmt.Sprintf("get swarming stdout for task %s", ID)).Err()
 		}
 		results[i] = result
@@ -164,9 +164,7 @@ func (c *Client) GetTaskOutputs(ctx context.Context, IDs []string) ([]*swarming.
 	return results, nil
 }
 
-// swarmingRetryableCodes defines error codes from swarming RPCs that are to be
-// considered transient and retryable.
-var swarmingRetryableCodes = map[int]bool{
+var retryableCodes = map[int]bool{
 	http.StatusInternalServerError: true, // 500
 	http.StatusBadGateway:          true, // 502
 	http.StatusServiceUnavailable:  true, // 503
@@ -174,9 +172,7 @@ var swarmingRetryableCodes = map[int]bool{
 	http.StatusInsufficientStorage: true, // 507
 }
 
-// swarmingRetryParams defines the retry strategy for handling transient errors
-// from swarming RPCs.
-func swarmingRetryParams() retry.Iterator {
+func retryParams() retry.Iterator {
 	return &retry.ExponentialBackoff{
 		Limited: retry.Limited{
 			Delay:   500 * time.Millisecond,
@@ -186,29 +182,31 @@ func swarmingRetryParams() retry.Iterator {
 	}
 }
 
-// swarmingTagErrorIfTransient applies tags to swarming RPC errors that are
-// transient and should be retried.
-func swarmingTagErrorIfTransient(err error) error {
-	if err == nil {
-		return err
-	}
-
-	if e, ok := err.(net.Error); ok && e.Temporary() {
+func tagErrIfTransient(err error) error {
+	if errIsTransient(err) {
 		return transient.Tag.Apply(err)
 	}
-
-	if e, ok := err.(*googleapi.Error); ok && swarmingRetryableCodes[e.Code] {
-		return transient.Tag.Apply(err)
-	}
-
 	return err
 }
 
-// swarmingCallWithRetries calls the given function, retrying transient swarming
-// errors, with swarming-appropriate backoff and delay.
-func swarmingCallWithRetries(ctx context.Context, f func() error) error {
-	taggedFunc := func() error {
-		return swarmingTagErrorIfTransient(f())
+func errIsTransient(err error) bool {
+	if err == nil {
+		return false
 	}
-	return retry.Retry(ctx, transient.Only(swarmingRetryParams), taggedFunc, nil)
+	if e, ok := err.(net.Error); ok && e.Temporary() {
+		return true
+	}
+	if e, ok := err.(*googleapi.Error); ok && retryableCodes[e.Code] {
+		return true
+	}
+	return false
+}
+
+// callWithRetries calls the given function, retrying transient swarming
+// errors, with swarming-appropriate backoff and delay.
+func callWithRetries(ctx context.Context, f func() error) error {
+	taggedFunc := func() error {
+		return tagErrIfTransient(f())
+	}
+	return retry.Retry(ctx, transient.Only(retryParams), taggedFunc, nil)
 }
