@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5b283cf_d9a76be0",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-08T00:09:53Z",
+      "side": 1,
+      "message": "Please lets come up with better names than hot and cold. They both have a lot of baggage and confusion from our mis-understanding them at times while talk with Gerrit folks, and they aren\u0027t very descriptive at all. Both here and in your comments.\n\neven something as simple as \u0027load issue detail page (app navigation)\u0027 vs \u0027load issue detail page (app startup)\u0027 or something though I don\u0027t love those names particularly.",
+      "revId": "c1d4da3e02b12d0abbf04934a0fb748fdeb1455c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
