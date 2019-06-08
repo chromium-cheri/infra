@@ -69,7 +69,7 @@ export class MrRelatedIssuesTable extends connectStore(LitElement) {
       || []).includes(ISSUE_EDIT_PERMISSION);
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-      <chops-dialog>
+      <chops-dialog closeOnOutsideClick>
         <h3 class="medium-heading">Blocked on issues</h3>
         ${this.error ? html`
           <div class="error">${this.error}</div>
