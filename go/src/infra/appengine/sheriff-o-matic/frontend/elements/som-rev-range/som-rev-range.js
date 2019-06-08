@@ -1,5 +1,8 @@
 'use strict';
 
+const HOST_URL_RE = /([a-z0-9]+(\-[a-z0-9]+)*)\.googlesource\.com/gi;
+const HOST_NAME_GROUP = 1;
+
 class SomRevRange extends Polymer.Element {
 
   static get is() {
@@ -41,12 +44,38 @@ class SomRevRange extends Polymer.Element {
     if (this.range && this.range.positions) {
       this.range.positions.sort();
     }
-    // TODO(jojwang): use this._regressionRevStart/End
-    // to send regression revisions instead of commit positions
-    // to the backend.
-    let start = this._regressionStart(this.range);
-    let end = this._regressionEnd(this.range);
-    let url = `/api/v1/revrange/${start}/${end}`;
+    let startRev = 0;
+    let endRev = 0;
+    let startPos = 0;
+    let endPos = 0;
+    let host;
+    let repo;
+    // Note: For now, if the range.host is NOT empty, we can assume the range data
+    // was filled using builds' inputs in buildbucket_analyzer.go. Range data from
+    // build inputs have reliable host/repo values but do not have commit positions
+    // data, so start and end are revision numbers instead. An empty range host
+    // means range data was NOT filled using builds' inputs, and therefore,
+    // do not have reliable repo and revision values. So commit positions are
+    // used as start and end values instead and we can assume these ranges
+    // are for chromium builds.
+    if (this.range.host && this.range.host.length > 0) {
+      let matches;
+      while ((matches = HOST_URL_RE.exec(this.range.host)) !== null) {
+	host = matches[HOST_NAME_GROUP];
+      }
+      // We cannot add '/' to a param value in the url, so we replace them
+      // with '.' and the backend will parse and add '/'s back.
+      repo = this.range.repo.replace('/', '.');
+      startRev = this._regressionRevStart(this.range);
+      endRev = this._regressionRevEnd(this.range);
+    } else {
+      host = 'chromium';
+      repo = 'chromium.src';
+      startPos = this._regressionStart(this.range);
+      endPos = this._regressionEnd(this.range);
+    }
+
+    const url = `/api/v1/revrange/${startPos}/${endPos}/${startRev}/${endRev}/${host}/${repo}`;
     this.$.loadingMessage.hidden = false;
     fetch(url).then(
         (resp) => {
