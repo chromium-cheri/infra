@@ -1,5 +1,8 @@
 'use strict';
 
+const HOST_URL_RE = /https?:\/\/([a-z0-9]+(\-[a-z0-9]+)*)\.googlesource\.com/gi;
+const HOST_NAME_GROUP = 1;
+
 class SomRevRange extends Polymer.Element {
 
   static get is() {
@@ -41,12 +44,27 @@ class SomRevRange extends Polymer.Element {
     if (this.range && this.range.positions) {
       this.range.positions.sort();
     }
-    // TODO(jojwang): use this._regressionRevStart/End
-    // to send regression revisions instead of commit positions
-    // to the backend.
-    let start = this._regressionStart(this.range);
-    let end = this._regressionEnd(this.range);
-    let url = `/api/v1/revrange/${start}/${end}`;
+    const start = this._regressionRevEnd(this.range);
+    const end = this._regressionRevStart(this.range);
+    let host = '';
+    let repo = '';
+    if (this.range.host == '') {
+      // Note: An empty range.host means that the range data was
+      // NOT filled using builds' input. For now, range data not
+      // filled with builds' inputs, can be assumed to be ranges for
+      // chromium builds.
+      host = 'chromium';
+      repo = 'chromium.src';
+    } else {
+      let matches;
+      while((matches = HOST_URL_RE.exec(this.range.host)) !== null) {
+	host = matches[HOST_NAME_GROUP];
+	// We cannot add '/' to the url, so we replace them with '.'
+	// and the backend replaces '.' with '/' again.
+	repo = this.range.repo.replace('/', '.');
+      }
+    }
+    const url = `/api/v1/revrange/${start}/${end}/${host}/${repo}`;
     this.$.loadingMessage.hidden = false;
     fetch(url).then(
         (resp) => {

@@ -50,6 +50,16 @@ func Default(build *messages.Build) []*messages.RegressionRange {
 	revisionsByRepo := map[string][]string{}
 	positionsByRepo := map[string][]string{}
 
+	sort.Slice(build.SourceStamp.Changes, func(i, j int) bool {
+		_, iPosition, err := build.SourceStamp.Changes[i].CommitPosition()
+		if err != nil {
+			// No commit position found, sort change i as lower than change k.
+			return true
+		}
+		_, kPosition, _ := build.SourceStamp.Changes[i].CommitPosition()
+		return iPosition < kPosition
+	})
+
 	// TODO(seanmccullough):  Nix this? It adds a lot to the alerts json size.
 	// Consider posting this information to a separate endpoint.
 	for _, change := range build.SourceStamp.Changes {

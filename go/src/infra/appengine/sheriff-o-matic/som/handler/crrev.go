@@ -3,12 +3,14 @@ package handler
 import (
 	"fmt"
 	"net/http"
+	"strings"
 
 	"infra/appengine/sheriff-o-matic/som/client"
 
 	"golang.org/x/net/context"
 
 	"go.chromium.org/gae/service/memcache"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 )
@@ -38,6 +40,9 @@ func getRevRangeHandler(ctx *router.Context, crRev client.CrRev) {
 
 	start := p.ByName("start")
 	end := p.ByName("end")
+	host := p.ByName("host")
+	repo := p.ByName("repo")
+	logging.Infof(c, "%s, %s", host, repo)
 	if start == "" || end == "" {
 		errStatus(c, w, http.StatusBadRequest, "Start and end parameters must be set.")
 		return
@@ -47,23 +52,14 @@ func getRevRangeHandler(ctx *router.Context, crRev client.CrRev) {
 	err := memcache.Get(c, itm)
 
 	// TODO: nix this double layer of caching.
-	if err == memcache.ErrCacheMiss {
-		startRev, err := crRev.GetRedirect(c, start)
-		if err != nil {
-			errStatus(c, w, http.StatusInternalServerError, err.Error())
-			return
-		}
-
-		endRev, err := crRev.GetRedirect(c, end)
-		if err != nil {
-			errStatus(c, w, http.StatusInternalServerError, err.Error())
-			return
-		}
-
+	if true { //err == memcache.ErrCacheMiss {
 		// TODO(seanmccullough): some sanity checking of the rev json (same repo etc)
 
-		gitilesURL := fmt.Sprintf("https://chromium.googlesource.com/chromium/src/+log/%s^..%s?format=JSON",
-			startRev["git_sha"], endRev["git_sha"])
+		repo = strings.Replace(repo, ".", "/", -1)
+		gitilesURL := fmt.Sprintf("https://%s.googlesource.com/%s/+log/%s^..%s?format=JSON",
+			host, repo, start, end)
+		logging.Infof(c, "pOOOOOOOOOOOOOOOOOOOOOOOOOOOOOOp")
+		logging.Infof(c, "%s", gitilesURL)
 
 		itm.SetValue([]byte(gitilesURL))
 		if err = memcache.Set(c, itm); err != nil {
