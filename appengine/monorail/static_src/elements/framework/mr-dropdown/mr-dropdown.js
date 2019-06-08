@@ -116,7 +116,9 @@ export class MrDropdown extends LitElement {
               href=${ifDefined(item.url)}
               @click=${this._onClick}
               data-idx=${index}
-              class="menu-item">
+              tabindex="0"
+              class="menu-item"
+            >
               ${item.text}
             </a>
           `}
