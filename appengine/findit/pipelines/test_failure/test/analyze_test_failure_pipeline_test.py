@@ -189,7 +189,7 @@ class AnalyzeTestFailurePipelineTest(wf_testcase.WaterfallTestCase):
     self.execute_queued_tasks()
     analysis = WfAnalysis.Get(master_name, builder_name, build_number)
     self.assertEqual(analysis_status.RUNNING, analysis.status)
-    mock_reporting.assert_not_called()
+    self.assertFalse(mock_reporting.called)
 
   @mock.patch.object(test_failure_analysis,
                      'RecordTestFailureAnalysisStateChange')

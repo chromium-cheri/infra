@@ -267,7 +267,7 @@ class FlakeAnalysisActionsTest(WaterfallTestCase):
      destination) = flake_analysis_actions.MergeOrSplitFlakeIssueByCulprit(
          flake_issue.key, flake_culprit.key)
 
-    mocked_merge_issues.assert_not_called()
+    self.assertFalse(mocked_merge_issues.called)
     flake_culprit = flake_culprit.key.get()
 
     self.assertIsNone(duplicate)

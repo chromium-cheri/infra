@@ -168,21 +168,25 @@ class RietveldTest(testing.AppengineTestCase):
             'timestamp': '2017-02-23 02:41:16 UTC',
             'revision': 'c0ffebabedeadc0dec0ffebabedeadc0dec0ffeb',
             'parent_revisions': []
-        }, {
-            'patchset_id': '120001',
-            'timestamp': '2017-02-23 23:17:54 UTC',
-            'revision': 'deadbeefdeadbeefc001c001c001ce120ce120aa',
-            'parent_revisions': []
-        }],
-        'commit_attempts': [{
-            'committing_user_email': u'author@chromium.org',
-            'patchset_id': '100001',
-            'timestamp': '2017-02-23 00:52:00 UTC'
-        }, {
-            'committing_user_email': u'author@chromium.org',
-            'patchset_id': '120001',
-            'timestamp': '2017-02-23 23:17:54 UTC',
-        }],
+        },
+                    {
+                        'patchset_id': '120001',
+                        'timestamp': '2017-02-23 23:17:54 UTC',
+                        'revision': 'deadbeefdeadbeefc001c001c001ce120ce120aa',
+                        'parent_revisions': []
+                    }],
+        'commit_attempts': [
+            {
+                'committing_user_email': u'author@chromium.org',
+                'patchset_id': '100001',
+                'timestamp': '2017-02-23 00:52:00 UTC'
+            },
+            {
+                'committing_user_email': u'author@chromium.org',
+                'patchset_id': '120001',
+                'timestamp': '2017-02-23 23:17:54 UTC',
+            }
+        ],
         'reverts': [{
             'patchset_id': '100001',
             'reverting_cl': {
@@ -300,9 +304,5 @@ class RietveldTest(testing.AppengineTestCase):
 
   @mock.patch.object(logging, 'error')
   def testSubmitRevert(self, mock_log):
-    # pylint:disable=unused-argument
     self.rietveld.SubmitRevert('12345')
-    # Assertions have never worked properly because we were using mock 1.0.1.
-    # After rolling to mock 2.0.0, which fixes assertions, these assertions now
-    # fail. https://crbug.com/947753.
-    # mock_log.assert_has_called('Should not auto submit rietveld reverts.')
+    mock_log.assert_called_once_with('Should not auto submit rietveld reverts.')

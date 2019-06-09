@@ -15,9 +15,6 @@ from pipelines.flake_failure.analyze_recent_flakiness_pipeline import (
 from waterfall.test import wf_testcase
 
 
-# pylint:disable=unused-argument, unused-variable
-# https://crbug.com/947753
-
 class InitializeAnalyzeRecentFlakinessPipelineTest(
     wf_testcase.WaterfallTestCase):
 
@@ -59,19 +56,10 @@ class InitializeAnalyzeRecentFlakinessPipelineTest(
     analysis.analyze_recent_flakiness_status = analysis_status.RUNNING
     analysis.Save()
 
-    expected_analyze_recent_flakiness_input = AnalyzeRecentFlakinessInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
-
     initialize_analyze_recent_flakiness_pipeline.AnalyzeRecentCommitPosition(
         analysis.key.urlsafe())
 
-    # Assertions have never worked properly because we were using mock 1.0.1.
-    # After rolling to mock 2.0.0, which fixes assertions, these assertions now
-    # fail. https://crbug.com/947753.
-    # mocked_pipeline.assert_not_called([
-    #     mock.call(expected_analyze_recent_flakiness_input),
-    #     mock.call().start(queue_name=constants.DEFAULT_QUEUE)
-    # ])
+    self.assertFalse(mocked_pipeline.called)
 
   @mock.patch(
       'pipelines.flake_failure.initialize_analyze_recent_flakiness_pipeline.'
@@ -81,16 +69,7 @@ class InitializeAnalyzeRecentFlakinessPipelineTest(
     analysis.status = analysis_status.RUNNING
     analysis.Save()
 
-    expected_analyze_recent_flakiness_input = AnalyzeRecentFlakinessInput(
-        analysis_urlsafe_key=analysis.key.urlsafe())
-
     initialize_analyze_recent_flakiness_pipeline.AnalyzeRecentCommitPosition(
         analysis.key.urlsafe())
 
-    # Assertions have never worked properly because we were using mock 1.0.1.
-    # After rolling to mock 2.0.0, which fixes assertions, these assertions now
-    # fail. https://crbug.com/947753.
-    # mocked_pipeline.assert_not_called([
-    #     mock.call(expected_analyze_recent_flakiness_input),
-    #     mock.call().start(queue_name=constants.DEFAULT_QUEUE)
-    # ])
+    self.assertFalse(mocked_pipeline.called)

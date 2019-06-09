@@ -78,7 +78,7 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
         analysis_urlsafe_key=analysis.key.urlsafe(), build_key=build_key)
 
     culprit_util.AbortCreateAndSubmitRevert(pipeline_input, pipeline_id)
-    culprit.put.assert_not_called()
+    self.assertFalse(culprit.put.called)
 
   def testAbortCreateAndSubmitRevertRevertCreationFails(self):
     pipeline_id = 'foobar'
@@ -197,9 +197,9 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     culprit_util.CreateAndSubmitRevert(pipeline_input, pipeline_id)
 
     under_limit.assert_called_once()
-    can_revert.assert_not_called()
-    revert_fn.assert_not_called()
-    commit_fn.assert_not_called()
+    self.assertFalse(can_revert.called)
+    self.assertFalse(revert_fn.called)
+    self.assertFalse(commit_fn.called)
 
     self.assertFalse(analysis.has_created_autorevert)
     self.assertFalse(analysis.has_submitted_autorevert)
@@ -231,8 +231,8 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
 
     under_limit.assert_called_once()
     can_revert.assert_called_once_with(analysis)
-    revert_fn.assert_not_called()
-    commit_fn.assert_not_called()
+    self.assertFalse(revert_fn.called)
+    self.assertFalse(commit_fn.called)
 
     self.assertFalse(analysis.has_created_autorevert)
     self.assertFalse(analysis.has_submitted_autorevert)
@@ -272,7 +272,7 @@ class CulpritUtilTest(wf_testcase.WaterfallTestCase):
     under_limit.assert_called_once()
     can_revert.assert_called_once_with(analysis)
     revert_fn.assert_called_once_with(revert_expected, pipeline_id)
-    commit_fn.assert_not_called()
+    self.assertFalse(commit_fn.called)
 
     self.assertFalse(analysis.has_created_autorevert)
     self.assertFalse(analysis.has_submitted_autorevert)

@@ -23,9 +23,6 @@ from waterfall import buildbot
 from waterfall.build_info import BuildInfo
 from waterfall.test import wf_testcase
 
-# pylint:disable=unused-argument, unused-variable
-# https://crbug.com/947753
-
 
 class MockBuild(object):
 

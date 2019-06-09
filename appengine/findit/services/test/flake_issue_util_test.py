@@ -19,9 +19,6 @@ from services.issue_generator import FlakyTestIssueGenerator
 from waterfall.test.wf_testcase import WaterfallTestCase
 
 
-# pylint:disable=unused-argument, unused-variable
-# https://crbug.com/947753
-
 class FlakeReportUtilTest(WaterfallTestCase):
 
   def _CreateFlake(self,
@@ -597,10 +594,7 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ne6KtC)."""
         None, flake_issue_util.SearchOpenIssueIdForFlakyTest('suite.test'))
     mock_get_open_issues.assert_called_once_with('summary:suite.test is:open',
                                                  'chromium')
-    # Assertions have never worked properly because we were using mock 1.0.1.
-    # After rolling to mock 2.0.0, which fixes assertions, these assertions now
-    # fail. https://crbug.com/947753.
-    # mock_get_issue_id_by_customized_field.assert_not_called()
+    self.assertTrue(mock_get_issue_id_by_customized_field.called)
 
   # This test tests that an open issue related to flaky tests will be found if
   # it has the test name inside the summary and the 'Test-Flaky' label.
@@ -622,7 +616,7 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ne6KtC)."""
         123, flake_issue_util.SearchOpenIssueIdForFlakyTest('suite.test'))
     mock_get_open_issues.assert_called_once_with('summary:suite.test is:open',
                                                  'chromium')
-    mock_get_issue_id_by_customized_field.assert_not_called()
+    self.assertFalse(mock_get_issue_id_by_customized_field.called)
 
   # This test tests that an open issue related to flaky tests will be found if
   # it has the test name inside the summary and any of the flake keywords.
@@ -644,7 +638,7 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ne6KtC)."""
         123, flake_issue_util.SearchOpenIssueIdForFlakyTest('suite.test'))
     mock_get_open_issues.assert_called_once_with('summary:suite.test is:open',
                                                  'chromium')
-    mock_get_issue_id_by_customized_field.assert_not_called()
+    self.assertFalse(mock_get_issue_id_by_customized_field.called)
 
   # This test tests that an open issue related to flaky tests will be found if
   # it has the test name inside the summary and any of the flake keywords.
@@ -666,7 +660,7 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ne6KtC)."""
         123, flake_issue_util.SearchOpenIssueIdForFlakyTest('suite.test'))
     mock_get_open_issues.assert_called_once_with('summary:suite.test is:open',
                                                  'chromium')
-    mock_get_issue_id_by_customized_field.assert_not_called()
+    self.assertFalse(mock_get_issue_id_by_customized_field.called)
 
   # This test tests that an open issue related to flaky tests will be found if
   # it has the test name inside the summary and any of the flake keywords.
@@ -688,7 +682,7 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ne6KtC)."""
         123, flake_issue_util.SearchOpenIssueIdForFlakyTest('suite.test'))
     mock_get_open_issues.assert_called_once_with('summary:suite.test is:open',
                                                  'chromium')
-    mock_get_issue_id_by_customized_field.assert_not_called()
+    self.assertFalse(mock_get_issue_id_by_customized_field.called)
 
   # This test tests that an open issue related to flaky tests will not be found
   # if has the Test-FIndit-Wrong label.
@@ -710,10 +704,7 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ne6KtC)."""
         None, flake_issue_util.SearchOpenIssueIdForFlakyTest('suite.test'))
     mock_get_open_issues.assert_called_once_with('summary:suite.test is:open',
                                                  'chromium')
-    # Assertions have never worked properly because we were using mock 1.0.1.
-    # After rolling to mock 2.0.0, which fixes assertions, these assertions now
-    # fail. https://crbug.com/947753.
-    # mock_get_issue_id_by_customized_field.assert_not_called()
+    self.assertTrue(mock_get_issue_id_by_customized_field.called)
 
   # This test tests that an open issue related to flaky tests will be found if
   # it has the test name inside the Flaky-Test customized field.
@@ -750,7 +741,7 @@ Automatically posted by the findit-for-me app (https://goo.gl/Ne6KtC)."""
                                                        'chromium'))
     mock_get_issue_id_by_summary.assert_called_once_with(
         'suite.test', 'chromium')
-    mock_get_issue_id_by_customized_field.assert_not_called()
+    self.assertFalse(mock_get_issue_id_by_customized_field.called)
 
   # This test tests that the util first searches for open bugs on Monorail and
   # if it is not found, then searches for customized field.

@@ -46,11 +46,11 @@ class FlakeBugUtilTest(WaterfallTestCase):
     analysis.Save()
 
     self.assertTrue(flake_bug_util.ShouldFileBugForAnalysis(analysis))
-    id_exists_fn.assert_not_called()
-    sufficient_confidence_fn.assert_called()
-    previous_attempt_fn.assert_called()
-    test_exists_fn.assert_called()
-    under_limit_fn.assert_called_with()
+    self.assertFalse(id_exists_fn.called)
+    self.assertTrue(sufficient_confidence_fn.called)
+    self.assertTrue(previous_attempt_fn.called)
+    self.assertTrue(test_exists_fn.called)
+    self.assertTrue(under_limit_fn.called)
 
   @mock.patch.object(flake_bug_util, 'UnderDailyLimit', return_value=True)
   @mock.patch.object(flake_bug_util, 'HasPreviousAttempt', return_value=False)
