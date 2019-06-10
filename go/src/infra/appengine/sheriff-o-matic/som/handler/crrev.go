@@ -3,12 +3,14 @@ package handler
 import (
 	"fmt"
 	"net/http"
+	"strings"
 
 	"infra/appengine/sheriff-o-matic/som/client"
 
 	"golang.org/x/net/context"
 
 	"go.chromium.org/gae/service/memcache"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 )
@@ -36,34 +38,49 @@ func GetRevRangeHandler(ctx *router.Context) {
 func getRevRangeHandler(ctx *router.Context, crRev client.CrRev) {
 	c, w, r, p := ctx.Context, ctx.Writer, ctx.Request, ctx.Params
 
-	start := p.ByName("start")
-	end := p.ByName("end")
-	if start == "" || end == "" {
+	startPos := p.ByName("startPos")
+	endPos := p.ByName("endPos")
+	startRev := p.ByName("startRev")
+	endRev := p.ByName("endRev")
+	host := p.ByName("host")
+	repo := p.ByName("repo")
+	logging.Infof(c, "%s, %s, %s, %s, %s, %s", host, repo, startPos, endPos, startRev, endRev)
+
+	var itm memcache.Item
+	if startPos != "0" && endPos != "0" {
+		itm = memcache.NewItem(c, fmt.Sprintf("revrange:%s..%s", startPos, endPos))
+	} else if startRev != "0" && endRev != "0" {
+		itm = memcache.NewItem(c, fmt.Sprintf("revrange:%s..%s", startRev, endRev))
+	} else {
 		errStatus(c, w, http.StatusBadRequest, "Start and end parameters must be set.")
 		return
 	}
 
-	itm := memcache.NewItem(c, fmt.Sprintf("revrange:%s..%s", start, end))
+	//itm := memcache.NewItem(c, fmt.Sprintf("revrange:%s..%s", start, end))
 	err := memcache.Get(c, itm)
 
 	// TODO: nix this double layer of caching.
-	if err == memcache.ErrCacheMiss {
-		startRev, err := crRev.GetRedirect(c, start)
-		if err != nil {
-			errStatus(c, w, http.StatusInternalServerError, err.Error())
-			return
-		}
-
-		endRev, err := crRev.GetRedirect(c, end)
-		if err != nil {
-			errStatus(c, w, http.StatusInternalServerError, err.Error())
-			return
-		}
-
+	if true { //err == memcache.ErrCacheMiss {
 		// TODO(seanmccullough): some sanity checking of the rev json (same repo etc)
 
-		gitilesURL := fmt.Sprintf("https://chromium.googlesource.com/chromium/src/+log/%s^..%s?format=JSON",
-			startRev["git_sha"], endRev["git_sha"])
+		repo = strings.Replace(repo, ".", "/", -1)
+		if startRev == "0" && endRev == "0" {
+			startRevObj, err := crRev.GetRedirect(c, startPos)
+			if err != nil {
+				errStatus(c, w, http.StatusInternalServerError, err.Error())
+				return
+			}
+
+			endRevObj, err := crRev.GetRedirect(c, endPos)
+			if err != nil {
+				errStatus(c, w, http.StatusInternalServerError, err.Error())
+				return
+			}
+			startRev = startRevObj["git_sha"]
+			endRev = endRevObj["git_sha"]
+		}
+		gitilesURL := fmt.Sprintf("https://%s.googlesource.com/%s/+log/%s^..%s?format=JSON",
+			host, repo, startRev, endRev)
 
 		itm.SetValue([]byte(gitilesURL))
 		if err = memcache.Set(c, itm); err != nil {
