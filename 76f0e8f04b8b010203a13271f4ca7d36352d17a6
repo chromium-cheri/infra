@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6a2edf5e_fdb15fc3",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-related-issues-table/mr-related-issues-table.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-10T18:24:10Z",
+      "side": 1,
+      "message": "Random question for curiosity: Did you test this out on screenreaders by any chance for this? \n\nI tested Monorail a bunch on screenreaders last week, and an interesting thing I noticed was that Material Icons would have their text content still screenread. So I think in this case, it technically still ends up reading \"close\" even without the aria-label because of the icon. \n\nAn aria-label ends up overriding the text content, so there\u0027s no problem with having an extra one. (also, I like the explicit label better anyways)",
+      "range": {
+        "startLine": 92,
+        "startChar": 18,
+        "endLine": 92,
+        "endChar": 36
+      },
+      "revId": "76f0e8f04b8b010203a13271f4ca7d36352d17a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
