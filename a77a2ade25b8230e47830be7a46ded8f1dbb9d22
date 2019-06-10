@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4157869f_73277a37",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-10T21:37:08Z",
+      "side": 1,
+      "message": "Yes, this should be hard coded somewhere. I made it a constant here.",
+      "parentUuid": "355f85ac_d2869dff",
+      "revId": "a77a2ade25b8230e47830be7a46ded8f1dbb9d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba6cbf33_55090d33",
         "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
         "patchSetId": 9
@@ -33,6 +51,24 @@
       "revId": "a77a2ade25b8230e47830be7a46ded8f1dbb9d22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4d95ec5_898dd988",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-10T21:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba6cbf33_55090d33",
+      "revId": "a77a2ade25b8230e47830be7a46ded8f1dbb9d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
