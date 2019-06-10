@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca1ea164_4a021886",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T16:15:59Z",
+      "side": 1,
+      "message": "Naming: Frontend and Backend in the general form are highly overloaded and relative (what\u0027s backend to one person is frontend to another). They also have specific meanings in certain contexts that don\u0027t apply here (for web, backend would be the API handler for a UI etc.)\n\nThinking about reading the names of steps on a bb build: This step actually does two separate things (if we could split it easily, we would)\n- creates/waits for skylab tasks - suggests *Client, *Executor\n- handles retries / prioritization within enumerated tests - suggests *Orchestrater, *Executor, *Requester, *TaskMaster?\n\nSo... SkylabClient or SkylabTaskMaster? (does the latter sound like it\u0027s deciding where the Skylab tasks run, instead of requesting Skylab tasks?)",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "606eb685_59a048f8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T16:15:59Z",
+      "side": 1,
+      "message": "I thought the default for CI recipes was to dump JSON outputs to a specified file on path and then provide that path to the next step commandline. I don\u0027t care one way or another, but would like this to be similar to whatever CI does to keep things simple on the recipe side.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 37
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "254e5fa2_7e51d46e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T16:15:59Z",
+      "side": 1,
+      "message": "extract parsing and validation in a helper function.",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc3b13b_3554f112",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T16:15:59Z",
+      "side": 1,
+      "message": "error context should be the same in all errors returned from a function and should indicate something about the particular call to the current function. e.g. (\"inner run(%s)\", args) instead of stating which operation failed. The called function is responsible for providing enough context about the failure in the error it returns.\n\nAllen has a 1-pager about this that convinced me to follow this convention. (I think it was an email thread, but it should be a 1-pager)",
+      "range": {
+        "startLine": 70,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 55
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac5f93dd_9ec2b89a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T16:15:59Z",
+      "side": 1,
+      "message": "extract marshalling and writing to helper function.",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 9
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3995ff8_39aacd6c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T16:15:59Z",
+      "side": 1,
+      "message": "See note about error contexts.",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 54
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed4ec30_e12b01c3",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T16:15:59Z",
+      "side": 1,
+      "message": "I thought that CI recipes expect the tools to accept a path to dump JSON output to?\n\nI care about this more than stdin above. Writing structured output to stdout can be dangerous because library code you don\u0027t control might spew garbage to stdout, corrupting your output.",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "800dc620_9dfb69bb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T16:15:59Z",
+      "side": 1,
+      "message": "See note about error contexts.",
+      "range": {
+        "startLine": 102,
+        "startChar": 30,
+        "endLine": 102,
+        "endChar": 58
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
