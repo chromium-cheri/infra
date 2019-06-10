@@ -331,6 +331,30 @@
     },
     {
       "key": {
+        "uuid": "fbb19553_f03bd5d0",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-10T20:20:49Z",
+      "side": 1,
+      "message": "indeed, a copy is not necessary.",
+      "parentUuid": "d0161f8d_fcd0608e",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeabca8c_532b2559",
         "filename": "go/src/infra/libs/skylab/request/request.go",
         "patchSetId": 4
