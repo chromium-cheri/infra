@@ -694,9 +694,7 @@ export class MrEditMetadata extends connectStore(LitElement) {
   get delta() {
     try {
       this.error = '';
-      const delta = this._getDelta();
-      this.disabled = isEmptyObject(delta);
-      return delta;
+      return this._getDelta();
     } catch (e) {
       if (!(e instanceof UserInputError)) throw e;
       this.error = e.message;
@@ -810,8 +808,9 @@ export class MrEditMetadata extends connectStore(LitElement) {
 
         const delta = this.delta;
         const commentContent = this.getCommentContent();
-        store.dispatch(ui.reportDirtyForm(
-          this.formName, !isEmptyObject(delta) || Boolean(commentContent)));
+        const isDirty = !isEmptyObject(delta) || Boolean(commentContent);
+        this.disabled = !isDirty;
+        store.dispatch(ui.reportDirtyForm(this.formName, isDirty));
         this.dispatchEvent(new CustomEvent('change', {detail: {delta}}));
       }, DEBOUNCED_PRESUBMIT_TIME_OUT);
     }
