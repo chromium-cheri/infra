@@ -42,6 +42,96 @@
     },
     {
       "key": {
+        "uuid": "1409bc60_1b86fac1",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1914a33f_1bce4890",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c0406d63_b1ecbb9c",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d1ff305_da15b02a",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c4613a94_0e2176d9",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b19e233c_ef3d86b9",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c77e0c42_42e6ad58",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d1ff305_da15b02a",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "35b22546_21785b23",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4303dd1b_a2bc069a",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fce890fb_993d2bfa",
         "filename": "appengine/monorail/proto/tracker_pb2.py",
         "patchSetId": 1
@@ -86,6 +176,30 @@
       "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b437b0_ea3be95a",
+        "filename": "appengine/monorail/proto/tracker_pb2.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "Ack - open to moving the design in that direction if/when it makes sense.",
+      "parentUuid": "e02f2100_0938abcc",
+      "range": {
+        "startLine": 229,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 63
+      },
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -171,6 +285,24 @@
     },
     {
       "key": {
+        "uuid": "8d5a83c6_e8923876",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1675,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "Moving all codesite refs to be shortlinks sounds good. I\u0027ll make a bug for that:\nhttps://bugs.chromium.org/p/monorail/issues/detail?id\u003d5716",
+      "parentUuid": "decb9169_ac535159",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "99818783_15d67d0d",
         "filename": "appengine/monorail/schema/alter-table-log.txt",
         "patchSetId": 1
@@ -206,6 +338,24 @@
     },
     {
       "key": {
+        "uuid": "69b3721c_fc6996f5",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1676,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca64588b_8e318589",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51583f9c_b09ec990",
         "filename": "appengine/monorail/schema/tracker.sql",
         "patchSetId": 1
@@ -229,6 +379,47 @@
     },
     {
       "key": {
+        "uuid": "8a9381b3_437c87c5",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "Resolved",
+      "parentUuid": "51583f9c_b09ec990",
+      "range": {
+        "startLine": 331,
+        "startChar": 2,
+        "endLine": 337,
+        "endChar": 92
+      },
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3dc04244_67a2c3c7",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1271,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "TODO: add tests for this",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3e28f5d9_9cb4f2fb",
         "filename": "appengine/monorail/services/test/issue_svc_test.py",
         "patchSetId": 1
@@ -240,6 +431,23 @@
       "writtenOn": "2019-06-07T18:42:52Z",
       "side": 1,
       "message": "TODO(jeffcarp): add external-issue-specific tests.",
+      "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "794296fb_4a1bea04",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-10T18:47:57Z",
+      "side": 1,
+      "message": "TODO: add tests for this",
       "revId": "82f693e6895bacdc0f9f6522f5059b927f775576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
