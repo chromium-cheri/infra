@@ -362,6 +362,9 @@ func isOpen(change gr.ChangeInfo) bool {
 func filterChanges(c context.Context, repo *tricium.RepoDetails, changes []gr.ChangeInfo) []gr.ChangeInfo {
 	var toProcess []gr.ChangeInfo
 	for _, change := range changes {
+		logging.Fields{
+			"message": change.Revisions[change.CurrentRevision].MessageWithFooter,
+		}.Debugf(c, "checking for skip command in commit message")
 		if hasSkipCommand(change) {
 			logging.Fields{
 				"changeID": change.ID,
@@ -409,10 +412,9 @@ func enqueueAnalyzeRequests(c context.Context, luciProject string, repo *tricium
 			}.Infof(c, "Skipping change with no files.")
 			continue
 		}
-		commitMessage := ""
-		if curRev.Commit != nil {
-			commitMessage = curRev.Commit.Message
-		}
+		logging.Fields{
+			"commitMessage": curRev.MessageWithFooter,
+		}.Infof(c, "building analyze request")
 		req := &tricium.AnalyzeRequest{
 			Project: luciProject,
 			Files:   files,
@@ -423,7 +425,7 @@ func enqueueAnalyzeRequests(c context.Context, luciProject string, repo *tricium
 					Change:        change.ID,
 					GitRef:        curRev.Ref,
 					GitUrl:        gerritProject.GitUrl,
-					CommitMessage: commitMessage,
+					CommitMessage: curRev.MessageWithFooter,
 				},
 			},
 		}
@@ -509,9 +511,7 @@ func isAuthorAllowed(c context.Context, change gr.ChangeInfo, whitelist []string
 func hasSkipCommand(change gr.ChangeInfo) bool {
 	var skipValues = []string{"disable", "skip", "no", "none", "false"}
 	var flags map[string]string
-	if change.Revisions[change.CurrentRevision].Commit != nil {
-		flags = extractFooterFlags(change.Revisions[change.CurrentRevision].Commit.Message)
-	}
+	flags = extractFooterFlags(change.Revisions[change.CurrentRevision].MessageWithFooter)
 	triciumValue, _ := flags["tricium"]
 	for _, skipValue := range skipValues {
 		if triciumValue == skipValue {

@@ -506,11 +506,9 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 	generateRevisionInfo := func(commitMessage string) map[string]gr.RevisionInfo {
 		return map[string]gr.RevisionInfo{
 			"curRev": {
-				Files: map[string]*gr.FileInfo{"README.md": {}},
-				Commit: &gr.CommitInfo{
-					Message: commitMessage,
-				},
-				Kind: "REWORK",
+				Files:             map[string]*gr.FileInfo{"README.md": {}},
+				MessageWithFooter: commitMessage,
+				Kind:              "REWORK",
 			},
 			"olderRev": {
 				Files: map[string]*gr.FileInfo{"another1.go": {}},
