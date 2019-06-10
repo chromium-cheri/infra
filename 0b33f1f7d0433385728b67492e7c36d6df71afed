@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8aa71fc8_3b08122d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-10T23:22:18Z",
+      "side": 1,
+      "message": "\u003e this motivation has to be inside code, perhaps in beefy service .yaml OR on L147-L148 next to beefy interceptor use.\n\u003e \n\nmoved part of CL description into module-beefy.yaml\n\n\u003e Also, perhaps there should be a TODO in code to fix this in a nicer way (unless you are content with the current solution, though I personally find diff. hostname ugly)\n\ni also find it ugly. I don\u0027t see how we could fix it efficiently while staying on appengine.",
+      "parentUuid": "a69b7583_f9445c02",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 0
+      },
+      "revId": "0b33f1f7d0433385728b67492e7c36d6df71afed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b86681af_d0695da4",
         "filename": "appengine/cr-buildbucket/handlers.py",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b9235113_66f133b3",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-10T23:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b86681af_d0695da4",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "0b33f1f7d0433385728b67492e7c36d6df71afed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "70cc7eb9_a750f043",
         "filename": "appengine/cr-buildbucket/handlers.py",
         "patchSetId": 6
@@ -60,6 +108,24 @@
       "side": 1,
       "message": "\"return None\" at the end would be nice.",
       "parentUuid": "01f6dfb6_4feb3a0b",
+      "revId": "0b33f1f7d0433385728b67492e7c36d6df71afed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f23368c0_18db504b",
+        "filename": "appengine/cr-buildbucket/handlers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-10T23:22:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70cc7eb9_a750f043",
       "revId": "0b33f1f7d0433385728b67492e7c36d6df71afed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
