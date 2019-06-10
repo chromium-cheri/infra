@@ -30,6 +30,18 @@ README_MD = (
 )
 
 
+class StartHandler(auth.AuthenticatingHandler):  # pragma: no cover
+  """Dummy handler for /_ah/start.
+
+  Derived from AuthenticatingHandler to initialize auth db before the first
+  request.
+  """
+
+  @auth.public
+  def get(self):
+    pass
+
+
 class MainHandler(webapp2.RequestHandler):  # pragma: no cover
   """Redirects to README.md."""
 
@@ -99,6 +111,7 @@ def get_frontend_routes():  # pragma: no cover
       swarmbucket_api.SwarmbucketApi,
   ]
   routes = [
+      webapp2.Route(r'/_ah/start', StartHandler),
       webapp2.Route(r'/', MainHandler),
       webapp2.Route(r'/b/<build_id:\d+>', BuildRPCHandler),
       webapp2.Route(r'/build/<build_id:\d+>', ViewBuildHandler),
