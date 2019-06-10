@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dc62579a_53fdec91",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-10T21:20:42Z",
+      "side": 1,
+      "message": "Renamed to SkylabExecute",
+      "parentUuid": "ca1ea164_4a021886",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 17
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "606eb685_59a048f8",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-10T16:15:59Z",
       "side": 1,
       "message": "I thought the default for CI recipes was to dump JSON outputs to a specified file on path and then provide that path to the next step commandline. I don\u0027t care one way or another, but would like this to be similar to whatever CI does to keep things simple on the recipe side.",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 63,
+        "endChar": 37
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b30d1fae_c013a739",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-10T21:20:42Z",
+      "side": 1,
+      "message": "started thread",
+      "parentUuid": "606eb685_59a048f8",
       "range": {
         "startLine": 63,
         "startChar": 0,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "5d41f3a0_7eaeb77a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-10T21:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "254e5fa2_7e51d46e",
+      "range": {
+        "startLine": 68,
+        "startChar": 1,
+        "endLine": 69,
+        "endChar": 35
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cc3b13b_3554f112",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
         "patchSetId": 6
@@ -91,6 +163,30 @@
       "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd176efb_153b0309",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-10T21:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cc3b13b_3554f112",
+      "range": {
+        "startLine": 70,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 55
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "69c5606b_2409f69f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-10T21:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac5f93dd_9ec2b89a",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 9
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3995ff8_39aacd6c",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
         "patchSetId": 6
@@ -137,6 +257,30 @@
       "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1217d9e_b1865667",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-10T21:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3995ff8_39aacd6c",
+      "range": {
+        "startLine": 99,
+        "startChar": 29,
+        "endLine": 99,
+        "endChar": 54
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "c679ba87_75104fe6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-10T21:20:42Z",
+      "side": 1,
+      "message": "ack, also included in discussion thread",
+      "parentUuid": "1ed4ec30_e12b01c3",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 37
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "800dc620_9dfb69bb",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
         "patchSetId": 6
@@ -183,6 +351,30 @@
       "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "065fa8c2_fe9b8e5c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-backend.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-10T21:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "800dc620_9dfb69bb",
+      "range": {
+        "startLine": 102,
+        "startChar": 30,
+        "endLine": 102,
+        "endChar": 58
+      },
+      "revId": "b38f79fed2828144f2ca50eadbae60b968619181",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
