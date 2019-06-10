@@ -69,6 +69,9 @@ export class MrDropdown extends LitElement {
         box-shadow: 2px 3px 8px 0px hsla(0, 0%, 0%, 0.3);
       }
       .menu-item {
+        background: none;
+        border: none;
+        color: inherit;
         box-sizing: border-box;
         text-decoration: none;
         white-space: nowrap;
@@ -94,6 +97,13 @@ export class MrDropdown extends LitElement {
       .menu a:hover {
         background: hsl(0, 0%, 90%);
       }
+      .menu button {
+        cursor: pointer;
+        color: var(--chops-link-color);
+      }
+      .menu button:hover {
+        background: hsl(0, 0%, 90%);
+      }
     `;
   }
 
@@ -105,25 +115,33 @@ export class MrDropdown extends LitElement {
         <i class="material-icons expand-icon">${this.icon}</i>
       </button>
       <div class="menu ${this.menuAlignment}">
-        ${this.items.map((item, index) => html`
-          ${item.separator ? html`
-            <strong ?hidden=${!item.text} class="menu-item">
-              ${item.text}
-            </strong>
-            <hr />
-          ` : html`
-            <a
-              href=${ifDefined(item.url)}
-              @click=${this._onClick}
-              data-idx=${index}
-              class="menu-item">
-              ${item.text}
-            </a>
-          `}
-        `)}
+        ${this.items.map(this._renderItem.bind(this))}
         <slot></slot>
       </div>
     `;
+  }
+
+  _renderItem(item, index) {
+    if (item.separator) {
+      return html`
+        <strong ?hidden=${!item.text} class="menu-item">
+          ${item.text}
+        </strong>
+        <hr />
+      `;
+    } else if (item.href) {
+      return html`
+        <a href=${ifDefined(item.url)} class="menu-item">
+          ${item.text}
+        </a>
+      `;
+    } else {
+      return html`
+        <button @click=${this._closeAfter(item.handler)} class="menu-item">
+          ${item.text}
+        </button>
+      `;
+    }
   }
 
   constructor() {
@@ -148,12 +166,11 @@ export class MrDropdown extends LitElement {
     };
   }
 
-  _onClick(e) {
-    const idx = e.target.dataset.idx;
-    if (idx !== undefined && this.items[idx].handler) {
-      this.items[idx].handler();
-    }
-    this.close();
+  _closeAfter(handler) {
+    return () => {
+      handler();
+      this.close();
+    };
   }
 
   connectedCallback() {
