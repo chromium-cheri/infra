@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4b17f538_9ad3c1bf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-10T21:54:06Z",
+      "side": 1,
+      "message": "Maybe rename to \u0027_shouldUseRangeRevisions\u0027?",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 25
+      },
+      "revId": "86e132b29cfa1a71f9ae8ee357ce4d3d05a2af10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
