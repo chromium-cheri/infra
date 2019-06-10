@@ -22,6 +22,30 @@
       "revId": "b55ec6c4792078b56776e071586c918941533279",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9537c012_f7652ab7",
+        "filename": "appengine/cr-buildbucket/module-beefy.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-10T23:24:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8300fc37_85c5e8fd",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 10,
+        "endChar": 5
+      },
+      "revId": "b55ec6c4792078b56776e071586c918941533279",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
