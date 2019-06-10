@@ -122,6 +122,7 @@ func (gerritServer) QueryChanges(c context.Context, host, project string, lastTi
 	var changes []gr.ChangeInfo
 	// Compose, connect, and send.
 	url := composeChangesQueryURL(host, project, lastTimestamp)
+	logging.Debugf(c, "Querying changes using URL %q", url)
 	body, err := fetchResponse(c, url, map[string]string{
 		"Content-Disposition": "application/json",
 		"Content-Type":        "application/json",
@@ -304,6 +305,9 @@ func composeChangesQueryURL(host, project string, lastTimestamp time.Time) strin
 	// necessary to create an analyze request.
 	v.Add("o", "CURRENT_REVISION")
 	v.Add("o", "CURRENT_FILES")
+	// The COMMIT_FOOTERS options tells Gerrit to include the full commit message,
+	// which may be used by analyzers.
+	v.Add("o", "COMMIT_FOOTERS")
 	// Including the account emails is necessary to be able to filter based
 	// on the whitelisted_groups field of the project config.
 	v.Add("o", "DETAILED_ACCOUNTS")
