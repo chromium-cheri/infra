@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89ce8372_0008c766",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T15:52:31Z",
+      "side": 1,
+      "message": "This is now a reusable package. Please add unit-tests:\n- the logic around computing expiration time for the one vs. two slices should be tested.\n- logic for how provisionable dimensions are translated should be tested.",
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2af53c4f_9d6d3b57",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T15:52:31Z",
+      "side": 1,
+      "message": "golang does not specify a strict line limit, but a reasonable limit is suggested.\nhttps://golang.org/doc/effective_go.html#formatting\n\nThis line is hitting ~200 chars. No editor is likely going to be able to show it one screen. Wrap please?\n\nOr... perhaps this function takes way too many individual arguments. Define a new struct request.Args with a reasonable 0 value. Will make this function signature nicer and will allow better callsite code (only set what you need etc.)",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 4
+      },
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e75ee64_a85be1f8",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T15:52:31Z",
+      "side": 1,
+      "message": "Change context string.",
+      "range": {
+        "startLine": 24,
+        "startChar": 35,
+        "endLine": 24,
+        "endChar": 47
+      },
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e834d3cb_6f59e121",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T15:52:31Z",
+      "side": 1,
+      "message": "nit: spurious newline.",
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac59770_c9108b55",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T15:52:31Z",
+      "side": 1,
+      "message": "nit: getSlices() should be above taskSlice() to allow a top-down read of this file.",
+      "range": {
+        "startLine": 62,
+        "startChar": 5,
+        "endLine": 62,
+        "endChar": 14
+      },
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b36884be_6d6a9e75",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T15:52:31Z",
+      "side": 1,
+      "message": "Why is this comment useful? How does it help the reader to know that this if branch will be taken often? (If at all, the old C programmer in me wants you to invert the if branch, so that the true fork is taken more often, but it\u0027s been a while since processors got wise enough to pick the right hot-branch on their own).",
+      "range": {
+        "startLine": 77,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 34
+      },
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ef32a3_d685f918",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T15:52:31Z",
+      "side": 1,
+      "message": "nit: I\u0027d simply name the copy differently\n\n  fallback :\u003d cmd\n\n\nThen you don\u0027t need the comment either.\nAlso, it is not clear to me why a copy is needed. cmd.Args() provides a slice right? Doesn\u0027t copying |cmd| use the same slice then? I is confused.",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeabca8c_532b2559",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T15:52:31Z",
+      "side": 1,
+      "message": "This comment is now slightly wrong. There is no single commandline associated with this library anymore.\nAlso, this TODO(...) is not very useful -- do you really plan on fixing this in a set amount of time? If yes, please a reference to an open bug / tell us why this can\u0027t be fixed yet.\n\nIf not, drop this comment because the reader doesn\u0027t get any value from it.",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 88,
+        "endChar": 25
+      },
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
