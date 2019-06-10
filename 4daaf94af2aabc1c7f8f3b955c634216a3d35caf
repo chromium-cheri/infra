@@ -307,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "d0161f8d_fcd0608e",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T20:14:40Z",
+      "side": 1,
+      "message": "if cmd.Args() returns a copy, why is a new cmd needed at all in this if block? The only way fallback is used is by calling fallback.Args()",
+      "parentUuid": "a615d050_d87a7846",
+      "range": {
+        "startLine": 79,
+        "startChar": 2,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "4daaf94af2aabc1c7f8f3b955c634216a3d35caf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eeabca8c_532b2559",
         "filename": "go/src/infra/libs/skylab/request/request.go",
         "patchSetId": 4

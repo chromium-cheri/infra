@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b3e5383_ebd523ab",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T20:14:40Z",
+      "side": 1,
+      "message": "nitty nit: rA capitalization is very jarring. go convention when shortening names for local variables is to stick with all small: ra",
+      "range": {
+        "startLine": 165,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 3
+      },
+      "revId": "0d15b87ac29c7596850f83272d91fa0cde636f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9269ce32_bb390709",
+        "filename": "go/src/infra/libs/skylab/request/request_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-10T20:14:40Z",
+      "side": 1,
+      "message": "Perhaps test for LessThan 5*60 (so leaves some room to tweak it in code without having to change the test.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 56
+      },
+      "revId": "0d15b87ac29c7596850f83272d91fa0cde636f29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
