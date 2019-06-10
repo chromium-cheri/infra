@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdda14a8_b61cc072",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-10T23:15:58Z",
+      "side": 1,
+      "message": "Nit: Will this fail if static/dist/ doesn\u0027t exist? Would it make sense to use -f or something similar?",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 17
+      },
+      "revId": "437ee91e56067aad1713175b27f658bd9bae380e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
