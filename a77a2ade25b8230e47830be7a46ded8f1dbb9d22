@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "355f85ac_d2869dff",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-10T19:04:19Z",
+      "side": 1,
+      "message": "I don\u0027t love hardcoding these things, but i think we need to, right. Can we make this a constant somehow or something? Or make this a constant on the server?",
+      "revId": "a77a2ade25b8230e47830be7a46ded8f1dbb9d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba6cbf33_55090d33",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1148599
+      },
+      "writtenOn": "2019-06-10T19:04:19Z",
+      "side": 1,
+      "message": "Can you move this logic into a separate function? It\u0027s a bit complicated, so I\u0027m worried this logic will differ in the places it\u0027s used.",
+      "revId": "a77a2ade25b8230e47830be7a46ded8f1dbb9d22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
