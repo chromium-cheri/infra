@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c46ebe0d_28e6c47b",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-11T17:33:22Z",
+      "side": 1,
+      "message": "Is this for debugging? Should it be removed?",
+      "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cf2cdd_74fa9922",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-11T17:33:22Z",
+      "side": 1,
+      "message": "Is there a named enum of errors somewhere that should be used? How would I (or someone else) figure out what error 7 is?\n\nI tried to trace this and went to the reducer and state to see you\u0027re looking at the current issue, fetched from the API and started looking through the protobufs and python code but .... it was turning into a long task. Feels like there should at least be a comment, but ideally named constants to make these sorts of things self-documenting.",
+      "range": {
+        "startLine": 302,
+        "startChar": 60,
+        "endLine": 302,
+        "endChar": 61
+      },
+      "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
