@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "844ed6db_d3ee69b4",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-11T17:51:34Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "c46ebe0d_28e6c47b",
+      "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c7cf2cdd_74fa9922",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bfeb413_88dbeb57",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-11T17:51:34Z",
+      "side": 1,
+      "message": "FYI: https://github.com/grpc/grpc/blob/master/doc/statuscodes.md\n\nGood point, used codeName instead. I think it should be clear now.",
+      "parentUuid": "c7cf2cdd_74fa9922",
+      "range": {
+        "startLine": 302,
+        "startChar": 60,
+        "endLine": 302,
+        "endChar": 61
+      },
+      "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
