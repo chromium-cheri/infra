@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64562fb8_0d112322",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-11T22:23:47Z",
+      "side": 1,
+      "message": "It looks like class\u003d\"cue\" is still defined as an element as well. Does it make sense to make this rule work for both .cue[hidden] and button[hidden]?",
+      "range": {
+        "startLine": 58,
+        "startChar": 6,
+        "endLine": 58,
+        "endChar": 12
+      },
+      "revId": "ac7406dcdcf2c3c643e42818cc1e1a6ca01a66d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
