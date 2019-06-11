@@ -20,6 +20,7 @@ import (
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
 
+	"infra/cmd/cros_test_platform/internal/skylab"
 	"infra/libs/skylab/swarming"
 )
 
@@ -165,9 +166,13 @@ func httpClient(ctx context.Context, c *config.Config_Swarming) (*http.Client, e
 }
 
 func (c *skylabExecuteRun) handleRequest(ctx context.Context, output io.Writer, req *steps.ExecuteRequest, t *swarming.Client) (*steps.ExecuteResponse, error) {
-	for _, test := range req.Enumeration.Tests {
-		fmt.Fprintf(output, "would have emitted task for %s", test.Name)
+	run := skylab.NewRun(req.Enumeration.Tests)
+
+	err := run.Launch(ctx, t)
+	if err != nil {
+		return nil, err
 	}
+
 	response := &steps.ExecuteResponse{}
 	return response, nil
 }

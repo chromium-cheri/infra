@@ -1,0 +1,60 @@
+// Copyright 2019 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package skylab_test
+
+import (
+	"context"
+	"fmt"
+	"testing"
+
+	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
+	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
+
+	"infra/cmd/cros_test_platform/internal/skylab"
+)
+
+// fakeSwarming implements skylab.Swarming
+type fakeSwarming struct {
+	nextID      int
+	createCalls int
+	getCalls    int
+}
+
+func (f *fakeSwarming) CreateTask(ctx context.Context, req *swarming_api.SwarmingRpcsNewTaskRequest) (*swarming_api.SwarmingRpcsTaskRequestMetadata, error) {
+	f.nextID++
+	f.createCalls++
+	resp := &swarming_api.SwarmingRpcsTaskRequestMetadata{TaskId: fmt.Sprintf("task%d", f.nextID)}
+	return resp, nil
+}
+
+func (f *fakeSwarming) GetResults(ctx context.Context, IDs []string) ([]*swarming_api.SwarmingRpcsTaskResult, error) {
+	f.getCalls++
+	results := make([]*swarming_api.SwarmingRpcsTaskResult, len(IDs))
+	for i, taskID := range IDs {
+		results[i] = &swarming_api.SwarmingRpcsTaskResult{TaskId: taskID, State: "COMPLETED"}
+	}
+	return results, nil
+}
+
+func TestLaunchAndWaitSingleTest(t *testing.T) {
+	Convey("Given a single enumerated test", t, func() {
+		ctx := context.Background()
+
+		swarming := &fakeSwarming{}
+
+		var tests []*steps.EnumerationResponse_Test
+		tests = append(tests, &steps.EnumerationResponse_Test{}, &steps.EnumerationResponse_Test{})
+		run := skylab.NewRun(tests)
+
+		err := run.Launch(ctx, swarming)
+		So(err, ShouldBeNil)
+
+		resp, err := run.Wait(ctx, swarming)
+		So(err, ShouldBeNil)
+		So(resp, ShouldNotBeNil)
+	})
+}
