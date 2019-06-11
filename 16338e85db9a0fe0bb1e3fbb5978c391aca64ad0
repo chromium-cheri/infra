@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "815863b2_d7d29578",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-11T20:06:04Z",
+      "side": 1,
+      "message": "looks like my fix to the doc was incorrect again.\nstart is always inclusive, and end is always exclusive https://cloud.google.com/apis/design/design_patterns#representing_ranges\nso we do need page_size\u003d2 after all\n\nsorry for the confusion",
+      "range": {
+        "startLine": 10,
+        "startChar": 74,
+        "endLine": 10,
+        "endChar": 83
+      },
+      "revId": "16338e85db9a0fe0bb1e3fbb5978c391aca64ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "871b563c_3014cfa6",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -37,6 +60,30 @@
       "side": 1,
       "message": "That\u0027s the case for create_time_range, and build_range is a bit different.\n\nI agree it\u0027s confusing. But it actually makes sense: Newer build will have a smaller build_id while older build will have a bigger one. So it is actually logical to use a smaller id as the left bound and bigger id as the right bound. \n\n+nodir@.",
       "parentUuid": "871b563c_3014cfa6",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 82
+      },
+      "revId": "16338e85db9a0fe0bb1e3fbb5978c391aca64ad0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d70befc_ca1ec01c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-11T20:06:04Z",
+      "side": 1,
+      "message": "the builds returned in newest-to-oldest order. In this sense, e.g.\n\n[now, 1h ago, 2h ago]\n\nstart_build_id here means start of the segment, e.g. \"1h ago\" means [1h ago, 2h ago]",
+      "parentUuid": "eae76b2a_c5c0efb2",
       "range": {
         "startLine": 10,
         "startChar": 0,
