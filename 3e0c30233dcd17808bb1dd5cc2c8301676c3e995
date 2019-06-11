@@ -152,6 +152,30 @@
       "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32355ea6_761202ed",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-11T21:39:04Z",
+      "side": 1,
+      "message": "Cool, thanks for checking! In that case, I think we\u0027ll want to make sure to be consistent with using page.js for JavaScript URL navigations to make sure our routing can pick up on changes. ie: for if we add handlers for routing and also to transition seamlessly if we later add some of these pages to the SPA.",
+      "parentUuid": "4da1de3d_7404faf8",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 44
+      },
+      "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
