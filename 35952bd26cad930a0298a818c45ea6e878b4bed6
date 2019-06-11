@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12b6ce15_ad51216b",
+        "filename": "appengine/findit/findit_v2/model/messages/findit_result.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-11T20:11:51Z",
+      "side": 1,
+      "message": "Is there a canonical definition of this data structure that we can link to? Whether a link to an api documentation page, or other source code.",
+      "revId": "35952bd26cad930a0298a818c45ea6e878b4bed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27d9535b_267d406e",
+        "filename": "appengine/findit/findit_v2/model/messages/findit_result.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-11T20:11:51Z",
+      "side": 1,
+      "message": "This flag would apply to any change regardless of whether it\u0027s a revert or not, right?",
+      "range": {
+        "startLine": 60,
+        "startChar": 26,
+        "endLine": 60,
+        "endChar": 32
+      },
+      "revId": "35952bd26cad930a0298a818c45ea6e878b4bed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30686fc6_ad08b5a5",
+        "filename": "appengine/findit/findit_v2/model/messages/findit_result.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-11T20:11:51Z",
+      "side": 1,
+      "message": "Maybe name it detail_text or info_markdown or something that says more than just the format that it\u0027s in.",
+      "range": {
+        "startLine": 98,
+        "startChar": 2,
+        "endLine": 98,
+        "endChar": 10
+      },
+      "revId": "35952bd26cad930a0298a818c45ea6e878b4bed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "330238ee_67edfcd1",
+        "filename": "appengine/findit/findit_v2/model/messages/findit_result.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-11T20:11:51Z",
+      "side": 1,
+      "message": "same here, also, if there are culprits in this response, what would be the difference between this field and the markdown fields of the culprits?",
+      "range": {
+        "startLine": 151,
+        "startChar": 2,
+        "endLine": 151,
+        "endChar": 10
+      },
+      "revId": "35952bd26cad930a0298a818c45ea6e878b4bed6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
