@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4d95bbcb_45641481",
+        "filename": "appengine/chromium_bugs/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-11T19:04:54Z",
+      "side": 1,
+      "message": "Is this an XSS vector? If we\u0027re dropping this param in the HTML could someone pass e.g. \"javascript:alert(1)\" as the continue param?",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 47
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93269f60_e3d74047",
+        "filename": "appengine/chromium_bugs/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-11T19:04:54Z",
+      "side": 1,
+      "message": "It might be more idiomatic to use the urlparse module (if not overkill)",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 42
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "648531ef_7358c7bf",
+        "filename": "appengine/chromium_bugs/templates/wizard.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-11T19:04:54Z",
+      "side": 1,
+      "message": "Looks like indentation is weird on this line (and also mixes tabs and sapces)",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 1
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3d7d24d_24ee6afc",
+        "filename": "appengine/chromium_bugs/templates/wizard.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-11T19:04:54Z",
+      "side": 1,
+      "message": "Tiny grammar nit: I feel like this comma could be removed",
+      "range": {
+        "startLine": 249,
+        "startChar": 19,
+        "endLine": 249,
+        "endChar": 20
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16b1426e_6b3d78b0",
+        "filename": "appengine/chromium_bugs/templates/wizard.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-11T19:04:54Z",
+      "side": 1,
+      "message": "Should Chromium be capitalized?",
+      "range": {
+        "startLine": 253,
+        "startChar": 32,
+        "endLine": 253,
+        "endChar": 40
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
