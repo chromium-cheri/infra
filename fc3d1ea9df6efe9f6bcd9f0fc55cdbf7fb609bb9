@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1c122ee_2c3e6ed7",
+        "filename": "appengine/chromium_bugs/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-11T19:40:50Z",
+      "side": 1,
+      "message": "We validate the continue_url scheme and domain below.  So, anything with \"javascript:\" wis rejected.  Also, EZT does HTML escaping on all variables unless [format \"raw\"] is used, so the input cannot have a valid-looking URL followed by a quote and a new attribute, e.g., an onclick, because that closing quote would become \u0026quot;.",
+      "parentUuid": "4d95bbcb_45641481",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 47
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "93269f60_e3d74047",
         "filename": "appengine/chromium_bugs/main.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-11T19:04:54Z",
       "side": 1,
       "message": "It might be more idiomatic to use the urlparse module (if not overkill)",
+      "range": {
+        "startLine": 128,
+        "startChar": 19,
+        "endLine": 128,
+        "endChar": 42
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1d3e11f_ba742618",
+        "filename": "appengine/chromium_bugs/main.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-11T19:40:50Z",
+      "side": 1,
+      "message": "I do use urlparse() above, but this is simpler here.",
+      "parentUuid": "93269f60_e3d74047",
       "range": {
         "startLine": 128,
         "startChar": 19,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "74c7be05_39d1fe9e",
+        "filename": "appengine/chromium_bugs/templates/wizard.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-11T19:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "648531ef_7358c7bf",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 245,
+        "endChar": 1
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c3d7d24d_24ee6afc",
         "filename": "appengine/chromium_bugs/templates/wizard.ezt",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "0d7ee85a_3539d7c0",
+        "filename": "appengine/chromium_bugs/templates/wizard.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-11T19:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3d7d24d_24ee6afc",
+      "range": {
+        "startLine": 249,
+        "startChar": 19,
+        "endLine": 249,
+        "endChar": 20
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16b1426e_6b3d78b0",
         "filename": "appengine/chromium_bugs/templates/wizard.ezt",
         "patchSetId": 1
@@ -114,6 +210,30 @@
       "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8aff978d_1dde6fed",
+        "filename": "appengine/chromium_bugs/templates/wizard.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-11T19:40:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16b1426e_6b3d78b0",
+      "range": {
+        "startLine": 253,
+        "startChar": 32,
+        "endLine": 253,
+        "endChar": 40
+      },
+      "revId": "fc3d1ea9df6efe9f6bcd9f0fc55cdbf7fb609bb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
