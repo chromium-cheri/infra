@@ -2,18 +2,22 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import contextlib
 import datetime
 
 from components import auth
+from components import net
 from components import utils
 from google.appengine.ext import ndb
 from google.protobuf import struct_pb2
+from google.protobuf import text_format
 from testing_utils import testing
 import mock
 
 from proto import build_pb2
 from proto import common_pb2
 from proto import rpc_pb2
+from proto import project_config_pb2
 from proto import service_config_pb2
 from test import test_util
 import bbutil
@@ -25,6 +29,7 @@ import search
 import user
 
 future = test_util.future
+future_exception = test_util.future_exception
 
 
 class CreationTest(testing.AppengineTestCase):
@@ -47,10 +52,10 @@ class CreationTest(testing.AppengineTestCase):
         '''
         name: "luci.chromium.try"
         swarming {
-          hostname: "chromium-swarm.appspot.com"
           builders {
             name: "linux"
             build_numbers: YES
+            swarming_host: "chromium-swarm.appspot.com"
             recipe {
               name: "recipe"
               cipd_package: "infra/recipe_bundle"
@@ -59,6 +64,7 @@ class CreationTest(testing.AppengineTestCase):
           }
           builders {
             name: "mac"
+            swarming_host: "chromium-swarm.appspot.com"
             recipe {
               name: "recipe"
               cipd_package: "infra/recipe_bundle"
@@ -67,6 +73,7 @@ class CreationTest(testing.AppengineTestCase):
           }
           builders {
             name: "win"
+            swarming_host: "chromium-swarm.appspot.com"
             recipe {
               name: "recipe"
               cipd_package: "infra/recipe_bundle"
@@ -102,6 +109,11 @@ class CreationTest(testing.AppengineTestCase):
     self.patch('creation._should_be_canary', side_effect=lambda p: p > 50)
 
     self.patch('search.TagIndex.random_shard_index', return_value=0)
+
+  @contextlib.contextmanager
+  def mutate_builder_cfg(self):
+    yield self.chromium_try.swarming.builders[0]
+    config.put_bucket('chromium', 'a' * 40, self.chromium_try)
 
   def build_request(self, schedule_build_request_fields=None, **kwargs):
     schedule_build_request_fields = schedule_build_request_fields or {}
@@ -157,9 +169,8 @@ class CreationTest(testing.AppengineTestCase):
     self.assertTrue(build.proto.canary)
 
   def test_canary_in_builder(self):
-    builder_cfg = self.chromium_try.swarming.builders[0]
-    builder_cfg.task_template_canary_percentage.value = 100
-    config.put_bucket('chromium', 'a' * 40, self.chromium_try)
+    with self.mutate_builder_cfg() as cfg:
+      cfg.task_template_canary_percentage.value = 100
 
     build = self.add()
     self.assertTrue(build.proto.canary)
@@ -170,22 +181,76 @@ class CreationTest(testing.AppengineTestCase):
     build = self.add(dict(properties=prop_struct))
     actual = struct_pb2.Struct()
     actual.ParseFromString(build.input_properties_bytes)
-    self.assertEqual(actual, prop_struct)
+
+    expected = bbutil.dict_to_struct(props)
+    expected['recipe'] = 'recipe'
+    self.assertEqual(actual, expected)
     self.assertEqual(
         build.parse_infra().buildbucket.requested_properties, prop_struct
     )
     self.assertEqual(build.parameters.get(model.PROPERTIES_PARAMETER), props)
 
+  def test_experimental(self):
+    build = self.add(dict(experimental=common_pb2.YES))
+    self.assertTrue(build.proto.input.experimental)
+    self.assertEqual(build.parse_infra().swarming.priority, 60)
+
+  def test_non_experimental(self):
+    build = self.add(dict(experimental=common_pb2.NO))
+    self.assertFalse(build.proto.input.experimental)
+    self.assertEqual(build.parse_infra().swarming.priority, 30)
+
   def test_dimensions(self):
     dims = [
+        common_pb2.RequestedDimension(key='d', value='1'),
         common_pb2.RequestedDimension(
             key='d', value='1', expiration=dict(seconds=60)
+        ),
+    ]
+    build = self.add(dict(dimensions=dims))
+
+    infra = build.parse_infra()
+    self.assertEqual(list(infra.buildbucket.requested_dimensions), dims)
+    self.assertEqual(list(infra.swarming.task_dimensions), dims)
+
+  def test_dimensions_in_builder(self):
+    with self.mutate_builder_cfg() as cfg:
+      cfg.dimensions[:] = [
+          '60:a:0',
+          '0:a:1',
+          'b:0',
+          'tombstone:',
+      ]
+
+    dims = [
+        common_pb2.RequestedDimension(
+            key='b', value='1', expiration=dict(seconds=60)
         ),
         common_pb2.RequestedDimension(key='d', value='1'),
     ]
     build = self.add(dict(dimensions=dims))
+
+    infra = build.parse_infra()
+    self.assertEqual(list(infra.buildbucket.requested_dimensions), dims)
     self.assertEqual(
-        list(build.parse_infra().buildbucket.requested_dimensions), dims
+        list(infra.swarming.task_dimensions), [
+            common_pb2.RequestedDimension(
+                key='a',
+                value='1',
+                expiration=dict(seconds=0),
+            ),
+            common_pb2.RequestedDimension(
+                key='a',
+                value='0',
+                expiration=dict(seconds=60),
+            ),
+            common_pb2.RequestedDimension(
+                key='b',
+                value='1',
+                expiration=dict(seconds=60),
+            ),
+            common_pb2.RequestedDimension(key='d', value='1'),
+        ]
     )
 
   def test_notify(self):
