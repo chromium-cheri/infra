@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "94d7e840_bef08e25",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-11T20:03:24Z",
+      "side": 1,
+      "message": "Nack. The rationale for validateArgs being in Run is that failure there is due to bad command line arguments, in which case I want to print usage instructions and die.\n\nAnywhere beyond that, command line arguments are fine and the command has been successfully invoked (though the request may be malformed or erroneous, or errors may occur while handling it).",
+      "parentUuid": "17375f5a_c184fa95",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "eb14268ba915fd93d26d9505f05ce4a365d857be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6045afb_cd92c75d",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "eb14268ba915fd93d26d9505f05ce4a365d857be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19822c47_dd9f81a2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-11T20:03:24Z",
+      "side": 1,
+      "message": "~/chops/chrome_infra/infra/go/src/go.chromium.org/chromiumos/infra/proto$ find -name *.go | grep -v pb\n\nI find no examples of this in the chromiumos/proto repo. I know it\u0027s a chops convention, but it\u0027s followed loosely, and I also find it strange.\n\nPunting on this for now.",
+      "parentUuid": "f6045afb_cd92c75d",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 123,
+        "endChar": 50
+      },
+      "revId": "eb14268ba915fd93d26d9505f05ce4a365d857be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
