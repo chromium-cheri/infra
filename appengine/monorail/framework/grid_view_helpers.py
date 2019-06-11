@@ -151,11 +151,15 @@ def MakeGridData(
       x_y_data['All', 'All'].append(tile)
 
   # Convert the dictionary to a list-of-lists so that EZT can iterate over it.
+  data_idx = 0
   grid_data = []
   for y in y_headings:
     cells_in_row = []
     for x in x_headings:
       tiles = x_y_data[x, y]
+      for tile in tiles:
+        tile.data_idx = data_idx
+        data_idx += 1
 
       drill_down = ''
       if x_attr != '--':
@@ -452,16 +456,21 @@ def PrepareForMakeGridData(
   def IssueViewFactory(issue):
     return template_helpers.EZTItem(
       summary=issue.summary, local_id=issue.local_id, issue_id=issue.issue_id,
-      status=issue.status or issue.derived_status, starred=None)
+      status=issue.status or issue.derived_status, starred=None, data_idx=0, 
+      project_name=issue.project_name, first=None)
 
   grid_data = MakeGridData(
       allowed_results, x_attr, grid_col_values, y_attr, grid_row_values,
       users_by_id, IssueViewFactory, all_label_values, config, related_issues,
       hotlist_context_dict=hotlist_context_dict)
   issue_dict = {issue.issue_id: issue for issue in allowed_results}
+  first = True
   for grid_row in grid_data:
     for grid_cell in grid_row.cells_in_row:
       for tile in grid_cell.tiles:
+        if first:
+          tile.first = ezt.boolean(True)
+          first = False
         if tile.issue_id in starred_iid_set:
           tile.starred = ezt.boolean(True)
         issue = issue_dict[tile.issue_id]
