@@ -269,6 +269,7 @@ export class MrIssuePage extends connectStore(LitElement) {
       issuePermissions: {type: Object},
       issueRef: {type: Object},
       prefs: {type: Object},
+      loginUrl: {type: String},
     };
   }
 
@@ -295,6 +296,11 @@ export class MrIssuePage extends connectStore(LitElement) {
   update(changedProperties) {
     if (changedProperties.has('prefs')) {
       this.codeFont = this.prefs.get('code_font') === 'true';
+    }
+    if (changedProperties.has('fetchIssueError') &&
+      !this.userDisplayName && this.fetchIssueError &&
+      this.fetchIssueError.codeName === 'PERMISSION_DENIED') {
+      window.location.assign(this.loginUrl);
     }
     super.update(changedProperties);
   }
