@@ -21,7 +21,9 @@ from waterfall.test.wf_testcase import WaterfallTestCase
 class FlakeDetectionUtilsTest(WaterfallTestCase):
 
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2018, 1, 3))
-  def testGetFlakeInformation(self, _):
+  @mock.patch.object(
+      time_util, 'GetDateDaysBeforeNow', return_value=datetime(2017, 12, 27))
+  def testGetFlakeInformation(self, *_):
     flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=900)
     flake_issue.last_updated_time_by_flake_detection = datetime(2018, 1, 1)
     flake_issue.last_updated_time_in_monorail = datetime(2018, 1, 2)
@@ -134,6 +136,22 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
         parent_flake_key=flake.key)
     occurrence5.time_detected = datetime(2018, 1, 2, 2)
     occurrence5.put()
+
+    occurrence6 = FlakeOccurrence.Create(
+        flake_type=FlakeType.CI_FAILED_STEP,
+        build_id=128,
+        step_ui_name=step_ui_name,
+        test_name=test_name,
+        luci_project=luci_project,
+        luci_bucket=luci_bucket,
+        luci_builder='luci builder 2',
+        legacy_master_name=legacy_master_name,
+        legacy_build_number=legacy_build_number,
+        time_happened=datetime(2017, 1, 2, 2),
+        gerrit_cl_id=-1,
+        parent_flake_key=flake.key)
+    occurrence6.time_detected = datetime(2017, 1, 2, 2)
+    occurrence6.put()
 
     culprit1 = FlakeCulprit.Create('chromium', 'rev1', 123456, 'culprit_url')
     culprit1.put()
@@ -352,7 +370,9 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
     self.assertIsNone(flake_detection_utils.GetFlakeInformation(flake, None))
 
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2018, 1, 3))
-  def testGetFlakeInformationClosedIssue(self, _):
+  @mock.patch.object(
+      time_util, 'GetDateDaysBeforeNow', return_value=datetime(2017, 12, 27))
+  def testGetFlakeInformationClosedIssue(self, *_):
     flake_issue = FlakeIssue.Create(monorail_project='chromium', issue_id=900)
     flake_issue.last_updated_time_by_flake_detection = datetime(2018, 1, 1)
     flake_issue.last_updated_time_in_monorail = datetime(2018, 1, 2)
@@ -473,7 +493,9 @@ class FlakeDetectionUtilsTest(WaterfallTestCase):
                      flake_detection_utils.GetFlakeInformation(flake, 1))
 
   @mock.patch.object(time_util, 'GetUTCNow', return_value=datetime(2018, 1, 3))
-  def testGetFlakeInformationNoIssue(self, _):
+  @mock.patch.object(
+      time_util, 'GetDateDaysBeforeNow', return_value=datetime(2017, 12, 27))
+  def testGetFlakeInformationNoIssue(self, *_):
 
     luci_project = 'chromium'
     step_ui_name = 'step'

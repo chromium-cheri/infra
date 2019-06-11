@@ -24,6 +24,7 @@ from services.flake_failure.flake_bug_util import (
     GetMinimumConfidenceToUpdateEndpoints)
 from services.flake_issue_util import GetFlakeIssue
 from services.issue_constants import OPEN_STATUSES
+from services import constants
 
 DEFAULT_PAGE_SIZE = 100
 _TEST_FILTER_NAME = 'test'
@@ -209,7 +210,7 @@ def _GetFlakeAnalysesResults(bug_id):
 
 
 def _FetchFlakeOccurrences(flake, flake_type, max_occurrence_count):
-  """Fetches flake occurrences of a certain type.
+  """Fetches flake occurrences of a certain type within a time range.
 
   Args:
     flake(Flake): Flake object for a flaky test.
@@ -219,9 +220,11 @@ def _FetchFlakeOccurrences(flake, flake_type, max_occurrence_count):
   Returns:
     (list): A list of occurrences.
   """
+  start_date = time_util.GetDateDaysBeforeNow(days=constants.DAYS_IN_A_WEEK)
   occurrences_query = FlakeOccurrence.query(ancestor=flake.key).filter(
-      FlakeOccurrence.flake_type == flake_type).order(
-          -FlakeOccurrence.time_happened)
+      ndb.AND(FlakeOccurrence.flake_type == flake_type,
+              FlakeOccurrence.time_happened >
+              start_date)).order(-FlakeOccurrence.time_happened)
 
   if max_occurrence_count:
     return occurrences_query.fetch(max_occurrence_count)
