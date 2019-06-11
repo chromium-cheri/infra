@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7037788b_c696c4e4",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-11T23:28:36Z",
+      "side": 1,
+      "message": "One last nit (maybe for whomever is next near this code) ... looking at similar code below, it looks like we use a 4 space continuation indent to help separate the conditional code from the block code (which I\u0027m a fan of). So this and the next line should be indented 2 more spaces to be further right that the page(...) statement.\n\nif (changedProperies...\n    !this.userDisplayName...\n    this.fetchIssueError...\n  page(...)\n\nsimilar to the multi-line if in the updated() menu below.",
+      "revId": "a9f7f367d48c8dee837f6047947707fe5f7267b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
