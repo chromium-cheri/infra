@@ -66,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "0f36789d_e66179c5",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-11T20:00:18Z",
+      "side": 1,
+      "message": "Will update the docstring in the next CL",
+      "parentUuid": "a4138fd2_be9fa11d",
+      "revId": "69b09c6af9659f880072a827d98e28a51504e67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "823dd264_c80e3af0",
         "filename": "appengine/findit/findit_v2/model/compile_failure.py",
         "patchSetId": 1
