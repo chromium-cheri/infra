@@ -81,6 +81,30 @@
       "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8463a855_97d0e2ea",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-11T17:59:11Z",
+      "side": 1,
+      "message": "Definitely much more understandable now, thanks. Out of scope for this CL but I think we\u0027d be better served by creating a enum for this that references the gRPC documentation. That would make it even more clear that this is in turn based on that, and using constants/enum is a good way to avoid typo errors (you get a real error if you typo a variable name to something that doesn\u0027t exist, as opposed to a silent error if you compare to the wrong string accidentally).",
+      "parentUuid": "3bfeb413_88dbeb57",
+      "range": {
+        "startLine": 302,
+        "startChar": 60,
+        "endLine": 302,
+        "endChar": 61
+      },
+      "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
