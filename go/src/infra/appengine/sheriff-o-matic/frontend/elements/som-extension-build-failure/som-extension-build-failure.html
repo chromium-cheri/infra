@@ -223,6 +223,20 @@
           <br>
         </template>
       </template>
+      <template is="dom-if" if="[[_haveCulprits(extension)]]">
+        <template is="dom-repeat" items="[[_culprits]]" as="culprit">
+          <img src="/images/findit.png" alt="findit" title="findit" height="20" width="20">
+          <strong class="suspect-cl-results">
+            Findit
+            (<a target="_blank" href$="https://goto.google.com/findit-manual">?</a>)
+             found culprit
+            <a target="_blank" href$="[[_linkForCulprit(culprit)]]" class="suspect-cl-link">
+              [[_textForCL(culprit.commit.commit_position, culprit.commit.id)]]
+            </a>
+          </strong>
+          <br>
+        </template>
+      </template>
     </div>
   </template>
   <script src="som-extension-build-failure.js"></script>
