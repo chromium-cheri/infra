@@ -57,6 +57,24 @@
       "revId": "c2db7b3513ab300875ad9bd67d4222ebca86a7c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c546e3f6_b5eb61f9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-11T20:20:59Z",
+      "side": 1,
+      "message": "per email thread, settling on #3. Error code 1 means died with no response, error code 2 means died with response.",
+      "parentUuid": "756be4e9_426df50c",
+      "revId": "c2db7b3513ab300875ad9bd67d4222ebca86a7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
