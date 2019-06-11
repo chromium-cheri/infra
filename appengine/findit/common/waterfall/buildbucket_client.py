@@ -350,7 +350,7 @@ def SearchV2BuildsOnBuilder(builder,
     status (common_pb2.Status): Status of searched builds, like
       common_pb2.FAILURE. common_pb2.ENDED_MASK can be used when search for all
       completed builds regardless of status.
-    build_range (tuple): A pair of build_ids for the range of the build.
+    build_range (dict): A pair of build_ids for the range of the build.
     create_time_range (tuple): A pair of datetimes for the range of the build
       create_time. Both ends are optional. The format is like:
       (
@@ -366,12 +366,15 @@ def SearchV2BuildsOnBuilder(builder,
   predicate = BuildPredicate(builder=builder, status=status)
 
   if build_range:
-    if build_range[0]:  # pragma: no cover.
+    # latest_build_id is the LEFT bound of the requested builds, exclusive;
+    # earliest_build_id is the RIGHT bound of the requested builds, inclusive.
+    # Do not confuse with create_time_range.
+    if build_range.get('latest_build_id'):  # pragma: no cover.
       # Left bound specified.
-      predicate.build.start_build_id = int(build_range[0])
-    if build_range[1]:
+      predicate.build.start_build_id = int(build_range['latest_build_id'])
+    if build_range.get('earliest_build_id'):
       # Right bound specified.
-      predicate.build.end_build_id = int(build_range[1])
+      predicate.build.end_build_id = int(build_range['earliest_build_id'])
 
   if create_time_range:
     if create_time_range[0]:  # pragma: no cover.

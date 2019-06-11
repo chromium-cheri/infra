@@ -191,17 +191,15 @@ def UpdateCompileFailuresWithFirstFailureInfo(context, build,
   # Requests to buildbucket for each failed build separately.
   search_builds_response = buildbucket_client.SearchV2BuildsOnBuilder(
       build.builder,
-      build_range=(None, build.id),
+      build_range={
+          'latest_build_id':
+              build.id  # Exclusive.
+      },
       page_size=constants.MAX_BUILDS_TO_CHECK)
   previous_builds = search_builds_response.builds
 
   need_go_back = False
   for prev_build in previous_builds:
-    if prev_build.id == build.id:
-      # TODO(crbug.com/969124): remove the check when SearchBuilds RPC works as
-      # expected.
-      continue
-
     prev_build_info = {
         'id': prev_build.id,
         'number': prev_build.number,

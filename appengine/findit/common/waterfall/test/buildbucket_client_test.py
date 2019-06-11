@@ -352,7 +352,7 @@ class BuildBucketClientTest(testing.AppengineTestCase):
     mock_post.return_value = (200, binary_data, mock_headers)
 
     res = buildbucket_client.SearchV2BuildsOnBuilder(
-        builder, build_range=(None, 800000000099), page_size=1)
+        builder, build_range={'latest_build_id': 8000000000101}, page_size=1)
 
     self.assertEqual('next_page_token', res.next_page_token)
     self.assertEqual(1, len(res.builds))
