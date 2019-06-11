@@ -843,6 +843,7 @@ def MakeIssueDelta(
       fields_clear=fields_clear,
       blocked_on_add=blocked_on_add, blocked_on_remove=blocked_on_remove,
       blocking_add=blocking_add, blocking_remove=blocking_remove)
+
   if status is not None:
     delta.status = status
   if owner_id is not None:
@@ -1053,6 +1054,12 @@ def ApplyIssueDelta(cnxn, issue_service, issue, delta, config):
         for ext_id in delta.ext_blocked_on_remove
         if federated.shortlink_is_valid(ext_id)]
     amendments.append(MakeBlockedOnAmendment(add_refs, remove_refs))
+    issue.dangling_blocked_on_refs = [
+        ref for ref in issue.dangling_blocked_on_refs + add_refs
+        if ref.ext_issue_identifier not in delta.ext_blocked_on_remove]
+
+    amendments.append(MakeBlockedOnAmendment(add_refs, remove_refs))
+    # TODO(CL): Update using the same algorithm as above
     issue.dangling_blocked_on_refs = [
         ref for ref in issue.dangling_blocked_on_refs + add_refs
         if ref.ext_issue_identifier not in delta.ext_blocked_on_remove]

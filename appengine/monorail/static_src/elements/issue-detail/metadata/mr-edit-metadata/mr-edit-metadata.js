@@ -781,6 +781,8 @@ export class MrEditMetadata extends connectStore(LitElement) {
       });
     }
 
+    // TODO(CL): Remove
+    console.log('delta', result);
     return result;
   }
 
