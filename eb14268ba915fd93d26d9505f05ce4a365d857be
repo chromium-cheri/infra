@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17375f5a_c184fa95",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-11T14:53:25Z",
+      "side": 1,
+      "message": "Consider hoisting readExecuteRequest() and validateRequest() up to Run().\nCurrently validateArgs() is in Run() while these two are in innerRun() but really these belong together.",
+      "range": {
+        "startLine": 84,
+        "startChar": 11,
+        "endLine": 84,
+        "endChar": 26
+      },
+      "revId": "eb14268ba915fd93d26d9505f05ce4a365d857be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6045afb_cd92c75d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-11T14:53:25Z",
+      "side": 1,
+      "message": "The convention in chops is to add a validation.go in the same directory as the proto definitions (along with generated go bindings) which contains a Validate() methods on any required proto messages. Then, simply call request.Validate() from the application.\n\nThis allows all users of the proto API to use the same validation logic. Is that an option here (given that the proto def is in chormiumos/proto/...)?",
+      "range": {
+        "startLine": 123,
+        "startChar": 30,
+        "endLine": 123,
+        "endChar": 50
+      },
+      "revId": "eb14268ba915fd93d26d9505f05ce4a365d857be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
