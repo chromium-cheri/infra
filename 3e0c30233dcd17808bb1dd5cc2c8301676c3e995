@@ -128,6 +128,30 @@
       "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4da1de3d_7404faf8",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-page/mr-issue-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-11T21:32:49Z",
+      "side": 1,
+      "message": "page.js didn\u0027t pick up this route change.\nUsing page(...) instead.",
+      "parentUuid": "96bb13f2_58bbaa0a",
+      "range": {
+        "startLine": 304,
+        "startChar": 6,
+        "endLine": 304,
+        "endChar": 44
+      },
+      "revId": "3e0c30233dcd17808bb1dd5cc2c8301676c3e995",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
