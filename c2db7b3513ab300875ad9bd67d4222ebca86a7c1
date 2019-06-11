@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "965653dc_f58e1314",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-11T01:32:10Z",
+      "side": 1,
+      "message": "Prathmesh: How do you think we should handle \"got an error, but also partial response\" ? I see a few options:\n\n1) Just die with an error code, and don\u0027t write response. But this is very limiting; downstream steps might like to have partial results even if there was a timeout or error.\n\n2) Die with error code 1, but also write the response to output_json_path. This is better, but potentially confusing; how does script caller know that we got far enough to write to output_json_path? Check the file\u0027s contents? If so, how does the caller know they are fresh?\n\n3) Die with a special error code that means \"we had an error, but also see output\".\n\n4) Die with code 0, and encode the encountered error in the response proto itself.",
+      "revId": "c2db7b3513ab300875ad9bd67d4222ebca86a7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
