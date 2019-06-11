@@ -78,21 +78,25 @@ export default class MrChart extends LitElement {
         font-weight: bold;
         color: orange;
       }
-      div#options #align {
+      div#options .align {
         display: flex;
       }
-      div#options #align #frequency {
+      div#options .align #frequency {
         display: inline-block;
         width: 40%;
       }
-      div#options #align #frequency #two-toggle {
+      div#options .align #frequency #two-toggle {
         font-size: 95%;
         text-align: center;
         margin-bottom: 5px;
       }
-      div#options #align .time {
+      div#options .align .time {
         display: inline-block;
         width: 60%;
+      }
+      div#options .align #prediction {
+        display: inline-block;
+        width: 100%;
       }
       .choice {
         padding: 4px 10px;
@@ -156,7 +160,7 @@ export default class MrChart extends LitElement {
           Your requested date range does not exist.
           Showing ${MAX_QUERY_SIZE} days from end date.
         </p>
-        <div id="align">
+        <div class="align">
           <div id="frequency">
             <label for="two-toggle">Choose date range:</label>
             <div id="two-toggle">
@@ -198,6 +202,29 @@ export default class MrChart extends LitElement {
             </chops-button>
           </div>
         </div>
+        <div class="align">
+          <div id="prediction">
+            <label for="two-toggle">Choose prediction range:</label>
+            <div id="two-toggle">
+              <chops-button @click="${() => {this.predRange = 0; this._fetchData()}}"
+                class="${this.predRange === 0 ? 'choice checked': 'choice'}">
+                Future Month
+              </chops-button>
+              <chops-button @click="${() => {this.predRange = 1; this._fetchData()}}"
+                class="${this.predRange === 1 ? 'choice checked': 'choice'}">
+                Future Quarter
+              </chops-button>
+              <chops-button @click="${() => {this.predRange = 2; this._fetchData()}}"
+                class="${this.predRange === 2 ? 'choice checked': 'choice'}">
+                Future 50%
+              </chops-button>
+              <chops-button @click="${() => {this.predRange = 3; this._fetchData()}}"
+                class="${this.predRange === 3 ? 'choice checked': 'choice'}">
+                Hide
+              </chops-button>
+            </div>
+          </div>
+        </div>
       </div>
     `;
   }
@@ -210,6 +237,7 @@ export default class MrChart extends LitElement {
     this.unsupportedFields = [];
     this.endDate = MrChart.getEndDate();
     this.startDate = MrChart.getStartDate(this.endDate, DEFAULT_NUM_DAYS);
+    this.predRange = 2;
   }
 
   async connectedCallback() {
@@ -328,14 +356,58 @@ export default class MrChart extends LitElement {
   }
 
   _chartData(indices, values) {
+    if (this.predRange === 3) { // Hide prediction
+      return {
+        type: 'line',
+        labels: indices,
+        datasets: [{
+          label: 'Issue count',
+          backgroundColor: 'rgb(54, 162, 235)',
+          borderColor: 'rgb(54, 162, 235)',
+          data: values,
+          showLine: true,
+          fill: false,
+        }],
+      };
+    }
+
+    const [predictedIndices, originalData, predictedData, maxData, minData] =
+      MrChart.getAllData(indices, values, this.dateRange, this.predRange, this.frequency);
+
     return {
-      labels: indices,
+      type: 'scatter',
+      labels: indices.concat(predictedIndices),
       datasets: [{
         label: 'Issue count',
         backgroundColor: 'rgb(54, 162, 235)',
         borderColor: 'rgb(54, 162, 235)',
-        data: values,
+        data: originalData,
+        showLine: true,
         fill: false,
+      },{
+        label: 'Issue count prediction',
+        backgroundColor: 'rgb(54, 162, 235)',
+        borderColor: 'rgb(54, 162, 235)',
+        borderDash: [5,5],
+        data: predictedData,
+        showLine: true,
+        fill: false,
+      },{
+        label: 'Issue count lower error',
+        backgroundColor: 'rgb(210, 228, 239)',
+        borderColor: 'rgb(54, 162, 235)',
+        borderDash: [5,5],
+        data: minData,
+        showLine: true,
+        fill: false,
+      },{
+        label: 'Issue count upper error',
+        backgroundColor: 'rgb(210, 228, 239)',
+        borderColor: 'rgb(54, 162, 235)',
+        borderDash: [5,5],
+        data: maxData,
+        showLine: true,
+        fill: '2',
       }],
     };
   }
@@ -344,7 +416,7 @@ export default class MrChart extends LitElement {
   _setDateRange(dateRange) {
     if (this.dateRange !== dateRange) {
       this.startDate = new Date(this.endDate.getTime() - 1000 * SECONDS_IN_DAY * dateRange);
-      this._fetchData();
+      this._onDateChanged();
       window.getTSMonClient().recordDateRangeChange(dateRange);
     }
   }
@@ -432,6 +504,108 @@ export default class MrChart extends LitElement {
     return timestamps.map((ts) => (
       (new Date(ts * 1000)).toLocaleDateString('en-US', dateFormat)
     ));
+  }
+
+  // Get parameter of generated line using linear regression formula
+  static linearRegression(values, n) {
+    var sumValues = 0;
+    var sumsqValues = 0;
+    var sumIndices = 0;
+    var sumsqIndices = 0;
+    var sumMultiply = 0;
+    var temp;
+    for (var i = 0; i < n; i++) {
+      temp = values[values.length-n+i];
+      sumValues += temp;
+      sumsqValues += temp * temp;
+      sumIndices += i;
+      sumsqIndices += i * i;
+      sumMultiply += i * temp;
+    }
+    // Calculate linear regression formula for values
+    const slope = (n * sumMultiply - sumValues * sumIndices) /
+      (n * sumsqIndices - sumIndices * sumIndices);
+    const intercept = (sumValues * sumsqIndices - sumIndices * sumMultiply) /
+      (n * sumsqIndices - sumIndices * sumIndices);
+    return [slope, intercept];
+  }
+
+  // Generate predicted future data based on previous data
+  static getPredictedData(values, dateRange, interval, frequency) {
+    var n, endDateRange;
+    if (frequency === 1) { // Display in daily
+      n = values.length;
+      endDateRange = interval;
+    } else { // Display in weekly
+      n = Math.floor((DEFAULT_NUM_DAYS+1)/7);
+      endDateRange = interval * 7 - 1;
+    }
+    const [slope, intercept] = MrChart.linearRegression(values, n);
+    const endDate = new Date(MrChart.getEndDate().getTime() + 1000 * SECONDS_IN_DAY * endDateRange);
+    const timestampsChronological = MrChart.makeTimestamps(endDate, frequency, endDateRange);
+    const predictedIndices = MrChart.makeIndices(timestampsChronological);
+
+    // Obtain future data and past data on the generated line
+    const predictedValues = [];
+    const generatedValues = [];
+    for (var i = 0; i < interval; i++) {
+      predictedValues.push((i+n) * slope + intercept);
+    }
+    for (var i = 0; i < n; i++) {
+      generatedValues.push(i * slope + intercept);
+    }
+    return [predictedIndices, predictedValues, generatedValues];
+  }
+
+  // Generate error range lines
+  static getErrorData(generatedValues, values, predictedValues) {
+    var maxDiff = 0;
+    var minDiff = 0;
+    var tempDiff = 0;
+    for (var i = 0; i < generatedValues.length; i++) {
+      tempDiff = values[i] - generatedValues[i];
+      maxDiff = Math.max(tempDiff, maxDiff);
+      minDiff = Math.min(tempDiff, minDiff);
+    }
+    const maxValues = predictedValues.map(x => x + maxDiff);
+    const minValues = predictedValues.map(x => x + minDiff);
+    return [maxValues, minValues];
+  }
+
+  // Format all data using scattered dot representation for a single chart line
+  static getAllData(indices, values, dateRange, predRange, frequency) {
+    var interval;
+    switch(predRange) {
+      case 0:
+        interval = frequency === 1 ? 30 : 4;
+        break;
+      case 1:
+        interval = frequency === 1 ? 90 : 13;
+        break;
+      case 2:
+        interval = Math.floor((dateRange+1) / (frequency * 2));
+        break;
+    }
+
+    const [predictedIndices, predictedValues, generatedValues] =
+      MrChart.getPredictedData(values, dateRange, interval, frequency);
+    const [maxValues, minValues] =
+      MrChart.getErrorData(generatedValues, values, predictedValues);
+    const n = values.length;
+
+    const originalData = [];
+    const predictedData = [{x:indices[n-1], y:values[n-1]}];
+    const maxData = [{x:indices[n-1], y:values[n-1]}];
+    const minData = [{x:indices[n-1], y:values[n-1]}];
+    for (var i = 0; i < n; i++) {
+      originalData.push({x:indices[i], y:values[i]});
+    }
+    for (var i = 0; i < predictedValues.length; i++) {
+      predictedData.push({x:predictedIndices[i], y:predictedValues[i]});
+      maxData.push({x:predictedIndices[i], y:maxValues[i]});
+      minData.push({x:predictedIndices[i], y:minValues[i]});
+    }
+    return [predictedIndices, originalData, predictedData, maxData, minData]
   }
 }
 
