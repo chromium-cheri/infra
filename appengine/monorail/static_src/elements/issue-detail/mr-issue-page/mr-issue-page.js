@@ -269,6 +269,7 @@ export class MrIssuePage extends connectStore(LitElement) {
       issuePermissions: {type: Object},
       issueRef: {type: Object},
       prefs: {type: Object},
+      loginUrl: {type: String},
     };
   }
 
@@ -295,6 +296,12 @@ export class MrIssuePage extends connectStore(LitElement) {
   update(changedProperties) {
     if (changedProperties.has('prefs')) {
       this.codeFont = this.prefs.get('code_font') === 'true';
+    }
+    window.lemur = this.fetchIssueError;
+    if (changedProperties.has('fetchIssueError') &&
+      this.fetchIssueError && this.fetchIssueError.code === 7 &&
+      !this.userDisplayName) {
+      window.location.assign(this.loginUrl);
     }
     super.update(changedProperties);
   }
