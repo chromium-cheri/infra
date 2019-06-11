@@ -16,6 +16,24 @@
       "revId": "c5135bbf97e0e2862e142cb397d2479d084e1757",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc8f5a3_102c1e9b",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-11T22:00:08Z",
+      "side": 1,
+      "message": "Ahh, good catch. Sorry for the regression and thanks for the fix!",
+      "parentUuid": "eb3a00cd_494eef66",
+      "revId": "c5135bbf97e0e2862e142cb397d2479d084e1757",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
