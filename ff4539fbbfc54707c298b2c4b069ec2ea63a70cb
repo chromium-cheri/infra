@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9023ab05_8efdfc42",
+        "filename": "appengine/monorail/templates/tracker/approval-change-notification-email.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-11T19:00:05Z",
+      "side": 1,
+      "message": "replace with spaces",
+      "range": {
+        "startLine": 3,
+        "startChar": 27,
+        "endLine": 3,
+        "endChar": 28
+      },
+      "revId": "ff4539fbbfc54707c298b2c4b069ec2ea63a70cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35f4f547_4352c513",
+        "filename": "appengine/monorail/templates/tracker/approval-change-notification-email.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-11T19:00:05Z",
+      "side": 1,
+      "message": "replace with spaces",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 4
+      },
+      "revId": "ff4539fbbfc54707c298b2c4b069ec2ea63a70cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
