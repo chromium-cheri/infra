@@ -51,6 +51,12 @@ export class MrIssueLink extends LitElement {
     const issue = this.issue;
     if (!issue) return '';
 
+    // TODO(CL): Introduce FE classes or constants for this!
+    if (issue.extIdentifier) {
+      const extId = issue.extIdentifier.replace('b/', '');
+      return `http://issuetracker.google.com/issues/${extId}`;
+    }
+
     return `/p/${issue.projectName}/issues/detail?id=${issue.localId}`;
   }
 
@@ -59,6 +65,12 @@ export class MrIssueLink extends LitElement {
     const issue = this.issue;
     const text = this.text;
     if (text) return text;
+
+    // TODO(CL): Introduce FE classes or constants for this!
+    if (issue.extIdentifier) {
+      return issue.extIdentifier;
+    }
+
     return `Issue ${issueRefToString(issue, projectName)}`;
   }
 }
