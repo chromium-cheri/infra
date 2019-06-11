@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3dbcd457_8003ddd9",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-11T16:26:47Z",
+      "side": 1,
+      "message": "nit: will this method be used outside of this file? If not, maybe it\u0027s better to make it private and nest under |GetMergedFailureKey|",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "69b09c6af9659f880072a827d98e28a51504e67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "823dd264_c80e3af0",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-11T16:26:47Z",
+      "side": 1,
+      "message": "Remove the parenthesis?",
+      "range": {
+        "startLine": 49,
+        "startChar": 26,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "69b09c6af9659f880072a827d98e28a51504e67f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
