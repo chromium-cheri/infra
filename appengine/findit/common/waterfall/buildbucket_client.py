@@ -351,6 +351,9 @@ def SearchV2BuildsOnBuilder(builder,
       common_pb2.FAILURE. common_pb2.ENDED_MASK can be used when search for all
       completed builds regardless of status.
     build_range (tuple): A pair of build_ids for the range of the build.
+      NOTE: start_build_id is the bound of the NEWEST build that are requested,
+        exclusive; and end_build_id is the bound of the OLDEST build that are
+        requested, inclusive. Do not confuse with create_time_range.
     create_time_range (tuple): A pair of datetimes for the range of the build
       create_time. Both ends are optional. The format is like:
       (

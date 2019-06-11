@@ -221,16 +221,12 @@ def GetBlameListForV2Build(build):
     (list of str): Blame_list of the build.
   """
 
+  # Uses build's id as the start_build_id in build_id range to get builds before
+  # it.
   search_builds_response = buildbucket_client.SearchV2BuildsOnBuilder(
-      build.builder, build_range=(None, build.id), page_size=2)
+      build.builder, build_range=(build.id, None), page_size=1)
 
-  previous_build = None
-  for search_build in search_builds_response.builds:
-    # TODO(crbug.com/969124): remove the loop when SearchBuilds RPC works as
-    # expected.
-    if search_build.id != build.id:
-      previous_build = search_build
-      break
+  previous_build = search_builds_response.builds[0]
 
   if not previous_build:
     logging.warning('No previous build found for build %d.', build.id)

@@ -285,7 +285,8 @@ class BuildBotTest(unittest.TestCase):
     gitiles_host = 'chromium.googlesource.com'
     gitiles_ref = 'refs/heads/master'
 
-    build = Build(id=80000000123)
+    builder = BuilderID(project='chromium', bucket='ci', builder='builder')
+    build = Build(id=80000000123, builder=builder)
     build.input.gitiles_commit.project = gitiles_project
     build.input.gitiles_commit.host = gitiles_host
     build.input.gitiles_commit.ref = gitiles_ref
@@ -307,6 +308,8 @@ class BuildBotTest(unittest.TestCase):
 
     mock_revisions.assert_called_once_with(
         'rev1', 'rev4', 'https://chromium.googlesource.com/chromium/src.git')
+    mock_search_build.assert_called_once_with(
+        builder, build_range=(80000000123, None), page_size=1)
 
   def testGetCommitPosition(self):
     self.assertIsNone(buildbot.GetCommitPosition(None))

@@ -158,32 +158,27 @@ def IteratePreviousBuildsFrom(master_name, builder_name, build_id, entry_limit):
       project=luci_project, bucket=luci_bucket, builder=builder_name)
 
   entry_number = 0
-  # End_build_id in build_range when query the previous build.
-  end_build_id = build_id
+  # start_build_id in build_range when query the previous build.
+  # When searching builds by build_id range, start_build_id is for the earliest
+  # build in the requested build, exclusive.
+  start_build_id = build_id
   while entry_number <= entry_limit:  # pragma: no branch.
     search_builds_response = buildbucket_client.SearchV2BuildsOnBuilder(
         builder,
-        build_range=(None, end_build_id),
-        page_size=2,
+        build_range=(start_build_id, None),
+        page_size=1,
         fields=FieldMask(paths=['builds.*.*']))
 
     if not search_builds_response.builds:
       # No more previous build.
       return
 
-    previous_build = None
-    # TODO(crbug.com/969124): remove the loop when SearchBuilds RPC works as
-    # expected.
-    for search_build in search_builds_response.builds:
-      if search_build.id != end_build_id:
-        previous_build = search_build
-        break
-
+    previous_build = search_builds_response.builds[0]
     if not previous_build:
-      logging.warning('No previous build found for build %d.', end_build_id)
+      logging.warning('No previous build found for build %d.', start_build_id)
       return
 
-    end_build_id = previous_build.id
+    start_build_id = previous_build.id
     entry_number += 1
     yield previous_build
 
