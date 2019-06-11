@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "dc04b6ea_58e00f13",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-11T15:00:55Z",
+      "side": 1,
+      "message": "When this CL is ready, please make the commit message more specific (what part does this CL implement?)",
+      "range": {
+        "startLine": 7,
+        "startChar": 25,
+        "endLine": 7,
+        "endChar": 63
+      },
+      "revId": "c2db7b3513ab300875ad9bd67d4222ebca86a7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "965653dc_f58e1314",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
         "patchSetId": 3
@@ -13,6 +36,24 @@
       "writtenOn": "2019-06-11T01:32:10Z",
       "side": 1,
       "message": "Prathmesh: How do you think we should handle \"got an error, but also partial response\" ? I see a few options:\n\n1) Just die with an error code, and don\u0027t write response. But this is very limiting; downstream steps might like to have partial results even if there was a timeout or error.\n\n2) Die with error code 1, but also write the response to output_json_path. This is better, but potentially confusing; how does script caller know that we got far enough to write to output_json_path? Check the file\u0027s contents? If so, how does the caller know they are fresh?\n\n3) Die with a special error code that means \"we had an error, but also see output\".\n\n4) Die with code 0, and encode the encountered error in the response proto itself.",
+      "revId": "c2db7b3513ab300875ad9bd67d4222ebca86a7c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "756be4e9_426df50c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-11T15:00:55Z",
+      "side": 1,
+      "message": "I prefer (2) or (3). Error code 0 is reserved for \"everything is peachy\".\n\nI\u0027m not sure what you mean by the output is \"fresh\". It is assumed that the --output-json path doesn\u0027t exist before this step ran, so whatever is in there is written by this step. I think it is reasonable to worry about the output being corrupted (not valid json-proto) because the step died badly. I think a reasonable contract could be that if the --output-json exists, and is valid json-proto, it contains valid data. This can be guaranteed by the steps by a convention of only writing to it once at the end of the run.\n\nSo between (2) and (3), I slightly prefer (2). Any later steps are likely going to be defensive about readin the JSON anyway (anything external is suspect...), so might as well just ensure we only write the JSON once, instead of encoding more complexity in how the return code is interpreted. wdyt?",
+      "parentUuid": "965653dc_f58e1314",
       "revId": "c2db7b3513ab300875ad9bd67d4222ebca86a7c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
