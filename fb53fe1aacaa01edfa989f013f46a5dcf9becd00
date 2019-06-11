@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2ad363e9_c3e48f5a",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-11T23:59:00Z",
+      "side": 1,
+      "message": "Forgot to mention earlier, there\u0027s actually a catch: in current approach there\u0027ll be no occurrences on a flake page if that flake is archived (there were no more occurrences on it for the last 7 days).\n\nSo we actually need to check flake.archived and have different queries.\n\nAnd then in a follow-up change, we need to include a timestamp in the urls when create/update a flake bug to only show the occurrences that are relevant.",
+      "range": {
+        "startLine": 225,
+        "startChar": 6,
+        "endLine": 227,
+        "endChar": 25
+      },
+      "revId": "fb53fe1aacaa01edfa989f013f46a5dcf9becd00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
