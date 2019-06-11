@@ -745,14 +745,36 @@ class ProcessCodeCoverageData(BaseHandler):
     all_json_gs_path = '%s/all.json.gz' % full_gs_metadata_dir
     data = _GetValidatedData(all_json_gs_path)
 
-    # Save the data in json.
+    # For presubmit coverage, save the whole data in json.
     if build.builder.bucket == 'try':
       # Assume there is only 1 patch which is true in CQ.
       assert len(build.input.gerrit_changes) == 1, 'Expect only one patchset'
       patch = build.input.gerrit_changes[0]
       self._ProcessCLPatchData(patch, data['files'], build_id)
-    else:  # For a commit, we save the data by file and directory.
-      assert build.input.gitiles_commit is not None, 'Expect a commit'
+    # For postsubmit coverage, we save the data by file and directory.
+    else:
+      def _is_gitiles_commit_available(gitiles_commit):
+        return (gitiles_commit.host and gitiles_commit.project and
+                gitiles_commit.ref and gitiles_commit.id)
+
+      if not _is_gitiles_commit_available(build.input.gitiles_commit):
+        # For projects that use buildbucket V1, gitiles_commit is not available
+        # in the input properties, however, those values are required to
+        # properly index the coverage data, therefore, projects use buildbucket
+        # V1 should tell the code coverage service the gitiles_commit through
+        # output properties: gitiles_commit_host, gitiles_commit_project,
+        # gitiles_commit_ref and gitiles_commit_id.
+        logging.info('gitiles_commit is not available in the input properties, '
+                     'set them from output properties.')
+        build.input.gitiles_commit.host = properties.get('gitiles_commit_host')
+        build.input.gitiles_commit.project = properties.get(
+            'gitiles_commit_project')
+        build.input.gitiles_commit.ref = properties.get('gitiles_commit_ref')
+        build.input.gitiles_commit.id = properties.get('gitiles_commit_id')
+
+      assert _is_gitiles_commit_available(build.input.gitiles_commit), (
+          'gitiles commit information is expected to be available either in '
+          'input properties or output properties')
       self._ProcessFullRepositoryData(build.input.gitiles_commit, data,
                                       full_gs_metadata_dir, build.builder,
                                       build_id)
