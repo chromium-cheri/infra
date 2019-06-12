@@ -46,6 +46,30 @@
       "revId": "da77998a362b04d4d52b8e16289d36a8e8dc40c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "150c90d5_bf0be1b6",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T17:34:00Z",
+      "side": 1,
+      "message": "sure, I am in favor of keeping your code as it is, hence \"1am ...\" disclaimer above.\n\npedantic nit, however: if you expand how dict is implemented as well as its .update() func, it\u0027s nowhere near as complex as code here :)",
+      "parentUuid": "e9c7abde_2a150a2f",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 74
+      },
+      "revId": "da77998a362b04d4d52b8e16289d36a8e8dc40c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
