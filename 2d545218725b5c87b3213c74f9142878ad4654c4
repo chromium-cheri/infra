@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a12be00_66dbbe65",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Could both of these lines be removed and have the same effect? Since \u003cdiv\u003e by default is display: block and width: 100%?",
+      "range": {
+        "startLine": 98,
+        "startChar": 8,
+        "endLine": 99,
+        "endChar": 20
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1965e1aa_f7279033",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Since the values for this.predRange seem to be magic numbers, could they be more meaningful if they were strings instead? e.g. \u0027next-month\u0027 or \u0027next-50%\u0027",
+      "range": {
+        "startLine": 210,
+        "startChar": 44,
+        "endLine": 210,
+        "endChar": 45
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96c63e7e_965166d1",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 391,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Tiny nit: space after the comma here and below",
+      "range": {
+        "startLine": 391,
+        "startChar": 22,
+        "endLine": 391,
+        "endChar": 23
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "631e366b_748cfeb4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Nit: period at end of line",
+      "range": {
+        "startLine": 509,
+        "startChar": 61,
+        "endLine": 509,
+        "endChar": 68
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7cd0a3f_d3390f0d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Nit: can you turn all the \u0027var\u0027s into \u0027let\u0027s? (more idiomatic for modern JS/ES6)",
+      "range": {
+        "startLine": 511,
+        "startChar": 4,
+        "endLine": 511,
+        "endChar": 7
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d6477d_bada276d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 516,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Is there a more meaningful name for this variable?",
+      "range": {
+        "startLine": 516,
+        "startChar": 8,
+        "endLine": 516,
+        "endChar": 12
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab2baec_2f5960ac",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Nit: should this be capitalized like `sumSqValues`? (same for below too)",
+      "range": {
+        "startLine": 520,
+        "startChar": 6,
+        "endLine": 520,
+        "endChar": 17
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9bcedae_2db9f2f0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "You might want to add a TODO here in case we start supporting frequencies other than 1 and 7",
+      "range": {
+        "startLine": 539,
+        "startChar": 16,
+        "endLine": 539,
+        "endChar": 33
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b070012_62bff081",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 560,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Can you add a little more description about what this function is doing?",
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fc4e0b3_5278fb31",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 571,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "If I understand this correctly, this is adding the maximum and minimum observed differences between the line of best fit and the actual data to get the error lines. Would it be better to use standard deviation to calculate this?",
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df9d071c_ad6fab9f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Can you add a comment on what this is doing?",
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfd397b0_224668ae",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.test.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 487,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-12T01:01:58Z",
+      "side": 1,
+      "message": "Can you add some tests for linearRegression as well?",
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
