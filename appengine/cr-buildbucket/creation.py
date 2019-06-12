@@ -6,6 +6,7 @@
 
 import collections
 import copy
+import datetime
 import itertools
 import logging
 import random
@@ -39,6 +40,10 @@ _DEFAULT_CANARY_PERCENTAGE = 10
 
 # Default value of Build.infra.swarming.priority.
 _DEFAULT_SWARMING_PRIORITY = 30
+# Default value of Build.scheduling_timeout.
+_DEFAULT_SCHEDULING_TIMEOUT = datetime.timedelta(hours=6)
+# Default value of Build.execution_timeout.
+_DEFAULT_EXECUTION_TIMEOUT = datetime.timedelta(hours=3)
 
 _BuildRequestBase = collections.namedtuple(
     '_BuildRequestBase', [
@@ -508,6 +513,12 @@ def _apply_builder_config_async(builder_cfg, build_proto):
       'task_template_canary_percentage'):
     canary_percentage = builder_cfg.task_template_canary_percentage.value
   build_proto.canary = _should_be_canary(canary_percentage)
+  build_proto.execution_timeout.seconds = builder_cfg.execution_timeout_secs
+  if not build_proto.execution_timeout.seconds:
+    build_proto.execution_timeout.FromTimedelta(_DEFAULT_EXECUTION_TIMEOUT)
+  build_proto.scheduling_timeout.seconds = builder_cfg.expiration_secs
+  if not build_proto.scheduling_timeout.seconds:
+    build_proto.scheduling_timeout.FromTimedelta(_DEFAULT_SCHEDULING_TIMEOUT)
 
   # Populate input.
   build_proto.input.properties.update(
@@ -550,6 +561,14 @@ def _apply_builder_config_async(builder_cfg, build_proto):
       sw.task_dimensions.add(
           key=key, value=value, expiration=dict(seconds=expiration_sec)
       )
+
+  # Populate caches.
+  for c in builder_cfg.caches:
+    sw.caches.add(
+        name=c.name,
+        path=c.path,
+        wait_for_warm_cache=dict(seconds=c.wait_for_warm_cache_secs),
+    )
 
 
 @ndb.tasklet

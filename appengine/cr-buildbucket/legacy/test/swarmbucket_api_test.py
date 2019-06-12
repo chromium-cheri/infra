@@ -298,6 +298,8 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                         'number': 1,
                         'createdBy': 'anonymous:anonymous',
                         'createTime': '2015-11-30T00:00:00Z',
+                        'schedulingTimeout': '21600s',
+                        'executionTimeout': '10800s',
                         'exe': {
                             'cipdPackage': 'infra/recipe_bundle',
                             'cipdVersion': 'refs/heads/master',
@@ -344,7 +346,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
             u'chromium',
         ],
         u'execution_timeout_secs':
-            u'3600',
+            u'10800',
         u'cipd_input': {
             u'packages': [
                 {
@@ -396,7 +398,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
         u'pool_task_template':
             u'CANARY_NEVER',
         u'task_slices': [{
-            u'expiration_secs': u'3600',
+            u'expiration_secs': u'21600',
             u'properties': props_def,
             u'wait_for_capacity': False,
         }],
