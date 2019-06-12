@@ -22,6 +22,30 @@
       "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d80f23e_5b057847",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-12T22:19:28Z",
+      "side": 1,
+      "message": "so far Vadim did not flag this https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/1609972/4/buildbucket/proto/launcher.proto#58",
+      "parentUuid": "d8565d09_eed949e3",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
