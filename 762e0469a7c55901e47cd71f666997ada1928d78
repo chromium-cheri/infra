@@ -34,6 +34,24 @@
       "revId": "762e0469a7c55901e47cd71f666997ada1928d78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8738dea_64600dbe",
+        "filename": "go/src/infra/monorailv2/api/api_proto/sitewide.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T20:34:31Z",
+      "side": 1,
+      "message": "Nevermind. I was confused and thought I deleted this question. :)",
+      "parentUuid": "dfd67d27_da27a85d",
+      "revId": "762e0469a7c55901e47cd71f666997ada1928d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
