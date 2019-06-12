@@ -1,0 +1,337 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "141eccfe_4997f770",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9d9a0fe_b1c59b80",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "what\u0027s this?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9934133e_224c1278",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "naming nit: _LUCI_CHROMIUM_CI_BUILDERS?\n\nSame for below",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be08d7f2_7f78d4c6",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "Add a comment for some examples?",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e45a3b0b_103b5f86",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "We may need to add paging here.\n\nAnd it seems to be another reason to include a timestamp.",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26c2e8a8_89dc1128",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "And save the updated entities?",
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15925b69_2c89682f",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "build_number is not included in query results. Same for master_name.",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012fe903_6def4c7e",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "To serve the need of getting normalized_step_name and normalized_test_name, I can think of 2 ways on top of my head:\n\n1. include master_name and builder_name\n2. Search for the most recent build on the builder and get  normalized_step_name and normalized_test_name using step_matadata.",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 70
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70141ea0_c26b6585",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "for local_test_key in local_tests:\n  ...",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77e732be_d8184b12",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "Then save the updated ones?",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 0
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa55b351_c225b9ab",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dba0d4f_abf24bcc",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "I would suggest to rename it to Test/TestInformation/TestNature/TestContext(sorry I\u0027m really bad names...)\n\nSo that later we can potentially refactor Flake to use this class to save the information for the test itself.\n\n+liaoyuke@",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98e75164_75a8cc15",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "As mentioned in the sync, the bug data is also useful for us.",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 50
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "578abd24_315d6b72",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "It\u0027s fine for this change since it\u0027s in experiments, but when moving the query to production code, please add comments to explain the purpose of the query.",
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3feedbc8_cbcf9e7f",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-12T00:59:12Z",
+      "side": 1,
+      "message": "Please add a new line",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
