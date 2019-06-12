@@ -203,6 +203,20 @@ export class MrIssueHeader extends connectStore(LitElement) {
         handler: this._markIssue.bind(this),
       });
     }
+
+    if (permissions.includes(ISSUE_EDIT_PERMISSION)) {
+      editOptions.push({
+        text: 'Edit issue description',
+        handler: this._openEditDescription.bind(this),
+      });
+      if (templates.length) {
+        editOptions.push({
+          text: 'Convert issue template',
+          handler: this._openConvertIssue.bind(this),
+        });
+      }
+    }
+
     if (permissions.includes(ISSUE_DELETE_PERMISSION)) {
       riskyOptions.push({
         text: 'Delete issue',
@@ -216,19 +230,6 @@ export class MrIssueHeader extends connectStore(LitElement) {
         editOptions.push({
           text: 'Copy issue',
           handler: this._openMoveCopyIssue.bind(this, 'Copy'),
-        });
-      }
-    }
-
-    if (permissions.includes(ISSUE_EDIT_PERMISSION)) {
-      editOptions.push({
-        text: 'Edit issue description',
-        handler: this._openEditDescription.bind(this),
-      });
-      if (templates.length) {
-        editOptions.push({
-          text: 'Convert issue template',
-          handler: this._openConvertIssue.bind(this),
         });
       }
     }
