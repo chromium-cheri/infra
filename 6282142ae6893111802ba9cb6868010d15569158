@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "743a9053_f5ac9507",
+        "filename": "appengine/monorail/framework/grid_view_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T01:03:51Z",
+      "side": 1,
+      "message": "Nit: trailing space.",
+      "range": {
+        "startLine": 459,
+        "startChar": 76,
+        "endLine": 459,
+        "endChar": 77
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d5dd32b_778472d5",
+        "filename": "appengine/monorail/static/js/tracker/tracker-nav.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T01:03:51Z",
+      "side": 1,
+      "message": "Nit: trailing space. If you use VS code, one thing you can do to save some time is to configure your setting to automatically strip trailing spaces when you save. If you search for \"trailing\" in your settings, you should be able to find it.",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d5d2fc_5b677adc",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T01:03:51Z",
+      "side": 1,
+      "message": "Nit: (more trailing space and below)",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 2
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c98c864f_2f11cb12",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T01:03:51Z",
+      "side": 1,
+      "message": "Could you use \"if-any\" rather than \"for\" here?",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e501d8f_3537d069",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T01:03:51Z",
+      "side": 1,
+      "message": "Nit: Indent less? (line up with the if() above) (I know that not having syntax highlighting in EZT is pretty rough.)",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 8
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02666038_23ef2792",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T01:03:51Z",
+      "side": 1,
+      "message": "Nit: Indentation here as well.",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
