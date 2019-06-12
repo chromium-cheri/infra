@@ -24,14 +24,14 @@ type fakeSwarming struct {
 	nextState   string
 	nextError   error
 	callback    func()
-	createCalls int
-	getCalls    int
+	createCalls []*swarming_api.SwarmingRpcsNewTaskRequest
+	getCalls    [][]string
 }
 
 func (f *fakeSwarming) CreateTask(ctx context.Context, req *swarming_api.SwarmingRpcsNewTaskRequest) (*swarming_api.SwarmingRpcsTaskRequestMetadata, error) {
 	defer f.callback()
 	f.nextID++
-	f.createCalls++
+	f.createCalls = append(f.createCalls, req)
 	if f.nextError != nil {
 		return nil, f.nextError
 	}
@@ -41,7 +41,7 @@ func (f *fakeSwarming) CreateTask(ctx context.Context, req *swarming_api.Swarmin
 
 func (f *fakeSwarming) GetResults(ctx context.Context, IDs []string) ([]*swarming_api.SwarmingRpcsTaskResult, error) {
 	defer f.callback()
-	f.getCalls++
+	f.getCalls = append(f.getCalls, IDs)
 	if f.nextError != nil {
 		return nil, f.nextError
 	}
@@ -100,8 +100,8 @@ func TestLaunchAndWaitTest(t *testing.T) {
 				So(resp.Complete, ShouldBeTrue)
 			})
 			Convey("then the expected number of external swarming calls are made.", func() {
-				So(swarming.getCalls, ShouldEqual, 2)
-				So(swarming.createCalls, ShouldEqual, 2)
+				So(swarming.getCalls, ShouldHaveLength, 2)
+				So(swarming.createCalls, ShouldHaveLength, 2)
 			})
 		})
 	})

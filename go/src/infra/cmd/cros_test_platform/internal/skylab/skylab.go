@@ -19,6 +19,7 @@ import (
 
 	"infra/libs/skylab/request"
 	"infra/libs/skylab/swarming"
+	"infra/libs/skylab/worker"
 )
 
 // Run encapsulates the running state of an ExecuteRequest.
@@ -72,9 +73,25 @@ func (r *Run) LaunchAndWait(ctx context.Context, swarming Swarming) error {
 
 func (r *Run) launch(ctx context.Context, swarming Swarming) error {
 	for _, testRun := range r.testRuns {
-		// TODO(akeshet): These request args don't include any of the actual
-		// test details yet. Fix this, and use correct args.
-		req, err := request.New(request.Args{})
+		t := testRun.test
+		// TODO(akeshet): Run cmd.Config() with correct environment.
+		cmd := &worker.Command{TaskName: t.Name}
+
+		args := request.Args{
+			Cmd:        *cmd,
+			Dimensions: depsToSwarmingDimensions(t.Dependencies),
+			// TODO(akeshet): Determine parent task ID correctly.
+			ParentTaskID: "",
+			// TODO(akeshet): Determine priority correctly.
+			Priority: 0,
+			// TODO(akeshet): Determine provisionable dimensions correctly.
+			ProvisionableDimensions: nil,
+			// TODO(akeshet): Determine tags correctly.
+			Tags: nil,
+			// TODO(akeshet): Determine timeout correctly.
+			TimeoutMins: 0,
+		}
+		req, err := request.New(args)
 		if err != nil {
 			return errors.Annotate(err, "launch test").Err()
 		}
@@ -135,6 +152,14 @@ func (r *Run) tick(ctx context.Context, swarming Swarming) (complete bool, err e
 	}
 
 	return complete, nil
+}
+
+func depsToSwarmingDimensions(deps []*build_api.AutotestTaskDependency) []string {
+	dimensions := make([]string, len(deps))
+	for i, dep := range deps {
+		dimensions[i] = "label-" + dep.Label
+	}
+	return dimensions
 }
 
 func unpackResultForAttempt(results []*swarming_api.SwarmingRpcsTaskResult, a attempt) (*swarming_api.SwarmingRpcsTaskResult, error) {
