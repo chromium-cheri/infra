@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5eba4278_e49306f3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T19:13:24Z",
+      "side": 1,
+      "message": "this is somewhat unfortunate: ideally, we need a good way to auto-set this and/or let users override this on per-builder basis.\nhowever, we\u0027ve tuned it like 1 time in 1 year, so if it helps making you progress, it\u0027s worth it.\n\nupdate after reading code: it appears already possible via\n\n    builder { swarming { caches { path: \"builder\" name: \"$unique_blob\" wait_for_warm_cache: \"$whatever\"} } } \n\nright?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "4e3370b76f4afb1bf23abd00730e80ec4edee952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
