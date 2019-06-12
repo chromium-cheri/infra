@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2b4400ef_88cb9f30",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T17:02:57Z",
+      "side": 1,
+      "message": "Another pattern you could use would be to assign the values to named consts. Named consts can be more reliable than strings because they\u0027re less susceptible to typos. ie: the linter will show you if you typed a const wrong whereas a wrong string can cause subtle bugs. \n\nHere\u0027s an example of a place where we use that pattern: \n\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/shared/field-types.js?l\u003d5 (see where that file is imported to see how it\u0027s used in other parts of code)",
+      "parentUuid": "1965e1aa_f7279033",
+      "range": {
+        "startLine": 210,
+        "startChar": 44,
+        "endLine": 210,
+        "endChar": 45
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96c63e7e_965166d1",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 9
@@ -110,6 +134,53 @@
         "startChar": 4,
         "endLine": 511,
         "endChar": 7
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ae694ed_fc25c943",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T17:02:57Z",
+      "side": 1,
+      "message": "Noting a few points: \n\n- In addition to using \u0027let\u0027, you\u0027ll probably want to make values that don\u0027t change later on use \u0027const\u0027. \n- Depending on your text editor, you can set up a plugin to use ESLint, which can help with automatically converting var to const/let and the like for you.",
+      "parentUuid": "c7cd0a3f_d3390f0d",
+      "range": {
+        "startLine": 511,
+        "startChar": 4,
+        "endLine": 511,
+        "endChar": 7
+      },
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02c13a62_ca8d1d04",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T17:02:57Z",
+      "side": 1,
+      "message": "Optional nit: Having a lot of similar looking variable names that start with \"sum\" feels difficult to scan. Would it make sense to simplify the variable names to eg. values, sqValues, etc?",
+      "range": {
+        "startLine": 511,
+        "startChar": 4,
+        "endLine": 515,
+        "endChar": 24
       },
       "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -214,6 +285,29 @@
       "writtenOn": "2019-06-12T01:01:58Z",
       "side": 1,
       "message": "If I understand this correctly, this is adding the maximum and minimum observed differences between the line of best fit and the actual data to get the error lines. Would it be better to use standard deviation to calculate this?",
+      "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcf279f4_59ea974a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T17:02:57Z",
+      "side": 1,
+      "message": "Nit: add spaces around this?",
+      "range": {
+        "startLine": 586,
+        "startChar": 40,
+        "endLine": 586,
+        "endChar": 41
+      },
       "revId": "2d545218725b5c87b3213c74f9142878ad4654c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
