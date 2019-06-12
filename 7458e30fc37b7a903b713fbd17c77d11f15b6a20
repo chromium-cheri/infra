@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35fc6ba7_8c5db610",
+        "filename": "infra/config/subprojects/rotang.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "Needs a prominent claim that this is experimental AND\n# TODO(crbug/...) remove this after experiment is over.\n\nI\u0027m in favor of experimenting.\nI am against maintaining yet another repo in ChOps with yet another way to fetch, build \u0026 test it.",
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6e61cdc_33944108",
+        "filename": "infra/config/subprojects/rotang.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "tabs, also below.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd8c76aa_a20bf4b3",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "This is pretty good, I guess it probably will sorta work as is.\n\nNow, strictly speaking, this is experimental stuff and probably should have the same disclaimer + TODO to remove it.\nHowever, this (with fixes :) ) will be a fine example of a simple recipe, so I don\u0027t mind keeping it.",
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a99c2e2_f73de4d7",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "2019",
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bc71ee0_e36154a6",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "shouldn\u0027t be necessary **if you require gitiles_ref OR gerrit change to be associated with a build**, because they contain information to deduce a repo. So, to keep things simple, consider removing this.",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 67
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "782ef9f7_ab575008",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "specify it should be Unix-like ie \"slashes/sepa/ra/ted\"",
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf0afa4_a31b64e5",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "nit: 4 spaces  (otherwise looks like a list)",
+      "range": {
+        "startLine": 42,
+        "startChar": 2,
+        "endLine": 42,
+        "endChar": 4
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7479c29_5384c4d8",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "note that this won\u0027t do rebases on top of most recent target ref (e.g. refs/heads/master). But yes, it\u0027ll work :)",
+      "range": {
+        "startLine": 42,
+        "startChar": 18,
+        "endLine": 42,
+        "endChar": 42
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57893a29_2e99ce15",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "gitiles_commit implies actual commit hash, not necessarily tip of the ref. You should change recipe to fetch given ref but checkout a specific commit. I\u0027d expect api.git.checkout() to support this via some additional arg, but not sure, you may need to call another func.\n\nTo illustrate: consider build triggered on refs/heads/master@deadbeef but by the time build runs another commit landed s.t. master now points to cafe0001, then:\n * your recipe here will fetch \u0027refs/heads/master\u0027 and will get cafe0001\n * LUCI UI will display build as associated with deadbeef.",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305739b0_e261987b",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "why?\n\nalso, are you sure it has any affect? I\u0027d guess not.",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0685bbb_de50e68e",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "this only works if subdir is specified with separator according to the platform on which recipe runs. I recommended above to require subdir to be unix-like, then here you should make it work for Win and Unix:\n\nwork_dir.join(*subdir.split(\u0027/\u0027))",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8bca313_9b3b2188",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:11:17Z",
+      "side": 1,
+      "message": "build?",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
