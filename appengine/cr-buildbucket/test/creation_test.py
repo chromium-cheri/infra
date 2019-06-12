@@ -85,6 +85,7 @@ class CreationTest(testing.AppengineTestCase):
         return_value=future({
             'is_payload': True,
         }),
+        autospec=True,
     )
     self.patch('swarming.cancel_task_async', return_value=future(None))
 
