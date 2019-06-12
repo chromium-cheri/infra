@@ -119,6 +119,24 @@
     },
     {
       "key": {
+        "uuid": "bbf5b174_fa870bc7",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-12T20:12:49Z",
+      "side": 1,
+      "message": "Got it. Yeah, I\u0027ve never used shadow DOM (or lit-element or lit-html for that matter) so learning by code reviewing a bit. Thank you for explaining. I should read more about this stuff.",
+      "parentUuid": "34334970_d5672186",
+      "revId": "d00d5154b697cc2b4edb6d06c0e5cbf69aaf3555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6145fb1e_d23f0f9b",
         "filename": "appengine/monorail/static_src/elements/reducers/ui.js",
         "patchSetId": 3
