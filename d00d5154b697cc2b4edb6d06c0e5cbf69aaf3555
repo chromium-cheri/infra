@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deef533f_61cdbcae",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-12T17:50:47Z",
+      "side": 1,
+      "message": "I really appreciate this thorough explanation of the edge cases. Makes the code way easier to understand. Thank you!",
+      "revId": "d00d5154b697cc2b4edb6d06c0e5cbf69aaf3555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7d7662e_f0fd7f23",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-12T17:50:47Z",
+      "side": 1,
+      "message": "If I\u0027m reading this right you\u0027re finding the completion of:\n(1) The parent as well\n(2) All descendants, not just immediate children.\n\nIf that\u0027s right I\u0027d name this something like _subtreeUpdateComplete and make sure that\u0027s clear in the documentation. I read \"children\" as \"immediate children\" not all descendants (or the parent element itself).\n\nIf I\u0027m totally reading this wrong, I\u0027d love to know where I went wrong.",
+      "range": {
+        "startLine": 139,
+        "startChar": 9,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "d00d5154b697cc2b4edb6d06c0e5cbf69aaf3555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f60e4f67_c1bb662d",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-12T17:50:47Z",
+      "side": 1,
+      "message": "Is this doing lots of duplicate work?\n\nGiven a dom like A -\u003e B -\u003e C is A.querySelectAll(\u0027*\u0027) fetching \u0027B\u0027 \u0026 \u0027C\u0027 but then doing _childrenUpdateComplete(B) then again recursively creating a second promise for \u0027C\u0027?",
+      "revId": "d00d5154b697cc2b4edb6d06c0e5cbf69aaf3555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6145fb1e_d23f0f9b",
+        "filename": "appengine/monorail/static_src/elements/reducers/ui.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-12T17:50:47Z",
+      "side": 1,
+      "message": "I\u0027d name this so it\u0027s clear from the name it\u0027s a count. Elsewhere I was like \"why is navigations \u003d\u003d 1 a useful check around startup?\" If you named this something like navigationsCount or numNavigations or something then it\u0027s be more obvious (if this is the first navigation, we just loaded the app).",
+      "revId": "d00d5154b697cc2b4edb6d06c0e5cbf69aaf3555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
