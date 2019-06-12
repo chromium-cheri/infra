@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "667b92b8_31a55c10",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-12T15:19:19Z",
+      "side": 1,
+      "message": "If defining return codes, define them all (i.e., define retcodeSuccess)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "f75ab4b95675f408c7d447937be60164444f28a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f44783a9_cf9276cd",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-12T15:19:19Z",
+      "side": 1,
+      "message": "retcode is not a word. It should at least be retCode (each word\u0027s first letter capitalized).\nI\u0027d just drop the retcode prefix altogether.\n\n  return failedWithoutResponse\n\nreads better, and is unlikely to conflict with variables etc.\nType information should not be encoded in variable names. If you really want to distinguish this from other numbers, define `type returnCode int` I think that\u0027s overkill though, since only Run() ever deals with process return codes.",
+      "range": {
+        "startLine": 10,
+        "startChar": 1,
+        "endLine": 10,
+        "endChar": 29
+      },
+      "revId": "f75ab4b95675f408c7d447937be60164444f28a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "238f716d_490f8314",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-12T15:19:19Z",
+      "side": 1,
+      "message": "Run() is a boilerplate wrapper that should be very similar across all commands.\n\nThe logic to translate the return value from innerRun to a return code should be extracted into a helper function.\nAlso, this function should process the *error* returned from innerRun to determine the return code. Currently, your return code computation logic depends on the returned error as well a value, which is inelegant.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 13
+      },
+      "revId": "f75ab4b95675f408c7d447937be60164444f28a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a7f182e_30e084ef",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-12T15:19:19Z",
+      "side": 1,
+      "message": "This name can be better. \"Run\" and \"Request\" have specific meanings in Swarming. When requesting a task, a Request is created. The actual execution of the task is a Run (and there may be more than one Runs for a Request if the bot dies mid-Run).\n\n... actually ... I realized mid-sentence that skylab.NewRun is not a single skylab task, but all the tasks. I was expecting it to be a single task from the name. The package name skylab is also misleading then.\n\nWe need to coin and consistently use a term for the \"suite of enumerated tasks\" in a request. We can\u0027t call it suite, since that has a particular meaning already.",
+      "range": {
+        "startLine": 177,
+        "startChar": 15,
+        "endLine": 177,
+        "endChar": 21
+      },
+      "revId": "f75ab4b95675f408c7d447937be60164444f28a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
