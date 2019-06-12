@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d2dc362f_adca676a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-06-12T01:12:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "83c6e3c6_4e274241",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "c1d4da3e02b12d0abbf04934a0fb748fdeb1455c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4201abb5_b189567f",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-10T17:47:58Z",
       "side": 1,
       "message": "Does performance.mark work across page loads? (if so I think we can replace some ClientLogger/TSMon functionality with it)",
+      "range": {
+        "startLine": 106,
+        "startChar": 4,
+        "endLine": 106,
+        "endChar": 20
+      },
+      "revId": "c1d4da3e02b12d0abbf04934a0fb748fdeb1455c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57278d6a_e8105cf6",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-06-12T01:12:26Z",
+      "side": 1,
+      "message": "It doesn\u0027t persist across navigations. I was curious about this possibility too. Does ClientLogger do stuff across page loads?",
+      "parentUuid": "4201abb5_b189567f",
       "range": {
         "startLine": 106,
         "startChar": 4,
@@ -65,6 +113,24 @@
     },
     {
       "key": {
+        "uuid": "64055544_4aeedf82",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-06-12T01:12:26Z",
+      "side": 1,
+      "message": "Done.\nload issue detail page (from outside app)\nload issue detail page (within app)\nAnd the internal boolean is \"fullAppLoad\" (true for outside app and false for within app).",
+      "parentUuid": "b5b283cf_d9a76be0",
+      "revId": "c1d4da3e02b12d0abbf04934a0fb748fdeb1455c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cee48060_de8edc35",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
         "patchSetId": 1
@@ -76,6 +142,30 @@
       "writtenOn": "2019-06-10T17:47:58Z",
       "side": 1,
       "message": "Looks like returning the measurementName and clearing the measures could be nicely broken out into a helper method",
+      "range": {
+        "startLine": 117,
+        "startChar": 6,
+        "endLine": 122,
+        "endChar": 66
+      },
+      "revId": "c1d4da3e02b12d0abbf04934a0fb748fdeb1455c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "023ba7b3_83f0b4e6",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-06-12T01:12:26Z",
+      "side": 1,
+      "message": "I\u0027ve refactored this to reduce the duplicated code, so maybe a helper is not needed anymore?",
+      "parentUuid": "cee48060_de8edc35",
       "range": {
         "startLine": 117,
         "startChar": 6,
