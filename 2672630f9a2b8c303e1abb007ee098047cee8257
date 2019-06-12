@@ -46,6 +46,46 @@
       "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87cc3d3b_c3197f6c",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T22:19:59Z",
+      "side": 1,
+      "message": "did you intend to compete with autoroller?",
+      "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f274e8a6_07d80fbb",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T22:19:59Z",
+      "side": 1,
+      "message": "caches.clear() is easier to read, assuming it works",
+      "range": {
+        "startLine": 612,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 15
+      },
+      "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
