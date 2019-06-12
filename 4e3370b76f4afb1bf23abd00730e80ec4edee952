@@ -22,6 +22,30 @@
       "revId": "4e3370b76f4afb1bf23abd00730e80ec4edee952",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "902e21d8_6779008e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-12T19:38:01Z",
+      "side": 1,
+      "message": "\u003e this is somewhat unfortunate: ideally, we need a good way to auto-set this and/or let users override this on per-builder basis.\n\u003e however, we\u0027ve tuned it like 1 time in 1 year, so if it helps making you progress, it\u0027s worth it.\n\u003e \n\u003e update after reading code: it appears already possible via\n\u003e \n\u003e     builder { swarming { caches { path: \"builder\" name: \"$unique_blob\" wait_for_warm_cache: \"$whatever\"} } } \n\u003e \n\u003e right?\n\nright. This CL just moves the defaults.\n\nI don\u0027t think we want to change defaults because they change the behavior in unexpected ways.",
+      "parentUuid": "5eba4278_e49306f3",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 0
+      },
+      "revId": "4e3370b76f4afb1bf23abd00730e80ec4edee952",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
