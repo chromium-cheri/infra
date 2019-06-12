@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5535351e_ef258982",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T08:46:55Z",
+      "side": 1,
+      "message": "yes, I had nothing else better to do at 1am than write this to avoid allocating more than necessary:\n\nrds \u003d []\nrds.extend((d.key, 0, d.expiration_seconds, d) for d in overrides)\nrds.extend((d.key, 1, d.expiration_seconds, d) for d in base)   \nrds.sort()  # For equal keys, base values will come second.\ni \u003d 0\nfor _, ts in itertools.group_by(rds, lambda x: x[0]): # group by key, essentially\n  first \u003d None\n  for t in ts:\n    if first is None or first \u003d\u003d t[1]:\n      first \u003d t[1]\n      rds[i] \u003d t[3]  # HACK: re-use existing list, but its elements are now of RequestedDimension.\n      i +\u003d 1\n    else:\n      assert first \u003d\u003d 0 and t[1] \u003d\u003d 1\n      break  # Don\u0027t care about overwritten base\nreturn rds[:i]",
+      "range": {
+        "startLine": 474,
+        "startChar": 0,
+        "endLine": 485,
+        "endChar": 74
+      },
+      "revId": "da77998a362b04d4d52b8e16289d36a8e8dc40c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
