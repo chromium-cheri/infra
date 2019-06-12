@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ffa156f_6b974b9f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-12T22:37:52Z",
+      "side": 1,
+      "message": "nit: i think this should be inside L763 block",
+      "revId": "be6bce3f8e8daa17e41506c2f2a95572d8dc6d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
