@@ -1,0 +1,39 @@
+module: backend
+runtime: go
+api_version: go1
+
+handlers:
+
+- url: /internal.*
+  script: _go_app
+  secure: always
+  login: admin
+
+- url: /driver/internal/.*
+  script: _go_app
+  secure: always
+  login: admin
+
+- url: /gerrit/internal/.*
+  script: _go_app
+  secure: always
+  login: admin
+
+- url: /launcher/internal/.*
+  script: _go_app
+  secure: always
+  login: admin
+
+- url: /tracker/internal/.*
+  script: _go_app
+  secure: always
+  login: admin
+
+- url: /_ah/push-handlers/notify
+  script: _go_app
+  secure: always
+  login: admin
+
+- url: /.*
+  script: _go_app
+  secure: always
