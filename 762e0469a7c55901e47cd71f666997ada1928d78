@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2034036e_c8194228",
+        "filename": "go/src/infra/monorailv2/api/api_proto/sitewide.pb.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T20:28:42Z",
+      "side": 1,
+      "message": "General question just for understanding: Is there a reason why this code needs a go proto file but a lot of other server code we\u0027ve written doesn\u0027t?",
+      "revId": "762e0469a7c55901e47cd71f666997ada1928d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
