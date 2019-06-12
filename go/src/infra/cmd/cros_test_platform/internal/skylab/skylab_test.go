@@ -52,9 +52,9 @@ func (f *fakeSwarming) GetResults(ctx context.Context, IDs []string) ([]*swarmin
 	return results, nil
 }
 
-// setNextState causes this fake to start returning the given state of all future
+// setTaskState causes this fake to start returning the given state of all future
 // GetResults calls.
-func (f *fakeSwarming) setNextState(state string) {
+func (f *fakeSwarming) setTaskState(state string) {
 	f.nextState = state
 }
 
@@ -112,7 +112,7 @@ func TestIncompleteWait(t *testing.T) {
 		ctx, cancel := context.WithCancel(context.Background())
 
 		swarming := newFakeSwarming()
-		swarming.setNextState("RUNNING")
+		swarming.setTaskState("RUNNING")
 
 		tests := []*chromite.AutotestTest{{}}
 		run := skylab.NewRun(tests)
