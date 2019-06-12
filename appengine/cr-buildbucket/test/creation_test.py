@@ -196,6 +196,32 @@ class CreationTest(testing.AppengineTestCase):
     self.assertFalse(build.proto.input.experimental)
     self.assertEqual(build.parse_infra().swarming.priority, 30)
 
+  def test_configured_caches(self):
+    with self.mutate_builder_cfg() as cfg:
+      cfg.caches.add(
+        path='required',
+        name='1',
+      )
+      cfg.caches.add(
+        path='optional',
+        name='1',
+        wait_for_warm_cache_secs=60,
+      )
+
+    build = self.add()
+    self.assertEqual(list(build.parse_infra().swarming.caches), [
+      build_pb2.BuildInfra.Swarming.CacheEntry(
+        path='required',
+        name='1',
+        wait_for_warm_cache=dict(),
+      ),
+      build_pb2.BuildInfra.Swarming.CacheEntry(
+        path='optional',
+        name='1',
+        wait_for_warm_cache=dict(seconds=60),
+      ),
+    ])
+
   def test_dimensions(self):
     dims = [
         common_pb2.RequestedDimension(key='d', value='1'),

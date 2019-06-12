@@ -551,6 +551,15 @@ def _apply_builder_config_async(builder_cfg, build_proto):
           key=key, value=value, expiration=dict(seconds=expiration_sec)
       )
 
+  # Populate caches.
+  for c in builder_cfg.caches:
+    sw.caches.add(
+      name=c.name,
+      path=c.path,
+      wait_for_warm_cache=dict(seconds=c.wait_for_warm_cache_secs),
+    )
+
+
 
 @ndb.tasklet
 def _is_migrating_builder_prod_async(
