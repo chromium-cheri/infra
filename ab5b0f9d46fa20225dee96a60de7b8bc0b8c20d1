@@ -39,6 +39,24 @@
       "revId": "ab5b0f9d46fa20225dee96a60de7b8bc0b8c20d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf110a4b_98ee4643",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 517,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-12T16:57:10Z",
+      "side": 1,
+      "message": "yes :( looking forward to making it sync again",
+      "parentUuid": "fadd5894_87930801",
+      "revId": "ab5b0f9d46fa20225dee96a60de7b8bc0b8c20d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
