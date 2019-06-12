@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "4e6da40b_fd548ae9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-12T01:09:33Z",
+      "side": 1,
+      "message": "Remove",
+      "range": {
+        "startLine": 13,
+        "startChar": 14,
+        "endLine": 13,
+        "endChar": 15
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bc51fb5_0d14f0d9",
+        "filename": "appengine/monorail/framework/grid_view_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-12T01:09:33Z",
+      "side": 1,
+      "message": "You can do something like:\n\n  for i, tile in enumerate(tiles):\n    tile.data_idx \u003d i",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 23
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "743a9053_f5ac9507",
         "filename": "appengine/monorail/framework/grid_view_helpers.py",
         "patchSetId": 2
@@ -87,6 +133,75 @@
         "startChar": 0,
         "endLine": 25,
         "endChar": 34
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf379e13_1eddfa23",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-12T01:09:33Z",
+      "side": 1,
+      "message": "You can put the comma at the end and get rid of the conditional.",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 67
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1c25b3b_b11cec58",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-12T01:09:33Z",
+      "side": 1,
+      "message": "Could you put this in another line, so it\u0027s clearer you\u0027re initializing an object?\n\n  {\n    project_name: ...,\n    id: ...,\n  },",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c23e7cb_4afa080f",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-12T01:09:33Z",
+      "side": 1,
+      "message": "Nit: indent two spaces here and the line below.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
       },
       "revId": "6282142ae6893111802ba9cb6868010d15569158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
