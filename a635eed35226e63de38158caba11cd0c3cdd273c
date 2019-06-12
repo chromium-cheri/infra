@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a456f71_7850c304",
+        "filename": "go/src/infra/tricium/appengine/backend/module-backend.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-12T19:49:21Z",
+      "side": 1,
+      "message": "I think this would work and would reduce duplication:\n\n  - url: /(driver|gerrit|launcher|tracker)/internal/.*",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "447a8f0a_5b7ffbba",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_launch_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-12T19:49:21Z",
+      "side": 1,
+      "message": "You could inline in the So.",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d1bb356_6af150a3",
+        "filename": "go/src/infra/tricium/appengine/backend/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-12T19:49:21Z",
+      "side": 1,
+      "message": "You can use \"context\"",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8bff11f9_1af8fb64",
+        "filename": "go/src/infra/tricium/appengine/dispatch.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-12T19:49:21Z",
+      "side": 1,
+      "message": "Same here,\n\n- url: \"*/(config|driver|gerrit|launcher|push-handler|tracker)/*\"\n  backend",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccda43d4_3500165a",
+        "filename": "go/src/infra/tricium/appengine/static/module-static.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-12T19:49:21Z",
+      "side": 1,
+      "message": "I guess you can\u0027t delete it right away?",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
