@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57af1402_19c00ceb",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T22:01:07Z",
+      "side": 1,
+      "message": "I think this is meant to be the title of the CL down here and the bug number above is meant to go down here? \n\nOne general tip for working with Gerrit is that the first line of your commit message is what becomes the CL title.",
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0a4c175_4c440462",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T22:01:07Z",
+      "side": 1,
+      "message": "I would add a comment above this noting that the order of the components is important, since I could see someone moving them around and breaking this Regex by accident.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 18
+      },
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44e55621_15459749",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T22:01:07Z",
+      "side": 1,
+      "message": "Nit: I think it probably makes more sense to move this TODO above 00-commentbug instead of after. Usually TODOs before the code they apply to rather than after read a bit more intuitively.",
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ee60164_322acad8",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T22:01:07Z",
+      "side": 1,
+      "message": "Nit: multiple",
+      "range": {
+        "startLine": 58,
+        "startChar": 27,
+        "endLine": 58,
+        "endChar": 35
+      },
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f74b2a83_5905dfa8",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T22:01:07Z",
+      "side": 1,
+      "message": "Nit: delete.",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 21
+      },
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a37976d1_b39643ae",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T22:01:07Z",
+      "side": 1,
+      "message": "Rather than you string concatentation, you can build a string like this using ES template literals in JavaScript. That would look like: \n\n`?id\u003d${match[7]}#c${match[18]}`",
+      "range": {
+        "startLine": 268,
+        "startChar": 50,
+        "endLine": 268,
+        "endChar": 86
+      },
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1de38847_234d7040",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-12T22:01:07Z",
+      "side": 1,
+      "message": "Nit: Consider setting match[9] and such into consts at the beginning of the function to make the code easier to read. ie: We can call them variables like \"issueId\" or \"commentNumber\" to make the logic easier to understand. This will also make it easier to change the code if you edit the Regex later and the match groups shift.",
+      "range": {
+        "startLine": 269,
+        "startChar": 13,
+        "endLine": 269,
+        "endChar": 21
+      },
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
