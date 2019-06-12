@@ -22,6 +22,30 @@
       "revId": "10eef45bbca1266a63db3ffb11e6625849c3776b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4aace9bd_cb72386e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/skylab-execute.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-12T18:46:24Z",
+      "side": 0,
+      "message": "I find that pattern (based on type assertion on an error type) to be more awkward and error prone than being explicit. It seems un-go-ish to me too. We\u0027re treating err instances as though they are python Exceptions.\n\nBut I am open to changing this to some type hierarchy of result-producing-errors. Let\u0027s discuss and I\u0027ll take followup on whatever course we agree on.",
+      "parentUuid": "a57f729f_4942f060",
+      "range": {
+        "startLine": 78,
+        "startChar": 99,
+        "endLine": 78,
+        "endChar": 104
+      },
+      "revId": "10eef45bbca1266a63db3ffb11e6625849c3776b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
