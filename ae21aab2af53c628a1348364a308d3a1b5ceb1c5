@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4e23eb9f_6a42479a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-12T22:46:23Z",
+      "side": 1,
+      "message": "Yeah, when you upload a CL, the description usually goes something like:\n\n  Short title that explains what the change is about\n\n  Description of the change\n\n  Bug: monorail:BugNumber\n\nSo something like\n\n  Monorail - Added autolink for issue comment reference\n\n  Added code to allow for issue comment combinations to be autolinked. The current code still does not check if the issue in these cases exists. Additonally, these autolinks do not allow the user to specify a specific project. I added a TODO and will file an issue to get back to this.\n\n  Bug: monorail:811",
+      "parentUuid": "57af1402_19c00ceb",
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b0a4c175_4c440462",
         "filename": "appengine/monorail/static_src/autolink.js",
         "patchSetId": 1
@@ -75,6 +93,52 @@
         "startChar": 27,
         "endLine": 58,
         "endChar": 35
+      },
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "429c2e5e_b5b9a4f7",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-12T22:46:23Z",
+      "side": 1,
+      "message": "These are not used anymore, right?",
+      "range": {
+        "startLine": 254,
+        "startChar": 0,
+        "endLine": 263,
+        "endChar": 0
+      },
+      "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb0b63e6_436e340f",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-12T22:46:23Z",
+      "side": 1,
+      "message": "Can you look into using ReplaceIssueRef instead?\n\nI noticed that if you have request parameters when you click one of these links it preserves the request parameters.\n\ne.g. If you\u0027re viewing \u0027p/chromium/issues/detail?id\u003d123\u0026q\u003downer:me\u0026colspec\u003d...\u0027 and you click a \u0027Issue 345#c3\u0027 link it takes you to \u0027p/chromium/issues/detail?id\u003d345\u0026q\u003downer:me\u0026colspec\u003d...#c3\u0027.\n\nReplaceIssueRef doesn\u0027t do this, i.e. it\u0027d take you to \u0027p/chromium/issues/detail?id\u003d345#c3\u0027 so I think this should do the same.\n\nIf this is not clear, let me know :)",
+      "range": {
+        "startLine": 264,
+        "startChar": 9,
+        "endLine": 264,
+        "endChar": 29
       },
       "revId": "ae21aab2af53c628a1348364a308d3a1b5ceb1c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
