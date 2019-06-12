@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4ef17753_aef14a83",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-06-12T19:11:48Z",
+      "side": 1,
+      "message": "You\u0027re welcome!",
+      "parentUuid": "deef533f_61cdbcae",
+      "revId": "d00d5154b697cc2b4edb6d06c0e5cbf69aaf3555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a7d7662e_f0fd7f23",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "10531768_5861e69a",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-06-12T19:11:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7d7662e_f0fd7f23",
+      "range": {
+        "startLine": 139,
+        "startChar": 9,
+        "endLine": 139,
+        "endChar": 32
+      },
+      "revId": "d00d5154b697cc2b4edb6d06c0e5cbf69aaf3555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f60e4f67_c1bb662d",
         "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
         "patchSetId": 3
@@ -56,6 +98,24 @@
       "revId": "d00d5154b697cc2b4edb6d06c0e5cbf69aaf3555",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "34334970_d5672186",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-06-12T19:11:48Z",
+      "side": 1,
+      "message": "B\u0027s shadow DOM prevents A from accessing any of B\u0027s children, so A.querySelectorAll(\u0027*\u0027) does not include C. We need to call querySelectorAll(\u0027*\u0027) for every shadow root in the subtree.",
+      "parentUuid": "f60e4f67_c1bb662d",
+      "revId": "d00d5154b697cc2b4edb6d06c0e5cbf69aaf3555",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
