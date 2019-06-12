@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3d0161e5_99e5f9e0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-extension-build-failure/som-extension-build-failure.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-06-12T18:06:48Z",
+      "side": 1,
+      "message": "missing space after +",
+      "range": {
+        "startLine": 175,
+        "startChar": 82,
+        "endLine": 175,
+        "endChar": 84
+      },
+      "revId": "bded886768e9704568d8cb9c7bd88f6def99180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bee355c6_23a29122",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/analyzer_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-06-12T18:06:48Z",
+      "side": 1,
+      "message": "this is not a good design if it has to hardcode version information into field names. Can this FinditResultV2 simply replace the existing FinditResult?",
+      "range": {
+        "startLine": 414,
+        "startChar": 29,
+        "endLine": 414,
+        "endChar": 43
+      },
+      "revId": "bded886768e9704568d8cb9c7bd88f6def99180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64cd2191_b575e587",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/client/client.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-06-12T18:06:48Z",
+      "side": 1,
+      "message": "As previously commented, this is not a good naming strategy. If this replaces the existing format, just replace it rather than introduce a very similar looking struct and name.",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 24
+      },
+      "revId": "bded886768e9704568d8cb9c7bd88f6def99180c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
