@@ -11,6 +11,7 @@ import (
 	"time"
 
 	build_api "go.chromium.org/chromiumos/infra/proto/go/chromite/api"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/common"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/errors"
@@ -31,6 +32,8 @@ type testRun struct {
 type attempt struct {
 	taskID    string
 	completed bool
+
+	state common.TaskState
 }
 
 // Swarming defines an interface used to interact with a swarming service.
@@ -148,7 +151,9 @@ func (r *Run) response() *steps.ExecuteResponse {
 	for _, test := range r.testRuns {
 		for _, attempt := range test.attempts {
 			resp.TaskResults = append(resp.TaskResults, &steps.ExecuteResponse_TaskResult{
-				Name:   test.test.Name,
+				Name: test.test.Name,
+				// TODO(akeshet): Map task status correctly.
+				State:  &common.TaskState{},
 				TaskId: attempt.taskID,
 				// TODO(akeshet): Determine correct taskURL. This requires knowing
 				// which swarming instance was used.
