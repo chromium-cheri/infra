@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "c758f50c_a81bb816",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-12T22:26:48Z",
+      "side": 1,
+      "message": "you mean in https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/1609972 ? latest patchset does so",
+      "parentUuid": "587b675b_6e30fe98",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 19
+      },
+      "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87cc3d3b_c3197f6c",
         "filename": "DEPS",
         "patchSetId": 3
@@ -87,6 +111,24 @@
       "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f37d1b7_4eecd28d",
+        "filename": "DEPS",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-12T22:26:48Z",
+      "side": 1,
+      "message": "that was a bad rebase. Latest patchset does not change this file.",
+      "parentUuid": "87cc3d3b_c3197f6c",
+      "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -110,6 +152,30 @@
       "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d94cc958_fe684804",
+        "filename": "appengine/cr-buildbucket/creation.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-12T22:26:48Z",
+      "side": 1,
+      "message": "it does not exist.\ni actually discovered `del caches[:]` only recently. Before that I did ClearField, which is worse.\nhere is what exists: https://cs.chromium.org/chromium/build/third_party/site-packages/google/protobuf/internal/cpp_message.py?q\u003dRepeatedComp\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d187",
+      "parentUuid": "f274e8a6_07d80fbb",
+      "range": {
+        "startLine": 612,
+        "startChar": 2,
+        "endLine": 612,
+        "endChar": 15
+      },
+      "revId": "2672630f9a2b8c303e1abb007ee098047cee8257",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
