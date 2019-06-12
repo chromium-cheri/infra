@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "6fe9481f_d1fbe577",
+        "filename": "appengine/monorail/framework/grid_view_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bc51fb5_0d14f0d9",
+      "range": {
+        "startLine": 160,
+        "startChar": 6,
+        "endLine": 160,
+        "endChar": 23
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "743a9053_f5ac9507",
         "filename": "appengine/monorail/framework/grid_view_helpers.py",
         "patchSetId": 2
@@ -91,6 +115,30 @@
       "revId": "6282142ae6893111802ba9cb6868010d15569158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8274bdf1_6a82ea09",
+        "filename": "appengine/monorail/framework/grid_view_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 459,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "743a9053_f5ac9507",
+      "range": {
+        "startLine": 459,
+        "startChar": 76,
+        "endLine": 459,
+        "endChar": 77
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +165,30 @@
     },
     {
       "key": {
+        "uuid": "63e6d4cb_582d2572",
+        "filename": "appengine/monorail/static/js/tracker/tracker-nav.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d5dd32b_778472d5",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 2
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e1d5d2fc_5b677adc",
         "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
         "patchSetId": 2
@@ -137,6 +209,30 @@
       "revId": "6282142ae6893111802ba9cb6868010d15569158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ee10e8d_ab41172e",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1d5d2fc_5b677adc",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 2
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +259,30 @@
     },
     {
       "key": {
+        "uuid": "e1bc5694_d2f9b196",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c98c864f_2f11cb12",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf379e13_1eddfa23",
         "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
         "patchSetId": 2
@@ -183,6 +303,30 @@
       "revId": "6282142ae6893111802ba9cb6868010d15569158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "073d233f_8c0b9b07",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf379e13_1eddfa23",
+      "range": {
+        "startLine": 27,
+        "startChar": 12,
+        "endLine": 27,
+        "endChar": 67
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -209,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "9764c5a2_ce6eddd3",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1c25b3b_b11cec58",
+      "range": {
+        "startLine": 28,
+        "startChar": 13,
+        "endLine": 28,
+        "endChar": 25
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6c23e7cb_4afa080f",
         "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
         "patchSetId": 2
@@ -229,6 +397,30 @@
       "revId": "6282142ae6893111802ba9cb6868010d15569158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91b3cd35_719e5d67",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c23e7cb_4afa080f",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 1
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -255,6 +447,30 @@
     },
     {
       "key": {
+        "uuid": "ce42f994_5ddb357a",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e501d8f_3537d069",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 44,
+        "endChar": 8
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "02666038_23ef2792",
         "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
         "patchSetId": 2
@@ -275,6 +491,30 @@
       "revId": "6282142ae6893111802ba9cb6868010d15569158",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b03a4ba8_4007c52a",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-12T18:01:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02666038_23ef2792",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "6282142ae6893111802ba9cb6868010d15569158",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
