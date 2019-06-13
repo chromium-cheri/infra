@@ -84,6 +84,24 @@
     },
     {
       "key": {
+        "uuid": "d6053d0d_f735246d",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-13T05:17:55Z",
+      "side": 1,
+      "message": "facepalm\n\nnot sure why franky does not show up. it is public\n\ngazoo seems to be the only one.",
+      "parentUuid": "e1921fc8_99f880dd",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa8668cc_c7195915",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 3
