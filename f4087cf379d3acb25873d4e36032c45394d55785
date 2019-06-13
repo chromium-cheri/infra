@@ -16,6 +16,24 @@
       "revId": "f4087cf379d3acb25873d4e36032c45394d55785",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc99baca_842bbead",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-13T19:48:13Z",
+      "side": 1,
+      "message": "Good point. My thoughts: since these are static methods anyways and mr-chart.js is a rather big file already, I think it would make this code slightly more maintainable right now to move it into a separate math.js file. We could put that file at elements/shared/math.js \n\nThat will make it easier to share in the future if the need arises, but even if it doesn\u0027t end up needing to be shared, I think it will still make the code a bit easier to read.",
+      "parentUuid": "a8a65426_7e3e04db",
+      "revId": "f4087cf379d3acb25873d4e36032c45394d55785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
