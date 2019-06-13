@@ -46,6 +46,30 @@
       "revId": "580f9545ead562f84fa32724ddfd124e4daa2277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aad13478_c37d4c9c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T18:25:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "986104d0_5ec12b08",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "580f9545ead562f84fa32724ddfd124e4daa2277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
