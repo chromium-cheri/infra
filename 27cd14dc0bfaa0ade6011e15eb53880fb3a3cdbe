@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "12dd91cf_30b2a9ce",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-13T04:31:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd82ae68_c31177c1",
+      "range": {
+        "startLine": 15,
+        "startChar": 17,
+        "endLine": 15,
+        "endChar": 50
+      },
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a936f43f_d122dd76",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 3
@@ -76,6 +100,24 @@
       "writtenOn": "2019-06-13T04:25:17Z",
       "side": 1,
       "message": "so how will individual project migrate then?",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab90ef73_3faf1ce8",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-13T04:31:56Z",
+      "side": 1,
+      "message": "FWIU:\n1. edit the recipe locally\n2. use \n\n  led whatever | led edit-system -cp cipd_bin_packages:infra/tools/luci/vpython-native/${platform}\u003dgit_revision:cc09450f1c27c0034ec08b1f6d63bbc298294763 | led launch\n\n3. send me a CL modifying the blacklist, or just tell me",
+      "parentUuid": "1e109237_6929ebdf",
       "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
