@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "863a9d0c_47097b8d",
+        "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T21:08:31Z",
+      "side": 1,
+      "message": "include the usual copyright header",
+      "revId": "5fdc2942e58466df28bcef6b58ad8cbf2550cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "288e872f_aad55219",
+        "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T21:08:31Z",
+      "side": 1,
+      "message": "There\u0027s nothing inherently swarming about this binary.",
+      "revId": "5fdc2942e58466df28bcef6b58ad8cbf2550cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8c85721_84a1ee36",
+        "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T21:08:31Z",
+      "side": 1,
+      "message": "in the other golang binaries we\u0027re developing, we\u0027re following a convention of placing all subcommands in the internal/cmd sub-package, with each subcommand implemented in its own file. See for example cros_test_platform, skylab, or qscheduler commands. Please orgainze code in this same way.",
+      "revId": "5fdc2942e58466df28bcef6b58ad8cbf2550cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de33e74_849fa5dd",
+        "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T21:08:31Z",
+      "side": 1,
+      "message": "the convention for metavars is [METAVAR]\n\n\"public -topic [TOPIC] -project [PROJECT] ...\"",
+      "revId": "5fdc2942e58466df28bcef6b58ad8cbf2550cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dcdc524_79492c6d",
+        "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T21:08:31Z",
+      "side": 1,
+      "message": "baseRun\n\nHowever, we\u0027re not using this pattern in the other subcommands we\u0027re developing. I\u0027m not sure it improves readability. In general I prefer to avoid long inheritance hierarchies.",
+      "revId": "5fdc2942e58466df28bcef6b58ad8cbf2550cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "383c510f_df80f082",
+        "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T21:08:31Z",
+      "side": 1,
+      "message": "For \"common flags\" see other examples such as skylab.\n\nWe have common set of environment flags and a common set of credentials flags. Those make sense for specifying project and creds.\n\nFor pubsub topic, I feel that is specific as an argument to the subcommand that it deserves to be an explicit argument to both of your subcommands here.",
+      "revId": "5fdc2942e58466df28bcef6b58ad8cbf2550cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
