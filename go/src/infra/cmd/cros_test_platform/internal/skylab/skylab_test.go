@@ -99,7 +99,7 @@ func TestLaunchAndWaitTest(t *testing.T) {
 		tests = append(tests, &build_api.AutotestTest{}, &build_api.AutotestTest{})
 
 		Convey("when running a skylab execution", func() {
-			run := skylab.NewTaskSet(tests)
+			run := skylab.NewTaskSet(tests, &test_platform.Request_Params{})
 
 			err := run.LaunchAndWait(ctx, swarming)
 			So(err, ShouldBeNil)
@@ -127,7 +127,7 @@ func TestServiceError(t *testing.T) {
 		swarming := newFakeSwarming("")
 
 		tests := []*build_api.AutotestTest{{}}
-		run := skylab.NewTaskSet(tests)
+		run := skylab.NewTaskSet(tests, &test_platform.Request_Params{})
 
 		Convey("when the swarming service immediately returns errors, that error is surfaced as a launch error.", func() {
 			swarming.setError(fmt.Errorf("foo error"))
@@ -154,7 +154,7 @@ func TestTaskURL(t *testing.T) {
 		swarming_service := "https://foo.bar.com/"
 		swarming := newFakeSwarming(swarming_service)
 		tests := []*build_api.AutotestTest{{}}
-		run := skylab.NewTaskSet(tests)
+		run := skylab.NewTaskSet(tests, &test_platform.Request_Params{})
 		run.LaunchAndWait(ctx, swarming)
 
 		resp := run.Response(swarming)
@@ -174,7 +174,7 @@ func TestIncompleteWait(t *testing.T) {
 		swarming.setTaskState(jsonrpc.TaskState_RUNNING)
 
 		tests := []*build_api.AutotestTest{{}}
-		run := skylab.NewTaskSet(tests)
+		run := skylab.NewTaskSet(tests, &test_platform.Request_Params{})
 
 		wg := sync.WaitGroup{}
 		wg.Add(1)
@@ -214,7 +214,7 @@ func TestRequestArguments(t *testing.T) {
 			},
 		}
 
-		run := skylab.NewTaskSet(tests)
+		run := skylab.NewTaskSet(tests, &test_platform.Request_Params{})
 		run.LaunchAndWait(ctx, swarming)
 
 		Convey("the launched task request should have correct parameters.", func() {
