@@ -198,6 +198,24 @@
       "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67164643_26e568f1",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-13T06:18:25Z",
+      "side": 1,
+      "message": "i suspect it will take a while for cros to migrate crbug.com/800505\ni also think they might mitigate this by simply installing whatever python they want and prepend it to $PATH, so we that presence of vpython-native is irrelevant. I recall something like this in the past related to cros. My goal is only to remove this crap soon. WDYT?",
+      "parentUuid": "d1b737be_f2c26faa",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
