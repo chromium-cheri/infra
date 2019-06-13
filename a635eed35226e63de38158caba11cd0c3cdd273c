@@ -73,6 +73,24 @@
     },
     {
       "key": {
+        "uuid": "97f5969b_d142fbac",
+        "filename": "go/src/infra/tricium/appengine/backend/module-backend.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-13T18:28:52Z",
+      "side": 1,
+      "message": "Fair enough, worth doing refactoring as a separate change for safety.",
+      "parentUuid": "68732155_fb5a55b7",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447a8f0a_5b7ffbba",
         "filename": "go/src/infra/tricium/appengine/backend/rpc_launch_test.go",
         "patchSetId": 3
@@ -208,6 +226,24 @@
       "side": 1,
       "message": "https://cs.chromium.org/chromium/infra/luci/appengine/swarming/module-backend.yaml is an \"app.yaml\" file, so the url fields there use regex, but the url fields in dispatch.yaml (confusingly) use a different kind of pattern, which is not regex.",
       "parentUuid": "2005a62a_6a224fca",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b10b6f7_a410f097",
+        "filename": "go/src/infra/tricium/appengine/dispatch.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-13T18:28:52Z",
+      "side": 1,
+      "message": "ahhh ok.",
+      "parentUuid": "8253c7a5_a7a093f7",
       "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
