@@ -16,6 +16,7 @@ import (
 	"go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
+	"infra/libs/skylab/inventory"
 	"infra/libs/skylab/request"
 	"infra/libs/skylab/swarming"
 	"infra/libs/skylab/worker"
@@ -122,14 +123,21 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 	userDimensions := c.Flags.Args()[1:]
 
 	dimensions := []string{"pool:ChromeOSSkylab", "dut_state:ready"}
+
+	schedulableLabels := inventory.SchedulableLabels{}
 	if c.board != "" {
-		dimensions = append(dimensions, "label-board:"+c.board)
+		schedulableLabels.Board = &c.board
 	}
 	if c.model != "" {
-		dimensions = append(dimensions, "label-model:"+c.model)
+		schedulableLabels.Model = &c.model
 	}
 	if c.pool != "" {
-		dimensions = append(dimensions, "label-pool:"+c.pool)
+		pool, ok := inventory.SchedulableLabels_DUTPool_value[c.pool]
+		if ok {
+			schedulableLabels.CriticalPools = []inventory.SchedulableLabels_DUTPool{inventory.SchedulableLabels_DUTPool(pool)}
+		} else {
+			schedulableLabels.SelfServePools = []string{c.pool}
+		}
 	}
 
 	dimensions = append(dimensions, userDimensions...)
@@ -167,6 +175,7 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 		Tags:                    tags,
 		ProvisionableDimensions: provisionableDimensions,
 		Dimensions:              dimensions,
+		SchedulableLabels:       schedulableLabels,
 		TimeoutMins:             c.timeoutMins,
 		Priority:                int64(c.priority),
 		ParentTaskID:            c.parentTaskID,
