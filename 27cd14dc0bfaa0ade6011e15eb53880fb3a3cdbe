@@ -234,6 +234,24 @@
       "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68caea0a_312f78ee",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-13T07:48:58Z",
+      "side": 1,
+      "message": "my primary reason was: it is more work for something that will not last long, but maybe i am wrong here and it will have to stay for some time.\n\nnote: it cannot be a protobuf. Here is why:\n- suppose we extend https://chromium.googlesource.com/infra/luci/luci-go/+/HEAD/buildbucket/proto/service_config.proto\n- then extend settings.cfg\n- luci-config will reject the config because currently deployed bb does not know about the new config\n- we cannot deploy new bb config because it will break vpython-native in builds\n\nhow do you feel about simple vpython-native.lst files which are newline-separated regexes?\nthen i\u0027d same code for luci_runner.lst later too.",
+      "parentUuid": "b2e9050e_9542c5d3",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
