@@ -106,6 +106,24 @@
       "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "861e3b7b_50a628d0",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2019-06-13T23:51:27Z",
+      "side": 1,
+      "message": "I think I like using \"not useful\" as \"mute\" better than just automatically not repeating warnings; sometimes things get missed, but saying \"not useful\" is a clear signal.",
+      "parentUuid": "58c54214_62b9cfec",
+      "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
