@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be169fe2_91af369f",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-13T11:39:58Z",
+      "side": 1,
+      "message": "While having downtime, why not upgrade all the strings to \"COLLATE utf8mb4_unicode_ci\" at once? I feel it\u0027d be better than fix it on a case-by-case basis.",
+      "revId": "b740279eefbc96a0172d274c89a0d1019154bb53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
