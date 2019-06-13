@@ -22,6 +22,30 @@
       "revId": "580f9545ead562f84fa32724ddfd124e4daa2277",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "986104d0_5ec12b08",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T18:24:59Z",
+      "side": 1,
+      "message": "renamed to build_api in followup.\n\nYeah, go vet doesn\u0027t like underscores in package names, but it\u0027s ok with them in aliases.\n\nto be consistent with build_api in other files, and swarming_api, going with build_api for now.",
+      "parentUuid": "1c8fc9c0_621efa47",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "580f9545ead562f84fa32724ddfd124e4daa2277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
