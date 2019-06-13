@@ -2,6 +2,30 @@
   "comments": [
     {
       "key": {
+        "uuid": "6472e30a_a25b68d0",
+        "filename": "docker/docker_devices/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-06-13T23:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "664f4258_8a76cb2f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "90a651e9d26c8b55630a79a8689e75743dfa0501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e95eb59b_606b6afe",
         "filename": "docker/docker_devices/build.sh",
         "patchSetId": 1
@@ -22,6 +46,54 @@
       "revId": "90a651e9d26c8b55630a79a8689e75743dfa0501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a93ff7d_3241849f",
+        "filename": "docker/docker_devices/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-06-13T23:17:12Z",
+      "side": 1,
+      "message": "It\u0027s basic awk syntax, equivalent to printf(\"hello world\").\n\ndocker will only pull if the required FROM image does not exist.  It doesn\u0027t update the image.  This will keep it up to date.",
+      "parentUuid": "e95eb59b_606b6afe",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "90a651e9d26c8b55630a79a8689e75743dfa0501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e906dc87_fc375794",
+        "filename": "docker/swarm_docker/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-06-13T23:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "40c6a5d3_71f7985f",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "90a651e9d26c8b55630a79a8689e75743dfa0501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
