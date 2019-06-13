@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "7d7d6190_aa7a6686",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T21:59:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "72fb5c90_06a16410",
+      "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5627090_6280994c",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
         "patchSetId": 2

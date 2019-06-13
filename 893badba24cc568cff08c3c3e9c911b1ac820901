@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a5b2c693_c9efa730",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T21:59:42Z",
+      "side": 1,
+      "message": "I thought I had commented about this earlier, but I can\u0027t find the comment.\n\nIf you dropped this entirely, there would be no need to think about where the side effect that sets it happens. Everything else in this struct is set by the subcommands library, so having this one field become populate later is confusing. Instead, I\u0027d prefer just passing the request into any methods that need to read it. In fact you\u0027re already doing so in the enumerate method. Don\u0027t have two ways to access the same data, drop this one.",
+      "revId": "893badba24cc568cff08c3c3e9c911b1ac820901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
