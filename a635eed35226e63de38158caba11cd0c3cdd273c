@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "72ac7dbb_e202ffb6",
+        "filename": "go/src/infra/tricium/appengine/backend/module-backend.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-13T14:52:56Z",
+      "side": 1,
+      "message": "Or, perhaps /.*/internal/.*? the main thing is that \"internal\" in the path should imply \"login: admin\".",
+      "parentUuid": "8a456f71_7850c304",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447a8f0a_5b7ffbba",
         "filename": "go/src/infra/tricium/appengine/backend/rpc_launch_test.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d337561_2be391e9",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_launch_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-13T14:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "447a8f0a_5b7ffbba",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "7cca5bd3_42f3ef13",
+        "filename": "go/src/infra/tricium/appengine/backend/update.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-13T14:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d1bb356_6af150a3",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bff11f9_1af8fb64",
         "filename": "go/src/infra/tricium/appengine/dispatch.yaml",
         "patchSetId": 3
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "ad9a1f5e_15db8794",
+        "filename": "go/src/infra/tricium/appengine/dispatch.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-13T14:52:56Z",
+      "side": 1,
+      "message": "Looks like the patterns in dispatch.yaml (unlike those in app.yaml) are not regex, and the only special pattern matching character is \"*\" (https://cloud.google.com/appengine/docs/standard/go/reference/dispatch-yaml).\n\nSo, I left this as is.",
+      "parentUuid": "8bff11f9_1af8fb64",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccda43d4_3500165a",
         "filename": "go/src/infra/tricium/appengine/static/module-static.yaml",
         "patchSetId": 3
@@ -84,6 +156,24 @@
       "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1333e072_7115faf4",
+        "filename": "go/src/infra/tricium/appengine/static/module-static.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-13T14:52:56Z",
+      "side": 1,
+      "message": "Oh, actually I think I can, now removed",
+      "parentUuid": "ccda43d4_3500165a",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
