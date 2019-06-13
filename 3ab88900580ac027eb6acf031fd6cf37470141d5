@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36840763_c24c3250",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-13T18:29:25Z",
+      "side": 1,
+      "message": "Nit: I feel like from outside vs. within is slightly confusing though I\u0027m not sure how to best name this. Maybe \u0027initial page load\u0027 vs. \u0027subsequent page load\u0027 or something similar? Not sure.",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "3ab88900580ac027eb6acf031fd6cf37470141d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
