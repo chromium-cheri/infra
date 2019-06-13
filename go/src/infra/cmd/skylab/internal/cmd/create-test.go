@@ -122,8 +122,6 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 	taskName := c.Flags.Arg(0)
 	userDimensions := c.Flags.Args()[1:]
 
-	dimensions := []string{"pool:ChromeOSSkylab", "dut_state:ready"}
-
 	schedulableLabels := inventory.SchedulableLabels{}
 	if c.board != "" {
 		schedulableLabels.Board = &c.board
@@ -139,8 +137,6 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 			schedulableLabels.SelfServePools = []string{c.pool}
 		}
 	}
-
-	dimensions = append(dimensions, userDimensions...)
 
 	var provisionableDimensions []string
 	if c.image != "" {
@@ -174,7 +170,7 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 		Cmd:                     cmd,
 		Tags:                    tags,
 		ProvisionableDimensions: provisionableDimensions,
-		Dimensions:              dimensions,
+		Dimensions:              userDimensions,
 		SchedulableLabels:       schedulableLabels,
 		TimeoutMins:             c.timeoutMins,
 		Priority:                int64(c.priority),
