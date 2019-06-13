@@ -88,6 +88,24 @@
       "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "58c54214_62b9cfec",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-13T23:12:58Z",
+      "side": 1,
+      "message": "Good point; when there are false positives, they tend to get warnings in every patchset because they are intentionally not \"fixed\".\n\nWhat we discussed before to fix this problem was to never repeat the same warning on consecutive patchsets (https://crbug.com/890545), which would also have made this less annoying, right? rmistry@ also suggested on that bug thread to treat the \"not useful\" button as a mute button to suppress that warning on future patchsets.",
+      "parentUuid": "d9c9ec8d_cee9ec6b",
+      "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
