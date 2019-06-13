@@ -52,6 +52,24 @@
       "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6123853_1334c422",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-13T22:17:33Z",
+      "side": 1,
+      "message": "This is a linter. Having false positive is by design. It\u0027s a guide, not a cop. So yes it will have uncommon words with common misspelling *before* a strict spellchecker would let them pass but they are rarely right in a programming context. Especially words that are considered literary level.\n\nA large portion of Chromium developers are not native English speaker, and as such having nudges, even if imperfect, is helpful. This is because one should not use fount in the code base, it\u0027s hurting readability.\n\nI know there\u0027s a ton, I just fixed a tad below 200 misspellings this week at https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/1650411.",
+      "parentUuid": "aba3f135_d823c4ba",
+      "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
