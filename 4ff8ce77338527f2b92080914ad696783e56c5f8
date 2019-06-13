@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9755f98d_474f025a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T20:50:47Z",
+      "side": 1,
+      "message": "AutoestTaskDependency contains autotest label strings.\nDon\u0027t hand-roll this conversion, use https://cs.chromium.org/chromium/infra/go/src/infra/libs/skylab/inventory/\n\nYou will have to go autotest -\u003e skylab_inventory -\u003e swarming\nbut it\u0027s preferable to do that than to create another ad-hoc conversion function.\n\nIf you were doing it yourself, I\u0027d still ask you to create a separate package for this. If you see the conversion code I linked to, you\u0027ll find that the conversion is slightly non-trivial. There are always special cases in translation, and it\u0027s best to keep that logic in one place.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 1
+      },
+      "revId": "4ff8ce77338527f2b92080914ad696783e56c5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
