@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9d5fcc8d_80e425c9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T18:37:22Z",
+      "side": 1,
+      "message": "This would be simpler to reason about as a pure function that returns the request object, rather than sets it on member as a side-effect.",
+      "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cff3c1e0_207afc56",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T18:37:22Z",
+      "side": 1,
+      "message": "what is cleaning up these artifacts after the script terminates?\n\nDo we need a defer cleanupArtifacts() call in innerRun?",
+      "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5627090_6280994c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T18:37:22Z",
+      "side": 1,
+      "message": "what is cleaning up the directory and partially downloaded artifacts in case of error?",
+      "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7101b135_92c0b8be",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T18:37:22Z",
+      "side": 1,
+      "message": "compute",
+      "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
