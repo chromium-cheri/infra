@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ae96673b_e450a7d5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T21:35:05Z",
+      "side": 1,
+      "message": "Agreed, read* is a terrible name for something with side-effects.",
+      "parentUuid": "9d5fcc8d_80e425c9",
+      "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cff3c1e0_207afc56",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-06-13T18:37:22Z",
       "side": 1,
       "message": "what is cleaning up these artifacts after the script terminates?\n\nDo we need a defer cleanupArtifacts() call in innerRun?",
+      "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72fb5c90_06a16410",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T21:35:05Z",
+      "side": 1,
+      "message": "Everything downloaded here is inside the passed in |dir| which is not owned by this function and is cleaned up by the caller.\n\nTo make this a little clearer, I renamed the variable to |workspace| instead.",
+      "parentUuid": "cff3c1e0_207afc56",
       "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "552f4669_e1696816",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T21:35:05Z",
+      "side": 1,
+      "message": "All cleanup is in the caller by blowing up the passed in workspace directory.",
+      "parentUuid": "c5627090_6280994c",
+      "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7101b135_92c0b8be",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129d4a2b_819ae987",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T21:35:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7101b135_92c0b8be",
+      "revId": "db2d711d8cb2570cc2896a0eb0db961c854a5659",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
