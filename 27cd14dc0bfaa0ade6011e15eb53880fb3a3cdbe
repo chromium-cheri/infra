@@ -180,6 +180,24 @@
       "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1b737be_f2c26faa",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-13T06:07:36Z",
+      "side": 1,
+      "message": "If any of chromium/v8/webrtc were in the list, it\u0027d be a bad plan because the only way to undo is to ask you (or a trooper) to undo a bb in prod.\nAs it stands, chromeos looks the most challenging here, but they can probably cooperate with you to roll bb forward and back as needed during MTV timezone.\n\nPersonally, I\u0027d go with this list being in bb\u0027s service side config in infradata/config -- it\u0027s much safer to roll back.",
+      "parentUuid": "ab90ef73_3faf1ce8",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
