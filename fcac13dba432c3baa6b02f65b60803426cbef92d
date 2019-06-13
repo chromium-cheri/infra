@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "fc85030b_2ca7f914",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T20:41:54Z",
+      "side": 1,
+      "message": "Ack, but add it when you need it. I don\u0027t see the use, so I consider it unnecessary.",
+      "parentUuid": "a81fdecb_14b35a64",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 7
+      },
+      "revId": "fcac13dba432c3baa6b02f65b60803426cbef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f35074f6_d3ec88de",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
         "patchSetId": 3
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "This error isn\u0027t redundant; the error is about whether the string-\u003eint translation succeeded, not about whether the state is or is not valid.\n\nIf this function is called with state\u003d\"INVALID\" then no error is returned here. \"INVALID\" swarming state is a valid translatable string state.\n\nOn the other hand if swarming starts returning some previously unknown string \"SEMI_COMPLETED\" for which the enum schema was never updated, then this will return an error. Seems safer to surface that that translation error than to treat it as known INVALID state.",
       "parentUuid": "f35074f6_d3ec88de",
+      "range": {
+        "startLine": 162,
+        "startChar": 9,
+        "endLine": 162,
+        "endChar": 87
+      },
+      "revId": "fcac13dba432c3baa6b02f65b60803426cbef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f2446af4_be339259",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T20:41:54Z",
+      "side": 1,
+      "message": "Ack, very good point.",
+      "parentUuid": "b778e8b7_22465157",
       "range": {
         "startLine": 162,
         "startChar": 9,
