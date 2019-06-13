@@ -22,6 +22,30 @@
       "revId": "177f68a29792543179822f37ce59fe34267033a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7ee15bb_431974cb",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-13T06:19:12Z",
+      "side": 1,
+      "message": "this one needs to be async, because its consumer is async (it creates many builds concurrently)",
+      "parentUuid": "f020c29b_e94e0e0a",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 64
+      },
+      "revId": "177f68a29792543179822f37ce59fe34267033a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
