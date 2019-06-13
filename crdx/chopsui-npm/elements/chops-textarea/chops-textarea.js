@@ -24,6 +24,7 @@ export class ChopsTextarea extends LitElement {
         border: 1px solid var(--chops-textarea-label-color, grey);
         cursor: text;
         display: flex;
+        margin-top: 1em;
         outline: none;
         padding: 4px;
         position: relative;
@@ -56,6 +57,14 @@ export class ChopsTextarea extends LitElement {
         padding: 4px;
       }
     `;
+  }
+
+  constructor() {
+    super();
+    this.autofocus = false;
+    this.focused = false;
+    this.label = '';
+    this.value = '';
   }
 
   render() {
