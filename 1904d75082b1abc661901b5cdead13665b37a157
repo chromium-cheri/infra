@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6d6880d_82281445",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-06-13T20:45:02Z",
+      "side": 1,
+      "message": "double semicolon？",
+      "range": {
+        "startLine": 48,
+        "startChar": 21,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "1904d75082b1abc661901b5cdead13665b37a157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
