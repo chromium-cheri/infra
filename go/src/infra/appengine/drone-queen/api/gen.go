@@ -12,8 +12,9 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-//go:generate cproto
-//go:generate svcdec -type DroneQueenServer
-
 // Package api contains the drone queen service API.
 package api
+
+//go:generate cproto
+//go:generate svcdec -type DroneServer
+//go:generate svcdec -type InventoryProviderServer
