@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12341da2_9c397e24",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/autotest/testspec/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-13T18:02:46Z",
+      "side": 1,
+      "message": "Now this never returns an error. Drop the error return?",
+      "revId": "6c341fa4ea607144423a335b4e4015ff9fbf77de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
