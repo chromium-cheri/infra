@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c8fc9c0_621efa47",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T15:07:16Z",
+      "side": 1,
+      "message": "not in this CL: s/chromite/build_api/g\n\nbtw, I actually prefer buildapi over build_api\n`go vet` doesn\u0027t even allow underscores in package names.",
+      "range": {
+        "startLine": 172,
+        "startChar": 14,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "580f9545ead562f84fa32724ddfd124e4daa2277",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
