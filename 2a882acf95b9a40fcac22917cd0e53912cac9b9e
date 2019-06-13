@@ -16,6 +16,24 @@
       "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22197ea5_b8199a6a",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-13T21:05:23Z",
+      "side": 1,
+      "message": "That seems worth considering, but I\u0027m still unsure about that because for most of the cases like this, the spelling being flagged is pretty uncommon so it\u0027s still likely to be a misspelling, e.g.:\n\n - fount -\u003e found, fount (literary, a sprint or fountain)\n - commend -\u003e comment, commend (praise formally)\n - unknow, unknown, unknow (to undo the process of knowing)\n - retuned -\u003e returned, retuned (tuned again)\n \n...",
+      "parentUuid": "102e4bbb_74766c03",
+      "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
