@@ -216,6 +216,24 @@
       "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2e9050e_9542c5d3",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-13T06:44:05Z",
+      "side": 1,
+      "message": "Your goal is clear.\ncrbug.com/800505 looks like HUGE amount of work. I do not have enough understanding of vpython[-native] to evaluate the workaround you described. Even if it works, it\u0027d still require customers\u0027 cooperation to change their recipes.\n\nRegardless, I don\u0027t understand why you don\u0027t want to move this blacklist to service side config. IIUC:\n con: more code\n pro: still unblocks your immediate needs\n pro: provides more migration options to customers, particularly if you support $project/$bucket/$builder regexp-based blacklist [as discussed today for different reason]\n\nthis seems like a clear winner to me, but perhaps I missed something, didn\u0027t I?",
+      "parentUuid": "67164643_26e568f1",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
