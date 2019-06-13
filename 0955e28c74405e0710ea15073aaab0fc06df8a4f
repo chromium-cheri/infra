@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4d8fa4c_1785429a",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-13T21:03:39Z",
+      "side": 1,
+      "message": "Is this meant to be \\b instead of \\B by any chance? With the \\B syntax in Regex, capitalizing the B makes this expression match the opposite of \\b. \n\nAlso, I think this expression might be unnecessary because the \\b earlier in front already matches for a word boundary.",
+      "range": {
+        "startLine": 15,
+        "startChar": 127,
+        "endLine": 15,
+        "endChar": 129
+      },
+      "revId": "0955e28c74405e0710ea15073aaab0fc06df8a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e21317_d74b08ed",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-13T21:03:39Z",
+      "side": 1,
+      "message": "Nit: This should probably initialize to an Array, not an empty string, since it ultimately returns an Array. You could also do: \n\nlet textRun;",
+      "range": {
+        "startLine": 256,
+        "startChar": 16,
+        "endLine": 256,
+        "endChar": 18
+      },
+      "revId": "0955e28c74405e0710ea15073aaab0fc06df8a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de4063e_e752455c",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-13T21:03:39Z",
+      "side": 1,
+      "message": "Nit: I think having the commentReg variable is unnecessary because you can just use commentNum directly in the case when you\u0027re checking for it.",
+      "range": {
+        "startLine": 258,
+        "startChar": 3,
+        "endLine": 258,
+        "endChar": 30
+      },
+      "revId": "0955e28c74405e0710ea15073aaab0fc06df8a4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
