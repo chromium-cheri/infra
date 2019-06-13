@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "4111cd75_0893d54c",
+        "filename": "go/src/infra/tricium/appengine/backend/module-backend.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-13T15:17:52Z",
+      "side": 1,
+      "message": "Fine too, I like the way Swarming does it (it helps that I did it). \"/internal/.+\" goes to backend, everything else to frontend.",
+      "parentUuid": "72ac7dbb_e202ffb6",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "447a8f0a_5b7ffbba",
         "filename": "go/src/infra/tricium/appengine/backend/rpc_launch_test.go",
         "patchSetId": 3
@@ -136,6 +154,24 @@
       "side": 1,
       "message": "Looks like the patterns in dispatch.yaml (unlike those in app.yaml) are not regex, and the only special pattern matching character is \"*\" (https://cloud.google.com/appengine/docs/standard/go/reference/dispatch-yaml).\n\nSo, I left this as is.",
       "parentUuid": "8bff11f9_1af8fb64",
+      "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2005a62a_6a224fca",
+        "filename": "go/src/infra/tricium/appengine/dispatch.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-13T15:17:52Z",
+      "side": 1,
+      "message": "Wouha, I wonder how it works at all in Swarming then!\n\nSee https://cs.chromium.org/chromium/infra/luci/appengine/swarming/module-backend.yaml\n\nEither https://cloud.google.com/appengine/docs/standard/python/reference/dispatch-yaml is wrong, or there\u0027s something weird.",
+      "parentUuid": "ad9a1f5e_15db8794",
       "revId": "a635eed35226e63de38158caba11cd0c3cdd273c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
