@@ -66,6 +66,47 @@
     },
     {
       "key": {
+        "uuid": "e1921fc8_99f880dd",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2019-06-13T04:56:05Z",
+      "side": 1,
+      "message": "Actually, yeah, not all of these projects are publicly visible from ci.chromium.org home page...",
+      "parentUuid": "a936f43f_d122dd76",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "aa8668cc_c7195915",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1134874
+      },
+      "writtenOn": "2019-06-13T04:56:05Z",
+      "side": 1,
+      "message": "Curiosity: it looks like if-tag is only currently used for vpython-native. Has it been used for other things in the past?",
+      "range": {
+        "startLine": 214,
+        "startChar": 5,
+        "endLine": 214,
+        "endChar": 12
+      },
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e66a937c_32f92f74",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 3
