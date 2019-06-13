@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8a65426_7e3e04db",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-13T17:39:02Z",
+      "side": 1,
+      "message": "All this logic is fairly general and not Monorail or chart specific. I don\u0027t know how likely it is to be re-used, but should we move it into a separate (2d?) math library? Don\u0027t feel strongly either way, curious what folks think.",
+      "revId": "f4087cf379d3acb25873d4e36032c45394d55785",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
