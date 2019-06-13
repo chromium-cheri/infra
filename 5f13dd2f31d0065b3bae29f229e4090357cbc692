@@ -16,6 +16,42 @@
       "revId": "5f13dd2f31d0065b3bae29f229e4090357cbc692",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53004f89_718f19cd",
+        "filename": "appengine/findit/endpoint_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 735,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-13T01:50:49Z",
+      "side": 1,
+      "message": "I think it should be fine, since this logging is just for tracking purpose.",
+      "parentUuid": "5cf0740b_73b09ce4",
+      "revId": "5f13dd2f31d0065b3bae29f229e4090357cbc692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a61c2809_12d4ed16",
+        "filename": "appengine/findit/test/findit_api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-13T01:50:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffab00d5_ed564a7e",
+      "revId": "5f13dd2f31d0065b3bae29f229e4090357cbc692",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
