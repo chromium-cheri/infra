@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "df6c70ac_997a48e9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T15:04:00Z",
+      "side": 1,
+      "message": "You only ever use state to check membership in unfinishedTaskState\n\nThis code will flow better if you instead have a `func isSwarmingStateFinal(state string)` that does the unpack and membership check.",
+      "range": {
+        "startLine": 129,
+        "startChar": 2,
+        "endLine": 129,
+        "endChar": 7
+      },
+      "revId": "fcac13dba432c3baa6b02f65b60803426cbef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f35074f6_d3ec88de",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T15:04:00Z",
+      "side": 1,
+      "message": "The error here seems redundant. You\u0027re already returning TaskState_INVALID\nCallers can decide if they want to check for, and handle, invalid states differently.\n\nIn particular, isSwarmingStateFinal() could decide to classivy INVALID as a non-final state. That depends on how we want tick() and wait() to behave in case of invalid swarming task state.\nwait() will run for a long time, and should be robust to some kind of transient errors. I\u0027m not sure if an invalid swarming task state could be a transient error or not.\n\nIn any case, returning the INVALID state and letting upper layers decide what to do with the INVALID state will give you more control there, rather than having to interpret a vanilla error value, which contains no extra information but complicates the code flow.",
+      "range": {
+        "startLine": 162,
+        "startChar": 9,
+        "endLine": 162,
+        "endChar": 87
+      },
+      "revId": "fcac13dba432c3baa6b02f65b60803426cbef92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
