@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "986d9e83_9afbed04",
+        "filename": "packages/dataflow/test/cq_attempts_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-13T19:20:18Z",
+      "side": 1,
+      "message": "\u003e method already defined line 235.\n\u003e To disable, add: # pylint: disable\u003dfunction-redefined\n\nPlease Fix",
+      "parentUuid": "929459cf_18348190",
+      "revId": "1ae141ac0d3fbf0071163d4287b519f02767d0ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
