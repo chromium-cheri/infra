@@ -70,6 +70,30 @@
       "revId": "177f68a29792543179822f37ce59fe34267033a0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a2be450d_7eb4bb56",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 597,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-13T07:20:45Z",
+      "side": 1,
+      "message": "ah! perhaps it is bedtime. done",
+      "parentUuid": "4b0892c1_6e16f667",
+      "range": {
+        "startLine": 595,
+        "startChar": 0,
+        "endLine": 597,
+        "endChar": 64
+      },
+      "revId": "177f68a29792543179822f37ce59fe34267033a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
