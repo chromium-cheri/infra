@@ -70,6 +70,24 @@
       "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d9c9ec8d_cee9ec6b",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2019-06-13T22:41:37Z",
+      "side": 1,
+      "message": "In our case, the linter tripped on every single patch set of multiple CLs (even when every instance was \"reported not useful\"), making it an incredibly annoying nag.  I\u0027d like to see two changes if you want to err on the side of false positives:\n\n(1) For potential false positives (source word is in target list), be much clearer that the source word is also a correctly spelled word.  For example, include the source word in the list of possible targets, or better, phrase as e.g. \"\u0027lightening\u0027 is correctly spelled, but you may have also meant to use one of the following words instead: ...\"\n\n(2) Don\u0027t warn again within the same CL about cases which were reported as \"not useful\", so that developers can avoid getting nagged repeatedly about things they don\u0027t intend to fix.",
+      "parentUuid": "f6123853_1334c422",
+      "revId": "2a882acf95b9a40fcac22917cd0e53912cac9b9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
