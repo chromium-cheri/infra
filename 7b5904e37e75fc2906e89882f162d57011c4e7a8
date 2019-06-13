@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "37e7d238_b2ef3e5c",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-13T06:03:24Z",
+      "side": 0,
+      "message": "removing this line is the goal of this CL",
+      "revId": "7b5904e37e75fc2906e89882f162d57011c4e7a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
