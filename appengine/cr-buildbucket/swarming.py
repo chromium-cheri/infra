@@ -606,12 +606,8 @@ def create_sync_task_async(build, settings):  # pragma: no cover
 
   Handled by TaskSyncBuild.
   """
-  # TODO(nodir): stop putting swarming task_def into push task body
-  # and make swarming task def preparation synchronous.
-  task_def = yield prepare_task_def_async(build, settings)
   payload = {
       'id': build.key.id(),
-      'task_def': task_def,
       'generation': 0,
   }
   raise ndb.Return({

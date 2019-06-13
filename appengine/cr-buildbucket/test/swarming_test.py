@@ -662,11 +662,7 @@ class CreateTaskTest(BaseTest):
     self.task_def = {'is_task_def': True, 'task_slices': [{
         'properties': {},
     }]}
-    self.patch(
-        'swarming.prepare_task_def_async',
-        autospec=True,
-        return_value=future(self.task_def)
-    )
+    self.patch('swarming.prepare_task_def_async', autospec=True, return_value=future(self.task_def))
 
     self.build = test_util.build(id=1, created_by='user:john@example.com')
     self.build.swarming_task_key = None
