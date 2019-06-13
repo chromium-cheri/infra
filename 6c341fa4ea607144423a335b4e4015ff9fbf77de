@@ -16,6 +16,24 @@
       "revId": "6c341fa4ea607144423a335b4e4015ff9fbf77de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0a54d48e_4ab86029",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/autotest/testspec/parser.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-13T20:55:59Z",
+      "side": 1,
+      "message": "Yeah, I chickened out of that because the client code in metadata.go seems nicer if it expects an error (none yet, but one would expect errors in parsing suite control files).\n\nLeaving it as is in the anticipation that there may be stuff to parse in the future that can fail. This is an \"api boundary\" within the package and it seems better to keep error reporting.",
+      "parentUuid": "12341da2_9c397e24",
+      "revId": "6c341fa4ea607144423a335b4e4015ff9fbf77de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
