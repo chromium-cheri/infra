@@ -157,7 +157,7 @@ func (c *createTestRun) innerRun(a subcommands.Application, args []string, env s
 		Cmd:                     cmd,
 		Tags:                    tags,
 		ProvisionableDimensions: provisionableDimensions,
-		Dimensions:              dimensions,
+		Dimensions:              userDimensions,
 		SchedulableLabels:       c.getLabels(),
 		TimeoutMins:             c.timeoutMins,
 		Priority:                int64(c.priority),
