@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "f091b089_4378924f",
+        "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-13T23:24:24Z",
+      "side": 1,
+      "message": "Though I\u0027ll note I really dislike this convention, it leads to large sparse directory structure which I find hard to work with.",
+      "parentUuid": "d9be26ee_4b1af8ff",
+      "revId": "5fdc2942e58466df28bcef6b58ad8cbf2550cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4de33e74_849fa5dd",
         "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
         "patchSetId": 1
