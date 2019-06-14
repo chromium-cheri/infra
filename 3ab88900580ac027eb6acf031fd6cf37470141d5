@@ -22,6 +22,30 @@
       "revId": "3ab88900580ac027eb6acf031fd6cf37470141d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28eaba8_1e3d8242",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-issue-details/mr-issue-details.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-06-14T21:10:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure if we could say the latter case involves a page load at all.",
+      "parentUuid": "36840763_c24c3250",
+      "range": {
+        "startLine": 118,
+        "startChar": 42,
+        "endLine": 118,
+        "endChar": 76
+      },
+      "revId": "3ab88900580ac027eb6acf031fd6cf37470141d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
