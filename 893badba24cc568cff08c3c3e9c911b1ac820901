@@ -70,6 +70,24 @@
       "revId": "893badba24cc568cff08c3c3e9c911b1ac820901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9538b94e_c42ee2fc",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:47:28Z",
+      "side": 1,
+      "message": "Done.\n\nOn second thought, if this is confusing to you, it will remain confusing to future readers. As I said, I didn\u0027t have a strong preference for either.",
+      "parentUuid": "8f2f2ca9_548a03b5",
+      "revId": "893badba24cc568cff08c3c3e9c911b1ac820901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
