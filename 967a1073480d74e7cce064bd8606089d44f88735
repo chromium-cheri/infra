@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d42c6280_25c6df66",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid-page-test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-14T23:35:21Z",
+      "side": 1,
+      "message": "\u003e Missing copyright statement.\n\u003e Use the following for BSD:\n\u003e Copyright \u003cyear\u003e The \u003cgroup\u003e Authors. All rights reserved.\n\u003e Use of this source code is governed by a BSD-style license that can be\n\u003e found in the LICENSE file.\n\u003e \n\u003e Or the following for MIT: Copyright \u003cyear\u003e The \u003cgroup\u003e Authors\n\u003e \n\u003e Use of this source code is governed by a MIT-style\n\u003e license that can be found in the LICENSE file or at\n\u003e https://opensource.org/licenses/MIT\n\nPlease Fix",
+      "parentUuid": "68bf1397_3c137495",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "967a1073480d74e7cce064bd8606089d44f88735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba22f3e4_853f07fe",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid-page-test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-14T23:35:21Z",
+      "side": 1,
+      "message": "If you create a basic class for the mr-grid-page element, you can potentially set up a basic test skeleton like so: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/chdir/mr-activity-table/mr-day-icon.test.js?l\u003d22 (just swap out the component names.) This setup includes a trivial test that checks if a component initializes, to make sure there aren\u0027t syntax errors and such.",
+      "revId": "967a1073480d74e7cce064bd8606089d44f88735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "942fcab8_5f685fe3",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-14T23:35:21Z",
+      "side": 1,
+      "message": "Nit: This folder should probably be called mr-grid-page. Our convention is to have elements in folders with the same name as the main elements in the folder.",
+      "revId": "967a1073480d74e7cce064bd8606089d44f88735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f697f455_09ac4794",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-14T23:35:21Z",
+      "side": 1,
+      "message": "I\u0027d probably recommend adding a skeleton of the component code to use these imports as well or deleting these imports. You can reference existing elements.",
+      "revId": "967a1073480d74e7cce064bd8606089d44f88735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
