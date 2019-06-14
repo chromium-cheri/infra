@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c52dfac_afe34c99",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T17:34:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b1197253_0369f3a1",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 61
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "858af21b_6acde25e",
         "filename": "go/src/infra/libs/skylab/request/request.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e34a6742_53c138e4",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T17:34:48Z",
+      "side": 1,
+      "message": "Done in followup.",
+      "parentUuid": "858af21b_6acde25e",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3fe06ab1_6fe001f1",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T17:34:48Z",
+      "side": 1,
+      "message": "Added example.\n\nDisagree that the provisionable- prefix logic belongs here; this argument (like the Dimensions argument after it) is for raw swarming dimensions that are already munged as needed. The reason Provisionable ones are specified separately is for the multi-slice and -provision-label reasons.",
+      "parentUuid": "10269bba_afac7aa8",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12e00c6a_96fd0d70",
         "filename": "go/src/infra/libs/skylab/request/request.go",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "5530b3c1_847d297a",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T17:34:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12e00c6a_96fd0d70",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10cfb8e4_2550fbe2",
         "filename": "go/src/infra/libs/skylab/request/request.go",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb8eafce_89536ddf",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T17:34:48Z",
+      "side": 1,
+      "message": "skylab create-test still supports freeform dimensions at the command line. Once that feature is deprecated we can drop this. added TODO.",
+      "parentUuid": "10cfb8e4_2550fbe2",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +271,30 @@
       "writtenOn": "2019-06-14T15:41:05Z",
       "side": 1,
       "message": "Can you use pretty.Compare() or is that not an option with goconvey?\n\nI\u0027ve decidedly moved away from goconvey. Don\u0027t think the assertion language makes for more succinct / readable tests, and the execution model is just another thing for readers to learn without giving enough benefit imo.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27e874f8_340d4d83",
+        "filename": "go/src/infra/libs/skylab/request/request_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T17:34:48Z",
+      "side": 1,
+      "message": "ACK, this test is improved in a followup CL.",
+      "parentUuid": "fb7c08ea_344df606",
       "range": {
         "startLine": 42,
         "startChar": 0,
