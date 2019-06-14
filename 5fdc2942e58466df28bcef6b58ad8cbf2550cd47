@@ -209,6 +209,24 @@
       "revId": "5fdc2942e58466df28bcef6b58ad8cbf2550cd47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4e9118_3cbc4315",
+        "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T00:46:24Z",
+      "side": 1,
+      "message": "yeah, keep your creds arg as is for now; I\u0027m confused about this myself and need to address it in cros_test_platform",
+      "parentUuid": "a4338659_423e380c",
+      "revId": "5fdc2942e58466df28bcef6b58ad8cbf2550cd47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
