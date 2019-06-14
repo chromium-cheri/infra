@@ -89,7 +89,11 @@ class ViewBuildHandler(auth.AuthenticatingHandler):  # pragma: no cover
       self.response.write('build %d not found' % build_id)
       self.abort(404)
 
-    return self.redirect(str(build.url))
+    build_url = build.url
+    if not build_url:
+      settings = config.get_settings_async().get_result()
+      build_url = 'https://%s/b/%d' % (settings.swarming.milo_hostname, build_id)
+    return self.redirect(str(build_url))
 
 
 class TaskCancelSwarmingTask(webapp2.RequestHandler):  # pragma: no cover
