@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "912a5346_8242cd48",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/acceptance/enumerate_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T17:32:51Z",
+      "side": 1,
+      "message": "Do fixme before landing.",
+      "range": {
+        "startLine": 32,
+        "startChar": 6,
+        "endLine": 32,
+        "endChar": 16
+      },
+      "revId": "3c82ed5279bc7fd072e63c1012f2d3bde17d7b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
