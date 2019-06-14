@@ -306,6 +306,24 @@
       "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea4154f_1be0349b",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-14T02:12:09Z",
+      "side": 1,
+      "message": "ah, indeed. lets\u0027s land and deploy this so we fix the deployment, and then we can think of a proto config",
+      "parentUuid": "af654ba4_026230cf",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
