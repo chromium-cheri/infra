@@ -16,6 +16,24 @@
       "revId": "893badba24cc568cff08c3c3e9c911b1ac820901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19bf6105_309c9a91",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T02:55:47Z",
+      "side": 1,
+      "message": "I\u0027d thought about that but decided against it. I didn\u0027t see a strong reason in either direction.\n\nThe enumerateRun struct usually contains the CLI flags, i.e. the inputs to the command. In this case, the flags themselves are trivial. The real request is in the parsed proto. So I decided to keep the request in the struct.\nPut another way: enumerateRun is the type that implements the enumerate subcommand. Any arguments that modify the enumerate run are the struct\u0027s arguments.\n\nI only pass this to functions that are not methods of this type.\n\nbtw, the *Run types aren\u0027t very well defined. It\u0027s not clear to me what the responsibility is. My strategy is to offload all but the highest level synchronization / object construction to other packages. Anyway the cros_test_platform/internal/cmd/ namespace will soon be very polluted due to all the subcommands...",
+      "parentUuid": "a5b2c693_c9efa730",
+      "revId": "893badba24cc568cff08c3c3e9c911b1ac820901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
