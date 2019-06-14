@@ -16,6 +16,24 @@
       "revId": "9915db88801a77e633c1f9bd1c277ca2c8963a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e7c28e7_aa4d62e4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/buildbucket_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-14T16:55:16Z",
+      "side": 1,
+      "message": "Yes, that\u0027s correct.\n\nWe do plan to support more trees, but that\u0027s in the future plan",
+      "parentUuid": "8013b9e5_b3a6cac6",
+      "revId": "9915db88801a77e633c1f9bd1c277ca2c8963a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
