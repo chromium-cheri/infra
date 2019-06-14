@@ -52,6 +52,24 @@
       "revId": "893badba24cc568cff08c3c3e9c911b1ac820901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f2f2ca9_548a03b5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T04:25:34Z",
+      "side": 1,
+      "message": "For the purpose of namespace cleanliness, it seems fine to me to have these be methods on their runner type. But I\u0027d still prefer passing in everything to these methods that wasn\u0027t determined at subcommand invokation time.",
+      "parentUuid": "27c0a709_bd788b04",
+      "revId": "893badba24cc568cff08c3c3e9c911b1ac820901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
