@@ -252,6 +252,24 @@
       "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef951bc2_fcd05b60",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-14T00:02:41Z",
+      "side": 1,
+      "message": "\u003e we cannot deploy new bb config because it will break vpython-native in builds\n\nOnly if you do it in 1 CL. With 2 CLs, it can be a protobuf.\n\n\u003e how do you feel about simple vpython-native.lst files which are newline-separated regexes?\n\nI slightly prefer protobuf with validation of regexps, but I\u0027m OK with this approach, too.",
+      "parentUuid": "68caea0a_312f78ee",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
