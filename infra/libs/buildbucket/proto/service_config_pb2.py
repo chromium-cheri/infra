@@ -20,7 +20,7 @@ DESCRIPTOR = _descriptor.FileDescriptor(
   package='buildbucket',
   syntax='proto3',
   serialized_options=_b('Z4go.chromium.org/luci/buildbucket/proto;buildbucketpb'),
-  serialized_pb=_b('\n\x14service_config.proto\x12\x0b\x62uildbucket\x1a\x14project_config.proto\"\x8e\x01\n\x0bSettingsCfg\x12/\n\x08swarming\x18\x01 \x01(\x0b\x32\x1d.buildbucket.SwarmingSettings\x12+\n\x06logdog\x18\x02 \x01(\x0b\x32\x1b.buildbucket.LogDogSettings\x12!\n\x19known_public_gerrit_hosts\x18\x03 \x03(\t\"\x98\x01\n\x10SwarmingSettings\x12\x15\n\rmilo_hostname\x18\x02 \x01(\t\x12/\n\'default_task_template_canary_percentage\x18\x03 \x01(\x05\x12\x36\n\rglobal_caches\x18\x04 \x03(\x0b\x32\x1f.buildbucket.Builder.CacheEntryJ\x04\x08\x01\x10\x02\"\"\n\x0eLogDogSettings\x12\x10\n\x08hostname\x18\x01 \x01(\tB6Z4go.chromium.org/luci/buildbucket/proto;buildbucketpbb\x06proto3')
+  serialized_pb=_b('\n\x14service_config.proto\x12\x0b\x62uildbucket\x1a\x14project_config.proto\"\x8d\x02\n\x0bSettingsCfg\x12/\n\x08swarming\x18\x01 \x01(\x0b\x32\x1d.buildbucket.SwarmingSettings\x12+\n\x06logdog\x18\x02 \x01(\x0b\x32\x1b.buildbucket.LogDogSettings\x12!\n\x19known_public_gerrit_hosts\x18\x03 \x03(\t\x12?\n\x18vpython_native_blacklist\x18\x04 \x01(\x0b\x32\x1d.buildbucket.BuilderPredicate\x12<\n\x15luci_runner_whitelist\x18\x05 \x01(\x0b\x32\x1d.buildbucket.BuilderPredicate\"\x98\x01\n\x10SwarmingSettings\x12\x15\n\rmilo_hostname\x18\x02 \x01(\t\x12/\n\'default_task_template_canary_percentage\x18\x03 \x01(\x05\x12\x36\n\rglobal_caches\x18\x04 \x03(\x0b\x32\x1f.buildbucket.Builder.CacheEntryJ\x04\x08\x01\x10\x02\"\"\n\x0eLogDogSettings\x12\x10\n\x08hostname\x18\x01 \x01(\t\"#\n\x10\x42uilderPredicate\x12\x0f\n\x07regexes\x18\x01 \x03(\tB6Z4go.chromium.org/luci/buildbucket/proto;buildbucketpbb\x06proto3')
   ,
   dependencies=[project__config__pb2.DESCRIPTOR,])
 
@@ -55,6 +55,20 @@ _SETTINGSCFG = _descriptor.Descriptor(
       message_type=None, enum_type=None, containing_type=None,
       is_extension=False, extension_scope=None,
       serialized_options=None, file=DESCRIPTOR),
+    _descriptor.FieldDescriptor(
+      name='vpython_native_blacklist', full_name='buildbucket.SettingsCfg.vpython_native_blacklist', index=3,
+      number=4, type=11, cpp_type=10, label=1,
+      has_default_value=False, default_value=None,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+    _descriptor.FieldDescriptor(
+      name='luci_runner_whitelist', full_name='buildbucket.SettingsCfg.luci_runner_whitelist', index=4,
+      number=5, type=11, cpp_type=10, label=1,
+      has_default_value=False, default_value=None,
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
   ],
   extensions=[
   ],
@@ -68,7 +82,7 @@ _SETTINGSCFG = _descriptor.Descriptor(
   oneofs=[
   ],
   serialized_start=60,
-  serialized_end=202,
+  serialized_end=329,
 )
 
 
@@ -112,8 +126,8 @@ _SWARMINGSETTINGS = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=205,
-  serialized_end=357,
+  serialized_start=332,
+  serialized_end=484,
 )
 
 
@@ -143,16 +157,50 @@ _LOGDOGSETTINGS = _descriptor.Descriptor(
   extension_ranges=[],
   oneofs=[
   ],
-  serialized_start=359,
-  serialized_end=393,
+  serialized_start=486,
+  serialized_end=520,
+)
+
+
+_BUILDERPREDICATE = _descriptor.Descriptor(
+  name='BuilderPredicate',
+  full_name='buildbucket.BuilderPredicate',
+  filename=None,
+  file=DESCRIPTOR,
+  containing_type=None,
+  fields=[
+    _descriptor.FieldDescriptor(
+      name='regexes', full_name='buildbucket.BuilderPredicate.regexes', index=0,
+      number=1, type=9, cpp_type=9, label=3,
+      has_default_value=False, default_value=[],
+      message_type=None, enum_type=None, containing_type=None,
+      is_extension=False, extension_scope=None,
+      serialized_options=None, file=DESCRIPTOR),
+  ],
+  extensions=[
+  ],
+  nested_types=[],
+  enum_types=[
+  ],
+  serialized_options=None,
+  is_extendable=False,
+  syntax='proto3',
+  extension_ranges=[],
+  oneofs=[
+  ],
+  serialized_start=522,
+  serialized_end=557,
 )
 
 _SETTINGSCFG.fields_by_name['swarming'].message_type = _SWARMINGSETTINGS
 _SETTINGSCFG.fields_by_name['logdog'].message_type = _LOGDOGSETTINGS
+_SETTINGSCFG.fields_by_name['vpython_native_blacklist'].message_type = _BUILDERPREDICATE
+_SETTINGSCFG.fields_by_name['luci_runner_whitelist'].message_type = _BUILDERPREDICATE
 _SWARMINGSETTINGS.fields_by_name['global_caches'].message_type = project__config__pb2._BUILDER_CACHEENTRY
 DESCRIPTOR.message_types_by_name['SettingsCfg'] = _SETTINGSCFG
 DESCRIPTOR.message_types_by_name['SwarmingSettings'] = _SWARMINGSETTINGS
 DESCRIPTOR.message_types_by_name['LogDogSettings'] = _LOGDOGSETTINGS
+DESCRIPTOR.message_types_by_name['BuilderPredicate'] = _BUILDERPREDICATE
 _sym_db.RegisterFileDescriptor(DESCRIPTOR)
 
 SettingsCfg = _reflection.GeneratedProtocolMessageType('SettingsCfg', (_message.Message,), dict(
@@ -175,6 +223,13 @@ LogDogSettings = _reflection.GeneratedProtocolMessageType('LogDogSettings', (_me
   # @@protoc_insertion_point(class_scope:buildbucket.LogDogSettings)
   ))
 _sym_db.RegisterMessage(LogDogSettings)
+
+BuilderPredicate = _reflection.GeneratedProtocolMessageType('BuilderPredicate', (_message.Message,), dict(
+  DESCRIPTOR = _BUILDERPREDICATE,
+  __module__ = 'service_config_pb2'
+  # @@protoc_insertion_point(class_scope:buildbucket.BuilderPredicate)
+  ))
+_sym_db.RegisterMessage(BuilderPredicate)
 
 
 DESCRIPTOR._options = None
