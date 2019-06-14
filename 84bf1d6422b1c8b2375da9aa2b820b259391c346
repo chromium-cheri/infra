@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "341a6eb6_f3a8cdda",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:31:31Z",
+      "side": 1,
+      "message": "Direction question. This CL is OK.\n\nIs the skylab request lib *only* intended to be used for test requests?\n\nI\u0027d think that this should be intended to be used from crosskylabadmin for non-test tasks as well. In that case, there should be something like\n\n  type TestArgs struct {\n    ... same as current Args ...\n  }\n\n  type TaskArgs struct {\n    Test TestArgs\n    PriorState string\n  }\n\n  func NewTest(a TestArgs) ... {\n    return NewTask(\u0026TaskArgs{\n      Test: a,\n      PriorState: \"ready\",\n  }\n\n  func NewTask(a TaskArgs) ... {\n    ... same as current New() ...\n  }",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 72
+      },
+      "revId": "84bf1d6422b1c8b2375da9aa2b820b259391c346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "0c675daf_dee86704",
+        "filename": "go/src/infra/libs/skylab/request/request_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:31:31Z",
+      "side": 1,
+      "message": "Is pretty.Compare() not good enough?\nYou\u0027ll get far better error message with that.\n\nA common trick is to null out any other fields that you don\u0027t expect to match before pretty.Compare()",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 61,
+        "endChar": 5
+      },
+      "revId": "84bf1d6422b1c8b2375da9aa2b820b259391c346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
