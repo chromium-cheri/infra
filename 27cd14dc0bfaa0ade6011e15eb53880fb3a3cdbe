@@ -288,6 +288,24 @@
       "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af654ba4_026230cf",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-14T02:10:12Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t realize that stack of breaking CLs have already landed. \nI\u0027m still fine with `vpython-native.lst` as well as landing this CL as is \u0026\u0026 moving to service-side config as a follow up.",
+      "parentUuid": "fbd76636_5e097dd6",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
