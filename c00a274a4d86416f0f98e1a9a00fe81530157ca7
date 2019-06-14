@@ -264,6 +264,24 @@
     },
     {
       "key": {
+        "uuid": "14dd4d74_a2af31ee",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7046b23_3be586ce",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d1d5a4c_506c2751",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -313,6 +331,24 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02551745_28c4d5e9",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:46:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ae35828_2d6973bb",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -400,6 +436,24 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250ad1f4_207c8926",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:46:49Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "aad36fe7_b956465f",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
