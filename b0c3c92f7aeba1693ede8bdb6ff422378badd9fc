@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f784f00e_6326a2dc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:18:17Z",
+      "side": 1,
+      "message": "Please extract this logic into a function. innerRun() does too many things for real logic to live here.",
+      "range": {
+        "startLine": 127,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 3
+      },
+      "revId": "b0c3c92f7aeba1693ede8bdb6ff422378badd9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
