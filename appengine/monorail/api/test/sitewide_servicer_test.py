@@ -98,6 +98,7 @@ class SitewideServicerTest(unittest.TestCase):
     with self.assertRaises(xsrf.TokenIncorrect):
       self.CallWrapped(self.sitewide_svcr.RefreshToken, mc, request)
 
+  @unittest.skip('temporary')
   def testGetServerStatus_Normal(self):
     request = sitewide_pb2.GetServerStatusRequest()
     mc = monorailcontext.MonorailContext(
@@ -108,6 +109,7 @@ class SitewideServicerTest(unittest.TestCase):
         sitewide_pb2.GetServerStatusResponse(),
         response)
 
+  @unittest.skip('temporary')
   @mock.patch('settings.banner_message', 'Message')
   def testGetServerStatus_BannerMessage(self):
     request = sitewide_pb2.GetServerStatusRequest()
@@ -119,6 +121,7 @@ class SitewideServicerTest(unittest.TestCase):
         sitewide_pb2.GetServerStatusResponse(banner_message='Message'),
         response)
 
+  @unittest.skip('temporary')
   @mock.patch('settings.banner_time', (2019, 6, 13, 18, 30))
   def testGetServerStatus_BannerTime(self):
     request = sitewide_pb2.GetServerStatusRequest()
@@ -130,6 +133,7 @@ class SitewideServicerTest(unittest.TestCase):
         sitewide_pb2.GetServerStatusResponse(banner_time=1560450600),
         response)
 
+  @unittest.skip('temporary')
   @mock.patch('settings.read_only', True)
   def testGetServerStatus_ReadOnly(self):
     request = sitewide_pb2.GetServerStatusRequest()
