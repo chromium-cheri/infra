@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "8c1d93c4_b014d3eb",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:27:40Z",
+      "side": 1,
+      "message": "GetOrCreateTopic is good too.",
+      "parentUuid": "2955f1f5_e08a5196",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "81c74460_01335a04",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -171,6 +189,24 @@
       "side": 1,
       "message": "As mentioned on another thread, I consider code with promiscuously-named returns significantly easier to work with. It makes it easier for me to follow the flow of a function when all things which will be returned have a specific unchanging set of names.",
       "parentUuid": "27fdae01_d7448e49",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "255cad1a_c171c7b5",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:27:40Z",
+      "side": 1,
+      "message": "Having bare return statements makes code more difficult to skim. When looking at a bare return statement, reader is forced to work backward to see what identifier is being returned. Better if the returns from a function should be self evident from examining just that line of code.\n\nSo, even in cases where you are using named return arguments (as a form of documentation; though in this case they are unnecessary as the types are already sufficient) you shouldn\u0027t use bare returns. Look through our codebase, you\u0027ll find very few violations of this.",
+      "parentUuid": "cb320ade_ffeca0ad",
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -282,6 +318,23 @@
     },
     {
       "key": {
+        "uuid": "f5470d91_6e9c6e87",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:27:40Z",
+      "side": 1,
+      "message": "This is a good example of a bare return being harmful and potentially disguising a bug. We should actually be returning\n   return nil, err\n\n(once the return type is changed to a pointer type).",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d1d5a4c_506c2751",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -384,6 +437,23 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b685e366_105a73bd",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:27:40Z",
+      "side": 1,
+      "message": "return nil, err",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
