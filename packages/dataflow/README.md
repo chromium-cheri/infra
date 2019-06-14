@@ -86,7 +86,7 @@ export GOOGLE_APPLICATION_CREDENTIALS=<path_to_credentials>
 
 Then
 ```
-python cq_attempts.py --output <dummy_path> --project <name_of_test_project>
+python new_cq_attempts.py --output <dummy_path> --project <name_of_test_project>
 ```
 
 # Updating the package
