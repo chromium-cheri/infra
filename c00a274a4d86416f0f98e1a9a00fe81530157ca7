@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "34377e63_cdfecd7e",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Returning the error here makes it surface differently to the user than credentials which are valid but not permitted to access the desired project. I think that\u0027s desirable.",
+      "parentUuid": "d771e5d7_6a8be70c",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f5e11d1_780f6cb8",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -30,6 +48,24 @@
       "writtenOn": "2019-06-14T00:40:09Z",
       "side": 1,
       "message": "CreateTopicIfNecessary is a little more readable; similar for Subscription below.",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2955f1f5_e08a5196",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Fair point, but there might be a better name. GetOrCreateTopic? FetchTopic? SafeGetTopic? IdempotentCreateTopic?",
+      "parentUuid": "4f5e11d1_780f6cb8",
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "ea6516ed_ee04eb46",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81c74460_01335a04",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2f0e064_79e6e689",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "fb11064d_172f6855",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2f0e064_79e6e689",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "27fdae01_d7448e49",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -81,6 +153,24 @@
       "writtenOn": "2019-06-14T00:40:09Z",
       "side": 1,
       "message": "return a *pubsub.Subscription instead of pubsub.Subscription\n\nIn this case, don\u0027t see the value in named return arguments, as their purpose is self evident from their types. (named return arguments valuable in other cases like bools and strings with particular meanings)",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb320ade_ffeca0ad",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "As mentioned on another thread, I consider code with promiscuously-named returns significantly easier to work with. It makes it easier for me to follow the flow of a function when all things which will be returned have a specific unchanging set of names.",
+      "parentUuid": "27fdae01_d7448e49",
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "be7805ae_06f66384",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8657a887_93d055d2",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "20b13720_3cd3ac90",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -118,6 +226,24 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6469ed3f_2fd671c6",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20b13720_3cd3ac90",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +281,24 @@
     },
     {
       "key": {
+        "uuid": "50964bc3_76b8457c",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d1d5a4c_506c2751",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3ae35828_2d6973bb",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "bb2c7314_51363dc4",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4f0ac0ae_71cd38be",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "28c8ee06_ffe272f4",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -203,6 +365,24 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9278965b_66b621dd",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "I thought topic.Stop made the topic unusable thereafter, but reread the docs and you\u0027re correct. Fixed.",
+      "parentUuid": "28c8ee06_ffe272f4",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -310,6 +490,24 @@
     },
     {
       "key": {
+        "uuid": "38faba64_af8fec2a",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a85316_1aaa398c",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9fe8a667_077fe390",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
         "patchSetId": 5
@@ -360,6 +558,24 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "987cb992_1f1fa2b6",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bacb90b2_ba29fbd0",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -416,6 +632,24 @@
     },
     {
       "key": {
+        "uuid": "0da8e8c6_d412940d",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "277e2f35_2d29e7b9",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6904f388_f67dd236",
         "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
         "patchSetId": 5
@@ -430,6 +664,24 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64a58d90_d227424b",
+        "filename": "go/src/infra/cmd/ipc_pubsub/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T22:42:46Z",
+      "side": 1,
+      "message": "No, the errors I was getting were\n\n\u003e go/src/infra/cmd/ipc_pubsub/main.go:28:4: undefined: cmd\n\nHowever, switching cmdPublish to CmdPublish seemed to make goimports stop deleting it, so that indirectly fixed the errors.",
+      "parentUuid": "6904f388_f67dd236",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
