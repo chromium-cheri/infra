@@ -1,0 +1,344 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78a53923_4f1dd4ae",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "add import for \"go.chromium.org/luci/common/errors\"\n\nthen start using luci error Annotations, our standard way of chaining errors and adding context.\n\nDrop this logging and replace with:\n\nreturn errors.Annotate(err, \"credentials file\").Err()",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b67d18a0_20c89cdf",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "return nil, errors.Annotate(err, \"get or create topic %s\u0027, topic).Err()",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64963df6_524eb112",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "drop",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc328f32_cc3b677f",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "return nil, errors.Annotate(err, \"get or create topic %s\u0027, topic).Err()",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "614d1116_fb8a63a9",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "Why aren\u0027t you inspecting the first return,, don\u0027t you need to know if the subscription exists?",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4040c11e_2b1fec45",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "return nil, errors.Annotate(err, \"get or create subscription %s\u0027, subName)",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbc88819_0bbf0b83",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1126ddfd_57cc0889",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "no bare returns",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42609d4d_201f63b0",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "return nil, errors.Annotate(err, \u0027create client for projects %s\u0027, proj).Err()",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ef9bf1e_88ab7845",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "same bare returns comment",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66206cfb_8cc6a265",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "return nil",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2034f2_2775af65",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "what \"filtered\" means here is not obvious to the reader.\n\nI think it means that the msg must have all the given attributes.\n\nIf so, rename to attributes and document accordingly.",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa86c960_4f3129c9",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "Mutexes are hard. The golang way to accomplish this would be with channels.",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3baee6a3_5e2093ea",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "add defer cancel() below this",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4873472_2d30c1c7",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "messages \u003d make(chan, []byte)",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48047618_b5e011d1",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "select {\n   case \u003c-ctx.Done():\n     // Context already cancelled, do nothing.\n     pass\n   case messages \u003c- msg.Data:\n     pass\n}",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53db3352_3940fdb2",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "drop everything from here to the end of this function",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02f0a411_9777014b",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "return errors.Annotate(...)",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6275e5f_761cfa32",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "receivedMessages :\u003d make([][]byte, 0, messageCount)\nselect {\n   case \u003c- ctx.Done():\n       return nil, ctx.Err()\n   case msg :\u003d \u003c-messages:\n       receivedMessages \u003d append(receivedMessages, msg)\n       if len(receivedMessages) \u003d\u003d messageCount) {\n          return receivedMessages, nil\n       }\n}",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d01ec563_28ac7bff",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T23:56:30Z",
+      "side": 1,
+      "message": "pubsub docs state that:\n\nNote: It is possible for Messages to be redelivered, even if Message.Ack has been called. Client code must be robust to multiple deliveries of messages.\n\nNeither of our implementations does any deduping of messges yet. Should be straightforward to add to my channel implementation, but checking if msg already exists in receivedMessages prior to appending it.",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
