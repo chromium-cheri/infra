@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1197253_0369f3a1",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:41:05Z",
+      "side": 1,
+      "message": "Please keep unrelated trivial changes separate from logically non-trivial CLs. Makes the reviewers life far easier.",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 61
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "858af21b_6acde25e",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:41:05Z",
+      "side": 1,
+      "message": "Call the field SwarmingTags and drop the comment. Comments are a crutch for badly named entities.",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10269bba_afac7aa8",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:41:05Z",
+      "side": 1,
+      "message": "Add an example. What is this \"raw string form\"?\n\nActually there is logic around provisionable labels as well (they\u0027re all named provisionable-*). That logic should also be internal to this package.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 16
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12e00c6a_96fd0d70",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:41:05Z",
+      "side": 1,
+      "message": "Add example.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10cfb8e4_2550fbe2",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:41:05Z",
+      "side": 1,
+      "message": "I thought you were deprecating and removing this method of specifying dimensions. Aren\u0027t you? Who provides free-form dimensions that aren\u0027t in SchedulableLabels? They can\u0027t, because we will never schedule anything that\u0027s not in there already... (is there an autotest specific client using this package?)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5baeb363_6bc6de3d",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:41:05Z",
+      "side": 1,
+      "message": "Tangential: Use time.Duration, convert to whatever flat type Swarming RPC needs inside the package.",
+      "range": {
+        "startLine": 40,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 22
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fb7c08ea_344df606",
+        "filename": "go/src/infra/libs/skylab/request/request_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:41:05Z",
+      "side": 1,
+      "message": "Can you use pretty.Compare() or is that not an option with goconvey?\n\nI\u0027ve decidedly moved away from goconvey. Don\u0027t think the assertion language makes for more succinct / readable tests, and the execution model is just another thing for readers to learn without giving enough benefit imo.",
+      "range": {
+        "startLine": 42,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 34
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
