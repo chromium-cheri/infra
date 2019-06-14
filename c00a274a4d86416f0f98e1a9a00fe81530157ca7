@@ -240,6 +240,24 @@
     },
     {
       "key": {
+        "uuid": "81d0a5c5_d09b6a33",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T00:56:11Z",
+      "side": 1,
+      "message": "NACK, the imports are being automatically managed and put it here.",
+      "parentUuid": "722a3e09_1df0f50a",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8eb25a9a_d0c27c46",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
         "patchSetId": 5
@@ -254,6 +272,24 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9d8dbe9_5b055faf",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T00:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8eb25a9a_d0c27c46",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -291,6 +327,24 @@
     },
     {
       "key": {
+        "uuid": "63e544db_a757d9e3",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T00:56:11Z",
+      "side": 1,
+      "message": "I disagree, I think it adds clarity. I\u0027m generally pro using named return values whenever there isn\u0027t a specific reason to avoid them.",
+      "parentUuid": "9fe8a667_077fe390",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09a44c3b_f88a1e97",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
         "patchSetId": 5
@@ -302,6 +356,24 @@
       "writtenOn": "2019-06-14T00:40:09Z",
       "side": 1,
       "message": "why is this needed?",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "710f32f7_91c4e4a5",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-14T00:56:11Z",
+      "side": 1,
+      "message": "I get an error (\"message defined and not used\") if I drop it.",
+      "parentUuid": "09a44c3b_f88a1e97",
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
