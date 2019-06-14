@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "7f2c01dc_308087cb",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T20:53:35Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "e34a6742_53c138e4",
+      "range": {
+        "startLine": 26,
+        "startChar": 19,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "10269bba_afac7aa8",
         "filename": "go/src/infra/libs/skylab/request/request.go",
         "patchSetId": 3
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "skylab create-test still supports freeform dimensions at the command line. Once that feature is deprecated we can drop this. added TODO.",
       "parentUuid": "10cfb8e4_2550fbe2",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "417fcc88_2b827b15",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T20:53:35Z",
+      "side": 1,
+      "message": "OK for this CL, but `skylab create-test` also has no business allowing free-form labels. Swarming simply can\u0027t schedule anything with dimensions that aren\u0027t valid inventory labels.\n\nThere is no user compatibility issue in restricting the labels supported by skylab: none of the tasks ever created with unknown dimensions could have succeeded. It shouldn\u0027t be hard to fail hard in `skylab create-test` if you can\u0027t convert to inventory schema. Please do so, so that you can clean this interface up.",
+      "parentUuid": "fb8eafce_89536ddf",
       "range": {
         "startLine": 33,
         "startChar": 0,
