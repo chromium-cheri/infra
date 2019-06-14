@@ -34,6 +34,24 @@
       "revId": "893badba24cc568cff08c3c3e9c911b1ac820901",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "27c0a709_bd788b04",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T02:57:57Z",
+      "side": 1,
+      "message": "Oh, I do return it from readRequest(), but that\u0027s because I really want it to be a free function, but then it would certainly have name conflicts with other subcommands.\n\nMaybe I *will* make readEnumerateRequest() a free function.",
+      "parentUuid": "19bf6105_309c9a91",
+      "revId": "893badba24cc568cff08c3c3e9c911b1ac820901",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
