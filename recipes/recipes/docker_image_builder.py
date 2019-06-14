@@ -16,6 +16,7 @@ DEPS = [
     'recipe_engine/runtime',
     'recipe_engine/service_account',
     'recipe_engine/step',
+    'recipe_engine/swarming',
     'recipe_engine/time',
 ]
 
@@ -51,7 +52,9 @@ def RunSteps(api):
 
   # Run the build script. It assign a name to the resulting image and tags it
   # with 'latest'.
-  dir_name = api.properties.get('dir_name', container_name)
+  dimensions = api.properties.get('dimensions', {})
+  arch = dimensions['cpu'] or ''
+  dir_name = api.properties.get('dir_name', container_name) + '_' + arch
   build_script = api.path['checkout'].join('docker', dir_name, 'build.sh')
   api.step('build image', ['/bin/bash', build_script])
 
@@ -85,11 +88,14 @@ def GenTests(api):
   yield (
       api.test('full_build') +
       api.properties(
-        container_name='android_docker', dir_name='android_devices')
+        container_name='android_docker',
+        dir_name='android_devices',
+        dimensions={'cpu' : 'ARM64'})
   )
   yield (
       api.test('full_build_luci') +
-      api.properties(container_name='swarm_docker') +
+      api.properties(container_name='swarm_docker',
+                     dimensions={'cpu' : 'Ubuntu'}) +
       api.runtime(is_luci=True, is_experimental=False) +
       api.post_process(DoesNotRun, 'get access token for '
                        'service-account-container_registry_pusher.json') +
