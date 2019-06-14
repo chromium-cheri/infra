@@ -52,11 +52,11 @@ type enumerateRun struct {
 }
 
 func (c *enumerateRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	if err := c.innerRun(a, args, env); err != nil {
+	err := c.innerRun(a, args, env)
+	if err != nil {
 		fmt.Fprintf(a.GetErr(), "%s\n", err)
-		return 1
 	}
-	return 0
+	return returnCode(err)
 }
 
 func (c *enumerateRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
@@ -86,6 +86,7 @@ func (c *enumerateRun) innerRun(a subcommands.Application, args []string, env su
 	if err != nil {
 		return err
 	}
+	// TODO(pprabhu) Write response on partial error.
 	if err := c.writeResponse(c.enumerate(tm, request)); err != nil {
 		return err
 	}
@@ -171,5 +172,9 @@ func computeMetadata(localPaths artifacts.LocalPaths, workspace string) (*api.Te
 	if err := artifacts.ExtractControlFiles(localPaths, extracted); err != nil {
 		return nil, errors.Annotate(err, "compute metadata").Err()
 	}
-	return testspec.Get(extracted)
+	tm, err := testspec.Get(extracted)
+	if tm != nil {
+		partialErrorTag.Apply(err)
+	}
+	return tm, err
 }
