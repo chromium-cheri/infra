@@ -16,6 +16,24 @@
       "revId": "be6bce3f8e8daa17e41506c2f2a95572d8dc6d60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af4f9936_864b4fe7",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 762,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-14T23:28:25Z",
+      "side": 1,
+      "message": "idk how this file ended up modified. this is finit. rebasing...",
+      "parentUuid": "9ffa156f_6b974b9f",
+      "revId": "be6bce3f8e8daa17e41506c2f2a95572d8dc6d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
