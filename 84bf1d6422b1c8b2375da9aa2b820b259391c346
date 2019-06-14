@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9692d8bf_bb94fec8",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T21:24:41Z",
+      "side": 1,
+      "message": "ACK, for now this is for test requests only, but it could be improved in the way you describe. Filing bug on me for this.",
+      "parentUuid": "341a6eb6_f3a8cdda",
+      "range": {
+        "startLine": 66,
+        "startChar": 54,
+        "endLine": 66,
+        "endChar": 72
+      },
+      "revId": "84bf1d6422b1c8b2375da9aa2b820b259391c346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c675daf_dee86704",
         "filename": "go/src/infra/libs/skylab/request/request_test.go",
         "patchSetId": 3
