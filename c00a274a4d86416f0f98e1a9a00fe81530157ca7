@@ -345,6 +345,24 @@
     },
     {
       "key": {
+        "uuid": "bacb90b2_ba29fbd0",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T01:02:49Z",
+      "side": 1,
+      "message": "the name rtCode doesn\u0027t tell me anything more than that it is a return code, which is quite clear from context already;\n\nit\u0027s causing your returns to be 2 lines of work instead of 1 (for instance at line 44)",
+      "parentUuid": "63e544db_a757d9e3",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09a44c3b_f88a1e97",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
         "patchSetId": 5
@@ -374,6 +392,24 @@
       "side": 1,
       "message": "I get an error (\"message defined and not used\") if I drop it.",
       "parentUuid": "09a44c3b_f88a1e97",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "277e2f35_2d29e7b9",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T01:02:49Z",
+      "side": 1,
+      "message": "That is surprising to me, as I see it used on line 63. If the compiler is saying that, then you have mostly likely written a subtle bug.",
+      "parentUuid": "710f32f7_91c4e4a5",
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
