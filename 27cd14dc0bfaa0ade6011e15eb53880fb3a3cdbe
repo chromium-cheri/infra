@@ -270,6 +270,24 @@
       "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fbd76636_5e097dd6",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-14T01:46:13Z",
+      "side": 1,
+      "message": "it cannot be 2 CLs. The next deployment must have the vpython-native fixed, otherwise it will break again.\nthe alternative is to revert a stack of CLs and do 2 CLs. I\u0027d like to avoid that.",
+      "parentUuid": "ef951bc2_fcd05b60",
+      "revId": "27cd14dc0bfaa0ade6011e15eb53880fb3a3cdbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
