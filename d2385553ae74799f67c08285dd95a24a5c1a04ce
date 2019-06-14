@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f39234fd_0ae9ae0c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:59:02Z",
+      "side": 1,
+      "message": "Inline the call in line 93, since this variable is never used elsewhere and the function arguments aren\u0027t complex.",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 32
+      },
+      "revId": "d2385553ae74799f67c08285dd95a24a5c1a04ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91df6c6f_be191698",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-14T15:59:02Z",
+      "side": 1,
+      "message": "nitty: toInventoryLabels reads better. Usually, it is obvious at the call-site what schema you\u0027re converting from, and toXXX reads like a verb while xToy doesn\u0027t quite.",
+      "range": {
+        "startLine": 172,
+        "startChar": 5,
+        "endLine": 172,
+        "endChar": 22
+      },
+      "revId": "d2385553ae74799f67c08285dd95a24a5c1a04ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
