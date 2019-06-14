@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "5a4cca41_e499caad",
+        "filename": "go/src/infra/libs/skylab/request/request.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-14T21:01:32Z",
+      "side": 1,
+      "message": "We don\u0027t have a convenient commandline form for specifing skylab inventory fields. I\u0027m also not sure we want to consider skylab inventory a UI for human users. For instance, if wanting to run a test against a specific bot, it\u0027s a lot easier for human to copypaste its dut id dimension from the swarming UI than to try to figure out how to formulate an inventory proto that represents it.",
+      "parentUuid": "417fcc88_2b827b15",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 15
+      },
+      "revId": "28da322e1b6316d2c80b0037f2098f8a811f10ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5baeb363_6bc6de3d",
         "filename": "go/src/infra/libs/skylab/request/request.go",
         "patchSetId": 3
