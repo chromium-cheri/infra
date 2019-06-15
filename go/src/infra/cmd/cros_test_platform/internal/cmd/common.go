@@ -37,3 +37,19 @@ func newAuthenticatedTransport(ctx context.Context, f *authcli.Flags) (http.Roun
 	a := auth.NewAuthenticator(ctx, auth.OptionalLogin, o)
 	return a.Transport()
 }
+
+// Use partialErrorTag to indicate when partial response is written to the
+// output file. Use ruturnCode() to return the corresponding return code on
+// process exit.
+var partialErrorTag = errors.BoolTag{Key: errors.NewTagKey("partial results are available despite this error")}
+
+func returnCode(err error) int {
+	switch {
+	case err == nil:
+		return 0
+	case partialErrorTag.In(err):
+		return 2
+	default:
+		return 1
+	}
+}
