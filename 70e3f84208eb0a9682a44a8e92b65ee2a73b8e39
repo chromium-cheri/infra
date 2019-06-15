@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfdd8a9f_6bed01c6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-15T04:40:06Z",
+      "side": 1,
+      "message": "Naming nit: \n\nCompare:\n  toRequestArgs(someOtherSchema) RequestArgs\n  someOtherSchema.RequestArgs() RequestArgs\n\nIn the latter case, this is merely an accessor method. The most widespread example of this is the String() method from the Stringer interface. It\u0027s not ToString() ( It would be in Java, but everybody knows to not look at Java for coding standards ;) )",
+      "range": {
+        "startLine": 46,
+        "startChar": 18,
+        "endLine": 46,
+        "endChar": 31
+      },
+      "revId": "70e3f84208eb0a9682a44a8e92b65ee2a73b8e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ed56b56_6c46212a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-15T04:40:06Z",
+      "side": 1,
+      "message": "Same comment as before. This should be extracted to a isClientTest() function that returns (bool, error)",
+      "range": {
+        "startLine": 47,
+        "startChar": 1,
+        "endLine": 47,
+        "endChar": 14
+      },
+      "revId": "70e3f84208eb0a9682a44a8e92b65ee2a73b8e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
