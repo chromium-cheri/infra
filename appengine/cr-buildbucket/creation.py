@@ -183,6 +183,12 @@ class BuildRequest(_BuildRequestBase):
         app_identity.get_default_version_hostname(), bp.id
     )
 
+    # TODO(crbug.com/939368): remove this property.
+    bp.input.properties.get_or_create_struct('$recipe_engine/runtime').update({
+      'is_luci': True,
+      'is_experimental': bp.input.experimental,
+    })
+
     # Populate swarming-specific fields.
     sw = bp.infra.swarming
     configured_task_dims = list(sw.task_dimensions)
