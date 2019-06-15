@@ -85,7 +85,7 @@ func (c *enumerateRun) innerRun(a subcommands.Application, args []string, env su
 
 	tm, err := computeMetadata(lp, workspace)
 	if err != nil && tm == nil {
-		// Catastrophic error. There is no reasonable response to write.
+		// Catastrophic error. There is not reasonable response to write.
 		return err
 	}
 	ts := c.enumerate(tm, request)
