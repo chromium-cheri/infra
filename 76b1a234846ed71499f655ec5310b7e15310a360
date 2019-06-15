@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c6a26335_b5d60a30",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-15T02:50:15Z",
+      "side": 1,
+      "message": "These prefixes are cumbersome.\n\ngit log --stat is enough to find out what was touched.\nJust say \"skylab:\" (as in part of the skylab effort).",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "76b1a234846ed71499f655ec5310b7e15310a360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
