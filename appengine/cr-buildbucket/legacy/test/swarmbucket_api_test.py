@@ -323,7 +323,6 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                         },
                         'input': {},
                         'infra': {
-                            'buildbucket': {'serviceConfigRevision': 'rev'},
                             'swarming': {
                                 'hostname':
                                     'swarming.example.com',

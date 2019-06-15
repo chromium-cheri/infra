@@ -227,12 +227,6 @@ def _remove_if_tags(task):
 def _create_task_def(build, fake_build):
   """Creates a swarming task definition for the |build|.
 
-  Supports build properties that are supported by Buildbot-Buildbucket
-  integration. See
-  https://chromium.googlesource.com/chromium/tools/build/+/eff4ceb/scripts/master/buildbucket/README.md#Build-parameters
-
-  Mutates build.proto.infra.swarming and build.canary.
-
   Raises:
     errors.InvalidInputError if build.parameters are invalid.
   """
@@ -248,8 +242,6 @@ def _create_task_def(build, fake_build):
 
   bp = build.proto
   sw = bp.infra.swarming
-
-  bp.infra.buildbucket.service_config_revision = task_template_rev
 
   # TODO(nodir): remove builder_hash parameter.
   h = hashlib.sha256(build.builder_id).hexdigest()
@@ -307,8 +299,6 @@ def _create_task_def(build, fake_build):
 def _setup_recipes(build):
   """Initializes a build request using recipes.
 
-  Mutates build.
-
   Returns:
     extra_swarming_tags, extra_cipd_packages, extra_task_template_params
   """
@@ -343,20 +333,13 @@ def _setup_recipes(build):
           cl.host[:-len(suffix)], cl.project
       )
 
-  # Make a copy of properties before setting "buildbucket" property.
-  # They are buildbucket implementation detail, redundant for users of
-  # build proto and take a lot of space.
-  recipe_props = copy.copy(props)
-  recipe_props['$recipe_engine/buildbucket'] = _buildbucket_property(build)
+  props['$recipe_engine/buildbucket'] = _buildbucket_property(build)
   # TODO(nodir): remove legacy "buildbucket" property.
-  recipe_props['buildbucket'] = _buildbucket_property_legacy(build)
+  props['buildbucket'] = _buildbucket_property_legacy(build)
   extra_task_template_params = {
       'recipe': recipe,
-      'properties_json': api_common.properties_to_json(recipe_props),
+      'properties_json': api_common.properties_to_json(props),
       'checkout_dir': _KITCHEN_CHECKOUT,
-      # TODO(iannucci): remove these when the templates no longer have them
-      'repository': '',
-      'revision': '',
   }
   extra_swarming_tags = [
       'recipe_name:%s' % recipe,
