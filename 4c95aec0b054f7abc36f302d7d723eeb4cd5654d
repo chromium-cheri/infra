@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c7ed2ab_45e492f5",
+        "filename": "appengine/monorail/api/test/sitewide_servicer_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-15T15:20:25Z",
+      "side": 1,
+      "message": "These shouldn\u0027t need to be skipped. Will fix them next week.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 29
+      },
+      "revId": "4c95aec0b054f7abc36f302d7d723eeb4cd5654d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
