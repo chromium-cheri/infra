@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "702d8d2d_8ba3fdd9",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-06-15T00:19:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22b6308f_738ed116",
+      "revId": "738fb922dc10b0f63330b80fc85722c1deb5f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5680126f_aa44f0fb",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-06-15T00:19:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "549dfb40_6c71e136",
+      "range": {
+        "startLine": 50,
+        "startChar": 3,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "738fb922dc10b0f63330b80fc85722c1deb5f195",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
