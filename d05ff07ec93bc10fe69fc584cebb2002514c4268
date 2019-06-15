@@ -357,6 +357,23 @@
       "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f15335a_9780323a",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-15T00:09:24Z",
+      "side": 1,
+      "message": "Take a look at some of the other subcommands, they are typically implemented like this:\n\nfunc (c *whateverCommand) Run(...) {\n  if err :\u003d c.validateArgs(); err !\u003d nil {\n    fmt.Fprintln(a.GetErr(), err.Error())\n    c.Flags.Usage()\n    return 1\n  }\n\n  if err :\u003d c.innerRun(a, args, env); err !\u003d nil {\n    fmt.Fprintln(a.GetError(), err.Error())\n    return 1\n  }\n\n  return 0\n}\n\nthen move all the rest of this function into innerRun. Return error objects based on errors that are encountered, rather than any logging.Errorf statements. Pretty much all the logging.Errorf statements should be replaced with `return err` or `return errors.Annotate(err, \"additional context\")`",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
