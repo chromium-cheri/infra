@@ -43,6 +43,36 @@ type testRun struct {
 	attempts []attempt
 }
 
+func (t *testRun) toRequestArgs() (request.Args, error) {
+	isClient, ok := isClientTest[t.test.ExecutionEnvironment]
+	if !ok {
+		return request.Args{}, errors.Reason("unknown exec environment %s for task named %s", t.test.ExecutionEnvironment, t.test.Name).Err()
+	}
+
+	// TODO(akeshet): Run cmd.Config() with correct environment.
+	cmd := &worker.Command{
+		TaskName:   t.test.Name,
+		ClientTest: isClient,
+	}
+
+	args := request.Args{
+		Cmd:               *cmd,
+		SchedulableLabels: toInventoryLabels(t.test.Dependencies),
+		// TODO(akeshet): Determine parent task ID correctly.
+		ParentTaskID: "",
+		// TODO(akeshet): Determine priority correctly.
+		Priority: 0,
+		// TODO(akeshet): Determine provisionable dimensions correctly.
+		ProvisionableDimensions: nil,
+		// TODO(akeshet): Determine tags correctly.
+		Tags: nil,
+		// TODO(akeshet): Determine timeout correctly.
+		TimeoutMins: 0,
+	}
+
+	return args, nil
+}
+
 type attempt struct {
 	taskID    string
 	completed bool
@@ -91,35 +121,11 @@ var isClientTest = map[build_api.AutotestTest_ExecutionEnvironment]bool{
 
 func (r *TaskSet) launch(ctx context.Context, swarming Swarming) error {
 	for _, testRun := range r.testRuns {
-		t := testRun.test
-
-		// TODO(akeshet): move everything from here to args construction to a
-		// method on testRun.
-		isClient, ok := isClientTest[t.ExecutionEnvironment]
-		if !ok {
-			return errors.Reason("unknown exec environment %s for task named %s", t.ExecutionEnvironment, t.Name).Err()
+		args, err := testRun.toRequestArgs()
+		if err != nil {
+			return errors.Annotate(err, "launch test").Err()
 		}
 
-		// TODO(akeshet): Run cmd.Config() with correct environment.
-		cmd := &worker.Command{
-			TaskName:   t.Name,
-			ClientTest: isClient,
-		}
-
-		args := request.Args{
-			Cmd:               *cmd,
-			SchedulableLabels: toInventoryLabels(t.Dependencies),
-			// TODO(akeshet): Determine parent task ID correctly.
-			ParentTaskID: "",
-			// TODO(akeshet): Determine priority correctly.
-			Priority: 0,
-			// TODO(akeshet): Determine provisionable dimensions correctly.
-			ProvisionableDimensions: nil,
-			// TODO(akeshet): Determine tags correctly.
-			Tags: nil,
-			// TODO(akeshet): Determine timeout correctly.
-			TimeoutMins: 0,
-		}
 		req, err := request.New(args)
 		if err != nil {
 			return errors.Annotate(err, "launch test").Err()
