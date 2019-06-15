@@ -52,11 +52,11 @@ type enumerateRun struct {
 }
 
 func (c *enumerateRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	if err := c.innerRun(a, args, env); err != nil {
+	err := c.innerRun(a, args, env)
+	if err != nil {
 		fmt.Fprintf(a.GetErr(), "%s\n", err)
-		return 1
 	}
-	return 0
+	return returnCode(err)
 }
 
 func (c *enumerateRun) innerRun(a subcommands.Application, args []string, env subcommands.Env) error {
@@ -82,14 +82,13 @@ func (c *enumerateRun) innerRun(a subcommands.Application, args []string, env su
 	if err != nil {
 		return err
 	}
+
 	tm, err := computeMetadata(lp, workspace)
-	if err != nil {
+	if err != nil && tm == nil {
+		// Catastrophic error. There is not reasonable response to write.
 		return err
 	}
-	if err := c.writeResponse(c.enumerate(tm, request)); err != nil {
-		return err
-	}
-	return nil
+	return c.writeFullOrPartialResponse(c.enumerate(tm, request), err)
 }
 
 func (c *enumerateRun) processCLIArgs(args []string) error {
@@ -141,6 +140,17 @@ func (c *enumerateRun) newGSClient(ctx context.Context) (gs.Client, error) {
 		return nil, errors.Annotate(err, "create GS client").Err()
 	}
 	return gs.NewProdClient(ctx, t)
+}
+
+// writeFullOrPartialResponse writes the enumerated metadata. If there was also
+// an error in metadata enumeration, this function considers the response to be
+// partial and tags the returned error to that effect.
+func (c *enumerateRun) writeFullOrPartialResponse(emumerated []*api.AutotestTest, enumerationError error) error {
+	if err := c.writeResponse(emumerated); err != nil {
+		return errors.MultiError{enumerationError, err}
+	}
+	partialErrorTag.Apply(enumerationError)
+	return enumerationError
 }
 
 func (c *enumerateRun) enumerate(tm *api.TestMetadataResponse, request *steps.EnumerationRequest) []*api.AutotestTest {

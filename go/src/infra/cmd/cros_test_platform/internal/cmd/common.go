@@ -37,3 +37,17 @@ func newAuthenticatedTransport(ctx context.Context, f *authcli.Flags) (http.Roun
 	a := auth.NewAuthenticator(ctx, auth.OptionalLogin, o)
 	return a.Transport()
 }
+
+// partialErrorTag indicates that some results are available despite this error.
+var partialErrorTag = errors.BoolTag{Key: errors.NewTagKey("partial results are available despite this error")}
+
+func returnCode(err error) int {
+	switch {
+	case err == nil:
+		return 0
+	case partialErrorTag.In(err):
+		return 2
+	default:
+		return 1
+	}
+}
