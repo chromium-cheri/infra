@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35a4d9e1_6726d34c",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "141eccfe_4997f770",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9d9a0fe_b1c59b80",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "566d96f2_96daf984",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9d9a0fe_b1c59b80",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 20
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "975be767_2d918ed7",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9934133e_224c1278",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "be08d7f2_7f78d4c6",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58132164_8df2d5b2",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be08d7f2_7f78d4c6",
+      "range": {
+        "startLine": 48,
+        "startChar": 4,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0b1c37e8_3be159a2",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e45a3b0b_103b5f86",
+      "range": {
+        "startLine": 77,
+        "startChar": 2,
+        "endLine": 77,
+        "endChar": 47
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26c2e8a8_89dc1128",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 3
@@ -131,6 +251,24 @@
       "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a575d35b_d872ac8f",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c2e8a8_89dc1128",
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +295,30 @@
     },
     {
       "key": {
+        "uuid": "0f8a7cdb_e1be1b23",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15925b69_2c89682f",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 36
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "012fe903_6def4c7e",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 3
@@ -177,6 +339,30 @@
       "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "353e78ee_a9fa5d01",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "I was going for the first approach by including master_name and builder_name in the query.",
+      "parentUuid": "012fe903_6def4c7e",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 100,
+        "endChar": 70
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +389,30 @@
     },
     {
       "key": {
+        "uuid": "fe7fd8fe_c500181d",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Resolved based on offline discussion.",
+      "parentUuid": "70141ea0_c26b6585",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77e732be_d8184b12",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 3
@@ -223,6 +433,30 @@
       "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff426895_21a1c63b",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77e732be_d8184b12",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 157,
+        "endChar": 0
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +483,30 @@
     },
     {
       "key": {
+        "uuid": "061d08cd_5a2b00de",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa55b351_c225b9ab",
+      "range": {
+        "startLine": 1,
+        "startChar": 12,
+        "endLine": 1,
+        "endChar": 16
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8bb40e87_6e8abe52",
         "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
         "patchSetId": 3
@@ -269,6 +527,30 @@
       "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7963af82_a24ad5d9",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8bb40e87_6e8abe52",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 34
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -307,6 +589,30 @@
       "side": 1,
       "message": "I\u0027m a little bit confused about the intention of this file/class, if it is designed to store disabled test, why do we still have a |disabled| property?\n\nOtherwise, if it is designed to store a general test, Test sounds better, and the file names need to change as well.",
       "parentUuid": "0dba0d4f_abf24bcc",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 18
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b99cb7c_531a2fdc",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "I agree. I will implement the renaming of the model and file to \"Test\" when I submit it for review as production code.",
+      "parentUuid": "d7432ee5_fb0e3553",
       "range": {
         "startLine": 18,
         "startChar": 6,
@@ -359,6 +665,48 @@
     },
     {
       "key": {
+        "uuid": "8c8d9103_62c81f3f",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e75164_75a8cc15",
+      "range": {
+        "startLine": 1,
+        "startChar": 7,
+        "endLine": 1,
+        "endChar": 50
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a081846f_963bfff1",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "578abd24_315d6b72",
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cd1d3bd_5d82079a",
         "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
         "patchSetId": 3
@@ -382,6 +730,30 @@
     },
     {
       "key": {
+        "uuid": "6fba5eb9_fb9e6b90",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cd1d3bd_5d82079a",
+      "range": {
+        "startLine": 2,
+        "startChar": 0,
+        "endLine": 2,
+        "endChar": 4
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3feedbc8_cbcf9e7f",
         "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
         "patchSetId": 3
@@ -402,6 +774,30 @@
       "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbb9197e_8fc375de",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T18:41:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3feedbc8_cbcf9e7f",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 34
+      },
+      "revId": "1b988095cfd6642d8c39e8e3095b3d71f141fc06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
