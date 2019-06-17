@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f24750ea_37d33a2b",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-17T18:09:55Z",
+      "side": 1,
+      "message": "can this also be checked when validating cr-buildbucket.cfg?",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 25
+      },
+      "revId": "24a8f8b2e48bb82d0cc927287c2bc8e8bd8e77e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7fcaba5_0e2d812c",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-17T18:09:55Z",
+      "side": 1,
+      "message": "this would be a very confusing error message...",
+      "range": {
+        "startLine": 552,
+        "startChar": 37,
+        "endLine": 552,
+        "endChar": 43
+      },
+      "revId": "24a8f8b2e48bb82d0cc927287c2bc8e8bd8e77e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
