@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3a93cfce_3324edea",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-17T23:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "813d726d_5bd65cbd",
+      "revId": "6eb97d7518c0bfe77248508c014833c70222ba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4ff2091_4e77653f",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common.go",
         "patchSetId": 9
@@ -30,6 +48,24 @@
       "writtenOn": "2019-06-17T23:32:51Z",
       "side": 1,
       "message": "Does this behave nicely if errorSoFar is nil? (e.g. returns nil?)",
+      "revId": "6eb97d7518c0bfe77248508c014833c70222ba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "214b2da6_21b5f3d4",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-17T23:50:03Z",
+      "side": 1,
+      "message": "Yep.",
+      "parentUuid": "a4ff2091_4e77653f",
       "revId": "6eb97d7518c0bfe77248508c014833c70222ba9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "6eb97d7518c0bfe77248508c014833c70222ba9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57fdeccf_00abea27",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-17T23:50:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab2c998f_3a48ed68",
+      "revId": "6eb97d7518c0bfe77248508c014833c70222ba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
