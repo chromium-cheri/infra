@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "ce8fbdef_337f0fea",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-17T20:11:52Z",
+      "side": 1,
+      "message": "Considered that, but no. If sub represents a subscription which exists, we will update it; if it doesn\u0027t exist, sub will be a new subscription, and we will update it. If we can\u0027t communicate with the server or can\u0027t change it, this will error, which is better than getting the error during the update step.\n\nThe API around subscriptions is somewhat screwy. Creating a subscription object does not register it with anything remote; I believe Exists() is the simplest method of forcing the local instance to communicate with the server.",
+      "parentUuid": "614d1116_fb8a63a9",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4040c11e_2b1fec45",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 6
@@ -206,6 +224,24 @@
     },
     {
       "key": {
+        "uuid": "f4a647d1_b4693fbd",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-17T20:11:52Z",
+      "side": 1,
+      "message": "That is the behavior but I do not think renaming it is a good idea.",
+      "parentUuid": "bb2034f2_2775af65",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fa86c960_4f3129c9",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 6
@@ -217,6 +253,24 @@
       "writtenOn": "2019-06-14T23:56:30Z",
       "side": 1,
       "message": "Mutexes are hard. The golang way to accomplish this would be with channels.",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a72da8c7_2f9a8eef",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-17T20:11:52Z",
+      "side": 1,
+      "message": "Copied this from existing code, but sure, will do.",
+      "parentUuid": "fa86c960_4f3129c9",
       "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

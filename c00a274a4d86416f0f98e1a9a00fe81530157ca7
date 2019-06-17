@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "f53a792d_ca125ad3",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-17T20:11:52Z",
+      "side": 1,
+      "message": "Name changed in later patchset.",
+      "parentUuid": "34377e63_cdfecd7e",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4f5e11d1_780f6cb8",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -87,6 +105,24 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd4b3964_a2a24938",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-17T20:11:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1d93c4_b014d3eb",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -213,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "dd96d502_ef1697bc",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-17T20:11:52Z",
+      "side": 1,
+      "message": "Ugh, OK, I can avoid bare returns if they make it harder for the rest of the team to read. They make it easier for me to read, but I\u0027m outnumbered.",
+      "parentUuid": "255cad1a_c171c7b5",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8657a887_93d055d2",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -329,6 +383,24 @@
       "writtenOn": "2019-06-14T23:27:40Z",
       "side": 1,
       "message": "This is a good example of a bare return being harmful and potentially disguising a bug. We should actually be returning\n   return nil, err\n\n(once the return type is changed to a pointer type).",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9567cb84_5efb531c",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-17T20:11:52Z",
+      "side": 1,
+      "message": "I don\u0027t understand why this is harmful or potentially buggy.",
+      "parentUuid": "f5470d91_6e9c6e87",
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
