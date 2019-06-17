@@ -25,6 +25,53 @@
     },
     {
       "key": {
+        "uuid": "301ab417_a07b0db2",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-17T21:45:19Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "7576769d_f0e1d4ae",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0ec8bc7_fe7b2d1f",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-17T21:45:19Z",
+      "side": 1,
+      "message": "swarmbucket.GetBuilders should return builders, right? If so _LUCI_CHROMIUM_CI_BUILDERS seems better?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8d860236_99e190c1",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 5
@@ -88,6 +135,52 @@
     },
     {
       "key": {
+        "uuid": "2c433b57_2e81ed4b",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-17T21:45:19Z",
+      "side": 1,
+      "message": "I\u0027m a little concerned on how many entities can fit in memory.\n\nWhat do you think about moving paging to this function?",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4908eb57_4c0d8cba",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-17T21:45:19Z",
+      "side": 1,
+      "message": "AFAIR, we should not delete any entites?",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 46
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "790231e7_93f1a6fd",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 5
@@ -104,6 +197,52 @@
         "startChar": 17,
         "endLine": 138,
         "endChar": 27
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e601947b_049b06f6",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-17T21:45:19Z",
+      "side": 1,
+      "message": "local_test_keys \u003d local_tests.keys()\nlocal_test_entities \u003d local_tests.values()\n\nSee https://stackoverflow.com/questions/835092/python-dictionary-are-keys-and-values-always-the-same-order",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 64
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5b3f5d3_a19bfda7",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-17T21:45:19Z",
+      "side": 1,
+      "message": "Do you mean element?",
+      "range": {
+        "startLine": 172,
+        "startChar": 34,
+        "endLine": 172,
+        "endChar": 45
       },
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -236,6 +375,30 @@
       "writtenOn": "2019-06-17T20:49:46Z",
       "side": 1,
       "message": "Do you mean actual?",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7c25612_8e1b5d40",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-17T21:45:19Z",
+      "side": 1,
+      "message": "We do mean to use run.expected here. Do you have any concerns of using it? Or is there any benefit of using actual?",
+      "parentUuid": "4d6545b4_55bf73e6",
       "range": {
         "startLine": 10,
         "startChar": 25,
