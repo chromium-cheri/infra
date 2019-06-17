@@ -2,6 +2,178 @@
   "comments": [
     {
       "key": {
+        "uuid": "7576769d_f0e1d4ae",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "The naming is a little bit too general, if you\u0027re specifically searching for os, then use _OS_CONFIGURATION_PATTERN",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d860236_99e190c1",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "Remove the empty line?",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b6c2ec8_4c229f2d",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "_IsTestDisabled",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aef4bdc2_12906185",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "Parenthesis is not necessary.",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "790231e7_93f1a6fd",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "Let\u0027s make this a constant to make it more obvious that this file assume Chromium atm.",
+      "range": {
+        "startLine": 138,
+        "startChar": 17,
+        "endLine": 138,
+        "endChar": 27
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f9f8f7e_77d66054",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "This property can use some comments. Specifically, I don\u0027t get how this property is related to whether a test is disabled or not.",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6cfcaab_ad679706",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "Remove the empty line?",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e17986f_d6080a05",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "Are these whitespaces intentional?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d22aec19_e0e27640",
         "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
         "patchSetId": 5
@@ -13,6 +185,63 @@
       "writtenOn": "2019-06-17T19:30:56Z",
       "side": 1,
       "message": "Missed adding buildbot_info.master_name and buildbot_info.builder_number should be buildbot_info.build_number. I will upload change after next round of reviews",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ab62e27_e9c156ef",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "You can copy paste your query to here: https://pantheon.corp.google.com/bigquery?organizationId\u003d433637338589\u0026project\u003dfindit-for-me, and then click on \u0027More\u0027 -\u003e \u0027Format\u0027 to format the query.",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb3cd77c_8b3ea9f1",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "This is a partitioned table, so I\u0027d suggest adding the following comments:\n\n# According to https://cloud.google.com/bigquery/docs/partitioned-tables,\n# _PARTITIONTIME is always the start of each day, so to make sure all data\n# within the past 1 day is included, _PARTITIONTIME needs to be greater\n# than the timestamp of 2 days ago.\n\nDepends on your intention of this query, if you want to get the results of the past 2 days, you\u0027d need to change to INTERVAL 3 day, please see the comment for reasoning.",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d6545b4_55bf73e6",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T20:49:46Z",
+      "side": 1,
+      "message": "Do you mean actual?",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 33
+      },
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
