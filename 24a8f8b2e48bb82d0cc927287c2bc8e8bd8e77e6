@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "377fda24_38c9f462",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 408,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-17T18:19:10Z",
+      "side": 1,
+      "message": "https://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/swarmingcfg.py?q\u003dswarmingcfg\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d136",
+      "parentUuid": "f24750ea_37d33a2b",
+      "range": {
+        "startLine": 408,
+        "startChar": 4,
+        "endLine": 408,
+        "endChar": 25
+      },
+      "revId": "24a8f8b2e48bb82d0cc927287c2bc8e8bd8e77e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d7fcaba5_0e2d812c",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "24a8f8b2e48bb82d0cc927287c2bc8e8bd8e77e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "380481f5_d20ea8f8",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-17T18:19:10Z",
+      "side": 1,
+      "message": "not sure what happened here! anyway, we already have validation earlier, so replaced it with an assertion",
+      "parentUuid": "d7fcaba5_0e2d812c",
+      "range": {
+        "startLine": 552,
+        "startChar": 37,
+        "endLine": 552,
+        "endChar": 43
+      },
+      "revId": "24a8f8b2e48bb82d0cc927287c2bc8e8bd8e77e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
