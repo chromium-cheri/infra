@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "813d726d_5bd65cbd",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-17T23:32:51Z",
+      "side": 1,
+      "message": "s/coode/code",
+      "revId": "6eb97d7518c0bfe77248508c014833c70222ba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4ff2091_4e77653f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-17T23:32:51Z",
+      "side": 1,
+      "message": "Does this behave nicely if errorSoFar is nil? (e.g. returns nil?)",
+      "revId": "6eb97d7518c0bfe77248508c014833c70222ba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab2c998f_3a48ed68",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-17T23:32:51Z",
+      "side": 1,
+      "message": "s/ruturnCode/returnCode",
+      "revId": "6eb97d7518c0bfe77248508c014833c70222ba9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
