@@ -192,7 +192,7 @@ class ChartService(object):
     shard_values_dict = {}
 
     search_limit_reached = False
-
+    print(count_stmt, stmt_args)
     for promise in promises:
       # Wait for each query to complete and add it to the dict.
       shard_values = list(promise.WaitAndGetValue())
@@ -200,6 +200,7 @@ class ChartService(object):
       if not shard_values:
         continue
       if group_by:
+        print(shard_values)
         for name, count in shard_values:
           if count >= settings.chart_query_max_rows:
             search_limit_reached = True
@@ -348,6 +349,10 @@ class ChartService(object):
       stmt.AddGroupByTerms(group_by)
     stmt.SetLimitAndOffset(limit=settings.chart_query_max_rows, offset=0)
     stmt_str, stmt_args = stmt.Generate()
-    count_stmt = 'SELECT COUNT(results.issue_id) FROM (%s) AS results' % (
+    if group_by:
+      count_stmt = ('SELECT results.label, COUNT(results.issue_id)' \
+        'FROM (%s) AS results' % stmt_str)
+    else:
+      count_stmt = 'SELECT COUNT(results.issue_id) FROM (%s) AS results' % (
         stmt_str)
     return count_stmt, stmt_args
