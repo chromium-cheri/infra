@@ -267,6 +267,24 @@
     },
     {
       "key": {
+        "uuid": "09ff1f84_ce3756a3",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-17T20:35:53Z",
+      "side": 1,
+      "message": "I will note, though, that you need to do just as much working backwards to see what _value_ is being returned with a non-bare return as you do to find what value is returned by a bare return.\n\nUsing bare returns enforces discipline where you can assume that anything assigned to the output variables is a valid and correct output at the point where it\u0027s assigned, which makes it easier - for me, at least - to parse the behavior of a function. I like named return args because I like bare returns; any personal project I write in Go will have \u003e95% of returns be bare, because they\u0027re much easier to reason about.",
+      "parentUuid": "dd96d502_ef1697bc",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8657a887_93d055d2",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
@@ -526,6 +544,24 @@
       "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50f935bd_01d2574a",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-17T20:35:53Z",
+      "side": 1,
+      "message": "That\u0027s already what this does.",
+      "parentUuid": "b685e366_105a73bd",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
