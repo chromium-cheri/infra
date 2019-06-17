@@ -71,8 +71,6 @@ export class MrMultiInput extends LitElement {
           type=${this.type}
           aria-label="${this.name} input #${i}"
           value=${value}
-          data-ac-type=${this.acType}
-          autocomplete=${this.autocomplete}
           @keyup=${this._onKeyup}
           @blur=${this._onBlur}
           @focus=${this._runLegacyAcFocus}
@@ -97,8 +95,6 @@ export class MrMultiInput extends LitElement {
       },
       immutableValues: {type: Array},
       type: {type: String},
-      acType: {type: String},
-      autocomplete: {type: String},
       addEntryText: {type: String},
       delimiterRegex: {type: Object},
       _multiInputs: {type: Array},

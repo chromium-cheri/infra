@@ -105,7 +105,6 @@ describe('mr-multi-input', () => {
 
   it('input value has commas', async () => {
     await element.updateComplete;
-    element.acType = 'member';
 
     // Simulate user input.
     const input = element.shadowRoot.querySelector('#multi0');
