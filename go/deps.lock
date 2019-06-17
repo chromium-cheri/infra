@@ -1,8 +1,8 @@
-hash: aceff4f851a570e3b5f4755204bb97489df19917af901fe51191a11e01d5d18a
-updated: 2019-04-16T16:42:48.70228314-04:00
+hash: 07d42540986a3e29cea4f455303b69e02d70bababf5ed4f272f9c0bc0b04ec3f
+updated: 2019-06-17T11:15:41.256908384-07:00
 imports:
 - name: cloud.google.com/go
-  version: 430062523376d2a92d4a5cb6db8027245cf01460
+  version: c78ab96201e0c8da64e78ecf15b8f56f8cdf5e4c
   repo: https://code.googlesource.com/gocloud.git
   subpackages:
   - bigtable
@@ -11,7 +11,7 @@ imports:
   - spanner
   - storage
 - name: contrib.go.opencensus.io/exporter/stackdriver
-  version: aed34d979000b33eddca826e9842afaab912bf54
+  version: 68e3d742b03c099c35428443886e65d9587c8d76
   repo: https://chromium.googlesource.com/external/github.com/census-ecosystem/opencensus-go-exporter-stackdriver.git
   subpackages:
   - propagation
@@ -22,10 +22,10 @@ imports:
   version: e206f873d14a916d3d26c40ab667bca123f365a3
   repo: https://chromium.googlesource.com/external/github.com/aryann/difflib.git
 - name: github.com/asaskevich/govalidator
-  version: f9ffefc3facfbe0caee3fea233cbb6e8208f4541
+  version: f61b66f89f4a311bef65f13e575bcf1a2ffadda6
   repo: https://chromium.googlesource.com/external/github.com/asaskevich/govalidator.git
 - name: github.com/aws/aws-sdk-go
-  version: bf5a338fa83adcc4d2af94535ee7137679ed365e
+  version: cb953fcef2462895a21d51884f2e054770b01994
   repo: https://chromium.googlesource.com/external/github.com/aws/aws-sdk-go.git
 - name: github.com/beorn7/perks
   version: 4b2b341e8d7715fae06375aa633dbb6e91b3fb46
@@ -39,15 +39,15 @@ imports:
   subpackages:
   - memcache
 - name: github.com/cenkalti/backoff
-  version: 1e4cf3da559842a91afcb6ea6141451e6c30c618
+  version: 2146c93394225c3732078705043ce9f26584d334
   repo: https://chromium.googlesource.com/external/github.com/cenkalti/backoff.git
 - name: github.com/chromedp/cdproto
-  version: c4267f5c421ae1dabd9f61f619c4c6697526e2ad
+  version: d6d2f92b486d0c60d5e6a368994c8b9bc4a20806
   repo: https://chromium.googlesource.com/external/github.com/chromedp/cdproto.git
   subpackages:
   - '...'
 - name: github.com/chromedp/chromedp
-  version: 71ae9f7bbcd7c1aa9fe2cd6ecfc8218f93da5931
+  version: d55cf9043e057ba5836418276b25a1f2c0a004a4
   repo: https://chromium.googlesource.com/external/github.com/chromedp/chromedp.git
 - name: github.com/chzyer/readline
   version: 2972be24d48e78746da79ba8e24e8b488c9880de
@@ -58,7 +58,7 @@ imports:
   subpackages:
   - fslock
 - name: github.com/DATA-DOG/go-sqlmock
-  version: ef0bdf231ae386d1f8d72c30c87ae592b5c8c417
+  version: 6c8a572d09c40befe56f7fed3b4f16c82a6f6b57
   repo: https://chromium.googlesource.com/external/github.com/DATA-DOG/go-sqlmock.git
 - name: github.com/davecgh/go-spew
   version: d8f796af33cc11cb798c1aaeb27a4ebc5099927d
@@ -78,7 +78,7 @@ imports:
   version: 9f541cc9db5d55bce703bd99987c9d5cb8eea45e
   repo: https://chromium.googlesource.com/external/github.com/dustin/go-humanize.git
 - name: github.com/emirpasic/gods
-  version: 729073a73ce2057955fafa2a8f0ac62b99e950c9
+  version: ab5242f706826a336bf8516e9773494074f13030
   repo: https://chromium.googlesource.com/external/github.com/emirpasic/gods.git
 - name: github.com/fedesog/webdriver
   version: 99f36c92eaefc54f71c24e685f5128c693ca940c
@@ -95,7 +95,7 @@ imports:
   version: 97b6244175ae18ea6eef668034fd6565847501c9
   repo: https://chromium.googlesource.com/external/github.com/go-ole/go-ole.git
 - name: github.com/go-sql-driver/mysql
-  version: 578c4c8066964679ef44f45de2b6c7e811cc665e
+  version: 877a9775f06853f611fb2d4e817d92479242d1cd
   repo: https://chromium.googlesource.com/external/github.com/go-sql-driver/mysql.git
 - name: github.com/golang/glog
   version: 23def4e6c14b4da8ac2ed8007337bc5eb5007998
@@ -111,20 +111,20 @@ imports:
   subpackages:
   - golint
 - name: github.com/golang/mock
-  version: 73dc87cad333b55a02058f4b3d872dbbafddc2b0
+  version: 140ae90f29eaaadc229f8d4b78f074b7f0611c1e
   repo: https://chromium.googlesource.com/external/github.com/golang/mock.git
   subpackages:
   - gomock
   - mockgen
 - name: github.com/golang/protobuf
-  version: e91709a02e0e8ff8b86b7aa913fdc9ae9498e825
+  version: b285ee9cfc6c881bb20c0d8dc73370ea9b9ec90f
   repo: https://chromium.googlesource.com/external/github.com/golang/protobuf.git
   subpackages:
   - jsonpb
   - proto
   - protoc-gen-go
 - name: github.com/google/go-cmp
-  version: 3af367b6b30c263d47e8895973edcca9a49cf029
+  version: 6f77996f0c42f7b84e5a2b252227263f93432e9b
   repo: https://chromium.googlesource.com/external/github.com/google/go-cmp.git
 - name: github.com/google/go-querystring
   version: c8c88dbee036db4e4808d1f2ec8c2e15e11c3f80
@@ -135,24 +135,24 @@ imports:
   version: c2e93f3ae59f2904160ceaab466009f965df46d6
   repo: https://chromium.googlesource.com/external/github.com/google/uuid.git
 - name: github.com/googleapis/gax-go
-  version: beaecbbdd8af86aa3acf14180d53828ce69400b2
+  version: bd5b16380fd03dc758d11cef74ba2e3bc8b0e8c2
   repo: https://chromium.googlesource.com/external/github.com/googleapis/gax-go.git
 - name: github.com/GoogleCloudPlatform/google-cloud-go-testing
-  version: 0e5772bba47ebfce99c04ff8f40471135d44e992
+  version: f550565525113d92f31e16591986917006f86eb9
   repo: https://chromium.googlesource.com/external/github.com/GoogleCloudPlatform/google-cloud-go-testing.git
 - name: github.com/gopherjs/gopherjs
-  version: bd77b112433e999447bf4bc599e36214ba494a99
+  version: 3e4dfb77656c424b6d1196a4d5fed0fcf63677cc
   repo: https://chromium.googlesource.com/external/github.com/gopherjs/gopherjs.git
   subpackages:
   - js
 - name: github.com/gorhill/cronexpr
-  version: f0984319b44273e83de132089ae42b1810f4933b
+  version: 88b0669f7d75f171bd612b874e52b95c190218df
   repo: https://chromium.googlesource.com/external/github.com/gorhill/cronexpr.git
 - name: github.com/gorilla/mux
-  version: c5c6c98bc25355028a63748a498942a6398ccd22
+  version: ed099d42384823742bba0bf9a72b53b55c9e2e38
   repo: https://chromium.googlesource.com/external/github.com/gorilla/mux.git
 - name: github.com/gorilla/websocket
-  version: 0ec3d1bd7fe50c503d6df98ee649d81f4857c564
+  version: 80c2d40e9b91f2ef7a9c1a403aeec64d1b89a9a6
   repo: https://chromium.googlesource.com/external/github.com/gorilla/websocket.git
 - name: github.com/hashicorp/errwrap
   version: 8a6fb523712970c966eefc6b39ed2c5e74880354
@@ -161,7 +161,7 @@ imports:
   version: 886a7fbe3eb1c874d46f623bfa70af45f425b3d1
   repo: https://chromium.googlesource.com/external/github.com/hashicorp/go-multierror.git
 - name: github.com/hashicorp/golang-lru
-  version: 7087cb70de9f7a8bc0a10c375cb0d2280a8edf9c
+  version: 59383c442f7d7b190497e9bb8fc17a48d06cd03f
   repo: https://chromium.googlesource.com/external/github.com/hashicorp/golang-lru.git
   subpackages:
   - simplelru
@@ -172,7 +172,7 @@ imports:
   version: d14ea06fba99483203c19d92cfcd13ebe73135f4
   repo: https://chromium.googlesource.com/external/github.com/jbenet/go-context.git
 - name: github.com/jmoiron/sqlx
-  version: 1d3423c595d749e4613fce663591b44ae539d377
+  version: 38398a30ed8516ffda617a04c822de09df8a3ec5
   repo: https://chromium.googlesource.com/external/github.com/jmoiron/sqlx.git
 - name: github.com/jtolds/gls
   version: b4936e06046bbecbb94cae9c18127ebe510a2cb9
@@ -196,12 +196,12 @@ imports:
   version: 80517062f582ea3340cd4baf70e86d539ae7d84d
   repo: https://chromium.googlesource.com/external/github.com/kisielk/gotool.git
 - name: github.com/klauspost/compress
-  version: 30be6041bed523c18e269a700ebd9c2ea9328574
+  version: 5e801bfbf1025b2fbb0b3c2af9ff3c12a3677610
   repo: https://chromium.googlesource.com/external/github.com/klauspost/compress.git
   subpackages:
   - zlib
 - name: github.com/klauspost/cpuid
-  version: 0da02118eaa37aa89aea6776b464a4ad00990af1
+  version: 05a8198c0f5a27739aec358908d7e12c64ce6eb7
   repo: https://chromium.googlesource.com/external/github.com/klauspost/cpuid.git
 - name: github.com/knq/sysutil
   version: f05b59f0f3075ba1bc5701ef0df4393a05ebd0e7
@@ -213,7 +213,7 @@ imports:
   version: e2ffdb16a802fe2bb95e2e35ff34f0e53aeef34f
   repo: https://chromium.googlesource.com/external/github.com/kr/text.git
 - name: github.com/kylelemons/godebug
-  version: d65d576e9348f5982d7f6d83682b694e731a45c6
+  version: 9ff306d4fbead574800b66369df5b6144732d58e
   repo: https://chromium.googlesource.com/external/github.com/kylelemons/godebug.git
 - name: github.com/lann/builder
   version: 47ae307949d02aa1f1069fdafc00ca08e1dbabac
@@ -225,7 +225,7 @@ imports:
   version: 33184d2edd2d39ef71c3ed883e8ff752c4a18213
   repo: https://chromium.googlesource.com/external/github.com/luci/gkvlite.git
 - name: github.com/luci/go-render
-  version: fb5bbe650634bbf7a13ac505ccd52e910cd9001d
+  version: 9a04cc21af0f2e328bfb81741ec9e8967c4f6541
   repo: https://chromium.googlesource.com/external/github.com/luci/go-render.git
   subpackages:
   - render
@@ -233,10 +233,10 @@ imports:
   version: 35df89791e8f5560a1fa0c0e8b58709beda51722
   repo: https://chromium.googlesource.com/external/github.com/luci/gtreap.git
 - name: github.com/mailru/easyjson
-  version: 1ea4449da9834f4d333f1cc461c374aea217d249
+  version: 94de47d64c6323a57053b3dd1c97f250cee92741
   repo: https://chromium.googlesource.com/external/github.com/mailru/easyjson.git
 - name: github.com/maruel/panicparse
-  version: f20d4c4d746f810c9110e21928d4135e1f2a3efa
+  version: fd18069ab27757d2ae35ca47043154197b68e359
   repo: https://chromium.googlesource.com/external/github.com/maruel/panicparse.git
   subpackages:
   - cmd/pp
@@ -253,7 +253,7 @@ imports:
   version: 011e2dba8a7041bb36410988bea35574bad272c7
   repo: https://chromium.googlesource.com/external/github.com/maruel/ut.git
 - name: github.com/Masterminds/squirrel
-  version: e13dbacee404686afd0acf2d44b8d34869605e03
+  version: d13326f0be730e8aa260f440b63fd00c858a03d0
   repo: https://chromium.googlesource.com/external/github.com/Masterminds/squirrel.git
 - name: github.com/mattes/migrate
   version: 4768a648fbd9e04389a73a21139d14a4ccb1a61a
@@ -262,10 +262,10 @@ imports:
   - database/mysql
   - source/file
 - name: github.com/mattn/go-colorable
-  version: 9cbef7c35391cca05f15f8181dc0b18bc9736dbb
+  version: 8029fb3788e5a4a9c00e415f586a6d033f5d38b3
   repo: https://chromium.googlesource.com/external/github.com/mattn/go-colorable.git
 - name: github.com/mattn/go-isatty
-  version: c2a7a6ca930a4cd0bc33a3f298eb71960732a3a7
+  version: c1975dc15c1d481e8da23f6ed313bb071136b98f
   repo: https://chromium.googlesource.com/external/github.com/mattn/go-isatty.git
 - name: github.com/matttproud/golang_protobuf_extensions
   version: c182affec369e30f25d3eb8cd8a478dee585ae7d
@@ -274,7 +274,7 @@ imports:
   version: 9520e82c474b0a04dd04f8a40959027271bab992
   repo: https://chromium.googlesource.com/external/github.com/mgutz/ansi.git
 - name: github.com/Microsoft/go-winio
-  version: 84b4ab48a50763fe7b3abcef38e5205c12027fac
+  version: 3fe4fa31662f6ede2353d913e93907b8e096e0b6
   repo: https://chromium.googlesource.com/external/github.com/Microsoft/go-winio.git
 - name: github.com/mitchellh/go-homedir
   version: af06845cf3004701891bf4fdb884bfe4920b3727
@@ -294,16 +294,16 @@ imports:
   subpackages:
   - difflib
 - name: github.com/prometheus/client_golang
-  version: 65d3a96fbaa7c8c9535d7133d6d98cd50eed4db8
+  version: 4ab88e80c249ed361d3299e2930427d9ac43ef8d
   repo: https://chromium.googlesource.com/external/github.com/prometheus/client_golang.git
 - name: github.com/prometheus/client_model
   version: fd36f4220a901265f90734c3183c5f0c91daa0b8
   repo: https://chromium.googlesource.com/external/github.com/prometheus/client_model.git
 - name: github.com/prometheus/common
-  version: c873fb1f9420b83ee703b4361c61183b4619f74d
+  version: d9a1ac54fefb52fd16b910a12a09fa4b496d0a8d
   repo: https://chromium.googlesource.com/external/github.com/prometheus/common.git
 - name: github.com/prometheus/procfs
-  version: 8368d24ba045f26503eb745b624d930cbe214c79
+  version: 90b65b6334013b0a1cfce27ce5c79feb7da2f77a
   repo: https://chromium.googlesource.com/external/github.com/prometheus/procfs.git
 - name: github.com/sergi/go-diff
   version: da645544ed44df016359bd4c0e3dc60ee3a0da43
@@ -320,7 +320,7 @@ imports:
   version: 7bfe4c7ecddb3666a94b053b422cdd8f5aaa3615
   repo: https://chromium.googlesource.com/external/github.com/shurcooL/sanitized_anchor_name.git
 - name: github.com/smartystreets/assertions
-  version: f487f9de1cd36ebab28235b9373028812fb47cbd
+  version: d380eccd517d419eb73a0a90cc3ffc405f1e029e
   repo: https://chromium.googlesource.com/external/github.com/smartystreets/assertions.git
 - name: github.com/smartystreets/goconvey
   version: 68dc04aab96ae4326137d6b77330c224063a927e
@@ -328,7 +328,7 @@ imports:
   subpackages:
   - convey
 - name: github.com/spf13/cobra
-  version: 67fc4837d267bc9bfd6e47f77783fcc3dffc68de
+  version: f2b07da1e2c38d5f12845a4f607e2e1018cbb1f5
   repo: https://chromium.googlesource.com/external/github.com/spf13/cobra.git
 - name: github.com/spf13/pflag
   version: 24fa6976df40757dce6aea913e7b81ade90530e1
@@ -354,7 +354,7 @@ imports:
   version: 6c6b55f8796f578c870b7e19bafb16103bc40095
   repo: https://chromium.googlesource.com/external/github.com/VividCortex/mysqlerr.git
 - name: github.com/waigani/diffparser
-  version: 03c80ab4baa86dbaac3e191372e989027ee2a2e5
+  version: 1f7065f429b5b53c5029e3a6c198aab00f6a32c4
   repo: https://chromium.googlesource.com/external/github.com/waigani/diffparser.git
 - name: github.com/xanzy/ssh-agent
   version: 6a3e2ff9e7c564f36873c2e36413f634534f1c44
@@ -366,7 +366,7 @@ imports:
   version: bd5ef7bd5415a7ac448318e64f11a24cd21e594b
   repo: https://chromium.googlesource.com/external/github.com/xeipuuv/gojsonreference.git
 - name: github.com/xeipuuv/gojsonschema
-  version: 6c00ba4a53168cfe40032d89407a5835d7d9efab
+  version: 152a7d4d1f85229eedd9dbd09328da82cc5d1aa2
   repo: https://chromium.googlesource.com/external/github.com/xeipuuv/gojsonschema.git
 - name: github.com/xtgo/set
   version: 708d80f4a27458f99f8ca12bd0e638c6ee65627f
@@ -380,30 +380,30 @@ imports:
   version: cf5003e89e5a68181295c9383cd3329ef85549ac
   repo: https://chromium.googlesource.com/external/github.com/zeebo/bencode.git
 - name: go.opencensus.io
-  version: 75c0cca22312e51bfd4fafdbe9197ae399e18b38
+  version: f6172e422374225c6748bd2a9c872e88c2eb43d4
   repo: https://chromium.googlesource.com/external/github.com/census-instrumentation/opencensus-go.git
   subpackages:
   - plugin/grpc
 - name: go.skia.org/infra
-  version: ebff9ab65168770ab1479829b4c250040d807b5a
+  version: 326c4dc30d5cb08b5b0596796ad06c0d65a998d9
   repo: https://skia.googlesource.com/buildbot.git
   subpackages:
   - gold-client/cmd/goldctl
 - name: go.starlark.net
-  version: fab11d534b66b3f2f3f26e951003174e36605de8
+  version: 6ddc71c0ba77217b518c586dc8589d627c92ebfb
   repo: https://chromium.googlesource.com/external/github.com/google/starlark-go.git
 - name: golang.org/x/build
-  version: 070eb7bb4110b8e6bc0515ce8b9fb9748804d708
+  version: c7084d3a2d60ee2a93e476146c7b453dde8aee7d
   repo: https://go.googlesource.com/build.git
   subpackages:
   - gerrit
 - name: golang.org/x/crypto
-  version: 88737f569e3a9c7ab309cdc09a07fe7fc87233c3
+  version: 57b3e21c3d5606066a87e63cfe07ec6b9f0db000
   repo: https://go.googlesource.com/crypto.git
   subpackages:
   - ssh/terminal
 - name: golang.org/x/image
-  version: 3fc05d484e9f77dd51816890e05f2602e4ca4d65
+  version: 33659d3de4f578c2f0c64af782d17fa8688d643f
   repo: https://chromium.googlesource.com/external/github.com/golang/image.git
   subpackages:
   - bmp
@@ -417,19 +417,19 @@ imports:
   subpackages:
   - cmd/gomobile
 - name: golang.org/x/net
-  version: 1da14a5a36f220ea3f03470682b737b1dfd5de22
+  version: d28f0bde5980168871434b95cfc858db9f2a7a99
   repo: https://go.googlesource.com/net.git
   subpackages:
   - context
   - context/ctxhttp
 - name: golang.org/x/oauth2
-  version: 9f3314589c9a9136388751d9adae6b0ed400978a
+  version: 0f29369cfe4552d0e4bcddc57cc75f4d7e672a33
   repo: https://go.googlesource.com/oauth2.git
   subpackages:
   - google
   - jwt
 - name: golang.org/x/sync
-  version: 56d357773e8497dfd526f0727e187720d1093757
+  version: 112230192c580c3556b8cee6403af37a4fc5f28c
   repo: https://go.googlesource.com/sync.git
   subpackages:
   - errgroup
@@ -440,10 +440,10 @@ imports:
   - unix
   - windows
 - name: golang.org/x/text
-  version: f4905fbd45b6790792202848439271c74074bbfd
+  version: 342b2e1fbaa52c93f31447ad2c6abc048c63e475
   repo: https://go.googlesource.com/text.git
 - name: golang.org/x/tools
-  version: 76038274be7a01841c956b392153ceea3758f3ab
+  version: 6fea9ef05e7acc76b65a0e3ff75325223f999e43
   repo: https://go.googlesource.com/tools.git
   subpackages:
   - cmd/callgraph
@@ -456,7 +456,7 @@ imports:
   - cmd/oracle
   - cmd/stringer
 - name: google.golang.org/api
-  version: 9e7f2a839bfefc34110ebbc321850d5a7ad1ebd4
+  version: 99157d28da3440ab21f030f8ea3c2b8143a311bd
   repo: https://code.googlesource.com/google-api-go-client.git
   subpackages:
   - bigquery/v2
@@ -471,7 +471,7 @@ imports:
   - support/bundler
   - taskqueue/v1beta2
 - name: google.golang.org/appengine
-  version: 54a98f90d1c46b7731eb8fb305d2a321c30ef610
+  version: b2f4a3cf3c67576a2ee09e1fe62656a5086ce880
   repo: https://chromium.googlesource.com/external/github.com/golang/appengine.git
   subpackages:
   - cmd/aedeploy
@@ -485,13 +485,13 @@ imports:
   - urlfetch
   - user
 - name: google.golang.org/genproto
-  version: d1146b9035b912113a38af3b138eb2af567b2c67
+  version: a7e196e89fd3a3c4d103ca540bd5dac3a736e375
   repo: https://chromium.googlesource.com/external/github.com/google/go-genproto.git
   subpackages:
   - googleapis/...
   - protobuf/...
 - name: google.golang.org/grpc
-  version: 5b263177f251e299a28f4728483976864a08e509
+  version: fc15416d24edaf56900943557d460bbf9f7f739a
   repo: https://chromium.googlesource.com/external/github.com/grpc/grpc-go.git
   subpackages:
   - codes
