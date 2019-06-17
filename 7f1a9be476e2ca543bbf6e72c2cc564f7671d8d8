@@ -408,6 +408,30 @@
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59ce39e3_c40f138c",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T21:47:27Z",
+      "side": 1,
+      "message": "No, it\u0027s just inconsistent with the comment, which says:\n\n  # Assumtions for disabled tests in this query are:\n  # 1. A disabled test should have [\u0027SKIP\u0027] for run.actual",
+      "parentUuid": "a7c25612_8e1b5d40",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
