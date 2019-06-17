@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d22aec19_e0e27640",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-17T19:30:56Z",
+      "side": 1,
+      "message": "Missed adding buildbot_info.master_name and buildbot_info.builder_number should be buildbot_info.build_number. I will upload change after next round of reviews",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
