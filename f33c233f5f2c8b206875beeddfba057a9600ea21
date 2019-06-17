@@ -22,6 +22,30 @@
       "revId": "f33c233f5f2c8b206875beeddfba057a9600ea21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b169a9b_f97d82cd",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-17T20:46:03Z",
+      "side": 1,
+      "message": "This text fixture comment is pointing at the next line (if !b.TWait etc). The change in this CL is independent of the test fixture.\n\nI suppose I could also put a Wait prior to the select and make requests a buffered channel. I\u0027m not sure how deterministic a golang select statement is though between a read from a buffered channel with data versus a default case. Am I guaranteed to read any available buffered data prior to taking the default case?",
+      "parentUuid": "7eafa9d7_1df71a80",
+      "range": {
+        "startLine": 183,
+        "startChar": 7,
+        "endLine": 184,
+        "endChar": 55
+      },
+      "revId": "f33c233f5f2c8b206875beeddfba057a9600ea21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
