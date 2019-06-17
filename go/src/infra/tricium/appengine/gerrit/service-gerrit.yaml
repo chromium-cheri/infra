@@ -1,0 +1,12 @@
+service: gerrit
+runtime: go112
+
+handlers:
+
+- url: /internal.*
+  script: auto
+  secure: always
+
+- url: /gerrit/internal/.*
+  script: auto
+  secure: always

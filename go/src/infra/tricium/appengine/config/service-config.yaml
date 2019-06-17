@@ -1,0 +1,12 @@
+service: config
+runtime: go112
+
+handlers:
+
+- url: /internal.*
+  script: auto
+  secure: always
+
+- url: /.*
+  script: admin
+  secure: always

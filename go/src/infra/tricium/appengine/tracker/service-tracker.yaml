@@ -1,0 +1,12 @@
+service: tracker
+runtime: go112
+
+handlers:
+
+- url: /internal.*
+  script: auto
+  secure: always
+
+- url: /tracker/internal/.*
+  script: auto
+  secure: always

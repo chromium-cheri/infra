@@ -2,8 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Package tracker implements HTTP handlers for the tracker module.
-package tracker
+package main
 
 import (
 	"net/http"

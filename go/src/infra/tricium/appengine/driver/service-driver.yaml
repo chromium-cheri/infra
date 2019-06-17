@@ -1,0 +1,16 @@
+service: driver
+runtime: go112
+
+handlers:
+
+- url: /internal.*
+  script: auto
+  secure: always
+
+- url: /driver/internal/.*
+  script: auto
+  secure: always
+
+- url: /_ah/push-handlers/notify
+  script: auto
+  secure: always

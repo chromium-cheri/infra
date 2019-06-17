@@ -1,29 +1,19 @@
-application: chrome-infra-tricium-dev
 dispatch:
-
 - url: "*/launcher/*"
   module: launcher
-
 - url: "*/push-handlers/notify"
   module: driver
-
 - url: "*/driver/*"
   module: driver
-
 - url: "*/gerrit/*"
   module: gerrit
-
 - url: "*/tracker/*"
   module: tracker
-
 - url: "*/config/*"
   module: config
-
 - url: "*/rpcexplorer/*"
   module: static
-
 - url: "*/static/*"
   module: static
-
 - url: "*/*"
   module: default

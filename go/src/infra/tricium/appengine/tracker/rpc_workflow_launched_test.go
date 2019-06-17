@@ -2,16 +2,14 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-package tracker
+package main
 
 import (
 	"testing"
 
-	"golang.org/x/net/context"
-
-	ds "go.chromium.org/gae/service/datastore"
-
 	. "github.com/smartystreets/goconvey/convey"
+	ds "go.chromium.org/gae/service/datastore"
+	"golang.org/x/net/context"
 
 	admin "infra/tricium/api/admin/v1"
 	"infra/tricium/api/v1"

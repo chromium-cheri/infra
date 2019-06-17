@@ -1,7 +1,5 @@
-application: chrome-infra-tricium-dev
-module: static
-runtime: go
-api_version: go1
+service: static
+runtime: go112
 
 handlers:
 - url: /static

@@ -1,19 +1,15 @@
-application: tricium-dev
-module: default
-runtime: go
-api_version: go1
+service: default
+runtime: go112
 
 handlers:
 
 - url: /internal/.*
-  script: _go_app
+  script: auto
   secure: always
-  login: admin
 
 - url: /_ah/push-handlers/.*
-  script: _go_app
+  script: auto
   secure: always
-  login: admin
 
 - url: /src
   static_dir: ui/build/default/src/
@@ -24,8 +20,5 @@ handlers:
   secure: always
 
 - url: /.*
-  script: _go_app
+  script: auto
   secure: always
-
-skip_files:
-  - ui/node_modules/
