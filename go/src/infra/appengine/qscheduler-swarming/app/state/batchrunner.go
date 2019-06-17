@@ -176,6 +176,12 @@ func (b *BatchRunner) collectForBatch(ctx context.Context, nb *batch) {
 				// Requests channel is closed, stop collecting.
 				return
 			}
+			select {
+			case <-r.ctx.Done():
+				// Request is already cancelled, don't include it in batch.
+				continue
+			default:
+			}
 			nb.append(r)
 			<-b.tBatchWait
 		case <-clock.After(ctx, 100*time.Millisecond):

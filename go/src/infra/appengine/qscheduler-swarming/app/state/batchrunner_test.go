@@ -128,3 +128,56 @@ func TestBatcherBehavior(t *testing.T) {
 		})
 	})
 }
+
+func TestBatcherCancelledRequest(t *testing.T) {
+	Convey("Given a testing context with a scheduler pool, and a batcher for that pool", t, func() {
+		ctx := gaetesting.TestingContext()
+		poolID := "pool 1"
+		store := state.NewStore(poolID)
+		s := types.NewQScheduler(poolID, time.Now(), scheduler.NewConfig())
+		store.Save(ctx, s)
+
+		batcher := state.NewBatchRunnerForTest()
+		batcher.Start(store)
+		defer batcher.Close()
+
+		Convey("and 3 requests, the second of which is cancelled", func() {
+			s := &[]string{}
+			operationA := func(_ context.Context, _ *types.QScheduler, _ scheduler.EventSink) error {
+				temp := append(*s, "A")
+				s = &temp
+				return nil
+			}
+			operationB := func(_ context.Context, _ *types.QScheduler, _ scheduler.EventSink) error {
+				temp := append(*s, "B")
+				s = &temp
+				return nil
+			}
+
+			wg := sync.WaitGroup{}
+			wg.Add(3)
+
+			// First request will be the master, expected to completed.
+			go func() {
+				<- batcher.RunOperation(ctx, operationA, state.BatchPriorityNotify)
+				wg.Done()
+			}()
+			batcher.TBatchWait(1)
+
+			// Second request will be cancelled prior to being included in a
+			// batch.
+			cancellableCtx, cancel := context.WithCancel(ctx)
+			cancel()
+			go func() {
+				batcher.RunOperation(cancellableCtx, operationB, state.BatchPriorityNotify)
+			}()
+			
+
+
+
+
+
+
+		})
+	})
+}
