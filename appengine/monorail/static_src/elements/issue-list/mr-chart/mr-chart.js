@@ -90,24 +90,41 @@ export default class MrChart extends LitElement {
         font-weight: bold;
         color: orange;
       }
-      div#options .align {
+      div.align {
         display: flex;
       }
-      div#options .align #frequency {
+      div.align #frequency {
         display: inline-block;
         width: 40%;
       }
-      div#options .align #frequency #two-toggle {
+      div.align #frequency #two-toggle {
         font-size: 95%;
         text-align: center;
         margin-bottom: 5px;
       }
-      div#options .align .time {
+      div.align .time {
         display: inline-block;
         width: 60%;
       }
-      div#options .align #prediction {
+      div.align #prediction {
         width: 100%;
+      }
+      a.menu {
+        font-size: 12px;
+        box-sizing: border-box;
+        text-decoration: none;
+        white-space: nowrap;
+        display: block;
+        width: 100%;
+        padding: 0.25em 8px;
+        transition: 0.2s background ease-in-out;
+      }
+      .menu a {
+        cursor: pointer;
+        color: var(--chops-link-color);
+      }
+      .menu a:hover {
+        background: hsl(0, 0%, 90%);
       }
       .choice {
         padding: 4px 10px;
@@ -118,6 +135,9 @@ export default class MrChart extends LitElement {
       }
       .choice.checked {
         background: var(--chops-blue-50);
+      }
+      .choice.groupby {
+        border-radius: 50vh;
       }
       p .warning-message {
         display: none;
@@ -144,7 +164,31 @@ export default class MrChart extends LitElement {
 
   render() {
     const doneLoading = this.progress === 1;
+
     return html`
+      <div class="align">
+          <div id="two-toggle">
+            Group by:
+            <mr-dropdown id=label class=menu .text=${'Label'}>
+            <a class='menu' @click="${this._setGroupBy.bind(this, 'label', 'Type')}">
+              Type
+            </a>
+            <a class='menu' @click="${this._setGroupBy.bind(this, 'label', 'Priority')}">
+              Priority
+            </a>
+            <a class='menu' @click="${this._setGroupBy.bind(this, 'label', 'Queue')}">
+              Queue
+            </a>
+            <a class='menu' @click="${this._setGroupBy.bind(this, 'label', 'Milestone')}">
+              Milestone
+            </a>
+            <a class='menu' @click="${this._setGroupBy.bind(this, '', 'Label')}">
+              None
+            </a>
+            </mr-dropdown>
+            </div>
+          </div>
+      </div>
       <chops-chart
         type="line"
         .options=${CHART_OPTIONS}
@@ -249,6 +293,8 @@ export default class MrChart extends LitElement {
     this.endDate = MrChart.getEndDate();
     this.startDate = MrChart.getStartDate(this.endDate, DEFAULT_NUM_DAYS);
     this.predRange = predRangeType.HIDE;
+    this.groupby = '';
+    this.labelPrefix = '';
   }
 
   async connectedCallback() {
@@ -351,53 +397,118 @@ export default class MrChart extends LitElement {
     const params = MrChart.getSearchParams();
     const query = params.get('q');
     const cannedQuery = params.get('can');
-    const message = {
+    let message = {
       timestamp: timestamp,
       projectName: this.projectName,
       query: query,
       cannedQuery: cannedQuery,
     };
+    if (this.groupby !== '') {
+      message['groupBy'] = this.groupby;
+      if (this.groupby === 'label') {
+        message['labelPrefix'] = this.labelPrefix;
+      }
+    }
     const response = await prpcClient.call('monorail.Issues',
       'IssueSnapshot', message);
+    const issues = response.snapshotCount.reduce((map, curr) => {
+        if (curr.dimension != undefined) {
+          if (this.groupby === '') {
+            map.set('Issue Count', curr.count);
+          } else {
+            map.set(curr.dimension, curr.count);
+          }
+        }
+        return map;
+      }, new Map());
     return {
       date: timestamp * 1000,
-      issues: response.snapshotCount[0].count || 0,
+      issues: issues,
       unsupportedField: response.unsupportedField,
       searchLimitReached: response.searchLimitReached,
     };
   }
 
   _chartData(indices, values) {
-    // Hide prediction.
-    if (this.predRange === predRangeType.HIDE) {
+    // Generate a map of each data line with type {dimension:string, value:array}.
+    let mapValues = new Map();
+    for (let i = 0; i < values.length; i++) {
+      if (values[i] != undefined) {
+        values[i].forEach((value, key, map) => {
+          mapValues.set(key, []);}
+        );
+      }
+    }
+    // Count the number of 0 or undefined data points.
+    let count = 0;
+    for (let i = 0; i < values.length; i++) {
+      if (values[i] != undefined) {
+        if (values[i].size === 0) {
+          count++;
+        }
+        // Set none-existing data points 0.
+        mapValues.forEach((value, key, map) => {
+          mapValues.set(key, value.concat([values[i].get(key) || 0]));
+        });
+      } else {
+        count++;
+      }
+    }
+    // Check if any positive valued data exist.
+    if (count === values.length) {
       return {
         type: 'line',
         labels: indices,
         datasets: [{
-          label: 'Issue count',
+          label: this.labelPrefix,
+          data: Array(indices.length).fill(0),
           backgroundColor: 'rgb(54, 162, 235)',
           borderColor: 'rgb(54, 162, 235)',
-          data: values,
           showLine: true,
           fill: false,
         }],
       };
     }
 
-    const [originalData, predictedData, maxData, minData] =
-      MrChart.getAllData(indices, values, this.dateRange, this.predRange, this.frequency);
+    let arrayValues = [];
+    mapValues.forEach((value, key, map) => {
+      arrayValues.push({
+        label: key, 
+        data: value,
+        backgroundColor: 'rgb(54, 162, 235)',
+        borderColor: 'rgb(54, 162, 235)',
+        showLine: true,
+        fill: false,
+      });
+    });
+    if (this.predRange === predRangeType.HIDE) {
+      return {
+        type: 'line',
+        labels: indices,
+        datasets: arrayValues,
+      };
+    } else {
+      return _predictedData();
+    }
+  }
 
-    return {
-      type: 'scatter',
-      datasets: [{
-        label: 'Issue count',
+  // Generate prediction data.
+  _predictedData() {
+    let predictedValues = [];
+    let originalData, predictedData, maxData, minData;
+    for (let i = 0; i < arrayValues.length; i++) {
+      [originalData, predictedData, maxData, minData] =
+        MrChart.getAllData(indices, arrayValues[i]['data'], this.dateRange, 
+          this.predRange, this.frequency);
+      predictedValues = predictedValues.concat([{
+        label: arrayValues[i]['label'],
         backgroundColor: 'rgb(54, 162, 235)',
         borderColor: 'rgb(54, 162, 235)',
         data: originalData,
         showLine: true,
         fill: false,
       },{
-        label: 'Issue count prediction',
+        label: arrayValues[i]['label'].concat(' prediction'),
         backgroundColor: 'rgb(54, 162, 235)',
         borderColor: 'rgb(54, 162, 235)',
         borderDash: [5, 5],
@@ -406,7 +517,7 @@ export default class MrChart extends LitElement {
         showLine: true,
         fill: false,
       },{
-        label: 'Issue count lower error',
+        label: arrayValues[i]['label'].concat(' lower error'),
         backgroundColor: 'rgb(210, 228, 239)',
         borderColor: 'rgb(54, 162, 235)',
         borderDash: [5, 5],
@@ -416,7 +527,7 @@ export default class MrChart extends LitElement {
         hidden: true,
         fill: false,
       },{
-        label: 'Issue count upper error',
+        label: arrayValues[i]['label'].concat(' upper error'),
         backgroundColor: 'rgb(210, 228, 239)',
         borderColor: 'rgb(54, 162, 235)',
         borderDash: [5, 5],
@@ -424,9 +535,25 @@ export default class MrChart extends LitElement {
         pointRadius: 0,
         showLine: true,
         hidden: true,
-        fill: '2',
-      }],
+        fill: '-1',
+      }]);
+    }
+    return {
+      type: 'scatter',
+      datasets: predictedValues,
     };
+  }
+
+  _setGroupBy(label, prefix) {
+    this.shadowRoot.getElementById('label').text = prefix;
+    if (label === 'label') {
+      this.groupby = label;
+      this.labelPrefix = prefix;
+    }
+    else {
+      this.groupby = label;
+    }
+    this._fetchData();
   }
 
   // Change date range and frequency based on button clicked.
