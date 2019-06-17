@@ -17,6 +17,9 @@ package state
 import (
 	"context"
 	"sync"
+	"time"
+
+	"go.chromium.org/luci/common/clock"
 
 	"infra/appengine/qscheduler-swarming/app/state/types"
 	"infra/qscheduler/qslib/scheduler"
@@ -157,7 +160,15 @@ func (b *BatchRunner) runRequestsInBatches(store *Store) {
 		nb.append(r)
 		<-b.tBatchWait
 
-		// Read from b.requests and enqueue as many as possible, without blocking.
+		// Read from b.requests and enqueue as many as possible, blocking
+		// for 100ms.
+		// Note: The 100ms blocking wait is to make the batch greedy enough to
+		// expand to the full number of concurrent batches. This is a workaround
+		// for crbug.com/974886 and crbug.com/974887
+		//
+		// TODO(akeshet): Stop blocking once batch size reaches current
+		// appengine limit of 10.
+		// TODO(akeshet): Make this behavior configurable.
 	enqueue:
 		for {
 			select {
@@ -168,8 +179,8 @@ func (b *BatchRunner) runRequestsInBatches(store *Store) {
 				}
 				nb.append(r)
 				<-b.tBatchWait
-			default:
-				// Block on b.requests reads if we are in a test fixgure and
+			case <-clock.After(ctx, 100*time.Millisecond):
+				// Block on b.requests reads if we are in a test fixture and
 				// are currently waiting on requests to be batched.
 				if !b.tWait {
 					break enqueue
