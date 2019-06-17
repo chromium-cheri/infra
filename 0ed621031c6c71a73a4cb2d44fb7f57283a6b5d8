@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9425211d_da01d1ce",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T16:24:23Z",
+      "side": 1,
+      "message": "This line should come before line 22.",
+      "range": {
+        "startLine": 27,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 30
+      },
+      "revId": "0ed621031c6c71a73a4cb2d44fb7f57283a6b5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47f6fec3_eaae7ab7",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T16:24:23Z",
+      "side": 1,
+      "message": "I think you can directly use |if not flake_occurrences|\nhttps://stackoverflow.com/questions/53513/how-do-i-check-if-a-list-is-empty",
+      "revId": "0ed621031c6c71a73a4cb2d44fb7f57283a6b5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35fcecc0_db4f1d00",
+        "filename": "appengine/findit/handlers/flake/detection/test/flake_detection_utils_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-17T16:24:23Z",
+      "side": 1,
+      "message": "Not this CL\u0027s fault, but I\u0027m pretty concerned about the patterns we\u0027re following to write tests, this should be a relatively simple change, however, requires 300+ lines of code to add a new test, this pattern will essentially make the tests very hard to maintain and modify in the future; at some point, we should probably refactor those logic into a few easy to use test helpers.",
+      "revId": "0ed621031c6c71a73a4cb2d44fb7f57283a6b5d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
