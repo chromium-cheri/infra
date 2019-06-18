@@ -785,6 +785,30 @@
     },
     {
       "key": {
+        "uuid": "245a7b7d_b2f2a19a",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-18T15:23:53Z",
+      "side": 1,
+      "message": "The variable CmdPublish is a subcommands.Command. It is not merely describing a CLI, it\u0027s implementing it. So the docstring is a lie. If you have something more accurate than implements to offer, go ahead.",
+      "parentUuid": "d1f54bd9_7abb97bf",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "426a5cc9_351ab0e4",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
         "patchSetId": 6
