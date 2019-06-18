@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "36ff0c3b_c4c5cbe2",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/test/compile_api_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-18T18:54:47Z",
+      "side": 1,
+      "message": "Add a comment here, as this seems counter-intuitive",
+      "revId": "6846cd3de78383795e3d0ab48b3911e65b92f588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e0a3eb5_bca84e47",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-18T18:54:47Z",
+      "side": 1,
+      "message": "Maybe explain here what it takes for a given step to be considered a compile step. It\u0027s hard to understand from the code alone.",
+      "revId": "6846cd3de78383795e3d0ab48b3911e65b92f588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87b57edf_c624610a",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-18T18:54:47Z",
+      "side": 1,
+      "message": "Maybe mention that this is added to make the signature compatible with other project, but it\u0027s not used here. The underscore implies it, but the explanation would be helpful",
+      "revId": "6846cd3de78383795e3d0ab48b3911e65b92f588",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
