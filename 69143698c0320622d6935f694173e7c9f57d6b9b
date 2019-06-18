@@ -2,6 +2,75 @@
   "comments": [
     {
       "key": {
+        "uuid": "682a78eb_3e9f132c",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-18T18:43:54Z",
+      "side": 1,
+      "message": "Nit: _DEFAULT_LUCI_PROJECT?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a56e1f_c3729373",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-18T18:43:54Z",
+      "side": 1,
+      "message": "Do you expect to use this function elsewhere?\n\nIf not I would suggest inline it, like below:\n\ndef _RemoveNoLongerDisabledTests(local_tests):\n  \"\"\"Removes test variants which are no longer disabled from Datastore.\"\"\"\n  def is_test_disabled(disabled_test_key, disabled_test_variant):\n    if disabled_test_key in local_tests and disabled_test_variant in local_tests[disabled_test_key].disabled_variants:\n  return True\n\nreturn False\n  ...",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2891199_2dda4bab",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-18T18:43:54Z",
+      "side": 1,
+      "message": "I would suggest to change this function to\n\nif disabled_test_key in local_tests and disabled_test_variant in local_tests[disabled_test_key].disabled_variants:\n  return True\n\nreturn False\n\nTo remove nested condition.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18a5f6cf_fde1c86d",
         "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
         "patchSetId": 6
@@ -14,6 +83,30 @@
       "side": 1,
       "message": "Should I keep the new line?",
       "parentUuid": "5e729cf2_29968d7c",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd0736d7_358a71b3",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-18T18:43:54Z",
+      "side": 1,
+      "message": "You should keep the new line but remove the space.",
+      "parentUuid": "18a5f6cf_fde1c86d",
       "range": {
         "startLine": 17,
         "startChar": 0,
