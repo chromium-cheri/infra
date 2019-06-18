@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "6ecf9231_10ccc1c3",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-18T19:27:54Z",
+      "side": 1,
+      "message": "Ah. Forgot that Receive is blocking. Can still work by launching Receive in its own routine, see below.\n\nThere is still a goroutine leak in the code as written. If the context is cancelled prior to receiving the necessary number of messages, then receive will return, but nothing ever closes the messages channel, so the goroutine hangs.\n\nIt\u0027s also not obvious from reading this that there isn\u0027t a concurrency issue between writes to storedMessages in this goroutine and reads from it on line 140. It might be safe, but it isn\u0027t obviously safe as it would be if only a single goroutine ever made reads or writes to storedMessages as in the channel reader approach.\n\nerrs :\u003d make(chan err, 1)\ngo func() {\n   errs \u003c- sub.Receive(...)\n}()\nfor {\n   select {\n       \u003csame 2 cases as above\u003e\n       case err :\u003d \u003c- errs:\n          return nil, err\n   }\n}\n\nThere\u0027s probably a still cleaner channel-reader approach than this.\n\nAll of this nontrivial logic will require a test. You\u0027ll need to extract your interaction with pubsub.Client into an interface so you can provide a fake Client implementation in your tests.",
+      "parentUuid": "4cf5c938_347747cb",
+      "revId": "a46d5702cf251f888c17f49b3e53c91a7794e3c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6f1bfc4c_acfbdc08",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 9
