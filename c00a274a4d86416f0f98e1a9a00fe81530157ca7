@@ -285,6 +285,24 @@
     },
     {
       "key": {
+        "uuid": "825bfef5_2329ddc7",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-18T00:09:56Z",
+      "side": 1,
+      "message": "This is already covered in the go review wiki: https://github.com/golang/go/wiki/CodeReviewComments#named-result-parameters\n\nbare returns are more trouble than they\u0027re worth. They should be used in short functions and/or unusual circumstances. More often than not, the right answer is to split your function into more cohesive functions.",
+      "parentUuid": "09ff1f84_ce3756a3",
+      "revId": "c00a274a4d86416f0f98e1a9a00fe81530157ca7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8657a887_93d055d2",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 5
