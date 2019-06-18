@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "cf9c1d02_f69bfcf8",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-18T19:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fe8227b5_c8efbd10",
+      "range": {
+        "startLine": 352,
+        "startChar": 28,
+        "endLine": 352,
+        "endChar": 41
+      },
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d6fa6a4a_f5240f66",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 8
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "6170b585_de9314fe",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-18T19:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6fa6a4a_f5240f66",
+      "range": {
+        "startLine": 59,
+        "startChar": 66,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a9be1f46_ca85bb84",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 8
@@ -83,6 +131,24 @@
       "writtenOn": "2019-06-18T00:35:34Z",
       "side": 1,
       "message": "Curious: where did these colors come from?",
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "628192b2_fa8e8e68",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-18T19:18:54Z",
+      "side": 1,
+      "message": "Using random nice colors found online, which seems to behave better at this point. Might change later",
+      "parentUuid": "a9be1f46_ca85bb84",
       "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -106,6 +172,24 @@
     },
     {
       "key": {
+        "uuid": "5f6c3806_0702adc6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-18T19:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12c25ea0_c1d76529",
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ba0e5346_ce60b924",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 8
@@ -120,6 +204,24 @@
       "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d1dd38_fabef216",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-18T19:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0e5346_ce60b924",
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -143,6 +245,30 @@
       "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cc5c9db_ad156b31",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-18T19:18:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ba2ec1a_3ae4217f",
+      "range": {
+        "startLine": 401,
+        "startChar": 27,
+        "endLine": 401,
+        "endChar": 29
+      },
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
