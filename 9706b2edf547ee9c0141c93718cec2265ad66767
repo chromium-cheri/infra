@@ -22,6 +22,29 @@
       "revId": "9706b2edf547ee9c0141c93718cec2265ad66767",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fff69664_a6dfea90",
+        "filename": "appengine/monorail/third_party/pyasn1_modules",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1116794
+      },
+      "writtenOn": "2019-06-18T04:23:28Z",
+      "side": 1,
+      "message": "I renamed pyasn1-modules to pyasn1_modules in https://chromium-review.googlesource.com/c/infra/luci/luci-py/+/1656512.\n\nShould it keep as it is?",
+      "range": {
+        "startLine": 1,
+        "startChar": 48,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "9706b2edf547ee9c0141c93718cec2265ad66767",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
