@@ -19,6 +19,121 @@
     },
     {
       "key": {
+        "uuid": "cb2dfc0c_d3bce258",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T21:55:44Z",
+      "side": 1,
+      "message": "Nit: semicolon here and below",
+      "range": {
+        "startLine": 60,
+        "startChar": 44,
+        "endLine": 60,
+        "endChar": 45
+      },
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aa3e6ce_e355f318",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T21:55:44Z",
+      "side": 1,
+      "message": "It might be better to use ems or rems for this - e.g. margin-top: 2rem;",
+      "range": {
+        "startLine": 117,
+        "startChar": 20,
+        "endLine": 117,
+        "endChar": 24
+      },
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a80fa929_33d0e8a1",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T21:55:44Z",
+      "side": 1,
+      "message": "Where does this appear in the UI? I don\u0027t see this class name in this diff.",
+      "range": {
+        "startLine": 156,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 17
+      },
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7f18848_19c06df7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T21:55:44Z",
+      "side": 1,
+      "message": "Nit: space in-between : and 1",
+      "range": {
+        "startLine": 163,
+        "startChar": 15,
+        "endLine": 163,
+        "endChar": 16
+      },
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fca7681c_c9fec828",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T21:55:44Z",
+      "side": 1,
+      "message": "Would it still work if you were slightly trickier and did:\n\n    ${(e) \u003d\u003e doneLoading \u0026\u0026 this._setLabelPrefix(e)}",
+      "range": {
+        "startLine": 190,
+        "startChar": 20,
+        "endLine": 190,
+        "endChar": 73
+      },
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "444d3c08_b4460162",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 14
@@ -53,6 +168,46 @@
         "endLine": 449,
         "endChar": 23
       },
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ac9a722_872f95f7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T21:55:44Z",
+      "side": 1,
+      "message": "Triple equals here too",
+      "range": {
+        "startLine": 458,
+        "startChar": 20,
+        "endLine": 458,
+        "endChar": 22
+      },
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5784338_f158e3dc",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T21:55:44Z",
+      "side": 1,
+      "message": "Is there a chance this line could get an invalid string? In that case can you guard against that?",
       "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
