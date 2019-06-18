@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ef1d2c5a_999a2a10",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7576769d_f0e1d4ae",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 22
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c0ec8bc7_fe7b2d1f",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 5
@@ -72,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "ced7fdd9_b15ccf62",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ec8bc7_fe7b2d1f",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 24
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8d860236_99e190c1",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 5
@@ -86,6 +134,24 @@
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08581ab2_83dcab8b",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d860236_99e190c1",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -112,6 +178,30 @@
     },
     {
       "key": {
+        "uuid": "a142aae3_0b3fbd51",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b6c2ec8_4c229f2d",
+      "range": {
+        "startLine": 73,
+        "startChar": 5,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aef4bdc2_12906185",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 5
@@ -132,6 +222,30 @@
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e1c3d18_ee4586db",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aef4bdc2_12906185",
+      "range": {
+        "startLine": 91,
+        "startChar": 8,
+        "endLine": 91,
+        "endChar": 9
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -158,6 +272,30 @@
     },
     {
       "key": {
+        "uuid": "b433e107_894a617d",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Valid concern. I have added the paging here.",
+      "parentUuid": "2c433b57_2e81ed4b",
+      "range": {
+        "startLine": 101,
+        "startChar": 19,
+        "endLine": 101,
+        "endChar": 41
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4908eb57_4c0d8cba",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 5
@@ -178,6 +316,30 @@
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "368d737c_8888a342",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Good point. Since we are expanding the use of DisabledTest to be Test, we should not delete the entities. I will remove this code.",
+      "parentUuid": "4908eb57_4c0d8cba",
+      "range": {
+        "startLine": 123,
+        "startChar": 0,
+        "endLine": 124,
+        "endChar": 46
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -204,6 +366,30 @@
     },
     {
       "key": {
+        "uuid": "e776a7b7_8f0236c3",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "790231e7_93f1a6fd",
+      "range": {
+        "startLine": 138,
+        "startChar": 17,
+        "endLine": 138,
+        "endChar": 27
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e601947b_049b06f6",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 5
@@ -227,6 +413,30 @@
     },
     {
       "key": {
+        "uuid": "90d0a257_df90ea5e",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "That was exactly my concern. Thanks for the pointer :)",
+      "parentUuid": "e601947b_049b06f6",
+      "range": {
+        "startLine": 165,
+        "startChar": 0,
+        "endLine": 169,
+        "endChar": 64
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5b3f5d3_a19bfda7",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 5
@@ -244,6 +454,47 @@
         "endLine": 172,
         "endChar": 45
       },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f915985_be847a70",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b3f5d3_a19bfda7",
+      "range": {
+        "startLine": 172,
+        "startChar": 34,
+        "endLine": 172,
+        "endChar": 45
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fa39e8b3_ebb03aba",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Are we going to run into the problem that get_multi will return more than we can store in local_memory here if we retrieve every test entity that was found in the bigtable query?",
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -273,6 +524,30 @@
     },
     {
       "key": {
+        "uuid": "55b6eac5_99bbe1dc",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "A disabled_variant are the characteristics of the test run for which the test was disabled. As of now. We only support configurations. We hope to add more such as memory flags in the future.\nI added some comments which I hope give some more insight to this.",
+      "parentUuid": "1f9f8f7e_77d66054",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 56
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6cfcaab_ad679706",
         "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
         "patchSetId": 5
@@ -290,6 +565,24 @@
     },
     {
       "key": {
+        "uuid": "227bbe2b_302a32ea",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6cfcaab_ad679706",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3e17986f_d6080a05",
         "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
         "patchSetId": 5
@@ -301,6 +594,30 @@
       "writtenOn": "2019-06-17T20:49:46Z",
       "side": 1,
       "message": "Are these whitespaces intentional?",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0799e35_fdd1ef49",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "I couldn\u0027t figure out how to toggle comments with (#) instead of (--). So i did it manually in order to keep it in the same format as the other files in this directory. Do you suggest an alternative way to address this?",
+      "parentUuid": "3e17986f_d6080a05",
       "range": {
         "startLine": 1,
         "startChar": 0,
@@ -330,6 +647,24 @@
     },
     {
       "key": {
+        "uuid": "568d78d3_a75662fe",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d22aec19_e0e27640",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4ab62e27_e9c156ef",
         "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
         "patchSetId": 5
@@ -341,6 +676,24 @@
       "writtenOn": "2019-06-17T20:49:46Z",
       "side": 1,
       "message": "You can copy paste your query to here: https://pantheon.corp.google.com/bigquery?organizationId\u003d433637338589\u0026project\u003dfindit-for-me, and then click on \u0027More\u0027 -\u003e \u0027Format\u0027 to format the query.",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cefbd03e_8c1bec39",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "I didn\u0027t realize there was a format option there. Thanks for the pointer!",
+      "parentUuid": "4ab62e27_e9c156ef",
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -361,6 +714,24 @@
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d6bede3_f9709004",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "Interesting. I did notice a bit of that behavior when I was executing some queries. Thanks for pointing me to this resource. I was just looking for a big enough time frame that will guarantee all current disabled tests would show up in the query. I think I will keep the query the same and update the comment.",
+      "parentUuid": "bb3cd77c_8b3ea9f1",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -432,6 +803,30 @@
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdcd7336_c8aa1737",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T00:06:47Z",
+      "side": 1,
+      "message": "For our purposes it could be either. I updated the comment above to explain disabled tests in terms of run.expected for consistency.",
+      "parentUuid": "4d6545b4_55bf73e6",
+      "range": {
+        "startLine": 10,
+        "startChar": 25,
+        "endLine": 10,
+        "endChar": 33
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
