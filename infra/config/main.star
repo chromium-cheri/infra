@@ -24,6 +24,7 @@ Includes CI configs for the following subprojects:
   * https://chromium.googlesource.com/infra/luci/luci-py
   * https://chromium.googlesource.com/infra/luci/recipes-py
   * https://chromium.googlesource.com/infra/testing/expect_tests
+  * https://chromium.googlesource.com/infra/rotang.git
 """
 
 lucicfg.check_version('1.7.8', 'Please update depot_tools')
@@ -150,5 +151,6 @@ exec('//subprojects/luci-gae.star')
 exec('//subprojects/luci-go.star')
 exec('//subprojects/luci-py.star')
 exec('//subprojects/recipe_engine.star')
+exec('//subprojects/rotang.star')
 exec('//subprojects/tarballs.star')
 exec('//subprojects/wpt.star')
