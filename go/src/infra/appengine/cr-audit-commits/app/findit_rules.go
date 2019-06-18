@@ -106,6 +106,11 @@ func countAuthoredBy(ctx context.Context, rc *RelevantCommit, cutoff time.Time, 
 func AutoCommitsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "AutoCommitsPerDay"
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, result.RuleName)
+	if prevResult != nil && prevResult.RuleResultStatus != rulePending {
+		return prevResult
+	}
 	cutoff := rc.CommitTime.Add(time.Duration(-24) * time.Hour)
 	autoCommits := countCommittedBy(ctx, rc, cutoff, ap.TriggeringAccount)
 	if autoCommits > MaxAutoCommitsPerDay {
@@ -125,6 +130,11 @@ func AutoCommitsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit,
 func AutoRevertsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "AutoRevertsPerDay"
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, result.RuleName)
+	if prevResult != nil && prevResult.RuleResultStatus != rulePending {
+		return prevResult
+	}
 	cutoff := rc.CommitTime.Add(time.Duration(-24) * time.Hour)
 	autoReverts := countAuthoredBy(ctx, rc, cutoff, ap.TriggeringAccount)
 	if autoReverts > MaxAutoRevertsPerDay {
@@ -143,6 +153,11 @@ func AutoRevertsPerDay(ctx context.Context, ap *AuditParams, rc *RelevantCommit,
 func CulpritAge(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "CulpritAge"
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, result.RuleName)
+	if prevResult != nil && prevResult.RuleResultStatus != rulePending {
+		return prevResult
+	}
 
 	_, culprit := getRevertAndCulpritChanges(ctx, ap, rc, cs)
 	if culprit == nil {
@@ -190,6 +205,11 @@ func CulpritAge(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Cl
 func CulpritInBuild(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "CulpritInBuild"
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, result.RuleName)
+	if prevResult != nil && prevResult.RuleResultStatus != rulePending {
+		return prevResult
+	}
 
 	if isFlakeRevert(rc.CommitMessage) {
 		// Bypass this rule for reverts of culprits of flake failures.
@@ -272,6 +292,11 @@ func getRevertAndCulpritChanges(ctx context.Context, ap *AuditParams, rc *Releva
 func FailedBuildIsAppropriateFailure(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "FailedBuildIsAppropriateFailure"
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, result.RuleName)
+	if prevResult != nil && prevResult.RuleResultStatus != rulePending {
+		return prevResult
+	}
 	failableStepName := getFailedSteps(rc.CommitMessage)
 
 	buildURL, failedBuildInfo := getFailedBuild(ctx, cs.milo, rc)
@@ -305,6 +330,11 @@ func FailedBuildIsAppropriateFailure(ctx context.Context, ap *AuditParams, rc *R
 func RevertOfCulprit(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "RevertOfCulprit"
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, result.RuleName)
+	if prevResult != nil && prevResult.RuleResultStatus != rulePending {
+		return prevResult
+	}
 	result.RuleResultStatus = ruleFailed
 
 	revert, culprit := getRevertAndCulpritChanges(ctx, ap, rc, cs)
@@ -339,6 +369,11 @@ func RevertOfCulprit(ctx context.Context, ap *AuditParams, rc *RelevantCommit, c
 func OnlyCommitsOwnChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "OnlyCommitsOwnChange"
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, result.RuleName)
+	if prevResult != nil && prevResult.RuleResultStatus != rulePending {
+		return prevResult
+	}
 	result.RuleResultStatus = ruleFailed
 	if rc.CommitterAccount == ap.TriggeringAccount {
 		if rc.CommitterAccount != rc.AuthorAccount {

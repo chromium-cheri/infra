@@ -20,6 +20,8 @@ const (
 	auditCompleted
 	auditCompletedWithActionRequired
 	auditFailed
+	// Some rules may not be decidable yet.
+	auditPending
 )
 
 // ToString returns a human-readable version of this status.
@@ -65,6 +67,8 @@ func (as AuditStatus) ToShortString() string {
 		return "failed"
 	case auditScheduled:
 		return "pending"
+	case auditPending:
+		return "pending"
 	default:
 		return fmt.Sprintf("unknown:%d", int(as))
 	}
@@ -78,6 +82,7 @@ const (
 	rulePassed
 	ruleSkipped
 	notificationRequired
+	rulePending
 )
 
 // ToString returns a human-readable version of this status.
@@ -91,6 +96,8 @@ func (rs RuleStatus) ToString() string {
 		return "Rule Skipped"
 	case notificationRequired:
 		return "Notification Required"
+	case rulePending:
+		return "Rule Pending"
 	default:
 		return fmt.Sprintf("Unknown status: %d", int(rs))
 	}
@@ -160,6 +167,12 @@ type RelevantCommit struct {
 	// sends multiple emails and only partially succeeds on the first
 	// attempt.
 	NotificationStates []string
+
+	// LastExternalPoll records when the commit was last attempted
+	// to be audited. This is useful for audit rules that can be left
+	// undecided for a period of time, such as TBR auditing in order to
+	// limit the frequency of polling external systems.
+	LastExternalPoll time.Time
 }
 
 // RuleResult represents the result of applying a single rule to a commit.

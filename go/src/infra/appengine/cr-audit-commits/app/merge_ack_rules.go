@@ -13,6 +13,11 @@ import (
 func AcknowledgeMerge(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "AcknowledgeMerge"
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, result.RuleName)
+	if prevResult != nil && prevResult.RuleResultStatus != rulePending {
+		return prevResult
+	}
 	result.RuleResultStatus = ruleSkipped
 	bugID, err := bugIDFromCommitMessage(rc.CommitMessage)
 	if err != nil {

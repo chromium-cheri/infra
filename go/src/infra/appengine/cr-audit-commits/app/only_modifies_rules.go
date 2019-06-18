@@ -94,6 +94,11 @@ type Path struct {
 // OnlyModifiesPathsRule is a shared implementation for RuleFuncs which verify
 // that only the given path(s) are modified by the audited CL.
 func OnlyModifiesPathsRule(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients, ruleName string, paths []*Path) *RuleResult {
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, ruleName)
+	if prevResult != nil {
+		return prevResult
+	}
 	// Find the diff.
 	host, project, err := gitiles.ParseRepoURL(ap.RepoCfg.BaseRepoURL)
 	if err != nil {

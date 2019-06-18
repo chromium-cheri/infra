@@ -41,6 +41,11 @@ var chromeTPMs = []string{"cmasso@chromium.org", "cmasso@google.com",
 func OnlyMergeApprovedChange(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	result.RuleName = "OnlyMergeApprovedChange"
+	// Do not re-check if already decided.
+	prevResult := PreviousResult(ctx, rc, result.RuleName)
+	if prevResult != nil && prevResult.RuleResultStatus != rulePending {
+		return prevResult
+	}
 	result.RuleResultStatus = ruleFailed
 
 	// Exclude Chrome release bot changes
