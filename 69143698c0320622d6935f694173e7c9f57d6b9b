@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6fa7cbae_69e6c13a",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T20:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "682a78eb_3e9f132c",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 13
+      },
+      "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72a56e1f_c3729373",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 6
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b71347d9_738929b0",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T20:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a56e1f_c3729373",
+      "range": {
+        "startLine": 73,
+        "startChar": 4,
+        "endLine": 73,
+        "endChar": 19
+      },
+      "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2891199_2dda4bab",
         "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
         "patchSetId": 6
@@ -68,6 +116,30 @@
       "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4176d1c8_5eebcea4",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T20:52:53Z",
+      "side": 1,
+      "message": "I had a concern that it would raise a key error if disabled_test.key was not in local_tests and we tried indexing into it. But I just did some research and it seems like it would not execute the second condition if the first one already failed. \n\nWill change.",
+      "parentUuid": "b2891199_2dda4bab",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 79,
+        "endChar": 14
+      },
+      "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +188,30 @@
       "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c735e914_de9af006",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T20:52:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd0736d7_358a71b3",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 1
+      },
+      "revId": "69143698c0320622d6935f694173e7c9f57d6b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
