@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "95628df9_3eb5907e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-18T21:25:06Z",
+      "side": 1,
+      "message": "How were these color choices determined? Would it make sense to use the 2014 Material Design color palette colors? https://material.io/design/color/the-color-system.html#tools-for-picking-colors",
+      "revId": "9237904ea74579526f26494031d6ea0e0e04847d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

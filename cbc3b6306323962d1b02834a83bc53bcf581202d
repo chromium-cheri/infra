@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "658d20d3_74f873b6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-18T21:25:06Z",
+      "side": 1,
+      "message": "Would it make sense to use the 2014 Material Design color palette colors? https://material.io/design/color/the-color-system.html#tools-for-picking-colors",
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "444d3c08_b4460162",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-18T21:25:06Z",
+      "side": 1,
+      "message": "Nit: groupby -\u003e groupBy?",
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd497ebf_b039b55a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-18T21:25:06Z",
+      "side": 1,
+      "message": "Should this be !\u003d\u003d undefined? If it\u0027s meant to be a falsey, check, you could do !values[i] instead for brevity.",
+      "range": {
+        "startLine": 449,
+        "startChar": 20,
+        "endLine": 449,
+        "endChar": 23
+      },
+      "revId": "cbc3b6306323962d1b02834a83bc53bcf581202d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
