@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f18401c4_c6b89a79",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T00:35:34Z",
+      "side": 1,
+      "message": "Since this currently only supports label, can you add a check above that group_by \u003d\u003d\u003d \u0027label\u0027 and raise an error if it\u0027s anything else? And maybe add a TODO(weihanl) for supporting other group_by values?",
+      "range": {
+        "startLine": 352,
+        "startChar": 28,
+        "endLine": 352,
+        "endChar": 41
+      },
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6fa6a4a_f5240f66",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T00:35:34Z",
+      "side": 1,
+      "message": "Nit: space at end of line (and below)",
+      "range": {
+        "startLine": 59,
+        "startChar": 66,
+        "endLine": 59,
+        "endChar": 67
+      },
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9be1f46_ca85bb84",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T00:35:34Z",
+      "side": 1,
+      "message": "Curious: where did these colors come from?",
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12c25ea0_c1d76529",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T00:35:34Z",
+      "side": 1,
+      "message": "It looks like display: inline-block is repeated a few times here - you could simplify things by using classes to your advantage. E.g.:\n\n.section {\n  display: inline-block;\n}\n\u003cdiv class\u003d\"time section\"\u003e\u003c/div\u003e\n\u003cdiv class\u003d\"groupby section\"\u003e\u003c/div\u003e",
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0e5346_ce60b924",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T00:35:34Z",
+      "side": 1,
+      "message": "This line shouldn\u0027t be necessary since the div.groupby declaration above already has display: inline-block.",
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ba2ec1a_3ae4217f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-18T00:35:34Z",
+      "side": 1,
+      "message": "Nit: triple equals",
+      "range": {
+        "startLine": 401,
+        "startChar": 27,
+        "endLine": 401,
+        "endChar": 29
+      },
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
