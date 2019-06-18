@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "0854a36b_df730015",
+        "filename": "infra/config/subprojects/rotang.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-18T05:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35fc6ba7_8c5db610",
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6e61cdc_33944108",
         "filename": "infra/config/subprojects/rotang.star",
         "patchSetId": 6
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "72e4722d_fab72f53",
+        "filename": "infra/config/subprojects/rotang.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-18T05:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6e61cdc_33944108",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 2
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fd8c76aa_a20bf4b3",
         "filename": "recipes/recipes/plain_go.py",
         "patchSetId": 6
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "de494426_d1c02abf",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-18T05:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd8c76aa_a20bf4b3",
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0a99c2e2_f73de4d7",
         "filename": "recipes/recipes/plain_go.py",
         "patchSetId": 6
@@ -73,6 +133,24 @@
       "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "164c9ef3_772e3565",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-18T05:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a99c2e2_f73de4d7",
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -113,6 +191,24 @@
       "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07af4c96_0a49b532",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-18T05:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "782ef9f7_ab575008",
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -185,6 +281,30 @@
     },
     {
       "key": {
+        "uuid": "7127d5b4_e2559f76",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-18T05:37:22Z",
+      "side": 1,
+      "message": "A bit lost here .. \n\nIs the ref from tryserver OK or is that one also pointing to last commit?\n\nCould I skip the \u0027or\u0027 step and just fail if I get no ref? \n\nThe thinking here was to use the ref if it exists and just test whatever is the last one if it does not.",
+      "parentUuid": "57893a29_2e99ce15",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "305739b0_e261987b",
         "filename": "recipes/recipes/plain_go.py",
         "patchSetId": 6
@@ -205,6 +325,30 @@
       "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6aa9d1f6_053ce6ff",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-18T05:37:22Z",
+      "side": 1,
+      "message": "Copy/Paste from the LUCI Go recipe. Had some problems with the infra Go env messing with the recipes tests, don\u0027t think wiping this helped though. \n\nRemoved.",
+      "parentUuid": "305739b0_e261987b",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 10
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -231,6 +375,30 @@
     },
     {
       "key": {
+        "uuid": "48d110cd_c33f6f1c",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-18T05:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0685bbb_de50e68e",
+      "range": {
+        "startLine": 52,
+        "startChar": 37,
+        "endLine": 52,
+        "endChar": 43
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8bca313_9b3b2188",
         "filename": "recipes/recipes/plain_go.py",
         "patchSetId": 6
@@ -251,6 +419,30 @@
       "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c663f6f_ecef1b56",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1285093
+      },
+      "writtenOn": "2019-06-18T05:37:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8bca313_9b3b2188",
+      "range": {
+        "startLine": 53,
+        "startChar": 22,
+        "endLine": 53,
+        "endChar": 26
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
