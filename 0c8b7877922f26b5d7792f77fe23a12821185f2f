@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "079fdf5f_883db8d7",
+        "filename": "crdx/chopsui-npm/elements/batch-iterator/batch-iterator.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-18T23:38:56Z",
+      "side": 1,
+      "message": "Nit: add a comment about what this is for?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 5,
+        "endChar": 30
+      },
+      "revId": "0c8b7877922f26b5d7792f77fe23a12821185f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "767c209c_a67bff15",
+        "filename": "crdx/chopsui-npm/elements/batch-iterator/batch-iterator.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-18T23:38:56Z",
+      "side": 1,
+      "message": "Nit: same as above. Comment for this? Just so that people who look at the code later on have context on how these functions are meant to be used.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 1
+      },
+      "revId": "0c8b7877922f26b5d7792f77fe23a12821185f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37c0d502_4a2c450b",
+        "filename": "crdx/chopsui-npm/elements/batch-iterator/batch-iterator.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-18T23:38:56Z",
+      "side": 1,
+      "message": "Nit: underscore at beginning?",
+      "range": {
+        "startLine": 37,
+        "startChar": 9,
+        "endLine": 37,
+        "endChar": 18
+      },
+      "revId": "0c8b7877922f26b5d7792f77fe23a12821185f2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
