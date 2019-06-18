@@ -56,6 +56,10 @@ const CHART_OPTIONS = {
     }],
   },
 };
+const COLOR_CHOICES = ['#2da7ad', '#3b619b', '#505160', '#916d4f',
+  '#539e71', '#cc4928', '#752e77', '#cc6185']
+const BG_COLOR_CHOICES = ['#c7ebed', '#a2c5f9', '#bec0dd', '#cebaa9',
+  '#b0c6ad', '#edac9c', '#c8a9c9', '#fcc4d7']
 
 export default class MrChart extends LitElement {
   static get properties() {
@@ -90,24 +94,34 @@ export default class MrChart extends LitElement {
         font-weight: bold;
         color: orange;
       }
-      div#options .align {
+      div.align {
         display: flex;
       }
-      div#options .align #frequency {
+      div.align #frequency {
         display: inline-block;
         width: 40%;
       }
-      div#options .align #frequency #two-toggle {
+      div.align #frequency #two-toggle {
         font-size: 95%;
         text-align: center;
         margin-bottom: 5px;
       }
-      div#options .align .time {
+      div.align #time {
         display: inline-block;
         width: 60%;
       }
-      div#options .align #prediction {
+      div.align #prediction {
         width: 100%;
+      }
+      div.groupby {
+        margin-top: 20px;
+      }
+      div.section {
+        display: inline-block;
+        text-align: center;
+      }
+      div.hidden {
+        display: none;
       }
       .choice {
         padding: 4px 10px;
@@ -137,7 +151,28 @@ export default class MrChart extends LitElement {
       }
       progress::-webkit-progress-value {
         transition: width 1s;
-        background-color: rgb(54, 162, 235);
+        background-color: #2da7ad;
+      }
+      .close-icon {
+        content: "X";
+        display: block;
+        width: 15px;
+        height: 15px;
+        position: absolute;
+        background-color: #FA9595;
+        z-index:1;
+        right: 35px;
+        top: 0;
+        bottom: 0;
+        margin: auto;
+        padding: 2px;
+        border-radius: 50%;
+        text-align: center;
+        color: white;
+        font-weight: normal;
+        font-size: 12px;
+        box-shadow: 0 0 2px #E50F0F;
+        cursor: pointer;
       }
     `;
   }
@@ -145,6 +180,28 @@ export default class MrChart extends LitElement {
   render() {
     const doneLoading = this.progress === 1;
     return html`
+      <div class="groupby">
+        <label>Group by label prefix:</label>
+        <div class="section">
+          <mr-edit-field
+            id="labelsInput"
+            .acType=${'label'}
+            .name=${'labels'}
+            @change=${(e) => {if (doneLoading) this._setLabelPrefix(e);}}
+          ></mr-edit-field>
+        </div>
+        <div class="section">
+          <chops-button class='choice' @click=${this._fetchData}>Apply</chops-button>
+        </div>
+        <div class=${this.groupby === '' ? 'hidden' : 'section'}>
+          <chops-button class='choice'
+            @click=${() => {
+            this.shadowRoot.getElementById('labelsInput').reset();
+            this.groupby = '';
+            this._fetchData();
+          }}>Cancel</chops-button>
+        </div>
+      </div>
       <chops-chart
         type="line"
         .options=${CHART_OPTIONS}
@@ -189,7 +246,7 @@ export default class MrChart extends LitElement {
               </chops-button>
             </div>
           </div>
-          <div class="time">
+          <div id="time">
             <label for="start-date">Choose start and end date:</label>
             <br />
             <input
@@ -209,7 +266,7 @@ export default class MrChart extends LitElement {
               @change=${(e) => this.endDate = MrChart.dateStringToDate(e.target.value)}
             />
             <chops-button @click="${this._onDateChanged}" class=choice>
-              Submit
+              Apply
             </chops-button>
           </div>
         </div>
@@ -249,6 +306,8 @@ export default class MrChart extends LitElement {
     this.endDate = MrChart.getEndDate();
     this.startDate = MrChart.getStartDate(this.endDate, DEFAULT_NUM_DAYS);
     this.predRange = predRangeType.HIDE;
+    this.groupby = '';
+    this.labelPrefix = '';
   }
 
   async connectedCallback() {
@@ -351,64 +410,124 @@ export default class MrChart extends LitElement {
     const params = MrChart.getSearchParams();
     const query = params.get('q');
     const cannedQuery = params.get('can');
-    const message = {
+    let message = {
       timestamp: timestamp,
       projectName: this.projectName,
       query: query,
       cannedQuery: cannedQuery,
     };
+    if (this.groupby !== '') {
+      message['groupBy'] = this.groupby;
+      if (this.groupby === 'label') {
+        message['labelPrefix'] = this.labelPrefix;
+      }
+    }
     const response = await prpcClient.call('monorail.Issues',
       'IssueSnapshot', message);
+    const issues = response.snapshotCount.reduce((map, curr) => {
+        if (curr.dimension !== undefined) {
+          if (this.groupby === '') {
+            map.set('Issue Count', curr.count);
+          } else {
+            map.set(curr.dimension, curr.count);
+          }
+        }
+        return map;
+      }, new Map());
     return {
       date: timestamp * 1000,
-      issues: response.snapshotCount[0].count || 0,
+      issues: issues,
       unsupportedField: response.unsupportedField,
       searchLimitReached: response.searchLimitReached,
     };
   }
 
   _chartData(indices, values) {
-    // Hide prediction.
-    if (this.predRange === predRangeType.HIDE) {
+    // Generate a map of each data line with type {dimension:string, value:array}.
+    let mapValues = new Map();
+    for (let i = 0; i < values.length; i++) {
+      if (values[i] != undefined) {
+        values[i].forEach((value, key, map) => {
+          mapValues.set(key, []);}
+        );
+      }
+    }
+    // Count the number of 0 or undefined data points.
+    let count = 0;
+    for (let i = 0; i < values.length; i++) {
+      if (values[i] != undefined) {
+        if (values[i].size === 0) {
+          count++;
+        }
+        // Set none-existing data points 0.
+        mapValues.forEach((value, key, map) => {
+          mapValues.set(key, value.concat([values[i].get(key) || 0]));
+        });
+      } else {
+        count++;
+      }
+    }
+    // Check if any positive valued data exist, if not, draw an array of zeros.
+    if (count === values.length) {
       return {
         type: 'line',
         labels: indices,
         datasets: [{
-          label: 'Issue count',
-          backgroundColor: 'rgb(54, 162, 235)',
-          borderColor: 'rgb(54, 162, 235)',
-          data: values,
+          label: this.labelPrefix,
+          data: Array(indices.length).fill(0),
+          backgroundColor: COLOR_CHOICES[0],
+          borderColor: COLOR_CHOICES[0],
           showLine: true,
           fill: false,
         }],
       };
     }
+    // Convert map to a dataset of lines.
+    let arrayValues = [];
+    mapValues.forEach((value, key, map) => {
+      arrayValues.push({
+        label: key,
+        data: value,
+        backgroundColor: COLOR_CHOICES[arrayValues.length],
+        borderColor: COLOR_CHOICES[arrayValues.length],
+        showLine: true,
+        fill: false,
+      });
+    });
+    if (this.predRange === predRangeType.HIDE) {
+      return {
+        type: 'line',
+        labels: indices,
+        datasets: arrayValues,
+      };
+    }
 
-    const [originalData, predictedData, maxData, minData] =
-      MrChart.getAllData(indices, values, this.dateRange, this.predRange, this.frequency);
-
-    return {
-      type: 'scatter',
-      datasets: [{
-        label: 'Issue count',
-        backgroundColor: 'rgb(54, 162, 235)',
-        borderColor: 'rgb(54, 162, 235)',
+    let predictedValues = [];
+    let originalData, predictedData, maxData, minData;
+    for (let i = 0; i < arrayValues.length; i++) {
+      [originalData, predictedData, maxData, minData] =
+        MrChart.getAllData(indices, arrayValues[i]['data'], this.dateRange,
+          this.predRange, this.frequency);
+      predictedValues = predictedValues.concat([{
+        label: arrayValues[i]['label'],
+        backgroundColor: COLOR_CHOICES[i],
+        borderColor: COLOR_CHOICES[i],
         data: originalData,
         showLine: true,
         fill: false,
       },{
-        label: 'Issue count prediction',
-        backgroundColor: 'rgb(54, 162, 235)',
-        borderColor: 'rgb(54, 162, 235)',
+        label: arrayValues[i]['label'].concat(' prediction'),
+        backgroundColor: COLOR_CHOICES[i],
+        borderColor: COLOR_CHOICES[i],
         borderDash: [5, 5],
         data: predictedData,
         pointRadius: 0,
         showLine: true,
         fill: false,
       },{
-        label: 'Issue count lower error',
-        backgroundColor: 'rgb(210, 228, 239)',
-        borderColor: 'rgb(54, 162, 235)',
+        label: arrayValues[i]['label'].concat(' lower error'),
+        backgroundColor: BG_COLOR_CHOICES[i],
+        borderColor: BG_COLOR_CHOICES[i],
         borderDash: [5, 5],
         data: minData,
         pointRadius: 0,
@@ -416,17 +535,32 @@ export default class MrChart extends LitElement {
         hidden: true,
         fill: false,
       },{
-        label: 'Issue count upper error',
-        backgroundColor: 'rgb(210, 228, 239)',
-        borderColor: 'rgb(54, 162, 235)',
+        label: arrayValues[i]['label'].concat(' upper error'),
+        backgroundColor: BG_COLOR_CHOICES[i],
+        borderColor: BG_COLOR_CHOICES[i],
         borderDash: [5, 5],
         data: maxData,
         pointRadius: 0,
         showLine: true,
         hidden: true,
-        fill: '2',
-      }],
+        fill: '-1',
+      }]);
+    }
+    return {
+      type: 'scatter',
+      datasets: predictedValues,
     };
+  }
+
+  // Change label prefix based on input field value.
+  _setLabelPrefix(e) {
+    if (e.target.value !== '') {
+      this.groupby = 'label';
+      this.labelPrefix = e.target.value.split(',')[0].split('-')[0];
+      this.shadowRoot.getElementById('labelsInput').setValue(this.labelPrefix);
+    } else {
+      this.groupby = '';
+    }
   }
 
   // Change date range and frequency based on button clicked.
