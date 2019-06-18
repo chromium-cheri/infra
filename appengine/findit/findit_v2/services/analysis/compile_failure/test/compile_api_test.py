@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 from datetime import datetime
+import json
 import mock
 
 from buildbucket_proto import common_pb2
@@ -54,6 +55,8 @@ class CompileApiTest(wf_testcase.TestCase):
         rerun_builder_id='chromeos/postsubmit/builder-bisect',
         compile_failure_keys=[])
     self.analysis.Save()
+
+    self.compile_step_name = 'install packages'
 
   def testAnalyzeCompileFailureBailoutChromium(self):
     context = Context(luci_project_name='chromium')
@@ -122,7 +125,7 @@ class CompileApiTest(wf_testcase.TestCase):
   def testAnalyzeCompileFailure(self, mock_first_failure_in_build, *_):
     mock_first_failure_in_build.return_value = {
         'failures': {
-            'install packages': {
+            self.compile_step_name: {
                 'output_targets': ['target4', 'target1', 'target2']
             }
         }
@@ -151,11 +154,22 @@ class CompileApiTest(wf_testcase.TestCase):
     build.input.gitiles_commit.id = 'git_sha_6543221'
     build.create_time.FromDatetime(datetime(2019, 4, 9))
     step1 = Step(name='s1', status=common_pb2.SUCCESS)
-    step2 = Step(name='install packages', status=common_pb2.FAILURE)
+    step2 = Step(name=self.compile_step_name, status=common_pb2.FAILURE)
     build.steps.extend([step1, step2])
+    output_target = json.dumps({
+        'category': 'chromeos-base',
+        'packageName': 'target2'
+    })
+    build.output.properties['build_compile_failure_output'] = {
+        'failures': [{
+            'output_targets': [output_target],
+            'rule': 'emerge'
+        },],
+        'failed_step': self.compile_step_name
+    }
 
     mock_compile_failures.return_value = {
-        'install packages': {
+        self.compile_step_name: {
             'failures': {
                 frozenset(['target1.o', 'target2.o']): {
                     'rule': 'CXX',
@@ -196,8 +210,9 @@ class CompileApiTest(wf_testcase.TestCase):
             self.context, self.analyzed_build_id, build))
     rerun_build = CompileRerunBuild.get_by_id(
         build_id, parent=self.analysis.key)
-    self.assertItemsEqual(['target1.o', 'target2.o'],
-                          rerun_build.GetFailedTargets()['install packages'])
+    self.assertItemsEqual(
+        ['target1.o', 'target2.o'],
+        rerun_build.GetFailedTargets()[self.compile_step_name])
 
   def testProcessAndSaveRerunBuildResultAnalysisMissing(self):
     build_id = 8000000000123
@@ -269,7 +284,7 @@ class CompileApiTest(wf_testcase.TestCase):
     build.input.gitiles_commit.id = 'git_sha_6543221'
     build.create_time.FromDatetime(datetime(2019, 4, 9))
     step1 = Step(name='s1', status=common_pb2.SUCCESS)
-    step2 = Step(name='install packages', status=common_pb2.SUCCESS)
+    step2 = Step(name=self.compile_step_name, status=common_pb2.SUCCESS)
     build.steps.extend([step1, step2])
 
     CompileRerunBuild.Create(
