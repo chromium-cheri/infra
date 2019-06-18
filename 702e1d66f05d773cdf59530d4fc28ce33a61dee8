@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c77894d_2ef074d4",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-18T16:56:35Z",
+      "side": 1,
+      "message": "nit: It would seem more logical to me if the descriptions came first.",
+      "revId": "702e1d66f05d773cdf59530d4fc28ce33a61dee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
