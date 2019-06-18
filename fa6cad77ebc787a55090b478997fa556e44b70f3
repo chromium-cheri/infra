@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfdc11ef_dd331037",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-18T21:42:57Z",
+      "side": 1,
+      "message": "Nit: there should be no space here.",
+      "range": {
+        "startLine": 11,
+        "startChar": 14,
+        "endLine": 11,
+        "endChar": 15
+      },
+      "revId": "fa6cad77ebc787a55090b478997fa556e44b70f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e277e19_98342960",
+        "filename": "appengine/monorail/framework/urls.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-18T21:42:57Z",
+      "side": 1,
+      "message": "I\u0027d call it ISSUE_NEW_LIST",
+      "range": {
+        "startLine": 93,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 14
+      },
+      "revId": "fa6cad77ebc787a55090b478997fa556e44b70f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "93dbbce9_2d65b381",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-18T21:42:57Z",
+      "side": 1,
+      "message": "I don\u0027t think this file (and the JS test file) need to be part of this change.",
+      "revId": "fa6cad77ebc787a55090b478997fa556e44b70f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dedd7b6_ccfe88e5",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-18T21:42:57Z",
+      "side": 1,
+      "message": "Can you also add an entry for IssueDetailRedirect, explaining it redirects requests to the approval page to the new issue page.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "fa6cad77ebc787a55090b478997fa556e44b70f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc4e5e47_87461b16",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-06-18T21:42:57Z",
+      "side": 1,
+      "message": "Nit: Two spaces indentation",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 1
+      },
+      "revId": "fa6cad77ebc787a55090b478997fa556e44b70f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
