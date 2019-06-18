@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b046f0d8_37a6240f",
+        "filename": "build/packages/luci_runner.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-18T19:05:03Z",
+      "side": 1,
+      "message": "Many of these platforms are unnecessary and may be problematic (and we don\u0027t have python for them anyway, so they won\u0027t be able to run recipes). Please use same list of platforms as kitchen: https://chromium.googlesource.com/infra/infra/+/refs/heads/master/build/packages/kitchen.yaml#3",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 17
+      },
+      "revId": "61f076595e127a35d550ddc7d10233182d962ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "644b3a70_a29b1ce3",
+        "filename": "build/packages/luci_runner.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-18T19:05:03Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 18,
+        "startChar": 52,
+        "endLine": 18,
+        "endChar": 53
+      },
+      "revId": "61f076595e127a35d550ddc7d10233182d962ef9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
