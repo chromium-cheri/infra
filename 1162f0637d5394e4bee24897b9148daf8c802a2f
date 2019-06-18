@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25ab8fac_4075b5dd",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chops-announcements.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-18T22:54:33Z",
+      "side": 1,
+      "message": "Optional nit: If you attribute binding, you can just do:\n\nretired\n\n(for this line) And the existence of a retired attribute will evaluate to \"true\".",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "1162f0637d5394e4bee24897b9148daf8c802a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
