@@ -39,3 +39,20 @@ func (s *DecoratedMemberAdmin) RotationMembers(c context.Context, req *RotationM
 	}
 	return
 }
+
+func (s *DecoratedMemberAdmin) UpdateOOO(c context.Context, req *UpdateOOORequest) (rsp *UpdateOOOResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(c, "UpdateOOO", req)
+		if err == nil {
+			c = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.UpdateOOO(c, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(c, "UpdateOOO", rsp, err)
+	}
+	return
+}

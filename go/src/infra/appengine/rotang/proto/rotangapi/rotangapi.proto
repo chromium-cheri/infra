@@ -188,6 +188,16 @@ service MemberAdmin {
   // RotationMembers returns the members of a rotation together with when they were last OnCall and OOO information.
   // Owner permissions for the rotation is required.
   rpc RotationMembers(RotationMembersRequest) returns (RotationMembersResponse) {}
+	rpc UpdateOOO(UpdateOOORequest) returns (UpdateOOOResponse) {}
+}
+
+
+message UpdateOOORequest {
+	string email = 1;
+	string OOO = 2;
+}
+
+message UpdateOOOResponse {
 }
 
 message RotationMembersRequest {

@@ -1,7 +1,9 @@
 package handlers
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 
 	"github.com/golang/protobuf/ptypes"
 	"google.golang.org/grpc/codes"
@@ -98,4 +100,37 @@ func (h *State) protoMember(ctx context.Context, shiftMembers []rotang.ShiftMemb
 		})
 	}
 	return res, nil
+}
+
+// UpdateOOO is a temporary method to update the OOO information for members , this due to a bug clearing OOO
+// entries.
+func (h *State) UpdateOOO(ctx context.Context, req *apb.UpdateOOORequest) (*apb.UpdateOOOResponse, error) {
+	if req.GetEmail() == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "member e-mail is required")
+	}
+
+	member, err := h.memberStore(ctx).Member(ctx, req.GetEmail())
+	if err != nil {
+		return nil, err
+	}
+	if member.OOO != nil {
+		return nil, status.Errorf(codes.AlreadyExists, "member: %q already have OOO entries: %v", member.Email, member.OOO)
+	}
+
+	if req.GetOOO() == "" {
+		return nil, status.Errorf(codes.InvalidArgument, "OOO is required")
+	}
+
+	var ooo []rotang.OOO
+	if err := json.NewDecoder(bytes.NewBufferString(req.GetOOO())).Decode(&ooo); err != nil {
+		return nil, status.Errorf(codes.InvalidArgument, "Decode failed: %v", err)
+	}
+
+	member.OOO = ooo
+
+	if err := h.memberStore(ctx).UpdateMember(ctx, member); err != nil {
+		return nil, err
+	}
+
+	return &apb.UpdateOOOResponse{}, nil
 }
