@@ -20,6 +20,7 @@ from testing_utils import testing
 import mock
 
 from proto import project_config_pb2
+from proto import service_config_pb2
 from test import test_util
 import config
 import errors
