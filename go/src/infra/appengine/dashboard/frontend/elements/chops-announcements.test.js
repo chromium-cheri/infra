@@ -53,18 +53,25 @@ suite('chops-announcements', () => {
     await element.updateComplete;
     await fetchPromise;
 
-    sinon.assert.calledOnce(prpcStub);
+    sinon.assert.calledTwice(prpcStub);
     let liveTable = element.shadowRoot.getElementById(
       'live-announcements-table');
     assert.equal(liveTable.isTrooper, true);
     assert.equal(liveTable.announcements, ANN);
     assert.equal(liveTable.retired, null);
+    let retiredTable = element.shadowRoot.getElementById(
+      'retired-announcements-table');
+    assert.equal(retiredTable.isTrooper, true);
+    assert.equal(retiredTable.announcements, ANN);
+    assert.equal(retiredTable.retired, true);
 
     element.isTrooper = false;
     await element.updateComplete;
 
     liveTable = element.shadowRoot.getElementById('live-announcements-table');
     assert.equal(liveTable.isTrooper, false);
+    retiredTable = element.shadowRoot.getElementById('retired-announcements-table');
+    assert.equal(retiredTable.isTrooper, false);
   });
 
   test('announcement fetched when announcements retired', async () => {
@@ -76,10 +83,13 @@ suite('chops-announcements', () => {
 
     await element._fetchLiveAnnouncements;
 
-    sinon.assert.calledTwice(prpcStub);
-    sinon.assert.alwaysCalledWith(
+    sinon.assert.callCount(prpcStub, 4);
+    sinon.assert.calledWith(
       prpcStub, 'dashboard.ChopsAnnouncements', 'SearchAnnouncements',
-      {retired: false});
+	{retired: false});
+    sinon.assert.calledWith(
+      prpcStub, 'dashboard.ChopsAnnouncements', 'SearchAnnouncements',
+      {retired: true, offset: 0, limit: 5});
   });
 
   test('announcement fetched when announcement create', async () => {
@@ -93,10 +103,13 @@ suite('chops-announcements', () => {
 
     await element._fetchLiveAnnoucements;
 
-    sinon.assert.calledTwice(prpcStub);
-    sinon.assert.alwaysCalledWith(
+    sinon.assert.callCount(prpcStub, 4);
+    sinon.assert.calledWith(
       prpcStub, 'dashboard.ChopsAnnouncements', 'SearchAnnouncements',
       {retired: false});
+    sinon.assert.calledWith(
+      prpcStub, 'dashboard.ChopsAnnouncements', 'SearchAnnouncements',
+      {retired: true, offset: 0, limit: 5});
   });
 
   test('announcement-input not shown when user not trooper', async () => {
