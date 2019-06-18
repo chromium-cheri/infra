@@ -22,6 +22,30 @@
       "revId": "1162f0637d5394e4bee24897b9148daf8c802a2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1295adae_1a1dc597",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/chops-announcements.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-18T23:23:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25ab8fac_4075b5dd",
+      "range": {
+        "startLine": 97,
+        "startChar": 10,
+        "endLine": 97,
+        "endChar": 28
+      },
+      "revId": "1162f0637d5394e4bee24897b9148daf8c802a2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
