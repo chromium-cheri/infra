@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "44d911cb_7760a766",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T21:30:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a0f139_6423e958",
+      "range": {
+        "startLine": 75,
+        "startChar": 22,
+        "endLine": 75,
+        "endChar": 33
+      },
+      "revId": "5bafb848587d2c011afe4a9c7a99d83bc3a663b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc525826_ca871f00",
         "filename": "appengine/findit/util_scripts/experiments/DTD/tests.py",
         "patchSetId": 7
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-18T21:23:34Z",
       "side": 1,
       "message": "Test instead of Tests?\n\nThough I\u0027m a little concerned that the name is too general.",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "5bafb848587d2c011afe4a9c7a99d83bc3a663b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f77dc5f_23086a48",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/tests.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-18T21:30:08Z",
+      "side": 1,
+      "message": "Yes, I was actually gonna talk to you about it offline. I named it Test originally and I think it already exists, there is at least a proto with the same name. I will continue to brainstorm names.",
+      "parentUuid": "dc525826_ca871f00",
       "range": {
         "startLine": 8,
         "startChar": 6,
