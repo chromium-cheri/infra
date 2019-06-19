@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "698470bc_5435745c",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Nit: It\u0027s a little bit weird, but I\u0027d  include a comment here with: \n\n/* webpackChunkName: \"mr-grid\" */\n\nAlthough it\u0027s a comment, in this one case, Webpack actually uses this comment to decide what to name the split up file for mr-grid.js \n\nWithout the comment, the generated file for this bundle is a random hash, which can make it difficult to  debug.",
+      "range": {
+        "startLine": 192,
+        "startChar": 16,
+        "endLine": 192,
+        "endChar": 18
+      },
+      "revId": "dfcb2df245b9ddfa59ee905f94cdbe2b70c07fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de8d3a7a_923eedfc",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Nit: delete. issueEntryUrl is unlikely to be used by the list view.",
+      "range": {
+        "startLine": 196,
+        "startChar": 0,
+        "endLine": 196,
+        "endChar": 42
+      },
+      "revId": "dfcb2df245b9ddfa59ee905f94cdbe2b70c07fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b0600db_ecba5e5e",
+        "filename": "appengine/monorail/templates/tracker/web-components-page.ezt",
+        "patchSetId": 5
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Could we wrap this code in [if-any local_id]\n\nThis JavaScript records performance metrics on how long the issue detail page takes to load, so it probably makes sense to disable for the grid page.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "dfcb2df245b9ddfa59ee905f94cdbe2b70c07fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

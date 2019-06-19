@@ -1,0 +1,224 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3876f4da_b2658be6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid-test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "\u003e Missing copyright statement.\n\u003e Use the following for BSD:\n\u003e Copyright \u003cyear\u003e The \u003cgroup\u003e Authors. All rights reserved.\n\u003e Use of this source code is governed by a BSD-style license that can be\n\u003e found in the LICENSE file.\n\u003e \n\u003e Or the following for MIT: Copyright \u003cyear\u003e The \u003cgroup\u003e Authors\n\u003e \n\u003e Use of this source code is governed by a MIT-style\n\u003e license that can be found in the LICENSE file or at\n\u003e https://opensource.org/licenses/MIT\n\nPlease Fix",
+      "parentUuid": "48b1b992_682b683d",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b4d64c2_65b38093",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid-test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "In this CL, you now have enough code to be able to add a trivial test that the component is rendering properly. Here\u0027s an example: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/framework/links/mr-hotlist-link/mr-hotlist-link.test.js Feel free to copy that here and rename the component/class names accordingly.",
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36d5780b_d2073206",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Usually it\u0027s better to delete unused variables until you need them. You can always add this back later once you add CSS later.",
+      "parentUuid": "8cd315b1_e9248f18",
+      "range": {
+        "startLine": 5,
+        "startChar": 26,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "476bc107_0016781e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Nit: Usually we prefer to delete code than comment it out.",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 54
+      },
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b4900cd6_bdd8f100",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Nit: You can probably remove this comment.",
+      "range": {
+        "startLine": 8,
+        "startChar": 3,
+        "endLine": 10,
+        "endChar": 50
+      },
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d778d58_9939c7be",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Optional comment: I\u0027d consider renaming this to something like MrGridPage since eventually you\u0027ll probably add a different component that\u0027s named just MrGrid. \n\nie: this container will probably end up having a few other components that aren\u0027t grid components, so it\u0027s nice to have the grid as its own component to make it easier to add it to other pages later on if we need.",
+      "range": {
+        "startLine": 11,
+        "startChar": 13,
+        "endLine": 11,
+        "endChar": 19
+      },
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9330d342_c684b586",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Nit: You can delete this - You\u0027re unlikely to use issueEntryURL in the grid view.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 36
+      },
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b9c227a_bc363d37",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Nit: If the constructor is empty, you can leave it out.",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 4
+      },
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4cf7560_c38add16",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Nit: CSS in LitElement classes aren\u0027t really files. You could call it a css template or string if you wanted.",
+      "range": {
+        "startLine": 32,
+        "startChar": 18,
+        "endLine": 32,
+        "endChar": 23
+      },
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e010e6cf_b79bd95f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-19T19:54:41Z",
+      "side": 1,
+      "message": "Nit: Can probably remove this.",
+      "revId": "cfaa2102e349f7677eb62123042a16420e570a7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
