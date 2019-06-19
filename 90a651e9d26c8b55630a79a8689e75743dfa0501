@@ -145,6 +145,30 @@
     },
     {
       "key": {
+        "uuid": "147421fb_af8b8a0c",
+        "filename": "docker/docker_devices/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-06-19T23:58:25Z",
+      "side": 1,
+      "message": "Because I forgot about that! :)",
+      "parentUuid": "02d7f6b3_8a26baeb",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "90a651e9d26c8b55630a79a8689e75743dfa0501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e906dc87_fc375794",
         "filename": "docker/swarm_docker/build.sh",
         "patchSetId": 1
