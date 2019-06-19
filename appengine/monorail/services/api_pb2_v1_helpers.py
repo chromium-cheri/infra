@@ -459,6 +459,10 @@ def convert_approval_amendments(amendments, mar, services):
 def _get_user_email(user_service, cnxn, user_id):
   """Get user email."""
 
+  if user_id == framework_constants.DELETED_USER_ID:
+    return framework_constants.DELETED_USER_NAME
+  # TODO(jojwang): monorail:5740, missing emails below should register
+  # as USER_NOT_FOUND, not DELETED_USER_NAME
   try:
     user_email = user_service.LookupUserEmail(
             cnxn, user_id)

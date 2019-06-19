@@ -111,6 +111,9 @@ def ConvertUserRef(explicit_user_id, derived_user_id, users_by_id):
   """Use the given user IDs to create a UserRef."""
   user_id = explicit_user_id or derived_user_id
   is_derived = not explicit_user_id
+  if user_id == framework_constants.DELETED_USER_ID:
+    return common_pb2.UserRef(
+        user_id=1, display_name=framework_constants.DELETED_USER_NAME)
   if not user_id:
     return common_pb2.UserRef(
         user_id=0, display_name=framework_constants.NO_USER_NAME)
