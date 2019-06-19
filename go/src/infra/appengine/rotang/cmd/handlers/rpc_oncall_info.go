@@ -35,6 +35,11 @@ func (h *State) Oncall(ctx context.Context, req *apb.OncallRequest) (*apb.Oncall
 
 	shift, err := h.shiftStore(ctx).Oncall(ctx, clock.Now(ctx), req.Name)
 	if err != nil {
+		if status.Code(err) == codes.NotFound {
+			return &apb.OncallResponse{
+				TzConsider: gen.TZConsider(),
+			}, nil
+		}
 		return nil, err
 	}
 
@@ -100,6 +105,9 @@ func (h *State) Shifts(ctx context.Context, req *apb.ShiftsRequest) (*apb.Shifts
 
 	shifts, err := h.shiftStore(ctx).ShiftsFromTo(ctx, req.GetName(), start, end)
 	if err != nil {
+		if status.Code(err) == codes.NotFound {
+			return &apb.ShiftsResponse{}, nil
+		}
 		return nil, err
 	}
 	res, err := h.shiftsToProto(ctx, shifts)
