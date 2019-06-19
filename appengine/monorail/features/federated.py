@@ -19,6 +19,7 @@ class FederatedIssue(object):
 
   Each distinct external tracker should subclass this.
   """
+  # TODO(CL): change description
   shortlink_re = None
 
   def __init__(self, shortlink):
