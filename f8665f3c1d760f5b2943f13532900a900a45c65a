@@ -20,6 +20,24 @@
     },
     {
       "key": {
+        "uuid": "7bf5eefb_4b2dad33",
+        "filename": "appengine/monorail/tracker/test/issueadmin_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-19T20:53:02Z",
+      "side": 1,
+      "message": "It is used by the @patch() lines.  So, I thought that it is needed, but apparently importing issueadmin gives us servlet.  I think there is a \"import what you use\" style rule that could apply here, but I\u0027m happy to save a line of code.",
+      "parentUuid": "6f46de1e_058a2226",
+      "revId": "f8665f3c1d760f5b2943f13532900a900a45c65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5c32b744_db64c0a9",
         "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
         "patchSetId": 3
@@ -31,6 +49,30 @@
       "writtenOn": "2019-06-19T20:27:41Z",
       "side": 1,
       "message": "Is this the recommended way to format this?\n\nCurious because I default to:\n\n    arr \u003d [a\n        b,\n        c]",
+      "range": {
+        "startLine": 51,
+        "startChar": 63,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "f8665f3c1d760f5b2943f13532900a900a45c65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3bbbc004_194d5a8d",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-19T20:53:02Z",
+      "side": 1,
+      "message": "Yes, this is the recommended way.  See Yes and No examples on https://g3doc.corp.google.com/eng/doc/devguide/py/style/index.md?cl\u003dhead#34-indentation",
+      "parentUuid": "5c32b744_db64c0a9",
       "range": {
         "startLine": 51,
         "startChar": 63,
@@ -58,6 +100,24 @@
       "revId": "f8665f3c1d760f5b2943f13532900a900a45c65a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b58d021b_cbd8dcae",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-19T20:53:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "558bd687_155327d1",
+      "revId": "f8665f3c1d760f5b2943f13532900a900a45c65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
