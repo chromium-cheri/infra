@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "460d114c_4d7cdb98",
+        "filename": "docker/docker_devices/build.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-06-19T22:15:07Z",
+      "side": 1,
+      "message": "TL;DR: no.\n\nThat means if your build failed a step, when using cache, it just starts where it left off instead of starting at the beginning.  You manage your images separately.\n\nAlso it\u0027s obvious because the images that were being used to build were so stale that the directories we were removing must have still existed as they never failed builds, but fresh images do fail builds.",
+      "parentUuid": "871a87ba_a371bc6f",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 38
+      },
+      "revId": "90a651e9d26c8b55630a79a8689e75743dfa0501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e906dc87_fc375794",
         "filename": "docker/swarm_docker/build.sh",
         "patchSetId": 1
