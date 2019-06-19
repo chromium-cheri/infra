@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4bfca95e_81152278",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcements-table.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-06-19T19:06:37Z",
+      "side": 1,
+      "message": "Don\u0027t know how much Chrome follows Google JS Style, but in general, it\u0027s recommended to not abbreviate to save horizontal space (within reason) at the cost of hurting readability. http://go/js-style#naming-rules-common-to-all-identifiers\n\nIt definitely took me a minute to figure out Ann is announcement here and elsewhere, for example. \n\nI think the logic behind this is that most editors/IDEs will help you autocomplete these identifiers anyway. Though at some point long lines to become their own problem.",
+      "revId": "26336c0073bd84ff893a76b251199a5c16552bde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
