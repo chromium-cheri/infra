@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96f83a49_9f6b2b97",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/loader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T20:34:23Z",
+      "side": 1,
+      "message": "2019",
+      "revId": "7c4e1fadca946cb28dcff65cc94217ffeb324e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6804dbda_7bf99020",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/loader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T20:34:23Z",
+      "side": 1,
+      "message": "This sounds generically useful to other luci k8s apps. Should it be a library?\n\nIf so, fine to extract as follow-up.",
+      "revId": "7c4e1fadca946cb28dcff65cc94217ffeb324e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0404cb41_0af550ab",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T20:34:23Z",
+      "side": 1,
+      "message": "Peace of mind question: Is the existence of this main() package going to interfere at all with the regular appengine app deployment? We will need the ability to push (appengine) qscheduler during the (gke) qscheduler development.",
+      "revId": "7c4e1fadca946cb28dcff65cc94217ffeb324e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
