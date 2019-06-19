@@ -1,0 +1,63 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f46de1e_058a2226",
+        "filename": "appengine/monorail/tracker/test/issueadmin_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-19T20:27:41Z",
+      "side": 1,
+      "message": "\u003e Unused servlet imported from framework.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "d7b96c2a_16881004",
+      "revId": "f8665f3c1d760f5b2943f13532900a900a45c65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c32b744_db64c0a9",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-19T20:27:41Z",
+      "side": 1,
+      "message": "Is this the recommended way to format this?\n\nCurious because I default to:\n\n    arr \u003d [a\n        b,\n        c]",
+      "range": {
+        "startLine": 51,
+        "startChar": 63,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "f8665f3c1d760f5b2943f13532900a900a45c65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "558bd687_155327d1",
+        "filename": "appengine/monorail/tracker/test/tracker_views_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-19T20:27:41Z",
+      "side": 1,
+      "message": "\u003e Trailing newlines.\n\u003e To disable, add: # pylint: disable\u003dtrailing-newlines\n\nPlease Fix",
+      "parentUuid": "c361ff77_24806a3c",
+      "revId": "f8665f3c1d760f5b2943f13532900a900a45c65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
