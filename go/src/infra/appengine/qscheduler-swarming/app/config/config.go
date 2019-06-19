@@ -31,10 +31,10 @@ const configFile = "config.cfg"
 // unique key used to store and retrieve context.
 var contextKey = "qscheduler-swarming luci-config key"
 
-// Get returns the config in c, or panics.
-// See also Use and Middleware.
-func Get(c context.Context) *Config {
-	return c.Value(contextKey).(*Config)
+// Get returns the config in c, if it exists.
+func Get(c context.Context) (config *Config, ok bool) {
+	config, ok = c.Value(contextKey).(*Config)
+	return config, ok
 }
 
 // Middleware loads the service config and installs it into the context.
