@@ -145,6 +145,12 @@ export default class MrChart extends LitElement {
   render() {
     const doneLoading = this.progress === 1;
     return html`
+      <input 
+        id='labelInput' 
+        .value=''/>
+      <input 
+        id='labelPrefixInput' 
+        .value=''/>
       <chops-chart
         type="line"
         .options=${CHART_OPTIONS}
