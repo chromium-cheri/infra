@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "76c25be4_e9286686",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/loader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-19T20:59:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f83a49_9f6b2b97",
+      "revId": "7c4e1fadca946cb28dcff65cc94217ffeb324e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6804dbda_7bf99020",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/loader.go",
         "patchSetId": 1
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "ceaf460e_57c764ae",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/loader.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-19T20:59:11Z",
+      "side": 1,
+      "message": "I\u0027m not sure. There isn\u0027t much to generalize, most of the code here is qscheduler-specific (name of CLI flag, a way to inject config in the context). The only generalizable part if the timer, and it is trivial.\n\nWe\u0027ll see.",
+      "parentUuid": "6804dbda_7bf99020",
+      "revId": "7c4e1fadca946cb28dcff65cc94217ffeb324e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0404cb41_0af550ab",
         "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
         "patchSetId": 1
@@ -50,6 +86,24 @@
       "revId": "7c4e1fadca946cb28dcff65cc94217ffeb324e27",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3f6073b_27c54233",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-19T20:59:11Z",
+      "side": 1,
+      "message": "Yes, this is completely in parallel to GAE part. GAE doesn\u0027t see this file (since its outside of the directory with app.yaml and not referenced by any other go packages).",
+      "parentUuid": "0404cb41_0af550ab",
+      "revId": "7c4e1fadca946cb28dcff65cc94217ffeb324e27",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
