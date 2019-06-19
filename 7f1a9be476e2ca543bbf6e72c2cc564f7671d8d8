@@ -630,6 +630,30 @@
     },
     {
       "key": {
+        "uuid": "7f23c838_53f6cdd9",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-19T15:32:47Z",
+      "side": 1,
+      "message": "Let\u0027s just remove the leading whitespaces as I don\u0027t think they provide value to readability.",
+      "parentUuid": "b0799e35_fdd1ef49",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d22aec19_e0e27640",
         "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
         "patchSetId": 5
@@ -697,6 +721,24 @@
       "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da4791a3_53add547",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/disabled_test_query.sql",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-19T15:32:47Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "cefbd03e_8c1bec39",
+      "revId": "7f1a9be476e2ca543bbf6e72c2cc564f7671d8d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a69ceac5_9ffd6335",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/detect_disabled_tests.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-19T15:32:47Z",
+      "side": 1,
+      "message": "Styling nits:\n\n    if not remote_test:\n      # newly detected test\n      updated_tests.append(local_test)\n    else:\n      # newly disabled variants\n      newly_disabled_variants \u003d local_test.disabled_variants.difference(",
+      "range": {
+        "startLine": 160,
+        "startChar": 0,
+        "endLine": 166,
+        "endChar": 72
+      },
+      "revId": "291cd75f015a6e89bb910ca6084093cbd8a418a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6df27929_e2e45ec6",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/tests.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-19T15:32:47Z",
+      "side": 1,
+      "message": "Test? Why is it plural?",
+      "range": {
+        "startLine": 8,
+        "startChar": 6,
+        "endLine": 8,
+        "endChar": 11
+      },
+      "revId": "291cd75f015a6e89bb910ca6084093cbd8a418a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f13b01a6_bd4e9a4f",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/tests.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-19T15:32:47Z",
+      "side": 1,
+      "message": "Make these three required?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 45
+      },
+      "revId": "291cd75f015a6e89bb910ca6084093cbd8a418a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf990872_7f32e746",
+        "filename": "appengine/findit/util_scripts/experiments/DTD/tests.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-19T15:32:47Z",
+      "side": 1,
+      "message": "Should this be private? As Id is implementation details",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 11
+      },
+      "revId": "291cd75f015a6e89bb910ca6084093cbd8a418a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
