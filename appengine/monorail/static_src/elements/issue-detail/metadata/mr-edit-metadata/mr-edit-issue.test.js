@@ -2,9 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-import {assert} from 'chai';
-import {MrEditIssue} from './mr-edit-issue.js';
 import sinon from 'sinon';
+import {assert} from 'chai';
+import {prpcClient} from 'prpc-client-instance.js';
+import {MrEditIssue} from './mr-edit-issue.js';
 
 let element;
 
@@ -12,10 +13,12 @@ describe('mr-edit-issue', () => {
   beforeEach(() => {
     element = document.createElement('mr-edit-issue');
     document.body.appendChild(element);
+    sinon.stub(prpcClient, 'call');
   });
 
   afterEach(() => {
     document.body.removeChild(element);
+    prpcClient.call.restore();
   });
 
   it('initializes', () => {
@@ -122,5 +125,56 @@ describe('mr-edit-issue', () => {
         userId: '1234',
       }),
       'test@example.com');
+  });
+
+  it('Presubmits issue on change', async () => {
+    element.issueRef = 'issueRef';
+
+    await element.updateComplete;
+    const editMetadata = element.shadowRoot.querySelector('mr-edit-metadata');
+    editMetadata.dispatchEvent(new CustomEvent('change', {
+      detail: {
+        delta: {
+          summary: 'Summary',
+        },
+      },
+    }));
+
+    assert(prpcClient.call.calledWith('monorail.Issues', 'PresubmitIssue',
+      {issueDelta: {summary: 'Summary'}, issueRef: 'issueRef'}));
+  });
+
+  it('predicts components for chromium', async () => {
+    element.issueRef = {projectName: 'chromium'};
+    element._commentsText = 'comments text';
+    element.issue = {summary: 'summary'};
+
+    await element.updateComplete;
+    const editMetadata = element.shadowRoot.querySelector('mr-edit-metadata');
+    editMetadata.dispatchEvent(new CustomEvent('change', {
+      detail: {
+        delta: {},
+        commentContent: 'commentContent',
+      },
+    }));
+
+    const expectedText = 'comments text\nsummary\ncommentContent';
+    assert(prpcClient.call.calledWith('monorail.Features', 'PredictComponent',
+      {text: expectedText, projectName: 'chromium'}));
+  });
+
+  it('does not predict components for other projects', async () => {
+    element.issueRef = {projectName: 'proj'};
+
+    await element.updateComplete;
+    const editMetadata = element.shadowRoot.querySelector('mr-edit-metadata');
+    editMetadata.dispatchEvent(new CustomEvent('change', {
+      detail: {
+        delta: {},
+        commentContent: 'commentContent',
+      },
+    }));
+
+    assert.isFalse(prpcClient.call.called);
   });
 });
