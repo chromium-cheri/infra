@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab2fec36_4514eddf",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "no need for an else clause, since your other clause is returning.",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ea35a71_6338ce3d",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "this seems to do nothing?",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7178cfeb_0dab1b1d",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "Interface has other meanings in golang, and this variable name is pretty long.\n\nhow about handleMessage",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7fa9974_9b9297c3",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/common_types.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "Might as well put this in common.go. Nice to have interfaces be close to their point of use.\n\nTo that end, maybe both this and the Subscribe method belong in subscribe.go",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0b0f003_6095f06c",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "nit: remove extra whitespace after \"to\"",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cbaad27_060b3b4d",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "include only the most pertinent options in this line, so drop -creds\n\nAlso, don\u0027t see -topic available as a flag below. Is it accurate?",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efb6c97c_fd6e9147",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "directory or file?",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c78614_cc8001d0",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "by convention we use \u0027-\u0027 separators\n\nsub-name\n\nHowever, if this is a required argument which seems likely, then it should be a positional arg.",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b43484bd_16cb62e6",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "name timeout-seconds if this unit is seconds, as I believe it is.",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5af2ba66_53d89b11",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "attempting to open files doesn\u0027t belong in validateArgs; validateArgs should be confined to static validation of the arguments themselves (are required ones missing? are contradictory ones supplied? etc).",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9017d34_553c4fdb",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "Unclear, replace with  \"message-count must be \u003e0\"",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e05d93b3_b1bed82e",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "\"timeout-mins must be \u003e X\"",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1edac2_da9f2294",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "a.Context()",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ab147f3_5ad91173",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "prefer the name innerRun; main sounds like it should be the direct entry point, which this is not.",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8394ad2b_a8568682",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "by strong convention in our scripts, error annotations should be adding context about the caller to a function, not about what function was called that produced the error. This means that within a given function, it\u0027s error annotations will all be identical (or nearly identical; they may include some local variable for context if in a loop for instance)\n\nThere\u0027s still some code that doesn\u0027t follow this convention, but we should try to stick to it going forward.\n\nIn these cases, you probably don\u0027t need to annotate at all. CreateClient, if it returns an error, should return one that is annotated as \"create client\". Same applies to the other 3 annotations below.",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e63c6c0_1224640b",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "This behavior is surprising and not documented by the command help text. Drop it for now. Would be nice to have a way to stream this to stdout, but shouldn\u0027t be accomplished by the absence of a command line arg.",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74f9c7b5_5a7c3fdb",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/flagx/flagx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-19T22:33:45Z",
+      "side": 1,
+      "message": "I think this was already turned into a luci library. Check the luci flagx library.",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
