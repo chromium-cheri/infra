@@ -41,7 +41,6 @@ export class ChopsDialog extends LitElement {
       .dialog {
         background: none;
         border: 0;
-        overflow: auto;
         max-width: 90%;
       }
       .dialog-content {
