@@ -153,7 +153,7 @@ def ConvertUsers(users, users_by_id):
       from the users list.
 
   Returns:
-    A list of protoc Users.
+eval `../../go/env.py`    A list of protoc Users.
   """
   result = []
   for user in users:
