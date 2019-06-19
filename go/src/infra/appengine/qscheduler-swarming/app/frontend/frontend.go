@@ -93,7 +93,11 @@ func accessChecker(allowedRoles ...role) func(context.Context, string, proto.Mes
 		if appengine.IsDevAppServer() {
 			return c, nil
 		}
-		a := config.Get(c).Auth
+		config, ok := config.Get(c)
+		if !ok {
+			return c, status.Errorf(codes.PermissionDenied, "no auth configured: permission denied")
+		}
+		a := config.Auth
 		if a == nil {
 			return c, status.Errorf(codes.PermissionDenied, "no auth configured: permission denied")
 		}
