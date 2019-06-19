@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f07d84b7_cf00eae0",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-19T20:32:45Z",
+      "side": 1,
+      "message": "I don\u0027t think labels will always have a \u0027-\u0027 in them, might be good to add a condition to catch that case",
+      "range": {
+        "startLine": 787,
+        "startChar": 27,
+        "endLine": 787,
+        "endChar": 48
+      },
+      "revId": "d034ad18d2ec07d2c9720ab563bb9c1248f11073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1aa440b2_94e2854b",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-19T20:32:45Z",
+      "side": 1,
+      "message": "\u003e Unexpected space before function parentheses.\n\u003e To disable, add: // eslint-disable-line space-before-function-paren\n\nPlease Fix",
+      "parentUuid": "59de2c61_982eafd0",
+      "revId": "d034ad18d2ec07d2c9720ab563bb9c1248f11073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77930efd_a3258d84",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 860,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-19T20:32:45Z",
+      "side": 1,
+      "message": "\u003e \u0027prefix_parts\u0027 is never reassigned. Use \u0027const\u0027 instead.\n\u003e To disable, add: // eslint-disable-line prefer-const\n\nPlease Fix",
+      "parentUuid": "f08ccd78_1caceaad",
+      "range": {
+        "startLine": 860,
+        "startChar": 12,
+        "endLine": 860,
+        "endChar": 24
+      },
+      "revId": "d034ad18d2ec07d2c9720ab563bb9c1248f11073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bf4253e_d55598c1",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 872,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-19T20:32:45Z",
+      "side": 1,
+      "message": "\u003d\u003d\u003d here",
+      "range": {
+        "startLine": 872,
+        "startChar": 41,
+        "endLine": 872,
+        "endChar": 43
+      },
+      "revId": "d034ad18d2ec07d2c9720ab563bb9c1248f11073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6896ee33_b85249ca",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 877,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-19T20:32:45Z",
+      "side": 1,
+      "message": "\u003e The body of a for-in should be wrapped in an if statement to filter unwanted properties from the prototype.\n\u003e To disable, add: // eslint-disable-line guard-for-in\n\nPlease Fix\n\nFor this one you can add in the body of the for loop:\n\n  if (!textFields.hasOwnProperty(j)) continue;",
+      "parentUuid": "e2fbfe16_b82690d6",
+      "range": {
+        "startLine": 868,
+        "startChar": 10,
+        "endLine": 877,
+        "endChar": 11
+      },
+      "revId": "d034ad18d2ec07d2c9720ab563bb9c1248f11073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69936411_ec11e4a5",
+        "filename": "appengine/monorail/static/js/tracker/tracker-ac.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 884,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-19T20:32:45Z",
+      "side": 1,
+      "message": "\u003e Identifier \u0027filtered_comps\u0027 is not in camel case.\n\u003e To disable, add: // eslint-disable-line camelcase\n\nPlease Fix",
+      "parentUuid": "1edc4b7c_d4c0a69a",
+      "range": {
+        "startLine": 884,
+        "startChar": 13,
+        "endLine": 884,
+        "endChar": 27
+      },
+      "revId": "d034ad18d2ec07d2c9720ab563bb9c1248f11073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
