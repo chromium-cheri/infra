@@ -22,6 +22,30 @@
       "revId": "8facfc8bbac210b710ad4e16e2b484cd21df9e19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4b64c2c_5ac5003f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/loader.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-19T22:13:06Z",
+      "side": 1,
+      "message": "It is temporary workaround, because porting lucicfg library to GKE environment is non-trivial due to its complexity and dependencies.",
+      "parentUuid": "f3e1410c_33b2ee13",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "8facfc8bbac210b710ad4e16e2b484cd21df9e19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
