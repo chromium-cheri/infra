@@ -580,6 +580,24 @@
     },
     {
       "key": {
+        "uuid": "1a8448d7_659996ce",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-19T19:04:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "105f48ff_16f55bcc",
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53db3352_3940fdb2",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/common.go",
         "patchSetId": 6
@@ -809,6 +827,30 @@
     },
     {
       "key": {
+        "uuid": "1b0cb5da_306293f3",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-19T19:04:36Z",
+      "side": 1,
+      "message": "I don\u0027t think it _is_ implementing it. The implementation, i.e. what the flags _do_, is in publishRun and its methods. CmdPublish just describes what the flags are.",
+      "parentUuid": "245a7b7d_b2f2a19a",
+      "range": {
+        "startLine": 26,
+        "startChar": 14,
+        "endLine": 26,
+        "endChar": 44
+      },
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "426a5cc9_351ab0e4",
         "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
         "patchSetId": 6
@@ -829,6 +871,30 @@
       "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e42f7c46_e347f97f",
+        "filename": "go/src/infra/cmd/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-19T19:04:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "426a5cc9_351ab0e4",
+      "range": {
+        "startLine": 28,
+        "startChar": 55,
+        "endLine": 28,
+        "endChar": 77
+      },
+      "revId": "d05ff07ec93bc10fe69fc584cebb2002514c4268",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
