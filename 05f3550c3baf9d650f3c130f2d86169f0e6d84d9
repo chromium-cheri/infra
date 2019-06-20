@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a016dc16_cb210700",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-06-20T19:12:01Z",
+      "side": 1,
+      "message": "hmm, I just realized it\u0027s for classifying DUTs from Drones when you do query.  The comment at #34 is vague.",
+      "parentUuid": "84181bf5_9419ef21",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "05f3550c3baf9d650f3c130f2d86169f0e6d84d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18f0ec41_5fe8a220",
         "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
         "patchSetId": 2
