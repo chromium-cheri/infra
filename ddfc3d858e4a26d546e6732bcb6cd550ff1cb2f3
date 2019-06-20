@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0eb51b4d_d8c012c0",
+        "filename": "appengine/monorail/framework/framework_constants.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-20T16:55:06Z",
+      "side": 1,
+      "message": "See comment in tracker_bizobj.AmendmentLinks",
+      "range": {
+        "startLine": 42,
+        "startChar": 20,
+        "endLine": 42,
+        "endChar": 36
+      },
+      "revId": "ddfc3d858e4a26d546e6732bcb6cd550ff1cb2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "499399a0_46268887",
+        "filename": "appengine/monorail/framework/framework_views.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-20T16:55:06Z",
+      "side": 1,
+      "message": "To keep code simple and to follow YAGNI, I don\u0027t want to have code checking for things that we don\u0027t expect will happen. Once we move deleted users to user_id \u003d 1 and we delete the user_id \u003d 0 row, we don\u0027t expect any users to not have an email.\n\nIf we check for \u0027not self.email\u0027 here, we\u0027re only delaying the discovery of errors that happened earlier.",
+      "range": {
+        "startLine": 103,
+        "startChar": 38,
+        "endLine": 103,
+        "endChar": 50
+      },
+      "revId": "ddfc3d858e4a26d546e6732bcb6cd550ff1cb2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "01d0e1dc_108347ca",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-20T16:55:06Z",
+      "side": 1,
+      "message": "Updating here and below to check if added_user_ids[0] is truthy (not 0 or None) rather than just checking if user_id !\u003d 0. \nAfter this work is done, user_id \u003d 0 and a None user_id will be equivalent.",
+      "range": {
+        "startLine": 1401,
+        "startChar": 36,
+        "endLine": 1401,
+        "endChar": 64
+      },
+      "revId": "ddfc3d858e4a26d546e6732bcb6cd550ff1cb2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f6df9f31_5bc4b953",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1464,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-20T16:55:06Z",
+      "side": 1,
+      "message": "Splitting on spaces here requires adding underscores to DELETED_USER_NAME.\n\nWe could update _PlusMinusString to join by \u0027,\u0027s \nbut I thought that would make amendments in issue comments too crowded.",
+      "revId": "ddfc3d858e4a26d546e6732bcb6cd550ff1cb2f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

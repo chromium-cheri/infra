@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0a722fd_75a6ff91",
+        "filename": "appengine/monorail/tracker/tracker_bizobj.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1401,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-20T16:55:06Z",
+      "side": 1,
+      "message": "Updating here and below to check if added_user_ids[0] is truthy (not 0 or None) rather than just checking if user_id !\u003d 0. \nAfter this work is done, user_id \u003d 0 and a None user_id will be equivalent.",
+      "range": {
+        "startLine": 1401,
+        "startChar": 36,
+        "endLine": 1401,
+        "endChar": 63
+      },
+      "revId": "da4625bb7dc9f49d6be71be2b99dfae2adf93b75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
