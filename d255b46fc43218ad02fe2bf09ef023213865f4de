@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "71ec86b8_b78bd2c3",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-20T18:07:49Z",
+      "side": 1,
+      "message": "My suggestion is to not have a non-trivial default behaviour here. The default behaviour of respecting 0 value (i.e., do not wait) is reasonable, so just do that.\n\nThen you don\u0027t have to document anything.",
+      "parentUuid": "0da5358e_92390893",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "d255b46fc43218ad02fe2bf09ef023213865f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d6c2e295_fead0b72",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
         "patchSetId": 1
