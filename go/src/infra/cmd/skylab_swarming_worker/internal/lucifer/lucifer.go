@@ -6,12 +6,12 @@
 package lucifer
 
 import (
+	"lucifer/flagx"
 	"os/exec"
 	"path/filepath"
 	"strings"
 
 	"infra/cmd/skylab_swarming_worker/internal/autotest/constants"
-	"infra/cmd/skylab_swarming_worker/internal/flagx"
 )
 
 // Config contains information needed to run Lucifer commands.
