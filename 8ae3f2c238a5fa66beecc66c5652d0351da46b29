@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "76cf1c8e_9cf6ba1b",
+        "filename": "appengine/monorail/services/config_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 843,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T17:49:12Z",
+      "side": 1,
+      "message": "Gone.  That was left over from debugging during development.  I don\u0027t think that we need it.",
+      "parentUuid": "3f986d9f_4e071a94",
+      "range": {
+        "startLine": 843,
+        "startChar": 18,
+        "endLine": 843,
+        "endChar": 22
+      },
+      "revId": "8ae3f2c238a5fa66beecc66c5652d0351da46b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f0477639_8db77ee7",
         "filename": "appengine/monorail/tracker/issueadmin.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-20T17:07:38Z",
       "side": 1,
       "message": "TIL... this is absolutely blowing my mind, I am going to use this so often now",
+      "range": {
+        "startLine": 193,
+        "startChar": 20,
+        "endLine": 193,
+        "endChar": 39
+      },
+      "revId": "8ae3f2c238a5fa66beecc66c5652d0351da46b29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63b945ce_1d50a7a3",
+        "filename": "appengine/monorail/tracker/issueadmin.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T17:49:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0477639_8db77ee7",
       "range": {
         "startLine": 193,
         "startChar": 20,
