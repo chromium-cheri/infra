@@ -34,6 +34,24 @@
       "revId": "9237904ea74579526f26494031d6ea0e0e04847d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5a2bdf93_d8d8dab8",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-20T17:24:23Z",
+      "side": 1,
+      "message": "Thanks! Maybe sometime in the future we should move these to be constants in some other place so they can be shared?",
+      "parentUuid": "5498cc8b_b4749b52",
+      "revId": "9237904ea74579526f26494031d6ea0e0e04847d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
