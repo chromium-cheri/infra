@@ -1,0 +1,140 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ef7dc2b_1d3b7590",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T00:45:12Z",
+      "side": 1,
+      "message": "Do you need a max height for when there a lot of strings?",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dca55ae2_0d76f016",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T00:45:12Z",
+      "side": 1,
+      "message": "In the tracker-ac.js implementation, a word in the docstring could also match the _prefix and be bolded.  It\u0027s OK if that is a TODO for now.  I think it could be just a call to _renderCompletion(this.docDict[completion], this._prefix).  That could cause parts of both the value and the docstring to be bolded, which is different than ac.js, but it might be OK.",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "676e887d_dc9de89a",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T00:45:12Z",
+      "side": 1,
+      "message": "This would be more clear if named _selectedIndex.",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8545bbc7_b655dffc",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T00:45:12Z",
+      "side": 1,
+      "message": "Do you really need includeDefault?  Don\u0027t you get all strings when _prefix \u003d\u003d \u0027\u0027?",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052bb760_16b7efa0",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T00:45:12Z",
+      "side": 1,
+      "message": "This might be too slow for other use cases.  It can be a TODO for now, but it would be better to bail out of the loop the creates the completions when it reaches max.",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45163fd4_7d22020c",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T00:45:12Z",
+      "side": 1,
+      "message": "You could have a case for Escape to close the autocomplete menu.",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f954393a_c2b22ded",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-autocomplete/mr-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T00:45:12Z",
+      "side": 1,
+      "message": "Using the property name \"type\" here is a little confusing.  Maybe something like vocabularyName.",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e820595_3401f48a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-autocomplete/mr-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T00:45:12Z",
+      "side": 1,
+      "message": "The old ac.js code used the name \u0027store\u0027, but that seems very confusing now that we are using redux.  How about vocabularies?",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
