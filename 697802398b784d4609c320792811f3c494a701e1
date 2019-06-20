@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a87930e6_9ccdf074",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcement-input.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T20:42:11Z",
+      "side": 1,
+      "message": "Nit: tooltip-text?",
+      "range": {
+        "startLine": 71,
+        "startChar": 22,
+        "endLine": 71,
+        "endChar": 33
+      },
+      "revId": "697802398b784d4609c320792811f3c494a701e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5aa0cec1_a896da6e",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcement-input.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T20:42:11Z",
+      "side": 1,
+      "message": "Optional nit: Should Gerrit be capitalized?",
+      "range": {
+        "startLine": 82,
+        "startChar": 21,
+        "endLine": 82,
+        "endChar": 22
+      },
+      "revId": "697802398b784d4609c320792811f3c494a701e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6338629_911884df",
+        "filename": "go/src/infra/appengine/dashboard/frontend/elements/announcement-input.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T20:42:11Z",
+      "side": 1,
+      "message": "Nit: comma",
+      "range": {
+        "startLine": 85,
+        "startChar": 63,
+        "endLine": 85,
+        "endChar": 64
+      },
+      "revId": "697802398b784d4609c320792811f3c494a701e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
