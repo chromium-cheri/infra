@@ -833,7 +833,7 @@ def MakeIssueDelta(
     labels_add, labels_remove, field_vals_add, field_vals_remove, fields_clear,
     blocked_on_add, blocked_on_remove, blocking_add, blocking_remove,
     merged_into, summary, ext_blocked_on_add=None, ext_blocked_on_remove=None,
-    ext_blocking_add=None, ext_blocking_remove=None):
+    ext_blocking_add=None, ext_blocking_remove=None, merged_into_external=None):
   """Construct an IssueDelta object with the given fields, iff non-None."""
   delta = tracker_pb2.IssueDelta(
       cc_ids_add=cc_ids_add, cc_ids_remove=cc_ids_remove,
@@ -849,6 +849,8 @@ def MakeIssueDelta(
     delta.owner_id = owner_id
   if merged_into is not None:
     delta.merged_into = merged_into
+  if merged_into_external is not None:
+    delta.merged_into_external = merged_into_external
   if summary is not None:
     delta.summary = summary
   if ext_blocked_on_add is not None:
@@ -1091,8 +1093,24 @@ def ApplyIssueDelta(cnxn, issue_service, issue, delta, config):
     except exceptions.NoSuchIssueException:
       add_ref = None
 
-    amendments.append(MakeMergedIntoAmendment(
-        add_ref, remove_ref, default_project_name=issue.project_name))
+    # TODO(CL): Added this conditional - is it okay?
+    if add_ref or remove_ref:
+      amendments.append(MakeMergedIntoAmendment(
+          add_ref, remove_ref, default_project_name=issue.project_name))
+
+  if (delta.merged_into_external is not None and
+      delta.merged_into_external != issue.merged_into_external):
+    # TODO(CL): Validate that it's a valid external ref
+    # TODO(CL): Also do that in presubmit (maybe separate CL)
+
+    remove_ref = tracker_pb2.DanglingIssueRef(
+        ext_issue_identifier=issue.merged_into_external)
+    add_ref = tracker_pb2.DanglingIssueRef(
+        ext_issue_identifier=delta.merged_into_external)
+
+    issue.merged_into_external = delta.merged_into_external
+
+    amendments.append(MakeMergedIntoAmendment(add_ref, remove_ref))
 
   if delta.summary and delta.summary != issue.summary:
     amendments.append(MakeSummaryAmendment(delta.summary, issue.summary))
@@ -1501,7 +1519,7 @@ def FormatIssueRef(issue_ref_tuple, default_project_name=None):
 
   # TODO(jeffcarp): Improve method signature to not require isinstance.
   if isinstance(issue_ref_tuple, tracker_pb2.DanglingIssueRef):
-    return issue_ref_tuple.ext_issue_identifier
+    return issue_ref_tuple.ext_issue_identifier or ''
 
   project_name, local_id = issue_ref_tuple
   if project_name and project_name != default_project_name:
