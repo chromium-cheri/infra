@@ -239,6 +239,30 @@
     },
     {
       "key": {
+        "uuid": "2ec6f0f9_c45b3c8d",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-20T19:57:56Z",
+      "side": 1,
+      "message": "not sure I understand.  You have to return a nil error with a \"successful\" response.\n\nUNKNOWN_ERROR shouldn\u0027t ever be used.  It\u0027s a default value in case it is not set in the response proto for some reason.  I\u0027ll add that to the proto doc in a followup CL.",
+      "parentUuid": "f44e2208_be3d98ac",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "05f3550c3baf9d650f3c130f2d86169f0e6d84d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b87ddbce_5b7caa3b",
         "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
         "patchSetId": 2
