@@ -3060,7 +3060,6 @@ class IssueService(object):
     if invalidate:
       self.InvalidateIIDs(cnxn, [parent_id])
 
-  # Expunge Users from Issues system.
   def ExpungeUsersInIssues(self, cnxn, emails_by_id, limit=None):
     """Removes all references to given users from issue DB tables.
 
@@ -3149,6 +3148,23 @@ class IssueService(object):
     # Remove users in issue notify.
     self.issue2notify_tbl.Delete(
         cnxn, email=emails_by_id.values(), commit=commit)
+
+    # Remove users in issue snapshots.
+    self.issuesnapshot_tbl.Update(
+        cnxn,
+        {'owner_id': framework_constants.DELETED_USER_ID},
+        owner_id=user_ids,
+        commit=commit, limit=limit)
+    self.issuesnapshot_tbl.Update(
+        cnxn,
+        {'reporter_id': framework_constants.DELETED_USER_ID},
+        reporter_id=user_ids,
+        commit=commit, limit=limit)
+    self.issuesnapshot2cc_tbl.Update(
+        cnxn,
+        {'cc_id': framework_constants.DELETED_USER_ID},
+        cc_id=user_ids,
+        commit=commit, limit=limit)
 
 
 def _UpdateClosedTimestamp(config, issue, old_effective_status):
