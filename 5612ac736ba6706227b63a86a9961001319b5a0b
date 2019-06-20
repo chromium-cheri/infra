@@ -299,6 +299,24 @@
     },
     {
       "key": {
+        "uuid": "27ff3328_5a6a1daa",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-20T17:53:37Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware of this flags feature. Nice.\n\n\"timeout to stop waiting (e.g. 15m, 1h, 10s)\"",
+      "parentUuid": "f92f4042_a0940a3e",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5af2ba66_53d89b11",
         "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
         "patchSetId": 2
@@ -328,6 +346,24 @@
       "side": 1,
       "message": "Checking that a supplied filename is a valid file seems like a validation to me. Where would you suggest these checks take place instead?",
       "parentUuid": "5af2ba66_53d89b11",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "505be120_2d131c2b",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-20T17:53:37Z",
+      "side": 1,
+      "message": "The check should take place at the time when the file needs to be opened, at which point the open will either succeed, or fail and return an error. No need to look before you leap.\n\nOther advantages of that approach:\n - not racy; permissions could change out from under this script after this validation but before you attempt to write; so, you\u0027ll need this error propagation from the moment of use anyway.\n - easier to add a \"-no-op\" mode to the script that, for instance, doesn\u0027t write anywhere; no need to track down any other parts of the code that assume that that the script needs to write to a file",
+      "parentUuid": "6d4b1abb_9a33ffae",
       "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -433,6 +469,24 @@
       "side": 1,
       "message": "\u003einternal/cmd/subscribe.go:79:10: a.Context undefined (type subcommands.Application has no field or method Context)",
       "parentUuid": "7c1edac2_da9f2294",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d3792af_c39c9d71",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-20T17:53:37Z",
+      "side": 1,
+      "message": "My mistake. cli.GetContext(a, \u003csome other stuff\u003e)\n\nSee for example skylab\u0027s create-test.go subcommand, or others.",
+      "parentUuid": "cc00804e_0842117a",
       "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
