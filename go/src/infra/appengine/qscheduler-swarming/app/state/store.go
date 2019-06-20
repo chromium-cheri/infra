@@ -141,12 +141,27 @@ func (s *Store) Load(ctx context.Context) (*types.QScheduler, error) {
 }
 
 // RunOperationInTransaction runs the given operation in a transaction on this store.
-func (s *Store) RunOperationInTransaction(ctx context.Context, op types.Operation) error {
+func (s *Store) RunOperationInTransaction(ctx context.Context, op types.Operation) (interface{}, error) {
+	var response interface{}
 	e := newMetricsBuffer(s.entityID)
-	if err := datastore.RunInTransaction(ctx, operationRunner(op, s, e), nil); err != nil {
-		return err
+	if err := datastore.RunInTransaction(ctx, operationRunner(op, &response, s, e), nil); err != nil {
+		return nil, err
 	}
-	return e.flushToTsMon(ctx)
+
+	if err := e.flushToTsMon(ctx); err != nil {
+		return nil, err
+	}
+
+	return response, nil
+}
+
+// RunMutationInTransaction runs the given mutation in a transaction on this store.
+func (s *Store) RunMutationInTransaction(ctx context.Context, mut types.Mutation) error {
+	op := func(ctx context.Context, state *types.QScheduler, events scheduler.EventSink) (interface{}, error) {
+		return nil, mut(ctx, state, events)
+	}
+	_, err := s.RunOperationInTransaction(ctx, op)
+	return err
 }
 
 const stateEntityKind = "qschedulerStateEntity"
@@ -177,7 +192,10 @@ type datastoreEntity struct {
 // operationRunner returns a read-modify-write function for an operation.
 //
 // The returned function is suitable to be used with datastore.RunInTransaction.
-func operationRunner(op types.Operation, store *Store, e *metricsBuffer) func(context.Context) error {
+//
+// To access the response from the operation, pass an initialized *proto.Message
+// pointer to output; otherwise, the operation response will be discarded.
+func operationRunner(op types.Operation, output *interface{}, store *Store, e *metricsBuffer) func(context.Context) error {
 	return func(ctx context.Context) error {
 		e.reset()
 
@@ -186,7 +204,8 @@ func operationRunner(op types.Operation, store *Store, e *metricsBuffer) func(co
 			return err
 		}
 
-		if err = op(ctx, sp, e); err != nil {
+		response, err := op(ctx, sp, e)
+		if err != nil {
 			return err
 		}
 
@@ -194,7 +213,14 @@ func operationRunner(op types.Operation, store *Store, e *metricsBuffer) func(co
 			return err
 		}
 
-		return e.flushToBQ(ctx)
+		if err := e.flushToBQ(ctx); err != nil {
+			return err
+		}
+
+		if output != nil {
+			*output = response
+		}
+		return nil
 	}
 }
 

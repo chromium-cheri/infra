@@ -39,9 +39,8 @@ const AccountIDTagKey = "qs_account"
 //
 // The result object will have the operation response stored in it after
 // the operation has run.
-func AssignTasks(r *swarming.AssignTasksRequest) (types.Operation, *swarming.AssignTasksResponse) {
-	var response swarming.AssignTasksResponse
-	return func(ctx context.Context, state *types.QScheduler, events scheduler.EventSink) error {
+func AssignTasks(r *swarming.AssignTasksRequest) types.Operation {
+	return func(ctx context.Context, state *types.QScheduler, events scheduler.EventSink) (interface{}, error) {
 		idles := make([]*reconciler.IdleWorker, len(r.IdleBots))
 		for i, v := range r.IdleBots {
 			idles[i] = &reconciler.IdleWorker{
@@ -65,18 +64,15 @@ func AssignTasks(r *swarming.AssignTasksRequest) (types.Operation, *swarming.Ass
 			}
 		}
 
-		response = swarming.AssignTasksResponse{Assignments: assignments}
-		return nil
-	}, &response
+		return &swarming.AssignTasksResponse{Assignments: assignments}, nil
+	}
 }
 
-// NotifyTasks returns an operation that will perform the given Notify request,
-// and result object that will get the results after the operation is run.
-func NotifyTasks(r *swarming.NotifyTasksRequest) (types.Operation, *swarming.NotifyTasksResponse) {
-	var response swarming.NotifyTasksResponse
-	return func(ctx context.Context, sp *types.QScheduler, events scheduler.EventSink) error {
+// NotifyTasks returns an operation that will perform the given Notify request.
+func NotifyTasks(r *swarming.NotifyTasksRequest) types.Operation {
+	return func(ctx context.Context, sp *types.QScheduler, events scheduler.EventSink) (interface{}, error) {
 		if sp.Scheduler.Config() == nil {
-			return errors.Errorf("Scheduler with id %s has nil config.", r.SchedulerId)
+			return nil, errors.Errorf("Scheduler with id %s has nil config.", r.SchedulerId)
 		}
 
 		if r.IsCallback {
@@ -115,9 +111,8 @@ func NotifyTasks(r *swarming.NotifyTasksRequest) (types.Operation, *swarming.Not
 				sp.Reconciler.AddTaskError(scheduler.RequestID(n.Task.Id), e)
 			}
 		}
-		response = swarming.NotifyTasksResponse{}
-		return nil
-	}, &response
+		return &swarming.NotifyTasksResponse{}, nil
+	}
 }
 
 func notifyTaskWaiting(ctx context.Context, sp *types.QScheduler, events scheduler.EventSink, n *swarming.NotifyTasksItem) error {

@@ -100,15 +100,25 @@ func (b *BatchRunner) Start(store *Store) {
 	})
 }
 
-// EnqueueOperation enqueues the given operation within a batch.
+
+// ResponseOrErr encodes either the response of an operation, or an error.
+type ResponseOrErr struct {
+	Response interface{}
+	Err error
+}
+
+// RunOperation enqueues the given operation within a batch.
 //
 // Within a batch, operations are ordered by priority.
 //
 // EnqueueOperation returns a channel that receives an error for the operation or
 // closes once the operation has completed after which it is safe to read its
 // result.
-func (b *BatchRunner) EnqueueOperation(ctx context.Context, op types.Operation, priority BatchPriority) (wait <-chan error) {
-	// Use a buffered channel, so that writing back to this channel doesn't block.
+//
+// TODO(akeshet): Simplify this to just return a response, error.
+func (b *BatchRunner) RunOperation(ctx context.Context, op types.Operation, priority BatchPriority) (<-chan ResponseOrErr) {
+	// Use a buffered channel, so that writing back to this channel from
+	// the batch runner doesn't block.
 	dc := make(chan error, b.doneChannelSize)
 	bo := &batchedOp{
 		ctx:       ctx,
@@ -117,18 +127,26 @@ func (b *BatchRunner) EnqueueOperation(ctx context.Context, op types.Operation, 
 		done:      dc,
 	}
 
+	wait := make(chan ResponseOrErr, 1)
+
 	go func() {
 		// Attempt to join a batch, but bail out if context is cancelled.
 		select {
 		case <-ctx.Done():
-			dc <- ctx.Err()
-			close(dc)
+			wait <- ResponseOrErr{Err: ctx.Err()}
+			return
 		case b.requests <- bo:
+			// We joined a batch.
+		}
+		select {
+		case <-ctx.Done():
+			wait <- ResponseOrErr{Err: ctx.Err()}
+		case err := <-dc:
+			wait <- ResponseOrErr{Response: bo.resp, Err: err}
 		}
 	}()
 
-	return dc
-
+	return wait
 }
 
 // Close closes a batcher, and waits for it to finish closing.
@@ -227,6 +245,9 @@ type batchedOp struct {
 	// operation.
 	err error
 
+	// resp is the response from the operation.
+	resp interface{}
+
 	// done is a buffered channel, that should have the error for this operation written to it
 	// or be closed if the operation completed without error.
 	done chan<- error
@@ -265,7 +286,7 @@ func (b *batch) numOperations() int {
 // executeAndClose executes and closes the given batch.
 func (b *batch) executeAndClose(ctx context.Context, store *Store) {
 	success := true
-	if err := store.RunOperationInTransaction(ctx, b.getRunner(store)); err != nil {
+	if err := store.RunMutationInTransaction(ctx, b.getRunner(store)); err != nil {
 		// A batch-wide error occurred. Store it on all results.
 		b.allResultsError(err)
 		success = false
@@ -277,12 +298,12 @@ func (b *batch) executeAndClose(ctx context.Context, store *Store) {
 
 // getRunner gets a runner function to be used in a datastore transaction
 // to execute the batch.
-func (b *batch) getRunner(store *Store) types.Operation {
+func (b *batch) getRunner(store *Store) types.Mutation {
 	return func(ctx context.Context, state *types.QScheduler, events scheduler.EventSink) error {
 		// Modify
 		for _, opSlice := range b.operations {
 			for _, op := range opSlice {
-				op.err = op.operation(ctx, state, events)
+				op.resp, op.err = op.operation(ctx, state, events)
 			}
 		}
 		return nil

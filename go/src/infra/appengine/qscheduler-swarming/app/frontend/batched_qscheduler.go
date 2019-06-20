@@ -99,19 +99,10 @@ func (s *BatchedQSchedulerServer) AssignTasks(ctx context.Context, r *swarming.A
 		defer cancel()
 	}
 
-	op, result := operations.AssignTasks(r)
+	op := operations.AssignTasks(r)
 
 	batcher := s.getOrCreateBatcher(r.SchedulerId)
 	wait := batcher.EnqueueOperation(ctx, op, state.BatchPriorityAssign)
-	select {
-	case err := <-wait:
-		if err != nil {
-			return nil, err
-		}
-		return result, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }
 
 // GetCancellations implements QSchedulerServer.

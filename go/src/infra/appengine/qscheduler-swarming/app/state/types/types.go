@@ -23,10 +23,18 @@ import (
 	"infra/qscheduler/qslib/scheduler"
 )
 
-// Operation is the type for functions that examine and mutate a state.
+// Operation is the type for functions that examine and mutate a state, and
+// return a response.
 //
-// If an operation returns an error, it should not mutate state.
-type Operation func(ctx context.Context, state *QScheduler, events scheduler.EventSink) error
+// If an operation returns an error, it must not mutate state or return a
+// response.
+type Operation func(ctx context.Context, state *QScheduler, events scheduler.EventSink) (interface{}, error)
+
+// Mutation is the type for functions that examine and mutate a state, but
+// do not return a response.
+//
+// If a Mutation returns an error, it must not mutate state.
+type Mutation func(ctx context.Context, state *QScheduler, events scheduler.EventSink) error
 
 // QScheduler encapsulates the state of a scheduler.
 type QScheduler struct {

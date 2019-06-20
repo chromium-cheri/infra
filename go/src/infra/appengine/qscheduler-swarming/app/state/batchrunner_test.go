@@ -44,13 +44,13 @@ func TestBatcherErrors(t *testing.T) {
 
 		Convey("an error in one operation should only affect that operation.", func() {
 			var goodError error
-			goodOperation := func(ctx context.Context, s *types.QScheduler, m scheduler.EventSink) error {
-				return nil
+			goodOperation := func(ctx context.Context, s *types.QScheduler, m scheduler.EventSink) (interface{}, error) {
+				return nil, nil
 			}
 
 			var badError error
-			badOperation := func(ctx context.Context, s *types.QScheduler, m scheduler.EventSink) error {
-				return errors.New("a bad error occurred")
+			badOperation := func(ctx context.Context, s *types.QScheduler, m scheduler.EventSink) (interface{}, error) {
+				return nil, errors.New("a bad error occurred")
 			}
 
 			wg := sync.WaitGroup{}
@@ -58,13 +58,13 @@ func TestBatcherErrors(t *testing.T) {
 
 			go func() {
 				done := batcher.EnqueueOperation(ctx, goodOperation, 0)
-				goodError = <-done
+				goodError = (<-done).Err
 				wg.Done()
 			}()
 
 			go func() {
 				done := batcher.EnqueueOperation(ctx, badOperation, 0)
-				badError = <-done
+				badError = (<-done).Err
 				wg.Done()
 			}()
 
@@ -94,15 +94,15 @@ func TestBatcherBehavior(t *testing.T) {
 
 		Convey("a batch of requests are run in priority order.", func() {
 			s := &[]string{}
-			operationA := func(_ context.Context, _ *types.QScheduler, _ scheduler.EventSink) error {
+			operationA := func(_ context.Context, _ *types.QScheduler, _ scheduler.EventSink) (interface{}, error) {
 				temp := append(*s, "A")
 				s = &temp
-				return nil
+				return nil, nil
 			}
-			operationB := func(_ context.Context, _ *types.QScheduler, _ scheduler.EventSink) error {
+			operationB := func(_ context.Context, _ *types.QScheduler, _ scheduler.EventSink) (interface{}, error) {
 				temp := append(*s, "B")
 				s = &temp
-				return nil
+				return nil, nil
 			}
 
 			wg := sync.WaitGroup{}
