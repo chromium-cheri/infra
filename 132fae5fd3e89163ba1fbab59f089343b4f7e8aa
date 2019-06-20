@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "db8f5417_b501a0fc",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-20T00:15:15Z",
+      "side": 1,
+      "message": "Just return nil if the config doesn\u0027t exist.",
+      "range": {
+        "startLine": 36,
+        "startChar": 28,
+        "endLine": 36,
+        "endChar": 53
+      },
+      "revId": "132fae5fd3e89163ba1fbab59f089343b4f7e8aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
