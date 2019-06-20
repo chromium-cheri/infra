@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5df4a834_3ec62dea",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T21:36:36Z",
+      "side": 1,
+      "message": "Yup, wrote about this in another comment - this comment determines the bundle name.",
+      "parentUuid": "ea7c8c50_71a82c58",
+      "range": {
+        "startLine": 174,
+        "startChar": 17,
+        "endLine": 174,
+        "endChar": 56
+      },
+      "revId": "dfcb2df245b9ddfa59ee905f94cdbe2b70c07fcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "698470bc_5435745c",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 5
