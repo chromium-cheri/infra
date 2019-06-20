@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01670bf8_09b1da5c",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-edit-metadata/mr-edit-issue.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T19:54:15Z",
+      "side": 1,
+      "message": "Nit: lowercase p? (just because all the other test names use that format)",
+      "range": {
+        "startLine": 130,
+        "startChar": 6,
+        "endLine": 130,
+        "endChar": 7
+      },
+      "revId": "819f67a6a80c3c142297de22e0666204ee2de4ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
