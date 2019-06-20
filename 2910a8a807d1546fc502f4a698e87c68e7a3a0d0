@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e42ac85a_ceac209f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T19:04:04Z",
+      "side": 1,
+      "message": "Nit: Usually we prefer not to add additional type descriptors at the end of variable names since they\u0027re often unnecessary. ie: instead of \"issueList\", you could call this property \"issues\"",
+      "range": {
+        "startLine": 24,
+        "startChar": 6,
+        "endLine": 24,
+        "endChar": 15
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30e8a709_c2bfd99b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T19:04:04Z",
+      "side": 1,
+      "message": "This functionality should be done in the routing in mr-app, not here. (the routing should already do this to populate queryParmas through ctx.params)",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 45
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bfcdea2_3ccb3c6d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T19:04:04Z",
+      "side": 1,
+      "message": "Nit: Indent this one more so that it\u0027s not aligned with the line below.",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 42
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0b0a031_0036dc30",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T19:04:04Z",
+      "side": 1,
+      "message": "For this variable names, you\u0027ll want to use JS style, not Python style, which is camelCase rather than snake_case. \n\nSo this would be canned_query -\u003e cannedQuery",
+      "range": {
+        "startLine": 55,
+        "startChar": 8,
+        "endLine": 55,
+        "endChar": 20
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0049a50f_5ad82b8b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T19:04:04Z",
+      "side": 1,
+      "message": "Nit: project_names -\u003e projectNames",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 21
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d707d8c8_a23b7f1a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T19:04:04Z",
+      "side": 1,
+      "message": "Nit: group_by_spec -\u003e groupBySpec",
+      "range": {
+        "startLine": 58,
+        "startChar": 8,
+        "endLine": 58,
+        "endChar": 21
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5a6d0cd_3be77e80",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T19:04:04Z",
+      "side": 1,
+      "message": "Nit: sort_spec -\u003e sortSpec",
+      "range": {
+        "startLine": 59,
+        "startChar": 8,
+        "endLine": 59,
+        "endChar": 17
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
