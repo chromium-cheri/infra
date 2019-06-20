@@ -21,6 +21,7 @@ import (
 	"os"
 
 	"infra/appengine/qscheduler-swarming/app/config"
+	"infra/appengine/qscheduler-swarming/app/eventlog"
 	"infra/appengine/qscheduler-swarming/app/frontend"
 
 	"go.chromium.org/luci/common/data/rand/mathrand"
@@ -61,8 +62,10 @@ func main() {
 	}
 	srv.RunInBackground("qscheduler.config", cfgLoader.ReloadLoop)
 
+	nullBQInserter := eventlog.NullBQInserter{}
+	base := router.NewMiddlewareChain(cfgLoader.Install(), nullBQInserter.Install())
+
 	// Install qscheduler HTTP routes.
-	base := router.NewMiddlewareChain(cfgLoader.InjectConfig())
 	frontend.InstallHandlers(srv.Routes, base)
 
 	// Start the serving loop.
