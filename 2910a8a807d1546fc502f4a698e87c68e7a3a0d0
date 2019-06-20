@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "cd2a43d2_d365ed64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T20:00:57Z",
+      "side": 1,
+      "message": "Nit: Remove space here so that the bug will be linked.",
+      "range": {
+        "startLine": 14,
+        "startChar": 14,
+        "endLine": 14,
+        "endChar": 15
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e42ac85a_ceac209f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
         "patchSetId": 1
