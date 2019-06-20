@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "12878aab_b3f18bfb",
+        "filename": "go/src/infra/tricium/functions/shellcheck/testdata/good.sh",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1192536
+      },
+      "writtenOn": "2019-06-20T17:08:55Z",
+      "side": 1,
+      "message": "This comment wouldn\u0027t be here if --uses-shflags had been passed :)",
+      "parentUuid": "d71b3491_92be0998",
+      "range": {
+        "startLine": 5,
+        "startChar": 6,
+        "endLine": 5,
+        "endChar": 19
+      },
+      "revId": "c7c5acba858c4b6966cc3fcb59db10c94f0e8ac6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
