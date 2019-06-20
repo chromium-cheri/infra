@@ -684,6 +684,24 @@
       "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4aa697d5_3574a4ba",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/flagx/flagx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-20T22:13:33Z",
+      "side": 1,
+      "message": "There\u0027s a non-internal version in chromiumos/src/lucifer, but I can\u0027t see how to import that one here. I have a separate CL up to switch skylab_swarming_worker to use that; we can discuss there and, when it\u0027s working, port its solution to here.",
+      "parentUuid": "03717973_f6ecf64e",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
