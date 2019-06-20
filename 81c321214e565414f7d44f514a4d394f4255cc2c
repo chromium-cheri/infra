@@ -155,6 +155,24 @@
     },
     {
       "key": {
+        "uuid": "1acecc75_749a904f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-20T19:00:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "628192b2_fa8e8e68",
+      "revId": "81c321214e565414f7d44f514a4d394f4255cc2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12c25ea0_c1d76529",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
         "patchSetId": 8
