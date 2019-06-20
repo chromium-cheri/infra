@@ -95,6 +95,10 @@ def convert_person(user_id, cnxn, services, trap_exception=False):
 
   if not user_id:
     return None
+  if user_id == framework_constants.DELETED_USER_ID:
+    return api_pb2_v1.AtomPerson(
+        kind='monorail#issuePerson',
+        name=framework_constants.DELETED_USER_NAME)
   try:
     user = services.user.GetUser(cnxn, user_id)
   except exceptions.NoSuchUserException as ex:
@@ -459,6 +463,10 @@ def convert_approval_amendments(amendments, mar, services):
 def _get_user_email(user_service, cnxn, user_id):
   """Get user email."""
 
+  if user_id == framework_constants.DELETED_USER_ID:
+    return framework_constants.DELETED_USER_NAME
+  # TODO(jojwang): monorail:5740, missing emails below should register
+  # as USER_NOT_FOUND, not DELETED_USER_NAME
   try:
     user_email = user_service.LookupUserEmail(
             cnxn, user_id)

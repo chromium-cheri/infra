@@ -89,7 +89,7 @@ class ApiV1HelpersTest(unittest.TestCase):
         project=fake.ProjectService(),
         config=fake.ConfigService(),
         issue_star=fake.IssueStarService())
-    self.services.user.TestAddUser('user@example.com', 1)
+    self.services.user.TestAddUser('user@example.com', 111)
     self.person_1 = api_pb2_v1_helpers.convert_person(1, None, self.services)
 
   def testConvertTemplate(self):
@@ -170,7 +170,7 @@ class ApiV1HelpersTest(unittest.TestCase):
 
   def testConvertPerson(self):
     """Test convert_person."""
-    result = api_pb2_v1_helpers.convert_person(1, None, self.services)
+    result = api_pb2_v1_helpers.convert_person(111, None, self.services)
     self.assertIsInstance(result, api_pb2_v1.AtomPerson)
     self.assertEquals('user@example.com', result.name)
 
@@ -332,7 +332,7 @@ class ApiV1HelpersTest(unittest.TestCase):
 
   def testConvertAmendments(self):
     """Test convert_amendments."""
-    self.services.user.TestAddUser('user2@example.com', 2)
+    self.services.user.TestAddUser('user2@example.com', 222)
     mar = mock.Mock()
     mar.cnxn = None
     issue = mock.Mock()
@@ -346,16 +346,16 @@ class ApiV1HelpersTest(unittest.TestCase):
         newvalue='new status')
     amendment_owner = tracker_pb2.Amendment(
         field=tracker_pb2.FieldID.OWNER,
-        added_user_ids=[1])
+        added_user_ids=[111])
     amendment_labels = tracker_pb2.Amendment(
         field=tracker_pb2.FieldID.LABELS,
         newvalue='label1 -label2')
     amendment_cc_add = tracker_pb2.Amendment(
         field=tracker_pb2.FieldID.CC,
-        added_user_ids=[1])
+        added_user_ids=[111])
     amendment_cc_remove = tracker_pb2.Amendment(
         field=tracker_pb2.FieldID.CC,
-        removed_user_ids=[2])
+        removed_user_ids=[222])
     amendment_blockedon = tracker_pb2.Amendment(
         field=tracker_pb2.FieldID.BLOCKEDON,
         newvalue='1')
@@ -409,10 +409,10 @@ class ApiV1HelpersTest(unittest.TestCase):
                                status='New', owner_id=1001)
 
     comment = tracker_pb2.IssueComment(
-        user_id=1,
+        user_id=111,
         content='test content',
         sequence=1,
-        deleted_by=1,
+        deleted_by=111,
         timestamp=1437700000,
     )
     result = api_pb2_v1_helpers.convert_comment(
@@ -437,10 +437,10 @@ class ApiV1HelpersTest(unittest.TestCase):
     issue = fake.MakeTestIssue(project_id=12345, local_id=1, summary='sum',
                                status='New', owner_id=1001)
     comment = tracker_pb2.IssueComment(
-        user_id=1,
+        user_id=111,
         content='test content',
         sequence=1,
-        deleted_by=1,
+        deleted_by=111,
         timestamp=1437700000,
     )
     result = api_pb2_v1_helpers.convert_approval_comment(
@@ -459,10 +459,10 @@ class ApiV1HelpersTest(unittest.TestCase):
 
 
   def testGetUserEmail(self):
-    email = api_pb2_v1_helpers._get_user_email(self.services.user, '', 1)
+    email = api_pb2_v1_helpers._get_user_email(self.services.user, '', 111)
     self.assertEquals('user@example.com', email)
 
-    no_email = api_pb2_v1_helpers._get_user_email(self.services.user, '', 2)
+    no_email = api_pb2_v1_helpers._get_user_email(self.services.user, '', 222)
     self.assertEquals(framework_constants.DELETED_USER_NAME, no_email)
 
   def testSplitRemoveAdd(self):
@@ -570,7 +570,7 @@ class ApiV1HelpersTest(unittest.TestCase):
     self.assertEquals(
       [tracker_bizobj.MakeFieldValue(2, 4, None, None, None, None, False),
        tracker_bizobj.MakeFieldValue(3, None, 'Scout', None, None, None, False),
-       tracker_bizobj.MakeFieldValue(4, None, None, 1, None, None, False),
+       tracker_bizobj.MakeFieldValue(4, None, None, 111, None, None, False),
        tracker_bizobj.MakeFieldValue(
            5, None, None, None, 1512518400, None, False),
        tracker_bizobj.MakeFieldValue(
