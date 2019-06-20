@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c79a7b8_7b2e0cd9",
+        "filename": "infra/config/subprojects/rotang.star",
+        "patchSetId": 10
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-20T08:15:18Z",
+      "side": 1,
+      "message": "please move right after L4 (maybe with empty line in between). It should not be obscured by possible later added constants and imports.",
+      "revId": "1c9a494efdaf78c055304d663e1b400f8f17716a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6971ca56_21b09d15",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-20T08:15:18Z",
+      "side": 1,
+      "message": "add a post-commit test using `api.buildbucket.ci_build(git_repo\u003d...)`",
+      "revId": "1c9a494efdaf78c055304d663e1b400f8f17716a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64c19b9f_c9d7fadd",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-20T08:15:18Z",
+      "side": 1,
+      "message": "nit: not necessary",
+      "range": {
+        "startLine": 59,
+        "startChar": 64,
+        "endLine": 59,
+        "endChar": 68
+      },
+      "revId": "1c9a494efdaf78c055304d663e1b400f8f17716a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -177,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "d9337cf3_ec065272",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-20T08:15:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bc71ee0_e36154a6",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 27,
+        "endChar": 67
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "782ef9f7_ab575008",
         "filename": "recipes/recipes/plain_go.py",
         "patchSetId": 6
@@ -293,6 +317,30 @@
       "side": 1,
       "message": "A bit lost here .. \n\nIs the ref from tryserver OK or is that one also pointing to last commit?\n\nCould I skip the \u0027or\u0027 step and just fail if I get no ref? \n\nThe thinking here was to use the ref if it exists and just test whatever is the last one if it does not.",
       "parentUuid": "57893a29_2e99ce15",
+      "range": {
+        "startLine": 43,
+        "startChar": 19,
+        "endLine": 43,
+        "endChar": 39
+      },
+      "revId": "7458e30fc37b7a903b713fbd17c77d11f15b6a20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "59764b2d_b49b8065",
+        "filename": "recipes/recipes/plain_go.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-20T08:15:18Z",
+      "side": 1,
+      "message": "\u003e The thinking here was to use the ref if it exists and just test whatever is the last one if it does not.\n\nWhat you previously coded (PS6) is exactly this.\n\nBut as I described above \"latest\" will confuse your users. The PS#10 doesn\u0027t support non-presubmit builds, so it won\u0027t be a problem, but this also means you don\u0027t get post-commit builders, hence your `plain-go-rotang-xenial-64` builder just be failing all the time at L41 (PS10).\n\nTake a look at https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/buildbucket/proto/common.proto?l\u003d142\n\nIdeally, your recipe should so this:\n\nif api.tryserver.gerrit_change_repo_url: \n  # same as P10 L41..L44\nelif api.buildbucket.gitiles_commit.id\n  if api.buildbucket.gitiles_commit.ref:\n    # This will make sure local checkout has all objects of the given ref.\n    api.git.checkout(api.buildbucket.gitiles_commit.repo, api.buildbucket.gitiles_commit.ref, dir\u003d...)\n  # checkout specific revision\n  api.git.checkout(api.buildbucket.gitiles_commit.repo, api.buildbucket.gitiles_commit.id)",
+      "parentUuid": "7127d5b4_e2559f76",
       "range": {
         "startLine": 43,
         "startChar": 19,
