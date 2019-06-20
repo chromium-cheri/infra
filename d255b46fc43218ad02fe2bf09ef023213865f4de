@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "025c8717_4a418455",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-20T17:38:53Z",
+      "side": 1,
+      "message": "This says \"if specified\", which implies that if omitted, there is no wait.\nBut line 54 says the default is 5 ms.\n\nOne of these is incorrect.\n\nI think you want to say \"if non-zero\".\nEven better would be to make the zero value meaningful -- the default behavior should coincide with omitted field, i.e., do not wait.",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "d255b46fc43218ad02fe2bf09ef023213865f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a9775ad_f5dc2e31",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-20T17:38:53Z",
+      "side": 1,
+      "message": "Related to the comment above. This documents a constant that is defined elsewhere. This comment is highly likely to become stale and then misdirect readers.",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "d255b46fc43218ad02fe2bf09ef023213865f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6c2e295_fead0b72",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-20T17:38:53Z",
+      "side": 1,
+      "message": "nit: This function is collectForBatch, so batchConstructionWait() gives me no extra information. Can you somehow encode *why* you\u0027re waiting in the function name?",
+      "range": {
+        "startLine": 191,
+        "startChar": 26,
+        "endLine": 191,
+        "endChar": 47
+      },
+      "revId": "d255b46fc43218ad02fe2bf09ef023213865f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d7468e7_dcf23029",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/batchrunner.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-20T17:38:53Z",
+      "side": 1,
+      "message": "Oh, this is worse than I thought. So if the value is set explicitly to 0, this will still wait for 5ms.\n\nThe 0 value should be meaningful. From your comment in config.proto, the intention seems to be to not wait (i.e., wait for 0 seconds). The behavior here is surprising.",
+      "range": {
+        "startLine": 209,
+        "startChar": 4,
+        "endLine": 209,
+        "endChar": 13
+      },
+      "revId": "d255b46fc43218ad02fe2bf09ef023213865f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
