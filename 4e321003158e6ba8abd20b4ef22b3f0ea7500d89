@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d5b11ac2_b8b467c1",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/eventlog/eventlog.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-20T04:11:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bc7b946_2a1f0c6d",
+      "range": {
+        "startLine": 35,
+        "startChar": 60,
+        "endLine": 35,
+        "endChar": 75
+      },
+      "revId": "4e321003158e6ba8abd20b4ef22b3f0ea7500d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
