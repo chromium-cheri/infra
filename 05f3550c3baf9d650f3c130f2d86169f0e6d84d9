@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "1fdb9f48_9663b0ce",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-20T19:34:23Z",
+      "side": 1,
+      "message": "Entity groups is a datastore concept.\n\nhttps://cloud.google.com/appengine/docs/standard/python/datastore/entities#Python_Transactions_and_entity_groups",
+      "parentUuid": "a016dc16_cb210700",
+      "range": {
+        "startLine": 43,
+        "startChar": 1,
+        "endLine": 43,
+        "endChar": 6
+      },
+      "revId": "05f3550c3baf9d650f3c130f2d86169f0e6d84d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "18f0ec41_5fe8a220",
         "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "05f3550c3baf9d650f3c130f2d86169f0e6d84d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a56c841_4eb7a206",
+        "filename": "go/src/infra/appengine/drone-queen/internal/entities/entities.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-20T19:34:23Z",
+      "side": 1,
+      "message": "This is just used to compare below, because Group is a pointer it may not be \u003d\u003d equal even if they are Equal().  This doesn\u0027t change the DUTs because they are passed by value not pointer.",
+      "parentUuid": "18f0ec41_5fe8a220",
+      "range": {
+        "startLine": 59,
+        "startChar": 1,
+        "endLine": 59,
+        "endChar": 18
+      },
+      "revId": "05f3550c3baf9d650f3c130f2d86169f0e6d84d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -95,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "77808e49_5e2b374c",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-20T19:34:23Z",
+      "side": 1,
+      "message": "See the proto description\n\n  // status reports the status of the call.  It is important to check\n  // this for errors.\n  Status status \u003d 1;\n  enum Status {\n    UNKNOWN_ERROR \u003d 0;\n    OK \u003d 1;\n    UNKNOWN_UUID \u003d 2;\n  }\n\nUNKNOWN_UUID error needs to be handled specially by callers, it is returned as a successful response rather than RPC error.\n\nAdded comment.",
+      "parentUuid": "e1c3455f_d8b5e64a",
+      "range": {
+        "startLine": 71,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 17
+      },
+      "revId": "05f3550c3baf9d650f3c130f2d86169f0e6d84d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b87ddbce_5b7caa3b",
         "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
         "patchSetId": 2
@@ -115,6 +187,30 @@
       "revId": "05f3550c3baf9d650f3c130f2d86169f0e6d84d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7692f903_03cead6c",
+        "filename": "go/src/infra/appengine/drone-queen/internal/frontend/queen.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-20T19:34:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b87ddbce_5b7caa3b",
+      "range": {
+        "startLine": 78,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 2
+      },
+      "revId": "05f3550c3baf9d650f3c130f2d86169f0e6d84d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
