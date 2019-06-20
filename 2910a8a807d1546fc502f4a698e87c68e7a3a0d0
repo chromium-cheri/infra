@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "4f4deaa8_ef2fcf23",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T19:52:41Z",
+      "side": 1,
+      "message": "Yes, we would like this functionality to be in Redux. \n\nTo allow this list issue request code and the data it receives to be shareable among other later list code, we can move this current list functionality into Redux by: \n\n- creating an action creator to fetch list issues. ( similar to https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/reducers/issue.js?l\u003d636 )\n- adding an \"issueList\" key to the Redux store by creating a new reducer: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/reducers/issue.js?l\u003d249 issueList can be an Array of issues for now. Eventually we\u0027ll want it to be an Array of issue Ids. In this case, the naming the \"List\" refers to the fact that its specifically issues vewed on the list page, not a list of issues, which is probably a bit confusing given one of my previous nits. But it makes sense because the Redux store will eventually use \"issues\" to refer to all issues in the SPA state, including ones not on the list view. \n- adding a selector to retrieve the issue list from the Redux state. Example: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/reducers/issue.js?l\u003d306 \n- connecting your component to the Redux state so that it gets updates. ie: connectStore ( https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/mr-app/mr-app.js?l\u003d26 ) and stateChanged ( https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/mr-app/mr-app.js?l\u003d83 )\n\nTo give some context on why Redux: Eventually, I\u0027d like us to refactor our Redux state so that currentIssue, relatedIssues, and the data from this new ListIssues request follow a normalized state shape ( documented in: https://redux.js.org/recipes/structuring-reducers/normalizing-state-shape ). That sort of format will be great in the long run because it will allow us to avoid loading the same data twice when a user clicks on an issue in a list or grid view. But that refactor can be a TODO for now, and it\u0027s also something Edward/Dave/I will likely to do later as part of our list view work next quarter.",
+      "parentUuid": "cf58f0c1_56e25ce4",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0b0a031_0036dc30",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
         "patchSetId": 1
