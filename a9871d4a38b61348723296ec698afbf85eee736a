@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e9e02235_69e7c1f9",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T23:42:02Z",
+      "side": 1,
+      "message": "Added one - thanks for the reminder!",
+      "parentUuid": "1ef7dc2b_1d3b7590",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dca55ae2_0d76f016",
         "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f79069b4_9f6d884d",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T23:42:02Z",
+      "side": 1,
+      "message": "Went ahead and handled the docstring case. I added tests for it as well, but no manual testing yet until we add a store with a docstring.",
+      "parentUuid": "dca55ae2_0d76f016",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "1e1d5338_b76f6b63",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T23:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "676e887d_dc9de89a",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8545bbc7_b655dffc",
         "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
         "patchSetId": 3
@@ -64,6 +118,24 @@
       "writtenOn": "2019-06-20T00:45:12Z",
       "side": 1,
       "message": "Do you really need includeDefault?  Don\u0027t you get all strings when _prefix \u003d\u003d \u0027\u0027?",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16851802_52378ac5",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T23:42:02Z",
+      "side": 1,
+      "message": "I added it for the case when you focused the input when you already had a value typed in. I noticed that the legacy autocomplete includes non-matching completions in this case.\n\nI think it\u0027s meant to handle the case when you focus a field with an existing value and want to change that value immediately though I\u0027m not 100% sure this is a desirable feature - I just replicated it because I noticed the old autocomplete worked this way and it seemed like it might be useful in some cases.",
+      "parentUuid": "8545bbc7_b655dffc",
       "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "be043cdb_4a61d680",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T23:42:02Z",
+      "side": 1,
+      "message": "Added a limit of 200 accepted. Also limited rejected\u0027s size as well.",
+      "parentUuid": "052bb760_16b7efa0",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45163fd4_7d22020c",
         "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
         "patchSetId": 3
@@ -101,6 +191,24 @@
       "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0bf4142f_6f25d3cb",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T23:42:02Z",
+      "side": 1,
+      "message": "Done, I edited chops-dialog a bit to use the default dialog Escape key behavior to make this work, so that preventDefault() would prevent the dialog from closing.",
+      "parentUuid": "45163fd4_7d22020c",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +229,24 @@
     },
     {
       "key": {
+        "uuid": "952ba2c9_992e762c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-autocomplete/mr-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T23:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f954393a_c2b22ded",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e820595_3401f48a",
         "filename": "appengine/monorail/static_src/elements/framework/mr-autocomplete/mr-autocomplete.js",
         "patchSetId": 3
@@ -135,6 +261,24 @@
       "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d1e22190_b27a5cf2",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-autocomplete/mr-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-20T23:42:02Z",
+      "side": 1,
+      "message": "I do like that better. Changed. Thanks!",
+      "parentUuid": "6e820595_3401f48a",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
