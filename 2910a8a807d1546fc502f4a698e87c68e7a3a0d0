@@ -118,6 +118,30 @@
     },
     {
       "key": {
+        "uuid": "9fc1911c_e6bbb586",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-20T19:55:58Z",
+      "side": 1,
+      "message": "It might be best to start with a TODO comment here and use redux in a follow-up CL to keep each CL small.",
+      "parentUuid": "4f4deaa8_ef2fcf23",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 44
+      },
+      "revId": "2910a8a807d1546fc502f4a698e87c68e7a3a0d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0b0a031_0036dc30",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
         "patchSetId": 1
