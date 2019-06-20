@@ -317,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "86c454b2_feae455f",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-20T19:05:46Z",
+      "side": 1,
+      "message": "Done.\n(Minor correction: nanoseconds, not microseconds. See https://golang.org/pkg/time/#Duration)",
+      "parentUuid": "27ff3328_5a6a1daa",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5af2ba66_53d89b11",
         "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
         "patchSetId": 2
@@ -367,6 +385,24 @@
       "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a340fd7_8209356e",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-20T19:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "505be120_2d131c2b",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -493,6 +529,24 @@
     },
     {
       "key": {
+        "uuid": "cf5d6877_229f925c",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-20T19:05:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0d3792af_c39c9d71",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6ab147f3_5ad91173",
         "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
         "patchSetId": 2
@@ -558,6 +612,24 @@
       "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03717973_f6ecf64e",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/flagx/flagx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-20T19:05:46Z",
+      "side": 1,
+      "message": "It is, but it\u0027s in luci/internal, so I can\u0027t use it here. This file is copied from that one.",
+      "parentUuid": "74f9c7b5_5a7c3fdb",
+      "revId": "5612ac736ba6706227b63a86a9961001319b5a0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
