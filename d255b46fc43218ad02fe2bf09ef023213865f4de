@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3ff22f7a_e5448c64",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-20T18:39:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "025c8717_4a418455",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 48,
+        "endChar": 17
+      },
+      "revId": "d255b46fc43218ad02fe2bf09ef023213865f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a9775ad_f5dc2e31",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
         "patchSetId": 1
@@ -93,6 +117,30 @@
       "revId": "d255b46fc43218ad02fe2bf09ef023213865f4de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a97e5ce_d3ce2919",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/config/config.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-20T18:39:18Z",
+      "side": 1,
+      "message": "The app should behave and be well tuned in the absence of config override values. That reduces the amount of configuration boilerplate that one needs to add when spinning up a new instance.\n\nIn this case, a wait time of zero would be harmful to the app performance.\n\nLeaving as is for now, can take follow up to improve the 0-wait case (which would need to be implemented as a separate switch against default case, rather than a switch against timer).",
+      "parentUuid": "71ec86b8_b78bd2c3",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 19
+      },
+      "revId": "d255b46fc43218ad02fe2bf09ef023213865f4de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
