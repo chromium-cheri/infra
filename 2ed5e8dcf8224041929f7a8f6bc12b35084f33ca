@@ -259,6 +259,30 @@
       "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18299a1e_9c2b1a66",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-06-21T21:26:31Z",
+      "side": 1,
+      "message": "staging analyzer logs with this CL: https://pantheon.corp.google.com/logs/viewer?expandAll\u003dfalse\u0026project\u003dsheriff-o-matic-staging\u0026organizationId\u003d433637338589\u0026minLogLevel\u003d0\u0026timestamp\u003d2019-06-21T21:24:15.307000000Z\u0026customFacets\u003d\u0026limitCustomFacetWidth\u003dtrue\u0026advancedFilter\u003dprotoPayload.taskName%3D%223f09f9b98b6737ef0e6d2b4cfa56e62e%22%0AprotoPayload.taskQueueName%3D%22__cron%22%0A\u0026dateRangeStart\u003d2019-06-21T20:25:02.058Z\u0026dateRangeEnd\u003d2019-06-21T21:25:02.058Z\u0026interval\u003dPT1H\u0026scrollTimestamp\u003d2019-06-21T21:19:00.889895000Z",
+      "parentUuid": "218ef19a_19505c06",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
