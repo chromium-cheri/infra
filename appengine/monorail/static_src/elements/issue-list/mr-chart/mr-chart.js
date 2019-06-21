@@ -123,6 +123,9 @@ export default class MrChart extends LitElement {
       div.section.input {
         padding: 4px 10px;
       }
+      input([hidden]) {
+        display: none;
+      }
       .choice.hidden {
         background: white;
         border-color: var(--chops-choice-color);
@@ -168,9 +171,9 @@ export default class MrChart extends LitElement {
     const doneLoading = this.progress === 1;
     return html`
       <div class="groupBy">
-        <label>Group by label prefix:</label>
+        <label>Group by</label>
         <div class="section input">
-          <input
+          <input ?hidden=${this.groupBy !== 'label'}
             ?disabled=${!doneLoading}
             id="labelPrefixInput"
             type='text'
@@ -305,6 +308,7 @@ export default class MrChart extends LitElement {
     this.predRange = predRangeType.HIDE;
     this.groupBy = '';
     this.labelPrefix = '';
+    this.ownerList = '';
   }
 
   async connectedCallback() {
@@ -417,6 +421,10 @@ export default class MrChart extends LitElement {
       message['groupBy'] = this.groupBy;
       if (this.groupBy === 'label') {
         message['labelPrefix'] = this.labelPrefix;
+      } else if (this.groupBy === 'component') {
+        message['compList'] = this.compList.toString();
+      } else if (this.groupBy === 'owner') {
+        message['ownerList'] = this.ownerList;
       }
     }
     const response = await prpcClient.call('monorail.Issues',
