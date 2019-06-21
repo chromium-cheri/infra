@@ -32,6 +32,7 @@ func main() {
 		log.Fatalf("Failed to read GIT_FILE_DETAILS data: %v", err)
 	}
 	log.Printf("Read GIT_FILE_DETAILS data.")
+	log.Printf(input.CommitMessage)
 
 	// Theoretically the max length for a command line supported by the OS
 	// could theoretically be exceeded if there are many files. Despite this,

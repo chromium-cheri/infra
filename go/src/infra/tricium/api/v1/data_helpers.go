@@ -7,6 +7,7 @@ package tricium
 import (
 	"fmt"
 	"io/ioutil"
+	"log"
 	"os"
 	"path"
 	"path/filepath"
@@ -50,6 +51,10 @@ func WriteDataType(prefix string, t proto.Message) (string, error) {
 	// The jsonpb marshaler produces a different output than the standard
 	// "encoding/json" package would. The JSON marshaler used must be
 	// consistent with the one used to create the initial isolated data.
+	//
+	// Specifically, the jsonpb marshaler uses camelCase field names for
+	// proto structs, whereas the encoding/json marshaler uses lowercase
+	// with underscores.
 	json, err := (&jsonpb.Marshaler{}).MarshalToString(t)
 	if err != nil {
 		return "", fmt.Errorf("failed to marshal: %v", err)
@@ -84,6 +89,7 @@ func ReadDataType(prefix string, t proto.Message) error {
 	if err != nil {
 		return fmt.Errorf("failed to read file: %v", err)
 	}
+	log.Printf(string(msg))
 	if err := jsonpb.UnmarshalString(string(msg), t); err != nil {
 		return fmt.Errorf("failed to unmarshal: %v", err)
 	}
