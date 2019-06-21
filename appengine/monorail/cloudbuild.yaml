@@ -1,0 +1,13 @@
+steps:
+- name: gcr.io/chrome-infra-spinnaker/base
+  env: ['_VERSION=$_VERSION']
+  args: ['make', 'clean_deps', 'deps', 'build_js', 'config']
+- name: gcr.io/chrome-infra-spinnaker/tar
+  args: ['cf', '$_VERSION.tar','.']
+artifacts:
+  objects:
+    location: 'gs://chrome-infra-builds/monorail'
+    paths: ['$_VERSION.tar']
+tags:
+- 'monorail'
+- '$_VERSION'
