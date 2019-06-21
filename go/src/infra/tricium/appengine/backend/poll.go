@@ -360,20 +360,25 @@ func isOpen(change gr.ChangeInfo) bool {
 func filterChanges(c context.Context, repo *tricium.RepoDetails, changes []gr.ChangeInfo) []gr.ChangeInfo {
 	var toProcess []gr.ChangeInfo
 	for _, change := range changes {
-		if hasSkipCommand(change) {
+		curRev := change.Revisions[change.CurrentRevision]
+		logging.Fields{
+			"changeID": change.ID,
+			"commit":   curRev.Commit,
+		}.Infof(c, "Checking for skip footer.")
+		if hasSkipCommand(curRev) {
 			logging.Fields{
 				"changeID": change.ID,
 			}.Infof(c, "Skipping change with skip footer.")
 			continue
 		}
-		if change.Revisions[change.CurrentRevision].Kind != "REWORK" {
+		if curRev.Kind != "REWORK" {
 			// REWORK is the revision kind that involves code change.
 			// For other possible values of Kind, see:
 			// https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#revision-info
 			logging.Fields{
 				"changeID": change.ID,
 				"revision": change.CurrentRevision,
-				"kind":     change.Revisions[change.CurrentRevision].Kind,
+				"kind":     curRev.Kind,
 			}.Infof(c, "Skipping revision with no code change.")
 			continue
 		}
@@ -504,12 +509,13 @@ func isAuthorAllowed(c context.Context, change gr.ChangeInfo, whitelist []string
 
 // hasSkipCommand checks whether the CL description contains a footer flag that
 // indicates that this change should be skipped.
-func hasSkipCommand(change gr.ChangeInfo) bool {
+func hasSkipCommand(rev gr.RevisionInfo) bool {
+	if rev.Commit == nil {
+		return false
+	}
 	var skipValues = []string{"disable", "skip", "no", "none", "false"}
 	var flags map[string]string
-	if change.Revisions[change.CurrentRevision].Commit != nil {
-		flags = extractFooterFlags(change.Revisions[change.CurrentRevision].Commit.Message)
-	}
+	flags = extractFooterFlags(rev.Commit.Message)
 	triciumValue, _ := flags["tricium"]
 	for _, skipValue := range skipValues {
 		if triciumValue == skipValue {

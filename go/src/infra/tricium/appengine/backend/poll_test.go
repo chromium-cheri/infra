@@ -535,6 +535,34 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 		}
 	}
 
+	Convey("Helper function unit test", t, func() {
+
+		So(extractFooterFlags("summary\n\none: ei\nTWO: bee\nThree: sea"), ShouldResemble, map[string]string{
+			"one":   "ei",
+			"two":   "bee",
+			"three": "sea",
+		})
+
+		So(extractFooterFlags("summary\n\none: ei\nTWO: bee\nThree: sea"), ShouldResemble, map[string]string{
+			"one":   "ei",
+			"two":   "bee",
+			"three": "sea",
+		})
+
+		So(hasSkipCommand(gr.RevisionInfo{
+			Files:  map[string]*gr.FileInfo{"README.md": {}},
+			Commit: &gr.CommitInfo{Message: "one two three"},
+			Kind:   "REWORK",
+		}), ShouldBeFalse)
+
+		So(hasSkipCommand(gr.RevisionInfo{
+			Files:  map[string]*gr.FileInfo{"README.md": {}},
+			Commit: &gr.CommitInfo{Message: "Summary line\n\nTricium: Skip\nChange-Id: I01234\n"},
+			Kind:   "REWORK",
+		}), ShouldBeTrue)
+
+	})
+
 	Convey("Test Environment", t, func() {
 		ctx := triciumtest.Context()
 
@@ -584,13 +612,6 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 		unflaggedRevisions := generateRevisionInfo(
 			"Hello\nThis is a revision message\nWith some footers\nSomething: value",
 		)
-		uppercaseFlaggedRevisions := generateRevisionInfo("TRICIUM: disable")
-		lowercaseFlaggedRevisions := generateRevisionInfo("tricium: disable")
-		noFlaggedRevisions := generateRevisionInfo("Tricium: no")
-		noneFlaggedRevisions := generateRevisionInfo("Tricium: none")
-		skipFlaggedRevisions := generateRevisionInfo("Tricium: skip")
-		falseFlaggedRevisions := generateRevisionInfo("Tricium: false")
-		enableFlaggedRevisions := generateRevisionInfo("Tricium: enable")
 
 		Convey("Poll when changes have Tricium:disable description flag", func() {
 			api := &mockPollRestAPI{}
@@ -608,7 +629,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 			})
 		})
 
-		Convey("Poll when changes have tricium:disable description flag", func() {
+		Convey("Poll when changes have a (lowercase) tricium: disable flag", func() {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
 
@@ -616,7 +637,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 				api.addChanges(
 					gd.Host,
 					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, lowercaseFlaggedRevisions),
+					generateChangeInfo(gd.Project, lastChangeTs, generateRevisionInfo("tricium: disable")),
 				)
 			}
 
@@ -628,7 +649,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 			})
 		})
 
-		Convey("Poll when changes have TRICIUM:disable description flag", func() {
+		Convey("Poll when changes have a (uppercase) TRICIUM: disable flag", func() {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
 
@@ -636,7 +657,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 				api.addChanges(
 					gd.Host,
 					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, uppercaseFlaggedRevisions),
+					generateChangeInfo(gd.Project, lastChangeTs, generateRevisionInfo("TRICIUM: disable")),
 				)
 			}
 
@@ -656,7 +677,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 				api.addChanges(
 					gd.Host,
 					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, noFlaggedRevisions),
+					generateChangeInfo(gd.Project, lastChangeTs, generateRevisionInfo("Tricium: no")),
 				)
 			}
 
@@ -676,7 +697,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 				api.addChanges(
 					gd.Host,
 					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, noneFlaggedRevisions),
+					generateChangeInfo(gd.Project, lastChangeTs, generateRevisionInfo("Tricium: none")),
 				)
 			}
 
@@ -696,7 +717,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 				api.addChanges(
 					gd.Host,
 					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, falseFlaggedRevisions),
+					generateChangeInfo(gd.Project, lastChangeTs, generateRevisionInfo("Tricium: false")),
 				)
 			}
 
@@ -708,7 +729,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 			})
 		})
 
-		Convey("Poll when changes have Tricium:skip description flag", func() {
+		Convey("Poll when the change has a `Tricium: skip` flag", func() {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
 
@@ -716,7 +737,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 				api.addChanges(
 					gd.Host,
 					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, skipFlaggedRevisions),
+					generateChangeInfo(gd.Project, lastChangeTs, generateRevisionInfo("Tricium: skip")),
 				)
 			}
 
@@ -728,7 +749,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 			})
 		})
 
-		Convey("Poll when changes have Tricium:enable description flag", func() {
+		Convey("Poll when the change has a `Tricium: enable` flag", func() {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
 
@@ -736,7 +757,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 				api.addChanges(
 					gd.Host,
 					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, enableFlaggedRevisions),
+					generateChangeInfo(gd.Project, lastChangeTs, generateRevisionInfo("Tricium: enable")),
 				)
 			}
 
@@ -748,7 +769,7 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 			})
 		})
 
-		Convey("Poll when only one of the two changes have Tricium: disable flag", func() {
+		Convey("Poll when only one of the two changes has a `Tricium: disable` flag", func() {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
 			// Add an un-flagged change and a flagged change in each.
