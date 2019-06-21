@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "23254342_914f9b4c",
+        "filename": "appengine/monorail/services/test/client_config_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-21T00:51:48Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nPlease Fix",
+      "parentUuid": "1bb640fb_8e83ed95",
+      "revId": "a01058b9205491e46e05735180ec9f3fc6359517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0585118c_199c943b",
+        "filename": "appengine/monorail/services/test/client_config_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-21T00:51:48Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nPlease Fix",
+      "parentUuid": "5772c109_72aae58e",
+      "revId": "a01058b9205491e46e05735180ec9f3fc6359517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42781483_9649e912",
+        "filename": "appengine/monorail/services/test/client_config_svc_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-21T00:51:48Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nPlease Fix",
+      "parentUuid": "3bd7d44b_b6a4bd48",
+      "revId": "a01058b9205491e46e05735180ec9f3fc6359517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
