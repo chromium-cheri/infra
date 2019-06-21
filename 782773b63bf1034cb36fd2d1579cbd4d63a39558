@@ -1,0 +1,257 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35ceb961_6ab28be1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure about enabling it for chromium/src -- needs more discussion with chromium folks, but for some test infra repo is very sgtm. AM I right thinking that adding new repo is simple?",
+      "range": {
+        "startLine": 13,
+        "startChar": 25,
+        "endLine": 13,
+        "endChar": 37
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23f999bd_217003f2",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "these 2 counters are perfect to report to tsmon!",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6309170f_bc0957cd",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "what\u0027s wrong with creating exactly MaxWorkers? Goroutines are cheap.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecfaa737_e5fca006",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "audit call inside goroutine inherits closure, from which it takes `i` var among ohters. However, by the time go routine actually runs `i` may in fact be incremented. Common idiom around it is:\n\nfor i :\u003d ... {\n  i :\u003d i\n  go audit(i)\n}",
+      "range": {
+        "startLine": 97,
+        "startChar": 16,
+        "endLine": 97,
+        "endChar": 17
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c57f0ca6_d977701e",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "once status is Pending, it seems L195 will never happen due to L194. Is there a different codepath to take care of that?",
+      "range": {
+        "startLine": 199,
+        "startChar": 4,
+        "endLine": 199,
+        "endChar": 28
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc6a72be_40251888",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "FYI: ideally this would be done by the caller of the rule (DRY principle), but then you need to refactor these funcs into structs with interface:\n\n  GetName()\n  RunRule(ctx, ap, rc, cs, prevResult)\n\nA simpler alternative, though imo more error prone, is to maintain map(name -\u003e func).",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 2
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2dc3600_fdd240e8",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/model.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "should this be scheduled then?\n\nor maybe the below ostatus be \"pending recheck\"?",
+      "range": {
+        "startLine": 69,
+        "startChar": 10,
+        "endLine": 69,
+        "endChar": 17
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a0d24e4_d6f60356",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "\u0026 is unexpected. Given that it returns a mutable reference to inner struct of `rc`, i think this func should be part of the RelevantCommit struct.\n\nHowever, if you adopt my suggestion above to reduce boilerplaty-copy-pasta, this func won\u0027t be necessary.",
+      "range": {
+        "startLine": 263,
+        "startChar": 3,
+        "endLine": 263,
+        "endChar": 13
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87678a25_f4852566",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "better:\npollInterval \u003d time.Minute * 60 \nor\npollInterval \u003d time.Hour",
+      "range": {
+        "startLine": 18,
+        "startChar": 1,
+        "endLine": 18,
+        "endChar": 25
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad39c249_9aa6ace6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "remove. Set on L59.",
+      "range": {
+        "startLine": 36,
+        "startChar": 1,
+        "endLine": 36,
+        "endChar": 37
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be85ac73_9212eff4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-21T22:32:54Z",
+      "side": 1,
+      "message": "doesn\u0027t seem good, why?\nAre other RPC wrappers in audit app also panicing?\n\nTypically in Go, one would return the error to the caller. The caller in this case is tbr rule, which can decide to temporarily ignore the error and retry next time",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 77,
+        "endChar": 2
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
