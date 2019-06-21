@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6224817e_e15bbc52",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/frontend/elements/som-rev-range/som-rev-range.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-21T21:14:31Z",
+      "side": 1,
+      "message": "remove extra \u0027;\u0027",
+      "range": {
+        "startLine": 114,
+        "startChar": 58,
+        "endLine": 114,
+        "endChar": 59
+      },
+      "revId": "517ac565cc4b80e2665235df44c7f9a4a63a2744",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
