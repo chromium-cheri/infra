@@ -149,6 +149,7 @@ func generateBuildBucketAlerts(ctx *router.Context, a *analyzer.Analyzer) (*mess
 				Builder: builder,
 			})
 		}
+
 		// Check for bucket-wide configs.
 		if len(builderCfg.Builders) == 0 {
 			builderIDs = append(builderIDs, &bbpb.BuilderID{
