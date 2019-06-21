@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "e4fac722_4a8fb719",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2019-06-21T20:42:38Z",
+      "side": 1,
+      "message": "Yeah, I was thinking it could be factored in to a fn. that parsed from string -\u003e BuildbucketTree, which could be tested without any network calls. But I\u0027m ok with the current structure as long as we verify in staging first.",
+      "parentUuid": "9d86c4ca_0a6160fb",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c9bead6_567a4f2b",
         "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
         "patchSetId": 5
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "199153bc_aeb7c999",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2019-06-21T20:42:38Z",
+      "side": 1,
+      "message": "Sounds good.",
+      "parentUuid": "1d1c6323_6bef593d",
+      "range": {
+        "startLine": 76,
+        "startChar": 38,
+        "endLine": 76,
+        "endChar": 156
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9d0f5802_297cf50a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
         "patchSetId": 5
@@ -187,6 +235,30 @@
       "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218ef19a_19505c06",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2019-06-21T20:42:38Z",
+      "side": 1,
+      "message": "Sounds good, if we can check it in staging.",
+      "parentUuid": "18d96fb3_292ee300",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
