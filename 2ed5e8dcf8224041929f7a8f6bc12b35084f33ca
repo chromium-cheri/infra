@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "25dede6d_cb60e7b1",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-06-21T20:12:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f8f2882_64bcc52f",
+      "range": {
+        "startLine": 57,
+        "startChar": 87,
+        "endLine": 57,
+        "endChar": 97
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3df6a375_972f5e56",
         "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-06-21T19:59:30Z",
       "side": 1,
       "message": "Is there a way to test this code?",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d86c4ca_0a6160fb",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-06-21T20:12:16Z",
+      "side": 1,
+      "message": "Potentially yes, but it would be pretty complicated to mock out the necessary bits (and make sure this doesn\u0027t issue HTTP requests during tests, leading to flakes). \n\nThis code runs at startup and immediately dies in a panic if it doesn\u0027t work, so I\u0027m okay with it like this for now. If we add more trees like this in the future then we should refactor this code and make it more testable at that time.",
+      "parentUuid": "3df6a375_972f5e56",
       "range": {
         "startLine": 75,
         "startChar": 1,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1d1c6323_6bef593d",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-06-21T20:12:16Z",
+      "side": 1,
+      "message": "We read from internal gitiles in other parts of SoM, and this runs without getting 403s so far so I assume so.",
+      "parentUuid": "0c9bead6_567a4f2b",
+      "range": {
+        "startLine": 76,
+        "startChar": 38,
+        "endLine": 76,
+        "endChar": 156
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9d0f5802_297cf50a",
         "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
         "patchSetId": 5
@@ -82,6 +154,30 @@
       "writtenOn": "2019-06-21T19:59:30Z",
       "side": 1,
       "message": "Does SoM have a way to see which builders it is monitoring? To make sure this is working as intended before it goes to prod.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d96fb3_292ee300",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-06-21T20:12:16Z",
+      "side": 1,
+      "message": "The logs report which builders it checks. Does that suffice?",
+      "parentUuid": "9d0f5802_297cf50a",
       "range": {
         "startLine": 101,
         "startChar": 2,
