@@ -1,0 +1,74 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c58017dd_7aa4bc0b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-21T01:20:13Z",
+      "side": 1,
+      "message": "\u003e Expected parentheses around arrow function argument.\n\u003e To disable, add: // eslint-disable-line arrow-parens\n\nNit: Please Fix - Some additional tiny nits:\n\n- it\u0027s also okay to omit the parntheses around html`` (the string template itself serves to \"wrap\" the content.\n- There\u0027s not linting for lit-html html strings, unfortunately, but I think this content should be indented one extra level.",
+      "parentUuid": "7b680555_dc549d77",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "a04fad50af8300a179d30b935aa412fd6ba8f0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1fac60c_df1b53de",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-21T01:20:13Z",
+      "side": 1,
+      "message": "Nit: Is this comment true?",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "a04fad50af8300a179d30b935aa412fd6ba8f0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b62c7e1_1e271e2f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-21T01:20:13Z",
+      "side": 1,
+      "message": "We should add an if check to avoid making this API request if either queryParams.q or projectName is undefined. \n\nIt looks like at the moment, the UI does a request for ListIssues with no query params set before it does the final one. As a general rule of thumb, we want to avoid making extraneous API requests if we can because each API request adds extra load to the server.",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "a04fad50af8300a179d30b935aa412fd6ba8f0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
