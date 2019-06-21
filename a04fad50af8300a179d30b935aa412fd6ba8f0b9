@@ -26,6 +26,30 @@
     },
     {
       "key": {
+        "uuid": "41deadb2_67d08e27",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-21T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c58017dd_7aa4bc0b",
+      "range": {
+        "startLine": 15,
+        "startChar": 22,
+        "endLine": 20,
+        "endChar": 25
+      },
+      "revId": "a04fad50af8300a179d30b935aa412fd6ba8f0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1fac60c_df1b53de",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
         "patchSetId": 3
@@ -49,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e66398a5_2d89ee34",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-21T17:53:13Z",
+      "side": 1,
+      "message": "No, I just added it as a note-to-self when I was debugging earlier and forgot to take it out once I solved it. Can be ignored.",
+      "parentUuid": "f1fac60c_df1b53de",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 52
+      },
+      "revId": "a04fad50af8300a179d30b935aa412fd6ba8f0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b62c7e1_1e271e2f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
         "patchSetId": 3
@@ -69,6 +117,30 @@
       "revId": "a04fad50af8300a179d30b935aa412fd6ba8f0b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fbd26a5_a7802583",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-21T17:53:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b62c7e1_1e271e2f",
+      "range": {
+        "startLine": 55,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "a04fad50af8300a179d30b935aa412fd6ba8f0b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
