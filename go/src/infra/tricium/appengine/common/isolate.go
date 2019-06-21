@@ -83,6 +83,10 @@ func (s isolateServer) IsolateGitFileDetails(c context.Context, serverURL string
 	if err != nil {
 		return "", errors.Annotate(err, "failed to marshal git file details to JSON").Err()
 	}
+	logging.Fields{
+		"d":              d,
+		"gitDetailsData": gitDetailsData,
+	}.Infof(c, "isolating git file details.")
 	gitDetailsSize := int64(len(gitDetailsData))
 	chunks[0] = &isoChunk{
 		data:  []byte(gitDetailsData),
@@ -103,6 +107,10 @@ func (s isolateServer) IsolateGitFileDetails(c context.Context, serverURL string
 	}
 	iso.Files[path] = *chunks[0].file
 	isoData, err := json.Marshal(iso)
+	logging.Fields{
+		"isoData": isoData,
+		"iso":     iso,
+	}.Infof(c, "isolating git file details.")
 	if err != nil {
 		return "", errors.Annotate(err, "failed to marshal git file details isolate").Err()
 	}
