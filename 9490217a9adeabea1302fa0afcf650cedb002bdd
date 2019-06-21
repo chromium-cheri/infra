@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6c5d4048_7a519e12",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-06-21T15:15:02Z",
+      "side": 1,
+      "message": "Updated. Thanks for reminding me of the removal.",
+      "parentUuid": "5a5430d7_36767372",
+      "revId": "9490217a9adeabea1302fa0afcf650cedb002bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4efef9e7_30fd37d4",
         "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "9490217a9adeabea1302fa0afcf650cedb002bdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1037842f_d039813e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-06-21T15:15:02Z",
+      "side": 1,
+      "message": "Ahhhh. Nice catch.",
+      "parentUuid": "4efef9e7_30fd37d4",
+      "range": {
+        "startLine": 110,
+        "startChar": 16,
+        "endLine": 110,
+        "endChar": 19
+      },
+      "revId": "9490217a9adeabea1302fa0afcf650cedb002bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
