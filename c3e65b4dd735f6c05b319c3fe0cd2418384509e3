@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5cd55387_c7ee5afb",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-21T01:40:17Z",
+      "side": 1,
+      "message": "I\u0027m not sure this will work with multi-word strings and docstrings.  E.g., if the string is \"Milestone-Later\" and the user types \"l\", it seems like it would show \"Mi\u003cb\u003el\u003c/b\u003eestone-Later\".",
+      "revId": "c3e65b4dd735f6c05b319c3fe0cd2418384509e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
