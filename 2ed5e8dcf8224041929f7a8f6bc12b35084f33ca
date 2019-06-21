@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6f8f2882_64bcc52f",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2019-06-21T19:59:30Z",
+      "side": 1,
+      "message": "Is this related to this change?",
+      "range": {
+        "startLine": 57,
+        "startChar": 87,
+        "endLine": 57,
+        "endChar": 97
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3df6a375_972f5e56",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2019-06-21T19:59:30Z",
+      "side": 1,
+      "message": "Is there a way to test this code?",
+      "range": {
+        "startLine": 75,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 38
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c9bead6_567a4f2b",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2019-06-21T19:59:30Z",
+      "side": 1,
+      "message": "Just checking: SoM inherits read access to this repo? https://chrome-internal-review.googlesource.com/admin/repos/chromeos/infra/config,access",
+      "range": {
+        "startLine": 76,
+        "startChar": 38,
+        "endLine": 76,
+        "endChar": 156
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d0f5802_297cf50a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2019-06-21T19:59:30Z",
+      "side": 1,
+      "message": "Does SoM have a way to see which builders it is monitoring? To make sure this is working as intended before it goes to prod.",
+      "range": {
+        "startLine": 101,
+        "startChar": 2,
+        "endLine": 101,
+        "endChar": 59
+      },
+      "revId": "2ed5e8dcf8224041929f7a8f6bc12b35084f33ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
