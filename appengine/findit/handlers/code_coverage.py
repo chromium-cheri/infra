@@ -67,26 +67,39 @@ _BLACKLISTED_DEPS = {
 }
 
 # A mapping from platform to related info such as builder name and ui name.
+#
+# 'order' (required) is an integer to decide the order of the platforms in the
+# 'switch platforms' drop down menu, and platforms with smaller orders are shown
+# before those with larger orders.
+#
+# 'hidden' is a boolean to decide whether a platform should be made visible to
+# public users, and the main use case is that some reports are so customized for
+# a certain team that do not make sense to show to everyone, however, they
+# should still be reachable via a url.
 _POSTSUBMIT_PLATFORM_INFO_MAP = {
     'linux': {
         'bucket': 'coverage',
         'builder': 'linux-code-coverage',
         'ui_name': 'Linux',
-    },
-    'chromeos-vm': {
-        'bucket': 'ci',
-        'builder': 'chromeos-vm-code-coverage',
-        'ui_name': 'ChromeOS VM',
+        'order': 1,
     },
     'linux-chromeos': {
         'bucket': 'ci',
         'builder': 'linux-chromeos-code-coverage',
         'ui_name': 'ChromeOS on Linux',
+        'order': 2,
+    },
+    'chromeos-vm': {
+        'bucket': 'ci',
+        'builder': 'chromeos-vm-code-coverage',
+        'ui_name': 'ChromeOS VM',
+        'order': 3,
     },
     'oobe-code-mauve': {
         'bucket': 'ci',
         'builder': 'linux-chromeos-oobe-code-coverage',
         'ui_name': 'ChromeOS on Linux for OOBE',
+        'order': 4,
         'hidden': True,
     },
 }
@@ -102,9 +115,6 @@ def _GetSameOrMostRecentReportForEachPlatform(host, project, ref, revision):
   result = {}
   platforms = _POSTSUBMIT_PLATFORM_INFO_MAP.keys()
   for platform in platforms:
-    # Some 'platforms' are hidden from the selection to avoid confusion, as they
-    # may be custom reports that do not make sense outside a certain team.
-    # They should still be reachable via a url.
     if (_POSTSUBMIT_PLATFORM_INFO_MAP[platform].get('hidden') and
         not users.is_current_user_admin()):
       continue
@@ -158,10 +168,13 @@ def _MakePlatformSelect(host, project, ref, revision, path, current_platform):
       # submission.
       value = '%s#%s' % (platform, revision)
     result['options'].append({
+        'order': _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['order'],
         'value': value,
         'ui_name': _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['ui_name'],
         'selected': platform == current_platform,
     })
+
+  result['options'].sort(key=lambda option: option['order'])
   return result
 
 
