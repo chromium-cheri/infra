@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1c7c41a1_4929d648",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-22T01:30:09Z",
+      "side": 1,
+      "message": "Nit: Usually, we\u0027d format this with one indentation less. (we don\u0027t have linting for lit-html templates yet unfortunately)",
+      "range": {
+        "startLine": 17,
+        "startChar": 8,
+        "endLine": 20,
+        "endChar": 30
+      },
+      "revId": "eab3faf6ac28f7629f91831fe5b4bce31309b1a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
