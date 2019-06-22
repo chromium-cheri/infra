@@ -1452,6 +1452,7 @@ class WorkEnv(object):
           self.mc.cnxn, self.mc.auth.user_id)
 
   def SnapshotCountsQuery(self, project, timestamp, group_by, label_prefix=None,
+                          comp_list=None, owner_list=None,
                           query=None, canned_query=None):
     """Query IssueSnapshots for daily counts.
 
@@ -1475,7 +1476,8 @@ class WorkEnv(object):
       return self.services.chart.QueryIssueSnapshots(
         self.mc.cnxn, self.services, timestamp, self.mc.auth.effective_ids,
         project, self.mc.perms, group_by=group_by,
-        label_prefix=label_prefix, query=query, canned_query=canned_query)
+        label_prefix=label_prefix, comp_list=comp_list, owner_list=owner_list,
+        query=query, canned_query=canned_query)
 
   ### User methods
 

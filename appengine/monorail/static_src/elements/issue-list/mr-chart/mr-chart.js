@@ -305,6 +305,7 @@ export default class MrChart extends LitElement {
     this.predRange = predRangeType.HIDE;
     this.groupBy = '';
     this.labelPrefix = '';
+    this.ownerList = '';
   }
 
   async connectedCallback() {
