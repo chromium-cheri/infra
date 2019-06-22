@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e4d2654b_33135a57",
+        "filename": "go/src/infra/tricium/appengine/backend/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 364,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2019-06-22T07:27:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0389aadf_50b46bd9",
+      "range": {
+        "startLine": 363,
+        "startChar": 2,
+        "endLine": 364,
+        "endChar": 28
+      },
+      "revId": "be9023cfb63f4ae8abb125fee31c4c8068ac49f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d95286f_0ad46c81",
         "filename": "go/src/infra/tricium/appengine/backend/poll.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b02b17d0_be55dede",
+        "filename": "go/src/infra/tricium/appengine/backend/poll.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2019-06-22T07:27:32Z",
+      "side": 1,
+      "message": "\u003e This is the change in behavior\n\nVery nice catch. Having a newline at end is common indeed.",
+      "parentUuid": "4d95286f_0ad46c81",
+      "range": {
+        "startLine": 533,
+        "startChar": 32,
+        "endLine": 533,
+        "endChar": 42
+      },
+      "revId": "be9023cfb63f4ae8abb125fee31c4c8068ac49f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0237d908_54596ae8",
         "filename": "go/src/infra/tricium/appengine/backend/poll_test.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-06-21T23:47:31Z",
       "side": 1,
       "message": "There were previously no tests with a newline at the end, but logging revealed that indeed there is always a newline at the end in practice.",
+      "range": {
+        "startLine": 505,
+        "startChar": 66,
+        "endLine": 505,
+        "endChar": 69
+      },
+      "revId": "be9023cfb63f4ae8abb125fee31c4c8068ac49f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a6b3f258_ab028442",
+        "filename": "go/src/infra/tricium/appengine/backend/poll_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1299603
+      },
+      "writtenOn": "2019-06-22T07:27:32Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0237d908_54596ae8",
       "range": {
         "startLine": 505,
         "startChar": 66,
