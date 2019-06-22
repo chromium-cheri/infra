@@ -16,6 +16,24 @@
       "revId": "c3e65b4dd735f6c05b319c3fe0cd2418384509e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0ccb204_dcb833dc",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-22T02:31:01Z",
+      "side": 1,
+      "message": "Thanks for pointing this out - I reworked the _renderCompletion logic completely to make use of a dict of saved match data to solve this problem and prevent redundant computations.",
+      "parentUuid": "5cd55387_c7ee5afb",
+      "revId": "c3e65b4dd735f6c05b319c3fe0cd2418384509e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
