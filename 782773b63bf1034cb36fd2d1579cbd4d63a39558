@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "166e45b5_20ced15a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-23T09:22:14Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "23f999bd_217003f2",
+      "range": {
+        "startLine": 71,
+        "startChar": 1,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6309170f_bc0957cd",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
         "patchSetId": 1
@@ -59,6 +83,30 @@
       "writtenOn": "2019-06-21T22:32:54Z",
       "side": 1,
       "message": "what\u0027s wrong with creating exactly MaxWorkers? Goroutines are cheap.",
+      "range": {
+        "startLine": 69,
+        "startChar": 1,
+        "endLine": 89,
+        "endChar": 2
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f613126b_b0d7ced3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/audit_worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-23T09:22:14Z",
+      "side": 1,
+      "message": "If I remember correctly, the reasoning for this was that the goroutines could all perform requests to other systems (gerrit, milo, monorail) and we wanted to limit the number of potential simultaneous requests. Since we can\u0027t control how many of them are actually run in parallel, limiting the number of goroutines could in theory do the trick.",
+      "parentUuid": "6309170f_bc0957cd",
       "range": {
         "startLine": 69,
         "startChar": 1,
@@ -128,6 +176,30 @@
       "writtenOn": "2019-06-21T22:32:54Z",
       "side": 1,
       "message": "FYI: ideally this would be done by the caller of the rule (DRY principle), but then you need to refactor these funcs into structs with interface:\n\n  GetName()\n  RunRule(ctx, ap, rc, cs, prevResult)\n\nA simpler alternative, though imo more error prone, is to maintain map(name -\u003e func).",
+      "range": {
+        "startLine": 109,
+        "startChar": 1,
+        "endLine": 113,
+        "endChar": 2
+      },
+      "revId": "782773b63bf1034cb36fd2d1579cbd4d63a39558",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf41c2d8_84aa84d9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-23T09:22:14Z",
+      "side": 1,
+      "message": "I made this https://chromium-review.googlesource.com/c/infra/infra/+/1672497",
+      "parentUuid": "fc6a72be_40251888",
       "range": {
         "startLine": 109,
         "startChar": 1,
