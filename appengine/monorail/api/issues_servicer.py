@@ -18,6 +18,7 @@ from api import converters
 from api.api_proto import issue_objects_pb2
 from api.api_proto import issues_pb2
 from api.api_proto import issues_prpc_pb2
+from api.api_proto import common_pb2
 from businesslogic import work_env
 from features import filterrules_helpers
 from features import savedqueries_helpers
@@ -537,15 +538,35 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
 
     with work_env.WorkEnv(mc, self.services) as we:
       project = we.GetProjectByName(request.project_name)
+      if request.group_by == 'owner' and request.owner_list != None:
+        owner_id_list = []
+        # Create list of owner ids given requested emails
+        for owner_email in request.owner_list.split(','):
+          owner_ref = common_pb2.UserRef(display_name=owner_email)
+          owner_id = str(converters.IngestUserRef(mc.cnxn, owner_ref,
+            self.services.user))
+          owner_id_list.append(owner_id)
+        owner_id_string = ','.join(owner_id_list)
+      else:
+        owner_id_string = request.owner_list
+
       results, unsupported_fields, limit_reached = we.SnapshotCountsQuery(
           project, request.timestamp, request.group_by,
-          label_prefix=request.label_prefix, query=query,
-          canned_query=canned_query)
-
-    snapshot_counts = [
-      issues_pb2.IssueSnapshotCount(dimension=key, count=result)
-      for key, result in results.iteritems()
-    ]
+          label_prefix=request.label_prefix, comp_list=request.comp_list,
+          owner_list=owner_id_string,
+          query=query, canned_query=canned_query)
+    if request.group_by == 'owner':
+      # Map user ids to emails
+      snapshot_counts = [
+        issues_pb2.IssueSnapshotCount(
+          dimension=self.services.user.GetUser(mc.cnxn, key).email,
+          count=result) for key, result in results.iteritems()
+      ]
+    else:
+      snapshot_counts = [
+        issues_pb2.IssueSnapshotCount(dimension=key, count=result)
+        for key, result in results.iteritems()
+      ]
     response = issues_pb2.IssueSnapshotResponse()
     response.snapshot_count.extend(snapshot_counts)
     response.unsupported_field.extend(unsupported_fields)
