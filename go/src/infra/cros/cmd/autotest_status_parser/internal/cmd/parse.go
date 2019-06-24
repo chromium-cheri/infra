@@ -9,9 +9,12 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/ioutil"
 	"os"
 	"path"
+	"strconv"
 	"strings"
+	"syscall"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/maruel/subcommands"
@@ -21,6 +24,7 @@ import (
 
 const (
 	resultsSummaryFile = "status.log"
+	exitStatusFile     = ".autoserv_execute"
 
 	verdictStringPrefix = "END "
 	undefinedName       = "----"
@@ -124,15 +128,17 @@ func parseVerdict(verdict string) skylab_test_runner.Result_Autotest_TestCase_Ve
 // inside the given results directory.
 func getTestCases(dir string) ([]*skylab_test_runner.Result_Autotest_TestCase, error) {
 	// TODO(zamorzaev): also look at the exit value file.
+	serverJob := getServerJob(dir)
+	testCases := []*skylab_test_runner.Result_Autotest_TestCase{&serverJob}
+
 	statusFilePath := path.Join(dir, resultsSummaryFile)
 	statusFile, err := os.Open(statusFilePath)
 	if err != nil {
-		return nil, err
+		return testCases, err
 	}
 	defer statusFile.Close()
 
 	scanner := bufio.NewScanner(statusFile)
-	testCases := []*skylab_test_runner.Result_Autotest_TestCase{}
 
 	for scanner.Scan() {
 		line := scanner.Text()
@@ -142,6 +148,48 @@ func getTestCases(dir string) ([]*skylab_test_runner.Result_Autotest_TestCase, e
 		}
 	}
 	return testCases, nil
+}
+
+// getServerJob parses the status code file, extracts a verdict for the server
+// job and returns the server job test case.
+func getServerJob(dir string) skylab_test_runner.Result_Autotest_TestCase {
+	exitStatusFilePath := path.Join(dir, exitStatusFile)
+	content, err := ioutil.ReadFile(exitStatusFilePath)
+	// Declare failure if can't read the status code.
+	if err != nil {
+		return makeServerJob(false)
+	}
+	lines := strings.Split(string(content), "\n")
+	if len(lines) < 2 {
+		return makeServerJob(false)
+	}
+	statusCode, err := strconv.Atoi(lines[1])
+	if err != nil {
+		return makeServerJob(false)
+	}
+
+	status := syscall.WaitStatus(statusCode)
+	if !status.Exited() {
+		// Server job was aborted by a signal.
+		return makeServerJob(false)
+	}
+	if status.ExitStatus() != 0 {
+		// Server job process completed with an error.
+		return makeServerJob(false)
+	}
+	return makeServerJob(true)
+}
+
+// makeServerJob creates a server job test case proto.
+func makeServerJob(passed bool) skylab_test_runner.Result_Autotest_TestCase {
+	verdict := skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL
+	if passed {
+		verdict = skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS
+	}
+	return skylab_test_runner.Result_Autotest_TestCase{
+		Name:    serverJobName,
+		Verdict: verdict,
+	}
 }
 
 // printProtoJSON prints the parsed test cases as a JSON-pb to stdout.
