@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0430cdc_67788367",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/auditor_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-24T19:56:12Z",
+      "side": 1,
+      "message": "prefer private name (panicRule) by default",
+      "range": {
+        "startLine": 28,
+        "startChar": 5,
+        "endLine": 28,
+        "endChar": 14
+      },
+      "revId": "bf372a1614ec672eb92a88a2b9bbc999cfc01934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27499222_56253e9d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-24T19:56:12Z",
+      "side": 1,
+      "message": "can this also be done by the caller of the Run()?\nI think it should be.",
+      "range": {
+        "startLine": 116,
+        "startChar": 1,
+        "endLine": 116,
+        "endChar": 33
+      },
+      "revId": "bf372a1614ec672eb92a88a2b9bbc999cfc01934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b0d1ab5_d6f454f7",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-24T19:56:12Z",
+      "side": 1,
+      "message": "nit: godoc expects first word to be func name, e.g. \"Run\" here.",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 257,
+        "endChar": 22
+      },
+      "revId": "bf372a1614ec672eb92a88a2b9bbc999cfc01934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3698f6fd_f72b184c",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-24T19:56:12Z",
+      "side": 1,
+      "message": "redundant -- this is clear from the signature. I\u0027d just leave \"Run performs a check according to the rule.\"\n\nBut also consider adding a note about re-running the same rule on the same commit to the follow up CL (like under what conditions it happens)",
+      "range": {
+        "startLine": 257,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 43
+      },
+      "revId": "bf372a1614ec672eb92a88a2b9bbc999cfc01934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f9e318_db236f45",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/rules_config.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 262,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-24T19:56:12Z",
+      "side": 1,
+      "message": "this is very anti-Go style.\nConsider for future work: return an error instead of panic. This should make tests simpler.",
+      "range": {
+        "startLine": 261,
+        "startChar": 1,
+        "endLine": 262,
+        "endChar": 23
+      },
+      "revId": "bf372a1614ec672eb92a88a2b9bbc999cfc01934",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
