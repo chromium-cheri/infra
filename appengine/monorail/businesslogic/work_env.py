@@ -1452,6 +1452,7 @@ class WorkEnv(object):
           self.mc.cnxn, self.mc.auth.user_id)
 
   def SnapshotCountsQuery(self, project, timestamp, group_by, label_prefix=None,
+                          component_list=None, owner_list=None,
                           query=None, canned_query=None):
     """Query IssueSnapshots for daily counts.
 
@@ -1463,6 +1464,10 @@ class WorkEnv(object):
       group_by (str): 2nd dimension, see QueryIssueSnapshots for options.
       label_prefix (str): Required for label queries. Only returns results
         with the supplied prefix.
+      component_list (str): If supplied, only return results with component
+        in the supplied list.
+      owner_list (str): If supplied, only return results with owner
+        in the supplied list.
       query (str, optional): If supplied, will parse & apply query conditions.
       canned_query (str, optional): Parsed canned query.
 
@@ -1475,7 +1480,8 @@ class WorkEnv(object):
       return self.services.chart.QueryIssueSnapshots(
         self.mc.cnxn, self.services, timestamp, self.mc.auth.effective_ids,
         project, self.mc.perms, group_by=group_by,
-        label_prefix=label_prefix, query=query, canned_query=canned_query)
+        label_prefix=label_prefix, compoent_list=component_list,
+        owner_list=owner_list, query=query, canned_query=canned_query)
 
   ### User methods
 
