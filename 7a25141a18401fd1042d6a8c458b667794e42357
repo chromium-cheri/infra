@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "2df33e1b_044082fe",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-24T20:35:10Z",
+      "side": 1,
+      "message": "Design question: I don\u0027t have specific context on how this data is used, but I\u0027m wondering: Why do we send lists of values to the backend instead of having the backend compute this data based on the issues that match? ie: for example, we could have the backend generate these groups based on the values of matching issues.",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 24
+      },
+      "revId": "7a25141a18401fd1042d6a8c458b667794e42357",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4cdfc357_68f418ab",
         "filename": "appengine/monorail/api/issues_servicer.py",
         "patchSetId": 3
