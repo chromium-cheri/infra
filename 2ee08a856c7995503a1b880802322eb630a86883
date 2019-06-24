@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "751bfdd4_208665fe",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-24T19:23:40Z",
+      "side": 1,
+      "message": "factor the code that inspects an individual file into its own function\n\nThen, provide some string-input-to-proto-output test cases.",
+      "revId": "2ee08a856c7995503a1b880802322eb630a86883",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
