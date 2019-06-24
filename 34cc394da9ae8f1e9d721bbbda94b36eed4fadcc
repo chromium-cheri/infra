@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a09bf43e_fd8874ee",
+        "filename": "appengine/monorail/static_src/elements/shared/federated.js",
+        "patchSetId": 15
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-24T19:31:20Z",
+      "side": 1,
+      "message": "Nit: Consider storing this is a separate constant then returning it here. \n\nInitializing Regexes with every run of a function can be expensive - ie: on the issue detail page, I was able to save around 200ms of rendering time by moving a Regex in autolinking code to a constant.",
+      "range": {
+        "startLine": 72,
+        "startChar": 11,
+        "endLine": 72,
+        "endChar": 21
+      },
+      "revId": "34cc394da9ae8f1e9d721bbbda94b36eed4fadcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
