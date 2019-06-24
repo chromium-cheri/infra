@@ -142,6 +142,24 @@
     },
     {
       "key": {
+        "uuid": "ef79ba52_b0207dd4",
+        "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-06-24T22:39:31Z",
+      "side": 1,
+      "message": "This seems more like a bug than a feature. In the old autocomplete, it seems to me that blurring and refocusing just resets the autocomplete widget. The behavior in the demo also doesn\u0027t completely match the old behavior - the demo includes partial matches for the existing text, while the old behavior doesn\u0027t. Having the autocomplete return to where it left off would be a more predictable behavior.",
+      "parentUuid": "16851802_52378ac5",
+      "revId": "a9871d4a38b61348723296ec698afbf85eee736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "052bb760_16b7efa0",
         "filename": "appengine/monorail/static_src/elements/chops/chops-autocomplete/chops-autocomplete.js",
         "patchSetId": 3
