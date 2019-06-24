@@ -34,6 +34,24 @@
       "revId": "2ff47adbc39d70be841e7f605f5c01cc10a258a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17b750f2_5ddcd518",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-24T19:43:30Z",
+      "side": 1,
+      "message": "Understood.\n\nI don\u0027t think trying to import from lucifer codebase (which is not part of the chops go workspace) is the right approach. To do so we\u0027d first need to add the lucifer repo as a vendored dependency of the chops workspace. This is doable, but a bit heavy if we just want an flag parser.\n\nInstead, the JSONMap library or whatever other flag parsers it needs should go to infra/go/src/go.chromium.org/luci/common/flag ; Or, the lucifer flagx library should be copied there.\n\nThat library is intended to be imported within the chops workspace.",
+      "parentUuid": "82f73286_4df10975",
+      "revId": "2ff47adbc39d70be841e7f605f5c01cc10a258a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
