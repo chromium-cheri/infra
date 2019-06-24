@@ -16,6 +16,24 @@
       "revId": "2ff47adbc39d70be841e7f605f5c01cc10a258a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82f73286_4df10975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-24T19:34:41Z",
+      "side": 1,
+      "message": "It is still failing. I do not know how to go about making the lucifer flagx library accessible to things in the chops codebase; I don\u0027t *think* anything I\u0027m doing in here is the problem but I wouldn\u0027t rule it out. Possibly a bug is the correct format for this to get hashed out.",
+      "parentUuid": "6e5a3c5c_cfcc54ba",
+      "revId": "2ff47adbc39d70be841e7f605f5c01cc10a258a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
