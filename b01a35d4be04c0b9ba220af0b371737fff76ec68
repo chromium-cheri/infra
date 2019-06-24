@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aad964e7_6268b084",
+        "filename": "appengine/monorail/Makefile",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-24T22:53:47Z",
+      "side": 1,
+      "message": "I think this needs to be indented\n\ncheck_spin:\n       ifndef SPIN\n         $(error \"please install spin go/chops-install-spin\")\n       endif\n\nOtherwise \u0027make check_spin\u0027, for me, is resulting in\nmake: Nothing to be done for \u0027check_spin\u0027.\n\nAnd it\u0027s skipped in the \u0027make deploy\u0027.\n\n(the above \u0027make check\u0027 looks like old code that also isn\u0027t working. I\u0027ll fix it.)\n\nAlso, after following directions in go/chops-install-spin,\nmake check_spin had an output of \"please install spin...\" even though I definitely had spin installed (eg. taking \u0027check_spin\u0027 out of \u0027deploy\u0027 resulted in \u0027make deploy\u0027 being successful).\n\nThough I\u0027m not familiar with \u0027ifndef\u0027 enough to know why this is happening.",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "revId": "b01a35d4be04c0b9ba220af0b371737fff76ec68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
