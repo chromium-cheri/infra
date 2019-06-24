@@ -62,6 +62,8 @@ var (
 		"seeked",     // JS event
 		"tast",       // Name of a ChromeOS test
 		"wontfix",    // Monorail bug status
+		"mut",        // Rust keyword (mutable)
+		"crate",      // Rust keyword (like a "package")
 	}
 	textFileExts = []string{".txt", ".md"}
 
