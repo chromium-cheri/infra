@@ -142,6 +142,44 @@ func TestProgress(t *testing.T) {
 			So(err, ShouldBeNil)
 		})
 
+		Convey("Progress request handler with pending function", func() {
+			ctx = auth.WithState(ctx, &authtest.FakeState{
+				Identity: identity.Identity(okACLUser),
+			})
+			// Update worker run result to set the state to pending.
+			So(ds.Put(ctx, &track.WorkerRunResult{
+				ID:          1,
+				Parent:      workerKey,
+				Function:    functionName,
+				Platform:    tricium.Platform_UBUNTU,
+				State:       tricium.State_PENDING,
+				NumComments: 0,
+			}), ShouldBeNil)
+			request := &tricium.ProgressRequest{
+				Source: &tricium.ProgressRequest_GerritRevision{
+					GerritRevision: &tricium.GerritRevision{
+						Host:    host,
+						Project: project,
+						Change:  fmt.Sprintf("%s~master~%s", project, changeIDFooter),
+						GitRef:  revision,
+					},
+				},
+			}
+			response, err := server.Progress(ctx, request)
+			So(response, ShouldResemble, &tricium.ProgressResponse{
+				RunId: strconv.FormatInt(runID, 10),
+				State: tricium.State_SUCCESS,
+				FunctionProgress: []*tricium.FunctionProgress{
+					{
+						Name:     "Hello",
+						Platform: tricium.Platform_UBUNTU,
+						State:    tricium.State_PENDING,
+					},
+				},
+			})
+			So(err, ShouldBeNil)
+		})
+
 		Convey("Validate request with valid run ID", func() {
 			request := &tricium.ProgressRequest{
 				Source: &tricium.ProgressRequest_RunId{
