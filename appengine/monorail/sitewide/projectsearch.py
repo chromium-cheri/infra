@@ -49,7 +49,7 @@ class ProjectSearchPipeline(object):
       project_dict = self.services.project.GetProjects(
           cnxn, self.allowed_project_ids)
       project_list = sorted(
-          project_dict.values(),
+          list(project_dict.values()),
           key=lambda p: p.project_name)
       logging.info('project_list is %r', project_list)
 

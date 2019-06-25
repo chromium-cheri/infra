@@ -153,7 +153,7 @@ class IssueImport(servlet.Servlet):
 
     event_log.append(
       'Found %d total relationships.' %
-      sum((len(dsts) for dsts in relations_dict.itervalues())))
+      sum((len(dsts) for dsts in relations_dict.values())))
 
     event_log.append('Parsing phase finished OK')
     return ParserState(
@@ -260,7 +260,7 @@ class IssueImport(servlet.Servlet):
 
     created_user_ids = self.services.user.LookupUserIDs(
       cnxn, state.nonexist_emails, autocreate=True)
-    for created_email, created_id in created_user_ids.items():
+    for created_email, created_id in list(created_user_ids.items()):
       if created_id != state.user_id_dict[created_email]:
         event_log.append('Mismatched user_id for %r' % created_email)
         raise JSONImportError()
@@ -292,7 +292,7 @@ class IssueImport(servlet.Servlet):
         total_stars, len(state.starrers_dict)))
 
     global_relations_dict = collections.defaultdict(list)
-    for issue, rels in state.relations_dict.iteritems():
+    for issue, rels in state.relations_dict.items():
       src_iid = self.services.issue.GetIssueByLocalID(
           cnxn, project_id, issue).issue_id
       dst_iids = [i.issue_id for i in self.services.issue.GetIssuesByLocalIDs(

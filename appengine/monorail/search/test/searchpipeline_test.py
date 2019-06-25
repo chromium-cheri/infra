@@ -42,7 +42,7 @@ class SearchPipelineTest(unittest.TestCase):
       'is:starred is:open': 'foo is:open',
       'is:open is:starred': 'is:open foo',
       }
-    for i, o in input_output.items():
+    for i, o in list(input_output.items()):
       self.assertEqual(o, searchpipeline.IS_STARRED_RE.sub('foo', i))
 
   def testMeRE(self):
@@ -62,7 +62,7 @@ class SearchPipelineTest(unittest.TestCase):
       'cc:me is:open': 'cc:foo is:open',
       'is:open cc:me': 'is:open cc:foo',
       }
-    for i, o in input_output.items():
+    for i, o in list(input_output.items()):
       self.assertEqual(o, searchpipeline.ME_RE.sub('foo', i))
 
   def testAccumulateIssueProjectsAndConfigs(self):

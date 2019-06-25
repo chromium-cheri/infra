@@ -630,7 +630,7 @@ class _Markdown:
         return text
 
     def _UnescapeSpecialChars(self, text):
-        for key in self.escapetable.keys():
+        for key in list(self.escapetable.keys()):
             text = text.replace(self.escapetable[key], key)
         return text
     

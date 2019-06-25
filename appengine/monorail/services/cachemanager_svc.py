@@ -71,7 +71,7 @@ class CacheManager(object):
 
   def _InvalidateAllCaches(self):
     """Invalidate all cache entries."""
-    for cache_list in self.cache_registry.values():
+    for cache_list in list(self.cache_registry.values()):
       for cache in cache_list:
         cache.LocalInvalidateAll()
 

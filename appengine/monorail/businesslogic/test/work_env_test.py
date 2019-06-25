@@ -312,7 +312,7 @@ class WorkEnvTest(unittest.TestCase):
         'deletable': project_pb2.ProjectState.DELETABLE}
 
     projects = {}
-    for name, state in project_states.iteritems():
+    for name, state in project_states.items():
       projects['owner-'+name] = self.services.project.TestAddProject(
           'owner-' + name, state=state, owner_ids=[222])
       projects['committer-'+name] = self.services.project.TestAddProject(
@@ -338,13 +338,13 @@ class WorkEnvTest(unittest.TestCase):
     by_name = lambda project: project.project_name
     self.assertEqual(
         [projects['owner-live']],
-        sorted(owner.values(), key=by_name))
+        sorted(list(owner.values()), key=by_name))
     self.assertEqual(
         [projects['committer-live']],
-        sorted(member.values(), key=by_name))
+        sorted(list(member.values()), key=by_name))
     self.assertEqual(
         [projects['contributor-live']],
-        sorted(contrib.values(), key=by_name))
+        sorted(list(contrib.values()), key=by_name))
 
   def testGetUserRolesInAllProjects_OwnUser(self):
     """We can get the projects in which the user has a role."""
@@ -358,13 +358,13 @@ class WorkEnvTest(unittest.TestCase):
     self.assertEqual(
         [projects['members-only'], projects['owner-archived'],
          projects['owner-live']],
-        sorted(owner.values(), key=by_name))
+        sorted(list(owner.values()), key=by_name))
     self.assertEqual(
         [projects['committer-archived'], projects['committer-live']],
-        sorted(member.values(), key=by_name))
+        sorted(list(member.values()), key=by_name))
     self.assertEqual(
         [projects['contributor-archived'], projects['contributor-live']],
-        sorted(contrib.values(), key=by_name))
+        sorted(list(contrib.values()), key=by_name))
 
   def testGetUserRolesInAllProjects_Admin(self):
     """We can get the projects in which the user has a role."""
@@ -378,15 +378,15 @@ class WorkEnvTest(unittest.TestCase):
     self.assertEqual(
         [projects['members-only'], projects['owner-archived'],
          projects['owner-deletable'], projects['owner-live']],
-        sorted(owner.values(), key=by_name))
+        sorted(list(owner.values()), key=by_name))
     self.assertEqual(
         [projects['committer-archived'], projects['committer-deletable'],
          projects['committer-live']],
-        sorted(member.values(), key=by_name))
+        sorted(list(member.values()), key=by_name))
     self.assertEqual(
         [projects['contributor-archived'], projects['contributor-deletable'],
          projects['contributor-live']],
-        sorted(contrib.values(), key=by_name))
+        sorted(list(contrib.values()), key=by_name))
 
   def testGetUserProjects_OnlyLiveOfOtherUsers(self):
     """Regular users should only see live projects of other users."""
@@ -2836,7 +2836,7 @@ class WorkEnvTest(unittest.TestCase):
     existing_emails = ['cow@test.com', 'chicken@test.com', 'llama@test.com']
     ids_by_email = {existing_emails[0]: 111, existing_emails[1]: 222,
                     existing_emails[2]: 333}
-    user_ids = ids_by_email.values()
+    user_ids = list(ids_by_email.values())
     self.services.user.LookupExistingUserIDs = mock.Mock(
         return_value=ids_by_email)
 
