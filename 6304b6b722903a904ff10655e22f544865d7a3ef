@@ -22,6 +22,30 @@
       "revId": "6304b6b722903a904ff10655e22f544865d7a3ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e625d45_13e6da93",
+        "filename": "go/src/infra/libs/skylab/autotest/proxy/request_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-25T22:13:43Z",
+      "side": 1,
+      "message": "Because the string has some internal quotes.",
+      "parentUuid": "b8de3689_c1d76972",
+      "range": {
+        "startLine": 39,
+        "startChar": 3,
+        "endLine": 39,
+        "endChar": 67
+      },
+      "revId": "6304b6b722903a904ff10655e22f544865d7a3ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
