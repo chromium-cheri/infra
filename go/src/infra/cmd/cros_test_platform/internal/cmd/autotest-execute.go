@@ -10,6 +10,7 @@ import (
 	"github.com/maruel/subcommands"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
+	"infra/libs/skylab/autotest/dynamicsuite"
 )
 
 // AutotestExecute subcommand: Run a set of enumerated tests against autotest backend.
@@ -54,7 +55,41 @@ func (c *autotestExecuteRun) innerRun(a subcommands.Application, args []string, 
 		return err
 	}
 
+
+
 	return fmt.Errorf("not yet implemented")
+}
+
+func (c *autotestExecuteRun) launch(request *steps.ExecuteRequest) (string, error) {
+	dsArgs := dynamicsuite.Args{
+		Board: request.RequestParams.SoftwareAttributes.BuildTarget.Name,
+		// TODO(akeshet): Determine build from request parameters.
+		Build: "",
+		Model: request.RequestParams.HardwareAttributes.Model,
+		// TODO(akeshet): Determine pool from request parameters, after remapping
+		// to autotest pool namespace.
+		Pool: "",
+		ReimageAndRunArgs: c.reimageAndRunArgs(request),
+	}
+	
+	_, err = dynamicsuite.NewRequest(dsArgs)
+	if err != nil {
+		return err
+	}
+}
+
+func (c *autotestExecuteRun) reimageAndRunArgs(request *steps.ExecuteRequest) interface{} {
+	testNames := make([]string, len(request.Enumeration.AutotestTests))
+	for i, v := range request.Enumeration.AutotestTests {
+		testNames[i] = v.Name
+	}
+	return map[string]interface{} {
+		// test_names is in argument to reimage_and_run which, if provided, short
+		// cuts the normal test enumeration code and replaces it with this list
+		// of tests.
+		// TODO(akeshet): Implement that behavior in autotest.
+		"test_names": testNames,
+	}
 }
 
 func (c *autotestExecuteRun) validateRequest(request *steps.ExecuteRequest) error {
