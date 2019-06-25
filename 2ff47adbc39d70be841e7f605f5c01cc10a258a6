@@ -52,6 +52,24 @@
       "revId": "2ff47adbc39d70be841e7f605f5c01cc10a258a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c75768c6_aae4da3e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-06-25T00:05:57Z",
+      "side": 1,
+      "message": "There is a short list of libraries from the chromiumos codebase which are already publicly exposed as importable Go libraries, so adding it to that might not be that difficult.",
+      "parentUuid": "17b750f2_5ddcd518",
+      "revId": "2ff47adbc39d70be841e7f605f5c01cc10a258a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
