@@ -817,6 +817,20 @@ wheel: <
 * *windows-x64*
 * *windows-x86*
 
+## **docker**
+
+### 2.7.0
+
+```protobuf
+wheel: <
+  name: "infra/python/wheels/docker-py2_py3"
+  version: "version:2.7.0"
+>
+```
+
+
+* *universal*
+
 ## **enum34**
 
 ### 1.1.6
