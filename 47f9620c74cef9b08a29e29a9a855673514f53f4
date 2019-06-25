@@ -1,0 +1,367 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9cdc6d0_5a80a9d8",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-button.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Having a multi button select is not necessarily specific to the grid. In addition, this naming implies that the element is a single button when it\u0027s a set of buttons. \n\nConsider naming this element something more generic that represents like MrChoiceButtons or MrButtonGroup instead.",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 25
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "334b1857_8755ca43",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-button.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Nit: For indentation in this case, I\u0027d make this all one line. Usually, we use multiple lines for HTML tags when there are several attributes and/or a single line would be really long.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 5
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87ad9b26_c3b164cd",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-button.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Nit: one line here too.",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 7
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d45f5b70_586781ac",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-button.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Instead of having each option hardcoded into a property, it would be better to have an Array of options that you could then loop through to create each button. \n\nThat will allow you to have any number of possible buttons in your element, in addition to making it easier for you to implement logic later on when you store/show which button is selected.",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 37,
+        "endChar": 30
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ccc17db_bf364c17",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-button.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "For consistency with the other button styles in Monorail, I\u0027d recommend using the SHARED_STYLES constant instead: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/shared/shared-styles.js",
+      "range": {
+        "startLine": 52,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 7
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c5de169_14ca91a3",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Nit: Maybe this could be renamed row-col-selector or something instead. rowscols feels a bit vague.",
+      "range": {
+        "startLine": 14,
+        "startChar": 18,
+        "endLine": 14,
+        "endChar": 26
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02300405_b814c5fc",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Nit: Would it make sense to make the \u0027:\u0027 part of mr-grid-dropdown instead and make the text just \u0027Rows\u0027? Doing it that way gives mr-grid-dropdown the flexibility to decide whether to add a \u0027:\u0027 or not, which will help with consistency and make it easier to change the presentation in the future, if you want.",
+      "range": {
+        "startLine": 17,
+        "startChar": 23,
+        "endLine": 17,
+        "endChar": 24
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7100499_6006cd2e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Nit: property names should start with a lowercase letter rather than a capital one.",
+      "range": {
+        "startLine": 18,
+        "startChar": 19,
+        "endLine": 18,
+        "endChar": 32
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb0bd33c_cdac9994",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Note: The items available for rows and columns will be identical, so you only need one variable for the items in both components.",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e2a58d8_7cac5929",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "\u003e Line 51 exceeds the maximum line length of 80.\n\u003e To disable, add: // eslint-disable-line max-len\n\nPlease Fix (and below)",
+      "parentUuid": "36e2bc89_6362a77c",
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f1ae6c4_d9fe16c7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Nit: You can remove this whole div and apply the style to the :host element instead. Having less html elements is generally good if you can reduce the number because each element takes up memory and needs to be processed when the browser rerenders.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc729e95_d893e200",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "If you remove the div as mentioned above, you can use :host as your selector. ie: \n\n:host {\n  // rules here\n}",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 23
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0724bdd_fb9b47d7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Nit: this should be on a new line.",
+      "range": {
+        "startLine": 38,
+        "startChar": 30,
+        "endLine": 38,
+        "endChar": 31
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc4d3e6b_05abeb44",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Rather than hardcoding the font size here, you can use our CSS variables that we\u0027ve defined in chopsui-normal.css ( https://cs.chromium.org/chromium/infra/appengine/monorail/static/css/chopsui-normal.css?q\u003dchopsui-no\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d73 ) \n\nThis file is already loaded on all Monorail pages, so you don\u0027t need to import it to use these variables. You can use them like: \n\nfont-size: var(--chops-large-font-size);",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 24
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac3a0901_9fb7fd77",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Nit: space between",
+      "range": {
+        "startLine": 39,
+        "startChar": 15,
+        "endLine": 39,
+        "endChar": 17
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2b67827_e48426c9",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:51:38Z",
+      "side": 1,
+      "message": "Nit: indent one less.",
+      "range": {
+        "startLine": 12,
+        "startChar": 6,
+        "endLine": 12,
+        "endChar": 8
+      },
+      "revId": "47f9620c74cef9b08a29e29a9a855673514f53f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
