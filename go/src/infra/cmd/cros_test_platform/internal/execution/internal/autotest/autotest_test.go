@@ -36,6 +36,10 @@ func (f *fakeSwarming) GetTaskURL(taskID string) string {
 	return ""
 }
 
+func (f *fakeSwarming) GetTaskOutputs(ctx context.Context, IDs []string) ([]*swarming_api.SwarmingRpcsTaskOutput, error) {
+	return nil, nil
+}
+
 func TestLaunch(t *testing.T) {
 	Convey("Given two enumerated test", t, func() {
 		ctx := context.Background()

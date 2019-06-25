@@ -85,7 +85,27 @@ func (r *Runner) proxyRequest() (*swarming_api.SwarmingRpcsNewTaskRequest, error
 }
 
 func (r *Runner) wait(ctx context.Context, client swarming.Client, taskID string) error {
+	for {
+		complete, err := r.tick(ctx, client)
+		if complete {
+			break
+		}
+		
+	}
 	return errors.New("not yet implemented")
+}
+
+func (r *Runner) tick(ctx, client swarming.Client, taskID string) (complete bool, err error) {
+	results, err := client.GetResults(ctx, []string{taskID})
+	if err != nil {
+		return false, err
+	}
+
+	if len(results) != 1 {
+		return false, errors.Reason("expected 1 result, found %d", len(results))
+	}
+
+	return !swarming.UnfinishedTaskStates[results[0].State], nil
 }
 
 func (r *Runner) reimageAndRunArgs() interface{} {
