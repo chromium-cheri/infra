@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7598b716_6d675e52",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T23:24:52Z",
+      "side": 1,
+      "message": "Rather than supporting a string with comma separated values, it would probably be better/more standard to use the \"repeated\" specifier for protos and have the frontend to process the user input into a list format.",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 9
+      },
+      "revId": "3459db11565eab79d98f7afdfbfd797c3ae64689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7156b94_e91e7506",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T23:24:52Z",
+      "side": 1,
+      "message": "If these values won\u0027t be specified by the frontend, should we consider removing them from the API endpoint?",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 24
+      },
+      "revId": "3459db11565eab79d98f7afdfbfd797c3ae64689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
