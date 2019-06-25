@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d455762a_b0cb2840",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid/mr-grid.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T00:05:04Z",
+      "side": 1,
+      "message": "This file was renamed to mr-grid-page in the parent CL, right? It seems that git didn\u0027t pick up on the renaming when merging, so you could probably try manually coping your changes here to mr-grid-page.js",
+      "revId": "d17475e109f0184e898947691e0e21127deba4a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
