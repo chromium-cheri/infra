@@ -61,7 +61,7 @@ def RecomputeAllDerivedFields(cnxn, services, project, config):
     return  # No work to do.
 
   # Enqueue work items for blocks of issues to recompute.
-  steps = range(1, highest_id + 1, BLOCK)
+  steps = list(range(1, highest_id + 1, BLOCK))
   steps.reverse()  # Update higher numbered issues sooner, old issues last.
   # Cycle through shard_ids just to load-balance among the replicas.  Each
   # block includes all issues in that local_id range, not just 1/10 of them.
@@ -96,7 +96,7 @@ def RecomputeAllDerivedFieldsNow(
   """
   if lower_bound is not None and upper_bound is not None:
     issues = services.issue.GetIssuesByLocalIDs(
-        cnxn, project.project_id, range(lower_bound, upper_bound),
+        cnxn, project.project_id, list(range(lower_bound, upper_bound)),
         use_cache=False)
   else:
     issues = services.issue.GetAllIssuesInProject(
@@ -555,7 +555,7 @@ def _CompareUserIDs(op, rule_values, issue_values):
 
 def _CompareEmails(cnxn, user_service, op, rule_values, issue_values):
   """Compare users based on email addresses."""
-  issue_emails = user_service.LookupUserEmails(cnxn, issue_values).values()
+  issue_emails = list(user_service.LookupUserEmails(cnxn, issue_values).values())
 
   if op == ast_pb2.QueryOp.TEXT_HAS:
     return any(_HasText(rv, issue_emails) for rv in rule_values)
@@ -578,7 +578,7 @@ def _Compare(op, rule_values, issue_values):
     return trivial_result
 
   if (op in [ast_pb2.QueryOp.TEXT_HAS, ast_pb2.QueryOp.NOT_TEXT_HAS] and
-      issue_values and not isinstance(min(issue_values), basestring)):
+      issue_values and not isinstance(min(issue_values), str)):
     return False  # Empty or numeric fields cannot match substrings
   elif op == ast_pb2.QueryOp.TEXT_HAS:
     return any(_HasText(rv, issue_values) for rv in rule_values)
@@ -683,7 +683,7 @@ def ParseRules(cnxn, post_data, user_service, errors, prefix=''):
   # the filter rules section, not directly on the rule that had the error :(.
   error_list = []
 
-  for i in xrange(1, MAX_RULES + 1):
+  for i in range(1, MAX_RULES + 1):
     if ('%spredicate%s' % (prefix, i)) not in post_data:
       continue  # skip any entries that are blank or have no predicate.
     predicate = post_data['%spredicate%s' % (prefix, i)].strip()
@@ -830,7 +830,7 @@ def BuildRedactedFilterRuleStrings(
   rule_strs_by_project = {}
   prohibited_re = re.compile(
       r'\b%s\b' % r'\b|\b'.join(map(re.escape, hide_emails)))
-  for project_id, rules in rules_by_project.iteritems():
+  for project_id, rules in rules_by_project.items():
     user_ids_in_rules = OwnerCcsInvolvedInFilterRules(rules)
     emails_by_id = user_service.LookupUserEmails(
         cnxn, user_ids_in_rules, ignore_missed=True)

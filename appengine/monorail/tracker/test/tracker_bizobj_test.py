@@ -11,6 +11,8 @@ from __future__ import absolute_import
 import unittest
 import logging
 
+from six.moves import zip_longest
+
 from framework import framework_constants
 from framework import framework_views
 from proto import tracker_pb2
@@ -928,7 +930,7 @@ class BizobjTest(unittest.TestCase):
         reporter_id=333, owner_id=444, derived_cc_ids=[222, 444])
     issue2.field_values = [tracker_pb2.FieldValue(user_id=555)]
     self.assertEqual(
-        set([0L, 111, 222, 333, 444, 555, 666, 777, 888]),
+        set([0, 111, 222, 333, 444, 555, 666, 777, 888]),
         tracker_bizobj.UsersInvolvedInIssues([issue1, issue2]))
 
   def testUsersInvolvedInTemplate_Empty(self):
@@ -1958,7 +1960,7 @@ class BizobjTest(unittest.TestCase):
     issue = tracker_pb2.Issue()
     issue.blocked_on_iids = [78902, 78903, 78904]
     issue.blocked_on_ranks = [10, 20, 30]
-    rank_rows = zip(issue.blocked_on_iids, issue.blocked_on_ranks)
+    rank_rows = zip_longest(issue.blocked_on_iids, issue.blocked_on_ranks)
     rank_rows.reverse()
     ret = tracker_bizobj.SplitBlockedOnRanks(
         issue, 78903, False, issue.blocked_on_iids)
@@ -1968,7 +1970,7 @@ class BizobjTest(unittest.TestCase):
     issue = tracker_pb2.Issue()
     issue.blocked_on_iids = [78902, 78903, 78904]
     issue.blocked_on_ranks = [10, 20, 30]
-    rank_rows = zip(issue.blocked_on_iids, issue.blocked_on_ranks)
+    rank_rows = zip_longest(issue.blocked_on_iids, issue.blocked_on_ranks)
     rank_rows.reverse()
     ret = tracker_bizobj.SplitBlockedOnRanks(
         issue, 78999, False, issue.blocked_on_iids)

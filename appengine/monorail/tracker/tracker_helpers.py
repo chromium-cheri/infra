@@ -248,7 +248,7 @@ def _ParseIssueRequestFields(post_data):
   field_val_strs_remove = {}
   phase_field_val_strs = collections.defaultdict(dict)
   phase_field_val_strs_remove = collections.defaultdict(dict)
-  for key in post_data.keys():
+  for key in list(post_data.keys()):
     if key.startswith(_CUSTOM_FIELD_NAME_PREFIX):
       val_strs = [v for v in post_data.getall(key) if v]
       if val_strs:
@@ -273,7 +273,7 @@ def _ParseIssueRequestFields(post_data):
   # TODO(jojwang): monorail:5154, no support for clearing phase field values.
   fields_clear = []
   op_prefix = 'op_' + _CUSTOM_FIELD_NAME_PREFIX
-  for op_key in post_data.keys():
+  for op_key in list(post_data.keys()):
     if op_key.startswith(op_prefix):
       if post_data.get(op_key) == 'clear':
         field_id = int(op_key[len(op_prefix):])
@@ -295,10 +295,10 @@ def _ParseIssueRequestAttachments(post_data):
   """
   # TODO(jrobbins): change from numbered fields to a multi-valued field.
   attachments = []
-  for i in xrange(1, 16):
+  for i in range(1, 16):
     if 'file%s' % i in post_data:
       item = post_data['file%s' % i]
-      if isinstance(item, basestring):
+      if isinstance(item, str):
         continue
       if '\\' in item.filename:  # IE insists on giving us the whole path.
         item.filename = item.filename[item.filename.rindex('\\') + 1:]
@@ -440,7 +440,7 @@ def PairDerivedValuesWithRuleExplanations(
 
   derived_users_by_id = {
       user_id: user_view.display_name
-      for user_id, user_view in derived_users_by_id.iteritems()
+      for user_id, user_view in list(derived_users_by_id.items())
       if user_view.display_name}
 
   derived_owner_and_why = []
@@ -525,7 +525,7 @@ def GetAllowedOpenedAndClosedIssues(mr, issue_ids, services):
       mr.cnxn, issue_ids)
   project_dict = GetAllIssueProjects(
       mr.cnxn, open_issues + closed_issues, services.project)
-  config_dict = services.config.GetProjectConfigs(mr.cnxn, project_dict.keys())
+  config_dict = services.config.GetProjectConfigs(mr.cnxn, list(project_dict.keys()))
   allowed_open_issues = FilterOutNonViewableIssues(
       mr.auth.effective_ids, mr.auth.user_pb, project_dict, config_dict,
       open_issues)
@@ -617,7 +617,7 @@ def FormatIssueListURL(
     kwargs['projects'] = ','.join(sorted(project_names))
 
   param_strings = ['%s=%s' % (k, urllib.quote((u'%s' % v).encode('utf-8')))
-                   for k, v in kwargs.iteritems()]
+                   for k, v in list(kwargs.items())]
   if param_strings:
     url += '?' + '&'.join(sorted(param_strings))
   if absolute:
@@ -674,7 +674,7 @@ def ComputeNewQuotaBytesUsed(project, attachments):
   Raises:
     OverAttachmentQuota: If project would go over quota.
   """
-  total_attach_size = 0L
+  total_attach_size = 0
   for _filename, content, _mimetype in attachments:
     total_attach_size += len(content)
 
@@ -734,10 +734,10 @@ def FilterOutNonViewableIssues(
     effective_ids, user, project_dict, config_dict, issues):
   """Return a filtered list of issues that the user can view."""
   perms_dict = GetPermissionsInAllProjects(
-      user, effective_ids, project_dict.values())
+      user, effective_ids, list(project_dict.values()))
 
   denied_project_ids = {
-      pid for pid, p in project_dict.iteritems()
+      pid for pid, p in list(project_dict.items())
       if not permissions.CanView(effective_ids, perms_dict[pid], p, [])}
 
   results = []
@@ -1071,9 +1071,9 @@ def GetVisibleMembers(mr, project, services):
   member_ids, owner_ids = services.usergroup.LookupVisibleMembers(
       mr.cnxn, group_ids_to_expand, mr.perms, mr.auth.effective_ids, services)
   indirect_user_ids = set()
-  for gids in member_ids.values():
+  for gids in list(member_ids.values()):
     indirect_user_ids.update(gids)
-  for gids in owner_ids.values():
+  for gids in list(owner_ids.values()):
     indirect_user_ids.update(gids)
 
   visible_member_ids = _FilterMemberData(
@@ -1090,7 +1090,7 @@ def GetVisibleMembers(mr, project, services):
       client_config_svc.GetClientConfigSvc().GetClientIDEmails()[1])
   visible_member_views = {
       m.user_id: m
-      for m in visible_member_views.values()
+      for m in list(visible_member_views.values())
       if not framework_helpers.IsServiceAccount(
         m.email, client_emails=service_acct_emails)
       and not m.user_id in ac_exclusion_ids}

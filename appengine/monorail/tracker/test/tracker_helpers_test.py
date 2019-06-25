@@ -9,6 +9,7 @@ from __future__ import division
 from __future__ import absolute_import
 
 import mock
+import six
 import unittest
 
 import settings
@@ -69,7 +70,7 @@ class HelpersTest(unittest.TestCase):
         user=fake.UserService(),
         usergroup=fake.UserGroupService())
 
-    for email, user_id in TEST_ID_MAP.iteritems():
+    for email, user_id in six.iteritems(TEST_ID_MAP):
       self.services.user.TestAddUser(email, user_id)
 
     self.services.project.TestAddProject('testproj', project_id=789)
@@ -520,9 +521,9 @@ class HelpersTest(unittest.TestCase):
 
   def testIsValidIssueOwner(self):
     project = project_pb2.Project()
-    project.owner_ids.extend([1L, 2L])
-    project.committer_ids.extend([3L])
-    project.contributor_ids.extend([4L, 999])
+    project.owner_ids.extend([1, 2])
+    project.committer_ids.extend([3])
+    project.contributor_ids.extend([4, 999])
 
     valid, _ = tracker_helpers.IsValidIssueOwner(
         'fake cnxn', project, framework_constants.NO_USER_SPECIFIED,
@@ -530,24 +531,24 @@ class HelpersTest(unittest.TestCase):
     self.assertTrue(valid)
 
     valid, _ = tracker_helpers.IsValidIssueOwner(
-        'fake cnxn', project, 1L,
+        'fake cnxn', project, 1,
         self.services)
     self.assertTrue(valid)
     valid, _ = tracker_helpers.IsValidIssueOwner(
-        'fake cnxn', project, 2L,
+        'fake cnxn', project, 2,
         self.services)
     self.assertTrue(valid)
     valid, _ = tracker_helpers.IsValidIssueOwner(
-        'fake cnxn', project, 3L,
+        'fake cnxn', project, 3,
         self.services)
     self.assertTrue(valid)
     valid, _ = tracker_helpers.IsValidIssueOwner(
-        'fake cnxn', project, 4L,
+        'fake cnxn', project, 4,
         self.services)
     self.assertTrue(valid)
 
     valid, _ = tracker_helpers.IsValidIssueOwner(
-        'fake cnxn', project, 7L,
+        'fake cnxn', project, 7,
         self.services)
     self.assertFalse(valid)
 
@@ -774,7 +775,7 @@ class HelpersTest(unittest.TestCase):
     source_issue.cc_ids.append(111)
     # Issue without owner
     source_issue_2 = fake.MakeTestIssue(
-        789, 101, 'Source issue 2', 'New', 0L)
+        789, 101, 'Source issue 2', 'New', 0)
 
     self.services.issue.TestAddIssue(target_issue)
     self.services.issue.TestAddIssue(source_issue)
@@ -809,7 +810,7 @@ class HelpersTest(unittest.TestCase):
             self.services, mr, source_issue_2, updated_target_issue))
     updated_target_issue = self.services.issue.GetIssueByLocalID(
         'fake cnxn', 789, 10)
-    self.assertNotIn(0L, updated_target_issue.cc_ids)
+    self.assertNotIn(0, updated_target_issue.cc_ids)
 
   def testMergeCCsAndAddComment_RestrictedSourceIssue(self):
     target_issue = fake.MakeTestIssue(
@@ -966,7 +967,7 @@ class MakeViewsForUsersInIssuesTest(unittest.TestCase):
     users_by_id = tracker_helpers.MakeViewsForUsersInIssues(
         'fake cnxn', issue_list, self.user)
     self.assertItemsEqual([0, 1, 1001, 1002, 1003, 2001, 2002, 3002],
-                          users_by_id.keys())
+                          list(users_by_id.keys()))
     for user_id in [1001, 1002, 1003, 2001]:
       self.assertEqual(users_by_id[user_id].user_id, user_id)
 
@@ -974,7 +975,7 @@ class MakeViewsForUsersInIssuesTest(unittest.TestCase):
     issue_list = [self.issue1, self.issue2, self.issue3]
     users_by_id = tracker_helpers.MakeViewsForUsersInIssues(
         'fake cnxn', issue_list, self.user, omit_ids=[1001, 1003])
-    self.assertItemsEqual([0, 1, 1002, 2001, 2002, 3002], users_by_id.keys())
+    self.assertItemsEqual([0, 1, 1002, 2001, 2002, 3002], list(users_by_id.keys()))
     for user_id in [1002, 2001, 2002, 3002]:
       self.assertEqual(users_by_id[user_id].user_id, user_id)
 
@@ -982,7 +983,7 @@ class MakeViewsForUsersInIssuesTest(unittest.TestCase):
     issue_list = []
     users_by_id = tracker_helpers.MakeViewsForUsersInIssues(
         'fake cnxn', issue_list, self.user)
-    self.assertItemsEqual([], users_by_id.keys())
+    self.assertItemsEqual([], list(users_by_id.keys()))
 
 
 class GetAllIssueProjectsTest(unittest.TestCase):

@@ -87,7 +87,7 @@ def fetch_training_csv(filepath, objects, bucket):
 def make_api_request(request):
   try:
     return request.execute()
-  except errors.HttpError, err:
+  except errors.HttpError as err:
     tf.logging.error('There was an error with the API. Details:')
     tf.logging.error(err._get_reason())
     raise

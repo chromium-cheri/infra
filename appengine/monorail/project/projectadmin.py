@@ -107,13 +107,13 @@ class ProjectAdmin(servlet.Servlet):
 
     logo_gcs_id = ''
     logo_file_name = ''
-    if 'logo' in post_data and not isinstance(post_data['logo'], basestring):
+    if 'logo' in post_data and not isinstance(post_data['logo'], str):
       item = post_data['logo']
       logo_file_name = item.filename
       try:
         logo_gcs_id = gcs_helpers.StoreLogoInGCS(
             logo_file_name, item.value, mr.project.project_id)
-      except gcs_helpers.UnsupportedMimeType, e:
+      except gcs_helpers.UnsupportedMimeType as e:
         mr.errors.logo = e.message
     elif mr.project.logo_gcs_id and mr.project.logo_file_name:
       logo_gcs_id = mr.project.logo_gcs_id

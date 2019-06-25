@@ -146,7 +146,7 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
     user_refs = converters.ConvertUserRefs(
         sorted_user_ids, [], users_by_id, True)
     sorted_group_ids = sorted(
-        (uv.user_id for uv in users_by_id.values() if uv.is_group),
+        (uv.user_id for uv in list(users_by_id.values()) if uv.is_group),
         key=lambda uid: users_by_id[uid].email)
     group_refs = converters.ConvertUserRefs(
         sorted_group_ids, [], users_by_id, True)

@@ -235,7 +235,7 @@ def FormatCanonicalURL(mr, retain_query):
     # we only retain a single value for retain_query - multi-valued
     # parameters not currently handled.
     qs_params = [(k, mr.request.params.get(k))
-                 for k in mr.request.GET.keys() if k in retain_query]
+                 for k in list(mr.request.GET.keys()) if k in retain_query]
     qs = _FormatQueryString('', qs_params)
   return '%s://%s%s%s' % (mr.request.scheme, host, mr.request.path, qs)
 
@@ -277,7 +277,7 @@ def FormatURL(recognized_params, servlet_path, **kwargs):
 
   all_params.extend(
       # Ignore the 'id' param since we already added it above.
-      sorted([kwarg for kwarg in kwargs.items() if kwarg[0] != 'id']))
+      sorted([kwarg for kwarg in list(kwargs.items()) if kwarg[0] != 'id']))
   return _FormatQueryString(servlet_path, all_params)
 
 
@@ -550,7 +550,7 @@ def MurmurHash3_x86_32(key, seed=0x0):
   c2 = 0x1b873593
 
   # body
-  for block_start in xrange(0, nblocks * 4, 4):
+  for block_start in range(0, nblocks * 4, 4):
     k1 = key[ block_start + 3 ] << 24 | \
          key[ block_start + 2 ] << 16 | \
          key[ block_start + 1 ] <<  8 | \

@@ -191,7 +191,7 @@ class AdminLabels(IssueAdminBase):
     if not wkl_tuples:
       mr.errors.label_defs = 'A project cannot have zero labels'
     label_counter = collections.Counter(wkl[0] for wkl in wkl_tuples)
-    for lab, count in label_counter.items():
+    for lab, count in list(label_counter.items()):
       if count > 1:
         mr.errors.label_defs = 'Duplicate label: %s' % lab
 
@@ -423,8 +423,8 @@ class AdminViews(IssueAdminBase):
 
     page_data.update({
         'canned_queries': canned_query_views,
-        'new_query_indexes': range(
-            len(canned_queries) + 1, savedqueries_helpers.MAX_QUERIES + 1),
+        'new_query_indexes': list(range(
+            len(canned_queries) + 1, savedqueries_helpers.MAX_QUERIES + 1)),
         'issue_notify': mr.project.issue_notify_address,
         'max_queries': savedqueries_helpers.MAX_QUERIES,
         })
@@ -547,7 +547,7 @@ class AdminRules(IssueAdminBase):
     page_data.update({
         'rules': rule_views,
         'new_rule_indexes': (
-            range(len(rules) + 1, filterrules_helpers.MAX_RULES + 1)),
+            list(range(len(rules) + 1, filterrules_helpers.MAX_RULES + 1))),
         'max_rules': filterrules_helpers.MAX_RULES,
         })
     return page_data

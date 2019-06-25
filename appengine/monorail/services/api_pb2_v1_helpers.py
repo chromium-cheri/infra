@@ -247,7 +247,7 @@ def convert_issue(cls, issue, mar, services):
           services.user, mar.cnxn, fv.user_id)
     else:
       val = tracker_bizobj.GetFieldValue(fv, {})
-      if not isinstance(val, basestring):
+      if not isinstance(val, str):
         val = str(val)
     new_fv = api_pb2_v1.FieldValue(
         fieldName=fd.field_name,

@@ -123,7 +123,7 @@ def store_component_conversion(job_dir, data):
 
   else:
     paths = job_dir.split('/')
-    for y, _ in enumerate(range(1, len(paths)), 1):
+    for y, _ in enumerate(list(range(1, len(paths))), 1):
       if not os.path.exists("/".join(paths[:y+1])):
         os.makedirs('/'.join(paths[:y+1]))
     with open(job_dir + '/component_index.json', 'w') as f:
@@ -149,7 +149,7 @@ def store_eval(job_dir, results):
     bucket_obj = bucket.Bucket(client_obj, bucket_name)
 
     bucket_obj.blob = blob.Blob(job_name + '/eval_data.json', bucket_obj)
-    for key, value in results[0].iteritems():
+    for key, value in results[0].items():
       if isinstance(value, np.float32):
         results[0][key] = value.item()
 

@@ -109,13 +109,13 @@ class ProjectCreate(servlet.Servlet):
 
     # Validate that provided logo is supported.
     logo_provided = 'logo' in post_data and not isinstance(
-        post_data['logo'], basestring)
+        post_data['logo'], str)
     if logo_provided:
       item = post_data['logo']
       try:
         gcs_helpers.CheckMimeTypeResizable(
             filecontent.GuessContentTypeFromFilename(item.filename))
-      except gcs_helpers.UnsupportedMimeType, e:
+      except gcs_helpers.UnsupportedMimeType as e:
         mr.errors.logo = e.message
 
     # 2. Call services layer to save changes.

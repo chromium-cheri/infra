@@ -130,8 +130,8 @@ class IssueIDTwoLevelCacheTest(unittest.TestCase):
     issue_dict = self.issue_id_2lc.FetchItems(
         self.cnxn, project_local_ids_list)
     self.mox.VerifyAll()
-    self.assertItemsEqual(project_local_ids_list, issue_dict.keys())
-    self.assertItemsEqual(issue_ids, issue_dict.values())
+    self.assertItemsEqual(project_local_ids_list, list(issue_dict.keys()))
+    self.assertItemsEqual(issue_ids, list(issue_dict.values()))
 
   def testKeyToStr(self):
     self.assertEqual('789,1', self.issue_id_2lc._KeyToStr((789, 1)))
@@ -220,7 +220,7 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
         self.component_rows, self.cc_rows, self.notify_rows,
         self.fieldvalue_rows, self.relation_rows, self.dangling_relation_rows,
         self.phase_rows, self.approvalvalue_rows, self.av_approver_rows)
-    self.assertItemsEqual([78901], issue_dict.keys())
+    self.assertItemsEqual([78901], list(issue_dict.keys()))
     issue = issue_dict[78901]
     self.assertEqual(len(issue.phases), 2)
     self.assertIsNotNone(tracker_bizobj.FindPhaseByID(1, issue.phases))
@@ -334,7 +334,7 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
     self.mox.ReplayAll()
     issue_dict = self.issue_2lc.FetchItems(self.cnxn, issue_ids)
     self.mox.VerifyAll()
-    self.assertItemsEqual(issue_ids, issue_dict.keys())
+    self.assertItemsEqual(issue_ids, list(issue_dict.keys()))
 
 
 class IssueServiceTest(unittest.TestCase):
@@ -895,14 +895,14 @@ class IssueServiceTest(unittest.TestCase):
         local_id=1, issue_id=78901, owner_id=111, summary='sum', status='New',
         project_id=789)
     issue_shard = issue.issue_id % settings.num_logical_shards
-    fv1 = tracker_bizobj.MakeFieldValue(345, 679, '', 0L, None, None, False)
+    fv1 = tracker_bizobj.MakeFieldValue(345, 679, '', 0, None, None, False)
     issue.field_values.append(fv1)
-    fv2 = tracker_bizobj.MakeFieldValue(346, 0, 'Blue', 0L, None, None, True)
+    fv2 = tracker_bizobj.MakeFieldValue(346, 0, 'Blue', 0, None, None, True)
     issue.field_values.append(fv2)
-    fv3 = tracker_bizobj.MakeFieldValue(347, 0, '', 0L, 1234567890, None, True)
+    fv3 = tracker_bizobj.MakeFieldValue(347, 0, '', 0, 1234567890, None, True)
     issue.field_values.append(fv3)
     fv4 = tracker_bizobj.MakeFieldValue(
-        348, 0, '', 0L, None, 'www.google.com', True, phase_id=14)
+        348, 0, '', 0, None, 'www.google.com', True, phase_id=14)
     issue.field_values.append(fv4)
     self.SetUpUpdateIssuesFields(issue2fieldvalue_rows=[
         (issue.issue_id, fv1.field_id, fv1.int_value, fv1.str_value,
@@ -1575,7 +1575,7 @@ class IssueServiceTest(unittest.TestCase):
     self.mox.ReplayAll()
     local_id_range = self.services.issue.GetAllLocalIDsInProject(self.cnxn, 789)
     self.mox.VerifyAll()
-    self.assertEqual(range(1, 15), local_id_range)
+    self.assertEqual(list(range(1, 15)), local_id_range)
 
   ### Comments
 
@@ -2394,7 +2394,7 @@ class IssueServiceTest(unittest.TestCase):
 
   def testApplyIssueRerank(self):
     blocker_ids = [78902, 78903]
-    relations_to_change = zip(blocker_ids, [20, 10])
+    relations_to_change = list(zip(blocker_ids, [20, 10]))
     self.services.issue.issuerelation_tbl.Delete(
         self.cnxn, issue_id=78901, dst_issue_id=blocker_ids, commit=False)
     insert_rows = [(78901, blocker_id, 'blockedon', rank)
@@ -2434,7 +2434,7 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.issuesnapshot2cc_tbl.Update = Mock()
 
     emails = ['cow@farm.com', 'pig@farm.com', 'chicken@farm.com']
-    user_ids = [222L, 888L, 444L]
+    user_ids = [222, 888, 444]
     emails_by_id = {user_id: email for user_id, email in zip(user_ids, emails)}
     commit = False
     limit = 50

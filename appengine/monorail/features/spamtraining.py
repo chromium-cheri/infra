@@ -59,5 +59,5 @@ class TrainSpamModelCron(webapp2.RequestHandler):
     try:
       response = request.execute()
       logging.info(response)
-    except errors.HttpError, err:
+    except errors.HttpError as err:
       logging.error(err._get_reason())

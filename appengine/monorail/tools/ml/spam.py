@@ -15,8 +15,11 @@ Note that in order for this command to work, you must be logged into
 gcloud in the project under which you wish to run commands.
 """
 from __future__ import print_function
+<<<<<<< Updated upstream
 from __future__ import division
 from __future__ import absolute_import
+=======
+>>>>>>> Stashed changes
 
 import argparse
 import json
@@ -58,7 +61,7 @@ def Predict(args):
   try:
     response = request.execute()
     print(response)
-  except googleapiclient.errors.HttpError, err:
+  except googleapiclient.errors.HttpError as err:
     print('There was an error. Check the details:')
     print(err._get_reason())
 
