@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc4311e9_1406560b",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/README.md",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-25T17:19:53Z",
+      "side": 1,
+      "message": "add an english language description of the format we\u0027re parsing",
+      "revId": "f0b17ae91d54b7b996a26ba3fb33df60f479b33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65821051_00ab0404",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-25T17:19:53Z",
+      "side": 1,
+      "message": "nit: rename to getTestResults ? getTestCaseResults?",
+      "revId": "f0b17ae91d54b7b996a26ba3fb33df60f479b33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0012cbef_9d154949",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-25T17:19:53Z",
+      "side": 1,
+      "message": "Inability to read status.log should return a fatal error; not output an empty but valid result set.\n\ngetTestCases should return ([]*Result_Autotest_TestCase, error)",
+      "revId": "f0b17ae91d54b7b996a26ba3fb33df60f479b33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "483f755e_6190c36e",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-25T17:19:53Z",
+      "side": 1,
+      "message": "Nit: try to structure convey statements in the form of a \"When X is Y, Z happens.\"\n\nSo \"When a status.log with various test results is parsed, the results are correct.\"",
+      "revId": "f0b17ae91d54b7b996a26ba3fb33df60f479b33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4331b236_1efeef95",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-25T17:19:53Z",
+      "side": 1,
+      "message": "When an empty status.log is parsed, there are no results.",
+      "revId": "f0b17ae91d54b7b996a26ba3fb33df60f479b33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
