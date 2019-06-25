@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e061a9f6_e71851b2",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T19:13:12Z",
+      "side": 1,
+      "message": "Nit: It looks like there\u0027s an extra period in this license causing this lint error?",
+      "range": {
+        "startLine": 1,
+        "startChar": 17,
+        "endLine": 1,
+        "endChar": 19
+      },
+      "revId": "2b438918874b00e932b3d100854a591a7053c5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
