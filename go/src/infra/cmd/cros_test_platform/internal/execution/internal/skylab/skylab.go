@@ -32,13 +32,6 @@ type TaskSet struct {
 	params   *test_platform.Request_Params
 }
 
-// unfinishedTaskStates indicate swarming states that correspond to non-final
-// tasks.
-var unfinishedTaskStates = map[jsonrpc.TaskState]bool{
-	jsonrpc.TaskState_PENDING: true,
-	jsonrpc.TaskState_RUNNING: true,
-}
-
 type testRun struct {
 	test     *build_api.AutotestTest
 	attempts []attempt
