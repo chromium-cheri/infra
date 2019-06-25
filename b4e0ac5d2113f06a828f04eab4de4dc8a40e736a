@@ -2,6 +2,30 @@
   "comments": [
     {
       "key": {
+        "uuid": "fd08bcb5_7d9f20a1",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page-test.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-25T18:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "66c35f21_67b6ceaa",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "b4e0ac5d2113f06a828f04eab4de4dc8a40e736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "67cf559f_fccf0bb5",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page-test.js",
         "patchSetId": 8
@@ -25,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "f2e0fec4_35141c19",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page-test.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-25T18:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "67cf559f_fccf0bb5",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 3
+      },
+      "revId": "b4e0ac5d2113f06a828f04eab4de4dc8a40e736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bb3e628_f29e9543",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page-test.js",
         "patchSetId": 8
@@ -36,6 +84,30 @@
       "writtenOn": "2019-06-25T18:11:10Z",
       "side": 1,
       "message": "I would add a basic test here to make sure the element renders. Here\u0027s an example you can use: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/framework/links/mr-hotlist-link/mr-hotlist-link.test.js",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 74
+      },
+      "revId": "b4e0ac5d2113f06a828f04eab4de4dc8a40e736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e7a6f52_cec0eba1",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page-test.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-25T18:44:34Z",
+      "side": 1,
+      "message": "How might I add this test so that it runs during make karma?",
+      "parentUuid": "4bb3e628_f29e9543",
       "range": {
         "startLine": 7,
         "startChar": 0,
@@ -71,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "bd429f01_35b94deb",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-25T18:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "953c36b4_d8c82165",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 3
+      },
+      "revId": "b4e0ac5d2113f06a828f04eab4de4dc8a40e736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9beed276_d9fc3377",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
         "patchSetId": 8
@@ -94,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "a73f8a7d_04448739",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-25T18:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9beed276_d9fc3377",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 50
+      },
+      "revId": "b4e0ac5d2113f06a828f04eab4de4dc8a40e736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "477ec700_44362d78",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
         "patchSetId": 8
@@ -114,6 +234,30 @@
       "revId": "b4e0ac5d2113f06a828f04eab4de4dc8a40e736a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54bf817b_0f623c7c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-06-25T18:44:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "477ec700_44362d78",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 3
+      },
+      "revId": "b4e0ac5d2113f06a828f04eab4de4dc8a40e736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
