@@ -18,12 +18,17 @@ export class AnnouncementInput extends LitElement {
     return {
       errorMessage: {type: String},
       disabled: {type: Boolean},
+      platforms: {type: Array},
+      checkedPlatforms: {type: Array},
     };
   }
 
   constructor() {
     super();
     this.disabled = true;
+    // TODO(jojwang): Fetch platforms from luci-config when that is set up.
+    this.platforms = ['chromium-review', 'chrome-internal-review'];
+    this.checkedPlatforms = [];
   }
 
   static get styles() {
@@ -94,6 +99,14 @@ export class AnnouncementInput extends LitElement {
         rows="3"
         placeholder="Create a gerrit announcement"
       ></textarea>
+      <span>
+        ${this.platforms.map((platform) => html`
+          <input
+            @click="${this._disabledUpdateButton}"
+            class="small" type="checkbox" value="${platform}"
+	  >${platform}</input>
+        `)}
+      </span>
       <button
         id="createButton"
         ?disabled=${this.disabled}
@@ -105,8 +118,14 @@ export class AnnouncementInput extends LitElement {
     `;
   }
 
+  _getCheckedPlatforms() {
+    return this.shadowRoot.querySelectorAll("input[type=checkbox]:checked");
+  }
+
   _disabledUpdateButton() {
     if (this.shadowRoot.getElementById('announcementInput').value == '') {
+      this.disabled = true;
+    } else if (!this._getCheckedPlatforms() || this._getCheckedPlatforms().length == 0) {
       this.disabled = true;
     } else {
       this.disabled = false;
@@ -119,11 +138,11 @@ export class AnnouncementInput extends LitElement {
   }
 
   async _createAnnouncementHandler() {
+    const checkedPlatforms = this._getCheckedPlatforms();
+    const platformNames = Array.from(checkedPlatforms).map(checked => ({name: checked.value}));
     const message = {
       messageContent: this.shadowRoot.getElementById('announcementInput').value,
-      platforms: [
-        {name: 'gerrit'},
-      ],
+      platforms: platformNames,
     };
     const respPromise = prpcClient.call(
       'dashboard.ChopsAnnouncements', 'CreateLiveAnnouncement', message);
