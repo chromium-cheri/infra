@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "247e7126_cad85d1a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page-test.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-25T18:52:06Z",
+      "side": 1,
+      "message": "`make karma` automatically finds all test files with the suffix \".test.js\" \n\nI just realized this now from looking at this - It\u0027s probably not running because -test.js should be replaced with .test.js",
+      "parentUuid": "0e7a6f52_cec0eba1",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 74
+      },
+      "revId": "b4e0ac5d2113f06a828f04eab4de4dc8a40e736a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "953c36b4_d8c82165",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
         "patchSetId": 8
