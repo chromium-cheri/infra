@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "56a5a1e7_141a1905",
+        "filename": "appengine/findit/findit_v2/model/proto/test_failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-25T02:38:03Z",
+      "side": 1,
+      "message": "Assumption. LMK if this field is really needed or not.",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 54
+      },
+      "revId": "042bb6030a1d723a5b757e85848974ae7e2fedb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17086a2f_c83fb4e4",
+        "filename": "appengine/findit/findit_v2/model/proto/test_failure.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-25T02:38:03Z",
+      "side": 1,
+      "message": "I included tests in rerun input assuming that the way we trigger rerun builds remains the same after LUCI Tests MVP is in place: IIRC LUCI Tests MVP will provide test results but not have the functionality to trigger builds/swarming tasks.",
+      "range": {
+        "startLine": 49,
+        "startChar": 22,
+        "endLine": 49,
+        "endChar": 27
+      },
+      "revId": "042bb6030a1d723a5b757e85848974ae7e2fedb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
