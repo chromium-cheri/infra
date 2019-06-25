@@ -5,10 +5,12 @@
 import {LitElement, html} from 'lit-element';
 import {prpcClient} from 'prpc-client-instance.js';
 import 'elements/framework/links/mr-issue-link/mr-issue-link.js';
+import './mr-grid-controls.js';
 
 export class MrGridPage extends LitElement {
   render() {
     return html`
+    <mr-grid-controls></mr-grid-controls>
       ${this.issues.map((issue) => html`
         <mr-issue-link
           .projectName=${this.projectName}
@@ -34,7 +36,6 @@ export class MrGridPage extends LitElement {
   };
 
   static get styles() {
-    // define css file.
   };
 
   updated(changedProperties) {
