@@ -1,0 +1,61 @@
+syntax = "proto3";
+
+package findit.test_failure;
+
+// Represents the test failures in a specific build.
+// Planned usage of this proto is for test failures in ChromeOS builds at suite
+// level. For chromium builds, or builds from other projects that we currently
+// have plan to support, there's no need to use this proto.
+// In the future when LUCI Tests is in place, Findit should instead request test
+// failures of any build from LUCI Tests, and this proto should be deprecated at
+// that time.
+message BuildTestFailureOutput {
+  // Represents the test failures in a specific build.
+  message StepTestFailureOutput {
+    // Name of the step that contains failures. For example 'hardware tests'.
+    // Findit needs this info to trigger rerun builds.
+    string step = 1;
+
+    // All failed suites in one step, if the step contains multiple suites.
+    // Optional.
+    repeated string suites = 2;
+
+    // This is a special info for ChromeOS builds.
+    // Common prefix of all failed suites in the step.
+    // For example currently the full name of each suite is in a format:
+    // "results|hw test results|[FAILED] suite".
+    // Then the value of this field will be "results|hw test results|[FAILED] ".
+    // The purpose of this prefix is for Findit to match the information on
+    // Sheriff-o-Matic and buildbucket.
+    string step_prefix = 3;
+  }
+
+  // All failed steps in one orchestrator builds.
+  repeated StepTestFailureOutput steps = 1;
+}
+
+
+// Represents the input to a build to rerun test failures at a revision.
+message BuildRerunTestFailureInput {
+  // Information about a step to rerun.
+  message StepRerunTestFailureInput {
+    // Information about a suite to rerun.
+    message SuiteRerunTestFailureInput {
+      // Name of the suite.
+      string name = 1;
+
+      // A list of tests to rerun.
+      // For ChromeOS builds, currently this value should be empty.
+      repeated string tests = 2;
+    }
+
+    // Name of the step. For example: "hardware tests".
+    string name = 1;
+
+    // Suites in the step to rerun.
+    repeated SuiteRerunTestFailureInput suites = 2;
+  }
+
+  // Steps to rerun in the build.
+  repeated StepRerunTestFailureInput steps = 1;
+}
