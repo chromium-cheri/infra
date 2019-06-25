@@ -22,6 +22,30 @@
       "revId": "09748154a9c2dfdb87e226a61d1df627af535c7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "132c0e71_7364c7ea",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-25T20:44:27Z",
+      "side": 1,
+      "message": "OK, sure, go for 1000 to disable this aspect of spam detection for now.",
+      "parentUuid": "ab374602_57d3038c",
+      "range": {
+        "startLine": 342,
+        "startChar": 19,
+        "endLine": 342,
+        "endChar": 21
+      },
+      "revId": "09748154a9c2dfdb87e226a61d1df627af535c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
