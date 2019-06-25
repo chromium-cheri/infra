@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ab374602_57d3038c",
+        "filename": "appengine/monorail/settings.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-25T17:32:21Z",
+      "side": 1,
+      "message": "After looking through the db*, it looks like the false positive rate is for threshold classifications is really high. Like nearly every result is a false positive. I\u0027m going through them and un-marking them as spam and haven\u0027t gotten to a true piece of spam yet.\n\nWould you be opposed to making the threshold 100 or 1000 to effectively disable it for now?\n\n\n* query: (also be aware that I\u0027m going through and un-marking bugs as spam, so fewer will show up now)\nselect sv.created, sv.user_id, sv.comment_id, sv.issue_id, sv.project_id, isu.summary, CONCAT(\"http://crbug.com/\", p.project_name, \"/\", i.local_id) from SpamVerdict sv join IssueSummary isu on isu.issue_id \u003d sv.issue_id JOIN Issue i ON i.id \u003d sv.issue_id JOIN Project p ON i.project_id \u003d p.project_id where overruled \u003d 0 and sv.is_spam \u003d 1 and reason \u003d \"threshold\" group by isu.issue_id order by created desc limit 20;",
+      "range": {
+        "startLine": 342,
+        "startChar": 19,
+        "endLine": 342,
+        "endChar": 21
+      },
+      "revId": "09748154a9c2dfdb87e226a61d1df627af535c7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
