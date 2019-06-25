@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3013fd4_d4e1a75d",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-25T17:40:11Z",
+      "side": 1,
+      "message": "\u003e0 isn\u0027t good enough. Some repos do CR+2. We need to check max-score. I think each label has list of users who approved stuff (ie info.Approvals).",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "b6d2c31906c6b0957d6432d25e7a1b0df4d7ff0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4de66067_34b19a32",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-25T17:40:11Z",
+      "side": 1,
+      "message": "this should have nothing to do with TBR. You need to check\nif set(CR-approvers) - set([CL-uploader]):\n  tbr!\nelse:\n  OK.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "b6d2c31906c6b0957d6432d25e7a1b0df4d7ff0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15580d24_83200db9",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-25T17:40:11Z",
+      "side": 1,
+      "message": "consider \"within\"",
+      "range": {
+        "startLine": 66,
+        "startChar": 71,
+        "endLine": 66,
+        "endChar": 77
+      },
+      "revId": "b6d2c31906c6b0957d6432d25e7a1b0df4d7ff0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
