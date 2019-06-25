@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6f2e82f_ce903a66",
+        "filename": "appengine/monorail/features/federated.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38c096aa_38f9960a",
+      "revId": "5d2e01cf976a09f9bf599247e9686c295ef8c5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "76a2b6ac_fb6086b4",
+        "filename": "appengine/monorail/static_src/elements/shared/federated.test.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dae77e73_5cf999af",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "5d2e01cf976a09f9bf599247e9686c295ef8c5cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e2822a35_a139ce98",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20639595_17801cc9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "fb8a29e718cf829adbe89c9140f5290bff11f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3fe981ec_5d066f15",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8be26d58_e81004ad",
+      "revId": "fb8a29e718cf829adbe89c9140f5290bff11f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e48501d1_c16feeba",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adf4f0cd_a6c91cbc",
+      "revId": "fb8a29e718cf829adbe89c9140f5290bff11f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79a83e27_fbc63bac",
+        "filename": "appengine/monorail/features/federated_references.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-25T23:24:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00dd5f7_b1faf027",
+      "revId": "fb8a29e718cf829adbe89c9140f5290bff11f5ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
