@@ -60,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "e877b1aa_c9b279c8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-06-26T20:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57986e03_a98bd75a",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5bb92117_0d6bc21d",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
         "patchSetId": 2
@@ -80,6 +104,30 @@
       "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f7345f7_cc5d0765",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-06-26T20:15:29Z",
+      "side": 1,
+      "message": "It is now. I changed the type of the `newSpecs` field.",
+      "parentUuid": "5bb92117_0d6bc21d",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -106,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "5002535b_7cbb8ef4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-06-26T20:15:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4dae102a_7ac2fa4f",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c75967d_63b9b977",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
         "patchSetId": 2
@@ -126,6 +198,30 @@
       "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891e3eaa_fb6fb91d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-06-26T20:15:29Z",
+      "side": 1,
+      "message": "Originally I added a new field `NewSpecs2` that was an array so as not to break backwards compat, but I don\u0027t think that\u0027s important here. Removed.",
+      "parentUuid": "5c75967d_63b9b977",
+      "range": {
+        "startLine": 64,
+        "startChar": 85,
+        "endLine": 64,
+        "endChar": 86
+      },
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
