@@ -184,13 +184,14 @@ export class MrApp extends connectStore(LitElement) {
   }
 
   async _loadGridPage(ctx, next) {
-    store.dispatch(issue.setIssueRef(
-      Number.parseInt(ctx.query.id), ctx.params.project));
-
     this.projectName = ctx.params.project;
 
     await import(/* webpackChunkName: "mr-grid-page" */'../issue-list/mr-grid-page/mr-grid-page.js');
     this.loadWebComponent('mr-grid-page', {
+      projectName: this.projectName,
+      issueEntryUrl: this.issueEntryUrl,
+      queryParams: this.queryParams,
+      userDisplayName: this.userDisplayName,
     });
   }
 
