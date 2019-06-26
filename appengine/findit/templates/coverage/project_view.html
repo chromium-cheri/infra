@@ -117,6 +117,12 @@
         {% endfor %}
         </tbody>
       </table>
+      {% if prev_cursor != '' %}
+        <a href="/p/chromium/coverage/dir?host={{host}}&project={{project}}&ref={{ref}}&platform={{platform}}&list_reports=true&direction=previous&cursor={{prev_cursor}}">Previous Page</a>
+      {% endif %}
+      {% if next_cursor != '' %}
+        <a href="/p/chromium/coverage/dir?host={{host}}&project={{project}}&ref={{ref}}&platform={{platform}}&list_reports=true&direction=next&cursor={{next_cursor}}">Next Page</a>
+      {% endif %}
     </div>
   </cats-app>
 </body>
