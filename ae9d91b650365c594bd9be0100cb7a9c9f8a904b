@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8885b2a_1f495c7b",
+        "filename": "infra/services/swarm_docker/vpython_main.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1181690
+      },
+      "writtenOn": "2019-06-26T00:25:45Z",
+      "side": 1,
+      "message": "that\u0027s an import you don\u0027t see every day.\n\nI assume \"move everything to vpython\" will mean that this file becomes __main__.py?",
+      "revId": "ae9d91b650365c594bd9be0100cb7a9c9f8a904b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
