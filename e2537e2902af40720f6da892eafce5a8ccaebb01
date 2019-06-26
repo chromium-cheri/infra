@@ -34,6 +34,24 @@
       "revId": "e2537e2902af40720f6da892eafce5a8ccaebb01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c5c5d916_8c20a141",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-26T22:07:03Z",
+      "side": 1,
+      "message": "nil slices and empty slices and almost indistinguishable, and golang style generally prefers nil slices\n\nhttps://programming.guide/go/nil-slice-vs-empty-slice.html",
+      "parentUuid": "8689019a_f60185d6",
+      "revId": "e2537e2902af40720f6da892eafce5a8ccaebb01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
