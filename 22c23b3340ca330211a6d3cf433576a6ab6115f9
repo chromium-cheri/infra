@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b65700b1_7993ffa2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-06-26T19:30:07Z",
+      "side": 1,
+      "message": "Batch deployment here is just a side effect. It\u0027s mainly for migration tool. Deployment will be rewritten later.",
+      "parentUuid": "f9b8bfa6_97d2f7de",
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "57986e03_a98bd75a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
         "patchSetId": 2
