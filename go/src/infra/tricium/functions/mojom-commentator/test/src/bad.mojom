@@ -1,0 +1,12 @@
+interface Foo {
+  SimpleMethod(int32 arg1, array<string> arg2);
+
+  WithReply() => (string value);
+};
+
+interface          Another{
+  // This is commented out.
+  // OK() => (int64 x);
+
+  NotOkay();
+};
