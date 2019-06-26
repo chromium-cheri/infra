@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "53ca3a53_4c4f11ce",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-26T22:34:56Z",
+      "side": 1,
+      "message": "Nit: Maybe rather than calling this queryParams, we could call this just \"params\" here? \n\nIn some cases, we might want to reuse this function to fetch lists of issues in contexts where we might want to use different values than what\u0027s in the URL parameters, so it might make sense to call this something more generic.\n\nAnother possibility would be to make each value of queryParams that used into its own argument, but I think I like having an object in this case because JavaScript doesn\u0027t have named parameters.",
+      "range": {
+        "startLine": 685,
+        "startChar": 31,
+        "endLine": 685,
+        "endChar": 42
+      },
+      "revId": "ee1b2503d63435e848f4f7c46f71772a1a2bcb29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
