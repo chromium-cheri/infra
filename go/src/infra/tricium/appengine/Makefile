@@ -16,7 +16,8 @@ build:
 	cd frontend/ui && make build
 
 deploy_prod: build
-	gae.py upload --switch --app-id=tricium-prod
+	# Use gcloud app commands instead of appcfg.py; see crbug.com/978627.
+	LUCI_PY_USE_GCLOUD=1 gae.py upload --switch --app-id=tricium-prod
 
 deploy_dev: build
-	gae.py upload --switch --app-id=tricium-dev
+	LUCI_PY_USE_GCLOUD=1 gae.py upload --switch --app-id=tricium-dev

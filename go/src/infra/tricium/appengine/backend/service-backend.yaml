@@ -1,4 +1,4 @@
-module: backend
+service: backend
 runtime: go
 api_version: go1
 
