@@ -22,6 +22,30 @@
       "revId": "5f8079f2211047d33ed6039f604b325ba3927922",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04f11b2d_4eaffe57",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-26T23:37:22Z",
+      "side": 1,
+      "message": "Thanks for catching!",
+      "parentUuid": "396411d1_6bf36bfd",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 23
+      },
+      "revId": "5f8079f2211047d33ed6039f604b325ba3927922",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
