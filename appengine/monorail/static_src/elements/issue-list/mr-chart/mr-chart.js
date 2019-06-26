@@ -24,12 +24,12 @@ const CHART_OPTIONS = {
     text: 'Issues over time',
   },
   tooltips: {
-    mode: 'index',
+    mode: 'x',
     intersect: false,
   },
   hover: {
-    mode: 'nearest',
-    intersect: true,
+    mode: 'x',
+    intersect: false,
   },
   scales: {
     xAxes: [{
@@ -123,7 +123,27 @@ export default class MrChart extends LitElement {
       div.section.input {
         padding: 4px 10px;
       }
-      .choice.hidden {
+      input([hidden]) {
+        display: none;
+      }
+      a.menu {
+        font-size: 12px;
+        box-sizing: border-box;
+        text-decoration: none;
+        white-space: nowrap;
+        display: block;
+        width: 100%;
+        padding: 0.25em 8px;
+        transition: 0.2s background ease-in-out;
+      }
+      .menu a {
+        cursor: pointer;
+        color: var(--chops-link-color);
+      }
+      .menu a:hover {
+        background: hsl(0, 0%, 90%);
+      }
+      .choice.transparent {
         background: white;
         border-color: var(--chops-choice-color);
         border-radius: 4px;
@@ -166,11 +186,32 @@ export default class MrChart extends LitElement {
 
   render() {
     const doneLoading = this.progress === 1;
+    let applyButtonSet = null;
+    if (this.groupBy !== 'label') {
+      applyButtonSet = html`<div></div>`;
+    } else {
+      applyButtonSet = html`
+        <chops-button class='choice shown' ?disabled=${!doneLoading}
+          @click=${this._fetchData}>Apply</chops-button>
+        <chops-button class='choice transparent'
+          ?disabled=${!doneLoading}
+          @click=${() => {
+            this.shadowRoot.querySelector('#labelPrefixInput').value = '';
+        }}>Clear</chops-button>`;
+    }
     return html`
       <div class="groupBy">
-        <label>Group by label prefix:</label>
+        <label>Group by</label>
+        <mr-dropdown ?disabled=${!doneLoading} id="groupBy" class="menu" .text=${'none'}>
+          <a class="menu" @click=${this._setGroupBy}>label</a></a>
+          <a class="menu" @click=${(e) => {this._setGroupBy(e); this._fetchData();}}>component</a>
+          <a class="menu" @click=${(e) => {this._setGroupBy(e); this._fetchData();}}>status</a>
+          <a class="menu" @click=${(e) => {this._setGroupBy(e); this._fetchData();}}>open</a>
+          <a class="menu" @click=${(e) => {this._setGroupBy(e); this._fetchData();}}>owner</a>
+          <a class="menu" @click=${(e) => {this._setGroupBy(e); this._fetchData();}}>none</a>
+        </mr-dropdown>
         <div class="section input">
-          <input
+          <input ?hidden=${this.groupBy !== 'label'}
             ?disabled=${!doneLoading}
             id="labelPrefixInput"
             type='text'
@@ -185,19 +226,7 @@ export default class MrChart extends LitElement {
             @change=${this._setLabelPrefix}
           />
         </div>
-        <div class="section">
-          <chops-button class='choice shown' ?disabled=${!doneLoading}
-            @click=${this._fetchData}>Apply</chops-button>
-        </div>
-        <div class="section">
-          <chops-button class='choice hidden'
-            ?disabled=${!doneLoading}
-            @click=${() => {
-              this.shadowRoot.querySelector('#labelPrefixInput').value = '';
-              this.groupBy = '';
-              this._fetchData();
-          }}>Clear</chops-button>
-        </div>
+        <div class='section'>${applyButtonSet}</div>
       </div>
       <chops-chart
         type="line"
@@ -481,6 +510,7 @@ export default class MrChart extends LitElement {
     }
     // Convert map to a dataset of lines.
     let arrayValues = [];
+    console.log(mapValues);
     mapValues.forEach((value, key, map) => {
       arrayValues.push({
         label: key,
@@ -495,7 +525,7 @@ export default class MrChart extends LitElement {
       return {
         type: 'line',
         labels: indices,
-        datasets: arrayValues,
+        datasets: MrChart.getSortedLines(arrayValues, 4),
       };
     }
 
@@ -553,15 +583,16 @@ export default class MrChart extends LitElement {
     };
   }
 
+  // Change group by based on button selection.
+  _setGroupBy(e) {
+    this.groupBy = e.target.text === 'none' ? '' : e.target.text;
+    this.shadowRoot.querySelector('#groupBy').text = e.target.text;
+    this.requestUpdate()
+  }
+
   // Change label prefix based on input field value.
   _setLabelPrefix(e) {
-    if (e.target.value !== '') {
-      this.groupBy = 'label';
-      this.labelPrefix = e.target.value;
-    } else {
-      this.groupBy = '';
-    }
-    this.dispatchEvent(new CustomEvent('change'));
+    this.labelPrefix = e.target.value;
   }
 
   // Change date range and frequency based on button clicked.
@@ -742,6 +773,13 @@ export default class MrChart extends LitElement {
       minData.push({x: predictedIndices[i], y: Math.max(minValues[i], 0)});
     }
     return [originalData, predictedData, maxData, minData]
+  }
+
+  static getSortedLines(arrayValues, n) {
+    const sortedValues = arrayValues.slice().sort((arrx, arry) => {
+      return arry.data[arry.data.length-1] - arrx.data[arrx.data.length-1];
+    });
+    return sortedValues.slice(Math.max(0, sortedValues.length - n), sortedValues.length);
   }
 }
 
