@@ -16,6 +16,24 @@
       "revId": "15ba9e8087ebcc8fae55917e26e49ae41ffdb66f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f880e7f5_6d2fbeee",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-06-26T22:50:58Z",
+      "side": 1,
+      "message": "Yeah, logging.getLogger(\u0027askfjklfjdsflk\u0027) safely returns a logger that\u0027s never used.",
+      "parentUuid": "16204acc_248665ab",
+      "revId": "15ba9e8087ebcc8fae55917e26e49ae41ffdb66f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
