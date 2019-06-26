@@ -1,0 +1,212 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a4477003_6b430d08",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-26T18:51:37Z",
+      "side": 1,
+      "message": "wow, you really plan for giant label scores :D i think \u0027int\u0027 is fine.",
+      "range": {
+        "startLine": 29,
+        "startChar": 49,
+        "endLine": 29,
+        "endChar": 54
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65058c24_9c7028de",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-26T18:51:37Z",
+      "side": 1,
+      "message": "maxIntVal :\u003d 0",
+      "range": {
+        "startLine": 30,
+        "startChar": 1,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75dfb62d_af73cdbb",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-26T18:51:37Z",
+      "side": 1,
+      "message": "0\n\n(otherwise it feels like you actually meant to return current value)",
+      "range": {
+        "startLine": 35,
+        "startChar": 10,
+        "endLine": 35,
+        "endChar": 19
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31574113_8561ddd1",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-26T18:51:37Z",
+      "side": 1,
+      "message": "0",
+      "range": {
+        "startLine": 43,
+        "startChar": 9,
+        "endLine": 43,
+        "endChar": 18
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da29a019_e0648f69",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-26T18:51:37Z",
+      "side": 1,
+      "message": "crLabelInfo, exists :\u003d change.Labels[\"Code-Review\"]\nif !exists { panic(...)}",
+      "range": {
+        "startLine": 72,
+        "startChar": 1,
+        "endLine": 75,
+        "endChar": 3
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e6a549_d3892228",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-26T18:51:37Z",
+      "side": 1,
+      "message": "\u003e \"errrors\" is a possible misspelling of \"errors\".\n\nPlease Fix",
+      "parentUuid": "8f86ef86_1d522280",
+      "range": {
+        "startLine": 78,
+        "startChar": 64,
+        "endLine": 78,
+        "endChar": 71
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a6c1dd1_44e984be",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-26T18:51:37Z",
+      "side": 1,
+      "message": "Still wrong. if any approver isn\u0027t an uploader, then rule passes. I recommend adding this to L82 by adding (vote.AccountID !\u003d uploader)\nL83 can break out of for loop since rule has passed.",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 52
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a44133fa_68543925",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-26T18:51:37Z",
+      "side": 1,
+      "message": "uploader",
+      "range": {
+        "startLine": 96,
+        "startChar": 61,
+        "endLine": 96,
+        "endChar": 70
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ead2869_cf1d42de",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-26T18:51:37Z",
+      "side": 1,
+      "message": "why is this necesssary?",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 20
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
