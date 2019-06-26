@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33eaa091_d9184f34",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-26T23:33:08Z",
+      "side": 1,
+      "message": "If it\u0027s possible to have a closing brace that\u0027s not actually closing an interface, then maybe it would be good to test this",
+      "range": {
+        "startLine": 98,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 34
+      },
+      "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "081b160e_f10df2ef",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-26T23:33:08Z",
+      "side": 1,
+      "message": "By convention the category name machines the analyzer name (which will later be written in an analyzer definition in a config file) and also matches the directory; currently the name here is MojomComments and the directory is mojom-commentator, you could optionally change the directory name to mojom-comments or change this to mojom-commentator?",
+      "range": {
+        "startLine": 138,
+        "startChar": 26,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed5939f_93c27751",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-26T23:33:08Z",
+      "side": 1,
+      "message": "The Url field of comments is actually currently completely ignored (...sorry about that -- I should at least update the documentation about that or possibly remove the Url field).\n\nIf you want the user to see a link to more information, then at the moment you actually have to include it in the message text. For an example of a comment which is supposed to have an info field set, see an example for the Copyright example (in the analyzer code itself, it sets a url, which not visible in posts to Gerrit, e.g. https://chromium-review.googlesource.com/c/playground/gerrit-tricium/+/1503858/2/example.py#1) But note though that Gerrit does linkify URLs.",
+      "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed0cac25_d989aaee",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-26T23:33:08Z",
+      "side": 1,
+      "message": "If every comment is a line comment, then there\u0027s no need to add EndLine.",
+      "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de01fecb_659ef74d",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-26T23:33:08Z",
+      "side": 1,
+      "message": "In the example above we have Interface \"Foo\" + fragment, here we have Interface \"Another{\" + fragment, why is there an open brace in one but not the other?",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
