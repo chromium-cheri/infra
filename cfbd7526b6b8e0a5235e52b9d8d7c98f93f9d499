@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4cc02afd_04ced60d",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-06-26T22:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "699ca625_061cc6f6",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8e75712b_7a126d35",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "06aa6b0c_3de2e679",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-06-26T22:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e75712b_7a126d35",
+      "range": {
+        "startLine": 992,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 26
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53e505f3_b3ea0456",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7d4bcb7_726d5eda",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-06-26T22:51:17Z",
+      "side": 1,
+      "message": "page_size is configurable to enable debugging and also use-cases like seeing more data at once (e.g. to copy to a spreadsheet).",
+      "parentUuid": "53e505f3_b3ea0456",
+      "range": {
+        "startLine": 997,
+        "startChar": 0,
+        "endLine": 997,
+        "endChar": 50
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -114,6 +186,54 @@
       "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d49252_896d6aab",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-06-26T22:51:17Z",
+      "side": 1,
+      "message": "Fixed in new version.",
+      "parentUuid": "f34db29a_ebbc1e2c",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 188
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ab4aa5d_b8352b50",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-06-26T22:51:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c8d9cb6_f5076d3f",
+      "range": {
+        "startLine": 121,
+        "startChar": 179,
+        "endLine": 121,
+        "endChar": 184
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
