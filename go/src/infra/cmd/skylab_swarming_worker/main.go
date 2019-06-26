@@ -69,6 +69,7 @@ type args struct {
 	xProvisionLabels    []string
 	xTestArgs           string
 	deployActions       string
+	isolateOutdir       string
 }
 
 func parseArgs() *args {
@@ -92,6 +93,8 @@ func parseArgs() *args {
 		"Test args (meaning depends on test)")
 	flag.StringVar(&a.deployActions, "actions", "",
 		"Actions to execute for a deploytask")
+	flag.StringVar(&a.isolateOutdir, "isolate-outdir", "",
+		"Directory to place isolated output into. Generate no isolated output if not set.")
 	flag.Parse()
 
 	return a
