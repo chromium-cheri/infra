@@ -190,7 +190,7 @@ class AdminLabels(IssueAdminBase):
         for label, docstring in wkl_matches]
     if not wkl_tuples:
       mr.errors.label_defs = 'A project cannot have zero labels'
-    label_counter = collections.Counter(wkl[0] for wkl in wkl_tuples)
+    label_counter = collections.Counter(wkl[0].lower() for wkl in wkl_tuples)
     for lab, count in label_counter.items():
       if count > 1:
         mr.errors.label_defs = 'Duplicate label: %s' % lab
