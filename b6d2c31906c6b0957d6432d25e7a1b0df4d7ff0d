@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ea3eac17_d1654d88",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-26T18:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3013fd4_d4e1a75d",
+      "range": {
+        "startLine": 48,
+        "startChar": 5,
+        "endLine": 49,
+        "endChar": 31
+      },
+      "revId": "b6d2c31906c6b0957d6432d25e7a1b0df4d7ff0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4de66067_34b19a32",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "8c982018_410f9890",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-26T18:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4de66067_34b19a32",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 53,
+        "endChar": 5
+      },
+      "revId": "b6d2c31906c6b0957d6432d25e7a1b0df4d7ff0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15580d24_83200db9",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
         "patchSetId": 3
@@ -68,6 +116,30 @@
       "revId": "b6d2c31906c6b0957d6432d25e7a1b0df4d7ff0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16d45f21_a6ca3977",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-06-26T18:27:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15580d24_83200db9",
+      "range": {
+        "startLine": 66,
+        "startChar": 71,
+        "endLine": 66,
+        "endChar": 77
+      },
+      "revId": "b6d2c31906c6b0957d6432d25e7a1b0df4d7ff0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
