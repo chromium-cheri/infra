@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f9b8bfa6_97d2f7de",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-26T19:16:06Z",
+      "side": 1,
+      "message": "Note that AppEngine requests are limited to 10 minutes.  Deploying multiple DUTs may well take longer than that, causing the entire request to be aborted.\n\nHave you considered just making the tool make multiple DeployDut requests rather than making DeployDut support multiple DUTs?",
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57986e03_a98bd75a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-26T19:16:06Z",
+      "side": 1,
+      "message": "Can be inlined.  The intermediate variable is not providing value.",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 54,
+        "endChar": 9
+      },
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bb92117_0d6bc21d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-26T19:16:06Z",
+      "side": 1,
+      "message": "This is not an array.  Avoid including the type of the variable in the name.",
+      "range": {
+        "startLine": 55,
+        "startChar": 6,
+        "endLine": 55,
+        "endChar": 9
+      },
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dae102a_7ac2fa4f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-26T19:16:06Z",
+      "side": 1,
+      "message": "i instead of idx, idx is not providing any additional value or information.",
+      "range": {
+        "startLine": 59,
+        "startChar": 5,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c75967d_63b9b977",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-06-26T19:16:06Z",
+      "side": 1,
+      "message": "What\u0027s this 2 thing?",
+      "range": {
+        "startLine": 64,
+        "startChar": 85,
+        "endLine": 64,
+        "endChar": 86
+      },
+      "revId": "22c23b3340ca330211a6d3cf433576a6ab6115f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
