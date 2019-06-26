@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3f0db78f_f10816c7",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-26T00:07:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7598b716_6d675e52",
+      "range": {
+        "startLine": 252,
+        "startChar": 2,
+        "endLine": 252,
+        "endChar": 9
+      },
+      "revId": "3459db11565eab79d98f7afdfbfd797c3ae64689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b7156b94_e91e7506",
         "filename": "appengine/monorail/api/api_proto/issues.proto",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "3459db11565eab79d98f7afdfbfd797c3ae64689",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0561c789_f2db98d9",
+        "filename": "appengine/monorail/api/api_proto/issues.proto",
+        "patchSetId": 9
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-06-26T00:07:26Z",
+      "side": 1,
+      "message": "That makes sense. Removed.",
+      "parentUuid": "b7156b94_e91e7506",
+      "range": {
+        "startLine": 252,
+        "startChar": 0,
+        "endLine": 253,
+        "endChar": 24
+      },
+      "revId": "3459db11565eab79d98f7afdfbfd797c3ae64689",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
