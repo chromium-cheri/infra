@@ -16,6 +16,24 @@
       "revId": "e2537e2902af40720f6da892eafce5a8ccaebb01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8689019a_f60185d6",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-26T21:33:18Z",
+      "side": 1,
+      "message": "It\u0027s not strictly necessary. I want to keep it consistent with the default value which is nil rather than the empty slice.",
+      "parentUuid": "de5e0ee6_2ae509aa",
+      "revId": "e2537e2902af40720f6da892eafce5a8ccaebb01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
