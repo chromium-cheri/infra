@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "699ca625_061cc6f6",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-26T18:01:57Z",
+      "side": 1,
+      "message": "Should this be moved to line #26?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 51
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e75712b_7a126d35",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 994,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-26T18:01:57Z",
+      "side": 1,
+      "message": "I\u0027m confused by the logic here, if the url is: https://analysis.chromium.org/p/chromium/coverage/dir?host\u003dchromium.googlesource.com\u0026project\u003dchromium/src\u0026ref\u003drefs/heads/master\u0026platform\u003dlinux\u0026list_reports\u003dtrue\n\nIs |list_reports| a string: \u0027true\u0027? Should we convert it to a Boolean as well?",
+      "range": {
+        "startLine": 992,
+        "startChar": 0,
+        "endLine": 994,
+        "endChar": 26
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53e505f3_b3ea0456",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-26T18:01:57Z",
+      "side": 1,
+      "message": "Is there a value of allowing page_size to be configurable? Is it better to just make it a constant?",
+      "range": {
+        "startLine": 997,
+        "startChar": 0,
+        "endLine": 997,
+        "endChar": 50
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f34db29a_ebbc1e2c",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-26T18:01:57Z",
+      "side": 1,
+      "message": "I just played with the demo, I found it a little bit confusing and surprising that the links may disappear if there are no previous page or no next page.\n\nPersonally, I prefer the links to be always there, and make it not clickable, such as: https://analysis.chromium.org/p/chromium/flake-portal/flakes",
+      "range": {
+        "startLine": 120,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 188
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c8d9cb6_f5076d3f",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-26T18:01:57Z",
+      "side": 1,
+      "message": "I don\u0027t think \u0027Page\u0027 is necessary as it should be pretty clear to the users that these are used to change pages.",
+      "range": {
+        "startLine": 121,
+        "startChar": 179,
+        "endLine": 121,
+        "endChar": 184
+      },
+      "revId": "cfbd7526b6b8e0a5235e52b9d8d7c98f93f9d499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
