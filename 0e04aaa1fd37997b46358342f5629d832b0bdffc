@@ -22,6 +22,23 @@
       "revId": "0e04aaa1fd37997b46358342f5629d832b0bdffc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "302233da_fb84d30a",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-27T23:36:34Z",
+      "side": 1,
+      "message": "Having a bug url here would be useful reminder to clean this up eventually.",
+      "revId": "0e04aaa1fd37997b46358342f5629d832b0bdffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
