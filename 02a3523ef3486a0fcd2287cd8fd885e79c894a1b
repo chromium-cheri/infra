@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "ca0b0f52_cd6b68c1",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-06-27T01:22:26Z",
+      "side": 1,
+      "message": "Ah, I thought it was completed. Does this conflict with an in-progress CL? If not I can proceed like this without putting it on $PATH and either you can include subdir and subdir/bin when figuring $PATH or I can send another CL once your CL is in. In any case, if this doesn\u0027t screw up your refactor I\u0027d keep this CL.",
+      "parentUuid": "1b5b0a2e_f4f172cb",
+      "range": {
+        "startLine": 85,
+        "startChar": 48,
+        "endLine": 85,
+        "endChar": 66
+      },
+      "revId": "02a3523ef3486a0fcd2287cd8fd885e79c894a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0428a0cd_72930aff",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 1
@@ -69,6 +93,30 @@
       "revId": "02a3523ef3486a0fcd2287cd8fd885e79c894a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66d66ef1_e7d24922",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-06-27T01:22:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0428a0cd_72930aff",
+      "range": {
+        "startLine": 455,
+        "startChar": 18,
+        "endLine": 455,
+        "endChar": 19
+      },
+      "revId": "02a3523ef3486a0fcd2287cd8fd885e79c894a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
