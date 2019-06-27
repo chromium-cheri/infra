@@ -159,7 +159,7 @@ class MonorailTemplate(object):
     response.status = data.get('http_response_code', httplib.OK)
     whole_page = self.GetResponse(data)
     if data.get('prevent_sniffing'):
-      for sniff_pattern, sniff_replacement in SNIFFABLE_PATTERNS.items():
+      for sniff_pattern, sniff_replacement in list(SNIFFABLE_PATTERNS.items()):
         whole_page = whole_page.replace(sniff_pattern, sniff_replacement)
     start = time.time()
     response.write(whole_page)
@@ -282,7 +282,7 @@ class EZTItem(object):
 
   def __repr__(self):
     fields = ', '.join('%r: %r' % (k, v) for k, v in
-                       sorted(vars(self).iteritems()))
+                       sorted(vars(self).items()))
     return '%s({%s})' % (self.__class__.__name__, fields)
 
 

@@ -67,7 +67,7 @@ def feature_list_to_dict(X, trainer_type):
     feature_dict[feature_column.name] = []
 
   for instance in X:
-    for key in instance.keys():
+    for key in list(instance.keys()):
       feature_dict[key].append(instance[key])
 
   for key in [f.name for f in INPUT_COLUMNS[trainer_type]]:

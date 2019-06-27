@@ -696,7 +696,7 @@ class ModuleFunctionsTest(unittest.TestCase):
     users_by_id = self.services.user.GetUsersByIDs(self.cnxn,
                                                   [111, 222, 333])
     self.userviews_by_id = {k: framework_views.UserView(v)
-        for k, v in users_by_id.items()}
+        for k, v in list(users_by_id.items())}
 
     self.user_auth = authdata.AuthData.FromEmail(
         self.cnxn, 'ul1', self.services)
