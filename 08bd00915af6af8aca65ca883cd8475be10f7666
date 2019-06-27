@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "166cb20a_9ac7918b",
+        "filename": "go/src/infra/libs/skylab/worker/worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-27T01:11:01Z",
+      "side": 1,
+      "message": "clarify: this is not a magic env var, this is a magic argument that gets replaced by swarming (or by swarming bot) with isolated output dir",
+      "revId": "08bd00915af6af8aca65ca883cd8475be10f7666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
