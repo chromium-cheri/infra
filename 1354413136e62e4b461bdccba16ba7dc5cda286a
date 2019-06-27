@@ -16,6 +16,24 @@
       "revId": "1354413136e62e4b461bdccba16ba7dc5cda286a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8aa41d6_c8f61ce3",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-27T19:12:12Z",
+      "side": 1,
+      "message": "SGTM, I thought so too but wondered if anyone else would comment on it. \n\nThat said, there were two options I considered to fix this. LMK which you like better: \n\n- This current patchset: https://screenshot.googleplex.com/VYLeGismgxv.png \n- Option 1, same border as before: https://screenshot.googleplex.com/20m4jqjYP81.png\n- Option 2, darken chops-normal-border by 5%: https://screenshot.googleplex.com/whK0qu6hd19.png",
+      "parentUuid": "a7f582a6_dff427b9",
+      "revId": "1354413136e62e4b461bdccba16ba7dc5cda286a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
