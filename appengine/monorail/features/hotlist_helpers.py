@@ -204,7 +204,7 @@ def FilterIssues(mr, issues, services):
   perms_by_project_id = {
       pid: permissions.GetPermissions(
           mr.auth.user_pb, mr.auth.effective_ids, p)
-      for pid, p in issue_projects.items()}
+      for pid, p in list(issue_projects.items())}
   for issue in issues:
     if (mr.can == 1) or not issue.closed_timestamp:
       issue_project = issue_projects[issue.project_id]

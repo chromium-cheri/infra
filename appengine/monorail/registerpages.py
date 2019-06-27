@@ -130,7 +130,7 @@ class ServletRegistry(object):
 
   def _SetupServlets(self, spec_dict, base='', post_does_write=True):
     """Register each of the given servlets."""
-    for get_uri, servlet_class in spec_dict.items():
+    for get_uri, servlet_class in list(spec_dict.items()):
       self._AddRoute(base + get_uri, servlet_class, 'GET')
       post_uri = get_uri + ('edit.do' if get_uri.endswith('/') else '.do')
       self._AddRoute(base + post_uri, servlet_class, 'POST',
