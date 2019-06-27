@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "b96ded8b_16f0b8fe",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-27T16:49:41Z",
+      "side": 1,
+      "message": "So, the analyzer name (and by convention category) are always CapitalCamelCase, only the directory name is lower-with-dashes, so in this case for consistency the category would be MojomCommentator.",
+      "parentUuid": "8be31575_8003c94b",
+      "range": {
+        "startLine": 138,
+        "startChar": 26,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5ed5939f_93c27751",
         "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
         "patchSetId": 2
@@ -210,6 +234,30 @@
       "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f0fcece_0a74b128",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-27T16:49:41Z",
+      "side": 1,
+      "message": "Ah, I see. So in this case this is a slightly less than ideal behavior because of how Sscanf works, but it works OK.\n\nAnother possible alternative would be to use regexp:\n\n\tre :\u003d regexp.MustCompile(`interface\\s+(\\w*)\\s*{`)\n\tfmt.Printf(\"%q\\n\", re.FindStringSubmatch(\"interface    WeirdFormatting{\")[1])\n\tfmt.Printf(\"%q\\n\", re.FindStringSubmatch(\"interface Formatted {\")[1])\n\tfmt.Printf(\"%q\\n\", re.FindStringSubmatch(\"not an interface line\"))\n\nprints\n\n\t\"WeirdFormatting\"\n\t\"Formatted\"\n\t[]   (empty slice)\n\nhttps://play.golang.org/p/uA5GDEHKXX3",
+      "parentUuid": "ac108b61_e5927947",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
