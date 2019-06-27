@@ -22,6 +22,30 @@
       "revId": "a2ff357dac015673a6859145e0abf88e26126f8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d168483_ce976389",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1144624
+      },
+      "writtenOn": "2019-06-27T21:55:11Z",
+      "side": 1,
+      "message": "It probably can’t start with a number because C++ identifiers cannot, but that will shake out as a build error. For simply detecting interfaces I think the readability of \\w is better.",
+      "parentUuid": "1f472205_2e91e0fd",
+      "range": {
+        "startLine": 64,
+        "startChar": 56,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "a2ff357dac015673a6859145e0abf88e26126f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
