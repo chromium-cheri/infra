@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "47073640_2f2640ab",
+        "filename": "go/src/infra/tricium/appengine/backend/poll_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-27T21:26:00Z",
+      "side": 1,
+      "message": "weak suggestion: i\u0027d put this into mkRevInfo(`bla blah`) function",
+      "range": {
+        "startLine": 535,
+        "startChar": 21,
+        "endLine": 535,
+        "endChar": 70
+      },
+      "revId": "b2752b72aef7d1319e9f6e90427fba9f27142b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
