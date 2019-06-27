@@ -571,15 +571,17 @@ class FeaturesService(object):
           ('consequence LIKE %s', [notify_str]),
           ('consequence LIKE %s', [cc_id_str])])
 
-    rows = self.filterrule_tbl.Select(
-        cnxn, FILTERRULE_COLS, where=where_conds, or_where_conds=True)
+    if where_conds:
+      rows = self.filterrule_tbl.Select(
+          cnxn, FILTERRULE_COLS, where=where_conds, or_where_conds=True)
 
-    project_rules_dict = self._DeserializeFilterRules(rows)
+      project_rules_dict = self._DeserializeFilterRules(rows)
 
-    self.filterrule_tbl.Delete(
-        cnxn, where=where_conds, or_where_conds=True, commit=False)
-
-    return project_rules_dict
+      self.filterrule_tbl.Delete(
+          cnxn, where=where_conds, or_where_conds=True, commit=False)
+      return project_rules_dict
+    else:
+      return {}
 
   ### Creating hotlists
 
