@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "420600f6_83494a66",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-27T20:48:51Z",
+      "side": 1,
+      "message": "\"and delete users\" -\u003e \"and deleting users\".",
+      "revId": "4c3c1e0bfaca8566928f063aa294e4c21bfb9339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "363f6ba9_6a74be1e",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-27T20:48:51Z",
+      "side": 1,
+      "message": "How long can this list be?  If wipeout does not define a limit in the number of users in each request, we might need to set a limit here, say 10000.",
+      "revId": "4c3c1e0bfaca8566928f063aa294e4c21bfb9339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
