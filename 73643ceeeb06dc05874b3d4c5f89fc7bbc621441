@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e0042096_eac78c46",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 607,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-27T17:58:23Z",
+      "side": 1,
+      "message": "Doesn\u0027t look like it, removed.",
+      "parentUuid": "b21472f7_640b4b94",
+      "revId": "73643ceeeb06dc05874b3d4c5f89fc7bbc621441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c85e3c05_994e61c9",
         "filename": "appengine/monorail/services/issue_svc.py",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "73643ceeeb06dc05874b3d4c5f89fc7bbc621441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84c1a265_7f2a25d9",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 827,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-27T17:58:23Z",
+      "side": 1,
+      "message": "Removed",
+      "parentUuid": "c85e3c05_994e61c9",
+      "revId": "73643ceeeb06dc05874b3d4c5f89fc7bbc621441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -51,6 +87,24 @@
       "revId": "73643ceeeb06dc05874b3d4c5f89fc7bbc621441",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21ad8e2a_cab8aa6b",
+        "filename": "appengine/monorail/services/issue_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 2257,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-27T17:58:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abde0ccb_7abfb8e1",
+      "revId": "73643ceeeb06dc05874b3d4c5f89fc7bbc621441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
