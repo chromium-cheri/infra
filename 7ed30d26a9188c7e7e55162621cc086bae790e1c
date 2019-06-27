@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "7b0503bf_e3101848",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1144624
+      },
+      "writtenOn": "2019-06-27T17:13:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b96ded8b_16f0b8fe",
+      "range": {
+        "startLine": 138,
+        "startChar": 26,
+        "endLine": 138,
+        "endChar": 39
+      },
+      "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ed5939f_93c27751",
         "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
         "patchSetId": 2
@@ -258,6 +282,30 @@
       "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2c936b2_4a6cecc2",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1144624
+      },
+      "writtenOn": "2019-06-27T17:13:51Z",
+      "side": 1,
+      "message": "Yeah I was trying to get away with just scanning but regexp is probably a better fit here. Done.",
+      "parentUuid": "9f0fcece_0a74b128",
+      "range": {
+        "startLine": 87,
+        "startChar": 26,
+        "endLine": 87,
+        "endChar": 35
+      },
+      "revId": "7ed30d26a9188c7e7e55162621cc086bae790e1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
