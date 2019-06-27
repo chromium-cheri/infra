@@ -6,7 +6,7 @@
 application: monorail-staging
 service: besearch
 version: 2013-03-18
-runtime: python27
+runtime: python37
 api_version: 1
 threadsafe: no
 
@@ -53,13 +53,13 @@ inbound_services:
 - warmup
 ')
 
-libraries:
-- name: endpoints
-  version: 1.0
-- name: MySQLdb
-  version: "latest"
-- name: django
-  version: 1.11
+#libraries:
+#- name: endpoints
+#  version: 1.0
+#- name: MySQLdb
+#  version: "latest"
+#- name: django
+#  version: 1.11
 
 skip_files:
 - ^(.*/)?#.*#$

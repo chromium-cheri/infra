@@ -6,7 +6,7 @@
 application: monorail-staging
 service: latency-insensitive
 version: 2018-05-31
-runtime: python27
+runtime: python37
 api_version: 1
 threadsafe: no
 
@@ -60,15 +60,15 @@ ifdef(`STAGING', `
 - warmup
 ')
 
-libraries:
-- name: endpoints
-  version: 1.0
-- name: MySQLdb
-  version: "latest"
-- name: pycrypto
-  version: "2.6"
-- name: django
-  version: 1.11
+# libraries:
+# - name: endpoints
+#   version: 1.0
+# - name: MySQLdb
+#   version: "latest"
+# - name: pycrypto
+#   version: "2.6"
+# - name: django
+#   version: 1.11
 
 includes:
 - gae_ts_mon

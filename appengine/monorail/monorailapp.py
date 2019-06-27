@@ -11,7 +11,7 @@ issue tracker, but it has been ported to Google AppEngine and Google Cloud SQL.
 from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
-
+'''
 import logging
 import webapp2
 
@@ -35,3 +35,8 @@ gae_ts_mon.initialize(app)
 
 endpoints = endpoints_webapp2.api_server(
     [api_svc_v1.MonorailApi, api_svc_v1.ClientConfigApi])
+'''
+
+def app(env, start_response):
+    start_response('200 OK', [('Content-Type','text/html')])
+    return [b"Hello World"]
