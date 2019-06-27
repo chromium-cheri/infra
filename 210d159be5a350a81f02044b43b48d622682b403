@@ -16,6 +16,24 @@
       "revId": "210d159be5a350a81f02044b43b48d622682b403",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a69a5845_a228f484",
+        "filename": "go/src/infra/tricium/appengine/backend/poll_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-27T22:12:37Z",
+      "side": 0,
+      "message": "This particular convey was meant to assert that the footer key is case insensitive; this was tested above already. Added an explicit test calling extractFooterFlags.\n\nThis set of conveys here is meant to test that different flag values all indicate skipping, but that can be tested more simply; I did keep tests below for the fact that changes with skip flags are not analyzed, so there is still coverage for that.",
+      "parentUuid": "e0cca2d3_0c90f6ee",
+      "revId": "210d159be5a350a81f02044b43b48d622682b403",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "b2752b72aef7d1319e9f6e90427fba9f27142b19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "158af2e1_5fb2122c",
+        "filename": "go/src/infra/tricium/appengine/backend/poll_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-27T22:12:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "47073640_2f2640ab",
+      "range": {
+        "startLine": 535,
+        "startChar": 21,
+        "endLine": 535,
+        "endChar": 70
+      },
+      "revId": "b2752b72aef7d1319e9f6e90427fba9f27142b19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
