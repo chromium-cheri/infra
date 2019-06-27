@@ -34,6 +34,24 @@
       "revId": "f716864debc85f81c13fe86c955cdad44868690a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f7c645_cc70deaa",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-27T16:24:30Z",
+      "side": 1,
+      "message": "Ah, I missed that keyword.",
+      "parentUuid": "9cc63641_3e9cdfd7",
+      "revId": "f716864debc85f81c13fe86c955cdad44868690a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
