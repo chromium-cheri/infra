@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d6875100_cbd0cf50",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-27T21:20:50Z",
+      "side": 1,
+      "message": "if no rules, don\u0027t we just default to autotest?",
+      "revId": "0781bf38462f7353c9e0930bfc6da5bbdc837a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cc17065_dd4ac658",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-27T21:20:50Z",
+      "side": 1,
+      "message": "\"request contains no pool information\" is more clear.",
+      "revId": "0781bf38462f7353c9e0930bfc6da5bbdc837a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
