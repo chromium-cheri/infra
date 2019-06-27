@@ -22,6 +22,53 @@
       "revId": "02a3523ef3486a0fcd2287cd8fd885e79c894a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b5b0a2e_f4f172cb",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-27T00:00:14Z",
+      "side": 1,
+      "message": "this file is half-refactored. The other CL that I didn\u0027t send yet completely removes swarming_task_template.json and defines $PATH in this file. Currently it is defined in https://chrome-internal.googlesource.com/infradata/config/+/master/configs/cr-buildbucket/swarming_task_template.json\n\nyou can either wait for me to finish the CL\nor modify the swarming task definition that is ultimately returned by _created_task_def",
+      "parentUuid": "34bd82db_aa5dc3d4",
+      "range": {
+        "startLine": 85,
+        "startChar": 48,
+        "endLine": 85,
+        "endChar": 66
+      },
+      "revId": "02a3523ef3486a0fcd2287cd8fd885e79c894a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0428a0cd_72930aff",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-27T00:00:14Z",
+      "side": 1,
+      "message": "posixpath.join\n\nposixpath is already used by this file",
+      "range": {
+        "startLine": 455,
+        "startChar": 18,
+        "endLine": 455,
+        "endChar": 19
+      },
+      "revId": "02a3523ef3486a0fcd2287cd8fd885e79c894a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
