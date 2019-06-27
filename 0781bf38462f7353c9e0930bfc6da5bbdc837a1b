@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7f09f167_136a6654",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-27T22:23:03Z",
+      "side": 1,
+      "message": "No. The traffic splitting rules are exhaustive: https://chromium.googlesource.com/chromiumos/infra/proto/+/eb44271e1b1c638807e1d3824c4c23f6efb44d5f/src/test_platform/migration/scheduler/traffic_split.proto#15\n\nIt is the config generation\u0027s responsibility to keep this list exhaustive. This is intentional. If a new model is deployed to Autotest or Skylab, we *must* make an explicit decision about where the model should be. If we default to one or the other, cros_test_platform will accept all those requests, then the jobs will timeout with cryptic error messages about not enough DUTs.",
+      "parentUuid": "d6875100_cbd0cf50",
+      "revId": "0781bf38462f7353c9e0930bfc6da5bbdc837a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cc17065_dd4ac658",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
         "patchSetId": 3
@@ -33,6 +51,24 @@
       "revId": "0781bf38462f7353c9e0930bfc6da5bbdc837a1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6386aeea_c5210707",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-06-27T22:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3cc17065_dd4ac658",
+      "revId": "0781bf38462f7353c9e0930bfc6da5bbdc837a1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
