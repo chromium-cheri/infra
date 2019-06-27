@@ -502,35 +502,49 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 	Convey("Private helper functions behave as expected", t, func() {
 
 		Convey("Footer flags can be extracted with newline at end", func() {
-			So(extractFooterFlags("summary\n\none: ei\nTWO: bee\nThree: sea\n"), ShouldResemble, map[string]string{
-				"one":   "ei",
-				"two":   "bee",
-				"three": "sea",
-			})
+			So(extractFooterFlags("summary\n\none: ei\nTWO: bee\nThree: sea\n"),
+				ShouldResemble, map[string]string{
+					"one":   "ei",
+					"two":   "bee",
+					"three": "sea",
+				})
 		})
 
 		Convey("Footer flags can be extracted with no newline at end", func() {
-			So(extractFooterFlags("summary\n\none: ei\nTWO: bee\nThree: sea"), ShouldResemble, map[string]string{
-				"one":   "ei",
-				"two":   "bee",
-				"three": "sea",
-			})
+			So(extractFooterFlags("summary\n\none: ei\nTWO: bee\nThree: sea"),
+				ShouldResemble, map[string]string{
+					"one":   "ei",
+					"two":   "bee",
+					"three": "sea",
+				})
 		})
 
 		Convey("Commit message with no flags has no skip command", func() {
 			So(hasSkipCommand(&gr.RevisionInfo{
-				Files:  map[string]*gr.FileInfo{"README.md": {}},
 				Commit: &gr.CommitInfo{Message: "one two three"},
-				Kind:   "REWORK",
 			}), ShouldBeFalse)
 		})
 
 		Convey("Commit message with skip flag has skip command", func() {
 			So(hasSkipCommand(&gr.RevisionInfo{
-				Files:  map[string]*gr.FileInfo{"README.md": {}},
 				Commit: &gr.CommitInfo{Message: "Summary line\n\nTricium: Skip\nChange-Id: I01234\n"},
-				Kind:   "REWORK",
 			}), ShouldBeTrue)
+		})
+
+		Convey("no, none, skip, disable and false are all 'skip' values", func() {
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: no"}}), ShouldBeTrue)
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: none"}}), ShouldBeTrue)
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: skip"}}), ShouldBeTrue)
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: disable"}}), ShouldBeTrue)
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: false"}}), ShouldBeTrue)
+		})
+
+		Convey("Other values are not 'skip' values", func() {
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: foo"}}), ShouldBeFalse)
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: yes"}}), ShouldBeFalse)
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: affirmative"}}), ShouldBeFalse)
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: indeed"}}), ShouldBeFalse)
+			So(hasSkipCommand(&gr.RevisionInfo{Commit: &gr.CommitInfo{Message: "Summaryg\n\nTricium: enable"}}), ShouldBeFalse)
 		})
 
 	})
@@ -614,216 +628,42 @@ func TestPollProjectDescriptionFlagBehavior(t *testing.T) {
 			projects["infra"].Repos[1].GetGerritProject(),
 		}
 
-		flaggedRevisions := generateRevisionInfo(
-			"Hello\nThis is a revision message\nWith some footers\nTricium:disable\nAnother=value",
-		)
-		unflaggedRevisions := generateRevisionInfo(
-			"Hello\nThis is a revision message\nWith some footers\nSomething: value",
-		)
-		uppercaseFlaggedRevisions := generateRevisionInfo("TRICIUM: disable")
-		lowercaseFlaggedRevisions := generateRevisionInfo("tricium: disable")
-		noFlaggedRevisions := generateRevisionInfo("Tricium: no")
-		noneFlaggedRevisions := generateRevisionInfo("Tricium: none")
-		skipFlaggedRevisions := generateRevisionInfo("Tricium: skip")
-		falseFlaggedRevisions := generateRevisionInfo("Tricium: false")
-		enableFlaggedRevisions := generateRevisionInfo("Tricium: enable")
-
-		Convey("Poll when changes have Tricium:disable description flag", func() {
-			api := &mockPollRestAPI{}
-			lastChangeTs := clock.Now(ctx)
-
-			for _, gd := range gerritProjects {
-				api.addChanges(gd.Host, gd.Project, generateChangeInfo(gd.Project, lastChangeTs, flaggedRevisions))
-			}
-
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			tc.Add(time.Second)
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Removes all flagged changes", func() {
-				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
-			})
-		})
-
-		Convey("Poll when changes have tricium:disable description flag", func() {
+		Convey("Poll when changes have Tricium: disable description flag", func() {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
 
 			for _, gd := range gerritProjects {
 				api.addChanges(
-					gd.Host,
-					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, lowercaseFlaggedRevisions),
-				)
+					gd.Host, gd.Project, generateChangeInfo(
+						gd.Project, lastChangeTs, generateRevisionInfo("Summary\n\nTricium: skip")))
 			}
 
 			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
 			tc.Add(time.Second)
 			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Removes all flagged changes", func() {
+			Convey("No analyze requests are queued, all are skipped", func() {
 				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
-			})
-		})
-
-		Convey("Poll when changes have TRICIUM:disable description flag", func() {
-			api := &mockPollRestAPI{}
-			lastChangeTs := clock.Now(ctx)
-
-			for _, gd := range gerritProjects {
-				api.addChanges(
-					gd.Host,
-					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, uppercaseFlaggedRevisions),
-				)
-			}
-
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			tc.Add(time.Second)
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Removes all flagged changes", func() {
-				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
-			})
-		})
-
-		Convey("Poll when changes have Tricium:no description flag", func() {
-			api := &mockPollRestAPI{}
-			lastChangeTs := clock.Now(ctx)
-
-			for _, gd := range gerritProjects {
-				api.addChanges(
-					gd.Host,
-					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, noFlaggedRevisions),
-				)
-			}
-
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			tc.Add(time.Second)
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Removes all flagged changes", func() {
-				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
-			})
-		})
-
-		Convey("Poll when changes have Tricium:none description flag", func() {
-			api := &mockPollRestAPI{}
-			lastChangeTs := clock.Now(ctx)
-
-			for _, gd := range gerritProjects {
-				api.addChanges(
-					gd.Host,
-					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, noneFlaggedRevisions),
-				)
-			}
-
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			tc.Add(time.Second)
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Removes all flagged changes", func() {
-				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
-			})
-		})
-
-		Convey("Poll when changes have Tricium:false description flag", func() {
-			api := &mockPollRestAPI{}
-			lastChangeTs := clock.Now(ctx)
-
-			for _, gd := range gerritProjects {
-				api.addChanges(
-					gd.Host,
-					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, falseFlaggedRevisions),
-				)
-			}
-
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			tc.Add(time.Second)
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Removes all flagged changes", func() {
-				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
-			})
-		})
-
-		Convey("Poll when changes have Tricium:skip description flag", func() {
-			api := &mockPollRestAPI{}
-			lastChangeTs := clock.Now(ctx)
-
-			for _, gd := range gerritProjects {
-				api.addChanges(
-					gd.Host,
-					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, skipFlaggedRevisions),
-				)
-			}
-
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			tc.Add(time.Second)
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Doesn't remove false flagged changes", func() {
-				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, 0)
-			})
-		})
-
-		Convey("Poll when changes have Tricium:enable description flag", func() {
-			api := &mockPollRestAPI{}
-			lastChangeTs := clock.Now(ctx)
-
-			for _, gd := range gerritProjects {
-				api.addChanges(
-					gd.Host,
-					gd.Project,
-					generateChangeInfo(gd.Project, lastChangeTs, enableFlaggedRevisions),
-				)
-			}
-
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			tc.Add(time.Second)
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Doesn't remove false flagged changes", func() {
-				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, len(gerritProjects))
 			})
 		})
 
 		Convey("Poll when only one of the two changes have Tricium: disable flag", func() {
 			api := &mockPollRestAPI{}
 			lastChangeTs := clock.Now(ctx)
-			// Add an un-flagged change and a flagged change in each.
+			// Add a skipped change and non-skipped change in each project.
 			for _, gd := range gerritProjects {
-				api.addChanges(gd.Host, gd.Project, generateChangeInfo(gd.Project, lastChangeTs, unflaggedRevisions))
-				api.addChanges(gd.Host, gd.Project, generateChangeInfo(gd.Project, lastChangeTs, flaggedRevisions))
+				api.addChanges(
+					gd.Host, gd.Project,
+					generateChangeInfo(gd.Project, lastChangeTs, generateRevisionInfo("Summary\n\nFoo: bar\n")))
+				api.addChanges(
+					gd.Host, gd.Project,
+					generateChangeInfo(gd.Project, lastChangeTs, generateRevisionInfo("Summary:\n\nTricium: disable\n")))
 			}
 
 			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
 			tc.Add(time.Second)
 			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Keeps all un-flagged changes", func() {
+			Convey("Keeps non-skipped changes, one per project", func() {
 				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, len(gerritProjects))
-			})
-		})
-
-		Convey("Poll project with alternating tricium:enable and tricium:disable changes", func() {
-			api := &mockPollRestAPI{}
-			numChanges := 10
-			lastChangeTs := clock.Now(ctx)
-			gd := gerritProjects[0]
-
-			for i := 0; i < numChanges; i++ {
-				var changeTemplate []gr.ChangeInfo
-
-				if i%2 == 0 {
-					changeTemplate = generateChangeInfo(gd.Project, lastChangeTs, flaggedRevisions)
-				} else {
-					changeTemplate = generateChangeInfo(gd.Project, lastChangeTs, unflaggedRevisions)
-				}
-
-				api.addChanges(gd.Host, gd.Project, changeTemplate)
-			}
-
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			tc.Add(time.Second)
-			So(pollProject(ctx, "infra", api, cp), ShouldBeNil)
-			Convey("Keeps all un-flagged changes", func() {
-				So(numEnqueuedAnalyzeRequests(ctx), ShouldEqual, numChanges/2)
 			})
 		})
 	})
