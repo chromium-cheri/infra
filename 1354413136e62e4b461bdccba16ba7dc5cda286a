@@ -34,6 +34,24 @@
       "revId": "1354413136e62e4b461bdccba16ba7dc5cda286a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "79c4ddfb_03ecad55",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-27T20:24:25Z",
+      "side": 1,
+      "message": "Let\u0027s try option 2.",
+      "parentUuid": "f8aa41d6_c8f61ce3",
+      "revId": "1354413136e62e4b461bdccba16ba7dc5cda286a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
