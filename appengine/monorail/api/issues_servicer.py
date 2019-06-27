@@ -102,7 +102,6 @@ class IssuesServicer(monorail_servicer.MonorailServicer):
     issue_ref = request.issue_ref
     project, issue, config = self._GetProjectIssueAndConfig(
         mc, issue_ref, view_deleted=True, issue_required=False)
-
     # Code for getting where a moved issue was moved to.
     if issue is None:
       moved_to_ref = self.services.issue.GetCurrentLocationOfMovedIssue(
