@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "147a7b0c_e2e762e6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-27T20:46:51Z",
+      "side": 1,
+      "message": "One last nit: (sorry for missing this earlier) Perhaps DEFAULT_ISSUE_PROPERTIES or something similar? Properties is a bit clearer than data and is more consistent with what you use below. And a DEFAULT_ prefix or similar might be useful for clarity when we start adding custom fields and label prefixes on top of the list.",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "e27016794c77523f34828816640ac2c4eef607ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
