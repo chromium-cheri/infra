@@ -561,23 +561,26 @@ class FeaturesService(object):
       Dictionary of {project_id: [(predicate, consequence), ..]} for Filter
       Rules that will be deleted for containing the given emails.
     """
-    where_conds = []
-    for email, user_id in user_ids_by_email.iteritems():
-      fmt_email = '%%%s%%' % email
-      notify_str = '%%add_notify:%s%%' % email
-      cc_id_str = '%%add_cc_id:%s%%' % user_id
-      where_conds.extend([
-          ('predicate LIKE %s', [fmt_email]),
-          ('consequence LIKE %s', [notify_str]),
-          ('consequence LIKE %s', [cc_id_str])])
+    project_rules_dict = {}
 
-    rows = self.filterrule_tbl.Select(
-        cnxn, FILTERRULE_COLS, where=where_conds, or_where_conds=True)
+    if user_ids_by_email:
+      where_conds = []
+      for email, user_id in user_ids_by_email.iteritems():
+        fmt_email = '%%%s%%' % email
+        notify_str = '%%add_notify:%s%%' % email
+        cc_id_str = '%%add_cc_id:%s%%' % user_id
+        where_conds.extend([
+            ('predicate LIKE %s', [fmt_email]),
+            ('consequence LIKE %s', [notify_str]),
+            ('consequence LIKE %s', [cc_id_str])])
 
-    project_rules_dict = self._DeserializeFilterRules(rows)
+      rows = self.filterrule_tbl.Select(
+          cnxn, FILTERRULE_COLS, where=where_conds, or_where_conds=True)
 
-    self.filterrule_tbl.Delete(
-        cnxn, where=where_conds, or_where_conds=True, commit=False)
+      if rows:
+        project_rules_dict = self._DeserializeFilterRules(rows)
+        self.filterrule_tbl.Delete(
+            cnxn, where=where_conds, or_where_conds=True, commit=False)
 
     return project_rules_dict
 

@@ -539,6 +539,35 @@ assert_called_once_with(self.cnxn, user_id=user_ids, commit=commit, limit=50)
     self.assertTrue(kwargs['or_where_conds'])
     self.assertFalse(kwargs['commit'])
 
+  def testExpungeFilterRulesByUser_EmptyUsers(self):
+    self.features_service.filterrule_tbl.Select = mock.Mock()
+    self.features_service.filterrule_tbl.Delete = mock.Mock()
+
+    rules_dict = self.features_service.ExpungeFilterRulesByUser(self.cnxn, {})
+    self.assertEqual(rules_dict, {})
+    self.features_service.filterrule_tbl.Select.assert_not_called()
+    self.features_service.filterrule_tbl.Delete.assert_not_called()
+
+  def testExpungeFilterRulesByUser_NoFilterRules(self):
+    self.features_service.filterrule_tbl.Select = mock.Mock(return_value=[])
+    self.features_service.filterrule_tbl.Delete = mock.Mock()
+
+    emails = {'cow@fart.test': 222}
+    rules_dict = self.features_service.ExpungeFilterRulesByUser(
+        self.cnxn, emails)
+    self.assertItemsEqual(rules_dict, {})
+
+    where_conds = [('predicate LIKE %s', ['%cow@fart.test%']),
+                   ('consequence LIKE %s', ['%add_notify:cow@fart.test%']),
+                   ('consequence LIKE %s', ['%add_cc_id:222%']),
+                   ]
+    args, kwargs = self.features_service.filterrule_tbl.Select.call_args
+    self.assertEqual(
+        args, (self.cnxn, features_svc.FILTERRULE_COLS))
+    self.assertItemsEqual(kwargs['where'], where_conds)
+    self.assertTrue(kwargs['or_where_conds'])
+    self.features_service.filterrule_tbl.Delete.assert_not_called()
+
   ### Hotlists
 
   def SetUpCreateHotlist(self):
