@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d7ebde0d_92b0d879",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-27T22:54:06Z",
+      "side": 1,
+      "message": "Nit: now most places in the codebase explicitly import as tricium, i.e. \n\n    tricium \"infra/tricium/api/v1\"",
+      "range": {
+        "startLine": 21,
+        "startChar": 1,
+        "endLine": 21,
+        "endChar": 23
+      },
+      "revId": "0e04aaa1fd37997b46358342f5629d832b0bdffc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
