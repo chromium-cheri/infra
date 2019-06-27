@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "4fc0fc9d_72993d86",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-27T17:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2035809c_7275e919",
+      "revId": "51397a94e25481fd1dff4ddea4ec6685a310ce9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aa590482_f6972b6a",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "51397a94e25481fd1dff4ddea4ec6685a310ce9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c97f99c_acd4dc4a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-27T17:20:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa590482_f6972b6a",
+      "revId": "51397a94e25481fd1dff4ddea4ec6685a310ce9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
