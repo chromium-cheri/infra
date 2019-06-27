@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc58b5d9_fa7618b0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-27T18:14:16Z",
+      "side": 1,
+      "message": "Nit: indent one more level.",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 7
+      },
+      "revId": "fcc0ea6fc947c815a4461c6229e9b6a7574300bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bf9b1507_f2e2bf82",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-27T18:14:16Z",
+      "side": 1,
+      "message": "Nit: one less indentation level",
+      "revId": "fcc0ea6fc947c815a4461c6229e9b6a7574300bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4126f445_3db4dcb6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-27T18:14:16Z",
+      "side": 1,
+      "message": "Nit: It\u0027d be better to default this to an empty Array rather than placeholder values.",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 42
+      },
+      "revId": "fcc0ea6fc947c815a4461c6229e9b6a7574300bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ce2c0a0_6a915993",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-27T18:14:16Z",
+      "side": 1,
+      "message": "Were you able to try using SHARED_STYLES to style these buttons? It\u0027s okay if the styles didn\u0027t seemed to quite fit what you wanted, but was wondering if it worked.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 0
+      },
+      "revId": "fcc0ea6fc947c815a4461c6229e9b6a7574300bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8f02c10_d5bb9744",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-27T18:14:16Z",
+      "side": 1,
+      "message": "Nit: Rather than disable the max line length rule, it\u0027d be better to add line breaks to the entries in this list so that the values do not take up more than 80 characters per line.",
+      "range": {
+        "startLine": 9,
+        "startChar": 132,
+        "endLine": 9,
+        "endChar": 162
+      },
+      "revId": "fcc0ea6fc947c815a4461c6229e9b6a7574300bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc9454b9_6651e5a0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-27T18:14:16Z",
+      "side": 1,
+      "message": "Nit: remove?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 26
+      },
+      "revId": "fcc0ea6fc947c815a4461c6229e9b6a7574300bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3f0251b6_5037ad1e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-06-27T18:14:16Z",
+      "side": 1,
+      "message": "Nit: It\u0027d be better to default this to an empty array.",
+      "range": {
+        "startLine": 29,
+        "startChar": 17,
+        "endLine": 29,
+        "endChar": 40
+      },
+      "revId": "fcc0ea6fc947c815a4461c6229e9b6a7574300bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
