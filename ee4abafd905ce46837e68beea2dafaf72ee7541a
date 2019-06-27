@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fd50dff_45f00d7f",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 572,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-27T20:41:00Z",
+      "side": 1,
+      "message": "I should have thought of this before, but a large number of users being deleted will make where_conds pretty huge.  We would be sending a query to mysql that could be much bigger than all the data in the FilterRules table.  It might be better to select all the filter rules and then look for substrings using python code.   I guess this is not a blocker so long as the list of emails passed into work_env.ExpungeUsers() is not huge.",
+      "revId": "ee4abafd905ce46837e68beea2dafaf72ee7541a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
