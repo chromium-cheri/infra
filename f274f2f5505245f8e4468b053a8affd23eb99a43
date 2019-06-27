@@ -332,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "adaeb1ef_6d32b9c3",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-27T22:25:11Z",
+      "side": 1,
+      "message": "good point! It was not wrong, i just misunderstood the code.\n\nI hope you find what I suggested simpler overall (with L83 suggestion on latest PS6)",
+      "parentUuid": "9e025083_c67d186a",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 52
+      },
+      "revId": "f274f2f5505245f8e4468b053a8affd23eb99a43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a44133fa_68543925",
         "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
         "patchSetId": 4
