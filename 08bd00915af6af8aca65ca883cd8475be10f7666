@@ -16,6 +16,24 @@
       "revId": "08bd00915af6af8aca65ca883cd8475be10f7666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e0e8fda_2185be71",
+        "filename": "go/src/infra/libs/skylab/worker/worker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-27T18:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "166cb20a_9ac7918b",
+      "revId": "08bd00915af6af8aca65ca883cd8475be10f7666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
