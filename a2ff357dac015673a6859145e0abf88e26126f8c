@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f472205_2e91e0fd",
+        "filename": "go/src/infra/tricium/functions/mojom-commentator/commentator.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-27T17:18:00Z",
+      "side": 1,
+      "message": "Assuming this is correct -- \\w is [A-Za-z0-9_], depending on what characters are allowed in interface names, maybe this might be [A-Za-z_][A-Za-z0-9_]* or something?",
+      "range": {
+        "startLine": 64,
+        "startChar": 56,
+        "endLine": 64,
+        "endChar": 58
+      },
+      "revId": "a2ff357dac015673a6859145e0abf88e26126f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
