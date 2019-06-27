@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b80bdf7_6045d023",
+        "filename": "appengine/findit/findit_v2/model/proto/test_failure.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1297361
+      },
+      "writtenOn": "2019-06-27T19:24:26Z",
+      "side": 1,
+      "message": "Per the style used for compile failure protos, seems like this message might have been nested inside BuildTestFailureOutput. Likewise, RerunTestFailure might have been nested instead BuildRerunTestFailureInput.\n\nThese are likely mild consistency nits.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 21
+      },
+      "revId": "5c44b5523b102468b7a396b7b28c871968377371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
