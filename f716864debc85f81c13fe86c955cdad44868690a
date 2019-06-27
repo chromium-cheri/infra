@@ -16,6 +16,24 @@
       "revId": "f716864debc85f81c13fe86c955cdad44868690a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9cc63641_3e9cdfd7",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-27T01:18:28Z",
+      "side": 1,
+      "message": "This statement runs fine due to the IGNORE keyword. Locally I\u0027m able to submit spam reports and generally use the table without any errors. spam_svc.FlagIssues uses ignore\u003dTrue, which prevents 500s when adding duplicates:\nhttps://cs.chromium.org/chromium/infra/appengine/monorail/services/spam_svc.py?q\u003dflagissues\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d178-179\n\nHowever, setting `settings.spam_flag_thresh` to 1000 renders the intended effect of this CL mostly moot. Someone could still reach that limit by sending repeated SpamReport requests, but they\u0027d have to try for much longer. If we ever plan on lowering `settings.spam_flag_thresh` back down I think we should land this CL or something similar to prevent duplicate reports.",
+      "parentUuid": "cdc06e70_a7dbbb0c",
+      "revId": "f716864debc85f81c13fe86c955cdad44868690a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
