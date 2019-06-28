@@ -1,0 +1,25 @@
+-- Monorail just marks field definitions as deleted, it does not actually
+-- delete them from the DB because some issues might have existing values
+-- for that custom field.  The downside of that approach is that a new
+-- custom field cannot have the same name as an old deleted field.
+
+-- Ben has requested that we drop all custom fields for /p/chrome-operations.
+
+-- The project_id for chrome-operations is 38.
+-- The field definitions have field IDs from 130 to 153 inclusive.
+
+-- Delete values for these fields, they are all just scratch data.
+DELETE FROM Issue2FieldValue
+WHERE field_id >= 130 AND field_id <= 153;
+
+-- Delete template values for these fields, they are all just scratch data.
+DELETE FROM Template2ApprovalValue
+WHERE approval_id >= 130 AND approval_id <= 153;
+
+-- Delete the field definitions.  Enum values will be treated as labels.
+DELETE FROM FieldDef
+WHERE id >= 130 AND id <= 153;
+
+-- Invalidate
+INSERT INTO Invalidate (kind, cache_key)
+VALUES ('issue', 0), ('project', 0), ('template', 0);
