@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67f87aa0_3a1809ee",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-06-28T18:49:01Z",
+      "side": 1,
+      "message": "Bugdroid won\u0027t pick this up and post to the bug, usually this is either just the number, or project:number, e.g. chromium:979730.\n\nhttps://cs.chromium.org/chromium/infra/infra/services/bugdroid/log_parser.py?sq\u003dpackage:chromium\u0026dr\u003dCSs\u0026g\u003d0\u0026l\u003d77",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "3df5d3e8801339d44e4cc3e371261f59be6fca47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
