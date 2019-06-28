@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4340b17e_95782394",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-28T01:20:01Z",
+      "side": 1,
+      "message": "I\u0027d like to have tests coverage for all these cases (or at least the ones that actually exist in the wild). Matching autotest enums by hand makes me feel uneasy.",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "e0a314a30bd311a9df25b0233136b852a5f0365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8fc0c91_f5f648bf",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-28T01:20:01Z",
+      "side": 1,
+      "message": "Same goes for the test statuses. I think it\u0027s OK to only test the terminal ones - at least \"WARN\" and \"ERROR\" in addition to \"GOOD\" and \"FAIL\".",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "e0a314a30bd311a9df25b0233136b852a5f0365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
