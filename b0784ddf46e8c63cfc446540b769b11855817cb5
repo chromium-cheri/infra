@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00f7736f_c7642a79",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T19:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffc0834c_2985257f",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f8320fdd_6f910477",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6ed6b93_fc7bdcd0",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T19:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8320fdd_6f910477",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -91,6 +139,54 @@
       "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af8fe040_ee9a193c",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T19:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ace2018_78fba451",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3320413_7088837f",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T19:12:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48e4f287_89376fd3",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -141,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "77ce7f88_10acfd26",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T19:12:03Z",
+      "side": 1,
+      "message": "I made it public now.",
+      "parentUuid": "22f08465_c3c526a1",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1444a29e_bbb1341b",
         "filename": "appengine/findit/model/test/luci_test_test.py",
         "patchSetId": 1
@@ -152,6 +272,30 @@
       "writtenOn": "2019-06-28T04:34:58Z",
       "side": 1,
       "message": "Could you remind me why the variants is a set of tuples? Like what\u0027s the benefit of using tuples instead of lists?",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d896f1c_f4c1a7d7",
+        "filename": "appengine/findit/model/test/luci_test_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T19:12:03Z",
+      "side": 1,
+      "message": "Since disabled_variants is a set we cannot use lists because they are mutable.\nAn alternative would be to have a list of lists. I am open to either or other suggestions.",
+      "parentUuid": "1444a29e_bbb1341b",
       "range": {
         "startLine": 21,
         "startChar": 27,
