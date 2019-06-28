@@ -19,7 +19,8 @@ update-prod: ninjaproto/ninjalog.proto
 
 
 deploy-staging:
-	gae.py upload --app-id chromium-build-stats-staging --app-dir=app/
+	gcloud --project=chromium-build-stats-staging app deploy --promote app/app.yaml
+#	# gae.py upload --app-id chromium-build-stats-staging --app-dir=app/
 
 deploy-prod:
 	gae.py upload --switch --app-id chromium-build-stats --app-dir=app/
