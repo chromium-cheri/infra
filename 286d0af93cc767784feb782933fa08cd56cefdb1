@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "854de10f_0cc64caf",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/scheduler_traffic_split.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-28T22:21:44Z",
+      "side": 1,
+      "message": "Why merge rather than just unmarshal?",
+      "revId": "286d0af93cc767784feb782933fa08cd56cefdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
