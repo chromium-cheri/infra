@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "2f7a7d23_0b3ee340",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T21:31:59Z",
+      "side": 1,
+      "message": "\"Curly braces or the set() function can be used to create sets.\"\n\n{(\u0027os:Mac\u0027, msan: True\u0027), (\u0027os:Linux\u0027,)} is the same as set([(\u0027os:Mac\u0027, msan: True\u0027), (\u0027os:Linux\u0027,)])",
+      "parentUuid": "df7104bc_49f1cf71",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "09d2a0b5_7c14897e",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 2
@@ -59,6 +83,30 @@
       "writtenOn": "2019-06-28T19:58:05Z",
       "side": 1,
       "message": "How large is the data? Is it worth compressing?",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "725052a7_730bffe7",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T21:31:59Z",
+      "side": 1,
+      "message": "The data should be very small.\n\nEspecially Navil should upload a follow-up change to run an analysis on disabled_variants to consolidate the data.",
+      "parentUuid": "09d2a0b5_7c14897e",
       "range": {
         "startLine": 60,
         "startChar": 22,

@@ -305,6 +305,30 @@
       "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5a274a_709575d5",
+        "filename": "appengine/findit/model/test/luci_test_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T21:31:59Z",
+      "side": 1,
+      "message": "Thanks.",
+      "parentUuid": "8d896f1c_f4c1a7d7",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
