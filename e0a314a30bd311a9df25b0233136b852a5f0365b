@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "8c5205c3_822ca8d7",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-28T17:37:10Z",
+      "side": 1,
+      "message": "There\u0027s no test I can add here that will ensure that the enum remains in the same order as the enum in run_suite_common (somebody could equally well flip the order of elements in the autotest codebase). \n\nI could have both this code and run_suite_common derive their enum from a common source, such as a shared proto. But that\u0027s a lot of overhead and not very feasible given the myriad strange ways we distribute autotest code.\n\nI\u0027ll add a comment both here and in run_suite_common that these definitions must be kept in sync (or ideally, never modified at all).",
+      "parentUuid": "96ca36f5_dd67ddd8",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "e0a314a30bd311a9df25b0233136b852a5f0365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8fc0c91_f5f648bf",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
         "patchSetId": 6
