@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b85cce79_f6621920",
+        "filename": "go/src/infra/tricium/appengine/backend/.gcloudignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-28T19:59:46Z",
+      "side": 1,
+      "message": "The person who authored this left Google so shrug.",
+      "parentUuid": "7b6b0c00_2df08730",
+      "revId": "241c00af5027a8d170371377247cc73ae053de2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0afd9a3b_5a06b36e",
         "filename": "go/src/infra/tricium/appengine/backend/.gcloudignore",
         "patchSetId": 3
