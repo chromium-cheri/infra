@@ -10,13 +10,14 @@ import './chops-chart.js';
 const DEFAULT_NUM_DAYS = 90;
 const SECONDS_IN_DAY = 24 * 60 * 60;
 const MAX_QUERY_SIZE = 90;
+const MAX_DISPLAY_LINES = 10;
 const predRangeType = Object.freeze({
   NEXT_MONTH: 0,
   NEXT_QUARTER: 1,
   NEXT_50: 2,
   HIDE: 3,
 });
-const CHART_OPTIONS = {
+let CHART_OPTIONS = {
   animation: false,
   responsive: true,
   title: {
@@ -24,12 +25,18 @@ const CHART_OPTIONS = {
     text: 'Issues over time',
   },
   tooltips: {
-    mode: 'index',
+    mode: 'x',
     intersect: false,
   },
   hover: {
-    mode: 'nearest',
-    intersect: true,
+    mode: 'x',
+    intersect: false,
+  },
+  legend: {
+    display: true,
+    labels: {
+      boxWidth: 15,
+    }
   },
   scales: {
     xAxes: [{
@@ -57,9 +64,9 @@ const CHART_OPTIONS = {
   },
 };
 const COLOR_CHOICES = ['#00838F', '#B71C1C', '#2E7D32', '#00659C',
-  '#5D4037', '#558B2F', '#FF6F00', '#6A1B9A'];
+  '#5D4037', '#558B2F', '#FF6F00', '#6A1B9A', '#880E4F', '#827717'];
 const BG_COLOR_CHOICES = ['#B2EBF2', '#EF9A9A', '#C8E6C9', '#B2DFDB',
-  '#D7CCC8', '#DCEDC8', '#FFECB3', '#E1BEE7'];
+  '#D7CCC8', '#DCEDC8', '#FFECB3', '#E1BEE7', '#F8BBD0', '#E6EE9C'];
 
 export default class MrChart extends LitElement {
   static get properties() {
@@ -123,7 +130,27 @@ export default class MrChart extends LitElement {
       div.section.input {
         padding: 4px 10px;
       }
-      .choice.hidden {
+      input([hidden]) {
+        display: none;
+      }
+      a.menu {
+        font-size: 12px;
+        box-sizing: border-box;
+        text-decoration: none;
+        white-space: nowrap;
+        display: block;
+        width: 100%;
+        padding: 0.25em 8px;
+        transition: 0.2s background ease-in-out;
+      }
+      .menu a {
+        cursor: pointer;
+        color: var(--chops-link-color);
+      }
+      .menu a:hover {
+        background: hsl(0, 0%, 90%);
+      }
+      .choice.transparent {
         background: white;
         border-color: var(--chops-choice-color);
         border-radius: 4px;
@@ -166,38 +193,14 @@ export default class MrChart extends LitElement {
 
   render() {
     const doneLoading = this.progress === 1;
+    this._constructDropdownMenu();
+
     return html`
       <div class="groupBy">
-        <label>Group by label prefix:</label>
-        <div class="section input">
-          <input
-            ?disabled=${!doneLoading}
-            id="labelPrefixInput"
-            type='text'
-            autocomplete=''
-            placeholder=''
-            @focus=${(e) => {
-              if (window._ac_onfocus) {
-                _ac_onfocus(e);
-              }}}
-            @keyup=${this._setLabelPrefix}
-            @blur=${this._setLabelPrefix}
-            @change=${this._setLabelPrefix}
-          />
-        </div>
-        <div class="section">
-          <chops-button class='choice shown' ?disabled=${!doneLoading}
-            @click=${this._fetchData}>Apply</chops-button>
-        </div>
-        <div class="section">
-          <chops-button class='choice hidden'
-            ?disabled=${!doneLoading}
-            @click=${() => {
-              this.shadowRoot.querySelector('#labelPrefixInput').value = '';
-              this.groupBy = '';
-              this._fetchData();
-          }}>Clear</chops-button>
-        </div>
+        <label>Group by</label>
+        <mr-dropdown ?disabled=${!doneLoading} id="groupBy" class="menu" .text=${'None'}>
+          ${this.dropdownHTML}
+        </mr-dropdown>
       </div>
       <chops-chart
         type="line"
@@ -224,6 +227,9 @@ export default class MrChart extends LitElement {
         <p class="warning-message" ?hidden=${!this.dateRangeNotLegal}>
           Your requested date range does not exist.
           Showing ${MAX_QUERY_SIZE} days from end date.
+        </p>
+        <p class="warning-message" ?hidden=${!this.cannedQueryOpen}>
+          Your query scope prevents closed data from showing.
         </p>
         <div class="align">
           <div id="frequency">
@@ -307,6 +313,16 @@ export default class MrChart extends LitElement {
     this.labelPrefix = '';
   }
 
+  // Set dropdown options menu in HTML.
+  async _constructDropdownMenu() {
+    let response = await this._getLabelPrefixes();
+    let dropdownOptions = ['None', 'Component', 'Is open', 'Status'];
+    dropdownOptions = dropdownOptions.concat(response);
+    this.dropdownHTML = html`
+      ${dropdownOptions.map(str => html`<a class='menu'
+        @click=${this._setGroupBy}>${str}</a>`)}`;
+  }
+
   async connectedCallback() {
     super.connectedCallback();
 
@@ -362,6 +378,9 @@ export default class MrChart extends LitElement {
         }
       }
     }
+    // Set canned query flag.
+    this.cannedQueryOpen = (MrChart.getSearchParams().get('can') === '2'
+      && this.groupBy === 'open');
 
     // Reset chart variables except indices.
     this.progress = 0.05;
@@ -421,7 +440,12 @@ export default class MrChart extends LitElement {
     }
     const response = await prpcClient.call('monorail.Issues',
       'IssueSnapshot', message);
-    const issues = response.snapshotCount.reduce((map, curr) => {
+
+    let issues;
+    if (!response.snapshotCount) {
+      issues = new Map();
+    } else {
+      issues = response.snapshotCount.reduce((map, curr) => {
         if (curr.dimension !== undefined) {
           if (this.groupBy === '') {
             map.set('Issue Count', curr.count);
@@ -431,12 +455,29 @@ export default class MrChart extends LitElement {
         }
         return map;
       }, new Map());
+    }
     return {
       date: timestamp * 1000,
       issues: issues,
       unsupportedField: response.unsupportedField,
       searchLimitReached: response.searchLimitReached,
     };
+  }
+
+  // Get prefixes from the set of labels.
+  async _getLabelPrefixes() {
+    const projectRequestMessage = {
+      project_name: this.projectName};
+    const labelsResponse = await prpcClient.call(
+      'monorail.Projects', 'GetLabelOptions', projectRequestMessage);
+    const labelPrefixes = new Set();
+    for (let i = 0; i < labelsResponse.labelOptions.length; i++) {
+      let label = labelsResponse.labelOptions[i].label;
+      if (label.includes('-')) {
+        labelPrefixes.add(label.split('-')[0]);
+      }
+    }
+    return Array.from(labelPrefixes);
   }
 
   _chartData(indices, values) {
@@ -464,6 +505,8 @@ export default class MrChart extends LitElement {
         count++;
       }
     }
+    // Legend display set back to default.
+    CHART_OPTIONS.legend.display = true;
     // Check if any positive valued data exist, if not, draw an array of zeros.
     if (count === values.length) {
       return {
@@ -491,6 +534,7 @@ export default class MrChart extends LitElement {
         fill: false,
       });
     });
+    arrayValues = MrChart.getSortedLines(arrayValues, MAX_DISPLAY_LINES);
     if (this.predRange === predRangeType.HIDE) {
       return {
         type: 'line',
@@ -503,6 +547,12 @@ export default class MrChart extends LitElement {
     let originalData, predictedData, maxData, minData;
     let currColor;
     let currBGColor;
+    // Check if displayed values > MAX_DISPLAY_LINES, hide legend.
+    if (arrayValues.length * 4 > MAX_DISPLAY_LINES) {
+      CHART_OPTIONS.legend.display = false;
+    } else {
+      CHART_OPTIONS.legend.display = true;
+    }
     for (let i = 0; i < arrayValues.length; i++) {
       [originalData, predictedData, maxData, minData] =
         MrChart.getAllData(indices, arrayValues[i]['data'], this.dateRange,
@@ -553,15 +603,25 @@ export default class MrChart extends LitElement {
     };
   }
 
-  // Change label prefix based on input field value.
-  _setLabelPrefix(e) {
-    if (e.target.value !== '') {
-      this.groupBy = 'label';
-      this.labelPrefix = e.target.value;
-    } else {
-      this.groupBy = '';
+  // Change group by based on dropdown menu selection.
+  _setGroupBy(e) {
+    switch(e.target.text) {
+      case 'None':
+        this.groupBy = '';
+        break;
+      case 'Is open':
+        this.groupBy = 'open';
+        break;
+      case 'Component':
+      case 'Status':
+        this.groupBy = e.target.text.toLowerCase();
+        break;
+      default:
+        this.groupBy = 'label';
+        this.labelPrefix = e.target.text;
     }
-    this.dispatchEvent(new CustomEvent('change'));
+    this.shadowRoot.querySelector('#groupBy').text = e.target.text;
+    this._fetchData();
   }
 
   // Change date range and frequency based on button clicked.
@@ -742,6 +802,18 @@ export default class MrChart extends LitElement {
       minData.push({x: predictedIndices[i], y: Math.max(minValues[i], 0)});
     }
     return [originalData, predictedData, maxData, minData]
+  }
+
+  // Sort lines by the most recent data point (in reversed order)
+  // and return top n lines.
+  static getSortedLines(arrayValues, n) {
+    if (n >= arrayValues.length) {
+      return arrayValues;
+    }
+    const sortedValues = arrayValues.slice().sort((arrx, arry) => {
+      return arry.data[arry.data.length-1] - arrx.data[arrx.data.length-1];
+    });
+    return sortedValues.slice(0, n);
   }
 }
 

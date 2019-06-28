@@ -504,5 +504,44 @@ describe('mr-chart', () => {
         assert.isTrue(error[1][0] < result[1][0]);
       });
     });
+
+    describe('getSortedLines', () => {
+      it('return all lines for less than n lines', () => {
+        const arrayValues = [
+          {label: 'line1', data: [0, 0, 1]},
+          {label: 'line2', data: [0, 1, 2]},
+          {label: 'line3', data: [0, 1, 0]},
+          {label: 'line4', data: [4, 0, 3]},
+        ];
+        const expectedValues = [
+          {label: 'line1', data: [0, 0, 1]},
+          {label: 'line2', data: [0, 1, 2]},
+          {label: 'line3', data: [0, 1, 0]},
+          {label: 'line4', data: [4, 0, 3]},
+        ];
+        const actualValues = MrChart.getSortedLines(arrayValues, 4);
+        for (let i = 0; i < 4; i++) {
+          assert.deepEqual(expectedValues[i], actualValues[i]);
+        }
+      });
+
+      it('return top n lines in sorted order for more than n lines',
+        () => {
+          const arrayValues = [
+            {label: 'line1', data: [0, 0, 1]},
+            {label: 'line2', data: [0, 1, 2]},
+            {label: 'line3', data: [0, 1, 0]},
+            {label: 'line4', data: [4, 0, 3]},
+          ];
+          const expectedValues = [
+            {label: 'line4', data: [4, 0, 3]},
+            {label: 'line2', data: [0, 1, 2]},
+          ];
+          const actualValues = MrChart.getSortedLines(arrayValues, 2);
+          for (let i = 0; i < 2; i++) {
+            assert.deepEqual(expectedValues[i], actualValues[i]);
+          }
+        });
+    });
   });
 });
