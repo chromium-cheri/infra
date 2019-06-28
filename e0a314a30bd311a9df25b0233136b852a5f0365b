@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2f6c5a1b_485da455",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-28T05:12:15Z",
+      "side": 1,
+      "message": "The existing tests already test for the behavior that return codes get mapped to an overall status. I disagree that we should add additional tests for each mapping value -- that doesn\u0027t add behavioral coverage, it just adds duplication as then the mapping would effectively be defined in two places that need to be kept mutually updated (the map, and the tests). Same applies for the testStatuses map.\n\nPut another way, the exact contents of this map are, from the perspective of callers to this package, an implementation detail. Callers don\u0027t expect the map values as part of their contract with the library. The tests were intentionally written in a separate package to enforce that they test the public API of the package, not its internal details.",
+      "parentUuid": "4340b17e_95782394",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "e0a314a30bd311a9df25b0233136b852a5f0365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8fc0c91_f5f648bf",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
         "patchSetId": 6
@@ -45,6 +69,30 @@
       "revId": "e0a314a30bd311a9df25b0233136b852a5f0365b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "516e2a3c_56e8d6c6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-28T05:12:15Z",
+      "side": 1,
+      "message": "same as above",
+      "parentUuid": "c8fc0c91_f5f648bf",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "e0a314a30bd311a9df25b0233136b852a5f0365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
