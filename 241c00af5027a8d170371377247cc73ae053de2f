@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "315e88f3_63c0619f",
+        "filename": "go/src/infra/tricium/appengine/backend/.gcloudignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-28T19:05:05Z",
+      "side": 1,
+      "message": "Remove this comment, it\u0027s sounds quite sarcastic. :D",
+      "revId": "241c00af5027a8d170371377247cc73ae053de2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0afd9a3b_5a06b36e",
+        "filename": "go/src/infra/tricium/appengine/backend/.gcloudignore",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-28T19:05:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure about these; anything that is not part of the checkout should probably not be in the gcloudignore, in the sense that \"git status\" should report them.",
+      "revId": "241c00af5027a8d170371377247cc73ae053de2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
