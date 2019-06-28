@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "96ca36f5_dd67ddd8",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-28T17:27:42Z",
+      "side": 1,
+      "message": "My main worry is maintaining right order of elements of the enum. Let\u0027s say codeWarning and codeInfraFailure accidentally get switched inside the iota above. The current test won\u0027t catch it, but from an outside user perspective this will be a regression, as the same test run will go from \"passed\" to \"failed\".",
+      "parentUuid": "2f6c5a1b_485da455",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "e0a314a30bd311a9df25b0233136b852a5f0365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c8fc0c91_f5f648bf",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
         "patchSetId": 6
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "same as above",
       "parentUuid": "c8fc0c91_f5f648bf",
+      "range": {
+        "startLine": 56,
+        "startChar": 4,
+        "endLine": 56,
+        "endChar": 16
+      },
+      "revId": "e0a314a30bd311a9df25b0233136b852a5f0365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3ef47ffc_8b4f5238",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-28T17:27:42Z",
+      "side": 1,
+      "message": "For this case, I agree with your point above - since we\u0027re matching explicit strings rather than an enum order there\u0027s no need to maintain a mapping in two places.",
+      "parentUuid": "516e2a3c_56e8d6c6",
       "range": {
         "startLine": 56,
         "startChar": 4,
