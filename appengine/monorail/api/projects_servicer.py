@@ -165,11 +165,21 @@ class ProjectsServicer(monorail_servicer.MonorailServicer):
 
     label_options = tracker_helpers.GetLabelOptions(
         config, permissions.GetCustomPermissions(project))
-    label_defs = [
-        project_objects_pb2.LabelDef(
-            label=label['name'],
-            docstring=label['doc'])
-        for label in label_options]
+    # Only return prefixes if requests label prefixes.
+    if request.is_prefix:
+        prefix_set = set([
+            label['name'].split('-')[0]
+            for label in label_options
+            if '-' in label['name']])
+        label_defs = [
+            project_objects_pb2.LabelDef(label=label)
+            for label in prefix_set]
+    else:
+        label_defs = [
+            project_objects_pb2.LabelDef(
+                label=label['name'],
+                docstring=label['doc'])
+            for label in label_options]
 
     result = projects_pb2.GetLabelOptionsResponse(
         label_options=label_defs,

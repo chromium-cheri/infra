@@ -691,6 +691,23 @@ class ProjectsServicerTest(unittest.TestCase):
     self.assertEqual(
         sorted(expected_label_names),
         sorted(label.label for label in response.label_options))
+  
+  def testGetLabelOptions_OnlyPrefixes(self):
+    request = projects_pb2.GetLabelOptionsRequest(
+        project_name='proj', is_prefix=True)
+    mc = monorailcontext.MonorailContext(
+        self.services, cnxn=self.cnxn, requester='owner@example.com')
+    response = self.CallWrapped(
+        self.projects_svcr.GetLabelOptions, mc, request)
+
+    expected_label_names = list(set([
+        label[0].split('-')[0]
+        for label in tracker_constants.DEFAULT_WELL_KNOWN_LABELS
+        if '-' in label[0]]))
+    expected_label_names += ['Restrict']
+    self.assertEqual(
+        sorted(expected_label_names),
+        sorted(label.label for label in response.label_options))
 
   def testGetLabelOptions_CustomPermissions(self):
     self.project.extra_perms = [
