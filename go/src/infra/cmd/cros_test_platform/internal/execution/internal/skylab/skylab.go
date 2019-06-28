@@ -7,15 +7,20 @@
 package skylab
 
 import (
+	"bytes"
 	"context"
 	"time"
 
+	"github.com/golang/protobuf/jsonpb"
+
 	build_api "go.chromium.org/chromiumos/infra/proto/go/chromite/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_test_runner"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/isolated"
 	"go.chromium.org/luci/swarming/proto/jsonrpc"
 
 	"infra/cmd/cros_test_platform/internal/execution/isolate"
@@ -25,6 +30,8 @@ import (
 	"infra/libs/skylab/request"
 	"infra/libs/skylab/worker"
 )
+
+const resultsFileName = "results.json"
 
 // TaskSet encapsulates the running state of a set of tasks, to satisfy
 // a Skylab Execution.
@@ -80,6 +87,7 @@ type attempt struct {
 	taskID    string
 	completed bool
 	state     jsonrpc.TaskState
+	result    *skylab_test_runner.Result_Autotest
 }
 
 // NewTaskSet creates a new TaskSet.
@@ -106,7 +114,7 @@ func (r *TaskSet) LaunchAndWait(ctx context.Context, swarming swarming.Client, i
 		return err
 	}
 
-	return r.wait(ctx, swarming)
+	return r.wait(ctx, swarming, isolate)
 }
 
 var isClientTest = map[build_api.AutotestTest_ExecutionEnvironment]bool{
@@ -136,9 +144,9 @@ func (r *TaskSet) launch(ctx context.Context, swarming swarming.Client) error {
 	return nil
 }
 
-func (r *TaskSet) wait(ctx context.Context, swarming swarming.Client) error {
+func (r *TaskSet) wait(ctx context.Context, swarming swarming.Client, isolate isolate.Getter) error {
 	for {
-		complete, err := r.tick(ctx, swarming)
+		complete, err := r.tick(ctx, swarming, isolate)
 		if complete || err != nil {
 			return err
 		}
@@ -151,7 +159,7 @@ func (r *TaskSet) wait(ctx context.Context, swarming swarming.Client) error {
 	}
 }
 
-func (r *TaskSet) tick(ctx context.Context, client swarming.Client) (complete bool, err error) {
+func (r *TaskSet) tick(ctx context.Context, client swarming.Client, isolate isolate.Getter) (complete bool, err error) {
 	complete = true
 
 	for _, testRun := range r.testRuns {
@@ -162,21 +170,26 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client) (complete bo
 
 		results, err := client.GetResults(ctx, []string{attempt.taskID})
 		if err != nil {
-			return false, errors.Annotate(err, "wait for tests").Err()
+			return false, errors.Annotate(err, "wait for task %s", attempt.taskID).Err()
 		}
 
 		result, err := unpackResult(results, attempt.taskID)
 		if err != nil {
-			return false, errors.Annotate(err, "wait for tests").Err()
+			return false, errors.Annotate(err, "wait for task %s", attempt.taskID).Err()
 		}
 
 		state, err := swarming.AsTaskState(result.State)
 		if err != nil {
-			return false, errors.Annotate(err, "wait for tests").Err()
+			return false, errors.Annotate(err, "wait for task %s", attempt.taskID).Err()
 		}
 		attempt.state = state
 
 		if !swarming.UnfinishedTaskStates[state] {
+			r, err := getVerdict(ctx, result.OutputsRef, isolate)
+			if err != nil {
+				return false, errors.Annotate(err, "wait for task %s", attempt.taskID).Err()
+			}
+			attempt.result = r
 			attempt.completed = true
 			continue
 		}
@@ -186,6 +199,36 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client) (complete bo
 	}
 
 	return complete, nil
+}
+
+func getVerdict(ctx context.Context, outputRef *swarming_api.SwarmingRpcsFilesRef, getter isolate.Getter) (*skylab_test_runner.Result_Autotest, error) {
+	if outputRef == nil {
+		return nil, errors.Reason("get result: nil output ref").Err()
+	}
+	// TODO(akeshet): This call can't be right for the following reasons:
+	// 1) We aren't specifing a specific file path (but I don't see an
+	//   way to do so in the isolate service, yet).
+	// 2) We are ignoring outputRef.Isolatedserver and outputRef.Namespace;
+	//    but the former would seemingly be needed at isolate.Client creation
+	//    time.
+	content, err := getter.GetFile(ctx, isolated.HexDigest(outputRef.Isolated), resultsFileName)
+	if err != nil {
+		return nil, errors.Annotate(err, "get result").Err()
+	}
+
+	var result skylab_test_runner.Result
+
+	err = jsonpb.Unmarshal(bytes.NewReader(content), &result)
+	if err != nil {
+		return nil, errors.Annotate(err, "get result").Err()
+	}
+
+	a := result.GetAutotestResult()
+	if a == nil {
+		return nil, errors.Reason("get result: no autotest result; other harnesses not yet supported").Err()
+	}
+
+	return a, nil
 }
 
 func toInventoryLabels(deps []*build_api.AutotestTaskDependency) inventory.SchedulableLabels {
@@ -229,13 +272,20 @@ func (r *TaskSet) Response(swarming swarming.URLer) *steps.ExecuteResponse {
 	resp := &steps.ExecuteResponse{}
 	for _, test := range r.testRuns {
 		for _, attempt := range test.attempts {
+			if attempt.result == nil {
+				// TODO(akeshet): Respect tasks with no result (probably still
+				// running) in the overall verdict of the total response.
+				continue
+			}
+			// TODO(akeshet): Respect attempt.result.Incomplete, which should cause
+			// task to be considered a failure regardless of verdict of those
+			// tests that completed.
+			verdict := flattenVerdict(attempt.result.TestCases)
 			resp.TaskResults = append(resp.TaskResults, &steps.ExecuteResponse_TaskResult{
 				Name: test.test.Name,
 				State: &test_platform.TaskState{
 					LifeCycle: taskStateToLifeCycle[attempt.state],
-					// TODO(akeshet): Determine a way to extract and identify
-					// test verdicts.
-					Verdict: test_platform.TaskState_VERDICT_NO_VERDICT,
+					Verdict:   verdict,
 				},
 				TaskId:  attempt.taskID,
 				TaskUrl: swarming.GetTaskURL(attempt.taskID),
@@ -243,4 +293,22 @@ func (r *TaskSet) Response(swarming swarming.URLer) *steps.ExecuteResponse {
 		}
 	}
 	return resp
+}
+
+func flattenVerdict(tests []*skylab_test_runner.Result_Autotest_TestCase) test_platform.TaskState_Verdict {
+	// By default (if no test cases ran), then there is no verdict.
+	verdict := test_platform.TaskState_VERDICT_NO_VERDICT
+	for _, c := range tests {
+		switch c.Verdict {
+		case skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL:
+			// Any case failing means the flat verdict is a failure.
+			return test_platform.TaskState_VERDICT_FAILED
+		case skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS:
+			// Otherwise, at least 1 passing verdict means a pass.
+			verdict = test_platform.TaskState_VERDICT_PASSED
+		case skylab_test_runner.Result_Autotest_TestCase_VERDICT_UNDEFINED:
+			// Undefined verdicts do not affect flat verdict.
+		}
+	}
+	return verdict
 }
