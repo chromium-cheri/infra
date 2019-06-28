@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b866963c_a52dbad8",
+        "filename": "go/src/infra/tools/vpython/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-06-28T00:38:03Z",
+      "side": 1,
+      "message": "I chose argv[0] over os.Executable to allow the following:\n\n  ln -s vpython vpython3\n  ./vpython3\n\nos.Executable would think it\u0027s vpython. On Windows it probably has to be copied regardless though.",
+      "revId": "7732b59b3a3e6ce13e479279a359d274420ac683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
