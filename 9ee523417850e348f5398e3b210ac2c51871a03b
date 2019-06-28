@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f672899b_7a1d67a0",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-28T00:27:29Z",
+      "side": 1,
+      "message": "It\u0027s a good idea to keep this here, just in case there is ever a defect that causes data loss, we can look at recent logs.",
+      "revId": "9ee523417850e348f5398e3b210ac2c51871a03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27919961_929d2391",
+        "filename": "appengine/monorail/services/features_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-06-28T00:27:29Z",
+      "side": 1,
+      "message": "Why delete all and then reinsert the kept rules?  It seems like it would be saver to iterate over deleted_rows to delete each one.  There\u0027s no convenient way to delete all of them with one call, but the number of rules to delete should be small enough to loop over.",
+      "revId": "9ee523417850e348f5398e3b210ac2c51871a03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
