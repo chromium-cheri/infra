@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39aa5d4e_5aed6d80",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-28T19:58:05Z",
+      "side": 1,
+      "message": "It seems that this model should be projects generic, so I\u0027d avoid hard-codings in this file, if you do want to set chromium as default somewhere, it\u0027s better to be at the caller site.",
+      "range": {
+        "startLine": 30,
+        "startChar": 36,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df7104bc_49f1cf71",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-28T19:58:05Z",
+      "side": 1,
+      "message": "{ seems to indicate a dictionary, maybe you want to use (?",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "09d2a0b5_7c14897e",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-28T19:58:05Z",
+      "side": 1,
+      "message": "How large is the data? Is it worth compressing?",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4f4d291_016c5c03",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-28T19:58:05Z",
+      "side": 1,
+      "message": "Same here",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b14bcc2_b72c39ff",
+        "filename": "appengine/findit/model/test/luci_test_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-28T19:58:05Z",
+      "side": 1,
+      "message": "Nice! Very solid set of tests!",
+      "range": {
+        "startLine": 9,
+        "startChar": 6,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
