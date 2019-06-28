@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7c5613e3_b3103dd1",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T20:07:51Z",
+      "side": 1,
+      "message": "Do you think it would be possible to accomplish the whole SQL statement without this outer query? Since `SELECT * FROM (subquery)` is basically a noop.",
+      "range": {
+        "startLine": 365,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 65
+      },
+      "revId": "71d1e9ed48c45c42dc9ed7e091b7c8b00d25f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70687377_11b72bd7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T20:07:51Z",
+      "side": 1,
+      "message": "This should still be const (the const only means the pointer to the object is constant, not the contents of the object)",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 3
+      },
+      "revId": "71d1e9ed48c45c42dc9ed7e091b7c8b00d25f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e6643d1_9f288054",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T20:07:51Z",
+      "side": 1,
+      "message": "Can this be just input[hidden]?",
+      "range": {
+        "startLine": 133,
+        "startChar": 6,
+        "endLine": 133,
+        "endChar": 21
+      },
+      "revId": "71d1e9ed48c45c42dc9ed7e091b7c8b00d25f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae411323_8e6da6a7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T20:07:51Z",
+      "side": 1,
+      "message": "I would have this return the html instead of setting it on `this`, e.g.:\n\nconst dropdownHTML \u003d this._constructDropdownMenu();\n\n... (below) ...\n\n${dropdownHTML}",
+      "range": {
+        "startLine": 196,
+        "startChar": 4,
+        "endLine": 196,
+        "endChar": 34
+      },
+      "revId": "71d1e9ed48c45c42dc9ed7e091b7c8b00d25f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e505697e_ce677edd",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T20:07:51Z",
+      "side": 1,
+      "message": "Maybe \"closed issues\" to be more specific?",
+      "range": {
+        "startLine": 232,
+        "startChar": 43,
+        "endLine": 232,
+        "endChar": 47
+      },
+      "revId": "71d1e9ed48c45c42dc9ed7e091b7c8b00d25f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c34f13a_372e74ac",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T20:07:51Z",
+      "side": 1,
+      "message": "Nit: might be nicer to break this out into more lines:\n\nconst dropdownOptionsHTML \u003d dropdownOptions.map(str \u003d\u003e (\n  html`\u003ca\u003e ... \u003c/a\u003e`\n));\nthis.dropdownHTML \u003d html`${dropdownOptionsHTML}`;",
+      "range": {
+        "startLine": 322,
+        "startChar": 6,
+        "endLine": 323,
+        "endChar": 50
+      },
+      "revId": "71d1e9ed48c45c42dc9ed7e091b7c8b00d25f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08dd1630_dad48766",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T20:07:51Z",
+      "side": 1,
+      "message": "Does this mean in chronological or reverse chronological order?",
+      "range": {
+        "startLine": 807,
+        "startChar": 19,
+        "endLine": 807,
+        "endChar": 65
+      },
+      "revId": "71d1e9ed48c45c42dc9ed7e091b7c8b00d25f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b0d772b_0d4e716d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T20:07:51Z",
+      "side": 1,
+      "message": "Nit: maybe arrX and arrY?",
+      "range": {
+        "startLine": 813,
+        "startChar": 51,
+        "endLine": 813,
+        "endChar": 61
+      },
+      "revId": "71d1e9ed48c45c42dc9ed7e091b7c8b00d25f5da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
