@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "09aff273_0e0af779",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-28T19:33:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "420600f6_83494a66",
+      "revId": "4c3c1e0bfaca8566928f063aa294e4c21bfb9339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "363f6ba9_6a74be1e",
         "filename": "appengine/monorail/framework/deleteusers.py",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "4c3c1e0bfaca8566928f063aa294e4c21bfb9339",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a2ada43_f0aa43be",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-06-28T19:33:08Z",
+      "side": 1,
+      "message": "The number of deleted users will be limited by fetchWipeoutDeletedUsersTask which fetches the list of users we need to delete and splits that full list into smaller lists of size n. and this deleteUsersTask will be called once for each of the smaller lists.\nBut we can also check that the emails list here falls under some set limit.",
+      "parentUuid": "363f6ba9_6a74be1e",
+      "revId": "4c3c1e0bfaca8566928f063aa294e4c21bfb9339",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
