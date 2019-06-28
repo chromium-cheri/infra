@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "e43077e9_5c0ae157",
+        "filename": "appengine/findit/services/disabled_tests/disabled_tests.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T03:45:05Z",
+      "side": 1,
+      "message": "Nit: remove the brackets?",
+      "range": {
+        "startLine": 4,
+        "startChar": 35,
+        "endLine": 4,
+        "endChar": 44
+      },
+      "revId": "d889c65298cde50061b1b5b2509716428f7bd5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ef9b228d_ed7c714d",
         "filename": "appengine/findit/services/disabled_tests/disabled_tests.sql",
         "patchSetId": 3
