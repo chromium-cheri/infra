@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ab57784_30393662",
+        "filename": "appengine/monorail/api/api_proto/projects.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T23:20:15Z",
+      "side": 1,
+      "message": "Maybe this should be `only_prefixes`?",
+      "range": {
+        "startLine": 99,
+        "startChar": 7,
+        "endLine": 99,
+        "endChar": 16
+      },
+      "revId": "25439e1dd122dcc114cd1be842cceea7700ab208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0aaeb9c0_b0c7f3b6",
+        "filename": "appengine/monorail/api/projects_servicer.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-06-28T23:20:15Z",
+      "side": 1,
+      "message": "Do we have a standard way of splitting out prefixes from labels anywhere in Monorail? Feels like we should. This could be an opportunity to add one?",
+      "range": {
+        "startLine": 170,
+        "startChar": 8,
+        "endLine": 173,
+        "endChar": 37
+      },
+      "revId": "25439e1dd122dcc114cd1be842cceea7700ab208",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
