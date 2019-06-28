@@ -50,7 +50,6 @@ func TestCopyrightChecker(t *testing.T) {
 			EndLine:   1,
 			StartChar: 0,
 			EndChar:   1,
-			Url:       "https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers",
 		})
 	})
 
@@ -73,7 +72,6 @@ func TestCopyrightChecker(t *testing.T) {
 			EndLine:   1,
 			StartChar: 0,
 			EndChar:   1,
-			Url:       "https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers",
 		})
 	})
 
@@ -88,7 +86,6 @@ func TestCopyrightChecker(t *testing.T) {
 			EndLine:   1,
 			StartChar: 0,
 			EndChar:   1,
-			Url:       "https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers",
 		})
 	})
 }

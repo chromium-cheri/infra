@@ -142,7 +142,6 @@ func missingCopyrightComment(path string) *tricium.Data_Comment {
 		StartLine: int32(1),
 		EndLine:   int32(1),
 		EndChar:   int32(1),
-		Url:       "https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers",
 	}
 }
 
@@ -154,7 +153,6 @@ func incorrectCopyrightComment(path string) *tricium.Data_Comment {
 		StartLine: int32(1),
 		EndLine:   int32(1),
 		EndChar:   int32(1),
-		Url:       "https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers",
 	}
 }
 
@@ -166,6 +164,5 @@ func oldCopyrightComment(path string) *tricium.Data_Comment {
 		StartLine: int32(1),
 		EndLine:   int32(1),
 		EndChar:   int32(1),
-		Url:       "https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers",
 	}
 }

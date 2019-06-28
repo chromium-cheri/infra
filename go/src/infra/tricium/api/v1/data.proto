@@ -152,10 +152,6 @@ message Data {
     // review comment.
     string message = 3;
 
-    // URL to more information. Use this field to keep the message of the
-    // comment short.
-    string url = 4;
-
     // Path to the file this comment is for.
     //
     // If this path is the empty string, then the comment is on the commit
