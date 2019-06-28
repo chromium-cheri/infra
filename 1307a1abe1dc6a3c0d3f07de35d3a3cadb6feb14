@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "6d1ad896_470b2c7e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-06-28T20:03:04Z",
+      "side": 1,
+      "message": "Why are there spaces?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 4
+      },
+      "revId": "1307a1abe1dc6a3c0d3f07de35d3a3cadb6feb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a658b421_fc9c4f02",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 13
