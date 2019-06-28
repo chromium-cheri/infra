@@ -991,10 +991,12 @@ assert_called_once_with(self.cnxn, user_id=user_ids, commit=commit, limit=50)
     hotlist2 = fake.Hotlist(hotlist_name='name', hotlist_id=223,
                             owner_ids=[222], editor_ids=[111, 333])
     delete_hotlists = [hotlist2.hotlist_id]
-    hotlists_by_id = {hotlist1.hotlist_id: hotlist1,
-                      hotlist2.hotlist_id: hotlist2}
+    hotlists_by_user_id = {
+        111: [hotlist1, hotlist2],
+        222: [hotlist1, hotlist2],
+        333: [hotlist1, hotlist2]}
     self.features_service.LookupUserHotlists = mock.Mock(
-        return_value=hotlists_by_id)
+        return_value=hotlists_by_user_id)
 
     # User 333 already has a hotlist named 'name'.
     def side_effect(_cnxn, hotlist_names, owner_ids):

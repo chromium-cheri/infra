@@ -1060,7 +1060,12 @@ class FeaturesService(object):
     changes to in-memory data.
     """
     # Transfer hotlist ownership to editors, if possible.
-    hotlists_by_id = self.LookupUserHotlists(cnxn, user_ids)
+    hotlists_by_user_id = self.LookupUserHotlists(cnxn, user_ids)
+    hotlists_by_id = {}
+    for user_id, hotlists in hotlists_by_user_id.items():
+      for hotlist in hotlists:
+        if hotlist not in hotlists_by_id:
+          hotlists_by_id[hotlist.hotlist_id] = hotlist
     hotlists_to_delete = []
     for hotlist_id, hotlist in hotlists_by_id.items():
       # One of the users to be deleted is an owner of hotlist.
