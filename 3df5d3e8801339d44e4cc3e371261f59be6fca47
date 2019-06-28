@@ -22,6 +22,30 @@
       "revId": "3df5d3e8801339d44e4cc3e371261f59be6fca47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "503f3863_247d7982",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2019-06-28T18:53:59Z",
+      "side": 1,
+      "message": "Good to know! Thanks :)",
+      "parentUuid": "67f87aa0_3a1809ee",
+      "range": {
+        "startLine": 14,
+        "startChar": 5,
+        "endLine": 14,
+        "endChar": 17
+      },
+      "revId": "3df5d3e8801339d44e4cc3e371261f59be6fca47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
