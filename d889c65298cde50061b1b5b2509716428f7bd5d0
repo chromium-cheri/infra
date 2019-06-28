@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d9cf556_a09c968f",
+        "filename": "appengine/findit/services/disabled_tests/disabled_tests.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T18:22:02Z",
+      "side": 1,
+      "message": "Removed them.\n\nI was trying to keep consistent with the style of \nhttps://osscs.corp.google.com/chromium/codesearch/infra/infra/+/master:appengine/findit/services/flake_detection/flaky_tests.hidden_flakes.sql\n\nHowever after looking through all the other files in the directory, I see that the hidden_flakes query is the only one that has that leading white space.",
+      "parentUuid": "be251706_21dcf3af",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 2
+      },
+      "revId": "d889c65298cde50061b1b5b2509716428f7bd5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e36a3ec9_9fbf2dbd",
         "filename": "appengine/findit/services/disabled_tests/disabled_tests.sql",
         "patchSetId": 3
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "b36244df_77a75bc8",
+        "filename": "appengine/findit/services/disabled_tests/disabled_tests.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T18:22:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e43077e9_5c0ae157",
+      "range": {
+        "startLine": 4,
+        "startChar": 35,
+        "endLine": 4,
+        "endChar": 44
+      },
+      "revId": "d889c65298cde50061b1b5b2509716428f7bd5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6f74f0f9_ea4b8e84",
+        "filename": "appengine/findit/services/disabled_tests/disabled_tests.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T18:22:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e36a3ec9_9fbf2dbd",
+      "range": {
+        "startLine": 4,
+        "startChar": 44,
+        "endLine": 4,
+        "endChar": 47
+      },
+      "revId": "d889c65298cde50061b1b5b2509716428f7bd5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ef9b228d_ed7c714d",
         "filename": "appengine/findit/services/disabled_tests/disabled_tests.sql",
         "patchSetId": 3
@@ -91,6 +163,30 @@
       "revId": "d889c65298cde50061b1b5b2509716428f7bd5d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b04d2ab6_c46b1634",
+        "filename": "appengine/findit/services/disabled_tests/disabled_tests.sql",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-28T18:22:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ef9b228d_ed7c714d",
+      "range": {
+        "startLine": 15,
+        "startChar": 55,
+        "endLine": 15,
+        "endChar": 69
+      },
+      "revId": "d889c65298cde50061b1b5b2509716428f7bd5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
