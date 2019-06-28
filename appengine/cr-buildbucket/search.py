@@ -16,6 +16,7 @@ from protorpc import messages
 from components import utils
 
 from proto import common_pb2
+from proto import build_pb2
 import buildtags
 import config
 import errors
@@ -63,6 +64,7 @@ def fetch_page_async(query, page_size, start_cursor, predicate=None):
     # entities, and the user will never see them.
     to_fetch = page_size - len(entities)
 
+    logging.debug('fetch_page: ds query: %s', query)
     page, curs, more = yield query.fetch_page_async(to_fetch, start_cursor=curs)
     pages += 1
     for entity in page:
@@ -75,8 +77,8 @@ def fetch_page_async(query, page_size, start_cursor, predicate=None):
     if not more:
       break
   logging.debug(
-      'fetch_page: fetched %d pages in %dms, skipped %d entities', pages,
-      (utils.utcnow() - started).total_seconds() * 1000, skipped
+    'fetch_page: %dms ellapsed ',
+    (utils.utcnow() - started).total_seconds() * 1000,
   )
 
   curs_str = None
@@ -127,6 +129,7 @@ class Query(object):
       self,
       project=None,
       bucket_ids=None,
+      builder=None,
       tags=None,
       status=None,
       result=None,
@@ -147,10 +150,12 @@ class Query(object):
 
     Args:
       project (str): project id to search in.
-        Mutually exclusive with bucket_ids.
+        Mutually exclusive with bucket_ids and builder_id.
       bucket_ids (list of str): a list of bucket_ids to search in.
         A build must be in one of the buckets.
-        Mutually exclusive with project.
+        Mutually exclusive with project and builder_id.
+      builder (str): builder name, e.g. "linux-rel".
+        Requires bucket_ids.
       tags (list of str): a list of tags that a build must have.
         All of the |tags| must be present in a build.
       status (StatusFilter or common_pb2.Status): build status.
@@ -175,6 +180,7 @@ class Query(object):
     """
     self.project = project
     self.bucket_ids = bucket_ids
+    self.builder = builder
     self.tags = tags
     self.status = status
     self.result = result
@@ -217,6 +223,7 @@ class Query(object):
     assert isinstance(self.status, (type(None), StatusFilter, int)), self.status
     assert isinstance(self.bucket_ids, (type(None), list)), self.bucket_ids
     assert not (self.bucket_ids and self.project)
+    assert not self.builder or self.bucket_ids
 
     buildtags.validate_tags(self.tags, 'search')
 
@@ -240,6 +247,18 @@ class Query(object):
       return (self.build_low, self.build_high)
     else:
       return model.build_id_range(self.create_time_low, self.create_time_high)
+
+  def expand_builder_ids(self):
+    """Expands bucket_ids and builder name to a list of builder id string."""
+    builder_ids = []
+    for bucket_id in self.bucket_ids:
+      project, bucket = config.parse_bucket_id(bucket_id)
+      builder_ids.append(config.builder_id_string(build_pb2.BuilderID(
+        project=project,
+        bucket=bucket,
+        builder=self.builder,
+      )))
+    return builder_ids
 
 
 @ndb.tasklet
@@ -390,7 +409,10 @@ def _query_search_async(q):
     dq = dq.filter(model.Build.experimental == False)
 
   if q.bucket_ids and not check_buckets_locally:
-    dq = dq.filter(model.Build.bucket_id.IN(q.bucket_ids))
+    if q.builder:
+      dq = dq.filter(model.Build.builder_id.IN(q.expand_builder_ids()))
+    else:
+      dq = dq.filter(model.Build.bucket_id.IN(q.bucket_ids))
 
   id_low, id_high = q.get_create_time_order_build_id_range()
   if id_low is not None:
@@ -409,6 +431,8 @@ def _query_search_async(q):
       return False  # pragma: no cover
     if q.bucket_ids and build.bucket_id not in q.bucket_ids:
       return False
+    if q.builder and build.proto.builder.builder != q.builder:
+      return False  # pragma: no cover
     if not _between(build.create_time, q.create_time_low, q.create_time_high):
       return False  # pragma: no cover
     return True
@@ -540,6 +564,7 @@ def _tag_index_search_async(q):
       # TODO(crbug.com/851036): use e.bucket_id to filter by project before
       # fetching a build.
       ('project', q.project),
+      ('builder', q.builder),
   ]
   scalar_filters = [(a, v) for a, v in scalar_filters if v is not None]
   if not q.status_is_legacy:
