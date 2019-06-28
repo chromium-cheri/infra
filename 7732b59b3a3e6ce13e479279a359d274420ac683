@@ -16,6 +16,24 @@
       "revId": "7732b59b3a3e6ce13e479279a359d274420ac683",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad9957cb_e3630bb4",
+        "filename": "go/src/infra/tools/vpython/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-06-28T06:05:37Z",
+      "side": 1,
+      "message": "Good call",
+      "parentUuid": "b866963c_a52dbad8",
+      "revId": "7732b59b3a3e6ce13e479279a359d274420ac683",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
