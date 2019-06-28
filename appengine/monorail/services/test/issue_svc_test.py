@@ -277,6 +277,17 @@ class IssueTwoLevelCacheTest(unittest.TestCase):
       self.dangling_relation_rows, self.phase_rows, self.approvalvalue_rows,
       self.av_approver_rows)
 
+  def testDeserializeIssues_ExternalMergedInto(self):
+    """_DeserializeIssues handles external mergedinto refs correctly."""
+    dangling_relation_rows = self.dangling_relation_rows + [
+        (78901, None, None, 'b/1234567', 'mergedinto')]
+    issue_dict = self.issue_2lc._DeserializeIssues(
+        self.cnxn, self.issue_rows, self.summary_rows, self.label_rows,
+        self.component_rows, self.cc_rows, self.notify_rows,
+        self.fieldvalue_rows, self.relation_rows, dangling_relation_rows,
+        self.phase_rows, self.approvalvalue_rows, self.av_approver_rows)
+    self.assertEqual('b/1234567', issue_dict[78901].merged_into_external)
+
   def SetUpFetchItems(self, issue_ids):
     shard_id = None
     self.issue_service.issue_tbl.Select(
@@ -974,6 +985,10 @@ class IssueServiceTest(unittest.TestCase):
     self.mox.ReplayAll()
     self.services.issue._UpdateIssuesRelation(self.cnxn, [issue], commit=False)
     self.mox.VerifyAll()
+
+  def testUpdateIssuesRelation_MergedIntoExternal(self):
+    # TODO(CL): Write this test.
+    pass
 
   @patch('time.time')
   def testUpdateIssueStructure(self, mockTime):
