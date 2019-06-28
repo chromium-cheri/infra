@@ -97,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "9429d7ce_2d8c810c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-06-28T17:45:37Z",
+      "side": 1,
+      "message": "Also added a pasted code snippet here to reassure the reader that my enum is the same as the python one.",
+      "parentUuid": "8c5205c3_822ca8d7",
+      "range": {
+        "startLine": 41,
+        "startChar": 4,
+        "endLine": 41,
+        "endChar": 22
+      },
+      "revId": "e0a314a30bd311a9df25b0233136b852a5f0365b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8fc0c91_f5f648bf",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
         "patchSetId": 6
