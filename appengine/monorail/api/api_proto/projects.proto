@@ -94,9 +94,10 @@ message GetVisibleMembersResponse {
 }
 
 
-// Next available tag: 3
+// Next available tag: 4
 message GetLabelOptionsRequest {
   string project_name = 2;
+  bool is_prefix = 3;
 }
 
 
