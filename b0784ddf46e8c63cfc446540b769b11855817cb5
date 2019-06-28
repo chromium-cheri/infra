@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ffc0834c_2985257f",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T04:34:58Z",
+      "side": 1,
+      "message": "Nit: Add comment. You can refer to flake.py",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8320fdd_6f910477",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T04:34:58Z",
+      "side": 1,
+      "message": "nit: your example is a set of lists?",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 24
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48e4f287_89376fd3",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T04:34:58Z",
+      "side": 1,
+      "message": "Since we want to use analysis to consolidate variants, I suggest to update the comment now.",
+      "range": {
+        "startLine": 28,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 54
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ace2018_78fba451",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T04:34:58Z",
+      "side": 1,
+      "message": "nit: remove?",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 7
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acea07a0_8972a2a9",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T04:34:58Z",
+      "side": 1,
+      "message": "How about \n\nreturn cls.get_by_id(cls._GetId(normalized_step_name, normalized_test_name, luci_project))\n\nso _CreateKey can be removed",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 0
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1444a29e_bbb1341b",
+        "filename": "appengine/findit/model/test/luci_test_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-06-28T04:34:58Z",
+      "side": 1,
+      "message": "Could you remind me why the variants is a set of tuples? Like what\u0027s the benefit of using tuples instead of lists?",
+      "range": {
+        "startLine": 21,
+        "startChar": 27,
+        "endLine": 21,
+        "endChar": 55
+      },
+      "revId": "b0784ddf46e8c63cfc446540b769b11855817cb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
