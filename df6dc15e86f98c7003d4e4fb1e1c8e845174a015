@@ -93,6 +93,30 @@
       "revId": "df6dc15e86f98c7003d4e4fb1e1c8e845174a015",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af23fad5_d55138b6",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/tbr_rules.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-06-28T20:39:58Z",
+      "side": 1,
+      "message": "if err :\u003d blah(); err !\u003d nil {\n  // err is defined in this {} block\n}",
+      "parentUuid": "3b584ccb_62911793",
+      "range": {
+        "startLine": 94,
+        "startChar": 3,
+        "endLine": 95,
+        "endChar": 18
+      },
+      "revId": "df6dc15e86f98c7003d4e4fb1e1c8e845174a015",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
