@@ -23,15 +23,21 @@ const FETCH_FIELDS_LIST_START = 'project/FETCH_FIELDS_LIST_START';
 const FETCH_FIELDS_LIST_SUCCESS = 'project/FETCH_FIELDS_LIST_SUCCESS';
 const FETCH_FIELDS_LIST_FAILURE = 'project/FECTH_FIELDS_LIST_FAILURE';
 
+const FETCH_LABEL_OPTIONS_START = 'project/FETCH_LABEL_OPTIONS_START';
+const FETCH_LABEL_OPTIONS_SUCCESS = 'project/FETCH_LABEL_OPTIONS_SUCCESS';
+const FETCH_LABEL_OPTIONS_FAILURE = 'project/FECTH_LABEL_OPTIONS_FAILURE';
+
 /* State Shape
 {
   config: Object,
   templates: Array,
   fieldsList: Array,
+  labelOptions: Array,
   requests: {
     fetchConfig: Object,
     fetchTemplates: Object,
     fetchFieldsList: Object,
+    fetchLabelOptions: Object,
   },
 }
 */
@@ -53,6 +59,10 @@ const fieldsListReducer = createReducer([], {
   [FETCH_FIELDS_LIST_SUCCESS]: (_state, action) => action.fieldsList,
 });
 
+const labelOptionsReducer = createReducer([], {
+  [FETCH_LABEL_OPTIONS_SUCCESS]: (_state, action) => action.labelOptions,
+});
+
 const requestsReducer = combineReducers({
   fetchConfig: createRequestReducer(
     FETCH_CONFIG_START, FETCH_CONFIG_SUCCESS, FETCH_CONFIG_FAILURE),
@@ -62,6 +72,10 @@ const requestsReducer = combineReducers({
     FETCH_FIELDS_LIST_START,
     FETCH_FIELDS_LIST_SUCCESS,
     FETCH_FIELDS_LIST_FAILURE),
+  fetchLabelOptions: createRequestReducer(
+    FETCH_LABEL_OPTIONS_START,
+    FETCH_LABEL_OPTIONS_SUCCESS,
+    FETCH_LABEL_OPTIONS_FAILURE),
 });
 
 export const reducer = combineReducers({
@@ -69,11 +83,13 @@ export const reducer = combineReducers({
   templates: templatesReducer,
   requests: requestsReducer,
   fieldsList: fieldsListReducer,
+  labelOptions: labelOptionsReducer,
 });
 
 // Selectors
 export const project = (state) => state.project;
 export const fieldsList = (state) => state.project.fieldsList;
+export const labelOptions = (state) => state.project.labelOptions;
 export const config = createSelector(project, (project) => project.config);
 
 // Look up components by path.
@@ -227,3 +243,21 @@ export const fetchFieldsList = (projectName) => async (dispatch) => {
     dispatch({type: FETCH_FIELDS_LIST_FAILURE});
   }
 };
+
+export const fetchLabelOptions = (projectName, isPrefix) =>
+  async (dispatch) => {
+    dispatch({type: FETCH_LABEL_OPTIONS_START});
+
+    try {
+      const resp = await prpcClient.call(
+        'monorail.Projects', 'GetLabelOptions', {
+          projectName: projectName,
+          isPrefix: isPrefix,
+        }
+      );
+      const labelOptions = (resp.labelOptions || []);
+      dispatch({type: FETCH_LABEL_OPTIONS_SUCCESS, labelOptions});
+    } catch (error) {
+      dispatch({type: FETCH_LABEL_OPTIONS_FAILURE});
+    }
+  };
