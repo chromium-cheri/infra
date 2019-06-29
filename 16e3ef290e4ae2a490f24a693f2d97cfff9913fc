@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9bef868f_872681af",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-29T00:20:32Z",
+      "side": 1,
+      "message": "add authcli.Flags here too (https://chromium.googlesource.com/infra/luci/luci-go/+/refs/heads/master/auth/client/authcli/authcli.go#124):\n\ntype baseRun struct {\n  ...\n  authFlags authcli.Flags\n}",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 19
+      },
+      "revId": "16e3ef290e4ae2a490f24a693f2d97cfff9913fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ebe847b_4916ba83",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-29T00:20:32Z",
+      "side": 1,
+      "message": "this will be no longer necessary, authcli.Flags has it covered (it register \"-service-account-json\" flag)",
+      "range": {
+        "startLine": 20,
+        "startChar": 1,
+        "endLine": 20,
+        "endChar": 17
+      },
+      "revId": "16e3ef290e4ae2a490f24a693f2d97cfff9913fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2bf00a1_d4f54698",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-29T00:20:32Z",
+      "side": 1,
+      "message": "here register auth flags in the flag set:\n\n  c.authFlags.Register(fs, site.DefaultAuthOptions)",
+      "range": {
+        "startLine": 23,
+        "startChar": 18,
+        "endLine": 23,
+        "endChar": 37
+      },
+      "revId": "16e3ef290e4ae2a490f24a693f2d97cfff9913fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98a42fcf_f0102833",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/common.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-29T00:20:32Z",
+      "side": 1,
+      "message": "replace `opts` with `authFlags *authcli.Flags` or move CreateClient into baseRun and use baseRun.authFlags. \n\nThen:\n\n// Convert flags into auth.Options struct.\nopts, err :\u003d authFlags.Options()\nif err !\u003d nil {\n  // handle error\n}\n\n// Create an authenticator: it\u0027s an object that can mint tokens.\n//\n// SilentLogin means fail right away if user is not logged it instead\n// of blocking on user input.\nauthenticator :\u003d auth.NewAuthenticator(ctx, auth.SilentLogin, opts)\n\n// Authenticator has a bunch of factory methods that returns different\n// sorts of authenticating objects for different use cases. The most \n// appropriate for PubSub is TokenSource: it is a simple interface\n// that has only one method Token(). PubSub library will use it to ask\n// for OAuth tokens, and Authenticator will produce them.\n//\n// This call will return ErrLoginRequired if user is not logged it.\nts, err :\u003d authenticator.TokenSource()\nif err !\u003d nil {\n  // handle error\n}\n\n// Tell PubSub library to use the token source we provide.\nclient, err :\u003d pubsub.NewClient(ctx, proj, option.WithTokenSource(ts))\n...",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "16e3ef290e4ae2a490f24a693f2d97cfff9913fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
