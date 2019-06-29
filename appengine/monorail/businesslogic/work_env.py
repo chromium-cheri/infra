@@ -1774,6 +1774,9 @@ class WorkEnv(object):
     self.services.config.ExpungeUsersInConfigs(
         self.mc.cnxn, user_ids, limit=limit)
 
+    self.services.project.ExpungeUsersInProjects(
+        self.mc.cnxn, user_ids, limit=limit)
+
     # The upcoming operations cannot be limited with 'limit'.
     # So it's possible that these operations below may lead to timing out
     # and ExpungeUsers will have to run again to fully delete all users.
