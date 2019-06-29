@@ -1,0 +1,29 @@
+// Copyright 2019 The LUCI Authors. All rights reserved.
+// Use of this source code is governed under the Apache License, Version 2.0
+// that can be found in the LICENSE file.
+
+syntax = "proto3";
+
+import "google/protobuf/duration.proto";
+import "google/protobuf/timestamp.proto";
+
+import "infra/appengine/crosskylabadmin/api/fleet/v1/common.proto";
+
+package crosskylabadmin.fleet;
+
+option go_package = "fleet";
+
+// Tracker service exposes rpcs to summarize the state of ChromeOS Skylab
+// Swarming bot fleet.
+service Tracker {
+  // Filter out bots that require admin tasks Repair and Reset.
+  //
+  // It stops at the first error encountered and returns the error.
+  rpc PushBotsForAdminTasks(PushBotsForAdminTasksRequest) returns (PushBotsForAdminTasksResponse);
+}
+
+message PushBotsForAdminTasksRequest {
+}
+
+message PushBotsForAdminTasksResponse {
+}

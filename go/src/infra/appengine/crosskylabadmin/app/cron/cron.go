@@ -52,6 +52,39 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 	r.GET("/internal/cron/trigger-repair-on-idle", mwCron, logAndSetHTTPErr(triggerRepairOnIdleCronHandler))
 	r.GET("/internal/cron/trigger-repair-on-repair-failed", mwCron, logAndSetHTTPErr(triggerRepairOnRepairFailedCronHandler))
 	r.GET("/internal/cron/ensure-critical-pools-healthy", mwCron, logAndSetHTTPErr(ensureCriticalPoolsHealthy))
+
+	// For Repair or Reset cron jobs.
+	r.GET("/internal/cron/push-bots-for-admin-tasks", mwCron, logAndSetHTTPErr(pushBotsForAdminTasksCronHandler))
+	r.GET("/internal/cron/run-repair-tasks", mwCron, logAndSetHTTPErr(runRepairTasksCronHandler))
+	r.GET("/internal/cron/run-reset-tasks", mwCron, logAndSetHTTPErr(runResetTasksCronHandler))
+}
+
+// pushAdminTasksCronHandler pushes bots that require admin tasks to bot queue.
+func pushBotsForAdminTasksCronHandler(c *router.Context) (err error) {
+	defer func() {
+		pushBotsForAdminTasksCronHandler.Add(c.Context, 1, err == nil)
+	}()
+
+	tsi := frontend.TrackerServerImpl{}
+	if _, err := tsi.PushBotsForAdminTasks(c.Context, &fleet.PushBotsForAdminTasksRequest{}); err != nil {
+		return err
+	}
+	logging.Infof(c.Context, "Successfully finished")
+	return nil
+}
+
+// runRepairTasksCronHandler kicks off repair jobs for bots in repair queue.
+func runRepairTasksCronHandler(c *router.Context) (err error) {
+	defer func() {
+		runRepairTasksCronHandler.Add(c.Context, 1, err == nil)
+	}()
+}
+
+// runResetTasksCronHandler kicks off reset jobs for bots in reset queue.
+func runResetTasksCronHandler(c *router.Context) (err error) {
+	defer func() {
+		runResetTasksCronHandler.Add(c.Context, 1, err == nil)
+	}()
 }
 
 // refreshBotsCronHandler refreshes the swarming bot information about the whole fleet.

@@ -50,9 +50,11 @@ func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
 		Service: &inventory.ServerImpl{TrackerFactory: trackerFactory},
 		Prelude: checkAccess,
 	})
-
 	discovery.Enable(&api)
 	api.InstallHandlers(r, mwBase)
+
+	r.POST("/internal/task/repair/*ignored", mwBase, logAndSetHTTPErr(runRepairHandler))
+	r.POST("/internal/task/reset/*ignored", mwBase, logAndSetHTTPErr(runResetHandler))
 }
 
 // checkAccess verifies that the request is from an authorized user.
