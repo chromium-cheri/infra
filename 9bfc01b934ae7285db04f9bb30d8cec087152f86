@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "18fc9f48_8324b8a4",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-29T02:49:05Z",
+      "side": 0,
+      "message": "Please mark it as \"reserved 4;\"",
+      "range": {
+        "startLine": 157,
+        "startChar": 14,
+        "endLine": 157,
+        "endChar": 15
+      },
+      "revId": "9bfc01b934ae7285db04f9bb30d8cec087152f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee3513c_d4bd1db9",
+        "filename": "go/src/infra/tricium/functions/gosec/gosec_wrapper.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-06-29T02:49:05Z",
+      "side": 0,
+      "message": "Should we add these in the comment?",
+      "revId": "9bfc01b934ae7285db04f9bb30d8cec087152f86",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
