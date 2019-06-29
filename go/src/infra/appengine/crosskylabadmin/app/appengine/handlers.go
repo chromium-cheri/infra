@@ -26,6 +26,7 @@ import (
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/cron"
 	"infra/appengine/crosskylabadmin/app/frontend"
+	"infra/appengine/crosskylabadmin/app/queue"
 )
 
 func init() {
@@ -40,6 +41,7 @@ func init() {
 	// Install auth, config and tsmon handlers.
 	standard.InstallHandlers(r)
 	frontend.InstallHandlers(r, mwBase)
+	queue.InstallHandlers(r, mwBase)
 	cron.InstallHandlers(r, mwBase)
 
 	config.SetupValidation()
