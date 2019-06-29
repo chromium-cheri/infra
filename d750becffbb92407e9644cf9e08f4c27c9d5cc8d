@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2661d004_c5ca5e89",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-29T00:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f2c02f3_9713fdd6",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 46
+      },
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68f75571_f784954b",
         "filename": "appengine/cr-buildbucket/search.py",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d17e828_b28bf065",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-29T00:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f75571_f784954b",
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "885bc3bf_0e52f12b",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-29T00:10:26Z",
+      "side": 1,
+      "message": "does not matter in this case because v2 accepts only one bucket, but done",
+      "parentUuid": "ddb528c9_69aa80f9",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 22
+      },
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7e32c566_0c56e683",
         "filename": "appengine/cr-buildbucket/search.py",
         "patchSetId": 2
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "b00d56ef_be17fad6",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-29T00:10:26Z",
+      "side": 1,
+      "message": "inlined check_buckets_locally for clarity.\nyes, it would work",
+      "parentUuid": "7e32c566_0c56e683",
+      "range": {
+        "startLine": 415,
+        "startChar": 26,
+        "endLine": 415,
+        "endChar": 47
+      },
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f443286b_fcf6297b",
         "filename": "appengine/cr-buildbucket/test/api_test.py",
         "patchSetId": 2
@@ -108,6 +198,30 @@
       "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afa34ab5_7f77f356",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-06-29T00:10:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f443286b_fcf6297b",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 17
+      },
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
