@@ -50,6 +50,35 @@ func (tsi *TrackerServerImpl) newSwarmingClient(c context.Context, host string) 
 	return clients.NewSwarmingClient(c, host)
 }
 
+// pushBotsForAdminTasks implements the fleet.Tracker.pushBotsForAdminTasks() method.
+func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fleet.PushBotsForAdminTasksRequest) (res *fleet.PushBotsForAdminTasksResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	cfg := config.Get(ctx)
+	sc, err := tsi.newSwarmingClient(ctx, cfg.Swarming.Host)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	}
+
+	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.Botpool, strpair.Map{})
+	logging.Infof(ctx, "successfully get full list of alive idle bots.")
+	repair_bots, reset_bots := identifyBots(bots)
+	err1 := clients.pushRepairBots(ctx, repair_bots)
+	err2 := clients.pushResetBots(ctx, reset_bots)
+	if err1 != nil || err2 != nil {
+		logging.Infof(ctx, "push repair bots: %v", err1)
+		logging.Infof(ctx, "push reset bots: %v", err2)
+		return nil, errors.New("failed to push repair/reset bots")
+	}
+	return *fleet.PushBotsForAdminTasksResponse{}, nil
+}
+
+func identifyBots(bots []) (repair_bots []string, reset_bots []string) {
+}
+
+
 // RefreshBots implements the fleet.Tracker.RefreshBots() method.
 func (tsi *TrackerServerImpl) RefreshBots(ctx context.Context, req *fleet.RefreshBotsRequest) (res *fleet.RefreshBotsResponse, err error) {
 	defer func() {

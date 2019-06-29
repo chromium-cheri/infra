@@ -122,6 +122,25 @@ func NewSwarmingClient(c context.Context, host string) (SwarmingClient, error) {
 	return (*swarmingClientImpl)(srv), nil
 }
 
+func (sc *swarmingClientImpl) ListAliveIdleBotsInPool(c context.Context, pool string, dims strpair.Map) ([]*swarming.SwarmingRpcsBotInfo, error) {
+	bis := []*swarming.SwarmingRpcsBotInfo{}
+	dims.Set(PoolDimensionKey, pool)
+	call := sc.Bots.List().Dimensions(dims.Format()...).IsDead("FALSE").IsBusy("FALSE")
+	for {
+		ic, _ := context.WithTimeout(c, 60*time.Second)
+		response, err := call.Context(ic).Do()
+		if err != nil {
+			return nil, errors.Reason("failed to list alive bots in pool %s", pool).InternalReason(err.Error()).Err()
+		}
+		bis = append(bis, response.Items...)
+		if response.Cursor == "" {
+			break
+		}
+		call = call.Cursor(response.Cursor)
+	}
+	return bis, nil
+}
+
 // ListAliveBotsInPool lists the Swarming bots in the given pool.
 //
 // Use dims to restrict to dimensions beyond pool.
