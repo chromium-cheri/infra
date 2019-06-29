@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0f2c02f3_9713fdd6",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-29T00:00:01Z",
+      "side": 1,
+      "message": "Shoulnd\u0027t it result in InvalidInputError instead?",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 46
+      },
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68f75571_f784954b",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-29T00:00:01Z",
+      "side": 1,
+      "message": "add the assert here too as a hint this this should be used only if self.builder is set",
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddb528c9_69aa80f9",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-29T00:00:01Z",
+      "side": 1,
+      "message": "TBH code like this is one of the reasons why bb is slow. This could have been \n  return [\u0027%s/%s\u0027 % (bucket, self.builder) for bucket in self.bucket_ids]\n\nInstead we create a ton of garbage for GC to collect just because we want to use protobufs everywhere. It\u0027s not a big deal in this specific place but the general approach has consequences :(",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 265,
+        "endChar": 22
+      },
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e32c566_0c56e683",
+        "filename": "appengine/cr-buildbucket/search.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-29T00:00:01Z",
+      "side": 1,
+      "message": "wth is check_buckets_locally and does this code still work correctly when check_buckets_locally \u003d\u003d True?",
+      "range": {
+        "startLine": 415,
+        "startChar": 26,
+        "endLine": 415,
+        "endChar": 47
+      },
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f443286b_fcf6297b",
+        "filename": "appengine/cr-buildbucket/test/api_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-06-29T00:00:01Z",
+      "side": 1,
+      "message": "please add a test for a case when builder is given, but bucket_ids is not.",
+      "range": {
+        "startLine": 191,
+        "startChar": 6,
+        "endLine": 191,
+        "endChar": 17
+      },
+      "revId": "d750becffbb92407e9644cf9e08f4c27c9d5cc8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
