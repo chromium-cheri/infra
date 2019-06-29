@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "14600b52_d780a8b5",
+        "filename": "go/src/infra/libs/skylab/isolate/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-06-29T00:28:04Z",
+      "side": 1,
+      "message": "There\u0027s no need to write our own client from scratch - we should probably make it a wrapper around the existing client:\nhttps://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/common/isolatedclient/isolatedclient.go?l\u003d101\u0026rcl\u003da0a3655d78a3fea81ce71dd7cdd38fc4185ce678",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 56
+      },
+      "revId": "c89060c987954ccb6fbb25129302c2564c41105c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
