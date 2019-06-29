@@ -222,13 +222,8 @@ class Query(object):
     """Raises errors.InvalidInputError if self is invalid."""
     assert isinstance(self.status, (type(None), StatusFilter, int)), self.status
     assert isinstance(self.bucket_ids, (type(None), list)), self.bucket_ids
-
-    if self.bucket_ids and self.project:
-      raise errors.InvalidInputError(
-          'project and bucket_ids are mutually exclusive'
-      )
-    if self.builder and not self.bucket_ids:
-      raise errors.InvalidInputError('builder requires non-empty bucket_ids')
+    assert not (self.bucket_ids and self.project)
+    assert not self.builder or self.bucket_ids
 
     buildtags.validate_tags(self.tags, 'search')
 
@@ -255,9 +250,19 @@ class Query(object):
 
   def expand_builder_ids(self):
     """Expands bucket_ids and builder name to a list of builder ids."""
-    assert self.builder
-    assert self.bucket_ids
-    return ['%s/%s' % (bucket, self.builder) for bucket in self.bucket_ids]
+    builder_ids = []
+    for bucket_id in self.bucket_ids:
+      project, bucket = config.parse_bucket_id(bucket_id)
+      builder_ids.append(
+          config.builder_id_string(
+              build_pb2.BuilderID(
+                  project=project,
+                  bucket=bucket,
+                  builder=self.builder,
+              )
+          )
+      )
+    return builder_ids
 
 
 @ndb.tasklet
@@ -376,6 +381,7 @@ def _query_search_async(q):
   # (q.bucket_ids is None) means the requester has access to all buckets.
   assert q.bucket_ids is None or q.bucket_ids
 
+  check_buckets_locally = q.retry_of is not None
   dq = model.Build.query()
   for t in q.tags:
     dq = dq.filter(model.Build.tags == t)
@@ -403,10 +409,8 @@ def _query_search_async(q):
   dq = filter_if(model.Build.created_by, q.created_by)
   dq = filter_if(model.Build.retry_of, q.retry_of)
   dq = filter_if(model.Build.canary, q.canary)
-  if not q.include_experimental:
-    dq = dq.filter(model.Build.experimental == False)
 
-  if q.bucket_ids and q.retry_of is None:
+  if q.bucket_ids and not check_buckets_locally:
     if q.builder:
       dq = dq.filter(model.Build.builder_id.IN(q.expand_builder_ids()))
     else:
@@ -433,6 +437,8 @@ def _query_search_async(q):
       return False  # pragma: no cover
     if not _between(build.create_time, q.create_time_low, q.create_time_high):
       return False  # pragma: no cover
+    if build.experimental and not q.include_experimental:
+      return False
     return True
 
   raise ndb.Return((

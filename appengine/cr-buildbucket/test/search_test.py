@@ -31,18 +31,6 @@ class ValidateQueryTests(testing.AppengineTestCase):
     with self.assertRaisesRegexp(errors.InvalidInputError, err_pattern):
       q.validate()
 
-  def test_project_and_bucket_ids(self):
-    q = search.Query(project='chromium', bucket_ids=['chromium/try'])
-    err_pattern = r'mutually exclusive'
-    with self.assertRaisesRegexp(errors.InvalidInputError, err_pattern):
-      q.validate()
-
-  def test_builder_without_bucket(self):
-    q = search.Query(builder='linux-rel')
-    err_pattern = r'builder requires non-empty bucket_ids'
-    with self.assertRaisesRegexp(errors.InvalidInputError, err_pattern):
-      q.validate()
-
 
 class SearchTest(testing.AppengineTestCase):
   INDEXED_TAG = test_util.INDEXED_TAG_STRING
@@ -645,6 +633,19 @@ class SearchTest(testing.AppengineTestCase):
     self.assertEqual(builds, [prod_build, exp_build])
     builds, _ = self.search(tags=[self.INDEXED_TAG], include_experimental=True)
     self.assertEqual(builds, [prod_build, exp_build])
+
+  def test_filter_by_with_experimental_and_paging(self):
+    for _ in xrange(100):
+      self.put_build(input=dict(experimental=True))
+    prod_build = self.put_build(input=dict(experimental=False))
+    for _ in xrange(100):
+      self.put_build(input=dict(experimental=True))
+
+    builds, _ = self.search()
+    self.assertEqual(builds, [prod_build])
+    builds, _ = self.search(tags=[self.INDEXED_TAG])
+    self.assertEqual(builds, [prod_build])
+
 
   def test_multiple_shard_of_tag_index(self):
     # Add two builds into shard0 and 2 in shard1.
