@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b092257e_4db3ef5b",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-29T00:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39aa5d4e_5aed6d80",
+      "range": {
+        "startLine": 30,
+        "startChar": 36,
+        "endLine": 30,
+        "endChar": 54
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "df7104bc_49f1cf71",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 2
@@ -69,6 +93,30 @@
       "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15521795_ee0a0398",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-29T00:07:57Z",
+      "side": 1,
+      "message": "I opted for curly braces because set() requires an iterable and I thought all the braces/parenthesis could be overwhelming to the reader.\n\nFor the sake of uniformity, I will go ahead and change this to use the set() constructor since I do use it in other places to create an empty set.",
+      "parentUuid": "2f7a7d23_0b3ee340",
+      "range": {
+        "startLine": 59,
+        "startChar": 7,
+        "endLine": 59,
+        "endChar": 8
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -119,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "61cc03b1_58837acb",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-29T00:07:57Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "725052a7_730bffe7",
+      "range": {
+        "startLine": 60,
+        "startChar": 22,
+        "endLine": 60,
+        "endChar": 46
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4f4d291_016c5c03",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 2
@@ -139,6 +211,30 @@
       "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3508a551_e5af8cfa",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-06-29T00:07:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4f4d291_016c5c03",
+      "range": {
+        "startLine": 71,
+        "startChar": 26,
+        "endLine": 71,
+        "endChar": 36
+      },
+      "revId": "b3187e1d4c88caebc9ade982c86f4258fd7fb3bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
