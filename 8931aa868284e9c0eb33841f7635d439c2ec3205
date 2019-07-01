@@ -46,6 +46,30 @@
       "revId": "8931aa868284e9c0eb33841f7635d439c2ec3205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6bc00660_7107d0bd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-01T17:31:15Z",
+      "side": 1,
+      "message": "It wasn\u0027t confusing. I just used the opportunity to ask if CQ can do anything more efficiently.",
+      "parentUuid": "af4f9d62_233158c8",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "8931aa868284e9c0eb33841f7635d439c2ec3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
