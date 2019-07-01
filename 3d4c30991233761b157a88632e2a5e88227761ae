@@ -1,0 +1,106 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d33bcaa_4f31f6f8",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-01T20:42:36Z",
+      "side": 1,
+      "message": "rename to Args, because ResultsDir is not really config information.",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cef57a55_35e06773",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-01T20:42:36Z",
+      "side": 1,
+      "message": "rename to GetResults (to reduce stutter, since this package is already named parser).",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a73fc93_2aa13c87",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-01T20:42:36Z",
+      "side": 1,
+      "message": "both here and on :24, use a consistent annotation scheme with a short annotation, e.g. \"parse autotest status\"",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdf3039b_738d22d6",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-01T20:42:36Z",
+      "side": 1,
+      "message": "errors.Reason(...) is preferred.",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2746e7d4_d620cf84",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-01T20:42:36Z",
+      "side": 1,
+      "message": "rename to ParserArgs",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcf997b8_d7a807c3",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-01T20:42:36Z",
+      "side": 1,
+      "message": "drop \"failed\"",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
