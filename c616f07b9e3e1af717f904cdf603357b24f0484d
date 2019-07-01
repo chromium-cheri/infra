@@ -16,6 +16,23 @@
       "revId": "c616f07b9e3e1af717f904cdf603357b24f0484d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72e264c0_5442c68d",
+        "filename": "infra/services/bugdroid/gob_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1002100
+      },
+      "writtenOn": "2019-07-01T23:41:51Z",
+      "side": 1,
+      "message": "In this function, I\u0027d keep the semantics of \u0027universal\u0027, but change its name to \u0027shorten\u0027. So it reads \"if shorten is true, then use crrev url\".",
+      "revId": "c616f07b9e3e1af717f904cdf603357b24f0484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
