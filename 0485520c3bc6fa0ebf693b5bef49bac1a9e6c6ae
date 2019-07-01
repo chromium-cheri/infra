@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "433bef51_e0d4ec07",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-01T17:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7b66ac27_38393161",
+      "revId": "0485520c3bc6fa0ebf693b5bef49bac1a9e6c6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9b1ca06_a1a9dbde",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "67bd30b4_b1c41b72",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-01T17:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9b1ca06_a1a9dbde",
+      "revId": "0485520c3bc6fa0ebf693b5bef49bac1a9e6c6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "543bd4eb_d99f280e",
         "filename": "appengine/monorail/services/test/features_svc_test.py",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "0485520c3bc6fa0ebf693b5bef49bac1a9e6c6ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "53840e9f_fb98c7b4",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-01T17:52:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "543bd4eb_d99f280e",
+      "revId": "0485520c3bc6fa0ebf693b5bef49bac1a9e6c6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
