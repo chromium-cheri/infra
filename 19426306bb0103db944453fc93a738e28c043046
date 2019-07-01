@@ -16,6 +16,24 @@
       "revId": "19426306bb0103db944453fc93a738e28c043046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be430cb3_19566b0f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/isolate/getter/getter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-01T23:10:23Z",
+      "side": 1,
+      "message": "That\u0027s difficult to do given the Downloader is not an interface and doesn\u0027t have a fake implementation. And I don\u0027t want to use a fake isolatedclient implementation, because the downloader\u003c-\u003eisolatedclient interaction belongs to the downloader package.\n\nIf I wrap Downloader in my own local interface, then seems like I need a way to inject my fake Downloader for testing purposes, which starts to make the test fixture more complicated than the code.",
+      "parentUuid": "d2041ad0_ddbace36",
+      "revId": "19426306bb0103db944453fc93a738e28c043046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
