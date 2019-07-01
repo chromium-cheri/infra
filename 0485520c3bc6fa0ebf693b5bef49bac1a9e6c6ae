@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7b66ac27_38393161",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-01T15:09:24Z",
+      "side": 1,
+      "message": "That looks like it is indented one extra space.",
+      "revId": "0485520c3bc6fa0ebf693b5bef49bac1a9e6c6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9b1ca06_a1a9dbde",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 329,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-01T15:09:24Z",
+      "side": 1,
+      "message": "This could be single quotes instead of triple.",
+      "revId": "0485520c3bc6fa0ebf693b5bef49bac1a9e6c6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "543bd4eb_d99f280e",
+        "filename": "appengine/monorail/services/test/features_svc_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 973,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-01T15:09:24Z",
+      "side": 1,
+      "message": "single instead of triple.",
+      "revId": "0485520c3bc6fa0ebf693b5bef49bac1a9e6c6ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
