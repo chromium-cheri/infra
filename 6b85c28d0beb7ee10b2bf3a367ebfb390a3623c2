@@ -16,6 +16,24 @@
       "revId": "6b85c28d0beb7ee10b2bf3a367ebfb390a3623c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b567f927_b0b301ca",
+        "filename": "bootstrap/get_gcloud.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-01T23:39:26Z",
+      "side": 1,
+      "message": "yep; I think it just predates everything.",
+      "parentUuid": "49f6cbb2_4fa8d006",
+      "revId": "6b85c28d0beb7ee10b2bf3a367ebfb390a3623c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
