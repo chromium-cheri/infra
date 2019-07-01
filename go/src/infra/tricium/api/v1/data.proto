@@ -152,9 +152,7 @@ message Data {
     // review comment.
     string message = 3;
 
-    // URL to more information. Use this field to keep the message of the
-    // comment short.
-    string url = 4;
+    reserved 4;
 
     // Path to the file this comment is for.
     //
