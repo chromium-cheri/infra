@@ -34,6 +34,24 @@
       "revId": "19426306bb0103db944453fc93a738e28c043046",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf19c861_91966f5f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/isolate/getter/getter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-07-01T23:14:02Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "be430cb3_19566b0f",
+      "revId": "19426306bb0103db944453fc93a738e28c043046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
