@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "deec66c1_c66398b7",
+        "filename": "infra/services/bugdroid/gob_helper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-07-01T23:32:15Z",
+      "side": 1,
+      "message": "It feels weird to have a boolean default to True, I usually expect false. I realize this is preserving the fact that the default is to use gitiles but I wonder if we should structure this differently. \n\nShould this instead be something like linkWithCrrev\u003dFalse\n\nYet in config we do want to preserve cr-rev as the default to avoid lots of config changes, so we can keep the way you did it there and at some point jsut do \u0027linkWithCrrev \u003d not self.link_gitiles\u0027 or something? Honestly that does feel weird / ugly too, especially if we ever went to have more shortlink options. I suppose it wouldn\u0027t be too bad to update the configs to explicit say linkWithCrrev or something?\n\nThoughts?",
+      "revId": "c616f07b9e3e1af717f904cdf603357b24f0484d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
