@@ -516,10 +516,17 @@ export const components = createSelector(
 export const fieldDefs = createSelector(
   project.fieldDefs,
   type,
-  (fieldDefs, type) => {
+  fieldValueMap,
+  (fieldDefs, type, fieldValues) => {
     if (!fieldDefs) return [];
     type = type || '';
     return fieldDefs.filter((f) => {
+      if (fieldValues && fieldValues.has(fieldValueMapKey(f.fieldRef.fieldName,
+        f.phaseRef ? f.phaseRef.phaseName : undefined))) {
+        // Regardless of other checks, include a particular field def if the
+        // issue has a value defined.
+        return true;
+      }
       // Skip approval type and phase fields here.
       if (f.fieldRef.approvalName
           || f.fieldRef.type === fieldTypes.APPROVAL_TYPE
