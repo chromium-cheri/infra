@@ -51,15 +51,13 @@ handlers:
   static_dir: static/dist
   mime_type: application/javascript
   secure: always
-  http_headers:
-    Access-Control-Allow-Origin: '*'
+  http_headers: Access-Control-Allow-Origin: '*'
 
 - url: /static/js
   static_dir: static/js
   mime_type: application/javascript
   secure: always
-  http_headers:
-    Access-Control-Allow-Origin: '*'
+  http_headers: Access-Control-Allow-Origin: '*'
 
 - url: /static
   static_dir: static
@@ -79,12 +77,8 @@ handlers:
 inbound_services:
 - mail
 - mail_bounce
-ifdef(`PROD', `
-- warmup
-')
-ifdef(`STAGING', `
-- warmup
-')
+ifdef(`PROD', `- warmup')
+ifdef(`STAGING', `- warmup')
 
 libraries:
 - name: endpoints
