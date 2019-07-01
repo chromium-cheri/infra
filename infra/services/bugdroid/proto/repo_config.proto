@@ -93,6 +93,8 @@ message Repo {
   // Whether to skip including paths of changed files in the comment posted to
   // monorail.
   optional bool skip_paths = 16;
+
+  optional bool link_gitiles = 17;
 }
 
 message RepoConfigs {
