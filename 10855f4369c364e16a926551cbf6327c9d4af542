@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a7240cb2_b224cc23",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/isolate/getter/getter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-07-01T21:36:23Z",
+      "side": 1,
+      "message": "Use buffer size 1 channel.\nhttps://github.com/golang/go/wiki/Timeouts",
+      "revId": "10855f4369c364e16a926551cbf6327c9d4af542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9969eaf8_b8da77af",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/isolate/getter/getter.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-07-01T21:36:23Z",
+      "side": 1,
+      "message": "This is intentional?\nSo you know the difference between this and below?\n```\nselect {\ncase e \u003c- dl.Wait():\ncase \u003c-ctx.Done():\n}\n```",
+      "range": {
+        "startLine": 55,
+        "startChar": 0,
+        "endLine": 59,
+        "endChar": 3
+      },
+      "revId": "10855f4369c364e16a926551cbf6327c9d4af542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
