@@ -296,7 +296,9 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
     req = {
         'build_request': {
             'bucket': 'luci.chromium.try',
-            'parameters_json': json.dumps({model.BUILDER_PARAMETER: 'linux'}),
+            'parameters_json': json.dumps({
+                api_common.BUILDER_PARAMETER: 'linux',
+            }),
         },
     }
     resp = self.call_api('get_task_def', req).json_body
@@ -461,7 +463,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
         'build_request': {
             'bucket': ')))',
             'parameters_json': json.dumps({
-                model.BUILDER_PARAMETER: 'linux',
+                api_common.BUILDER_PARAMETER: 'linux',
             }),
         },
     }
@@ -474,7 +476,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
                 'luci.chromium.try',
             'parameters_json':
                 json.dumps({
-                    model.BUILDER_PARAMETER: 'not-existing-builder',
+                    api_common.BUILDER_PARAMETER: 'not-existing-builder',
                 }),
         },
     }
@@ -486,7 +488,7 @@ class SwarmbucketApiTest(testing.EndpointsTestCase):
         'build_request': {
             'bucket': 'secret.bucket',
             'parameters_json': json.dumps({
-                model.BUILDER_PARAMETER: 'linux',
+                api_common.BUILDER_PARAMETER: 'linux',
             }),
         },
     }
