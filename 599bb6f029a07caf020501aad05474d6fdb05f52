@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35569d89_88d8a3a0",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-01T22:33:03Z",
+      "side": 1,
+      "message": "Made the key into a variable and changed the ternary statement to f.phaseRef \u0026\u0026 f.phaseRef.phaseName",
+      "parentUuid": "1a0248be_7e487f4e",
+      "range": {
+        "startLine": 525,
+        "startChar": 8,
+        "endLine": 525,
+        "endChar": 53
+      },
+      "revId": "599bb6f029a07caf020501aad05474d6fdb05f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2df18937_66ed10d5",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
         "patchSetId": 1
@@ -40,6 +64,24 @@
       "revId": "599bb6f029a07caf020501aad05474d6fdb05f52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40d3c7c8_a5603351",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-01T22:33:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2df18937_66ed10d5",
+      "revId": "599bb6f029a07caf020501aad05474d6fdb05f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
