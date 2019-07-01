@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5bf2cba_953c443f",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-01T19:08:50Z",
+      "side": 1,
+      "message": "Is the reason for using a pickle property instead of a json property that the data is a set of tuples? It might be worth mentioning in the docstring, because this strikes me as unusual. Also, if you considered using a list (which can be cast to a set when needed) could you comment why you decide against it?",
+      "range": {
+        "startLine": 8,
+        "startChar": 35,
+        "endLine": 8,
+        "endChar": 49
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de6bf7b2_c2264844",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-01T19:08:50Z",
+      "side": 1,
+      "message": "Why do we need this method? If we do need it, consider making it a standalone function (not a method of an object), or a static method (as we don\u0027t do anything with `self`) in this implementation.",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 61
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
