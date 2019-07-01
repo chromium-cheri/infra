@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b102161_cc124eb1",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-01T17:16:44Z",
+      "side": 1,
+      "message": "does any of the recent changes have implications for CQ, which still uses buildsets \u0026\u0026 doesn\u0027t specify builder or bucket?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "8931aa868284e9c0eb33841f7635d439c2ec3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
