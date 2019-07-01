@@ -672,7 +672,8 @@ class ProcessCodeCoverageData(BaseHandler):
 
     data = _GetValidatedData(gs_url)
 
-    # Save the data in json.
+    # For presubmit coverage, save the whole data in json.
+    # Need to support libassistant presubmit coverage builds.
     if build.builder.bucket == 'try':
       # Assume there is only 1 patch which is true in CQ.
       assert len(build.input.gerrit_changes) == 1, 'Expect only one patchset'
