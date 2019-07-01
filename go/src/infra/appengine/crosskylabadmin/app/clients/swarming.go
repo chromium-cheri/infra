@@ -92,6 +92,7 @@ type SwarmingCreateTaskArgs struct {
 	Cmd []string
 	// The task targets a dut with the given dut id.
 	DutID string
+	DutName 			 string 
 	// If non-empty, the task targets a dut in the given state.
 	DutState             string
 	ExecutionTimeoutSecs int64
@@ -122,6 +123,25 @@ func NewSwarmingClient(c context.Context, host string) (SwarmingClient, error) {
 	return (*swarmingClientImpl)(srv), nil
 }
 
+func (sc *swarmingClientImpl) ListAliveIdleBotsInPool(c context.Context, pool string, dims strpair.Map) ([]*swarming.SwarmingRpcsBotInfo, error) {
+	bis := []*swarming.SwarmingRpcsBotInfo{}
+	dims.Set(PoolDimensionKey, pool)
+	call := sc.Bots.List().Dimensions(dims.Format()...).IsDead("FALSE").IsBusy("FALSE")
+	for {
+		ic, _ := context.WithTimeout(c, 60*time.Second)
+		response, err := call.Context(ic).Do()
+		if err != nil {
+			return nil, errors.Reason("failed to list alive bots in pool %s", pool).InternalReason(err.Error()).Err()
+		}
+		bis = append(bis, response.Items...)
+		if response.Cursor == "" {
+			break
+		}
+		call = call.Cursor(response.Cursor)
+	}
+	return bis, nil
+}
+
 // ListAliveBotsInPool lists the Swarming bots in the given pool.
 //
 // Use dims to restrict to dimensions beyond pool.
@@ -148,16 +168,30 @@ func (sc *swarmingClientImpl) ListAliveBotsInPool(c context.Context, pool string
 //
 // On success, CreateTask returns the opaque task ID returned by Swarming.
 func (sc *swarmingClientImpl) CreateTask(c context.Context, name string, args *SwarmingCreateTaskArgs) (string, error) {
+	if args.DutID == "" && args.DutName == "" {
+		return "", errors.Reason("invalid argument: one of (DutID, DutName) need to be specified").Err()
+
+	}
 	dims := []*swarming.SwarmingRpcsStringPair{
-		{
-			Key:   DutIDDimensionKey,
-			Value: args.DutID,
-		},
 		{
 			Key:   PoolDimensionKey,
 			Value: args.Pool,
 		},
 	}
+	if args.DutID != "" {
+		dims = append(dims, &swarming.SwarmingRpcsStringPair{
+			Key:   DutIDDimensionKey,
+			Value: args.DutID,
+		})
+	}
+
+	if args.DutName != "" {
+		dims = append(dims, &swarming.SwarmingRpcsStringPair{
+			Key: DutNameDimensionKey,
+			Value: args.DutName,
+		})
+	}
+
 	if args.DutState != "" {
 		dims = append(dims, &swarming.SwarmingRpcsStringPair{
 			Key:   DutStateDimensionKey,

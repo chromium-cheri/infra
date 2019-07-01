@@ -50,6 +50,31 @@ func (tsi *TrackerServerImpl) newSwarmingClient(c context.Context, host string) 
 	return clients.NewSwarmingClient(c, host)
 }
 
+// pushBotsForAdminTasks implements the fleet.Tracker.pushBotsForAdminTasks() method.
+func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fleet.PushBotsForAdminTasksRequest) (res *fleet.PushBotsForAdminTasksResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	cfg := config.Get(ctx)
+	sc, err := tsi.newSwarmingClient(ctx, cfg.Swarming.Host)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	}
+
+	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.Botpool, strpair.Map{})
+	logging.Infof(ctx, "successfully get full list of alive idle bots.")
+	repair_duts, reset_duts := identifyBots(ctx, bots)
+	err1 := clients.pushRepairDuts(ctx, repair_duts)
+	err2 := clients.pushResetDuts(ctx, reset_duts)
+	if err1 != nil || err2 != nil {
+		logging.Infof(ctx, "push repair duts: %v", err1)
+		logging.Infof(ctx, "push reset duts: %v", err2)
+		return nil, errors.New("failed to push repair or reset duts")
+	}
+	return *fleet.PushBotsForAdminTasksResponse{}, nil
+}
+
 // RefreshBots implements the fleet.Tracker.RefreshBots() method.
 func (tsi *TrackerServerImpl) RefreshBots(ctx context.Context, req *fleet.RefreshBotsRequest) (res *fleet.RefreshBotsResponse, err error) {
 	defer func() {
@@ -317,4 +342,25 @@ func extractSingleValuedDimension(dims strpair.Map, key string) (string, error) 
 	default:
 		return "", fmt.Errorf("multiple values for dimension %s", key)
 	}
+}
+
+func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) (repair_duts []string, reset_duts []string) {
+	repair_duts := []string
+	reset_duts := []string
+	for _, b := range bots {
+		s := swarming.GetStateDimension(b.Dimensions)
+		dims := swarmingDimensionsMap(b.Dimensions)
+		n, err := extractSingleValuedDimension(dims, clients.DutNameDimensionKey)
+		if err != nil {
+			logging.Warningf(ctx, "failed to obtain DUT name for bot %q", b.BotId)
+			continue
+		}
+		if s == fleet.DutState_NeedsRepair or s == fleet.DutState_RepairFailed {
+			repair_duts = append(repair_duts, n)
+		}
+		elseif s == fleet.DutState_NeedsReset {
+			reset_duts = append(reset_duts, n)
+		}
+	}
+	return repair_duts, reset_duts
 }

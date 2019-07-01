@@ -1,0 +1,6 @@
+queue:
+- name: repair-bots-queue
+  rate: 20/s
+
+- name: reset-bots-queue
+  rate: 20/s
