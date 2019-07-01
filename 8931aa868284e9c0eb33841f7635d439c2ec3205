@@ -22,6 +22,30 @@
       "revId": "8931aa868284e9c0eb33841f7635d439c2ec3205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "af4f9d62_233158c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T17:21:33Z",
+      "side": 1,
+      "message": "sorry this CL message is indeed confusing\n\nno, CQ is not affected. What\u0027s written here does not apply if predicate specifies a buildset tag because tag-index would take over",
+      "parentUuid": "6b102161_cc124eb1",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "revId": "8931aa868284e9c0eb33841f7635d439c2ec3205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
