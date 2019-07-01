@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49f6cbb2_4fa8d006",
+        "filename": "bootstrap/get_gcloud.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-01T23:35:27Z",
+      "side": 1,
+      "message": "This is mostly copy-pasta of get_appengine.py. I\u0027m not sure why we install GAE via a separate hook, but I don\u0027t want to change this right now, I\u0027m already recursing in some random shit a lot.",
+      "revId": "6b85c28d0beb7ee10b2bf3a367ebfb390a3623c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
