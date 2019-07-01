@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "f3fcb72b_281ff24a",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-01T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d33bcaa_4f31f6f8",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cef57a55_35e06773",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6e7dd98_aee51e26",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-01T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cef57a55_35e06773",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "aefeec72_c3e252b2",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-01T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a73fc93_2aa13c87",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bdf3039b_738d22d6",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
         "patchSetId": 1
@@ -67,6 +121,24 @@
       "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "759ddfe0_43740687",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/parser/parser.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-01T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bdf3039b_738d22d6",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "31ce546e_ae9fb139",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/harness.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-01T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2746e7d4_d620cf84",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fcf997b8_d7a807c3",
         "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
         "patchSetId": 1
@@ -101,6 +191,24 @@
       "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cebccc89_ffb538fd",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-01T21:20:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fcf997b8_d7a807c3",
+      "revId": "3d4c30991233761b157a88632e2a5e88227761ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
