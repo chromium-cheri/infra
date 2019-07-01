@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b7fbc0cb_1cd910d5",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "consider a different file suffix. This file can be easily mistaken for a test file.\nIn fact, if we try to upload this version of the app to appengine, this file will be skipped https://cs.chromium.org/chromium/infra/appengine/findit/app.yaml?q\u003dfindit/app\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d86",
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c5bf2cba_953c443f",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 4
@@ -42,6 +59,258 @@
         "endLine": 21,
         "endChar": 61
       },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83077316_0c299186",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "if we are serious about validation, should we also check that the set contains only tuples of strings?",
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3b1c5490_74537242",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "docstring should explain what is entity key",
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c31ba27_b9cb2098",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "just trying to understand, why does it have \"Luci\" prefix? Is this supposed to mean compatibility with LUCI Test Results?",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "77d43198_31c24788",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "this information is already stored in entity key. Why do we store it twice?",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07cf7942_af74356b",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "i failed to parse this. Do you mean that each tuple is a condition and individual configs are connected with logical OR?",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9baf682_dc0a6c92",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "what are these pairs? is this the same thing as \"variants\" in go/luci-test-results-design ?",
+      "range": {
+        "startLine": 59,
+        "startChar": 13,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d9b280f_0c994349",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "why this one has space and the previous doesn\u0027t?",
+      "range": {
+        "startLine": 59,
+        "startChar": 28,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f17803ad_caf7019b",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "why does this property need to be indexed? this index creates a hotspot",
+      "range": {
+        "startLine": 63,
+        "startChar": 43,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9327c740_306c4663",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "how does one express \"disable on all configurations\"?",
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39689e93_f86f20f0",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "cls is not used. Consider @staticmethod instead",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124437f5_64b67885",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "is it possible to make this future-proof by making it compatible with go/luci-test-results-design? specifically the combination of normalized_step_name and normalized_test_name seems to be the \"test name\" in go/luci-test-results-design",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "250a8140_b076b317",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-01T20:24:58Z",
+      "side": 1,
+      "message": "not sure the value this method adds justifies the complexity that comes with it. This seems a very specific method in generic part of the code. What prevents the caller from doing LuciTest.CreateKey(a, b, c).get()\n?\n\nwhat if the caller needs to do get_async()? then this method does not help\n\nalso this adds 18 LOC of tests.",
       "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
