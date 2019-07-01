@@ -22,6 +22,30 @@
       "revId": "9ba58bce7c2544dae190740c6675d7d57e5d12d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bde6770_129e92ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-01T19:51:43Z",
+      "side": 1,
+      "message": "Tricium is using plain description obtainable via CURRENT_COMMIT option (related part of Tricium code: https://cs.chromium.org/chromium/infra/go/src/infra/tricium/appengine/common/gerrit/gerrit.go?l\u003d297)\n\nThe complicating thing is that apart from footers, Gerrit adds *headers*, e.g. in this commit message file, you see Parent, Author, AuthorDate, etc.; whereas the commit message provided by Gerrit through REST API is always without those headers.",
+      "parentUuid": "d1e887bb_8f0d261f",
+      "range": {
+        "startLine": 17,
+        "startChar": 37,
+        "endLine": 18,
+        "endChar": 22
+      },
+      "revId": "9ba58bce7c2544dae190740c6675d7d57e5d12d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
