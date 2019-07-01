@@ -22,6 +22,30 @@
       "revId": "c89060c987954ccb6fbb25129302c2564c41105c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95087b19_74e1a86b",
+        "filename": "go/src/infra/libs/skylab/isolate/isolate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-01T17:51:13Z",
+      "side": 1,
+      "message": "Here\u0027s an even higher level interface that will do the file tree traversing for us: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/client/downloader/downloader.go?l\u003d44\u0026rcl\u003d54c9104259849b4bd50aa05fdc004bfc5b00b462",
+      "parentUuid": "14600b52_d780a8b5",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 56
+      },
+      "revId": "c89060c987954ccb6fbb25129302c2564c41105c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
