@@ -20,4 +20,4 @@ class DeleteUsersTask(jsonfeed.InternalTask):
         'We cannot delete more than %d users at once, current users: %d' %
         (framework_constants.MAX_DELETE_USERS_SIZE, len(emails)))
     with work_env.WorkEnv(mr, self.services) as we:
-      we.ExpungeUsers(emails, check_perms=False)
+      we.ExpungeUsers(emails, check_perms=False, commit=False)
