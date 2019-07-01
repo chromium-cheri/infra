@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a0248be_7e487f4e",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-01T22:26:37Z",
+      "side": 1,
+      "message": "Can you create a temporary variable for this?\nIs a bit hard to understand as is.",
+      "range": {
+        "startLine": 525,
+        "startChar": 8,
+        "endLine": 525,
+        "endChar": 53
+      },
+      "revId": "599bb6f029a07caf020501aad05474d6fdb05f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2df18937_66ed10d5",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-01T22:26:37Z",
+      "side": 1,
+      "message": "\u003e Line 350 exceeds the maximum line length of 80.\n\u003e To disable, add: // eslint-disable-line max-len\n\nPlease Fix",
+      "parentUuid": "c466ce7a_1af5ca84",
+      "revId": "599bb6f029a07caf020501aad05474d6fdb05f52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
