@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ca3a4cb_fc6ad99e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-02T01:07:32Z",
+      "side": 1,
+      "message": "Is this meant to be #groupBy within div.align? In that case you have to repeat the whole selector (this gets me all the time):\n\ndiv.align #frequency, \ndiv.align #groupBy {\n\n(Here and on 116 too)",
+      "range": {
+        "startLine": 107,
+        "startChar": 6,
+        "endLine": 107,
+        "endChar": 36
+      },
+      "revId": "1612eafc40f7eeb383d576ee81a556a06c184324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1116ab1_ff3a745b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-02T01:07:32Z",
+      "side": 1,
+      "message": "If .menu is a \u003cdiv\u003e it should have these by default",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 138,
+        "endChar": 20
+      },
+      "revId": "1612eafc40f7eeb383d576ee81a556a06c184324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e472d9_06ebb7ba",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-02T01:07:32Z",
+      "side": 1,
+      "message": "If there\u0027s an if, else where the condition is a negation like this I usually like to invert it so it\u0027s cleaner, e.g.:\n\n    if (response.snapshotCount) {\n      ...\n    } else {\n      issues \u003d new Map();\n    }",
+      "range": {
+        "startLine": 438,
+        "startChar": 4,
+        "endLine": 440,
+        "endChar": 12
+      },
+      "revId": "1612eafc40f7eeb383d576ee81a556a06c184324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ea3db3_52aad907",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-chart/mr-chart.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-02T01:07:32Z",
+      "side": 1,
+      "message": "Could you add a comment above this line to make it clear what this inner fn is doing?",
+      "revId": "1612eafc40f7eeb383d576ee81a556a06c184324",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
