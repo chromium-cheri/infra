@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "0839f11e_3b365a8d",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-02T21:43:14Z",
+      "side": 1,
+      "message": "I used it for testing...but yeah, that\u0027s not needed. I\u0027ll drop it.",
+      "parentUuid": "34596027_b4395fe4",
+      "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af2e410_24f1a096",
         "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
         "patchSetId": 2
