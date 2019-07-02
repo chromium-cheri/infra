@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "dac7c015_1544ad81",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-02T19:50:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "961ae3ab_9bf7a2fe",
+      "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8064164d_d0c6f86d",
         "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/publish.go",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bdde3ae_1d74cefc",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/publish.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-02T19:50:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "8064164d_d0c6f86d",
+      "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "c9c1e00f_2003b00e",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-02T19:50:48Z",
+      "side": 1,
+      "message": "If we want to receive messages which were sent before the listening process here starts, we will need to reuse an existing name of a subscription which was started before the messages were sent.\n\nUse case where this is necessary: Multi-bot task issues the request to create child tasks. It is canceled, and broadcasts a message that it has been canceled. If the child task spins up a new subscription when it starts, we cannot guarantee that every child task will receive the cancellation message; any child task which starts after the message is sent will never get it.",
+      "parentUuid": "cba0b284_8032c20f",
+      "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9af2e410_24f1a096",
         "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
         "patchSetId": 2
@@ -67,6 +121,24 @@
       "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a13c1ce_866a8365",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-02T19:50:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "9af2e410_24f1a096",
+      "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "4ec83636_d17daede",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-02T19:50:48Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f3b2d1ce_38894155",
+      "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dcc1b270_9e91301e",
         "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
         "patchSetId": 2
@@ -104,6 +194,24 @@
     },
     {
       "key": {
+        "uuid": "c5c1c15b_c6b17197",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/cmd/subscribe.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-02T19:50:48Z",
+      "side": 1,
+      "message": "Ack, moved it into subscribe\u0027s Run method for the moment.",
+      "parentUuid": "dcc1b270_9e91301e",
+      "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dea8b9f9_dbb691c9",
         "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/flagx/flagx.go",
         "patchSetId": 2
@@ -118,6 +226,24 @@
       "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b26b708_cfce7333",
+        "filename": "go/src/infra/cmd/cros/ipc_pubsub/internal/flagx/flagx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-02T19:50:48Z",
+      "side": 1,
+      "message": "Not needed since crrev.com/c/1674845 landed, even. Removed.",
+      "parentUuid": "dea8b9f9_dbb691c9",
+      "revId": "3f80fe72d60f8c1f4d55cc5e362141a37059a6ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
