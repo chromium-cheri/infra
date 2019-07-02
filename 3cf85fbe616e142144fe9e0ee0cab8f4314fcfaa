@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "815bde6f_9b35c76c",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-02T16:29:44Z",
+      "side": 1,
+      "message": "the point is to mark build as infra failed. See how None is handled there.\n\nlet me refactor this in a separate CL",
+      "parentUuid": "2a4d46d6_b9770e79",
+      "revId": "3cf85fbe616e142144fe9e0ee0cab8f4314fcfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a2175cc_9fc9a66e",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "3cf85fbe616e142144fe9e0ee0cab8f4314fcfaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fad3805_bed3999b",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-02T16:29:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a2175cc_9fc9a66e",
+      "revId": "3cf85fbe616e142144fe9e0ee0cab8f4314fcfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
