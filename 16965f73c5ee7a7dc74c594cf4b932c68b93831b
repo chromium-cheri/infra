@@ -22,6 +22,30 @@
       "revId": "16965f73c5ee7a7dc74c594cf4b932c68b93831b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b160901_5187bd8d",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-02T23:05:59Z",
+      "side": 1,
+      "message": "I think conventionally, there are two types of absolute paths:\n1. System absolute path: /path_to_system/chromium/src/base/file.cc.\n2. Source absolute path: //base/file.cc.",
+      "parentUuid": "d4aa81ae_46ec09a3",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "16965f73c5ee7a7dc74c594cf4b932c68b93831b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
