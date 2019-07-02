@@ -22,6 +22,30 @@
       "revId": "a4bcd721b785b72a0438a98b8010ed5cf7b9b303",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f092d265_362d92ba",
+        "filename": "appengine/monorail/tools/clear-project-36.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-02T17:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98be5199_aa094171",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "a4bcd721b785b72a0438a98b8010ed5cf7b9b303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
