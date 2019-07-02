@@ -5,6 +5,7 @@
 import {LitElement, html, css} from 'lit-element';
 
 import 'elements/chops/chops-dialog/chops-dialog.js';
+import 'elements/framework/mr-issue-list/mr-issue-list.js';
 import 'elements/framework/links/mr-issue-link/mr-issue-link.js';
 import {store, connectStore} from 'elements/reducers/base.js';
 import * as issue from 'elements/reducers/issue.js';
@@ -12,7 +13,7 @@ import {SHARED_STYLES} from 'elements/shared/shared-styles.js';
 import {ISSUE_EDIT_PERMISSION} from 'elements/shared/permissions';
 import {prpcClient} from 'prpc-client-instance.js';
 
-export class MrRelatedIssuesTable extends connectStore(LitElement) {
+export class MrRelatedIssues extends connectStore(LitElement) {
   static get styles() {
     return [
       SHARED_STYLES,
@@ -295,4 +296,4 @@ export class MrRelatedIssuesTable extends connectStore(LitElement) {
   }
 }
 
-customElements.define('mr-related-issues-table', MrRelatedIssuesTable);
+customElements.define('mr-related-issues', MrRelatedIssues);
