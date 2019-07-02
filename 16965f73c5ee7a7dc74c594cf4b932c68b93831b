@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d4aa81ae_46ec09a3",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-02T23:03:01Z",
+      "side": 1,
+      "message": "not sure what \"Source\" is trying to say. I interpret this as \"Absolute path to the source file\"",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 11
+      },
+      "revId": "16965f73c5ee7a7dc74c594cf4b932c68b93831b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
