@@ -22,6 +22,30 @@
       "revId": "afd48c27a7991d0c333a2065e2da40509a2e5936",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "979136d8_1c336587",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/result_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-02T18:17:47Z",
+      "side": 1,
+      "message": "toTaskResults doesn\u0027t have any behavior in it besides a loop over toTaskResult.\n\nHowever, there will be new behavior soon when an overall task status is computed; at that point I\u0027ll add a test.",
+      "parentUuid": "b0096578_a76dc97f",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "afd48c27a7991d0c333a2065e2da40509a2e5936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
