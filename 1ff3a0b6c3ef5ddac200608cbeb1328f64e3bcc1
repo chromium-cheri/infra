@@ -16,6 +16,24 @@
       "revId": "1ff3a0b6c3ef5ddac200608cbeb1328f64e3bcc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ee6e04d_a992d08a",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-02T00:13:08Z",
+      "side": 0,
+      "message": "this blocks buildbucket deployment",
+      "parentUuid": "1bbec4b8_3a74af66",
+      "revId": "1ff3a0b6c3ef5ddac200608cbeb1328f64e3bcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
