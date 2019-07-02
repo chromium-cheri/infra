@@ -50,6 +50,35 @@ func (tsi *TrackerServerImpl) newSwarmingClient(c context.Context, host string) 
 	return clients.NewSwarmingClient(c, host)
 }
 
+// PushBotsForAdminTasks implements the fleet.Tracker.pushBotsForAdminTasks() method.
+func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fleet.PushBotsForAdminTasksRequest) (res *fleet.PushBotsForAdminTasksResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+
+	cfg := config.Get(ctx)
+	logging.Infof(ctx, "host %s", cfg.Swarming.Host)
+	sc, err := tsi.newSwarmingClient(ctx, cfg.Swarming.Host)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	}
+
+	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.BotPool, strpair.Map{})
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to list alive idle bots").Err() 
+	}
+	logging.Infof(ctx, "successfully get %d alive idle bots.", len(bots))
+	repairDuts, resetDuts := identifyBots(ctx, bots)
+	err1 := clients.PushRepairDuts(ctx, repairDuts)
+	err2 := clients.PushResetDuts(ctx, resetDuts)
+	if err1 != nil || err2 != nil {
+		logging.Infof(ctx, "push repair duts: %v", err1)
+		logging.Infof(ctx, "push reset duts: %v", err2)
+		return nil, errors.New("failed to push repair or reset duts")
+	}
+	return &fleet.PushBotsForAdminTasksResponse{}, nil
+}
+
 // RefreshBots implements the fleet.Tracker.RefreshBots() method.
 func (tsi *TrackerServerImpl) RefreshBots(ctx context.Context, req *fleet.RefreshBotsRequest) (res *fleet.RefreshBotsResponse, err error) {
 	defer func() {
@@ -317,4 +346,25 @@ func extractSingleValuedDimension(dims strpair.Map, key string) (string, error) 
 	default:
 		return "", fmt.Errorf("multiple values for dimension %s", key)
 	}
+}
+
+func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) ([]string, []string) {
+	repairDuts := make([]string, 0, len(bots))
+	resetDuts := make([]string, 0, len(bots))
+	for _, b := range bots {
+		s := clients.GetStateDimension(b.Dimensions)
+		dims := swarmingDimensionsMap(b.Dimensions)
+		n, err := extractSingleValuedDimension(dims, clients.DutNameDimensionKey)
+		if err != nil {
+			logging.Warningf(ctx, "failed to obtain DUT name for bot %q", b.BotId)
+			continue
+		}
+		if s == fleet.DutState_NeedsRepair || s == fleet.DutState_RepairFailed {
+			repairDuts = append(repairDuts, n)
+		}
+		if s == fleet.DutState_NeedsReset {
+			resetDuts = append(resetDuts, n)
+		}
+	}
+	return repairDuts, resetDuts
 }
