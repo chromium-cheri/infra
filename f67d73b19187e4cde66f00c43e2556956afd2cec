@@ -34,6 +34,24 @@
       "revId": "f67d73b19187e4cde66f00c43e2556956afd2cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "268efa3d_f44765a7",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/isolate/getter/getter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-07-02T07:51:41Z",
+      "side": 1,
+      "message": "While not a blocker here, I could foresee value in returning a ReadCloser which could enable using disk or memory as needed, or even directly from the network (albeit doing retries on TCP teardown will be \"fun\").",
+      "parentUuid": "fc3a7ffa_b8c6d623",
+      "revId": "f67d73b19187e4cde66f00c43e2556956afd2cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
