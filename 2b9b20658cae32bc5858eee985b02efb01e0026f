@@ -16,6 +16,24 @@
       "revId": "2b9b20658cae32bc5858eee985b02efb01e0026f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "881c742b_fc804d08",
+        "filename": "go/src/infra/tricium/api/v1/data.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-02T17:08:05Z",
+      "side": 1,
+      "message": "I forgot to rebuild; Now moved the reserved statement to the top and regenerated.",
+      "parentUuid": "e1924894_4ffd2d4c",
+      "revId": "2b9b20658cae32bc5858eee985b02efb01e0026f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
