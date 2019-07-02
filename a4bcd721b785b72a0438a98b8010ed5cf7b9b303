@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "98be5199_aa094171",
+        "filename": "appengine/monorail/tools/clear-project-36.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-02T00:13:30Z",
+      "side": 1,
+      "message": "I think this should be \u0027used_local_id\u0027",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 17
+      },
+      "revId": "a4bcd721b785b72a0438a98b8010ed5cf7b9b303",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
