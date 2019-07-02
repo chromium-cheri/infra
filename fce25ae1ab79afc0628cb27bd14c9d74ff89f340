@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "272b001f_d453379c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-02T18:02:33Z",
+      "side": 1,
+      "message": "CQ-DEPEND doesn\u0027t work or have meaning for the chrome CQ; drop this. If another CL needs to land first it must be landed manually.",
+      "revId": "fce25ae1ab79afc0628cb27bd14c9d74ff89f340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca5305da_05dd0ad3",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/lucifer/lucifer.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-02T18:02:33Z",
+      "side": 1,
+      "message": "nit: no need to rename this import, flag looks like it doesn\u0027t have a namespace conflict.",
+      "revId": "fce25ae1ab79afc0628cb27bd14c9d74ff89f340",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
