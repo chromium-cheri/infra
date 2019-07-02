@@ -95,13 +95,21 @@ func TestSpellCheckerAnalyzeFiles(t *testing.T) {
 		So(results.Comments, ShouldBeEmpty)
 	})
 
+	Convey("Words in URLs are not checked", t, func() {
+		fileContent := "/* See: https://exmaple.com/DontChek/wurds%20heare?x=NdAn43" +
+			"And see also: http://exmaple.com/moar-wurds#framgent */"
+		results := &tricium.Data_Results{}
+		analyzeFile(bufio.NewScanner(strings.NewReader(fileContent)), "test.c", false, cp[".c"], results)
+		So(results.Comments, ShouldBeEmpty)
+	})
+
 	Convey("Analyzing a .c file with several comments.", t, func() {
 		fileContent := "// The misspelling iminent is mapped to three possible fixes.\n" +
 			"This is not in a comment so aberation shouldn't be flagged.\n" +
 			"//The word wanna has a reason to be disabled, so isn't flagged\n" +
 			"/*Here are\ncombinatins of\nlines.\nAnd GAE is ignored.*/\n"
-			// 2019/06/13 13:58:35 ADDING "iminent" with fixes: ["imminent" "immanent" "eminent"]
 
+		// "iminent" has three suggested fixes: ["imminent" "immanent" "eminent"]
 		expected := &tricium.Data_Results{
 			Comments: []*tricium.Data_Comment{
 				{
