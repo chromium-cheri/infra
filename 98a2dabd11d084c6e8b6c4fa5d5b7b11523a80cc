@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "109ffe2f_1fd758c5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-02T18:45:30Z",
+      "side": 1,
+      "message": "Since it seems to me like this file might eventually probably be used to do more grid processing than just headings, would it make sense to name this file/map something more general like \"extract-grid-data\"?",
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "430e33dd_7d6c59d4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-02T18:45:30Z",
+      "side": 1,
+      "message": "Nit: Usually we avoid variables that start with uppercase letters in variable names. Also, \"Headings\" feels a bit vague as a name. Maybe gridHeadings or something similar.",
+      "range": {
+        "startLine": 5,
+        "startChar": 6,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d973c802_dcd55ac1",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-02T18:45:30Z",
+      "side": 1,
+      "message": "Since every extract function runs a loop across all issues, would it make sense to instead have each extract function only run the logic required to handle a single issue? Then, an outer function that runs each extract function can run the \"for (const issue of issues)\" part.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f409254_371d7006",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-02T18:45:30Z",
+      "side": 1,
+      "message": "Similar to the above comment: Each of these functions currently checks axisHeadings for a given key and then pushes the new key or avoid pushing if the key already exists. Since this logic is duplicated across all of these functions, the code is longer than it could be and changing the code could also take a while. \n\nA different approach would be to have each function return a \"key\" based on the value it found from an issue. For example, a \"key\" might be \"Yes\" or \"No\" in this case. Then, an outer function which is running the function for each issue could check if that key exists in a map that it\u0027s tracking then add it if it doesn\u0027t already exist.",
+      "range": {
+        "startLine": 51,
+        "startChar": 3,
+        "endLine": 55,
+        "endChar": 5
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae515a0c_88946769",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-02T18:45:30Z",
+      "side": 1,
+      "message": "Running an includes() check on axisHeadings is O(n) because includes() potentially looks through every element in axisHeadings to find if an element exists each time. A more efficient approach would be to make axisHeadings a Map and to do axisHeadings.has(value). Doing a \"has\" check on a Map is O(1) because Maps using hashing to allow efficient look up of the keys stored inside them.",
+      "range": {
+        "startLine": 62,
+        "startChar": 38,
+        "endLine": 63,
+        "endChar": 13
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dfa4528c_cdae7fb6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-02T18:45:30Z",
+      "side": 1,
+      "message": "Rather than exporting a global variable named \"extract\" has has a \"Headings\" property, would it make sense to instead export this as extractHeadings? (or maybe extractIssueHeadings for a bit more clarity)",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 34
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
