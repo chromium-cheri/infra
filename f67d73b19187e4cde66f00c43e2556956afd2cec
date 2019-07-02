@@ -16,6 +16,24 @@
       "revId": "f67d73b19187e4cde66f00c43e2556956afd2cec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3a7ffa_b8c6d623",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/isolate/getter/getter.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-02T06:10:34Z",
+      "side": 1,
+      "message": "In the purpose I need it for, no.\n\nI suppose it could be made more amenable to large files if it returned a reader rather than a byte array?",
+      "parentUuid": "50f99c46_73f2199e",
+      "revId": "f67d73b19187e4cde66f00c43e2556956afd2cec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
