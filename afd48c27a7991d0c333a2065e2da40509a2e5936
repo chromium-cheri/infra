@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b0096578_a76dc97f",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/result_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-02T18:05:46Z",
+      "side": 1,
+      "message": "I think at least one test for toTaskResults with more than one testRun would be benificial.",
+      "range": {
+        "startLine": 125,
+        "startChar": 15,
+        "endLine": 125,
+        "endChar": 27
+      },
+      "revId": "afd48c27a7991d0c333a2065e2da40509a2e5936",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
