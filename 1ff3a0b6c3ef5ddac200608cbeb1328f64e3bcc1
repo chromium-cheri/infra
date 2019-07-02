@@ -34,6 +34,24 @@
       "revId": "1ff3a0b6c3ef5ddac200608cbeb1328f64e3bcc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17c9c5dc_4520819f",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-02T16:19:29Z",
+      "side": 0,
+      "message": "I think the intention was to specify the builder name based on the argument `recipe`, which now includes the field Builder, if available. I think we want to check conditionally if Builder is in recipe, and fall back to \"tricium\" if it\u0027s not there. I didn\u0027t catch this in review :-/\n\nCurrently in the trigger request tricium logs:\n\n\n    PubSub userdata created ...\n    One or more builder IDs empty; using luci.tricium.try instead. :: {\"bucket\":\"\", \"builder\":\"\", \"project\":\"\"}\n    Making Buildbucket Trigger request. :: {\"bucket\":\"luci.tricium.try\", \"params\":\"{\\\"properties\\\":{\\\"formatters\\\":[\\\"GNFormat\\\",\\\"RustFmt\\\",\\\"GoFmt\\\"],\\\"manifest\\\":\\\"stem\\\",\\\"name\\\":\\\"fuchsia\\\",\\\"project\\\":\\\"integration\\\",\\\"ref\\\":\\\"refs/changes/29/297929/1\\\",\\\"remote\\\":\\\"https://fuchsia.googlesource.com/integration\\\",\\\"repository\\\":\\\"https://fuchsia.googlesource.com/fuchsia\\\"},\\\"swarming\\\":{\\\"override_builder_cfg\\\":{\\\"dimensions\\\":[\\\"os:Ubuntu\\\",\\\"cpu:x86\\\"],\\\"execution_timeout_secs\\\":900,\\\"recipe\\\":{\\\"cipd_package\\\":\\\"fuchsia/infra/recipe_bundles/fuchsia.googlesource.com/infra/recipes\\\",\\\"cipd_version\\\":\\\"tricium\\\",\\\"name\\\":\\\"tricium/format\\\"}}}}\", \"tags\":[]string{\"function:FuchsiaFormat\", \"platform:UBUNTU\", \"run_id:5719183520169984\", \"tricium:1\", \"gerrit_project:fuchsia\", \"gerrit_change:fuchsia~master~I585305f43bc84a636ce2331ec43d6bd682132b50\", \"gerrit_cl_number:297929\", \"gerrit_patch_set:1\", \"buildset:patch/gerrit/fuchsia-review.googlesource.com/297929/1\"}}\n    Failed to call Trigger. :: {\"error\":\"failed to trigger worker: failed to call trigger on buildbucket API: empty buildbucket response \u0026{Build:\u003cnil\u003e Error:0xc000c262d0 ServerResponse:{HTTPStatusCode:200 Header:map[Cache-Control:[no-cache] Access-Control-Allow-Methods:[DELETE, GET, OPTIONS, POST, PUT] X-Cloud-Trace-Context:[34c36db2efa05a77fc351a65954e7d2b;o\u003d1] Vary:[Accept-Encoding] Date:[Tue, 02 Jul 2019 15:50:34 GMT] Alt-Svc:[quic\u003d\\\":443\\\"; ma\u003d2592000; v\u003d\\\"46,44,43,39\\\"] Access-Control-Allow-Origin:[*] Access-Control-Allow-Headers:[Origin, Authorization, Content-Type, Accept, User-Agent] Content-Type:[application/json; charset\u003dutf-8] Server:[Google Frontend] Transfer-Encoding:[chunked]]} ForceSendFields:[] NullFields:[]}\"}",
+      "parentUuid": "6ee6e04d_a992d08a",
+      "revId": "1ff3a0b6c3ef5ddac200608cbeb1328f64e3bcc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
