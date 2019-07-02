@@ -30,6 +30,7 @@ build.presubmit(
     name = 'Build Presubmit',
     cq_group = 'build cq',
     repo_name = 'build',
+    clear_pythonpath = True,
 )
 # Trybot that launches a task via 'led' to verify updated recipes work.
 recipes.led_recipes_tester(
