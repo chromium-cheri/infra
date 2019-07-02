@@ -5,11 +5,11 @@
 import {LitElement, html, css} from 'lit-element';
 import './mr-grid-dropdown';
 import './mr-button-group';
+import page from 'page';
 
 const DEFAULT_ISSUE_PROPERTIES =
   ['None', 'Attachments', 'Blocked', 'BlockedOn',
     'Blocking', 'Component', 'Reporter', 'Stars', 'Status', 'Type'];
-
 
 export class MrGridControls extends LitElement {
   render() {
@@ -20,12 +20,16 @@ export class MrGridControls extends LitElement {
         <mr-grid-dropdown
           class="rows"
           .text=${'Rows'}
-          .items=${this.issueProperties}>
+          .items=${this.issueProperties}
+          .selection=${this.queryParams.y}
+          @change=${this._rowChanged}>
         </mr-grid-dropdown>
         <mr-grid-dropdown
           class="cols"
           .text=${'Cols'}
-          .items=${this.issueProperties}>
+          .items=${this.issueProperties}
+          .selection=${this.queryParams.x}
+          @change=${this._colChanged}>
         </mr-grid-dropdown>
       </div>
       <div class="cell-selector">
@@ -52,8 +56,21 @@ export class MrGridControls extends LitElement {
     return {
       issueProperties: {type: Array},
       cells: {type: Array},
+      viewSelector: {type: Array},
+      queryParams: {type: Object},
+      customIssueProperties: {type: Array},
     };
   };
+
+  updated(changedProperties) {
+    if (changedProperties.has('customIssueProperties')) {
+      const customFields = [];
+      this.customIssueProperties.forEach(function(property) {
+        customFields.push(property.fieldRef.fieldName);
+      });
+      this.issueProperties = DEFAULT_ISSUE_PROPERTIES.concat(customFields);
+    }
+  }
 
   static get styles() {
     return css`
@@ -81,6 +98,22 @@ export class MrGridControls extends LitElement {
       }
     `;
   };
+
+  _rowChanged(e) {
+    const qs = require('qs');
+    this.queryParams.y = e.currentTarget.selection;
+    const newParams = qs.stringify(this.queryParams);
+    const newUrl = `${location.protocol}//${location.host}${location.pathname}?${newParams}`;
+    page(newUrl);
+  }
+
+  _colChanged(e) {
+    const qs = require('qs');
+    this.queryParams.x = e.currentTarget.selection;
+    const newParams = qs.stringify(this.queryParams);
+    const newUrl = `${location.protocol}//${location.host}${location.pathname}?${newParams}`;
+    page(newUrl);
+  }
 };
 
 customElements.define('mr-grid-controls', MrGridControls);
