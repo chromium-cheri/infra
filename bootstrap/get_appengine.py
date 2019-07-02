@@ -7,6 +7,7 @@ import argparse
 import logging
 import os
 import sys
+import shutil
 
 from install_cipd_packages import cipd_ensure_list
 
@@ -26,12 +27,16 @@ def main():
     logging.getLogger().setLevel(logging.DEBUG)
 
   base = os.path.abspath(options.dest)
-  cipd_ensure_list(os.path.join(base, 'google_appengine'), [
-    ('infra/gae_sdk/python/all', 'latest'),
-  ])
-  cipd_ensure_list(os.path.join(base, 'go_appengine'), [
-    ('infra/gae_sdk/go/${os=mac,linux}-${arch}', 'latest'),
-  ])
+  shutil.rmtree(os.path.join(base, 'google_appengine'))
+  shutil.rmtree(os.path.join(base, 'go_appengine'))
+
+  #base = os.path.abspath(options.dest)
+  #cipd_ensure_list(os.path.join(base, 'google_appengine'), [
+  #  ('infra/gae_sdk/python/all', 'latest'),
+  #])
+  #cipd_ensure_list(os.path.join(base, 'go_appengine'), [
+  #  ('infra/gae_sdk/go/${os=mac,linux}-${arch}', 'latest'),
+  #])
   return 0
 
 
