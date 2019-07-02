@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a4d46d6_b9770e79",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 582,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-02T01:10:08Z",
+      "side": 1,
+      "message": "what\u0027s the point of doing this in case of result is None?\nie why is L582 not inside `else:` block?",
+      "revId": "3cf85fbe616e142144fe9e0ee0cab8f4314fcfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a2175cc_9fc9a66e",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-02T01:10:08Z",
+      "side": 1,
+      "message": "assuming there is a reason to call this on task_result\u003d{} (or None), please document that this is indeed allowed. I can see code below definitely supports such use-case.",
+      "revId": "3cf85fbe616e142144fe9e0ee0cab8f4314fcfaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
