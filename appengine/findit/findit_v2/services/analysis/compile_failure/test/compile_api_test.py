@@ -17,10 +17,10 @@ from findit_v2.model.compile_failure import CompileRerunBuild
 from findit_v2.model.gitiles_commit import Culprit
 from findit_v2.model.luci_build import LuciFailedBuild
 from findit_v2.model.messages import findit_result
+from findit_v2.services.analysis import pre_analysis
 from findit_v2.services.analysis.compile_failure import compile_api
 from findit_v2.services.analysis.compile_failure import (
     compile_failure_rerun_analysis)
-from findit_v2.services.analysis.compile_failure import pre_compile_analysis
 from findit_v2.services.chromeos_api import ChromeOSProjectAPI
 from findit_v2.services.context import Context
 from findit_v2.services.failure_type import StepTypeEnum
@@ -67,12 +67,11 @@ class CompileApiTest(wf_testcase.TestCase):
     self.assertFalse(compile_api.AnalyzeCompileFailure(context, None, None))
 
   @mock.patch.object(
-      pre_compile_analysis,
+      pre_analysis,
       'GetFirstFailuresInCurrentBuild',
       return_value={'failures': {}})
-  @mock.patch.object(pre_compile_analysis, 'SaveCompileFailures')
-  @mock.patch.object(pre_compile_analysis,
-                     'UpdateCompileFailuresWithFirstFailureInfo')
+  @mock.patch.object(pre_analysis, 'SaveFailures')
+  @mock.patch.object(pre_analysis, 'UpdateFailuresWithFirstFailureInfo')
   @mock.patch.object(ChromeOSProjectAPI, 'GetCompileFailures', return_value={})
   def testAnalyzeCompileFailureNoFirstFailure(self, mock_failures,
                                               mock_first_failure, *_):
@@ -82,28 +81,28 @@ class CompileApiTest(wf_testcase.TestCase):
         compile_api.AnalyzeCompileFailure(self.context, build,
                                           compile_failures))
     mock_failures.assert_called_once_with(build, compile_failures)
-    mock_first_failure.assert_called_once_with(self.context, build, {})
+    mock_first_failure.assert_called_once_with(self.context, build, {},
+                                               StepTypeEnum.COMPILE)
 
   @mock.patch.object(
-      pre_compile_analysis,
+      pre_analysis,
       'GetFirstFailuresInCurrentBuildWithoutGroup',
       return_value={
           'failures': {},
           'last_passed_build': None
       })
   @mock.patch.object(
-      pre_compile_analysis,
+      pre_analysis,
       'GetFirstFailuresInCurrentBuild',
       return_value={
           'failures': {
               'compile': {
-                  'output_targets': ['target4', 'target1', 'target2']
+                  'atomic_failures': ['target4', 'target1', 'target2']
               }
           }
       })
-  @mock.patch.object(pre_compile_analysis, 'SaveCompileFailures')
-  @mock.patch.object(pre_compile_analysis,
-                     'UpdateCompileFailuresWithFirstFailureInfo')
+  @mock.patch.object(pre_analysis, 'SaveFailures')
+  @mock.patch.object(pre_analysis, 'UpdateFailuresWithFirstFailureInfo')
   @mock.patch.object(ChromeOSProjectAPI, 'GetCompileFailures', return_value={})
   def testAnalyzeCompileFailureAllFoundGroups(self, mock_failures,
                                               mock_first_failure, *_):
@@ -113,20 +112,29 @@ class CompileApiTest(wf_testcase.TestCase):
         compile_api.AnalyzeCompileFailure(self.context, build,
                                           compile_failures))
     mock_failures.assert_called_once_with(build, compile_failures)
-    mock_first_failure.assert_called_once_with(self.context, build, {})
+    mock_first_failure.assert_called_once_with(self.context, build, {},
+                                               StepTypeEnum.COMPILE)
 
   @mock.patch.object(compile_failure_rerun_analysis, 'RerunBasedAnalysis')
-  @mock.patch.object(pre_compile_analysis, 'SaveCompileAnalysis')
-  @mock.patch.object(pre_compile_analysis, 'SaveCompileFailures')
-  @mock.patch.object(pre_compile_analysis,
-                     'UpdateCompileFailuresWithFirstFailureInfo')
+  @mock.patch.object(pre_analysis, 'SaveFailureAnalysis')
+  @mock.patch.object(pre_analysis, 'SaveFailures')
+  @mock.patch.object(pre_analysis, 'UpdateFailuresWithFirstFailureInfo')
   @mock.patch.object(ChromeOSProjectAPI, 'GetCompileFailures', return_value={})
-  @mock.patch.object(pre_compile_analysis, 'GetFirstFailuresInCurrentBuild')
-  def testAnalyzeCompileFailure(self, mock_first_failure_in_build, *_):
+  @mock.patch.object(pre_analysis, 'GetFirstFailuresInCurrentBuildWithoutGroup')
+  @mock.patch.object(pre_analysis, 'GetFirstFailuresInCurrentBuild')
+  def testAnalyzeCompileFailure(self, mock_first_failure_in_build,
+                                mock_no_group, *_):
     mock_first_failure_in_build.return_value = {
         'failures': {
             self.compile_step_name: {
-                'output_targets': ['target4', 'target1', 'target2']
+                'atomic_failures': ['target4', 'target1', 'target2']
+            }
+        }
+    }
+    mock_no_group.return_value = {
+        'failures': {
+            self.compile_step_name: {
+                'atomic_failures': ['target4', 'target1', 'target2']
             }
         }
     }
@@ -162,7 +170,7 @@ class CompileApiTest(wf_testcase.TestCase):
     })
     build.output.properties['build_compile_failure_output'] = {
         'failures': [{
-            'output_targets': [output_target],
+            'atomic_failures': [output_target],
             'rule': 'emerge'
         },],
         'failed_step': self.compile_step_name

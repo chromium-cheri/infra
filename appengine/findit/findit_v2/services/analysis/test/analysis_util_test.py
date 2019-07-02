@@ -4,10 +4,13 @@
 
 from datetime import datetime
 
+from buildbucket_proto import common_pb2
+from buildbucket_proto.build_pb2 import Build
+from buildbucket_proto.build_pb2 import BuilderID
+
 from findit_v2.model.compile_failure import CompileFailure
 from findit_v2.model.gitiles_commit import Culprit as CulpritNdb
 from findit_v2.model.gitiles_commit import GitilesCommit
-from findit_v2.model.messages.findit_result import Culprit
 from findit_v2.model.luci_build import LuciFailedBuild
 from findit_v2.services.analysis import analysis_util
 from findit_v2.services.context import Context
@@ -19,38 +22,73 @@ class AnalysisUtilTest(wf_testcase.TestCase):
 
   def setUp(self):
     super(AnalysisUtilTest, self).setUp()
+    self.luci_project = 'chromium'
     self.gitiles_host = 'gitiles.host.com'
     self.gitiles_project = 'project/name'
     self.gitiles_ref = 'ref/heads/master'
+    self.gitiles_id = 'git_sha_123'
+    self.build_number = 123
+    self.build_id = 8000000000123
 
-    self.build = LuciFailedBuild.Create(
-        luci_project='chromium',
+    self.context = Context(
+        luci_project_name=self.luci_project,
+        gitiles_host=self.gitiles_host,
+        gitiles_project=self.gitiles_project,
+        gitiles_ref=self.gitiles_ref,
+        gitiles_id=self.gitiles_id)
+
+    self.builder = BuilderID(
+        project=self.luci_project, bucket='ci', builder='Linux Tests')
+
+    self.build_info = {
+        'id': self.build_id,
+        'number': self.build_number,
+        'commit_id': self.gitiles_id
+    }
+
+    self.build = Build(
+        id=self.build_id,
+        builder=self.builder,
+        number=self.build_number,
+        status=common_pb2.FAILURE)
+    self.build.input.gitiles_commit.host = self.gitiles_host
+    self.build.input.gitiles_commit.project = self.gitiles_project
+    self.build.input.gitiles_commit.ref = self.gitiles_ref
+    self.build.input.gitiles_commit.id = self.gitiles_id
+    self.build.create_time.FromDatetime(datetime(2019, 4, 9))
+    self.build.start_time.FromDatetime(datetime(2019, 4, 9, 0, 1))
+    self.build.end_time.FromDatetime(datetime(2019, 4, 9, 1))
+
+    self.build_entity = LuciFailedBuild.Create(
+        luci_project=self.luci_project,
         luci_bucket='ci',
         luci_builder='Linux Builder',
         build_id=9876543210,
-        legacy_build_number=12345,
+        legacy_build_number=self.build_number,
         gitiles_host='chromium.googlesource.com',
         gitiles_project='chromium/src',
         gitiles_ref='refs/heads/master',
-        gitiles_id='git_hash',
+        gitiles_id=self.gitiles_id,
         commit_position=65450,
         status=20,
         create_time=datetime(2019, 3, 28),
         start_time=datetime(2019, 3, 28, 0, 1),
         end_time=datetime(2019, 3, 28, 1),
         build_failure_type=StepTypeEnum.COMPILE)
-    self.build.put()
+    self.build_entity.put()
 
-    self.compile_failure_1 = CompileFailure.Create(self.build.key, 'compile',
-                                                   ['a.o'], 'CC')
+    self.compile_failure_1 = CompileFailure.Create(self.build_entity.key,
+                                                   'compile', ['a.o'], 'CC')
     self.compile_failure_1.put()
-    self.compile_failure_2 = CompileFailure.Create(self.build.key, 'compile',
-                                                   ['b.o'], 'CC')
+    self.compile_failure_2 = CompileFailure.Create(self.build_entity.key,
+                                                   'compile', ['b.o'], 'CC')
     self.compile_failure_2.put()
 
     self.commits = []
     for i in xrange(0, 11):
       self.commits.append(self._CreateGitilesCommit('r%d' % i, 100 + i))
+
+    self.build_number = 123
 
   def _CreateGitilesCommit(self, gitiles_id, commit_position):
     return GitilesCommit(
@@ -181,8 +219,8 @@ class AnalysisUtilTest(wf_testcase.TestCase):
           self.assertEqual(expected_result['first_failed_commit'].gitiles_id,
                            real_failure['first_failed_commit'].gitiles_id)
 
-  def testGroupFailuresByRegerssionRange(self):
-    compile_failure_3 = CompileFailure.Create(self.build.key, 'compile',
+  def testGroupFailuresByRegressionRange(self):
+    compile_failure_3 = CompileFailure.Create(self.build_entity.key, 'compile',
                                               ['c.o'], 'CC')
     compile_failure_3.put()
 
@@ -215,7 +253,7 @@ class AnalysisUtilTest(wf_testcase.TestCase):
         },
     ]
 
-    result = analysis_util.GroupFailuresByRegerssionRange(failures_with_range)
+    result = analysis_util.GroupFailuresByRegressionRange(failures_with_range)
     self.assertItemsEqual(expected_result, result)
 
   def testGetCulpritsForFailures(self):
@@ -223,11 +261,13 @@ class AnalysisUtilTest(wf_testcase.TestCase):
                                 self.gitiles_ref, 'git_hash_123', 123)
     culprit.put()
 
-    failure1 = CompileFailure.Create(self.build.key, 'compile', ['a.o'], 'CC')
+    failure1 = CompileFailure.Create(self.build_entity.key, 'compile', ['a.o'],
+                                     'CC')
     failure1.culprit_commit_key = culprit.key
     failure1.put()
 
-    failure2 = CompileFailure.Create(self.build.key, 'compile', ['b.o'], 'CC')
+    failure2 = CompileFailure.Create(self.build_entity.key, 'compile', ['b.o'],
+                                     'CC')
     failure2.culprit_commit_key = culprit.key
     failure2.put()
 

@@ -39,7 +39,7 @@ def GetMergedFailureKey(failure_entities, referred_build_id, step_ui_name,
     referred_build_id(int): Id of current failure's first failed build or
       failure group.
     step_ui_name(str): Step name of current failure.
-    output_targets(list): Output_targets of current failure.
+    output_targets(frozenset): Output_targets of current failure.
 
   Returns:
     Key to CompileFailure
@@ -59,7 +59,7 @@ def GetMergedFailureKey(failure_entities, referred_build_id, step_ui_name,
 
   for failure in failure_entities[referred_build_id]:
     if (failure.step_ui_name == step_ui_name and
-        set(failure.output_targets or []) == set(output_targets or [])):
+        failure.GetFailureIdentifier() == (output_targets or frozenset([]))):
       # Found the same failure in the first failed build. Uses that
       # failure's merged_failure_key or key to be the current failure's
       # merged_failure_key.
@@ -112,7 +112,7 @@ class CompileFailure(AtomicFailure):
   def GetFailureIdentifier(self):
     """Gets the identifier to differentiate a compile failure in the compile
       step."""
-    return self.output_targets
+    return frozenset(self.output_targets or [])
 
   def GetMergedFailure(self):
     """Gets the merged_failure for the current failure."""
@@ -127,8 +127,9 @@ class CompileFailure(AtomicFailure):
     # In a special case that a non-first failure was processed before the first
     # failure, it's possible that the merged_failure_key is not stored in the
     # non-first failure.
-    merged_failure_key = GetMergedFailureKey(
-        {}, self.first_failed_build_id, self.step_ui_name, self.output_targets)
+    merged_failure_key = GetMergedFailureKey({}, self.first_failed_build_id,
+                                             self.step_ui_name,
+                                             self.GetFailureIdentifier())
 
     if merged_failure_key:
       self.merged_failure_key = merged_failure_key

@@ -124,7 +124,7 @@ def UpdateFailureRegressionRanges(rerun_builds_info, failures_with_range):
             key=lambda c: c.commit_position)
 
 
-def GroupFailuresByRegerssionRange(failures_with_range):
+def GroupFailuresByRegressionRange(failures_with_range):
   """Gets groups of failures with the same regression range.
 
   Args:

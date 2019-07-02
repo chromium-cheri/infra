@@ -68,7 +68,7 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
       build.output.properties['build_compile_failure_output'] = {
           'failures': [{
               'output_targets': output_targets,
-              'rule': 'emerge'
+              'rule': 'emerge',
           },],
           'failed_step': step_name
       }
@@ -176,7 +176,9 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
         'install packages': {
             'failures': {
                 frozenset([output_target1, output_target2]): {
-                    'rule': 'emerge',
+                    'properties': {
+                        'rule': 'emerge',
+                    },
                     'first_failed_build': {
                         'id': build_id,
                         'number': build_number,
@@ -285,7 +287,7 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
     first_failures_in_current_build = {
         'failures': {
             'install packages': {
-                'output_targets': [frozenset([output_target1])],
+                'atomic_failures': [frozenset([output_target1])],
                 'last_passed_build': last_passed_build_info,
             },
         },
@@ -324,7 +326,7 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
     first_failures_in_current_build = {
         'failures': {
             'install packages': {
-                'output_targets': [
+                'atomic_failures': [
                     frozenset([output_target1]),
                     frozenset([output_target2])
                 ],
@@ -378,7 +380,7 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
     first_failures_in_current_build = {
         'failures': {
             'install packages': {
-                'output_targets': [frozenset(['target1']),],
+                'atomic_failures': [frozenset(['target1']),],
                 'last_passed_build': last_passed_build_info,
             },
         },

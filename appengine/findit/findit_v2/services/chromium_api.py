@@ -36,26 +36,28 @@ class ChromiumProjectAPI(ProjectAPI):
     Returns:
       (dict): Information about detailed compile failures.
       {
-        'install packages': {
+        'step_name': {
           'failures': {
-            'pkg': {
-              'rule': 'emerge',
-              'output_targets': ['pkg'],
+            frozenset(['target1', 'target2']): {
               'first_failed_build': {
                 'id': 8765432109,
                 'number': 123,
                 'commit_id': 654321
               },
-              'last_passed_build': None
+              'last_passed_build': None,
+              'properties': {
+                # Arbitrary information about the failure if exists.
+              }
             },
-            ...
-          },
           'first_failed_build': {
             'id': 8765432109,
             'number': 123,
             'commit_id': 654321
           },
-          'last_passed_build': None
+          'last_passed_build': None,
+          'properties': {
+            # Arbitrary information about the failure if exists.
+          }
         },
       }
     """

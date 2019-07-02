@@ -98,7 +98,7 @@ def _GetRegressionRangesForCompileFailures(analysis):
 
   # Groups failed targets with the same regression range, and returns these
   # groups along with their regression range.
-  return analysis_util.GroupFailuresByRegerssionRange(failures_with_range)
+  return analysis_util.GroupFailuresByRegressionRange(failures_with_range)
 
 
 def _GetRerunBuildInputProperties(context, referred_build, targets):

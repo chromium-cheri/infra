@@ -76,22 +76,25 @@ class ChromeOSProjectAPI(ProjectAPI):
         'step_name': {
           'failures': {
             frozenset(['target1', 'target2']): {
-              'rule': 'emerge',
               'first_failed_build': {
                 'id': 8765432109,
                 'number': 123,
                 'commit_id': 654321
               },
               'last_passed_build': None,
+              'properties': {
+                # Arbitrary information about the failure if exists.
+              }
             },
-            ...
-          },
           'first_failed_build': {
             'id': 8765432109,
             'number': 123,
             'commit_id': 654321
           },
           'last_passed_build': None,
+          'properties': {
+            # Arbitrary information about the failure if exists.
+          }
         },
       }
     """
@@ -130,7 +133,9 @@ class ChromeOSProjectAPI(ProjectAPI):
       # "{\"category\": \"chromeos-base\", \"packageName\": \"cryptohome\"}"
       output_targets = frozenset(failure['output_targets'])
       failures_dict[output_targets] = {
-          'rule': failure.get('rule'),
+          'properties': {
+              'rule': failure.get('rule')
+          },
           'first_failed_build': build_info,
           'last_passed_build': None,
       }
@@ -176,7 +181,7 @@ class ChromeOSProjectAPI(ProjectAPI):
       {
         'failures': {
           'install packages': {
-            'output_targets': [
+            'atomic_failures': [
               frozenset(['target4']),
               frozenset(['target1', 'target2'])],
             'last_passed_build': {
@@ -233,12 +238,12 @@ class ChromeOSProjectAPI(ProjectAPI):
           continue
 
         failed_targets_in_current_build = frozenset.union(
-            *step_failure['output_targets'])
+            *step_failure['atomic_failures'])
         if not failed_targets_in_current_build == set(
             failures_in_group[step_ui_name]):
           continue
         # Matching failure found in the group. Should reuse this group.
-        for output_target_frozenset in step_failure['output_targets']:
+        for output_target_frozenset in step_failure['atomic_failures']:
           failures_with_existing_group[step_ui_name][
               output_target_frozenset] = group.key.id()
 

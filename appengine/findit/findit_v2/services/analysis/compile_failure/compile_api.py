@@ -17,7 +17,7 @@ from findit_v2.services import projects
 from findit_v2.services.analysis import analysis_util
 from findit_v2.services.analysis.compile_failure import (
     compile_failure_rerun_analysis)
-from findit_v2.services.analysis.compile_failure import pre_compile_analysis
+from findit_v2.services.analysis import pre_analysis
 from findit_v2.services.failure_type import StepTypeEnum
 
 
@@ -51,15 +51,15 @@ def AnalyzeCompileFailure(context, build, compile_steps):
       build, compile_steps)
   # Checks previous builds to look for first time failures for all the failures
   # in current failed build.
-  pre_compile_analysis.UpdateCompileFailuresWithFirstFailureInfo(
-      context, build, detailed_compile_failures)
-  pre_compile_analysis.SaveCompileFailures(context, build,
-                                           detailed_compile_failures)
+  pre_analysis.UpdateFailuresWithFirstFailureInfo(
+      context, build, detailed_compile_failures, StepTypeEnum.COMPILE)
+  pre_analysis.SaveFailures(context, build, detailed_compile_failures,
+                            StepTypeEnum.COMPILE)
 
   # Looks for the failures that started to fail in the current build.
   first_failures_in_current_build = (
-      pre_compile_analysis.GetFirstFailuresInCurrentBuild(
-          context, build, detailed_compile_failures))
+      pre_analysis.GetFirstFailuresInCurrentBuild(context, build,
+                                                  detailed_compile_failures))
   if not first_failures_in_current_build.get('failures'):
     logging.info(
         'No new analysis for build %d because all failures have '
@@ -69,8 +69,9 @@ def AnalyzeCompileFailure(context, build, compile_steps):
   # Filters out the first failures with existing failure group.
   if should_group_failures:
     failures_without_existing_group = (
-        pre_compile_analysis.GetFirstFailuresInCurrentBuildWithoutGroup(
-            context, build, first_failures_in_current_build))
+        pre_analysis.GetFirstFailuresInCurrentBuildWithoutGroup(
+            context, build, first_failures_in_current_build,
+            StepTypeEnum.COMPILE))
   else:
     failures_without_existing_group = first_failures_in_current_build
 
@@ -81,8 +82,9 @@ def AnalyzeCompileFailure(context, build, compile_steps):
     return False
 
   # Start a new analysis to analyze the first time failures.
-  pre_compile_analysis.SaveCompileAnalysis(
-      context, build, failures_without_existing_group, should_group_failures)
+  pre_analysis.SaveFailureAnalysis(context, build,
+                                   failures_without_existing_group,
+                                   should_group_failures, StepTypeEnum.COMPILE)
   compile_failure_rerun_analysis.RerunBasedAnalysis(context, build.id, build)
   return True
 
