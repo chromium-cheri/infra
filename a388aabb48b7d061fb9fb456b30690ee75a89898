@@ -72,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "028d2fd6_1c813fc4",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-03T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6400c5e_74c40319",
+      "range": {
+        "startLine": 248,
+        "startChar": 6,
+        "endLine": 248,
+        "endChar": 37
+      },
+      "revId": "a388aabb48b7d061fb9fb456b30690ee75a89898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92720709_c13f296b",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 7
@@ -92,6 +116,30 @@
       "revId": "a388aabb48b7d061fb9fb456b30690ee75a89898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661ab335_d5686905",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-03T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92720709_c13f296b",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 257,
+        "endChar": 80
+      },
+      "revId": "a388aabb48b7d061fb9fb456b30690ee75a89898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

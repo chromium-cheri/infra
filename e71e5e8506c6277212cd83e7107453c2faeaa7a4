@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "365cc87f_c38cc79e",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-03T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f778ff36_77c80883",
+      "revId": "e71e5e8506c6277212cd83e7107453c2faeaa7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "496f9304_ba262e5e",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 8
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "f5c12962_8c6916b7",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-03T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "496f9304_ba262e5e",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 11
+      },
+      "revId": "e71e5e8506c6277212cd83e7107453c2faeaa7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fd4ab41_cfe3533a",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 8
@@ -62,6 +104,30 @@
       "revId": "e71e5e8506c6277212cd83e7107453c2faeaa7a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b32d5eb_694ef6b4",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-03T23:37:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fd4ab41_cfe3533a",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 11
+      },
+      "revId": "e71e5e8506c6277212cd83e7107453c2faeaa7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
