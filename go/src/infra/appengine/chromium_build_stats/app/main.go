@@ -5,10 +5,10 @@
 package main
 
 import (
-	"fmt"
 	"log"
-	"net/http"
 	"os"
+
+	"google.golang.org/appengine"
 )
 
 func main() {
@@ -19,5 +19,6 @@ func main() {
 	}
 
 	log.Printf("Listening on port %s", port)
-	log.Fatal(http.ListenAndServe(fmt.Sprintf(":%s", port), nil))
+
+	appengine.Main()
 }
