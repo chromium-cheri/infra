@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ae269f51_ad6c6fa7",
+        "filename": "appengine/findit/model/proto/code_coverage.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1293682
+      },
+      "writtenOn": "2019-07-03T05:21:42Z",
+      "side": 1,
+      "message": "Does this mean path should start with \"//\"?",
+      "range": {
+        "startLine": 91,
+        "startChar": 45,
+        "endLine": 91,
+        "endChar": 59
+      },
+      "revId": "a9bed2e6f430dcda6b1d88ecf13d1090e710f304",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
