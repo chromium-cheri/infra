@@ -94,6 +94,29 @@
     },
     {
       "key": {
+        "uuid": "2244924b_4b12b2bc",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T21:36:52Z",
+      "side": 1,
+      "message": "Type is actually a somewhat tricky concept in Monorail because the chromium project has a custom field named \"Type\" that ends up being used to mean \"Type\" but if no custom field is specified, then it defaults to this label parsing logic. \n\nSo, type computation for an issue is handled here in our Redux selectors: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/reducers/issue.js?q\u003dissue.js+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d348 \n\nThis logic isn\u0027t currently generalized to work outside the context of being a selector, but it would be good to extract this into a shared function so that we can make sure the logic to compute types is consistent across use cases. In addition, the existing logic has already been tested against edge cases like labels with different cases.",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 1
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "788871a2_39c05e04",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
         "patchSetId": 2
