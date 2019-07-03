@@ -56,7 +56,26 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
 
-	// TODO (xixuan): To be implemented.
+	cfg := config.Get(ctx)
+	sc, err := tsi.newSwarmingClient(ctx, cfg.Swarming.Host)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to obtain Swarming client").Err()
+	}
+
+	// Only schedule admin tasks to idle DUTs.
+	bots, err := sc.ListAliveIdleBotsInPool(ctx, cfg.Swarming.BotPool, strpair.Map{})
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to list alive idle bots").Err()
+	}
+	logging.Infof(ctx, "successfully get %d alive idle bots.", len(bots))
+	repairDuts, resetDuts := identifyBots(ctx, bots)
+	err1 := clients.PushRepairDuts(ctx, repairDuts)
+	err2 := clients.PushResetDuts(ctx, resetDuts)
+	if err1 != nil || err2 != nil {
+		logging.Infof(ctx, "push repair duts: %v", err1)
+		logging.Infof(ctx, "push reset duts: %v", err2)
+		return nil, errors.New("failed to push repair or reset duts")
+	}
 	return &fleet.PushBotsForAdminTasksResponse{}, nil
 }
 
