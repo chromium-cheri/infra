@@ -1,0 +1,258 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd86cfac_1e5338d7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Since keys is always an empty Array that\u0027s passed in, would it make sense to initialize keys in each function instead of generalizing it? If you want to keep the ability to override keys, JavaScript also supports default params: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Functions/Default_parameters",
+      "range": {
+        "startLine": 45,
+        "startChar": 37,
+        "endLine": 45,
+        "endChar": 43
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08ad49cf_8cb2c38f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Nit: \u0027----\u0027 should probably be assigned to a constant variable so that it\u0027s easy to change this value in case we want to use a different value to represent the string for non-matching case. Using constants can make code easier to change later on and can also prevent typos, to make sure all places that use this value use the exact same string.",
+      "range": {
+        "startLine": 56,
+        "startChar": 14,
+        "endLine": 56,
+        "endChar": 20
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e04d4bf0_c7dfb56a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "A case that occurred to me just now: How should we make sure that \u0027----\u0027 is always sorted in a particular position? ie: \u0027----\u0027 should probably always be sorted at the end of a list.",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "788871a2_39c05e04",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Rather than having separate maps for each kind of function, would it make sense to do something like autolink.js does where each entry of the map is an Object that has different kinds of functions? I think that might potentially be more maintainable because all of the functions related to a single attribute would be in one place.",
+      "range": {
+        "startLine": 122,
+        "startChar": 0,
+        "endLine": 133,
+        "endChar": 2
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cce816bc_7f77a7ec",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Optional consideration: (feel free to ignore if it will make the code unnecessarily complex) This and the below function do make me wonder something: It feels a bit inefficient to convert headings to strings to then parse them back into non strings for the purpose of sorting. I wonder if it could make sense to store the data as raw values, and only convert them into strings at the end.",
+      "range": {
+        "startLine": 138,
+        "startChar": 11,
+        "endLine": 138,
+        "endChar": 49
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a1df76f_95563f02",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Nit: Perhaps it might make more sense to call this issueRefStringSort or something instead of alphanumSort? This function is a bit specific to sorting the format we use for issue strings.",
+      "range": {
+        "startLine": 143,
+        "startChar": 9,
+        "endLine": 143,
+        "endChar": 21
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a2eb8e_cd22999b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "\u003e \"extracter\" is a possible misspelling of \"extractor\".\n\nPlease Fix",
+      "parentUuid": "2e119ac6_463aaf41",
+      "range": {
+        "startLine": 162,
+        "startChar": 40,
+        "endLine": 162,
+        "endChar": 49
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c311fab7_7fda9a71",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Would it make sense to make this an Array of attributes instead of one attribute at a time? \n\nie: You could potentially extract headings for all attributes in each run of the loop, which might simplify some code and allow you to iterate through the issue list less often. I think this would make things easier if you end up wanting to sort issues in this loop later on as well since each loop iteration will already have all the data needed to sort each issue.",
+      "range": {
+        "startLine": 163,
+        "startChar": 36,
+        "endLine": 163,
+        "endChar": 45
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21801cce_ce52dcbe",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Nit: It\u0027s probably okay just call this extractHeadings or similar.",
+      "range": {
+        "startLine": 163,
+        "startChar": 9,
+        "endLine": 163,
+        "endChar": 27
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad705605_de98c6ae",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Nit: This seems to be unused - can it be removed?",
+      "range": {
+        "startLine": 29,
+        "startChar": 6,
+        "endLine": 29,
+        "endChar": 35
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3eae275_a9ab5e99",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Tiny nit: Would it be possible to indent this one more? I know it\u0027s not a linter rule, but I usually like to avoid having if() checks line up with the contents of the if block because I think it makes things a bit easier to read.",
+      "range": {
+        "startLine": 42,
+        "startChar": 6,
+        "endLine": 42,
+        "endChar": 40
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

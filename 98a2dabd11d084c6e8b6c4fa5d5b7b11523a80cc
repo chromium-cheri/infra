@@ -84,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "6da3c3ca_97ca4cf2",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "autolink.js was written before we set up JavaScript linting, so I think it was probably just a style deviation that wasn\u0027t caught in code review. Autolink,js itself was also very heavily lifted from the original Python autolinking code ( https://cs.chromium.org/chromium/infra/appengine/monorail/features/autolink.py?q\u003dautolink.p\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d1 ), so it may have lifted some non-JavaScript conventions.",
+      "parentUuid": "86b1f804_a10cb1e2",
+      "range": {
+        "startLine": 5,
+        "startChar": 6,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d973c802_dcd55ac1",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
         "patchSetId": 1
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "I\u0027ll refactor based on this idea! Is it better to add this outer loop as a function in the gridHeadings map, or in the extractGridHeadings function in mr-grid.js? I think it would be quicker and simpler to just add a loop that runs the required extract function in mr-grid.js, but it\u0027s (probably?) better encapsulation to put that code in extract-grid-data.js.",
       "parentUuid": "d973c802_dcd55ac1",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6c30086_7e8c7357",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "I think putting that function in extract-grid-data.js would make more sense to me: extract-grid-data.js\u0027s functions will mostly only make sense in the context of being run in that specific function, so it\u0027s better to put that logic together since it\u0027s relatively coupled.",
+      "parentUuid": "25bf6690_41fe208b",
       "range": {
         "startLine": 37,
         "startChar": 2,
@@ -189,6 +237,30 @@
       "side": 1,
       "message": "This is a really good tip and I\u0027m glad you caught this, because I hadn\u0027t thought of it! One thing I am confused about though - how can I still handle the sorting logic when axisHeadings is a map? My only ideas is to turn it back into an array for sorting purposes, but that seems very time inefficient.\n\n[Edit]: I found that you can turn maps into arrays with Array.from(axisHeadings.keys()), but I couldn\u0027t find a runtime for it online. Do you happen to know?",
       "parentUuid": "ae515a0c_88946769",
+      "range": {
+        "startLine": 62,
+        "startChar": 38,
+        "endLine": 63,
+        "endChar": 13
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "24d5be93_68766457",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T18:12:50Z",
+      "side": 1,
+      "message": "Using the keys() function on a Map should be O(n). \n\nIt\u0027s true that this does mean that the sort step is a bit less efficient than when you have just an Array, but it\u0027s only less efficient for a single step at the end, instead of less efficient during a loop. As another note, the sorting step is likely probably O(n * log(n)) or similar. \n\nIt\u0027s a good tradeoff in efficiency overall because the O(n) lookup in includes() is run for every iteration of the loop, which means that it works out to making the loop O(n * m) where n is the number of headings and m is the number of issues, which ends up being a lot less performant than the additional O(n) added at the end in the sorting step.",
+      "parentUuid": "becc6803_42871cd7",
       "range": {
         "startLine": 62,
         "startChar": 38,
