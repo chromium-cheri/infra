@@ -34,6 +34,24 @@
       "revId": "47b9ba3304d07182958f9e9bde9965a31793f808",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a46b8451_68627586",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/.gcloudignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-03T22:29:34Z",
+      "side": 1,
+      "message": "Will leave as is.",
+      "parentUuid": "d44f7713_7fd40fb9",
+      "revId": "47b9ba3304d07182958f9e9bde9965a31793f808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
