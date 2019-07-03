@@ -54,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "418fc1f7_87c935f7",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-03T21:07:53Z",
+      "side": 1,
+      "message": "I think this is already enforced by chart_svc line 276 using replace\u003dTrue",
+      "parentUuid": "25c462b6_1ffefe42",
+      "revId": "24c82da05337f2b1f62736994bb2f60de2fbbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60bb1fdf_b69ad002",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 4
@@ -86,6 +104,24 @@
       "revId": "24c82da05337f2b1f62736994bb2f60de2fbbebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "313618f7_ed3f132d",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-03T21:07:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f0a2e1f6_9b9f136e",
+      "revId": "24c82da05337f2b1f62736994bb2f60de2fbbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
