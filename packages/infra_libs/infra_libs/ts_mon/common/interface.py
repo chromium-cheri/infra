@@ -176,7 +176,14 @@ def _generate_proto():
       # with the metric-level start_time.
       #
       # Otherwise, report data points with the first value change time.
-      start_time = metric.start_time or start_times[fields]
+
+      # It's possible that metric_foo.get() is invoked before the first time
+      # of metric_foo.set() being invoked. Then, it'd result in an entry for
+      # the metric fields created in store._values without an entry in
+      # store._start_times, because store._values is a defaultdict.
+      # If there is no entry for the field set in start_time, use the value
+      # of end_time for start_time.
+      start_time = metric.start_time or start_times.get(fields, end_time)
       if count >= METRICS_DATA_LENGTH_LIMIT:
         yield proto
         proto = metrics_pb2.MetricsPayload()
