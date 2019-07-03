@@ -33,6 +33,9 @@ message Config {
 
   // endpoint contains configuration of specific API endpoints.
   Endpoint endpoint = 6;
+
+  // Queue contains the configuration data specific to taskqueue on this app.
+  Queue queue = 7;
 }
 
 // Swarming contains information about the Swarming instance that hosts the bots
@@ -179,4 +182,11 @@ message DeployDut {
   // This should be the same as, or higher priority (i.e., numerically lower)
   // than other admin tasks.
   int64 task_priority = 3;
+}
+
+message Queue {
+  // Queue name of bots that require repair tasks.
+  string repair_bots_queue = 1;
+  // Queue name of bots that require repair tasks.
+  string reset_bots_queue = 2;
 }
