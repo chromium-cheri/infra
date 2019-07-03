@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6c9077b5_1480bb9a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-03T16:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "109ffe2f_1fd758c5",
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "430e33dd_7d6c59d4",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "86b1f804_a10cb1e2",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-03T16:26:50Z",
+      "side": 1,
+      "message": "I used autolink.js as a template for this - so just out of curiosity, is there a reason that it uses Components and not components? For this I will change it to gridHeadings, though.",
+      "parentUuid": "430e33dd_7d6c59d4",
+      "range": {
+        "startLine": 5,
+        "startChar": 6,
+        "endLine": 5,
+        "endChar": 14
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d973c802_dcd55ac1",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2019-07-02T18:45:30Z",
       "side": 1,
       "message": "Since every extract function runs a loop across all issues, would it make sense to instead have each extract function only run the logic required to handle a single issue? Then, an outer function that runs each extract function can run the \"for (const issue of issues)\" part.",
+      "range": {
+        "startLine": 37,
+        "startChar": 2,
+        "endLine": 37,
+        "endChar": 31
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25bf6690_41fe208b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-03T16:26:50Z",
+      "side": 1,
+      "message": "I\u0027ll refactor based on this idea! Is it better to add this outer loop as a function in the gridHeadings map, or in the extractGridHeadings function in mr-grid.js? I think it would be quicker and simpler to just add a loop that runs the required extract function in mr-grid.js, but it\u0027s (probably?) better encapsulation to put that code in extract-grid-data.js.",
+      "parentUuid": "d973c802_dcd55ac1",
       "range": {
         "startLine": 37,
         "startChar": 2,
@@ -111,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "becc6803_42871cd7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-03T16:26:50Z",
+      "side": 1,
+      "message": "This is a really good tip and I\u0027m glad you caught this, because I hadn\u0027t thought of it! One thing I am confused about though - how can I still handle the sorting logic when axisHeadings is a map? My only ideas is to turn it back into an array for sorting purposes, but that seems very time inefficient.\n\n[Edit]: I found that you can turn maps into arrays with Array.from(axisHeadings.keys()), but I couldn\u0027t find a runtime for it online. Do you happen to know?",
+      "parentUuid": "ae515a0c_88946769",
+      "range": {
+        "startLine": 62,
+        "startChar": 38,
+        "endLine": 63,
+        "endChar": 13
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dfa4528c_cdae7fb6",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
         "patchSetId": 1
@@ -131,6 +221,30 @@
       "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb222b83_b86a3ac7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-headings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-03T16:26:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfa4528c_cdae7fb6",
+      "range": {
+        "startLine": 187,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 34
+      },
+      "revId": "98a2dabd11d084c6e8b6c4fa5d5b7b11523a80cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
