@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "66027a28_08b403fe",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T23:09:45Z",
+      "side": 1,
+      "message": "It\u0027s probably okay to leave this for now. \n\nWe do allow custom fields where the values are arbitrary strings, which could be set to eg \"---- my string\" for example. But custom string fields are probably best to avoid grouping the grid view regardless because their set of possible groups is not finite enough to make sense for grid grouping. \n\nAnother consideration is that \u0027----\u0027 is currently used in Monorail in the case that custom int fields, date fields, etc are not set because not set is a different value from \"0\". So \u0027----\u0027 could end up being compared to numbers. \n\nBut again, probably okay to leave this as it is for now. This can be revisited later when custom fields are added.",
+      "parentUuid": "ec13534f_8c4ee5ce",
+      "range": {
+        "startLine": 107,
+        "startChar": 4,
+        "endLine": 107,
+        "endChar": 19
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2244924b_4b12b2bc",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
         "patchSetId": 2
@@ -225,6 +249,30 @@
       "side": 1,
       "message": "I like the idea of sharing the function. Logistically speaking, would I move the function to another file and generalize it, or just copy the logic over to my file? Also, would it be appropriate to add this as a TODO for a future CL?",
       "parentUuid": "2244924b_4b12b2bc",
+      "range": {
+        "startLine": 104,
+        "startChar": 0,
+        "endLine": 121,
+        "endChar": 1
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a3ae02c_d42a027d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T23:09:45Z",
+      "side": 1,
+      "message": "It would be best to move the function into another file to generalize it. Though in this case, since we do want to eventually (long-term, need not be done soon) probably make this functionality work through selectors for the issue list as well, it\u0027d probably be okay to export the new function directly from issue.js. Just make sure to give it a name that doesn\u0027t make it sound like it\u0027s a selector. Maybe extractTypeForIssue or something similar. \n\nThe generalized version wouldn\u0027t be a selector but it could be used to create a selector. \n\nI\u0027d probably slightly prefer doing it in this CL since I think this current type logic doesn\u0027t work for all cases, but a TODO is also fine.",
+      "parentUuid": "9b49ef2a_30a6220a",
       "range": {
         "startLine": 104,
         "startChar": 0,
@@ -602,6 +650,30 @@
       "side": 1,
       "message": "Instead of an array, could I pass in attributeX and attributeY, or something similar? i.e. Can we assume that there are only ever those two attributes? Or, if I did use an array, how do I return the arrays of headings for x and y?\n\n[Edit]: I do agree that I will want to pass in multiple attributes, whether separately or in a data structure, for the sake of sorting issues in the next CL!",
       "parentUuid": "c311fab7_7fda9a71",
+      "range": {
+        "startLine": 163,
+        "startChar": 36,
+        "endLine": 163,
+        "endChar": 45
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a04c0c0_3f8f6a59",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T23:09:45Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s okay to stick with attributeX and attributeY. I think it\u0027s unlikely that we will end up generalizing this to work for an arbitrary number of attributes.",
+      "parentUuid": "5f5fb965_95b73616",
       "range": {
         "startLine": 163,
         "startChar": 36,
