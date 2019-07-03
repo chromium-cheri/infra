@@ -56,3 +56,37 @@ func (s *DecoratedTracker) SummarizeBots(c context.Context, req *SummarizeBotsRe
 	}
 	return
 }
+
+func (s *DecoratedTracker) PushBotsForRepair(c context.Context, req *PushBotsForRepairRequest) (rsp *PushBotsForRepairResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(c, "PushBotsForRepair", req)
+		if err == nil {
+			c = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.PushBotsForRepair(c, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(c, "PushBotsForRepair", rsp, err)
+	}
+	return
+}
+
+func (s *DecoratedTracker) PushBotsForReset(c context.Context, req *PushBotsForResetRequest) (rsp *PushBotsForResetResponse, err error) {
+	if s.Prelude != nil {
+		var newCtx context.Context
+		newCtx, err = s.Prelude(c, "PushBotsForReset", req)
+		if err == nil {
+			c = newCtx
+		}
+	}
+	if err == nil {
+		rsp, err = s.Service.PushBotsForReset(c, req)
+	}
+	if s.Postlude != nil {
+		err = s.Postlude(c, "PushBotsForReset", rsp, err)
+	}
+	return
+}

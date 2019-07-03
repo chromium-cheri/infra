@@ -74,6 +74,46 @@ func (mr *MockTrackerClientMockRecorder) SummarizeBots(ctx, in interface{}, opts
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SummarizeBots", reflect.TypeOf((*MockTrackerClient)(nil).SummarizeBots), varargs...)
 }
 
+// PushBotsForRepair mocks base method
+func (m *MockTrackerClient) PushBotsForRepair(ctx context.Context, in *PushBotsForRepairRequest, opts ...grpc.CallOption) (*PushBotsForRepairResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "PushBotsForRepair", varargs...)
+	ret0, _ := ret[0].(*PushBotsForRepairResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// PushBotsForRepair indicates an expected call of PushBotsForRepair
+func (mr *MockTrackerClientMockRecorder) PushBotsForRepair(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PushBotsForRepair", reflect.TypeOf((*MockTrackerClient)(nil).PushBotsForRepair), varargs...)
+}
+
+// PushBotsForReset mocks base method
+func (m *MockTrackerClient) PushBotsForReset(ctx context.Context, in *PushBotsForResetRequest, opts ...grpc.CallOption) (*PushBotsForResetResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "PushBotsForReset", varargs...)
+	ret0, _ := ret[0].(*PushBotsForResetResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// PushBotsForReset indicates an expected call of PushBotsForReset
+func (mr *MockTrackerClientMockRecorder) PushBotsForReset(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PushBotsForReset", reflect.TypeOf((*MockTrackerClient)(nil).PushBotsForReset), varargs...)
+}
+
 // MockTrackerServer is a mock of TrackerServer interface
 type MockTrackerServer struct {
 	ctrl     *gomock.Controller
@@ -125,4 +165,34 @@ func (m *MockTrackerServer) SummarizeBots(arg0 context.Context, arg1 *SummarizeB
 func (mr *MockTrackerServerMockRecorder) SummarizeBots(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "SummarizeBots", reflect.TypeOf((*MockTrackerServer)(nil).SummarizeBots), arg0, arg1)
+}
+
+// PushBotsForRepair mocks base method
+func (m *MockTrackerServer) PushBotsForRepair(arg0 context.Context, arg1 *PushBotsForRepairRequest) (*PushBotsForRepairResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "PushBotsForRepair", arg0, arg1)
+	ret0, _ := ret[0].(*PushBotsForRepairResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// PushBotsForRepair indicates an expected call of PushBotsForRepair
+func (mr *MockTrackerServerMockRecorder) PushBotsForRepair(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PushBotsForRepair", reflect.TypeOf((*MockTrackerServer)(nil).PushBotsForRepair), arg0, arg1)
+}
+
+// PushBotsForReset mocks base method
+func (m *MockTrackerServer) PushBotsForReset(arg0 context.Context, arg1 *PushBotsForResetRequest) (*PushBotsForResetResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "PushBotsForReset", arg0, arg1)
+	ret0, _ := ret[0].(*PushBotsForResetResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// PushBotsForReset indicates an expected call of PushBotsForReset
+func (mr *MockTrackerServerMockRecorder) PushBotsForReset(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "PushBotsForReset", reflect.TypeOf((*MockTrackerServer)(nil).PushBotsForReset), arg0, arg1)
 }

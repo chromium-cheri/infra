@@ -30,6 +30,22 @@ service Tracker {
   //
   // SummarizeBots stops at the first error encountered and returns the error.
   rpc SummarizeBots(SummarizeBotsRequest) returns (SummarizeBotsResponse);
+
+  // Filter out and queue the bots that require admin tasks Repair and Reset.
+  rpc PushBotsForRepair(PushBotsForRepairRequest) returns (PushBotsForRepairResponse);
+  rpc PushBotsForReset(PushBotsForResetRequest) returns (PushBotsForResetResponse);
+}
+
+message PushBotsForRepairRequest {
+}
+
+message PushBotsForRepairResponse {
+}
+
+message PushBotsForResetRequest {
+}
+
+message PushBotsForResetResponse {
 }
 
 // RefreshBotsRequest can be used to restrict the Swarming bots to refresh via
