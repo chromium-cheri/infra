@@ -1,0 +1,349 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "783486f1_9e5335de",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "For simpler code you could use JavaScript\u0027s map function to do this. ie: \n\nconst customFields \u003d this.customIssueProperties.map((property) \u003d\u003e property.fieldRef.fieldName);\n\nArray.map() takes in one Array and converts it to a different Array of the same size but with different values.",
+      "range": {
+        "startLine": 68,
+        "startChar": 6,
+        "endLine": 71,
+        "endChar": 9
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bf6c767_8bdd3355",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "FYI, this can be done in a future CL, so you could probably add a TODO here for now, but the current grid view does sort these alphabetically.",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 75
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46cf0c2c_d670f217",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "Optional nit: This is from before this change so feel free to do this later in a different CL, but I figured I should mention it since I forgot to comment on this earlier: you can remove the .flex-container div if you apply this style to :host instead, ie: \n\n:host {\n  // Styles here\n}\n\nIn a web component, the \":host\" element is the component that wraps all the HTML inside the render() function. You can think of the :host element as the \u003cmr-grid-controls\u003e tag in this case. Ie: the tag that wraps all of the other elements inside render(). So in a lot of cases, having extra wrapper divs in web components is unnecessary.",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 78,
+        "endChar": 23
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63432fcd_e473b8e0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "Importing qs at the top of the file in the same style as page would be more consistent.",
+      "range": {
+        "startLine": 104,
+        "startChar": 4,
+        "endLine": 104,
+        "endChar": 29
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03a8eec8_4a5fd873",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "You could probably run this functionality inside of _newUrlParams rather than here to reduce duplicate code.",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30d677b4_75044978",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "Nit: _newUrlParams is a slightly confusing name for this function. Perhaps it could be called _changeUrlParams or similar instead? \n\nOne style rule we follow loosely (it comes from Apple\u0027s style guide, not Google\u0027s) is that functions that edit the application state should use verbs in their names. ie: to show that they \"do something\".",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 15
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28b43e74_ad63c061",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "This will only work for the chromium project. This part of the URL can change so it shouldn\u0027t be hard coded. \n\nYou can potentially try using page with only page(`?${params}`) and see if page is smart enough to know to only change the ? part of the URL. If that doesn\u0027t work, you could always use location.pathname or pass in projectName here to allow building the URL.",
+      "range": {
+        "startLine": 118,
+        "startChar": 23,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de735ef4_f286c4ab",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "When only selecting one element, it\u0027s better to use querySelector() instead of querySelectorAll()",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 72
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63070439_5603c12f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "These two selections seem to select the exact same element",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 80
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "348b177b_51b441bb",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "FYI: sinon.match() is an optional function to wrap an argument you\u0027re looking for. It makes the match a little bit less strict than if you don\u0027t include it. It probably doesn\u0027t hurt in this case, but it can probably also be removed. \n\nSee: https://sinonjs.org/releases/latest/matchers/",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "414d9da8_c2dab55f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "For readability, it\u0027d be good to add line breaks between different sections of the test code. I\u0027d try to find logical blocks to put whitespace between. ie: selecting elements from the DOM can probably be in one segment, creating the event object another, each value set/event dispatch combo, etc.",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bbaaa130_9eef9cbb",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "Nit: Indent this one level less.",
+      "range": {
+        "startLine": 14,
+        "startChar": 8,
+        "endLine": 14,
+        "endChar": 9
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57e779cf_86e9e621",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "Note: this will not work if the case of the two strings are different. ie: if one is lower case and the other is uppercase. Consider using the equalsIgnoreCase function: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/shared/helpers.js?l\u003d43",
+      "range": {
+        "startLine": 16,
+        "startChar": 30,
+        "endLine": 16,
+        "endChar": 53
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b5f4ef7_3b910d86",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-dropdown.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "Nit: One more level of indentation here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 10,
+        "endLine": 17,
+        "endChar": 17
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "289da2df_f7902e1e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:17:39Z",
+      "side": 1,
+      "message": "Nit: (not from this change but) this can be indented one level less.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 28
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
