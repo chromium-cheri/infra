@@ -419,3 +419,9 @@ trace_fraction = 0.1
 
 # The maximum number of rows chart queries can scan.
 chart_query_max_rows = 10000
+
+# The pub/sub topic on which to publish issue update messages.
+if local_mode:
+  pubsub_topic_id = 'projects/monorail-dev/topics/issue-updates'
+else:
+  pubsub_topic_id = 'projects/monorail-prod/topics/issue-updates'
