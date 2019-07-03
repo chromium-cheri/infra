@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ee5d9833_02216979",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 4
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-03T20:46:07Z",
+      "side": 1,
+      "message": "If we do this, I believe that it would require us to schedule a maintenance window.",
+      "revId": "24c82da05337f2b1f62736994bb2f60de2fbbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9254a337_c9e911c6",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-03T20:46:07Z",
+      "side": 1,
+      "message": "What would happen if an issue is updated 3 times in the same second?  Humans are unlikely to do that, but an API client could make 3 simple UpdateIssue() calls.",
+      "revId": "24c82da05337f2b1f62736994bb2f60de2fbbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60bb1fdf_b69ad002",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-03T20:46:07Z",
+      "side": 1,
+      "message": "There is limit\u003d1 on line 246, so this loop would always execute exactly once.  Is that what you intended?",
+      "revId": "24c82da05337f2b1f62736994bb2f60de2fbbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
