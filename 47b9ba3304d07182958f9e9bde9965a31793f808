@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28620a70_8d6d4cf6",
+        "filename": "go/src/infra/appengine/depot_tools_metrics/metrics/.gcloudignore",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-07-03T21:40:52Z",
+      "side": 1,
+      "message": "For readability I might include a blank line before each new block of comments?",
+      "revId": "47b9ba3304d07182958f9e9bde9965a31793f808",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
