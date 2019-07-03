@@ -15,17 +15,49 @@
 package clients
 
 import (
+	"fmt"
+	"net/url"
+
+	"go.chromium.org/gae/service/taskqueue"
+	"go.chromium.org/luci/common/logging"
 	"golang.org/x/net/context"
 )
 
+// TODO (xixuan): move to config.
+const repairBotsQueue = "repair-bots"
+const resetBotsQueue = "reset-bots"
+
 // PushRepairDuts pushes duts for upcoming repair jobs.
 func PushRepairDuts(ctx context.Context, dutNames []string) error {
-	// TODO (xixuan): to be implemented.
-	return nil
+	return pushDuts(ctx, dutNames, repairBotsQueue, repairTask)
 }
 
 // PushResetDuts pushes duts for upcoming reset jobs.
 func PushResetDuts(ctx context.Context, dutNames []string) error {
-	// TODO (xixuan): to be implemented.
+	return pushDuts(ctx, dutNames, resetBotsQueue, resetTask)
+}
+
+func repairTask(dn string) *taskqueue.Task {
+	values := url.Values{}
+	values.Set("dutName", dn)
+	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/repair/%s", dn), values)
+}
+
+func resetTask(dn string) *taskqueue.Task {
+	values := url.Values{}
+	values.Set("dutName", dn)
+	return taskqueue.NewPOSTTask("/internal/task/reset/"+dn, values)
+}
+
+func pushDuts(ctx context.Context, dutNames []string, queueName string, taskGenerator func(string) *taskqueue.Task) error {
+	tasks := make([]*taskqueue.Task, 0, len(dutNames))
+	for _, dn := range dutNames {
+		tasks = append(tasks, taskGenerator(dn))
+		break
+	}
+	if err := taskqueue.Add(ctx, queueName, tasks...); err != nil {
+		return err
+	}
+	logging.Infof(ctx, "enqueued %d tasks", len(tasks))
 	return nil
 }
