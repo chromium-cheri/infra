@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "b2d83396_f8a267ca",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:53:59Z",
+      "side": 1,
+      "message": "I\u0027m not sure what you mean. I\u0027m suggesting passing in a params Object instead of a string. In this case, the function would still receive parameters that can be checked.",
+      "parentUuid": "6743ec75_74779edb",
+      "range": {
+        "startLine": 113,
+        "startChar": 4,
+        "endLine": 114,
+        "endChar": 34
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "30d677b4_75044978",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
         "patchSetId": 3
@@ -319,6 +343,30 @@
       "side": 1,
       "message": "When I test  page(`?${params}`) it makes the whole page reload again instead of the soft reload. Any advice to fix this?",
       "parentUuid": "28b43e74_ad63c061",
+      "range": {
+        "startLine": 118,
+        "startChar": 23,
+        "endLine": 118,
+        "endChar": 31
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af7e171_9ac13fc5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T22:53:59Z",
+      "side": 1,
+      "message": "I\u0027d do one of the other suggested solutions instead then. ie: either location.pathname or passing projectName to this component so that projectName can be variable in the URL.",
+      "parentUuid": "a3c618a7_de671767",
       "range": {
         "startLine": 118,
         "startChar": 23,
