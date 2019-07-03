@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cfef42c_ea964e3a",
+        "filename": "appengine/findit/findit_v2/model/proto/test_failure.proto",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-03T18:08:23Z",
+      "side": 1,
+      "message": "Should we have a bug blocked on the LUCI Tests implementation?",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 13
+      },
+      "revId": "48dab929efa39aba2595a0b7c0376683eba12435",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
