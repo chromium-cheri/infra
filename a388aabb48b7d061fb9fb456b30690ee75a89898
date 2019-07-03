@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "805a6890_bf0ac00d",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-03T21:26:16Z",
+      "side": 1,
+      "message": "Should this IGNORE be here?",
+      "range": {
+        "startLine": 1692,
+        "startChar": 6,
+        "endLine": 1692,
+        "endChar": 12
+      },
+      "revId": "a388aabb48b7d061fb9fb456b30690ee75a89898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6400c5e_74c40319",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-03T21:26:16Z",
+      "side": 1,
+      "message": "(see below) ~~I think this line is unnecessary now~~",
+      "range": {
+        "startLine": 248,
+        "startChar": 6,
+        "endLine": 248,
+        "endChar": 37
+      },
+      "revId": "a388aabb48b7d061fb9fb456b30690ee75a89898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92720709_c13f296b",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-03T21:26:16Z",
+      "side": 1,
+      "message": "Actually now that I think of it, I think you can do this without a for loop and without the original Select. You might be able to just have this:\n\n    # Update previous snapshots\u0027 end times to right now.    \n    self.issuesnapshot_tbl.Update(cnxn,\n        delta\u003d{ \u0027period_end\u0027: right_now },\n        where\u003d[(\u0027IssueSnapshot.issue_id \u003d %s\u0027, [issue.issue_id]),\n          (\u0027IssueSnapshot.period_end \u003d %s\u0027, \n            [settings.maximum_snapshot_period_end])],\n        commit\u003dcommit)\n\nDoes that work?",
+      "range": {
+        "startLine": 249,
+        "startChar": 7,
+        "endLine": 257,
+        "endChar": 80
+      },
+      "revId": "a388aabb48b7d061fb9fb456b30690ee75a89898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
