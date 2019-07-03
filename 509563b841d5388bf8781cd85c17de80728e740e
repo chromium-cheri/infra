@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "439afe29_bbbae6d4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-03T21:50:48Z",
+      "side": 1,
+      "message": "nit: bot_infos .. general nit on naming style ... maybe this is a go thing",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 4
+      },
+      "revId": "509563b841d5388bf8781cd85c17de80728e740e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47fc4746_df12d963",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-03T21:50:48Z",
+      "side": 1,
+      "message": "as the fleet grows, what is the expected response latency here?\n\nis this expected usage from swarming?",
+      "range": {
+        "startLine": 134,
+        "startChar": 42,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "509563b841d5388bf8781cd85c17de80728e740e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "edf37e79_29c21e3b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-03T21:50:48Z",
+      "side": 1,
+      "message": "for repair failed, should we be doing exponential backoff and tracking the # failures ... both something to alert on and decreases chance of dos\u0027ing system for bad repairs",
+      "range": {
+        "startLine": 362,
+        "startChar": 51,
+        "endLine": 362,
+        "endChar": 72
+      },
+      "revId": "509563b841d5388bf8781cd85c17de80728e740e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
