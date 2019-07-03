@@ -1,0 +1,40 @@
+{
+    "request_params": {
+        "software_attributes": {
+            "build_target": {
+                "name": "nyan_blaze"
+            }
+        },
+        "hardware_attributes": {
+            "model": "nyan_blaze"
+        },
+        "time": {
+            "maximum_duration": "30m"
+        },
+        "software_dependencies": [
+            {"chromeos_build": "nyan_blaze-release/nyan_blaze-release/R77-12226.0.0"}
+        ]
+    },
+
+    "enumeration": {
+        "autotest_tests": [
+            {"name": "dummy_Pass", "execution_environment": "EXECUTION_ENVIRONMENT_CLIENT"},
+            {"name": "dummy_Fail", "execution_environment": "EXECUTION_ENVIRONMENT_CLIENT"}
+        ]
+    },
+
+    "config": {
+        "skylab_swarming": {
+            "server": "https://chromium-swarm-dev.appspot.com/",
+            "auth_json_path": "/usr/local/google/home/akeshet/temp/staging_svc.json"
+        },
+        "skylab_isolate": {
+            "server": "https://chromium-swarm-dev.appspot.com/",
+            "auth_json_path": "/usr/local/google/home/akeshet/temp/staging_svc.json"
+        },
+        "autotest_proxy": {
+            "server": "https://chromeos-proxy.appspot.com/",
+            "auth_json_path": "/usr/local/google/home/akeshet/temp/staging_svc.json"
+        }
+    }
+}
