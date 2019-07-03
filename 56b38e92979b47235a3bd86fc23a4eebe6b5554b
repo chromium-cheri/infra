@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d22ac1ea_06e051a7",
+        "filename": "go/src/infra/libs/skylab/autotest/dynamicsuite/dynamicsuite.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-03T19:55:41Z",
+      "side": 1,
+      "message": "Strange indentation. Did you run it through gofmt?",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 56,
+        "endChar": 17
+      },
+      "revId": "56b38e92979b47235a3bd86fc23a4eebe6b5554b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
