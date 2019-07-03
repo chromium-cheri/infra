@@ -60,6 +60,9 @@ ISSUE_DATE_ACTION_TASK = '/_task/issueDateAction'
 COMPONENT_DATA_EXPORT_TASK = '/_task/componentDataExportTask'
 DELETE_USERS_TASK = '/_task/deleteUsersTask'
 
+# URL for publishing issue changes to a pubsub topic.
+PUBLISH_PUBSUB_ISSUE_CHANGE_TASK = '/_task/publishPubsubIssueChange'
+
 # URL for manually triggered FLT launch issue conversion job.
 FLT_ISSUE_CONVERSION_TASK = '/_task/fltConversionTask'
 
