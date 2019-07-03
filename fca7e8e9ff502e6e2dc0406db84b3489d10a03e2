@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6523ad10_a7108052",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/autotest_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-03T20:33:27Z",
+      "side": 1,
+      "message": "Why not return without an intermediate var?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 41
+      },
+      "revId": "fca7e8e9ff502e6e2dc0406db84b3489d10a03e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
