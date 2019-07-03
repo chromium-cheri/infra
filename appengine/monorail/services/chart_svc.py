@@ -243,18 +243,19 @@ class ChartService(object):
       previous_snapshots = self.issuesnapshot_tbl.Select(
           cnxn, cols=ISSUESNAPSHOT_COLS,
           issue_id=issue.issue_id,
-          limit=1,
+          where=[(settings.maximum_snapshot_period_end, [])],
           order_by=[('period_start DESC', [])])
 
       if len(previous_snapshots) > 0:
-        previous_snapshot_id = previous_snapshots[0][0]
-        logging.info('Found previous IssueSnapshot with id: %s',
-          previous_snapshot_id)
+        for snapshot_row in previous_snapshots:
+          previous_snapshot_id = snapshot_row[0]
+          logging.info('Found previous IssueSnapshot with id: %s',
+            previous_snapshot_id)
 
-        # Update previous snapshot's end time to right now.
-        delta = { 'period_end': right_now }
-        where = [('IssueSnapshot.id = %s', [previous_snapshot_id])]
-        self.issuesnapshot_tbl.Update(cnxn, delta, commit=commit, where=where)
+          # Update previous snapshot's end time to right now.
+          delta = { 'period_end': right_now }
+          where = [('IssueSnapshot.id = %s', [previous_snapshot_id])]
+          self.issuesnapshot_tbl.Update(cnxn, delta, commit=commit, where=where)
 
       config = self.config_service.GetProjectConfig(cnxn, issue.project_id)
       period_end = settings.maximum_snapshot_period_end
