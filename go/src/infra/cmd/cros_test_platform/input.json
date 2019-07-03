@@ -1,0 +1,33 @@
+{
+    "request_params": {
+        "software_attributes": {
+            "build_target": {
+                "name": "eve"
+            }
+        },
+        "hardware_attributes": {
+            "model": "eve"
+        },
+        "software_dependencies": [
+            {"type": "TYPE_CHROMEOS_IMAGE", "url": "eve-release/R77-12315.0.0"}
+        ]
+    },
+
+    "enumeration": {
+        "autotest_tests": [
+            {"name": "dummy_Pass", "execution_environment": "EXECUTION_ENVIRONMENT_CLIENT"},
+            {"name": "dummy_Fail", "execution_environment": "EXECUTION_ENVIRONMENT_CLIENT"}
+        ]
+    },
+
+    "config": {
+        "skylab_swarming": {
+            "server": "https://chromium-swarm-dev.appspot.com/",
+            "auth_json_path": "/usr/local/google/home/akeshet/temp/staging_svc.json"
+        },
+        "autotest_proxy": {
+            "server": "https://chromeos-proxy.appspot.com/",
+            "auth_json_path": "/usr/local/google/home/akeshet/temp/staging_svc.json"
+        }
+    }
+}
