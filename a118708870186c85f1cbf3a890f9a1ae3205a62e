@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "565b3805_6cd6d3b7",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-03T19:26:17Z",
+      "side": 1,
+      "message": "This is enabled before which enforces ON DUPLICATE UPDATE, so no changes required",
+      "range": {
+        "startLine": 277,
+        "startChar": 10,
+        "endLine": 277,
+        "endChar": 22
+      },
+      "revId": "a118708870186c85f1cbf3a890f9a1ae3205a62e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
