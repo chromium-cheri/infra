@@ -4,7 +4,7 @@
 
 // Package metrics stores the reported JSON metrics from depot_tools into a
 // BigQuery table.
-package metrics
+package main
 
 import (
 	"go.chromium.org/luci/common/data/stringset"
