@@ -5,9 +5,10 @@ package admin
 
 import (
 	fmt "fmt"
-	proto "github.com/golang/protobuf/proto"
 	v1 "infra/tricium/api/v1"
 	math "math"
+
+	proto "github.com/golang/protobuf/proto"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.

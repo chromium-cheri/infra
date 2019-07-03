@@ -5,10 +5,10 @@
 package main
 
 import (
+	tricium "infra/tricium/api/v1"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"infra/tricium/api/v1"
 )
 
 // These tests read from files on the filesystem, so modifying the tests may

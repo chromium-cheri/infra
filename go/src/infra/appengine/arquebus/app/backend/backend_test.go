@@ -14,7 +14,7 @@ import (
 	"go.chromium.org/luci/common/clock"
 
 	"infra/appengine/arquebus/app/backend/model"
-	"infra/monorailv2/api/api_proto"
+	monorail "infra/monorailv2/api/api_proto"
 )
 
 func TestBackend(t *testing.T) {

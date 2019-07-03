@@ -14,7 +14,7 @@ import (
 	"os/exec"
 	"path/filepath"
 
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 // Paths to the required resources relative to the executable directory.

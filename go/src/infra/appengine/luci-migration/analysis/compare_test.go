@@ -19,11 +19,10 @@ import (
 	"testing"
 	"time"
 
-	"go.chromium.org/luci/buildbucket/proto"
-
 	"infra/appengine/luci-migration/storage"
 
 	. "github.com/smartystreets/goconvey/convey"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 )
 
 const success = buildbucketpb.Status_SUCCESS

@@ -33,7 +33,7 @@ import (
 	"infra/appengine/arquebus/app/config"
 	"infra/appengine/arquebus/app/util"
 	"infra/appengine/rotang/proto/rotangapi"
-	"infra/monorailv2/api/api_proto"
+	monorail "infra/monorailv2/api/api_proto"
 )
 
 var (

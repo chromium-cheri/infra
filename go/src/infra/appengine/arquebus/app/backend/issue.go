@@ -28,7 +28,7 @@ import (
 
 	"infra/appengine/arquebus/app/backend/model"
 	"infra/appengine/arquebus/app/config"
-	"infra/monorailv2/api/api_proto"
+	monorail "infra/monorailv2/api/api_proto"
 )
 
 const (

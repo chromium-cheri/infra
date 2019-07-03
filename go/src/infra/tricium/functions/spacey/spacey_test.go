@@ -5,12 +5,13 @@
 package main
 
 import (
+	tricium "infra/tricium/api/v1"
 	"testing"
 
 	"bufio"
-	. "github.com/smartystreets/goconvey/convey"
-	"infra/tricium/api/v1"
 	"strings"
+
+	. "github.com/smartystreets/goconvey/convey"
 )
 
 func TestCheckSpaceMix(t *testing.T) {

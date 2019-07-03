@@ -7,13 +7,14 @@
 package metrics
 
 import (
+	"infra/appengine/depot_tools_metrics/schema"
+
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/tsmon/distribution"
 	"go.chromium.org/luci/common/tsmon/field"
 	"go.chromium.org/luci/common/tsmon/metric"
 	"go.chromium.org/luci/common/tsmon/types"
 	"golang.org/x/net/context"
-	"infra/appengine/depot_tools_metrics/schema"
 )
 
 // chromiumSrc is the URL of the chromium/src repo. It is counted apart from all

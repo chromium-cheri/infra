@@ -12,7 +12,7 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	admin "infra/tricium/api/admin/v1"
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 const (

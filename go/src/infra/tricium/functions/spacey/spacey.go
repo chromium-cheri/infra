@@ -13,7 +13,7 @@ import (
 	"path/filepath"
 	"unicode"
 
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 	"strings"
 )
 

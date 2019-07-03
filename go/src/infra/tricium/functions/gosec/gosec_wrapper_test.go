@@ -5,7 +5,7 @@
 package main
 
 import (
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 	"path/filepath"
 	"testing"
 

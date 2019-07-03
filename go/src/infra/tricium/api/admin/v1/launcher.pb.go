@@ -8,12 +8,13 @@ import prpc "go.chromium.org/luci/grpc/prpc"
 import (
 	context "context"
 	fmt "fmt"
+	v1 "infra/tricium/api/v1"
+	math "math"
+
 	proto "github.com/golang/protobuf/proto"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
-	v1 "infra/tricium/api/v1"
-	math "math"
 )
 
 // Reference imports to suppress errors if they are not otherwise used.

@@ -6,11 +6,11 @@ package main
 
 import (
 	"bufio"
+	tricium "infra/tricium/api/v1"
 	"os"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-	"infra/tricium/api/v1"
 )
 
 func analyzeTestFile(t *testing.T, name string) []*tricium.Data_Comment {

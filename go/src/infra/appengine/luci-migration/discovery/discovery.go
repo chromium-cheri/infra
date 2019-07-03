@@ -23,7 +23,7 @@ import (
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
-	"go.chromium.org/luci/milo/api/proto"
+	milo "go.chromium.org/luci/milo/api/proto"
 
 	"infra/appengine/luci-migration/bugs"
 	"infra/appengine/luci-migration/config"

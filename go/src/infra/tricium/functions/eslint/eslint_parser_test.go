@@ -5,12 +5,11 @@
 package main
 
 import (
+	tricium "infra/tricium/api/v1"
 	"strings"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
-
-	"infra/tricium/api/v1"
 )
 
 func TestEslintParsingFunctions(t *testing.T) {

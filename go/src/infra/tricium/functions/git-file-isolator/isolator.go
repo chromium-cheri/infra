@@ -18,7 +18,7 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 func main() {

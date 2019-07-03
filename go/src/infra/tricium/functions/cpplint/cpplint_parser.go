@@ -8,7 +8,7 @@ import (
 	"bufio"
 	"flag"
 	"fmt"
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 	"log"
 	"os"
 	"os/exec"

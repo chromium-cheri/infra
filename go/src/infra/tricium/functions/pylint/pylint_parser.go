@@ -15,7 +15,7 @@ import (
 	"regexp"
 	"strconv"
 
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 // The pylint output format specification.

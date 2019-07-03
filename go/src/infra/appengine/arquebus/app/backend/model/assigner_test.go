@@ -9,11 +9,12 @@ import (
 	"testing"
 	"time"
 
+	"infra/appengine/arquebus/app/util"
+
 	. "github.com/smartystreets/goconvey/convey"
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/clock/testclock"
-	"infra/appengine/arquebus/app/util"
 )
 
 func TestUpdateAssigners(t *testing.T) {

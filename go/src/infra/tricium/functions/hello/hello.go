@@ -9,7 +9,7 @@ import (
 	"flag"
 	"log"
 
-	"infra/tricium/api/v1"
+	tricium "infra/tricium/api/v1"
 )
 
 const (

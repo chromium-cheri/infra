@@ -7,8 +7,9 @@ package metrics
 import (
 	"testing"
 
-	"github.com/golang/protobuf/jsonpb"
 	"infra/appengine/depot_tools_metrics/schema"
+
+	"github.com/golang/protobuf/jsonpb"
 )
 
 func TestExtractsMetrics(t *testing.T) {

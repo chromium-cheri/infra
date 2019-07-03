@@ -10,6 +10,8 @@ import (
 	"fmt"
 	"net/http"
 
+	"infra/appengine/depot_tools_metrics/schema"
+
 	"cloud.google.com/go/bigquery"
 	"github.com/golang/protobuf/jsonpb"
 	"go.chromium.org/luci/appengine/gaemiddleware/standard"
@@ -18,7 +20,6 @@ import (
 	"go.chromium.org/luci/server/router"
 	"golang.org/x/net/context"
 	"google.golang.org/appengine"
-	"infra/appengine/depot_tools_metrics/schema"
 )
 
 const (
