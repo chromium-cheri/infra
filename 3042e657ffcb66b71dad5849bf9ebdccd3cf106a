@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ba3cbd3_e0c4089b",
+        "filename": "infra/services/bugdroid/test/gob_helper_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-07-03T22:48:09Z",
+      "side": 1,
+      "message": "I\u0027m assuming this was an accidental change and should still be \"Use of this\"",
+      "revId": "3042e657ffcb66b71dad5849bf9ebdccd3cf106a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
