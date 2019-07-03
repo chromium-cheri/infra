@@ -545,6 +545,30 @@
     },
     {
       "key": {
+        "uuid": "b7318a41_b90bd243",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-03T23:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6c5dad_b33a9e12",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 80
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "348b177b_51b441bb",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
         "patchSetId": 3
@@ -589,6 +613,30 @@
       "revId": "36a6db7f07a5ff37359664e977f116212a637189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d4c56c5_4762f8bd",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-03T23:12:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cbae9a43_a05d338e",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
