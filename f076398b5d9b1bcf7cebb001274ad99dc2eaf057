@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b4c95999_6badac6d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T23:32:39Z",
+      "side": 1,
+      "message": "Nit: The can be: \n\nimport qs from \u0027qs\u0027; \n\nTo match the other imports.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 25
+      },
+      "revId": "f076398b5d9b1bcf7cebb001274ad99dc2eaf057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0dc55e63_8d81aa4e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-03T23:32:39Z",
+      "side": 1,
+      "message": "Nit: It doesn\u0027t make a huge difference, but for this case specifically, it\u0027s probably slightly more efficient to use update() rather than updated(). \n\nupdate() happens before render and updated() happens after, so in cases, when you compute one property\u0027s value (ie: issueProperties) based on another property change (ie: customIssueProperties), using update() is a little more efficient because that computes the derived property (issueProperties) before rendering happens rather than after. \n\nOne small gotcha with using update() though is that you have to call \n\nsuper.update(changedProperties);\n\nAt the end of the function rather than the beginning which is different than in most JavaScript sucblass functions. It\u0027s because super.update() is where render() is run.",
+      "range": {
+        "startLine": 66,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 9
+      },
+      "revId": "f076398b5d9b1bcf7cebb001274ad99dc2eaf057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
