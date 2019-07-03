@@ -51,6 +51,18 @@ func (tsi *TaskerServerImpl) newSwarmingClient(c context.Context, host string) (
 	return clients.NewSwarmingClient(c, host)
 }
 
+// CreateRepairTask kicks off a repair job.
+func CreateRepairTask(ctx context.Context, dutName string) error {
+	// TODO (xixuan): to be implemented.
+	return nil
+}
+
+// CreateResetTask kicks off a resest job.
+func CreateResetTask(ctx context.Context, dutName string) error {
+	// TODO (xixuan): to be implemented.
+	return nil
+}
+
 // TriggerRepairOnIdle implements the fleet.TaskerService method.
 func (tsi *TaskerServerImpl) TriggerRepairOnIdle(ctx context.Context, req *fleet.TriggerRepairOnIdleRequest) (resp *fleet.TaskerTasksResponse, err error) {
 	defer func() {
