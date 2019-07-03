@@ -1685,3 +1685,9 @@ ALTER TABLE DanglingIssueRelation DROP PRIMARY KEY, ADD PRIMARY KEY(issue_id, ds
 2019-06-25: Add unique constraint on SpamReport.
 
 ALTER IGNORE TABLE SpamReport ADD UNIQUE (user_id, comment_id, issue_id);
+
+================================================================
+2019-07-03: Add unique constraint on IssueSnapshot.
+
+ALTER TABLE IssueSnapshot DROP KEY issue_id;
+ALTER IGNORE TABLE IssueSnapshot ADD UNIQUE (issue_id, period_start, period_end);
