@@ -22,6 +22,30 @@
       "revId": "838ddd65174ba1fb52eae649d4977b2bad8e9ec5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c07c16a9_f7f4f7c8",
+        "filename": "go/src/infra/libs/skylab/isolate/isolate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-03T00:27:16Z",
+      "side": 1,
+      "message": "good catch, deleted.",
+      "parentUuid": "0c348aac_8944ae72",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "838ddd65174ba1fb52eae649d4977b2bad8e9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
