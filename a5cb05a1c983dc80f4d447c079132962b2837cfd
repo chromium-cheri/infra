@@ -22,6 +22,30 @@
       "revId": "a5cb05a1c983dc80f4d447c079132962b2837cfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb1e73d5_bdc24ef2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/common/common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-03T21:07:40Z",
+      "side": 1,
+      "message": "Yes, this commend was from prior implementation. Dropping it.\n\nDecided that failing on unknonw deps is actually a bad idea here; that makes the library non forward compatible.",
+      "parentUuid": "3b87913d_2bf31806",
+      "range": {
+        "startLine": 18,
+        "startChar": 3,
+        "endLine": 18,
+        "endChar": 39
+      },
+      "revId": "a5cb05a1c983dc80f4d447c079132962b2837cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
