@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "5e54be46_bd0d8588",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-03T18:29:19Z",
+      "side": 1,
+      "message": "Please add the bug for context.",
+      "range": {
+        "startLine": 39,
+        "startChar": 6,
+        "endLine": 39,
+        "endChar": 16
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "fd86cfac_1e5338d7",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
         "patchSetId": 2
@@ -140,6 +163,52 @@
     },
     {
       "key": {
+        "uuid": "b0722bb9_fcf95560",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-03T18:29:19Z",
+      "side": 1,
+      "message": "You can use headerA.localeCompare(headerB)\nAlso, these are projects, right?",
+      "range": {
+        "startLine": 148,
+        "startChar": 6,
+        "endLine": 148,
+        "endChar": 68
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a643168a_1db5c7fb",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-03T18:29:19Z",
+      "side": 1,
+      "message": "parseInt(resA) - parseInt(resB)\n\nAlso, resA is not a descriptive name. Maybe issueNumberA?",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 7
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d2a2eb8e_cd22999b",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
         "patchSetId": 2
@@ -210,6 +279,99 @@
     },
     {
       "key": {
+        "uuid": "a44d501d_465a29f2",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-03T18:29:19Z",
+      "side": 1,
+      "message": "Make this a Set instead of a Map, since there are no associated values.\nAlso, you don\u0027t need to check if the Set/Map has the element before inserting it, since it doesn\u0027t store duplicate values.",
+      "range": {
+        "startLine": 164,
+        "startChar": 2,
+        "endLine": 164,
+        "endChar": 36
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1da43b19_bc3734e4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-03T18:29:19Z",
+      "side": 1,
+      "message": "Instead of returning keys, pass axisHeadingsSet to the function.\n\n  issues.forEach((issue) \u003d\u003e extractor(issue, axisHeadingSet));\n  let axisHeadingsList \u003d [...axisHeadingSet];\n\nThen the function can directly add to the set, e.g.:\n\n  function extractStarsHeadings(issue, keysSet) {\n    keysSet.add(issue.starCount);\n  }",
+      "range": {
+        "startLine": 168,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 34
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52beba6e_570773cb",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-03T18:29:19Z",
+      "side": 1,
+      "message": "I\u0027d delete this and modify extractAnyHeadings like so:\n\n  export function extractAnyHeadings(issues, attribute) {\n     ...\n  }",
+      "range": {
+        "startLine": 184,
+        "startChar": 0,
+        "endLine": 184,
+        "endChar": 57
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ea2a73_1762ec70",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-03T18:29:19Z",
+      "side": 1,
+      "message": "\u003e \"extracter\" is a possible misspelling of \"extractor\".\n\nPlease Fix",
+      "parentUuid": "7242242b_d0ce4079",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 19
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ad705605_de98c6ae",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
         "patchSetId": 2
@@ -249,6 +411,29 @@
         "startChar": 6,
         "endLine": 42,
         "endChar": 40
+      },
+      "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb2b359d_798c8982",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-03T18:29:19Z",
+      "side": 1,
+      "message": "This is more of a helper function, so I think you can pass issues as a parameter to it, and move it outside the class.\n\nLike it is done here https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment-list.js?l\u003d144",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 48,
+        "endChar": 33
       },
       "revId": "87814cf5eb4efac79a4935149bff257e09ed4053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
