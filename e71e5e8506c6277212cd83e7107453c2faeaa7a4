@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f778ff36_77c80883",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 8
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-03T23:14:41Z",
+      "side": 1,
+      "message": "This errors out for me locally, I had to do:\n\n    ALTER TABLE IssueSnapshot DROP KEY issue_id;\n\nI think it requires using the name of the index, which I found by running:\n\n    SHOW CREATE TABLE IssueSnapshot;\n\nThe line below worked fine. So just update this line to use the name of the index (as above)?",
+      "revId": "e71e5e8506c6277212cd83e7107453c2faeaa7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "496f9304_ba262e5e",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-03T23:14:41Z",
+      "side": 1,
+      "message": "Nit: add keyword arg delta\u003d{ ... } to be clearer",
+      "range": {
+        "startLine": 244,
+        "startChar": 10,
+        "endLine": 244,
+        "endChar": 11
+      },
+      "revId": "e71e5e8506c6277212cd83e7107453c2faeaa7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fd4ab41_cfe3533a",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-03T23:14:41Z",
+      "side": 1,
+      "message": "Nit: maybe indent like:\n\n    where\u003d[(\u0027IssueSnapshot.issue_id \u003d %s\u0027, [issue.issue_id]),\n      (\u0027IssueSnapshot.period_end \u003d %s\u0027,\n        [settings.maximum_snapshot_period_end])],\n\n(2 spaces on first indent, 2 more on the next line)",
+      "range": {
+        "startLine": 247,
+        "startChar": 10,
+        "endLine": 247,
+        "endChar": 11
+      },
+      "revId": "e71e5e8506c6277212cd83e7107453c2faeaa7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
