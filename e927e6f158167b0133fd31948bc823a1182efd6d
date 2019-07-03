@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b27f7763_0b1901aa",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-03T15:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21d5276f_a260e32e",
+      "revId": "e927e6f158167b0133fd31948bc823a1182efd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a9bfd4e_adc7babd",
         "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
         "patchSetId": 1
@@ -33,6 +51,24 @@
       "revId": "e927e6f158167b0133fd31948bc823a1182efd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77f510a6_9a9c4296",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-03T15:25:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a9bfd4e_adc7babd",
+      "revId": "e927e6f158167b0133fd31948bc823a1182efd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
