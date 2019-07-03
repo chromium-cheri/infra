@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "25c462b6_1ffefe42",
+        "filename": "appengine/monorail/schema/tracker.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 894,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-03T20:51:34Z",
+      "side": 1,
+      "message": "We think issues being updated within the same second is the cause of https://crbug.com/monorail/5776. As part of this change I think we should change the code that inserts a new issue snapshot row to be an upsert - if there\u0027s a UNIQUE key conflict (i.e. if it\u0027s being inserted in the same second), update the existing row instead of adding a new one.",
+      "parentUuid": "9254a337_c9e911c6",
+      "revId": "24c82da05337f2b1f62736994bb2f60de2fbbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60bb1fdf_b69ad002",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 4
@@ -47,6 +65,24 @@
       "writtenOn": "2019-07-03T20:46:07Z",
       "side": 1,
       "message": "There is limit\u003d1 on line 246, so this loop would always execute exactly once.  Is that what you intended?",
+      "revId": "24c82da05337f2b1f62736994bb2f60de2fbbebc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0a2e1f6_9b9f136e",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-03T20:51:34Z",
+      "side": 1,
+      "message": "+1 I think the Select above needs to be changed:\n- To remove the limit\n- And maybe to select where period_end\u003dsettings.maximum_snapshot_period_end",
+      "parentUuid": "60bb1fdf_b69ad002",
       "revId": "24c82da05337f2b1f62736994bb2f60de2fbbebc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
