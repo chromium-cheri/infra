@@ -891,7 +891,7 @@ CREATE TABLE IssueSnapshot (
   INDEX (shard, project_id, period_start, period_end),
   INDEX by_period_start (shard, project_id, status_id, period_start),
   INDEX by_period_end (shard, project_id, status_id, period_end),
-  KEY (issue_id, period_start, period_end)
+  UNIQUE (issue_id, period_start, period_end)
 ) ENGINE=INNODB;
 
 
