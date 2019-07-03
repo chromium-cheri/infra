@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8ada4220_370ec6d3",
+        "filename": "appengine/monorail/schema/alter-table-log.txt",
+        "patchSetId": 7
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-03T22:35:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "805a6890_bf0ac00d",
+      "range": {
+        "startLine": 1692,
+        "startChar": 6,
+        "endLine": 1692,
+        "endChar": 12
+      },
+      "revId": "a388aabb48b7d061fb9fb456b30690ee75a89898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6400c5e_74c40319",
         "filename": "appengine/monorail/services/chart_svc.py",
         "patchSetId": 7
