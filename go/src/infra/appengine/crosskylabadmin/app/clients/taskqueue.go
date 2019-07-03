@@ -21,20 +21,20 @@ import (
 	"go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/luci/common/logging"
 	"golang.org/x/net/context"
-)
 
-// TODO (xixuan): move to config.
-const repairBotsQueue = "repair-bots"
-const resetBotsQueue = "reset-bots"
+	"infra/appengine/crosskylabadmin/app/config"
+)
 
 // PushRepairDuts pushes duts for upcoming repair jobs.
 func PushRepairDuts(ctx context.Context, dutNames []string) error {
-	return pushDuts(ctx, dutNames, repairBotsQueue, repairTask)
+	cfg := config.Get(ctx)
+	return pushDuts(ctx, dutNames, cfg.Queue.RepairBotsQueue, repairTask)
 }
 
 // PushResetDuts pushes duts for upcoming reset jobs.
 func PushResetDuts(ctx context.Context, dutNames []string) error {
-	return pushDuts(ctx, dutNames, resetBotsQueue, resetTask)
+	cfg := config.Get(ctx)
+	return pushDuts(ctx, dutNames, cfg.Queue.ResetBotsQueue, resetTask)
 }
 
 func repairTask(dn string) *taskqueue.Task {

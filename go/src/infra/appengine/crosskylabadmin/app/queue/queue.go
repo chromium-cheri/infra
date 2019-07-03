@@ -28,7 +28,6 @@ import (
 //
 // All handlers serve paths under /internal/queue/*
 func InstallHandlers(r *router.Router, mwBase router.MiddlewareChain) {
-	// TODO (xixuan): move queue name to config.
 	r.POST(
 		"/internal/task/repair/*ignored",
 		mwBase.Extend(gaemiddleware.RequireTaskQueue("repair-bots")),
