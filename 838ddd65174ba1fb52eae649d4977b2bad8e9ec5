@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0c348aac_8944ae72",
+        "filename": "go/src/infra/libs/skylab/isolate/isolate.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-03T00:13:31Z",
+      "side": 1,
+      "message": "Did you mean to revert this file? If we\u0027re using the downloader, we\u0027ll need an isolate Client to pass to the downloader instead of making a raw call to Service.",
+      "range": {
+        "startLine": 19,
+        "startChar": 15,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "838ddd65174ba1fb52eae649d4977b2bad8e9ec5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
