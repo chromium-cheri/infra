@@ -402,6 +402,30 @@
     },
     {
       "key": {
+        "uuid": "6c92f9fa_0540ec7b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-03T22:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de735ef4_f286c4ab",
+      "range": {
+        "startLine": 27,
+        "startChar": 25,
+        "endLine": 27,
+        "endChar": 72
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63070439_5603c12f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
         "patchSetId": 3
@@ -413,6 +437,30 @@
       "writtenOn": "2019-07-03T22:17:39Z",
       "side": 1,
       "message": "These two selections seem to select the exact same element",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 80
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6416b29b_e8cf16a3",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-03T22:57:18Z",
+      "side": 1,
+      "message": "I thought the difference was my row and column drop down select elements. Maybe I am mistaken?",
+      "parentUuid": "63070439_5603c12f",
       "range": {
         "startLine": 32,
         "startChar": 0,
@@ -448,6 +496,30 @@
     },
     {
       "key": {
+        "uuid": "cbae9a43_a05d338e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-03T22:57:18Z",
+      "side": 1,
+      "message": "I will keep this in mind in the future!",
+      "parentUuid": "348b177b_51b441bb",
+      "range": {
+        "startLine": 36,
+        "startChar": 34,
+        "endLine": 36,
+        "endChar": 45
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "414d9da8_c2dab55f",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
         "patchSetId": 3
@@ -468,6 +540,30 @@
       "revId": "36a6db7f07a5ff37359664e977f116212a637189",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0f5ada9_37cc0d95",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.test.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-03T22:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "414d9da8_c2dab55f",
+      "range": {
+        "startLine": 25,
+        "startChar": 2,
+        "endLine": 40,
+        "endChar": 5
+      },
+      "revId": "36a6db7f07a5ff37359664e977f116212a637189",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
