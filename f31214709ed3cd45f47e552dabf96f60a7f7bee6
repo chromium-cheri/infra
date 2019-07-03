@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f32377f7_d3aad43c",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-07-03T00:46:27Z",
+      "side": 1,
+      "message": "Nodir, is this prefix still required?",
+      "range": {
+        "startLine": 193,
+        "startChar": 24,
+        "endLine": 193,
+        "endChar": 28
+      },
+      "revId": "f31214709ed3cd45f47e552dabf96f60a7f7bee6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
