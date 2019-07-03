@@ -461,9 +461,9 @@ class ChartServiceTest(unittest.TestCase):
       select_return = []
 
     self.services.chart.issuesnapshot_tbl.Select(self.cnxn,
-        cols=chart_svc.ISSUESNAPSHOT_COLS,
-        issue_id=78901, limit=1,
-        order_by=[('period_start DESC', [])]).AndReturn(select_return)
+        cols=chart_svc.ISSUESNAPSHOT_COLS, issue_id=78901,
+        where=[(settings.maximum_snapshot_period_end,
+        [])]).AndReturn(select_return)
 
     if found_id:
       self.services.chart.issuesnapshot_tbl.Update(self.cnxn,
