@@ -22,6 +22,30 @@
       "revId": "23f8068ca68fd941246232fbbecbacd872a5f9fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1bacd27_b4af36c6",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-04T00:19:31Z",
+      "side": 1,
+      "message": "I\u0027m afraid that there are cases where metric.get(default_value\u003dxxx) is used to as m.set_if_first_time(xxx)\nhttps://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/metric_store.py?l\u003d186-187\u0026rcl\u003d01e51d60a00e9d598f3e1a57ea4c2317380437dc\n\nAlso, the following would result in an entry created in self._values without one in self._start_times, because store.set() may not always call set_value().\n: https://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/metric_store.py?l\u003d213-215\u0026rcl\u003d01e51d60a00e9d598f3e1a57ea4c2317380437dc\n\nI will update the inline comment to include other cases where a field set may miss an entry in store.start_times.",
+      "parentUuid": "f46b701c_7ee09606",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "23f8068ca68fd941246232fbbecbacd872a5f9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
