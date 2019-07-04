@@ -46,6 +46,30 @@
       "revId": "23f8068ca68fd941246232fbbecbacd872a5f9fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46d8f1c7_2d45d910",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-04T00:23:33Z",
+      "side": 1,
+      "message": "I mean just skip it from the resulting proto. What\u0027s the point of including a metric with wrong value and wrong timestamps.\n\n\u003e I\u0027m afraid that there are cases where metric.get(default_value\u003dxxx) is used to as m.set_if_first_time(xxx)\n\nThen .get(default\u003d...) should set start_time in the same way .set() sets it, because it is essentially .set().",
+      "parentUuid": "f1bacd27_b4af36c6",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "23f8068ca68fd941246232fbbecbacd872a5f9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
