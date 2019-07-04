@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45b77df2_82ae9ab1",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-04T00:42:20Z",
+      "side": 1,
+      "message": "Are requests required to contain an explicit timeout? It seems like a reasonable default would make sense in this case.",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 2
+      },
+      "revId": "9feb3dbb9d9e04644ca731e334e11c11296158e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38b9e547_2b9e90a9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-04T00:42:20Z",
+      "side": 1,
+      "message": "If you do want to error out when timeout is not explicitly passed you should probably test that case.",
+      "range": {
+        "startLine": 166,
+        "startChar": 3,
+        "endLine": 166,
+        "endChar": 52
+      },
+      "revId": "9feb3dbb9d9e04644ca731e334e11c11296158e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
