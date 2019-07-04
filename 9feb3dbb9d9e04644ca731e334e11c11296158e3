@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1cf9e8a_abc5eb78",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-04T01:01:27Z",
+      "side": 1,
+      "message": "Nothing has a default so far, and I think it\u0027s preferrable for requests to be explicit.\n\nOnce we start having default values at various levels in the system, it becomes hard to reason about where values of certain parameters are coming from.",
+      "parentUuid": "45b77df2_82ae9ab1",
+      "range": {
+        "startLine": 245,
+        "startChar": 0,
+        "endLine": 247,
+        "endChar": 2
+      },
+      "revId": "9feb3dbb9d9e04644ca731e334e11c11296158e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38b9e547_2b9e90a9",
         "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "9feb3dbb9d9e04644ca731e334e11c11296158e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7993e994_a6e050a5",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-04T01:01:27Z",
+      "side": 1,
+      "message": "I\u0027m not testing every validation of every potentially missing argument; that would be a large proliferation of tests which basically duplicate the validation code.",
+      "parentUuid": "38b9e547_2b9e90a9",
+      "range": {
+        "startLine": 166,
+        "startChar": 3,
+        "endLine": 166,
+        "endChar": 52
+      },
+      "revId": "9feb3dbb9d9e04644ca731e334e11c11296158e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
