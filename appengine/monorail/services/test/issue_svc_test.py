@@ -1199,7 +1199,7 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.CreateIssueComment(
         self.cnxn, issue, commenter_id, 'comment text', attachments=None,
         amendments=amendments, commit=False, is_description=False,
-        kept_attachments=None)
+        kept_attachments=None, importer_id=None, timestamp=ANY)
     self.services.issue._UpdateIssuesModified(
         self.cnxn, {issue.issue_id, target_issue.issue_id},
         modified_timestamp=self.now, invalidate=True)
@@ -1248,7 +1248,7 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.CreateIssueComment(
         self.cnxn, issue, commenter_id, 'comment text', attachments=None,
         amendments=amendments, commit=False, is_description=False,
-        kept_attachments=None)
+        kept_attachments=None, importer_id=None, timestamp=ANY)
     # Call to find added blockedon issues.
     self.services.issue.GetIssues(
         self.cnxn, [blockedon_issue.issue_id]).AndReturn([blockedon_issue])
@@ -1256,7 +1256,8 @@ class IssueServiceTest(unittest.TestCase):
         self.cnxn, blockedon_issue, commenter_id, content='',
         amendments=[tracker_bizobj.MakeBlockingAmendment(
             [(issue.project_name, issue.local_id)], [],
-            default_project_name='proj')])
+            default_project_name='proj')],
+        importer_id=None, timestamp=ANY)
     # Call to find removed blockedon issues.
     self.services.issue.GetIssues(self.cnxn, []).AndReturn([])
     # Call to find added blocking issues.
@@ -1309,7 +1310,7 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.CreateIssueComment(
         self.cnxn, issue, commenter_id, 'comment text', attachments=None,
         amendments=amendments, commit=False, is_description=False,
-        kept_attachments=None)
+        kept_attachments=None, importer_id=None, timestamp=ANY)
     # Call to find added blockedon issues.
     self.services.issue.GetIssues(self.cnxn, []).AndReturn([])
     # Call to find removed blockedon issues.
@@ -1321,7 +1322,8 @@ class IssueServiceTest(unittest.TestCase):
         self.cnxn, blocking_issue, commenter_id, content='',
         amendments=[tracker_bizobj.MakeBlockedOnAmendment(
             [(issue.project_name, issue.local_id)], [],
-            default_project_name='proj')])
+            default_project_name='proj')],
+        importer_id=None, timestamp=ANY)
     # Call to find removed blocking issues.
     self.services.issue.GetIssues(self.cnxn, []).AndReturn([])
     self.services.issue._UpdateIssuesModified(

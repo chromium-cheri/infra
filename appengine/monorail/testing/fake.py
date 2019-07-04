@@ -1329,6 +1329,9 @@ class IssueService(object):
     # The next id to return if it is > 0.
     self.next_id = -1
 
+    # Set when creating issues and comments.
+    self.last_importer_id = None
+
   def UpdateIssues(
       self, cnxn, issues, update_cols=None, just_derived=False,
       commit=True, invalidate=True):
@@ -1580,7 +1583,7 @@ class IssueService(object):
       summary, status, owner_id, cc_ids, labels, field_values,
       component_ids, reporter_id, marked_description, blocked_on=None,
       blocking=None, attachments=None, timestamp=None, index_now=False,
-      phases=None, approval_values=None):
+      phases=None, approval_values=None, importer_id=None):
     issue = tracker_pb2.Issue()
     issue.project_id = project_id
     issue.summary = summary
@@ -1617,6 +1620,7 @@ class IssueService(object):
     self.TestAddIssue(issue)
     comment = self.comments_by_iid[issue.issue_id][0]
     comment.content = marked_description
+    self.last_importer_id = importer_id
     return issue.local_id, comment
 
   def GetIssueApproval(self, cnxn, issue_id, approval_id, use_cache=True):
@@ -1852,8 +1856,9 @@ class IssueService(object):
 
     return comments_dict
 
-  def InsertComment(self, cnxn, comment, commit=True):
+  def InsertComment(self, cnxn, comment, importer_id=None, commit=True):
     issue = self.GetIssue(cnxn, comment.issue_id)
+    self.last_importer_id = importer_id
     self.TestAddComment(comment, issue.local_id)
 
   # pylint: disable=unused-argument
@@ -1861,7 +1866,8 @@ class IssueService(object):
       self, cnxn, services, reporter_id, project_id,
       config, issue, delta, index_now=False, comment=None, attachments=None,
       iids_to_invalidate=None, rules=None, predicate_asts=None,
-      is_description=False, timestamp=None, kept_attachments=None):
+      is_description=False, timestamp=None, kept_attachments=None,
+      importer_id=None):
     # Return a bogus amendments list if any of the fields changed
     amendments, _ = tracker_bizobj.ApplyIssueDelta(
         cnxn, self, issue, delta, config)
@@ -1872,7 +1878,7 @@ class IssueService(object):
     comment_pb = self.CreateIssueComment(
         cnxn, issue, reporter_id, comment, attachments=attachments,
         amendments=amendments, is_description=is_description,
-        kept_attachments=kept_attachments)
+        kept_attachments=kept_attachments, importer_id=importer_id)
 
     self.indexer_called = index_now
     return amendments, comment_pb
@@ -1885,7 +1891,8 @@ class IssueService(object):
       self, _cnxn, issue, user_id, content,
       inbound_message=None, amendments=None, attachments=None,
       kept_attachments=None, timestamp=None, is_spam=False,
-      is_description=False, approval_id=None, commit=True):
+      is_description=False, approval_id=None, commit=True,
+      importer_id=None):
     # Add a comment to an issue
     comment = tracker_pb2.IssueComment()
     comment.id = len(self.comments_by_cid)
@@ -1911,6 +1918,7 @@ class IssueService(object):
     self.comments_by_project[pid].setdefault(issue.local_id, []).append(comment)
     self.comments_by_iid.setdefault(issue.issue_id, []).append(comment)
     self.comments_by_cid[comment.id] = comment
+    self.last_importer_id = importer_id
 
     if attachments:
       for filename, filecontent, mimetype in attachments:

@@ -58,6 +58,7 @@ ISSUE2NOTIFY_TABLE_NAME = 'Issue2Notify'
 ISSUE2FIELDVALUE_TABLE_NAME = 'Issue2FieldValue'
 COMMENT_TABLE_NAME = 'Comment'
 COMMENTCONTENT_TABLE_NAME = 'CommentContent'
+COMMENTIMPORTER_TABLE_NAME = 'CommentImporter'
 ATTACHMENT_TABLE_NAME = 'Attachment'
 ISSUERELATION_TABLE_NAME = 'IssueRelation'
 DANGLINGRELATION_TABLE_NAME = 'DanglingIssueRelation'
@@ -97,6 +98,7 @@ COMMENT_COLS = [
     'commentcontent_id']  # Note: commentcontent_id must be last.
 COMMENTCONTENT_COLS = [
     'CommentContent.id', 'content', 'inbound_message']
+COMMENTIMPORTER_COLS = ['comment_id', 'importer_id']
 ABBR_COMMENT_COLS = ['Comment.id', 'commenter_id', 'deleted_by',
     'is_description']
 ATTACHMENT_COLS = [
@@ -526,6 +528,7 @@ class IssueService(object):
     # Tables that represent comments.
     self.comment_tbl = sql.SQLTableManager(COMMENT_TABLE_NAME)
     self.commentcontent_tbl = sql.SQLTableManager(COMMENTCONTENT_TABLE_NAME)
+    self.commentimporter_tbl = sql.SQLTableManager(COMMENTIMPORTER_TABLE_NAME)
     self.issueupdate_tbl = sql.SQLTableManager(ISSUEUPDATE_TABLE_NAME)
     self.attachment_tbl = sql.SQLTableManager(ATTACHMENT_TABLE_NAME)
 
@@ -614,7 +617,8 @@ class IssueService(object):
       self, cnxn, services, project_id, summary, status,
       owner_id, cc_ids, labels, field_values, component_ids, reporter_id,
       marked_description, blocked_on=None, blocking=None, attachments=None,
-      timestamp=None, index_now=False, phases=None, approval_values=None):
+      timestamp=None, index_now=False, phases=None, approval_values=None,
+      importer_id=None):
     """Create and store a new issue with all the given information.
 
     Args:
@@ -638,6 +642,7 @@ class IssueService(object):
       index_now: True if the issue should be updated in the full text index.
       phases: list of Phase PBs, if any.
       approval_values: list of ApprovalValue PBs, if any.
+      importer_id: optional user ID of API client importing issues for users.
 
     Returns:
       A tuple (the integer local ID of the new issue, Comment PB for the
@@ -735,7 +740,7 @@ class IssueService(object):
     self.issue_creations.increment()
     issue_id = self.InsertIssue(cnxn, issue)
     comment.issue_id = issue_id
-    self.InsertComment(cnxn, comment)
+    self.InsertComment(cnxn, comment, importer_id=importer_id)
     for approval_comment in approval_comments:
       approval_comment.issue_id = issue_id
       self.InsertComment(cnxn, approval_comment)
@@ -1426,7 +1431,8 @@ class IssueService(object):
       self, cnxn, services, reporter_id, project_id,
       config, issue, delta, index_now=False, comment=None, attachments=None,
       iids_to_invalidate=None, rules=None, predicate_asts=None,
-      is_description=False, timestamp=None, kept_attachments=None):
+      is_description=False, timestamp=None, kept_attachments=None,
+      importer_id=None):
     """Update the issue in the database and return a set of update tuples.
 
     Args:
@@ -1453,6 +1459,8 @@ class IssueService(object):
       kept_attachments: This should be a list of int attachment ids for
           attachments kept from previous descriptions, if the comment is
           a change to the issue description
+      importer_id: optional ID of user ID for an API client that is importing
+          issues and attributing them to other users.
 
     Returns:
       A tuple (amendments, comment_pb) with a list of Amendment PBs that
@@ -1518,7 +1526,8 @@ class IssueService(object):
     comment_pb = self.CreateIssueComment(
         cnxn, issue, reporter_id, comment, amendments=amendments,
         is_description=is_description, attachments=attachments, commit=False,
-        kept_attachments=kept_attachments)
+        kept_attachments=kept_attachments, timestamp=timestamp,
+        importer_id=importer_id)
     self._UpdateIssuesModified(
         cnxn, iids_to_invalidate, modified_timestamp=issue.modified_timestamp,
         invalidate=invalidate)
@@ -1530,7 +1539,8 @@ class IssueService(object):
           cnxn, add_issue, reporter_id, content='',
           amendments=[tracker_bizobj.MakeBlockingAmendment(
               [(issue.project_name, issue.local_id)], [],
-              default_project_name=add_issue.project_name)])
+              default_project_name=add_issue.project_name)],
+          timestamp=timestamp, importer_id=importer_id)
     # Add a comment to the newly removed issues saying they are no longer
     # blocking this issue.
     for remove_issue in self.GetIssues(cnxn, delta.blocked_on_remove):
@@ -1538,7 +1548,8 @@ class IssueService(object):
           cnxn, remove_issue, reporter_id, content='',
           amendments=[tracker_bizobj.MakeBlockingAmendment(
               [], [(issue.project_name, issue.local_id)],
-              default_project_name=remove_issue.project_name)])
+              default_project_name=remove_issue.project_name)],
+           timestamp=timestamp, importer_id=importer_id)
 
     # Add a comment to the newly added issues saying they are now blocked on
     # this issue.
@@ -1547,7 +1558,8 @@ class IssueService(object):
           cnxn, add_issue, reporter_id, content='',
           amendments=[tracker_bizobj.MakeBlockedOnAmendment(
               [(issue.project_name, issue.local_id)], [],
-              default_project_name=add_issue.project_name)])
+              default_project_name=add_issue.project_name)],
+          timestamp=timestamp, importer_id=importer_id)
     # Add a comment to the newly removed issues saying they are no longer
     # blocked on this issue.
     for remove_issue in self.GetIssues(cnxn, delta.blocking_remove):
@@ -1555,7 +1567,8 @@ class IssueService(object):
           cnxn, remove_issue, reporter_id, content='',
           amendments=[tracker_bizobj.MakeBlockedOnAmendment(
               [], [(issue.project_name, issue.local_id)],
-              default_project_name=remove_issue.project_name)])
+              default_project_name=remove_issue.project_name)],
+          timestamp=timestamp, importer_id=importer_id)
 
     if not invalidate:
       cnxn.Commit()
@@ -2452,13 +2465,14 @@ class IssueService(object):
 
     return comments_dict
 
-  def InsertComment(self, cnxn, comment, commit=True):
+  def InsertComment(self, cnxn, comment, importer_id=None, commit=True):
     """Store the given issue comment in SQL.
 
     Args:
       cnxn: connection to SQL database.
       comment: IssueComment PB to insert into the database.
       commit: set to False to avoid doing the commit for now.
+      importer_id: optional user ID of an API client that is importing issues.
     """
     commentcontent_id = self.commentcontent_tbl.InsertRow(
         cnxn, content=comment.content,
@@ -2472,6 +2486,9 @@ class IssueService(object):
         commentcontent_id=commentcontent_id,
         commit=False)
     comment.id = comment_id
+    if importer_id:
+      self.commentimporter_tbl.InsertRow(
+          cnxn, comment_id=comment_id, importer_id=importer_id)
 
     amendment_rows = []
     for amendment in comment.amendments:
@@ -2606,7 +2623,8 @@ class IssueService(object):
   def CreateIssueComment(
       self, cnxn, issue, user_id, content, inbound_message=None,
       amendments=None, attachments=None, kept_attachments=None, timestamp=None,
-      is_spam=False, is_description=False, approval_id=None, commit=True):
+      is_spam=False, is_description=False, approval_id=None, commit=True,
+      importer_id=None):
     """Create and store a new comment on the specified issue.
 
     Args:
@@ -2629,6 +2647,7 @@ class IssueService(object):
       approval_id: id, if any, of the APPROVAL_TYPE FieldDef this comment
           belongs to.
       commit: set to False to not commit to DB yet.
+      importer_id: user ID of an API client that is importing issues.
 
     Returns:
       The new IssueComment protocol buffer.
@@ -2655,7 +2674,7 @@ class IssueService(object):
       self.UpdateIssue(cnxn, issue, update_cols=['attachment_count'])
 
     self.comment_creations.increment()
-    self.InsertComment(cnxn, comment, commit=commit)
+    self.InsertComment(cnxn, comment, importer_id=importer_id, commit=commit)
 
     return comment
 
