@@ -218,3 +218,31 @@ func TestValidateAnalyzeRequest(t *testing.T) {
 		So(err, ShouldNotBeNil)
 	})
 }
+
+func TestComputeRunID(t *testing.T) {
+	req := &tricium.AnalyzeRequest{
+		Project: "P",
+		Files:   []*tricium.Data_File{{Path: "README.md"}},
+		Source: &tricium.AnalyzeRequest_GerritRevision{
+			GerritRevision: &tricium.GerritRevision{
+				Host:    "x.com",
+				Project: "p",
+				Change:  "p~master~Iabcd",
+				GitRef:  "refs/changes/1/1/2",
+			},
+		},
+	}
+
+	Convey("computeRunID computes a number from a request proto", t, func() {
+		So(computeRunID(req), ShouldEqual, 5383374524693603283)
+	})
+
+	Convey("computeRunID gets the same number when called the second time", t, func() {
+		So(computeRunID(req), ShouldEqual, 5383374524693603283)
+	})
+
+	Convey("computeRunID gets a different number when the proto is changed", t, func() {
+		req.Project = "Q"
+		So(computeRunID(req), ShouldEqual, 273001273997948791)
+	})
+}

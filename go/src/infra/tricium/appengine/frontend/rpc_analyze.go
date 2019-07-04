@@ -6,6 +6,8 @@ package main
 
 import (
 	"context"
+	"crypto/md5"
+	"encoding/binary"
 	"regexp"
 	"strconv"
 
@@ -132,6 +134,17 @@ func analyzeWithAuth(c context.Context, req *tricium.AnalyzeRequest, cp config.P
 }
 
 func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderAPI) (string, error) {
+	// Compute the run ID, which is a hash of the request. If an identical
+	// request has been made before, just return without doing anything.
+	runID := computeRunID(req)
+	request := &track.AnalyzeRequest{ID: runID}
+	if err := ds.Get(c, request); err != ds.ErrNoSuchEntity {
+		logging.Fields{
+			"runID": runID,
+		}.Infof(c, "Duplicate analyze request")
+		return strconv.FormatInt(request.ID, 10), nil
+	}
+
 	// Construct the track.AnalyzeRequest entity.
 	pc, err := cp.GetProjectConfig(c, req.Project)
 	if err != nil {
@@ -143,7 +156,8 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 		paths = append(paths, file.Path)
 		files = append(files, *file)
 	}
-	request := &track.AnalyzeRequest{
+	request = &track.AnalyzeRequest{
+		ID:       runID,
 		Received: clock.Now(c).UTC(),
 		Project:  req.Project,
 		Files:    files,
@@ -244,4 +258,17 @@ func analyze(c context.Context, req *tricium.AnalyzeRequest, cp config.ProviderA
 	// Monitor analyze requests per project.
 	analyzeRequestCount.Add(c, 1, request.Project)
 	return strconv.FormatInt(request.ID, 10), nil
+}
+
+// Compute run ID computes an int64 run ID based on the content of the request.
+//
+// The resulting ID will be a positive int64 number with a low chance of
+// collision with other generated IDs for other runs.
+func computeRunID(req *tricium.AnalyzeRequest) int64 {
+	checksum := md5.Sum([]byte(req.String()))
+	// We want a positive int64 and we don't care about losing some
+	// information, so first truncate to the first 64 bits, then chop off one
+	// more bit to make the value nonnegative.
+	n := binary.BigEndian.Uint64(checksum[:8])
+	return int64(n >> 1)
 }
