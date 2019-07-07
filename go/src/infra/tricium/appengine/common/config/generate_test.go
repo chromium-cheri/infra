@@ -300,9 +300,8 @@ func TestIncludeFunction(t *testing.T) {
 
 func TestCreateWorker(t *testing.T) {
 	Convey("Test Environment", t, func() {
-		platform := tricium.Platform_UBUNTU
-		analyzer := "PyLint"
 		config := "enable"
+		analyzer := "PyLint"
 		configValue := "all"
 		configJSON := "json"
 		configValueJSON := "[\"one\",\"two\"]"

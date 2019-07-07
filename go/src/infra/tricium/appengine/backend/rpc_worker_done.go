@@ -312,8 +312,8 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	// Compute the overall worflow run state.
 	var runResults []*track.FunctionRunResult
 	for _, name := range run.Functions {
-		functionRunKey := ds.NewKey(c, "FunctionRun", name, 0, workflowRunKey)
-		runResults = append(runResults, &track.FunctionRunResult{ID: 1, Parent: functionRunKey})
+		k := ds.NewKey(c, "FunctionRun", name, 0, workflowRunKey)
+		runResults = append(runResults, &track.FunctionRunResult{ID: 1, Parent: k})
 	}
 	if err := ds.Get(c, runResults); err != nil {
 		return errors.Annotate(err, "failed to retrieve FunctionRunResult entities").Err()

@@ -38,11 +38,12 @@ const (
 	dictPath         = "dictionary.txt"
 )
 
-// state is the comment processing state machine.
-type state int
+// commentState one of the possible comment states when passing through
+// comment processing state machine.
+type commentState int
 
 const (
-	lineComment state = iota
+	lineComment commentState = iota
 	blockComment
 	noComment
 )
@@ -178,7 +179,7 @@ func analyzeFile(scanner *bufio.Scanner, path string, checkEveryWord bool, patte
 // Depending on whether special comment characters are found in the string,
 // processCommentWord may change the state. If potential misspellings are
 // found, this function will add Tricium comments the given comments slice.
-func (s *state) processCommentWord(word string, patterns *commentFormat,
+func (s *commentState) processCommentWord(word string, patterns *commentFormat,
 	lineno, startIdx int, path string, comments *[]*tricium.Data_Comment) {
 	for i := 0; i < len(word); {
 		switch {
