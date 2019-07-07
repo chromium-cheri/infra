@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b254b77_65f9df8e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-07T23:32:01Z",
+      "side": 1,
+      "message": "only modify this as other functions may be deprecated later.",
+      "parentUuid": "439afe29_bbbae6d4",
+      "range": {
+        "startLine": 130,
+        "startChar": 1,
+        "endLine": 130,
+        "endChar": 4
+      },
+      "revId": "509563b841d5388bf8781cd85c17de80728e740e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "47fc4746_df12d963",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "298b2ce3_5a91c6be",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-07T23:32:01Z",
+      "side": 1,
+      "message": "I don\u0027t think there\u0027s much latency as fleet grows. it\u0027s a standard call to list a qualified bot list via swarming API. Just the returned bot list is a little bit longer.",
+      "parentUuid": "47fc4746_df12d963",
+      "range": {
+        "startLine": 134,
+        "startChar": 42,
+        "endLine": 134,
+        "endChar": 48
+      },
+      "revId": "509563b841d5388bf8781cd85c17de80728e740e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "edf37e79_29c21e3b",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 1
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-03T21:50:48Z",
       "side": 1,
       "message": "for repair failed, should we be doing exponential backoff and tracking the # failures ... both something to alert on and decreases chance of dos\u0027ing system for bad repairs",
+      "range": {
+        "startLine": 362,
+        "startChar": 51,
+        "endLine": 362,
+        "endChar": 72
+      },
+      "revId": "509563b841d5388bf8781cd85c17de80728e740e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "124b6c15_940c4d62",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-07T23:32:01Z",
+      "side": 1,
+      "message": "These will be added later, and the processing procedure needs discussion. It\u0027s unclear to me if we just fire alert, or bring them to lab\u0027s attention in some ways.\n\nThese feature will be a separated cron job, possibly could use bq, to reduce the load for each bot.",
+      "parentUuid": "edf37e79_29c21e3b",
       "range": {
         "startLine": 362,
         "startChar": 51,
