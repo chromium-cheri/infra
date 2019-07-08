@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import contextlib
+import collections
 import datetime
 import itertools
 import random
@@ -521,9 +522,54 @@ class BuildInfra(BuildDetailEntity):
 # Tuple of classes representing entity kinds that living under Build entity.
 # Such entities must be deleted if Build entity is deleted.
 BUILD_CHILD_CLASSES = (
+    BuildInfra,
+    BuildInputProperties,
     BuildOutputProperties,
     BuildSteps,
 )
+
+BuildBundleBase = collections.namedtuple(
+    'BuildBundleBase',
+    [
+        'build',  # Build
+        'infra',  # BuildInfra
+        'input_properties',  # BuildInputProperties
+        'output_properties',  # BuildOutputProperties
+        'steps',  # BuildSteps
+    ]
+)
+
+
+class BuildBundle(BuildBundleBase):
+  """A tuple of entities describing one build."""
+
+  def __new__(
+      cls,
+      build,
+      infra,
+      input_properties=None,
+      output_properties=None,
+      steps=None
+  ):
+    assert isinstance(build, Build)
+    assert isinstance(infra, BuildInfra)
+    assert (
+        not input_properties or
+        isinstance(input_properties, BuildInputProperties)
+    )
+    assert (
+        not output_properties or
+        isinstance(output_properties, BuildOutputProperties)
+    )
+    assert not steps or isinstance(steps, BuildSteps)
+    return super(BuildBundle, cls).__new__(
+        cls,
+        build=build,
+        infra=infra,
+        input_properties=input_properties,
+        output_properties=output_properties,
+        steps=steps,
+    )
 
 
 class Builder(ndb.Model):
@@ -606,19 +652,20 @@ def builds_to_protos_async(
   builds must be a list of (model.Build, build_pb2.Build) tuples,
   where the build_pb2.Build is the destination.
   """
-  if load_steps:
-    steps_futs = [BuildSteps.key_for(b.key).get_async() for b, _ in builds]
-  else:
-    steps_futs = itertools.repeat(None)
 
-  if load_output_properties:
-    out_props_futs = [
-        BuildOutputProperties.key_for(b.key).get_async() for b, _ in builds
-    ]
-  else:
-    out_props_futs = itertools.repeat(None)
+  def maybe_load_details(do_load, clazz):
+    if do_load:
+      return [clazz.key_for(b.key).get_async() for b, _ in builds]
+    return itertools.repeat(None)
 
-  for (b, d), steps_f, out_props_f in zip(builds, steps_futs, out_props_futs):
+  steps_futs = maybe_load_details(load_steps, BuildSteps)
+  out_props_futs = maybe_load_details(
+      load_output_properties, BuildOutputProperties
+  )
+  infra_futs = maybe_load_details(load_infra, BuildInfra)
+
+  tuples = zip(builds, steps_futs, out_props_futs, infra_futs)
+  for (b, d), steps_f, out_props_f, infra_f in tuples:
     d.CopyFrom(b.proto)
     # Old builds do not have proto.id
     d.id = b.key.id()
@@ -626,9 +673,8 @@ def builds_to_protos_async(
     if load_tags and not d.tags:
       b.tags_to_protos(d.tags)
 
-    if load_infra and b.infra_bytes:
-      # TODO(crbug.com/970053): read from BuildInfra entity.
-      d.infra.ParseFromString(b.infra_bytes)
+    if infra_f:
+      d.infra.ParseFromString((yield infra_f).infra)
 
     if load_input_properties and b.input_properties_bytes:
       # TODO(crbug.com/970053): read from BuildInputProperties entity.

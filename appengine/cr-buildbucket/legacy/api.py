@@ -353,13 +353,19 @@ def builds_to_messages(builds, include_lease_key=False):
 
   Fetches model.BuildOutputProperties.
   """
-  out_props_list = ndb.get_multi([
-      model.BuildOutputProperties.key_for(b.key) for b in builds
-  ])
+  fut_tuples = [(
+      model.BuildInfra.key_for(b.key).get_async(),
+      model.BuildInputProperties.key_for(b.key).get_async(),
+      model.BuildOutputProperties.key_for(b.key).get_async(),
+  ) for b in builds]
+  bundles = [
+      model.BuildBundle(b, *[f.get_result()
+                             for f in futs])
+      for b, futs in zip(builds, fut_tuples)
+  ]
   return [
-      api_common.build_to_message(
-          b, out_props, include_lease_key=include_lease_key
-      ) for b, out_props in zip(builds, out_props_list)
+      api_common.build_to_message(bundle, include_lease_key=include_lease_key)
+      for bundle in bundles
   ]
 
 

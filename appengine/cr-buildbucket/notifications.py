@@ -43,13 +43,21 @@ class TaskPublishNotification(webapp2.RequestHandler):
     body = json.loads(self.request.body)
 
     assert body.get('mode') in ('global', 'callback')
-    build = model.Build.get_by_id(body['id'])
+    build_key = ndb.Key(model.Build, body['id'])
+    bundle = model.BuildBundle(
+        *ndb.get_multi([
+            build_key,
+            model.BuildInfra.key_for(build_key),
+            model.BuildInputProperties.key_for(build_key),
+            model.BuildOutputProperties.key_for(build_key),
+        ])
+    )
+    build = bundle.build
     if not build:  # pragma: no cover
       return
-    out_props = model.BuildOutputProperties.key_for(build.key).get()
 
     message = {
-        'build': api_common.build_to_dict(build, out_props),
+        'build': api_common.build_to_dict(bundle),
         'hostname': app_identity.get_default_version_hostname(),
     }
     attrs = {'build_id': str(build.key.id())}
