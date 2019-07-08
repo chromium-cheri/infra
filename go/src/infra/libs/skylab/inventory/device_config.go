@@ -1,0 +1,107 @@
+// Copyright 2019 The Chromium OS Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package inventory
+
+import (
+	"go.chromium.org/chromiumos/infra/proto/go/device"
+)
+
+// ConvertDeviceConfig converts device configs to the git-based skylab inventory.
+func ConvertDeviceConfig(dc *device.Config, spec *CommonDeviceSpecs) {
+	c := spec.GetLabels().GetCapabilities()
+	switch dc.GetCarrier() {
+	case "att":
+		*c.Carrier = HardwareCapabilities_CARRIER_ATT
+	case "tmobile":
+		*c.Carrier = HardwareCapabilities_CARRIER_TMOBILE
+	case "verizon":
+		*c.Carrier = HardwareCapabilities_CARRIER_VERIZON
+	case "sprint":
+		*c.Carrier = HardwareCapabilities_CARRIER_SPRINT
+	default:
+		*c.Carrier = HardwareCapabilities_CARRIER_INVALID
+	}
+
+	*c.GpuFamily = dc.GetGpuFamily()
+
+	switch dc.GetGraphics() {
+	case device.Config_GRAPHICS_GL:
+		*c.Graphics = "gl"
+	case device.Config_GRAPHICS_GLE:
+		*c.Graphics = "gles"
+	default:
+		*c.Graphics = ""
+	}
+
+	for _, hf := range dc.GetHardwareFeatures() {
+		switch hf {
+		case device.Config_HARDWARE_FEATURE_BLUETOOTH:
+			*c.Bluetooth = true
+		case device.Config_HARDWARE_FEATURE_FLASHROM:
+			*c.Flashrom = true
+		case device.Config_HARDWARE_FEATURE_HOTWORDING:
+			*c.Hotwording = true
+		case device.Config_HARDWARE_FEATURE_INTERNAL_DISPLAY:
+			*c.InternalDisplay = true
+		case device.Config_HARDWARE_FEATURE_LUCID_SLEEP:
+			*c.Lucidsleep = true
+		case device.Config_HARDWARE_FEATURE_STYLUS:
+			*spec.GetLabels().GetPeripherals().Stylus = true
+		case device.Config_HARDWARE_FEATURE_TOUCHPAD:
+			*c.Touchpad = true
+		case device.Config_HARDWARE_FEATURE_TOUCHSCREEN:
+		default:
+		}
+	}
+
+	*c.Modem = dc.GetModem()
+
+	switch dc.GetPower() {
+	case device.Config_POWER_SUPPLY_AC_ONLY:
+		*c.Power = "AC_only"
+	case device.Config_POWER_SUPPLY_BATTERY:
+		*c.Power = "battery"
+	case device.Config_POWER_SUPPLY_UNSPECIFIED:
+		*c.Power = ""
+	}
+
+	switch dc.GetStorage() {
+	case device.Config_STORAGE_HDD:
+		*c.Storage = "hdd"
+	case device.Config_STORAGE_MMC:
+		*c.Storage = "mmc"
+	case device.Config_STORAGE_NVME:
+		*c.Storage = "nvme"
+	case device.Config_STORAGE_SSD:
+		*c.Storage = "ssd"
+	case device.Config_STORAGE_UFS:
+		*c.Storage = "ufs"
+	case device.Config_STORAGE_UNSPECIFIED:
+		*c.Storage = ""
+	}
+
+	c.VideoAcceleration = nil
+	for _, hf := range dc.GetVideoAccelerationSupports() {
+		switch hf {
+		case device.Config_VIDEO_ACCELERATION_H264:
+			c.VideoAcceleration = append(c.VideoAcceleration, HardwareCapabilities_VIDEO_ACCELERATION_H264)
+		case device.Config_VIDEO_ACCELERATION_ENC_H264:
+			c.VideoAcceleration = append(c.VideoAcceleration, HardwareCapabilities_VIDEO_ACCELERATION_ENC_H264)
+		case device.Config_VIDEO_ACCELERATION_VP8:
+			c.VideoAcceleration = append(c.VideoAcceleration, HardwareCapabilities_VIDEO_ACCELERATION_VP8)
+		case device.Config_VIDEO_ACCELERATION_ENC_VP8:
+			c.VideoAcceleration = append(c.VideoAcceleration, HardwareCapabilities_VIDEO_ACCELERATION_ENC_VP8)
+		case device.Config_VIDEO_ACCELERATION_VP9:
+			c.VideoAcceleration = append(c.VideoAcceleration, HardwareCapabilities_VIDEO_ACCELERATION_VP9)
+		case device.Config_VIDEO_ACCELERATION_ENC_VP9:
+			c.VideoAcceleration = append(c.VideoAcceleration, HardwareCapabilities_VIDEO_ACCELERATION_ENC_VP9)
+		case device.Config_VIDEO_ACCELERATION_VP9_2:
+			c.VideoAcceleration = append(c.VideoAcceleration, HardwareCapabilities_VIDEO_ACCELERATION_VP9_2)
+		case device.Config_VIDEO_ACCELERATION_ENC_VP9_2:
+			c.VideoAcceleration = append(c.VideoAcceleration, HardwareCapabilities_VIDEO_ACCELERATION_ENC_VP9_2)
+		default:
+		}
+	}
+}
