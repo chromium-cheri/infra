@@ -22,6 +22,30 @@
       "revId": "b0e530d5c44f53bf008d46457c3c11c6e732badc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d1ba125_5f72e944",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.hidden_flakes.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-08T21:46:02Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "cbd1f77e_4117a202",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 39
+      },
+      "revId": "b0e530d5c44f53bf008d46457c3c11c6e732badc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
