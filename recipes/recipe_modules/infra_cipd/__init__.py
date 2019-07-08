@@ -14,7 +14,3 @@ DEPS = [
     'recipe_engine/runtime',
     'recipe_engine/step',
 ]
-
-PROPERTIES = {
-  'buildnumber': Property(default=-1, kind=int),
-}
