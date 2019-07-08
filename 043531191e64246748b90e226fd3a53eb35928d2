@@ -22,6 +22,30 @@
       "revId": "043531191e64246748b90e226fd3a53eb35928d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "011f01ce_b2b1b4c7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/queue/queue.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:46:13Z",
+      "side": 0,
+      "message": "I don\u0027t think you can.  You would have to call cfgclient.Get here yourself.\n\nI don\u0027t think it\u0027s worth moving the queue to config, since the queue is named in the yaml file here.",
+      "parentUuid": "973d850b_ea2c1739",
+      "range": {
+        "startLine": 31,
+        "startChar": 1,
+        "endLine": 31,
+        "endChar": 45
+      },
+      "revId": "043531191e64246748b90e226fd3a53eb35928d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
