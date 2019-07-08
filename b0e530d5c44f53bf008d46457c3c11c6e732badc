@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cbd1f77e_4117a202",
+        "filename": "appengine/findit/services/flake_detection/flaky_tests.hidden_flakes.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-08T21:37:25Z",
+      "side": 0,
+      "message": "Why not AND ARRAY_LENGTH(run.actual) \u003e\u003d 2?\n\nRemoving this entirely will unnecessarily include all the successful runs, which may result in performance implications.",
+      "range": {
+        "startLine": 213,
+        "startChar": 0,
+        "endLine": 215,
+        "endChar": 39
+      },
+      "revId": "b0e530d5c44f53bf008d46457c3c11c6e732badc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
