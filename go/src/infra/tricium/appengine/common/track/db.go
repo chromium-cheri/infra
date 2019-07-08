@@ -80,3 +80,23 @@ func FetchRecentRequests(c context.Context, cp config.ProviderAPI) ([]*AnalyzeRe
 	}
 	return rs, nil
 }
+
+// FetchRequestKeysByChange returns keys for all AnalyzeRequest entities that
+// contain the given Gerrit host and change ID.
+func FetchRequestKeysByChange(c context.Context, host, change string) ([]*ds.Key, error) {
+	// If an empty string is passed, there is no Gerrit change to match.
+	if host == "" || change == "" {
+		logging.Fields{
+			"host":   host,
+			"change": change,
+		}.Warningf(c, "Unexpectedly got empty host or change.")
+		return nil, nil
+	}
+	var keys []*ds.Key
+	q := ds.NewQuery("AnalyzeRequest").Eq("GerritHost", host).Eq("GerritChange", change).KeysOnly(true)
+	if err := ds.GetAll(c, q, &keys); err != nil {
+		logging.WithError(err).Errorf(c, "failed to get AnalyzeRequest entities for change %q on %q", change, host)
+		return nil, err
+	}
+	return keys, nil
+}
