@@ -131,9 +131,9 @@ class Build(ndb.Model):
   #   output.properties: see BuildOutputProperties
   #   steps: see BuildSteps.
   #   tags: stored in tags attribute, because we have to index them anyway.
-  #   input.properties: see input_properties_bytes.
+  #   input.properties: see BuildInputProperties.
   #     CAVEAT: field input.properties does exist during build creation, and
-  #     moved into input_properties_bytes right before initial datastore.put.
+  #     moved into BuildInputProperties right before initial datastore.put.
   #   infra: see BuildInfra.
   #     CAVEAT: field infra does exist during build creation, and moved into
   #     BuildInfra right before initial datastore.put.
@@ -659,13 +659,16 @@ def builds_to_protos_async(
     return itertools.repeat(None)
 
   steps_futs = maybe_load_details(load_steps, BuildSteps)
+  in_props_futs = maybe_load_details(
+      load_input_properties, BuildInputProperties
+  )
   out_props_futs = maybe_load_details(
       load_output_properties, BuildOutputProperties
   )
   infra_futs = maybe_load_details(load_infra, BuildInfra)
 
-  tuples = zip(builds, steps_futs, out_props_futs, infra_futs)
-  for (b, d), steps_f, out_props_f, infra_f in tuples:
+  tuples = zip(builds, steps_futs, in_props_futs, out_props_futs, infra_futs)
+  for (b, d), steps_f, in_props_f, out_props_f, infra_f in tuples:
     d.CopyFrom(b.proto)
     # Old builds do not have proto.id
     d.id = b.key.id()
@@ -676,16 +679,15 @@ def builds_to_protos_async(
     if infra_f:
       d.infra.ParseFromString((yield infra_f).infra)
 
-    if load_input_properties and b.input_properties_bytes:
-      # TODO(crbug.com/970053): read from BuildInputProperties entity.
-      d.input.properties.ParseFromString(b.input_properties_bytes)
-
-    if steps_f:
-      steps = yield steps_f
-      if steps:  # pragma: no branch
-        steps.read_steps(d)
+    if in_props_f:
+      d.input.properties.ParseFromString((yield in_props_f).properties)
 
     if out_props_f:
       out_props = yield out_props_f
       if out_props:  # pragma: no branch
         d.output.properties.ParseFromString(out_props.properties)
+
+    if steps_f:
+      steps = yield steps_f
+      if steps:  # pragma: no branch
+        steps.read_steps(d)

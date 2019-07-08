@@ -681,7 +681,11 @@ class SyncBuildTest(BaseTest):
     self.build_bundle.build.swarming_task_key = None
     with self.build_bundle.infra.mutate() as infra:
       infra.swarming.task_id = ''
-    ndb.put_multi([self.build_bundle.build, self.build_bundle.infra])
+    ndb.put_multi([
+        self.build_bundle.build,
+        self.build_bundle.infra,
+        self.build_bundle.input_properties,
+    ])
 
   @property
   def build(self):
@@ -690,6 +694,9 @@ class SyncBuildTest(BaseTest):
   def _create_task(self):
     self.build_bundle.build.proto.infra.ParseFromString(
         self.build_bundle.infra.infra
+    )
+    self.build_bundle.build.proto.input.properties.ParseFromString(
+        self.build_bundle.input_properties.properties
     )
     swarming._create_swarming_task(self.build_bundle.build)
 
@@ -960,7 +967,7 @@ class SyncBuildTest(BaseTest):
   def test_sync_with_task_result(self, case):
     logging.info('test case: %s', case)
     bundle = test_util.build_bundle(id=1)
-    ndb.put_multi([bundle.build, bundle.infra])
+    ndb.put_multi([bundle.build, bundle.infra, bundle.input_properties])
 
     self.patch(
         'swarming._load_task_result',

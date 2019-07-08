@@ -80,7 +80,9 @@ class BigQueryExportTest(testing.AppengineTestCase):
         test_util.build_bundle(id=3, status=common_pb2.SCHEDULED),
         test_util.build_bundle(id=4, status=common_pb2.STARTED),
     ]
-    ndb.put_multi([b.build for b in bundles] + [b.infra for b in bundles])
+    ndb.put_multi([b.build for b in bundles])
+    ndb.put_multi([b.infra for b in bundles])
+    ndb.put_multi([b.input_properties for b in bundles])
 
     builds = [b.build for b in bundles]
     build_steps = model.BuildSteps(key=model.BuildSteps.key_for(builds[0].key))
@@ -155,7 +157,9 @@ class BigQueryExportTest(testing.AppengineTestCase):
         test_util.build_bundle(id=i + 1, status=common_pb2.SUCCESS)
         for i in xrange(3)
     ]
-    ndb.put_multi([b.build for b in bundles] + [b.infra for b in bundles])
+    ndb.put_multi([b.build for b in bundles])
+    ndb.put_multi([b.infra for b in bundles])
+    ndb.put_multi([b.input_properties for b in bundles])
     builds = [b.build for b in bundles]
     tasks = [
         taskqueue.Task(method='PULL', payload=json.dumps({'id': b.key.id()}))
