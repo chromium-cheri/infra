@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "100c8e57_f8044f20",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:41:22Z",
+      "side": 1,
+      "message": "The change in this file is fine.  If you made it a separate CL I can +1 it.",
+      "revId": "043531191e64246748b90e226fd3a53eb35928d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66569a7e_407d1535",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:41:22Z",
+      "side": 1,
+      "message": "You should annotate the errors",
+      "revId": "043531191e64246748b90e226fd3a53eb35928d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a82a7e4a_15423a18",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:41:22Z",
+      "side": 1,
+      "message": "Doesn\u0027t this code already exist in crosskylabadmin?  Should you deduplicate it?",
+      "revId": "043531191e64246748b90e226fd3a53eb35928d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
