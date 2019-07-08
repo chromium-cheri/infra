@@ -22,6 +22,30 @@
       "revId": "10ddfd2ff0d8e6d9aa09a60b314c237aaee7ab49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b26df1_5fb8aac9",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1128435
+      },
+      "writtenOn": "2019-07-08T20:34:42Z",
+      "side": 1,
+      "message": "Can you wait for me a bit on generating the actual device_configs.cfg? I expect to get the CL out today..",
+      "parentUuid": "aa5ecc78_a5e771ee",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "10ddfd2ff0d8e6d9aa09a60b314c237aaee7ab49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
