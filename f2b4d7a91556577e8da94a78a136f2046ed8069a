@@ -46,6 +46,30 @@
       "revId": "f2b4d7a91556577e8da94a78a136f2046ed8069a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "219c792b_73f8fb0a",
+        "filename": "appengine/cr-buildbucket/fix_builds.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-08T19:10:01Z",
+      "side": 1,
+      "message": "i mean last tue when the CL was sent",
+      "parentUuid": "2017cf9b_b8391525",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "f2b4d7a91556577e8da94a78a136f2046ed8069a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
