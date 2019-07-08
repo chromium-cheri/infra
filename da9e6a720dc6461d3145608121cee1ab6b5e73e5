@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "414db21c_f773e5b5",
+        "filename": "go/src/infra/tools/backuptogs/filter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-07-08T01:42:42Z",
+      "side": 1,
+      "message": "could you append period?",
+      "revId": "da9e6a720dc6461d3145608121cee1ab6b5e73e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5897c7e6_90341e6e",
+        "filename": "go/src/infra/tools/backuptogs/filter.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-07-08T01:42:42Z",
+      "side": 1,
+      "message": "ditto",
+      "revId": "da9e6a720dc6461d3145608121cee1ab6b5e73e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
