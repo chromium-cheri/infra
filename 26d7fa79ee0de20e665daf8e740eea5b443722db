@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e369e26_6c9ca655",
+        "filename": "build/packages/infra_python.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-08T23:29:32Z",
+      "side": 1,
+      "message": "no, instead create new CIPD package with .vpython and w/o ENV/*",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "26d7fa79ee0de20e665daf8e740eea5b443722db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
