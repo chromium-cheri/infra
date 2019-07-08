@@ -70,6 +70,30 @@
       "revId": "10ddfd2ff0d8e6d9aa09a60b314c237aaee7ab49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fc09104_6faa7de0",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1128435
+      },
+      "writtenOn": "2019-07-08T21:55:38Z",
+      "side": 1,
+      "message": "interesting that you ask :-)\n\nhttps://chrome-internal-review.googlesource.com/c/chromeos/infra/config/+/1447381/4/deviceconfig/device_configs_test.go",
+      "parentUuid": "9d3e1133_7c647fe7",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "10ddfd2ff0d8e6d9aa09a60b314c237aaee7ab49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
