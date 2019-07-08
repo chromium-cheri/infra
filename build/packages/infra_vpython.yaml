@@ -1,0 +1,42 @@
+package: infra/infra_vpython/${platform}
+description: VPython config + 'infra' package with infra.git python code.
+platforms:
+  - linux-amd64
+  - mac-amd64
+  - windows-386
+  - windows-amd64
+
+uses_python_env: true
+
+go_packages:
+  - infra/tools/cloudtail/cmd/cloudtail
+
+root: ../../
+data:
+  # Main infra code, except "path_hacks" and stuff that depends on it.
+  # path_hacks are used to access code outside of infra.git repo, it is not
+  # included in the package anyway. Excluding it makes tests pass.
+  - dir: "infra"
+    exclude:
+      - .*\.pyc
+      # Unused and is always changing due to recipe_roller, creating new
+      # packages.
+      - config
+      - path_hacks
+      # TODO(vadimsh): Depends on depot_tools.
+      - services/git_cache_updater
+      - tools/bucket
+      - tools/docgen
+      # Depends on presence of .git directory. See crbug.com/515744.
+      - tools/antibody
+      # Depnds on infra/node/node.py and also a npm module.
+      - tools/testjs
+
+  # Binaries used by infra_python things.
+  - file: go/bin/cloudtail${exe_suffix}
+
+  # VPython config for users who can not use built-in virtualenv.
+  - file: .vpython
+
+  # Where to put info about installed package version.
+  - version_file: CIPD_VERSION.json
