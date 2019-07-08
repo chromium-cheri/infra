@@ -54,4 +54,3 @@ export class MrGridDropdown extends LitElement {
 };
 
 customElements.define('mr-grid-dropdown', MrGridDropdown);
-
