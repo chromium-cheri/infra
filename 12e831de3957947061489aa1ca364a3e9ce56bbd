@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a27c4ed2_db91fa61",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-08T19:08:32Z",
+      "side": 1,
+      "message": "will use multi_put when the TODO is done, i.e. the if statement is removed. The faster the code reviews, the sooner it will happen. I intend to finish everything this week.",
+      "parentUuid": "fbf0ef32_ac65ac34",
+      "range": {
+        "startLine": 718,
+        "startChar": 4,
+        "endLine": 722,
+        "endChar": 23
+      },
+      "revId": "12e831de3957947061489aa1ca364a3e9ce56bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4140098_751ecca4",
         "filename": "appengine/cr-buildbucket/test/swarming_test.py",
         "patchSetId": 2
@@ -39,6 +63,24 @@
       "revId": "12e831de3957947061489aa1ca364a3e9ce56bbd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b74191a_0e55ff6d",
+        "filename": "appengine/cr-buildbucket/test/swarming_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-08T19:08:32Z",
+      "side": 1,
+      "message": "build infra is changed in two places:\n- initial state, in creation_test.py\n- bot_dimensions are updated\n\nI\u0027ve updated test_sync_with_task_result test to assert build_infra entity, as opposed to build.infra_bytes",
+      "parentUuid": "a4140098_751ecca4",
+      "revId": "12e831de3957947061489aa1ca364a3e9ce56bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
