@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7e8aed5f_fc75bd51",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-08T19:11:20Z",
+      "side": 1,
+      "message": "\u003e will use multi_put when the TODO is done, i.e. the if statement is removed. The faster the code reviews, the sooner it will happen. \n\nThis sounds passive aggressive :)",
+      "parentUuid": "a27c4ed2_db91fa61",
+      "range": {
+        "startLine": 718,
+        "startChar": 4,
+        "endLine": 722,
+        "endChar": 23
+      },
+      "revId": "12e831de3957947061489aa1ca364a3e9ce56bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4140098_751ecca4",
         "filename": "appengine/cr-buildbucket/test/swarming_test.py",
         "patchSetId": 2
