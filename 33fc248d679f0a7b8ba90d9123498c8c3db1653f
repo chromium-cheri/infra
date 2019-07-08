@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e0504b2e_26e4f289",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-08T22:34:05Z",
+      "side": 1,
+      "message": "You don\u0027t have to return keySet, since you\u0027re modifying it.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 16
+      },
+      "revId": "33fc248d679f0a7b8ba90d9123498c8c3db1653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f709d4d2_15d474ad",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
         "patchSetId": 4
