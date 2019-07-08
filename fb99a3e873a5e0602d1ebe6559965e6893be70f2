@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "91048338_5e927804",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:34:09Z",
+      "side": 1,
+      "message": "No space between TODO and (",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f0f7418_da660395",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:34:09Z",
+      "side": 1,
+      "message": "Prefer declaration format\n\nvar values url.Values\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices",
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d763bd02_e02af825",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
         "patchSetId": 2
@@ -13,6 +53,93 @@
       "writtenOn": "2019-07-03T22:19:35Z",
       "side": 1,
       "message": "different style from repairTask",
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01a5adbf_927f8ad8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:34:09Z",
+      "side": 1,
+      "message": "DUTs\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#initialisms",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 13
+      },
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26ef9e02_21795bf9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:34:09Z",
+      "side": 1,
+      "message": "Why break here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 7
+      },
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb889e36_684be71c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:34:09Z",
+      "side": 1,
+      "message": "\u003e \"resest\" is a possible misspelling of \"reset\" or \"recessed\".\n\nPlease Fix",
+      "parentUuid": "58e2162b_0540e14a",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9652a5f2_e43c096a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/queue/queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-08T21:34:09Z",
+      "side": 1,
+      "message": "Should have comment here describing package.",
       "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
