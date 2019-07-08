@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "46e18a20_f4c34fe5",
+        "filename": ".vpython",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-07-08T23:38:40Z",
+      "side": 1,
+      "message": "Do you want me to move entries from that config to this new file?",
+      "parentUuid": "2dce40c8_77d9fe7f",
+      "revId": "26d7fa79ee0de20e665daf8e740eea5b443722db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e369e26_6c9ca655",
         "filename": "build/packages/infra_python.yaml",
         "patchSetId": 3
@@ -39,6 +57,30 @@
       "revId": "26d7fa79ee0de20e665daf8e740eea5b443722db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3506fd2c_aca757e3",
+        "filename": "build/packages/infra_python.yaml",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-07-08T23:38:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e369e26_6c9ca655",
+      "range": {
+        "startLine": 56,
+        "startChar": 0,
+        "endLine": 57,
+        "endChar": 18
+      },
+      "revId": "26d7fa79ee0de20e665daf8e740eea5b443722db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
