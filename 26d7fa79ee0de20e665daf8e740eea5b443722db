@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "b344a0c5_3e358fe3",
+        "filename": ".vpython",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-08T23:40:28Z",
+      "side": 1,
+      "message": "It\u0027s probably worth doing this; take the higher version of any dups you find.",
+      "parentUuid": "46e18a20_f4c34fe5",
+      "revId": "26d7fa79ee0de20e665daf8e740eea5b443722db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5e369e26_6c9ca655",
         "filename": "build/packages/infra_python.yaml",
         "patchSetId": 3
