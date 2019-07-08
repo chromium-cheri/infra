@@ -33,12 +33,20 @@ export class MrGridControls extends LitElement {
       </mr-grid-dropdown>
     </div>
     <div class="cell-selector">
-      <mr-button-group .options = ${this.cells}>
+      <mr-button-group
+      class='cells'
+      .options=${this.cells}
+      @click=${this._cellSelected}
+      .selection=${this.currentCell}>
       </mr-button-group>
     </div>
     </div>
     <div class="view-selector">
-      <mr-button-group .options=${this.viewSelector}>
+      <mr-button-group
+      class='views'
+      .options=${this.viewSelector}
+      @click=${this._viewSelected}
+      .selection=${'grid'}>
       </mr-button-group>
     </div>
       `;
@@ -47,15 +55,19 @@ export class MrGridControls extends LitElement {
   constructor() {
     super();
     this.issueProperties = DEFAULT_ISSUE_PROPERTIES;
-    this.cells = ['Tiles', 'Ids', 'Counts'];
-    this.viewSelector = ['List', 'Grid', 'Chart'];
+    this.cells = [{text: 'Tile', value: 'tiles'},
+      {text: 'IDs', value: 'ids'}, {text: 'Counts', value: 'counts'}];
+    this.viewSelector = [{text: 'List', value: 'list'},
+      {text: 'Grid', value: 'grid'}, {text: 'Chart', value: 'chart'}];
     this.queryParams = {y: 'None', x: 'None'};
+    this.currentCell = 'tiles';
   };
 
   static get properties() {
     return {
       issueProperties: {type: Array},
       cells: {type: Array},
+      currentCell: {type: String},
       viewSelector: {type: Array},
       queryParams: {type: Object},
       customIssueProperties: {type: Array},
@@ -69,12 +81,16 @@ export class MrGridControls extends LitElement {
       // TODO(zosha): sort custom properties alphabetically.
       this.issueProperties = DEFAULT_ISSUE_PROPERTIES.concat(customFields);
     }
+    if (changedProperties.has('cells') && this.queryParams.cells != null) {
+      this.currentCell = this.queryParams.cells;
+    }
     super.update(changedProperties);
   }
 
   static get styles() {
     return css`
       :host {
+        master
         display: flex;
         justify-content: space-between;
         margin-top: 20px;
@@ -113,6 +129,21 @@ export class MrGridControls extends LitElement {
     const newParams = qs.stringify(params);
     const newUrl = `${location.pathname}?${newParams}`;
     page(newUrl);
+  }
+
+  _cellSelected(e) {
+    this.queryParams.cells = e.currentTarget.selection;
+    this._changeUrlParams(this.queryParams);
+  }
+
+  _viewSelected(e) {
+    if (e.currentTarget.selection == 'list') {
+      const newURL = location.pathname.replace('list_new', 'list');
+      page(newURL);
+    } else if (e.currentTarget.selection == 'chart') {
+      const newURL = location.pathname.replace('list_new', 'list');
+      page(newURL + '?mode=chart');
+    }
   }
 };
 
