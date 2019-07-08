@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "10da92d8_7374d454",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-08T21:57:07Z",
+      "side": 1,
+      "message": "commit message appears duplicated",
+      "revId": "1f8fe6fe929586be924c2be7be1611ccdf1acc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8eac0e9_954c1c5b",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-08T21:57:07Z",
+      "side": 1,
+      "message": "copyright and package-level docstring required",
+      "revId": "1f8fe6fe929586be924c2be7be1611ccdf1acc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d15b1f8_ff2e6610",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-08T21:57:07Z",
+      "side": 1,
+      "message": "docstrings required for all exported symbols",
+      "revId": "1f8fe6fe929586be924c2be7be1611ccdf1acc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
