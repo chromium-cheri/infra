@@ -3,6 +3,8 @@
 // found in the LICENSE file.
 
 import {LitElement, html, css} from 'lit-element';
+import page from 'page';
+
 import '../mr-dropdown/mr-dropdown.js';
 import {prpcClient} from 'prpc-client-instance.js';
 import ClientLogger from 'monitoring/client-logger';
@@ -25,10 +27,24 @@ const searchEditFinished = () => {
   getClientLogger().logEnd('query-edit');
 };
 
-const searchSubmitted = () => {
+const searchSubmitted = (e) => {
   getClientLogger().logEnd('query-edit');
   getClientLogger().logPause('issue-search', 'user-time');
   getClientLogger().logStart('issue-search', 'computer-time');
+
+  // TODO(zhangtiff): Remove this check once list_new is removed
+  // when the new list page switches to default.
+  if (window.location.pathname.endsWith('list_new')) {
+    e.preventDefault();
+
+    const form = e.target;
+
+    const params = new URLSearchParams(window.location.search);
+    params.set('q', form.q.value);
+    params.set('can', form.can.value);
+
+    page(`${window.location.pathname}?${params.toString()}`);
+  }
 };
 
 /**
