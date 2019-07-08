@@ -151,7 +151,7 @@ func dumpState(c context.Context) error {
 		return err
 	}
 	// Explicitly flush the changes to disk here to avoid the subsequent
-	// reboot from occuring before the system automatically flushes.
+	// reboot from occurring before the system automatically flushes.
 	if err := f.Sync(); err != nil {
 		return err
 	}
