@@ -53,5 +53,8 @@ data:
   # Binaries used by infra_python things.
   - file: go/bin/cloudtail${exe_suffix}
 
+  # VPython config for users who can not use built-in virtualenv.
+  - file: .vpython
+
   # Where to put info about installed package version.
   - version_file: CIPD_VERSION.json
