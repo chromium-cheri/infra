@@ -5,38 +5,49 @@
 import {LitElement, html, css} from 'lit-element';
 import './mr-grid-dropdown';
 import './mr-button-group';
+import page from 'page';
+import qs from 'qs';
 
 const DEFAULT_ISSUE_PROPERTIES =
   ['None', 'Attachments', 'Blocked', 'BlockedOn',
     'Blocking', 'Component', 'Reporter', 'Stars', 'Status', 'Type'];
 
-
 export class MrGridControls extends LitElement {
   render() {
     return html`
-    <div class="flex-container">
-      <div>
-      <div class="rowscols">
-        <mr-grid-dropdown
-          class="rows"
-          .text=${'Rows'}
-          .items=${this.issueProperties}>
-        </mr-grid-dropdown>
-        <mr-grid-dropdown
-          class="cols"
-          .text=${'Cols'}
-          .items=${this.issueProperties}>
-        </mr-grid-dropdown>
-      </div>
-      <div class="cell-selector">
-        <mr-button-group .options = ${this.cells}>
-        </mr-button-group>
-      </div>
-      </div>
-      <div class="view-selector">
-        <mr-button-group .options=${this.viewSelector}>
-        </mr-button-group>
-      </div>
+    <div>
+    <div class="rowscols">
+      <mr-grid-dropdown
+        class="rows"
+        .text=${'Rows'}
+        .items=${this.issueProperties}
+        .selection=${this.queryParams.y}
+        @change=${this._rowChanged}>
+      </mr-grid-dropdown>
+      <mr-grid-dropdown
+        class="cols"
+        .text=${'Cols'}
+        .items=${this.issueProperties}
+        .selection=${this.queryParams.x}
+        @change=${this._colChanged}>
+      </mr-grid-dropdown>
+    </div>
+    <div class="cell-selector">
+      <mr-button-group
+      class='cells'
+      .options=${this.cells}
+      @click=${this._cellSelected}
+      .selection=${this.currentCell}>
+      </mr-button-group>
+    </div>
+    </div>
+    <div class="view-selector">
+      <mr-button-group
+      class='views'
+      .options=${this.viewSelector}
+      @click=${this._viewSelected}
+      .selection=${'grid'}>
+      </mr-button-group>
     </div>
       `;
   }
@@ -44,20 +55,41 @@ export class MrGridControls extends LitElement {
   constructor() {
     super();
     this.issueProperties = DEFAULT_ISSUE_PROPERTIES;
-    this.cells = ['Tiles', 'Ids', 'Counts'];
-    this.viewSelector = ['List', 'Grid', 'Chart'];
+    this.cells = [{text: 'Tile', value: 'tiles'},
+      {text: 'IDs', value: 'ids'}, {text: 'Counts', value: 'counts'}];
+    this.viewSelector = [{text: 'List', value: 'list'},
+      {text: 'Grid', value: 'grid'}, {text: 'Chart', value: 'chart'}];
+    this.queryParams = {y: 'None', x: 'None'};
+    this.currentCell = 'tiles';
   };
 
   static get properties() {
     return {
       issueProperties: {type: Array},
       cells: {type: Array},
+      currentCell: {type: String},
+      viewSelector: {type: Array},
+      queryParams: {type: Object},
+      customIssueProperties: {type: Array},
     };
   };
 
+  update(changedProperties) {
+    if (changedProperties.has('customIssueProperties')) {
+      const customFields = this.customIssueProperties.map((property) =>
+        property.fieldRef.fieldName);
+      // TODO(zosha): sort custom properties alphabetically.
+      this.issueProperties = DEFAULT_ISSUE_PROPERTIES.concat(customFields);
+    }
+    if (changedProperties.has('cells') && this.queryParams.cells != null) {
+      this.currentCell = this.queryParams.cells;
+    }
+    super.update(changedProperties);
+  }
+
   static get styles() {
     return css`
-      .flex-container {
+      :host {
         display: flex;
         justify-content: space-between;
         margin-top: 20px;
@@ -81,6 +113,37 @@ export class MrGridControls extends LitElement {
       }
     `;
   };
+
+  _rowChanged(e) {
+    this.queryParams.y = e.currentTarget.selection;
+    this._changeUrlParams(this.queryParams);
+  }
+
+  _colChanged(e) {
+    this.queryParams.x = e.currentTarget.selection;
+    this._changeUrlParams(this.queryParams);
+  }
+
+  _changeUrlParams(params) {
+    const newParams = qs.stringify(params);
+    const newUrl = `${location.pathname}?${newParams}`;
+    page(newUrl);
+  }
+
+  _cellSelected(e) {
+    this.queryParams.cells = e.currentTarget.selection;
+    this._changeUrlParams(this.queryParams);
+  }
+
+  _viewSelected(e) {
+    if (e.currentTarget.selection == 'list') {
+      const newURL = location.pathname.replace('list_new', 'list');
+      page(newURL);
+    } else if (e.currentTarget.selection == 'chart') {
+      const newURL = location.pathname.replace('list_new', 'list');
+      page(newURL + '?mode=chart');
+    }
+  }
 };
 
 customElements.define('mr-grid-controls', MrGridControls);
