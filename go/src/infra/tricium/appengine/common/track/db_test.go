@@ -83,7 +83,6 @@ func TestFetchRecentRequests(t *testing.T) {
 
 func TestTrackHelperFunctions(t *testing.T) {
 	Convey("Test Environment", t, func() {
-
 		ctx := triciumtest.Context()
 
 		// Add completed request.
@@ -169,6 +168,59 @@ func TestTrackHelperFunctions(t *testing.T) {
 		Convey("FetchWorkerRuns without results", func() {
 			workerRuns, err := FetchWorkerRuns(ctx, request.ID+1)
 			So(len(workerRuns), ShouldEqual, 0)
+			So(err, ShouldBeNil)
+		})
+	})
+}
+
+func TestFetchRequestsByChange(t *testing.T) {
+	Convey("Test Environment", t, func() {
+		ctx := triciumtest.Context()
+
+		// Add a request with no Gerrit details; it will not be fetched.
+		So(ds.Put(ctx, &AnalyzeRequest{ID: 11}), ShouldBeNil)
+		// Add two requests for the same CL.
+		So(ds.Put(ctx, &AnalyzeRequest{
+			ID:           22,
+			GitRef:       "refs/changes/99/99/1",
+			GerritHost:   "example.com",
+			GerritChange: "p~master~I2222",
+		}), ShouldBeNil)
+		So(ds.Put(ctx, &AnalyzeRequest{
+			ID:           23,
+			GitRef:       "refs/changes/99/99/2",
+			GerritHost:   "example.com",
+			GerritChange: "p~master~I2222",
+		}), ShouldBeNil)
+		// And one more request with the same change ID but different host.
+		So(ds.Put(ctx, &AnalyzeRequest{
+			ID:           33,
+			GitRef:       "refs/changes/99/99/1",
+			GerritHost:   "other.test",
+			GerritChange: "p~master~I2222",
+		}), ShouldBeNil)
+
+		Convey("A non-existent change has no runs", func() {
+			keys, err := FetchRequestKeysByChange(ctx, "none.test", "none~m~Iabcd")
+			So(len(keys), ShouldEqual, 0)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("No runs match if there are no Gerrit details", func() {
+			keys, err := FetchRequestKeysByChange(ctx, "none.test", "")
+			So(len(keys), ShouldEqual, 0)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("A change with two runs", func() {
+			keys, err := FetchRequestKeysByChange(ctx, "example.com", "p~master~I2222")
+			So(len(keys), ShouldEqual, 2)
+			So(err, ShouldBeNil)
+		})
+
+		Convey("A change with one runs", func() {
+			keys, err := FetchRequestKeysByChange(ctx, "other.test", "p~master~I2222")
+			So(len(keys), ShouldEqual, 1)
 			So(err, ShouldBeNil)
 		})
 	})
