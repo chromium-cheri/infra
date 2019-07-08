@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbf0ef32_ac65ac34",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-08T18:54:10Z",
+      "side": 1,
+      "message": "nit: use multi-put?",
+      "range": {
+        "startLine": 718,
+        "startChar": 4,
+        "endLine": 722,
+        "endChar": 23
+      },
+      "revId": "12e831de3957947061489aa1ca364a3e9ce56bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4140098_751ecca4",
+        "filename": "appengine/cr-buildbucket/test/swarming_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 684,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-08T18:54:10Z",
+      "side": 1,
+      "message": "Can tests actually verify that BuildInfra is updated in the expected way?",
+      "revId": "12e831de3957947061489aa1ca364a3e9ce56bbd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
