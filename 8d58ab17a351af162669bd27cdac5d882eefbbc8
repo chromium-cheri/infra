@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "08d9f264_55d3a229",
+        "filename": "build/packages/infra_vpython.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-07-08T23:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8328ce8c_e3638852",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 39
+      },
+      "revId": "8d58ab17a351af162669bd27cdac5d882eefbbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f893b0_083bcc1d",
         "filename": "build/packages/infra_vpython.yaml",
         "patchSetId": 8
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-08T23:46:32Z",
       "side": 1,
       "message": "no longer exists, you can leave it to me to update it here is another file.",
+      "range": {
+        "startLine": 27,
+        "startChar": 6,
+        "endLine": 27,
+        "endChar": 34
+      },
+      "revId": "8d58ab17a351af162669bd27cdac5d882eefbbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "049632e6_c40c360c",
+        "filename": "build/packages/infra_vpython.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-07-08T23:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f893b0_083bcc1d",
       "range": {
         "startLine": 27,
         "startChar": 6,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b91e7e7f_fdd36dd5",
+        "filename": "build/packages/infra_vpython.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-07-08T23:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa192eec_9e577fe5",
+      "range": {
+        "startLine": 32,
+        "startChar": 8,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "8d58ab17a351af162669bd27cdac5d882eefbbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b657446b_c97907bc",
         "filename": "build/packages/infra_vpython.yaml",
         "patchSetId": 8
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "b888756d_5ea75b55",
+        "filename": "build/packages/infra_vpython.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-07-08T23:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b657446b_c97907bc",
+      "range": {
+        "startLine": 34,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 39
+      },
+      "revId": "8d58ab17a351af162669bd27cdac5d882eefbbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23a41909_f92ed265",
         "filename": "build/packages/infra_vpython.yaml",
         "patchSetId": 8
@@ -114,6 +210,30 @@
       "revId": "8d58ab17a351af162669bd27cdac5d882eefbbc8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57d44108_79889986",
+        "filename": "build/packages/infra_vpython.yaml",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-07-08T23:54:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23a41909_f92ed265",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 65
+      },
+      "revId": "8d58ab17a351af162669bd27cdac5d882eefbbc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
