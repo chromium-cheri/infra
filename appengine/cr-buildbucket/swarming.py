@@ -147,6 +147,7 @@ def _buildbucket_property(build):
   export = copy.deepcopy(build.proto)
   export.ClearField('status')
   export.ClearField('update_time')
+  export.ClearField('output')
   export.input.ClearField('properties')
   export.infra.ClearField('recipe')
   export.infra.buildbucket.ClearField('requested_properties')
@@ -563,7 +564,10 @@ def _sync_build_and_swarming(build_id, generation):
 
   Enqueues a new sync push task if the build did not end.
   """
-  build = model.Build.get_by_id(build_id)
+  build_key = ndb.Key(model.Build, build_id)
+  build, build_infra = ndb.get_multi([
+      build_key, model.BuildInfra.key_for(build_key)
+  ])
   if not build:  # pragma: no cover
     logging.warning('build not found')
     return
@@ -571,10 +575,11 @@ def _sync_build_and_swarming(build_id, generation):
     logging.info('build ended')
     return
 
-  sw = build.parse_infra().swarming
+  build.proto.infra.ParseFromString(build_infra.infra)
+  sw = build.proto.infra.swarming
 
   if not sw.task_id:
-    _create_swarming_task(build, sw)
+    _create_swarming_task(build)
   else:
     result = _load_task_result(sw.hostname, sw.task_id)
     if not result:
@@ -609,7 +614,13 @@ def _sync_build_and_swarming(build_id, generation):
     pass
 
 
-def _create_swarming_task(build, sw):
+def _create_swarming_task(build):
+  """Creates a swarming task for the build.
+
+  Requires build.proto.infra to be populated.
+  """
+  assert build.proto.HasField('infra')
+  sw = build.proto.infra.swarming
   logging.info('creating a task on %s', sw.hostname)
   build_id = build.proto.id
 
@@ -619,7 +630,8 @@ def _create_swarming_task(build, sw):
 
   # Prepare task definition.
   # Deserialize all fields.
-  build.proto.infra.ParseFromString(build.infra_bytes)
+  # TODO(crbug.com/970053): read model.BuildInputProperties instead of
+  # input_properties_bytes.
   build.proto.input.properties.ParseFromString(build.input_properties_bytes)
   task_def = prepare_task_def(build, settings)
 
@@ -1041,7 +1053,10 @@ class SubNotify(webapp2.RequestHandler):
 
     # Load build.
     logging.info('Build id: %s', build_id)
-    build = model.Build.get_by_id(build_id)
+    build_key = ndb.Key(model.Build, build_id)
+    build, build_infra = ndb.get_multi([
+        build_key, model.BuildInfra.key_for(build_key)
+    ])
     if not build:
 
       # TODO(nodir): remove this if statement.
@@ -1060,7 +1075,7 @@ class SubNotify(webapp2.RequestHandler):
       )
 
     # Ensure the loaded build is associated with the task.
-    sw = build.parse_infra().swarming
+    sw = build_infra.parse().swarming
     if hostname != sw.hostname:
       self.stop(
           'swarming_hostname %s of build %s does not match %s', sw.hostname,

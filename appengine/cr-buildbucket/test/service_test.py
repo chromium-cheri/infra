@@ -100,6 +100,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
     self.patch('search.TagIndex.random_shard_index', return_value=0)
 
+    test_util.build_bundle(id=1).infra.put()
+
   def mock_cannot(self, action, bucket_id=None):
 
     def can_async(requested_bucket_id, requested_action, _identity=None):
@@ -148,7 +150,8 @@ class BuildBucketServiceTest(testing.AppengineTestCase):
 
   @mock.patch('swarming.cancel_task_async', autospec=True)
   def test_cancel(self, cancel_task_async):
-    test_util.build(id=1).put()
+    bundle = test_util.build_bundle(id=1)
+    ndb.put_multi([bundle.build, bundle.infra])
     build = service.cancel_async(1, summary_markdown='nope').get_result()
     self.assertEqual(build.proto.status, common_pb2.CANCELED)
     self.assertEqual(build.proto.end_time.ToDatetime(), utils.utcnow())

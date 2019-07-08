@@ -200,11 +200,11 @@ class ToBuildProtosTests(testing.AppengineTestCase):
     self.assertEqual(actual.input.properties, props)
 
   def test_infra(self):
-    build = test_util.build(
+    bundle = test_util.build_bundle(
         infra=dict(swarming=dict(hostname='swarming.example.com'))
     )
-
-    actual = self.to_proto(build, load_infra=True)
+    bundle.infra.put()
+    actual = self.to_proto(bundle.build, load_infra=True)
     self.assertEqual(actual.infra.swarming.hostname, 'swarming.example.com')
 
 
