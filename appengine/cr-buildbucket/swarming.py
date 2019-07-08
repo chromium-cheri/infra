@@ -565,8 +565,10 @@ def _sync_build_and_swarming(build_id, generation):
   Enqueues a new sync push task if the build did not end.
   """
   build_key = ndb.Key(model.Build, build_id)
-  build, build_infra = ndb.get_multi([
-      build_key, model.BuildInfra.key_for(build_key)
+  build, in_props, build_infra = ndb.get_multi([
+      build_key,
+      model.BuildInputProperties.key_for(build_key),
+      model.BuildInfra.key_for(build_key),
   ])
   if not build:  # pragma: no cover
     logging.warning('build not found')
@@ -576,6 +578,7 @@ def _sync_build_and_swarming(build_id, generation):
     return
 
   build.proto.infra.ParseFromString(build_infra.infra)
+  build.proto.input.properties.ParseFromString(in_props.properties)
   sw = build.proto.infra.swarming
 
   if not sw.task_id:
@@ -617,9 +620,10 @@ def _sync_build_and_swarming(build_id, generation):
 def _create_swarming_task(build):
   """Creates a swarming task for the build.
 
-  Requires build.proto.infra to be populated.
+  Requires build.proto.input.properties and build.proto.infra to be populated.
   """
   assert build.proto.HasField('infra')
+  assert build.proto.input.HasField('properties')
   sw = build.proto.infra.swarming
   logging.info('creating a task on %s', sw.hostname)
   build_id = build.proto.id
@@ -629,10 +633,6 @@ def _create_swarming_task(build):
   settings = config.get_settings_async().get_result().swarming
 
   # Prepare task definition.
-  # Deserialize all fields.
-  # TODO(crbug.com/970053): read model.BuildInputProperties instead of
-  # input_properties_bytes.
-  build.proto.input.properties.ParseFromString(build.input_properties_bytes)
   task_def = prepare_task_def(build, settings)
 
   # Insert secret bytes.
