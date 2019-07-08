@@ -10,7 +10,11 @@ export class MrButtonGroup extends LitElement {
   render() {
     return html`
       ${(this.options).map((option) => html`
-        <chops-button class="button">${option}</chops-button>
+        <chops-button
+        class="${this.selection === option.value ? 'button selected': 'button'}"
+        @click=${this._setSelection}
+        value=${option.value}
+        >${option.text}</chops-button>
       `)}
     `;
   }
@@ -18,6 +22,7 @@ export class MrButtonGroup extends LitElement {
   static get properties() {
     return {
       options: {type: Array},
+      selection: {type: String},
     };
   };
 
@@ -35,8 +40,16 @@ export class MrButtonGroup extends LitElement {
         background: var(--chops-choice-bg);
         text-decoration: none;
       }
+      .button.selected {
+        background: var(--chops-blue-50);
+      }
     `;
   };
+
+  _setSelection(e) {
+    this.selection = e.target.getAttribute('value');
+    this.dispatchEvent(new CustomEvent('click'));
+  }
 };
 
 customElements.define('mr-button-group', MrButtonGroup);
