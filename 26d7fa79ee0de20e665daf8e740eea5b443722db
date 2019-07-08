@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "dc7e9db8_df82dc23",
+        "filename": ".vpython",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-07-08T23:48:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b344a0c5_3e358fe3",
+      "revId": "26d7fa79ee0de20e665daf8e740eea5b443722db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e369e26_6c9ca655",
         "filename": "build/packages/infra_python.yaml",
         "patchSetId": 3
