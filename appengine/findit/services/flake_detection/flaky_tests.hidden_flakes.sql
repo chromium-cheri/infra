@@ -210,9 +210,6 @@ WITH
       # 1. All Luci-based builds.
       # 2. A subset of buildbot-based builds, e.g. all CQ builds.
       AND build_id != ''
-      # Due to resource starvation, a test may pass in the first retry. so
-      # hidden flakes are required to have at least 2 retries after the failure.
-      AND ARRAY_LENGTH(run.actual) >= 3
       # Ignore disabled tests and tests with 'UNKNOWN' or 'NOTRUN' statuses.
       AND NOT EXISTS (SELECT *
                       FROM UNNEST(run.actual) AS x
