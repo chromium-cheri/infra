@@ -481,6 +481,7 @@ func TestPruneExpiredDrones(t *testing.T) {
 	if err := datastore.GetAll(ctx, datastore.NewQuery(entities.DroneKind), &d); err != nil {
 		t.Fatal(err)
 	}
+	fmt.Println(d)
 	want := []*entities.Drone{
 		{ID: "harvestasha", Expiration: now.Add(time.Minute)},
 	}
