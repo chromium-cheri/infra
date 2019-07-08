@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa5ecc78_a5e771ee",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-08T19:24:06Z",
+      "side": 1,
+      "message": "I\u0027m not exactly sure what\u0027s the text of actual device config and how to parse it. Current the device config to test is not the same as \"https://chrome-internal-review.googlesource.com/c/chromeos/infra/config/+/1434616/4/deviceconfig/generated/device_configs.cfg\" I may need to change here.",
+      "range": {
+        "startLine": 16,
+        "startChar": 6,
+        "endLine": 16,
+        "endChar": 22
+      },
+      "revId": "10ddfd2ff0d8e6d9aa09a60b314c237aaee7ab49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
