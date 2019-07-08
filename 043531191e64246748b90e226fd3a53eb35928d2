@@ -50,6 +50,24 @@
       "revId": "043531191e64246748b90e226fd3a53eb35928d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "84dd8ddd_f420c6ca",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-08T22:54:20Z",
+      "side": 1,
+      "message": "not actually, there\u0027s some similar code to kick off task via dutID. As all of other cronjob codes will be deprecated, I don\u0027t want to take time to extract some common pieces :)",
+      "parentUuid": "a82a7e4a_15423a18",
+      "revId": "043531191e64246748b90e226fd3a53eb35928d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
