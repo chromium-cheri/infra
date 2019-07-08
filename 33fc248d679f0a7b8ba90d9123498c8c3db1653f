@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f709d4d2_15d474ad",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-08T22:30:26Z",
+      "side": 1,
+      "message": "Nit: Perhaps EMPTY_HEADER_VALUE might be slightly clearer?",
+      "range": {
+        "startLine": 97,
+        "startChar": 16,
+        "endLine": 97,
+        "endChar": 31
+      },
+      "revId": "33fc248d679f0a7b8ba90d9123498c8c3db1653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0385a2b_c4c4cc4a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-08T22:30:26Z",
+      "side": 1,
+      "message": "Nit: Perhaps \"issueKey\" rather than displayName. displayName feels slightly unconventional since an issue id isn\u0027t a name for the issue.",
+      "range": {
+        "startLine": 100,
+        "startChar": 12,
+        "endLine": 100,
+        "endChar": 23
+      },
+      "revId": "33fc248d679f0a7b8ba90d9123498c8c3db1653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eafe9110_65b56b02",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-08T22:30:26Z",
+      "side": 1,
+      "message": "Nit: We have a function called issueRefToString that does this operation in a standardized way:\n \nhttps://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/shared/converters.js?q\u003dissueRefToString\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d90\n\nUsing existing functions is helpful because it will make sure that if we change this logic in the future, all places where it\u0027s coded will also change.",
+      "range": {
+        "startLine": 100,
+        "startChar": 26,
+        "endLine": 100,
+        "endChar": 69
+      },
+      "revId": "33fc248d679f0a7b8ba90d9123498c8c3db1653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "262999ef_b7b9ca5e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-08T22:30:26Z",
+      "side": 1,
+      "message": "Nit: issueRefToString() here as well",
+      "range": {
+        "startLine": 112,
+        "startChar": 26,
+        "endLine": 112,
+        "endChar": 72
+      },
+      "revId": "33fc248d679f0a7b8ba90d9123498c8c3db1653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "361a7091_940bdd9c",
+        "filename": "appengine/monorail/static_src/elements/reducers/type.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-08T22:30:26Z",
+      "side": 1,
+      "message": "Nit: Rather than put this under the \"reducers\" folder, I think this function would fit better inside converters.js in the \"shared\" folder: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/shared/converters.js",
+      "revId": "33fc248d679f0a7b8ba90d9123498c8c3db1653f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
