@@ -274,11 +274,11 @@ func (c *cmdBundle) prepPackage(repoName string, specref string, resolvedSpec fe
 
 	pkg.version = "git_revision:" + resolvedSpec.revision
 	pkg.refs = make([]string, 0, 2)
-	if err := cipd_common.ValidatePackageRef(specref); err == nil {
+	if err = cipd_common.ValidatePackageRef(specref); err == nil {
 		pkg.refs = append(pkg.refs, specref)
 	}
 	if resolvedSpec.ref != specref {
-		if err := cipd_common.ValidatePackageRef(resolvedSpec.ref); err == nil {
+		if err = cipd_common.ValidatePackageRef(resolvedSpec.ref); err == nil {
 			pkg.refs = append(pkg.refs, resolvedSpec.ref)
 		}
 	}
@@ -400,23 +400,23 @@ func (c *cmdBundle) run(ctx context.Context) error {
 				if err != nil {
 					return errors.Annotate(err, "making repo dirs").Err()
 				}
-				ctx := logging.SetField(ctx, "repo", repoName)
+				ctx2 := logging.SetField(ctx, "repo", repoName)
 
 				return parallel.FanOutIn(func(chSpec chan<- func() error) {
 					for _, specref := range strings.Split(spec.ref, ",") {
-						resolvedSpecs, err := repo.resolveSpec(ctx, fetchSpec{spec.revision, specref})
+						resolvedSpecs, err := repo.resolveSpec(ctx2, fetchSpec{spec.revision, specref})
 						for _, resolvedSpec := range resolvedSpecs {
 							specref, resolvedSpec := specref, resolvedSpec
 							chSpec <- func() error {
-								logging.Infof(ctx, "got revision/ref: %q -> %q", spec, resolvedSpec)
+								logging.Infof(ctx2, "got revision/ref: %q -> %q", spec, resolvedSpec)
 								var pkg packageInfo
 								if pkg, err = c.prepPackage(repoName, specref, resolvedSpec); err != nil {
 									return err
 								}
-								if exists, err := c.resolvePackage(ctx, pkg, spec); exists {
+								if exists, err := c.resolvePackage(ctx2, pkg, spec); exists {
 									return err
 								}
-								return c.createBundle(ctx, pkg, spec, resolvedSpec, repo, bundleDir)
+								return c.createBundle(ctx2, pkg, spec, resolvedSpec, repo, bundleDir)
 							}
 						}
 					}

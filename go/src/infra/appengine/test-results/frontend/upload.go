@@ -232,7 +232,7 @@ func doFileUpload(c context.Context, fh *multipart.FileHeader) error {
 	switch fh.Filename {
 	case "incremental_results.json":
 		var incr model.AggregateResult
-		if err := json.NewDecoder(file).Decode(&incr); err != nil {
+		if err = json.NewDecoder(file).Decode(&incr); err != nil {
 			logging.WithError(err).Warningf(c, "doFileUpload: incremental_results.json: unmarshal JSON")
 			return statusError{err, http.StatusBadRequest}
 		}
@@ -311,8 +311,8 @@ func uploadTestFile(c context.Context, data io.Reader, filename string) error {
 		Name:        filename,
 	}
 	err = tf.PutData(c, func(w io.Writer) error {
-		_, err := io.Copy(w, data)
-		return err
+		_, err2 := io.Copy(w, data)
+		return err2
 	})
 	if err != nil {
 		logging.Fields{logging.ErrorKey: err, "filename": filename}.Errorf(c, "uploadTestFile: PutData")
