@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68d5c09d_3a0dc9a0",
+        "filename": "appengine/cr-buildbucket/fix_builds.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-08T18:58:16Z",
+      "side": 1,
+      "message": "does this mean you\u0027ll have to wait at least a day between deploying https://chromium-review.googlesource.com/c/infra/infra/+/1687784 and running this mapper job?",
+      "range": {
+        "startLine": 45,
+        "startChar": 17,
+        "endLine": 45,
+        "endChar": 36
+      },
+      "revId": "f2b4d7a91556577e8da94a78a136f2046ed8069a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
