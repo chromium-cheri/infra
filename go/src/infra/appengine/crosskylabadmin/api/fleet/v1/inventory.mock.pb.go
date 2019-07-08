@@ -254,6 +254,26 @@ func (mr *MockInventoryClientMockRecorder) GetDutInfo(ctx, in interface{}, opts 
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDutInfo", reflect.TypeOf((*MockInventoryClient)(nil).GetDutInfo), varargs...)
 }
 
+// GetAllDutInfo mocks base method
+func (m *MockInventoryClient) GetAllDutInfo(ctx context.Context, in *GetAllDutInfoRequest, opts ...grpc.CallOption) (*GetAllDutInfoResponse, error) {
+	m.ctrl.T.Helper()
+	varargs := []interface{}{ctx, in}
+	for _, a := range opts {
+		varargs = append(varargs, a)
+	}
+	ret := m.ctrl.Call(m, "GetAllDutInfo", varargs...)
+	ret0, _ := ret[0].(*GetAllDutInfoResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetAllDutInfo indicates an expected call of GetAllDutInfo
+func (mr *MockInventoryClientMockRecorder) GetAllDutInfo(ctx, in interface{}, opts ...interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	varargs := append([]interface{}{ctx, in}, opts...)
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAllDutInfo", reflect.TypeOf((*MockInventoryClient)(nil).GetAllDutInfo), varargs...)
+}
+
 // GetDroneConfig mocks base method
 func (m *MockInventoryClient) GetDroneConfig(ctx context.Context, in *GetDroneConfigRequest, opts ...grpc.CallOption) (*GetDroneConfigResponse, error) {
 	m.ctrl.T.Helper()
@@ -520,6 +540,21 @@ func (m *MockInventoryServer) GetDutInfo(arg0 context.Context, arg1 *GetDutInfoR
 func (mr *MockInventoryServerMockRecorder) GetDutInfo(arg0, arg1 interface{}) *gomock.Call {
 	mr.mock.ctrl.T.Helper()
 	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetDutInfo", reflect.TypeOf((*MockInventoryServer)(nil).GetDutInfo), arg0, arg1)
+}
+
+// GetAllDutInfo mocks base method
+func (m *MockInventoryServer) GetAllDutInfo(arg0 context.Context, arg1 *GetAllDutInfoRequest) (*GetAllDutInfoResponse, error) {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "GetAllDutInfo", arg0, arg1)
+	ret0, _ := ret[0].(*GetAllDutInfoResponse)
+	ret1, _ := ret[1].(error)
+	return ret0, ret1
+}
+
+// GetAllDutInfo indicates an expected call of GetAllDutInfo
+func (mr *MockInventoryServerMockRecorder) GetAllDutInfo(arg0, arg1 interface{}) *gomock.Call {
+	mr.mock.ctrl.T.Helper()
+	return mr.mock.ctrl.RecordCallWithMethodType(mr.mock, "GetAllDutInfo", reflect.TypeOf((*MockInventoryServer)(nil).GetAllDutInfo), arg0, arg1)
 }
 
 // GetDroneConfig mocks base method

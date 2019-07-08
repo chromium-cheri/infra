@@ -1,0 +1,4 @@
+cron:                                                                                       
+- description: update device configs
+  url: /internal/cron/update-device-configs                                                          
+  schedule: every 5 minutes                                                                 

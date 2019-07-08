@@ -96,6 +96,13 @@ service Inventory {
   // the inventory data.
   rpc GetDutInfo(GetDutInfoRequest) returns (GetDutInfoResponse);
 
+  // GetAllDutInfo returns inventory information about all DUTs.
+  //
+  // This RPC returns possibly cached data about all DUTs. The cache is
+  // updated asynchronously and guaranteed to be a relatively fresh snapshot of
+  // the inventory data.
+  rpc GetAllDutInfo(GetAllDutInfoRequest) returns (GetAllDutInfoResponse);
+
   // GetDroneConfig returns the inventory configuration for a drone.
   //
   // This RPC returns possibly cached data.
@@ -526,6 +533,22 @@ message GetDutInfoResponse {
   //
   // This is a serialized inventory.DeviceUnderTest protobuf.
   bytes spec = 1;
+
+  // Timestamp of the latest update of the cached specs in this response.
+  //
+  // Returned specs are guaranteed to be up-to-date with the source of truth as
+  // of this timestamp.
+  google.protobuf.Timestamp updated = 2;
+}
+
+message GetAllDutInfoRequest {
+}
+
+message GetAllDutInfoResponse {
+  // specs refer to the device spec of all DUTs.
+  //
+  // This is a serialized inventory.DeviceUnderTest protobuf.
+  repeated bytes specs = 1;
 
   // Timestamp of the latest update of the cached specs in this response.
   //
