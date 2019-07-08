@@ -503,20 +503,23 @@ def cancel_async(build_id, summary_markdown='', result_details=None):
 
   @ndb.tasklet
   def get_build_async(check_access):
-    build = yield model.Build.get_by_id_async(build_id)
+    build_key = ndb.Key(model.Build, build_id)
+    build, build_infra = yield ndb.get_multi_async([
+        build_key, model.BuildInfra.key_for(build_key)
+    ])
     if build is None:
       raise errors.BuildNotFoundError()
     if check_access and not (yield user.can_cancel_build_async(build)):
       raise user.current_identity_cannot('cancel build %s', build.key.id())
     if build.proto.status == common_pb2.CANCELED:
-      raise ndb.Return(build, False)
+      raise ndb.Return(build, build_infra, False)
     if build.is_ended:
       raise errors.BuildIsCompletedError('Cannot cancel a completed build')
-    raise ndb.Return(build, True)
+    raise ndb.Return(build, build_infra, True)
 
   @ndb.transactional_tasklet
   def txn_async():
-    build, should_update = yield get_build_async(False)
+    build, build_infra, should_update = yield get_build_async(False)
     if not should_update:  # pragma: no cover
       raise ndb.Return(build, False)
     now = utils.utcnow()
@@ -536,7 +539,7 @@ def cancel_async(build_id, summary_markdown='', result_details=None):
         )
     ]
 
-    sw = build.parse_infra().swarming
+    sw = build_infra.parse().swarming
     # TODO(nodir): remove, in favor of swarming.TaskSyncBuild.
     if sw.hostname and sw.task_id:  # pragma: no branch
       futs.append(
@@ -545,7 +548,7 @@ def cancel_async(build_id, summary_markdown='', result_details=None):
     yield futs
     raise ndb.Return(build, True)
 
-  build, should_update = yield get_build_async(True)
+  build, _, should_update = yield get_build_async(True)
   if should_update:
     build, updated = yield txn_async()
     if updated:  # pragma: no branch
@@ -583,12 +586,14 @@ def _task_delete_many_builds(bucket_id, status, tags=None, created_by=None):
 
   @ndb.transactional_tasklet
   def txn(key):
-    build = yield key.get_async()
+    build, build_infra = yield ndb.get_multi_async([
+        key, model.BuildInfra.key_for(key)
+    ])
     if not build or build.status_legacy != status:  # pragma: no cover
       raise ndb.Return(False)
     futs = [key.delete_async()]
 
-    sw = build.parse_infra().swarming
+    sw = build_infra.parse().swarming
     if sw.hostname and sw.task_id:  # pragma: no branch
       futs.append(
           swarming.cancel_task_transactionally_async(sw.hostname, sw.task_id)
