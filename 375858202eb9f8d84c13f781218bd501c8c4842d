@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79822eac_9deb9636",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2019-07-08T15:00:09Z",
+      "side": 1,
+      "message": "Will builders appear twice in this list? If they are already in crosTree.TreeBuilders, they will be added to mergedBuilders by `mergedBuilders.Union(stringset.NewFromSlice(tb.Builders...)`. Then, they will be added back to crosTree.TreeBuilders here?",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 59
+      },
+      "revId": "375858202eb9f8d84c13f781218bd501c8c4842d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
