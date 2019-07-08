@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "51e3ac63_717eb4ef",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-08T22:53:37Z",
+      "side": 1,
+      "message": "removed. decide not to put queue name to config.",
+      "parentUuid": "91048338_5e927804",
+      "range": {
+        "startLine": 26,
+        "startChar": 6,
+        "endLine": 26,
+        "endChar": 9
+      },
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0f0f7418_da660395",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
         "patchSetId": 2
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "f20fce17_48e16ed6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-08T22:53:37Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0f0f7418_da660395",
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d763bd02_e02af825",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bc48fed_196057d2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-08T22:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d763bd02_e02af825",
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -82,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "bc08c392_fd85ef33",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-08T22:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01a5adbf_927f8ad8",
+      "range": {
+        "startLine": 52,
+        "startChar": 9,
+        "endLine": 52,
+        "endChar": 13
+      },
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26ef9e02_21795bf9",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
         "patchSetId": 2
@@ -93,6 +177,30 @@
       "writtenOn": "2019-07-08T21:34:09Z",
       "side": 1,
       "message": "Why break here?",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 7
+      },
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f8f33d8_3a21268a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-08T22:53:37Z",
+      "side": 1,
+      "message": "hmm, leftover of debugging.. removed.",
+      "parentUuid": "26ef9e02_21795bf9",
       "range": {
         "startLine": 56,
         "startChar": 2,
@@ -129,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "5f4bdc94_9dc6a070",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-08T22:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb889e36_684be71c",
+      "range": {
+        "startLine": 60,
+        "startChar": 31,
+        "endLine": 60,
+        "endChar": 37
+      },
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9652a5f2_e43c096a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/queue/queue.go",
         "patchSetId": 2
@@ -143,6 +275,24 @@
       "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1eedeba_37925916",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/queue/queue.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-08T22:53:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9652a5f2_e43c096a",
+      "revId": "fb99a3e873a5e0602d1ebe6559965e6893be70f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
