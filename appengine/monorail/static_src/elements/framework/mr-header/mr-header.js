@@ -274,15 +274,18 @@ export class MrHeader extends LitElement {
   get _projectSettingsItems() {
     const {projectName, canAdministerProject} = this;
     const items = [
+      {text: 'Project Settings', separator: true},
       {text: 'People', url: `/p/${projectName}/people/list`},
       {text: 'Development Process', url: `/p/${projectName}/adminIntro`},
-      {text: 'History', url: `/p/${projectName}/updates/list`},
     ];
 
     if (canAdministerProject) {
-      items.push({separator: true});
       items.push({text: 'Administer', url: `/p/${projectName}/admin`});
     }
+
+    items.push({separator: true});
+    items.push({text: 'History', url: `/p/${projectName}/updates/list`});
+
     return items;
   }
 
