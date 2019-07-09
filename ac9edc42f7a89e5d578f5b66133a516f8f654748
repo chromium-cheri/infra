@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a9a90716_bb560132",
+        "filename": "appengine/cr-buildbucket/legacy/api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-09T23:08:35Z",
+      "side": 0,
+      "message": "\u0027\u0027 is valid binary protobuf. I used it intentionally in that CL.\nAlso I highly doubt we will actually encounter builds without input properties.",
+      "parentUuid": "2cde625b_5a218799",
+      "range": {
+        "startLine": 631,
+        "startChar": 4,
+        "endLine": 631,
+        "endChar": 36
+      },
+      "revId": "ac9edc42f7a89e5d578f5b66133a516f8f654748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a526df8_cfd64b0c",
         "filename": "appengine/cr-buildbucket/model.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "ac9edc42f7a89e5d578f5b66133a516f8f654748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78c36326_f68438f2",
+        "filename": "appengine/cr-buildbucket/model.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-09T23:08:35Z",
+      "side": 0,
+      "message": "same",
+      "parentUuid": "3a526df8_cfd64b0c",
+      "range": {
+        "startLine": 679,
+        "startChar": 28,
+        "endLine": 679,
+        "endChar": 57
+      },
+      "revId": "ac9edc42f7a89e5d578f5b66133a516f8f654748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
