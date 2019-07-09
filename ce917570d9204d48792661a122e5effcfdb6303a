@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "65d20355_0df47038",
+        "filename": "go/src/infra/appengine/chromium_build_stats/app/pubsub.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-09T22:28:54Z",
+      "side": 1,
+      "message": "imo this is useless; err and err2 don\u0027t exist in the same scope.",
+      "range": {
+        "startLine": 124,
+        "startChar": 5,
+        "endLine": 124,
+        "endChar": 9
+      },
+      "revId": "ce917570d9204d48792661a122e5effcfdb6303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86ec861d_7b4c3b76",
+        "filename": "go/src/infra/appengine/test-results/frontend/upload.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-09T22:28:54Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 314,
+        "startChar": 5,
+        "endLine": 314,
+        "endChar": 9
+      },
+      "revId": "ce917570d9204d48792661a122e5effcfdb6303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc2b61d6_79397744",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-09T22:28:54Z",
+      "side": 1,
+      "message": "maybe `innerCtx`",
+      "range": {
+        "startLine": 403,
+        "startChar": 4,
+        "endLine": 403,
+        "endChar": 8
+      },
+      "revId": "ce917570d9204d48792661a122e5effcfdb6303a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
