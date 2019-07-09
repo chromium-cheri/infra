@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6bbd9aad_5d2ae564",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:58:29Z",
+      "side": 1,
+      "message": "Rather than having an isOne property, it\u0027d be better to directly write this.issueCount \u003d\u003d\u003d 1 here.",
+      "range": {
+        "startLine": 41,
+        "startChar": 8,
+        "endLine": 41,
+        "endChar": 18
+      },
+      "revId": "c0c504b57c287eb81ad5bf239ceca16d4afaca76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdb25984_f72a9246",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:58:29Z",
+      "side": 1,
+      "message": "General tip for JS: Use \u003d\u003d\u003d instead of \u003d\u003d and !\u003d\u003d instead of !\u003d. Double equals in JavaScript uses type coercion which can make the results of the equalities unexpected. \n\nFor example, in JavaScript: \n\n1 \u003d\u003d \u00271\u0027; // true\n1 \u003d\u003d\u003d \u00271\u0027; // false",
+      "range": {
+        "startLine": 80,
+        "startChar": 26,
+        "endLine": 80,
+        "endChar": 28
+      },
+      "revId": "c0c504b57c287eb81ad5bf239ceca16d4afaca76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
