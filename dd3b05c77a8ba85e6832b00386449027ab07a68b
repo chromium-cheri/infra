@@ -22,6 +22,30 @@
       "revId": "dd3b05c77a8ba85e6832b00386449027ab07a68b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32d4062_efe933bf",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-09T22:06:00Z",
+      "side": 1,
+      "message": "punting on validator, since there isn\u0027t one yet for Enumerate step.\n\nchanged GetAutotest to Autotest",
+      "parentUuid": "13bdc25f_15acfb9c",
+      "range": {
+        "startLine": 137,
+        "startChar": 67,
+        "endLine": 137,
+        "endChar": 80
+      },
+      "revId": "dd3b05c77a8ba85e6832b00386449027ab07a68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
