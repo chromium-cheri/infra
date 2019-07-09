@@ -94,6 +94,30 @@
       "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1b328f0_e141e929",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-09T18:15:13Z",
+      "side": 1,
+      "message": "Thanks for looking into this! I think local submit handlers is a good idea for now, and I also have a couple questions:\n\n- Why do we want to use forms in the first place? Why not group input elements on a div, and have a submit button that we can handle?\n- Why do we use ShadowDOM?",
+      "parentUuid": "47b47a98_8028d23c",
+      "range": {
+        "startLine": 184,
+        "startChar": 50,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
