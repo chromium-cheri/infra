@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2d190dd_c460e6d6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-09T19:36:14Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices",
+      "revId": "a7e504ade16fe80400c07826e6ffd5f72a7defa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af14c496_f1cda794",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-09T19:36:14Z",
+      "side": 1,
+      "message": "It\u0027s not clear what pushes duts means.",
+      "revId": "a7e504ade16fe80400c07826e6ffd5f72a7defa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07529038_c925573a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-09T19:36:14Z",
+      "side": 1,
+      "message": "no space\n\nhttps://engdoc.corp.google.com/eng/doc/devguide/cpp/styleguide.md?cl\u003dhead#TODO_Comments\n\n(same in all languages, e.g. java, python, go)",
+      "range": {
+        "startLine": 23,
+        "startChar": 8,
+        "endLine": 23,
+        "endChar": 10
+      },
+      "revId": "a7e504ade16fe80400c07826e6ffd5f72a7defa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21ef4b9f_8427dd90",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-09T19:36:14Z",
+      "side": 1,
+      "message": "return values should be named because it\u0027s not clear which is which from reading the function signature.\n\nhttps://github.com/golang/go/wiki/CodeReviewComments#named-result-parameters",
+      "range": {
+        "startLine": 352,
+        "startChar": 78,
+        "endLine": 352,
+        "endChar": 96
+      },
+      "revId": "a7e504ade16fe80400c07826e6ffd5f72a7defa0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
