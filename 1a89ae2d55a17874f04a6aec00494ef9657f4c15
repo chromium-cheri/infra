@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "f4104ed5_28d6ea16",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T15:18:35Z",
+      "side": 1,
+      "message": "I think I wrote this a bit confusingly. The second approach would involve changing the margins to 3px but then removing the outermost margins to avoid having extra spacing at the edges of the set while the first approach would just use grid-gap. \n\nThere are probably other approaches that\u0027d work as well - those are just two suggestions with examples of ideas that might help.",
+      "parentUuid": "44ee5482_d4a8c6a3",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98ec353e_93e615c6",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
         "patchSetId": 3
@@ -366,6 +390,30 @@
       "side": 1,
       "message": "Could you direct me to an example of implementation like this?",
       "parentUuid": "a23dcbd7_21c26557",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5fdc64c_21d4e4f9",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T15:18:35Z",
+      "side": 1,
+      "message": "You can do something like: \n\nconst oldValue \u003d this.selection; \n\nthis.selection \u003d newValue; \n\nif (newValue !\u003d\u003d oldValue) {\n  this.dispatchEvent(new CustomEvent(\u0027change\u0027);\n}",
+      "parentUuid": "6454f622_701cce41",
       "range": {
         "startLine": 51,
         "startChar": 4,
@@ -601,6 +649,30 @@
       "side": 1,
       "message": "Do I carry over query params such as row and col as well even though they aren\u0027t relevant to the other views?",
       "parentUuid": "18d5a8a9_ea4b3b79",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ab6d65_47531f07",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T15:18:35Z",
+      "side": 1,
+      "message": "Good question - I believe the old UI carries over query parameters even if they aren\u0027t relevant. Although it does make URLs become a bit messier, one advantage of doing this is that if a user switches to the list view from the grid view then switches back to the grid view, then their grid settings will be preserved. \n\nSo I think it\u0027s useful to carry over extra parameters even if they aren\u0027t directly used in the view.",
+      "parentUuid": "260e4951_d2d9fa22",
       "range": {
         "startLine": 141,
         "startChar": 6,
