@@ -17,8 +17,11 @@ package profiler
 import (
 	"bytes"
 	"compress/zlib"
+	"context"
 	"fmt"
 	"testing"
+
+	"infra/qscheduler/qslib/scheduler"
 
 	"github.com/golang/protobuf/proto"
 )
@@ -67,4 +70,22 @@ func BenchmarkEntityZip(b *testing.B) {
 	}
 
 	fmt.Printf("compressed proto size: %d bytes\n", len(compressedBytes))
+}
+
+func BenchmarkSchedulerPass(b *testing.B) {
+	var params = Params{
+		LabelCorpusSize: 1000,
+
+		LabelsPerWorker: 30,
+		Workers:         50,
+
+		LabelsPerTask: 5,
+		Tasks:         10000,
+	}
+	state := NewSchedulerState(params)
+
+	b.ResetTimer()
+	for i := 0; i < b.N; i++ {
+		state.RunOnce(context.Background(), scheduler.NullEventSink)
+	}
 }
