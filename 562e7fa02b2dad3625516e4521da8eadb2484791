@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8a53bdb_358c7ba5",
+        "filename": "go/src/infra/qscheduler/qslib/profiler/profiler_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-09T22:05:12Z",
+      "side": 1,
+      "message": "need to close it too, it does zlib flush in Close() (which is probably fast, but better to be accurate anyway)",
+      "range": {
+        "startLine": 63,
+        "startChar": 7,
+        "endLine": 64,
+        "endChar": 21
+      },
+      "revId": "562e7fa02b2dad3625516e4521da8eadb2484791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
