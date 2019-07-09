@@ -22,6 +22,8 @@ import (
 	"infra/qscheduler/qslib/tutils"
 
 	"go.chromium.org/luci/common/data/stringset"
+
+	fastset "infra/qscheduler/qslib/stringset"
 )
 
 // StringSet describes scheduler's interface with a string-set library.
@@ -41,7 +43,7 @@ type StringSet interface {
 }
 
 func toSet(values ...string) StringSet {
-	return stringset.NewFromSlice(values...)
+	return fastset.NewFromSlice(values...)
 }
 
 // NewConfig creates an returns a new Config instance with all maps initialized.
