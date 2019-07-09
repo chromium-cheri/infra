@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d0b68af_33bf1e88",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-09T22:45:32Z",
+      "side": 1,
+      "message": "nit: {\u0027chromium/src\u0027, \u0027libassistant/internal\u0027}",
+      "range": {
+        "startLine": 40,
+        "startChar": 22,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "eef8f596a7272f5c9add777444a8884ce51cb641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6faea8d5_5ce96394",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-09T22:45:32Z",
+      "side": 1,
+      "message": "do we have a plan to unhardcode configs in this file? such as go/luci-config",
+      "revId": "eef8f596a7272f5c9add777444a8884ce51cb641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
