@@ -401,6 +401,30 @@
     },
     {
       "key": {
+        "uuid": "075da648_c94dff42",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "af168598_c08bdc73",
+      "range": {
+        "startLine": 58,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 68
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7224afa4_22ba3e8d",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
         "patchSetId": 3
@@ -421,6 +445,30 @@
       "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17e91302_5c0da747",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7224afa4_22ba3e8d",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 70
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -447,6 +495,30 @@
     },
     {
       "key": {
+        "uuid": "02729eda_ac0fe72e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31fe921b_cf828db9",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9ab2c96d_52012366",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
         "patchSetId": 3
@@ -470,6 +542,30 @@
     },
     {
       "key": {
+        "uuid": "668d2456_3bf885be",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ab2c96d_52012366",
+      "range": {
+        "startLine": 84,
+        "startChar": 42,
+        "endLine": 84,
+        "endChar": 72
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "18d5a8a9_ea4b3b79",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
         "patchSetId": 3
@@ -481,6 +577,30 @@
       "writtenOn": "2019-07-09T00:10:07Z",
       "side": 1,
       "message": "Both of these navigation cases should preserve query params set on grids when switching to different views. ie: If someone searches for a particular type of issue on the grid page, then switching to another view type should preserve that search.",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "260e4951_d2d9fa22",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:37:24Z",
+      "side": 1,
+      "message": "Do I carry over query params such as row and col as well even though they aren\u0027t relevant to the other views?",
+      "parentUuid": "18d5a8a9_ea4b3b79",
       "range": {
         "startLine": 141,
         "startChar": 6,
