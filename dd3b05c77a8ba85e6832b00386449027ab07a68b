@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "13bdc25f_15acfb9c",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-09T19:29:05Z",
+      "side": 1,
+      "message": "Do we want to use GetTestPlan() and GetTest() for consistency? Do we want to add validation against a nil TestPlan?",
+      "range": {
+        "startLine": 137,
+        "startChar": 67,
+        "endLine": 137,
+        "endChar": 80
+      },
+      "revId": "dd3b05c77a8ba85e6832b00386449027ab07a68b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
