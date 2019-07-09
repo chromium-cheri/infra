@@ -98,6 +98,12 @@ func GetAnalyzeHandler(ctx *router.Context) {
 	var alertsSummary *messages.AlertsSummary
 	var err error
 
+	c = appengine.WithContext(c, r)
+	res, err := analyzer.GetBigQueryAlerts(c)
+	logging.Debugf(c, "err, res: %+v, %+v", err, res)
+	if true {
+		return
+	}
 	// TODO: remove this check once we're off buildbot.
 	if source == "buildbucket" {
 		alertsSummary, err = generateBuildBucketAlerts(ctx, a)
@@ -111,7 +117,6 @@ func GetAnalyzeHandler(ctx *router.Context) {
 		return
 	}
 
-	c = appengine.WithContext(c, r)
 	alertsSummary.Timestamp = messages.TimeToEpochTime(time.Now())
 	if err := putAlertsBigQuery(c, tree, alertsSummary); err != nil {
 		logging.Errorf(c, "error sending alerts to bigquery: %v", err)
