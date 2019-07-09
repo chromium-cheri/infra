@@ -1,0 +1,28 @@
+package: infra/infra_vpython/all
+description: VPython config + 'infra' package with infra.git python code.
+platforms:
+  - linux-amd64
+
+root: ../../
+data:
+  # Main infra code, except "path_hacks" and stuff that depends on it.
+  # path_hacks are used to access code outside of infra.git repo, it is not
+  # included in the package anyway. Excluding it makes tests pass.
+  - dir: "infra"
+    exclude:
+      - .*\.pyc
+      # Unused and is always changing due to recipe_roller, creating new
+      # packages.
+      - config
+      - path_hacks
+      - tools/bucket
+      - tools/docgen
+      # Depends on presence of .git directory. See crbug.com/515744.
+      - tools/antibody
+      # Depends on infra/node/node.py and also a npm module.
+      - tools/testjs
+
+  - file: .vpython
+
+  # Where to put info about installed package version.
+  - version_file: CIPD_VERSION.json
