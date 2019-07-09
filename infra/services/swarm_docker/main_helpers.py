@@ -63,7 +63,7 @@ def get_host_uptime():  # pragma: no cover
   return uptime / 60
 
 
-def update_docker(canary, version='18.06.3~ce~3-0~ubuntu'):  # pragma: no cover
+def update_docker(canary, version=None):  # pragma: no cover
   """Update the docker package prior to reboot.
 
   This will automatically keep the docker package up to date and running prior
@@ -75,7 +75,8 @@ def update_docker(canary, version='18.06.3~ce~3-0~ubuntu'):  # pragma: no cover
 
   Args:
       canary: (bool) If this is a canary host or not.
-      version: (str) The version of docker-ce to ensure is installed.
+      version: (str) The version of docker-ce to ensure is installed. If not
+        given, it will be set to the appropriate version on Trusty or Xenial.
   """
   # Not doing a lot of dpkg/apt-cache checking here as the runtime to just try
   # an install is only 1.1 seconds.
@@ -87,8 +88,23 @@ def update_docker(canary, version='18.06.3~ce~3-0~ubuntu'):  # pragma: no cover
 
   if canary:
     package_with_version = 'docker-ce'
-  else:
+  elif version:
     package_with_version = 'docker-ce=%s' % version
+  else:
+    # Default version for trusty hosts.
+    # TODO(tikuta): Remove this when all docker hosts migrated to Xenial.
+    version = '18.06.3~ce~3-0~ubuntu'
+    try:
+      # Determine Ubuntu version.
+      output = subprocess.check_output(['lsb_release', '-r'])
+      linux_release = output.strip().split('\t')[1]
+      if linux_release == '16.04':
+        # Set docker version installed on Xenial images.
+        version = '5:18.09.7~3-0~ubuntu-xenial'
+    except:
+      logging.exception('Unable to determine Linux release.')
+    package_with_version = 'docker-ce=%s' % version
+
 
   try:
     subprocess.check_call(['/usr/bin/apt-get', 'install', '-y',
