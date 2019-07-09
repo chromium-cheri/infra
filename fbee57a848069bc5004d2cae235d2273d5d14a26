@@ -118,6 +118,30 @@
       "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a6d7caf_b569bfee",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T18:52:34Z",
+      "side": 1,
+      "message": "Great questions! \n\n- Re point 1: A form is similar weight to a div in dom structure, so it doesn\u0027t hurt much to use a \u003cform\u003e. There are benefits in that: \n - using a form\u0027s submit function does automatically handle cases that adding a click on a submit button might not, such as when a user submits a form with enter inside an input. \n - The browser\u0027s form element has reset() functionality that\u0027s useful for resetting native forms fields. \n- Re point 2: ShadowDOM has some benefits:\n - CSS styles are  more maintainable with ShadowDOM. In particular, without ShadowDOM, we would need a much more structured system for making our CSS maintainable a la BEM or similar conventions. \n - Web component features like \u003cslot\u003e\u0027s don\u0027t work with ShadowDOM disabled because they are designed around an encapsulation model. (See https://github.com/Polymer/lit-element/issues/553 for context) This would make certain kinds of components like dialogs difficult to design. \n - In newer browsers, I believe (unverified) performance optimizations are run on components using shadowDOM because shadowDOM allows the browser to know that styles need only apply to elements within a shadowRoot and that \"contain: layout\" is likely to apply to a shadowRoot. \n - In the general spirit of \"Use the Platform\", shadowDOM is the recommended way to use web components, so shadowDOM support is likely to get better over time as the platform evolves.\n\nIn general, Polymer team recommends keeping shadowDOM enabled, intentionally making it difficult to disable it. It\u0027s true that ShadowDOM can be painful in a lot of cases - YouTube for a example is a large app that ends up opting to disable ShadowDOM (but I believe this is largely for performance reasons in older browsers). I\u0027ve discussed disabling ShadowDOM with frontend team before, and the general consensus was that we should keep it. \n\nThat said, Monorail is one of the largest Chops FE apps and likely has different needs than other apps, so we could make a case for disabling ShadowDOM if we wanted. But it is far from a trivial change and would definitely warrant a design doc + cost/benefit analysis + a recommendation on whether disabling shadowDOM makes sense for only Monorail or Monorail + other Chops FE apps. At this point, while shadowDOM causes frustration in some cases, I\u0027m not sure the benefits of disabling it outweigh the costs. \n\nThe benefits of ShadowDOM are a double-edged sword of course, but I think it\u0027s not dissimilar to other programming restrictions that are meant to be a net benefit. ie: private methods, types, exports over global modules, etc.",
+      "parentUuid": "c1b328f0_e141e929",
+      "range": {
+        "startLine": 184,
+        "startChar": 50,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
