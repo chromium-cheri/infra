@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b74f6c09_4ad3fc95",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T16:22:13Z",
+      "side": 1,
+      "message": "Good reminder. I added a breakpoint of 1024 for this. We can revisit this change again sometime before launching after testing the new list view on mobile/ensuring that it\u0027s minimally responsive.",
+      "parentUuid": "194b05d0_7650d29b",
+      "revId": "63231fcad5195666fcc8b1e41ad221e1b4da1606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0475d96c_6d56ba93",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 2
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "7540902d_279e4ce6",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T16:22:13Z",
+      "side": 1,
+      "message": "Good suggestion. I tried implementing that this way at first but decided that it added enough complexity (ie: integrating with Redux, pruning old selections) that it might make sense to save for later, if we decide that having selections persist across refreshes is useful. There\u0027s a TODO below for that.",
+      "parentUuid": "0475d96c_6d56ba93",
+      "range": {
+        "startLine": 151,
+        "startChar": 6,
+        "endLine": 151,
+        "endChar": 21
+      },
+      "revId": "63231fcad5195666fcc8b1e41ad221e1b4da1606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ca9f6519_20934be2",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 2
@@ -56,6 +98,24 @@
       "revId": "63231fcad5195666fcc8b1e41ad221e1b4da1606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc205d55_2211f92e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T16:22:13Z",
+      "side": 1,
+      "message": "This is currently used to compare whether the selected value has changed or not in order to conditionally request render update. But good point on a TODO - added one.",
+      "parentUuid": "ca9f6519_20934be2",
+      "revId": "63231fcad5195666fcc8b1e41ad221e1b4da1606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +139,30 @@
       "revId": "63231fcad5195666fcc8b1e41ad221e1b4da1606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23916b9d_ef44f9f1",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T16:22:13Z",
+      "side": 1,
+      "message": "I\u0027ve been a bit on the fence about putting URL information in the query params since it\u0027s theoretically already globally available by default. But having thought about it more, I think it\u0027s probably not a bad idea. And it\u0027s not uncommon in other Redux apps. A lot of other SPAs I\u0027ve seen take it a step further and put all route info in the Redux state. \n\nSo I think it\u0027s probably a good idea, but a bit outside the scope of this CL.",
+      "parentUuid": "d69994ee_cac0ad35",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 62
+      },
+      "revId": "63231fcad5195666fcc8b1e41ad221e1b4da1606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
