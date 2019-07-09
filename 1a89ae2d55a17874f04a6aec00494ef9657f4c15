@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f9e9941_869be7d9",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbadc56c_37f2b521",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ff2e96a_f6ccd824",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c660948b_bf388fc8",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ff2e96a_f6ccd824",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "515f35e4_8dd41ac0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6bcbc08c_fe39d63e",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bb5c8478_65e7b293",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fb6e9fc4_997680fa",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb5c8478_65e7b293",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9b9ce86d_d1d11bc4",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
         "patchSetId": 3
@@ -105,6 +201,30 @@
       "writtenOn": "2019-07-09T00:10:07Z",
       "side": 1,
       "message": "Nit: Margin-left only makes sense as a way to add spacing between the buttons if we assume that the buttons are going to be on the right side of the page. \n\nTo generalize this style, perhaps we could make the margins 3px on each side instead. \n\nIf we need to get rid of the extra 3px of left and right margin on the container, there are a few different approaches we could use: \n\n- Change the :host element to arrange the buttons in a CSS grid and use grid-gap to add the margins. \n- Use nth-child ( https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child ) to get rid of the left margin on the first button and the right margin on the last child. \n\nEither of those solutions are fine. Feel free to use whichever feels best to you.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44ee5482_d4a8c6a3",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:32:58Z",
+      "side": 1,
+      "message": "Just to clarify - I am not changing the left and right margins to 3px - I am using one of the two listed approaches?",
+      "parentUuid": "9b9ce86d_d1d11bc4",
       "range": {
         "startLine": 39,
         "startChar": 8,
@@ -137,6 +257,30 @@
       "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32e4dfa2_69dd1523",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98ec353e_93e615c6",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -174,6 +318,54 @@
       "writtenOn": "2019-07-09T00:10:07Z",
       "side": 1,
       "message": "One optimization you could do here if you wanted could be to only fire an event if the click causes the value of this.selection to change. That way, you can prevent listeners from running when there is no value change, which can save some computations.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b20726fc_df1c66cf",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:32:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c11ec90_991c26db",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 45
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6454f622_701cce41",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T00:32:58Z",
+      "side": 1,
+      "message": "Could you direct me to an example of implementation like this?",
+      "parentUuid": "a23dcbd7_21c26557",
       "range": {
         "startLine": 51,
         "startChar": 4,
