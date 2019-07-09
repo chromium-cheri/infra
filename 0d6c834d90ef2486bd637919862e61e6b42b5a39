@@ -22,6 +22,30 @@
       "revId": "0d6c834d90ef2486bd637919862e61e6b42b5a39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ddb44b8d_0b53eb26",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-09T00:34:23Z",
+      "side": 1,
+      "message": "So the name here should change?",
+      "parentUuid": "54b841fa_2a62766e",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "0d6c834d90ef2486bd637919862e61e6b42b5a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
