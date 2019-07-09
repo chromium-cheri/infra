@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "9074d1d3_bbfc6caf",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:14:50Z",
+      "side": 1,
+      "message": "Ahh, you\u0027re right. I lost track of where I was. Looking at this again, it can be left the same. :) \n\nIn this case, value is a custom attribute we\u0027re assigning to chop-button, so it\u0027s not mapped to a property. When you do selectElement.value, it works because the \u003cselect\u003e tag has a value property that\u0027s part of its element class. That property\u0027s value is set based on the HTML attribute. \n\nie: when you do \u003cselect value\u003d\"test\"\u003e\u003c/select\u003e \n\nThe select element has code that converts the value\u003d\"test\" attribute to a property on the select element. \n\nchops-button OTOH doesn\u0027t have code to handle a \"value\" attribute. It\u0027s able to be added here because HTML supports adding arbitrary attributes to tags (which can be retrieved with getAttribute). So there\u0027s no property for value.",
+      "parentUuid": "e0b368ad_66a8d1d3",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "cee031097eccac68c7e88a548324226a751839b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5698d2f0_f1b54843",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
         "patchSetId": 10
@@ -277,6 +301,30 @@
         "startChar": 8,
         "endLine": 145,
         "endChar": 29
+      },
+      "revId": "cee031097eccac68c7e88a548324226a751839b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e2f63aff_e14c5bd6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:14:50Z",
+      "side": 1,
+      "message": "target represents the element that triggered the event. currentTarget represents the element the event handler is attached to. \n\nIn most cases, target and currentTarget will be the same. Most events don\u0027t have a difference between the two, so we end up using target a lot just because it\u0027s shorter. But there is a common case where they are different: \n\nIf you add a click event handler to an element, then the \"click\" event on that element will fire even if you click the element\u0027s child. In that case, currentTarget will be the element and target will be the element\u0027s child.",
+      "parentUuid": "1f079123_ea817660",
+      "range": {
+        "startLine": 145,
+        "startChar": 10,
+        "endLine": 145,
+        "endChar": 23
       },
       "revId": "cee031097eccac68c7e88a548324226a751839b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",

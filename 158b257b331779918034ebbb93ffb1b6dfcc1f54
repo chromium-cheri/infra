@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "08511320_2bfe10b4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:14:50Z",
+      "side": 1,
+      "message": "Nit: I think this class is unused, so it\u0027s okay to leave it out. It\u0027s generally okay for elements to not have classes defined.",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "158b257b331779918034ebbb93ffb1b6dfcc1f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc7604d7_cda235b5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:14:50Z",
+      "side": 1,
+      "message": "Nit: If you run toLowerCase() on this value then you the equality checks will work even when mode is set to a string with a different case. eg. \"mode\u003dChArT\" would match the \"chart\" case. You can do it like: \n\ne.target.value.toLowerCase()",
+      "range": {
+        "startLine": 145,
+        "startChar": 18,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "158b257b331779918034ebbb93ffb1b6dfcc1f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
