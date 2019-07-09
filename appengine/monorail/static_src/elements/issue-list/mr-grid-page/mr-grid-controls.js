@@ -38,6 +38,9 @@ export class MrGridControls extends LitElement {
     </div>
     </div>
     <div class="view-selector">
+      ${this.isOne?
+        html`${this.issueCount} issue shown`:
+        html`${this.issueCount} issues shown`}
       <mr-button-group .options=${this.viewSelector}>
       </mr-button-group>
     </div>
@@ -50,6 +53,8 @@ export class MrGridControls extends LitElement {
     this.cells = ['Tiles', 'Ids', 'Counts'];
     this.viewSelector = ['List', 'Grid', 'Chart'];
     this.queryParams = {y: 'None', x: 'None'};
+    this.issueCount = 0;
+    this.isOne = false;
   };
 
   static get properties() {
@@ -59,6 +64,8 @@ export class MrGridControls extends LitElement {
       viewSelector: {type: Array},
       queryParams: {type: Object},
       customIssueProperties: {type: Array},
+      issueCount: {type: Number},
+      isOne: {type: Boolean},
     };
   };
 
@@ -68,6 +75,11 @@ export class MrGridControls extends LitElement {
         property.fieldRef.fieldName);
       // TODO(zosha): sort custom properties alphabetically.
       this.issueProperties = DEFAULT_ISSUE_PROPERTIES.concat(customFields);
+    }
+    if (changedProperties.has('issueCount')) {
+      if (this.issueCount == 1) {
+        this.isOne = true;
+      }
     }
     super.update(changedProperties);
   }
