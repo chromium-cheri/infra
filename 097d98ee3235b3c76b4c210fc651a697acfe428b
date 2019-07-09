@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "150d5408_ed108074",
+        "filename": "appengine/monorail/static_src/autolink.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T21:13:23Z",
+      "side": 1,
+      "message": "Could we add a test against a template that doesn\u0027t end in the revnum as well?",
+      "revId": "097d98ee3235b3c76b4c210fc651a697acfe428b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
