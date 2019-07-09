@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "4163e8c4_97a6b93f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-07-09T23:09:08Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "4d4ec261_744b5278",
+      "range": {
+        "startLine": 40,
+        "startChar": 42,
+        "endLine": 40,
+        "endChar": 66
+      },
+      "revId": "eef8f596a7272f5c9add777444a8884ce51cb641",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6faea8d5_5ce96394",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 1
