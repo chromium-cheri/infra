@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28c1a4ad_81f9a719",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-09T19:46:30Z",
+      "side": 1,
+      "message": "I think something like this would work:\n\n  \u003cchops-button\n    ?selected\u003d${this.value \u003d\u003d\u003d option.value}\n    ...\n  \u003e\u003c/chops-button\u003e\n\nThen the css could be\n\n  chops-button {\n    ... // no change\n  }\n\n  chops-button[selected] {\n    background: var(--chops-blue-50);\n  }",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f08fd5c_64b7da5d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-09T19:46:30Z",
+      "side": 1,
+      "message": "Indent this so that it\u0027s aligned with \u0027\u003cchops-button\u0027",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f0ec0d4_c4aa3641",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-09T19:46:30Z",
+      "side": 1,
+      "message": "Nit: indent",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 40,
+        "endChar": 30
+      },
+      "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f8b8d47_9ce76b02",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-09T19:46:30Z",
+      "side": 1,
+      "message": "Nit: indent",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 23
+      },
+      "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
