@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "046c8b1e_85f1da75",
+        "filename": "appengine/cr-buildbucket/legacy/api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-09T00:49:53Z",
+      "side": 1,
+      "message": "nit: either expand or delete this comment",
+      "range": {
+        "startLine": 354,
+        "startChar": 2,
+        "endLine": 354,
+        "endChar": 38
+      },
+      "revId": "ac9edc42f7a89e5d578f5b66133a516f8f654748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71f3378c_5c2ea195",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1045,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-09T00:49:53Z",
+      "side": 1,
+      "message": "I have a feeling all these copy-pasted get_multi should be converted to \n\nbundle \u003d model.BuildBundle.get_async(build_id, infra\u003dTrue, ...)\nbundle.build\nbundle.infra\n...\n\nBut it\u0027s not essential.",
+      "range": {
+        "startLine": 1042,
+        "startChar": 4,
+        "endLine": 1045,
+        "endChar": 6
+      },
+      "revId": "ac9edc42f7a89e5d578f5b66133a516f8f654748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
