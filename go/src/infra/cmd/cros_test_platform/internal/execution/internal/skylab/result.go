@@ -25,6 +25,10 @@ const resultsFileName = "results.json"
 
 func getAutotestResult(ctx context.Context, outputRef *swarming_api.SwarmingRpcsFilesRef, gf isolate.GetterFactory) (*skylab_test_runner.Result_Autotest, error) {
 	if outputRef == nil {
+		// TODO(akeshet): non-existence of an output ref could mean that the task
+		// simply failed to get far enough to write a status.log, or for the
+		// status parser to run. This should be considered a test failure
+		// rather than an infra error.
 		return nil, errors.Reason("get result: nil output ref").Err()
 	}
 
