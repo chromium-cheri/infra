@@ -69,10 +69,10 @@ type TaskRequest struct {
 	EnqueueTime time.Time
 
 	// ProvisionableLabels is the set of Provisionable Labels for this task.
-	ProvisionableLabels stringset.Set
+	ProvisionableLabels StringSet
 
 	// BaseLabels is the set of base labels for this task.
-	BaseLabels stringset.Set
+	BaseLabels StringSet
 
 	// confirmedTime is the most recent time at which the Request state was
 	// provided or confirmed by external authority (via a call to Enforce or
@@ -137,7 +137,7 @@ type Worker struct {
 	ID WorkerID
 
 	// Labels represents the set of Labels that this worker possesses.
-	Labels stringset.Set
+	Labels StringSet
 
 	// runningTask is, if non-nil, the task that is currently running on the
 	// worker.

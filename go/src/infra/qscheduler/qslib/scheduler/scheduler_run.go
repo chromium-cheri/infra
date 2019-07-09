@@ -141,7 +141,7 @@ type matcher func(*Worker, *TaskRequest) matchLevel
 // workers that can support them.
 func basicMatch(w *Worker, r *TaskRequest) matchLevel {
 	if w.Labels.Contains(r.BaseLabels) {
-		quality := len(r.BaseLabels)
+		quality := r.BaseLabels.Len()
 		return matchLevel{true, quality}
 	}
 	return matchLevel{false, 0}

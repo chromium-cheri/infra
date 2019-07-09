@@ -24,6 +24,22 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 )
 
+// StringSet describes scheduler's interface with a string-set library.
+//
+// It's reference implementation is go.chromium.org/luci/common/data/stringset.Set,
+// but future implementations that are optimized for scheduler's use
+// are under investigation.
+type StringSet interface {
+	stringset.Iterable
+
+	// Len returns the number of items in this set.
+	Len() int
+
+	ToSlice() []string
+
+	Contains(other stringset.Iterable) bool
+}
+
 // NewConfig creates an returns a new Config instance with all maps initialized.
 func NewConfig() *protos.SchedulerConfig {
 	return &protos.SchedulerConfig{
@@ -42,7 +58,7 @@ func newState(t time.Time) *state {
 	}
 }
 
-func toLabels(IDs []uint64, m map[uint64]string) stringset.Set {
+func toLabels(IDs []uint64, m map[uint64]string) StringSet {
 	s := make([]string, len(IDs))
 	for i, id := range IDs {
 		if label, ok := m[id]; ok {
@@ -143,13 +159,14 @@ func (mb *mapBuilder) For(s string) uint64 {
 }
 
 // ForSet determines an ID slice for the given string set and returns it.
-func (mb *mapBuilder) ForSet(set stringset.Set) []uint64 {
-	s := make([]uint64, len(set))
+func (mb *mapBuilder) ForSet(set StringSet) []uint64 {
+	s := make([]uint64, set.Len())
 	i := 0
-	for l := range set {
+	set.Iter(func(l string) bool {
 		s[i] = mb.For(l)
 		i++
-	}
+		return true
+	})
 	return s
 }
 
