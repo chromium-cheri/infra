@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "194b05d0_7650d29b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-09T01:09:24Z",
+      "side": 1,
+      "message": "We probably don\u0027t want this to be sticky on mobile.",
+      "revId": "63231fcad5195666fcc8b1e41ad221e1b4da1606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0475d96c_6d56ba93",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 2
@@ -19,6 +36,23 @@
         "endLine": 151,
         "endChar": 21
       },
+      "revId": "63231fcad5195666fcc8b1e41ad221e1b4da1606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca9f6519_20934be2",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-09T01:09:24Z",
+      "side": 1,
+      "message": "I assume this is for shift-click to select a range.  It would be good to have a TODO comment here for that.",
       "revId": "63231fcad5195666fcc8b1e41ad221e1b4da1606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
