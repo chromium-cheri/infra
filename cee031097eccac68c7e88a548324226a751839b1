@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "205360d9_a27df103",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T22:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd1e9892_84c6cb5d",
+      "range": {
+        "startLine": 14,
+        "startChar": 65,
+        "endLine": 14,
+        "endChar": 77
+      },
+      "revId": "cee031097eccac68c7e88a548324226a751839b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d659b54_3fe2f762",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
         "patchSetId": 10
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "99f6eeac_afc388ff",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T22:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d659b54_3fe2f762",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "cee031097eccac68c7e88a548324226a751839b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "474f6b7a_a22f05d2",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
         "patchSetId": 10
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-09T21:28:30Z",
       "side": 1,
       "message": "Nit: This can be e.target.value",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "cee031097eccac68c7e88a548324226a751839b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0b368ad_66a8d1d3",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T22:04:59Z",
+      "side": 1,
+      "message": "\u003e Nit: This can be e.target.value\n\nChanging this breaks the functionality. Do you have any ideas why?",
+      "parentUuid": "474f6b7a_a22f05d2",
       "range": {
         "startLine": 55,
         "startChar": 17,
@@ -91,6 +163,30 @@
       "revId": "cee031097eccac68c7e88a548324226a751839b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "265bdcde_4ce38fd4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T22:04:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5698d2f0_f1b54843",
+      "range": {
+        "startLine": 57,
+        "startChar": 42,
+        "endLine": 57,
+        "endChar": 47
+      },
+      "revId": "cee031097eccac68c7e88a548324226a751839b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
