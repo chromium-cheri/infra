@@ -32,6 +32,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	"go.chromium.org/chromiumos/infra/proto/go/device"
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/config"
@@ -132,6 +133,52 @@ func (is *ServerImpl) newStore(ctx context.Context) (*gitstore.InventoryStore, e
 		return nil, errors.Annotate(err, "create inventory store").Err()
 	}
 	return gitstore.NewInventoryStore(gerritC, gitilesC), nil
+}
+
+// UpdateDeviceConfig implements updating device config to inventory.
+func (is *ServerImpl) UpdateDeviceConfig(ctx context.Context, req *fleet.UpdateDutLabelsRequest) (resp *fleet.UpdateDeviceConfigResponse, err error) {
+	defer func() {
+		err = grpcutil.GRPCifyAndLogErr(ctx, err)
+	}()
+	deviceConfigImpl := &DeviceConfigImpl{
+		GitilesFactory: func(c context.Context, host string) (gitiles.GitilesClient, error) {
+			return clients.NewGitilesClientAsSelf(c, host)
+		},
+	}
+	deviceConfigs, err := deviceConfigImpl.GetDeviceConfig(ctx)
+	if err != nil {
+		return nil, errors.Annotate(err, "fail to fetch device configs").Err()
+	}
+	store, err := is.newStore(ctx)
+	if err != nil {
+		return nil, err
+	}
+	updateDeviceConfig(ctx, deviceConfigs, store)
+	return &fleet.UpdateDeviceConfigResponse{}, nil
+}
+
+func updateDeviceConfig(ctx context.Context, deviceConfigs map[string]*device.Config, s *gitstore.InventoryStore) error {
+	for _, d := range s.Lab.GetDuts() {
+		if d.GetCommon().GetId() == id {
+			return d, true
+		}
+	}
+	return nil, false
+	c := dut.GetCommon()
+	// Repair should not change pool labels.
+	req.labels.CriticalPools = c.Labels.CriticalPools
+	req.labels.SelfServePools = c.Labels.SelfServePools
+	c.Labels = req.labels
+	url, err := s.Commit(ctx, fmt.Sprintf("Update DUT labels for %s", req.reason))
+	if gitstore.IsEmptyErr(err) {
+		return &resp, nil
+	}
+	if err != nil {
+		return nil, errors.Annotate(err, "updateDutLabels").Err()
+	}
+	resp.Url = url
+
+	return &resp, nil
 }
 
 // UpdateDutLabels implements the method from fleet.InventoryServer interface.

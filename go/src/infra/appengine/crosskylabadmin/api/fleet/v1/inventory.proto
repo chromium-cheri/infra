@@ -119,6 +119,9 @@ service Inventory {
   // Cached inventory data is not used for inventory modification RPCs.
   rpc UpdateCachedInventory(UpdateCachedInventoryRequest)
       returns (UpdateCachedInventoryResponse);
+
+  // Update device config to inventory.
+  rpc UpdateDeviceConfig(UpdateDeviceConfigRequest) returns (UpdateDeviceConfigResponse);
 }
 
 message DeployDutRequest {
@@ -595,3 +598,8 @@ message UpdateDutLabelsResponse {
 message UpdateCachedInventoryRequest {}
 message UpdateCachedInventoryResponse {}
 
+message UpdateDeviceConfigRequest {
+}
+
+message UpdateDeviceConfigResponse {
+}
