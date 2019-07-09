@@ -142,6 +142,30 @@
       "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47238f05_1776557f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-07-09T19:50:07Z",
+      "side": 1,
+      "message": "Please don\u0027t disable ShadowDOM, especially without a wider discussion outside of this CL.\n\nHow much of this confusion about form handling is due to our use of page.js for routing?",
+      "parentUuid": "1a6d7caf_b569bfee",
+      "range": {
+        "startLine": 184,
+        "startChar": 50,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
