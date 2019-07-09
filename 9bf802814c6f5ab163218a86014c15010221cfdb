@@ -1,0 +1,193 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "90aecebd_7cfe2049",
+        "filename": "appengine/monorail/search/ast2ast.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-09T21:12:25Z",
+      "side": 1,
+      "message": "For this you can import features.federated and use federated.FromShortlink (which returns None if not found)\n\nAlso - instead of doing this here it might be worth updating ParseIssueRef - unless that causes the CL to be huge due to cascading changes to things that rely on ParseIssueRef.",
+      "range": {
+        "startLine": 208,
+        "startChar": 4,
+        "endLine": 218,
+        "endChar": 73
+      },
+      "revId": "9bf802814c6f5ab163218a86014c15010221cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcf79f30_07a0a0ea",
+        "filename": "appengine/monorail/search/ast2select.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-09T21:12:25Z",
+      "side": 1,
+      "message": "Since it\u0027s not super clear what ints vs. strings mean in this context, do you think it\u0027d be more clear to name these cond.issue_ids and cond.ext_issue_ids?",
+      "revId": "9bf802814c6f5ab163218a86014c15010221cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d585cb_6ed7eb54",
+        "filename": "appengine/monorail/search/ast2select.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-09T21:12:25Z",
+      "side": 1,
+      "message": "Nit: can you use .format() for this too? I think it\u0027s be more readable",
+      "revId": "9bf802814c6f5ab163218a86014c15010221cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6f4cda8_a170faba",
+        "filename": "appengine/monorail/search/ast2select.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-09T21:12:25Z",
+      "side": 1,
+      "message": "Nit: capitalize",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 5
+      },
+      "revId": "9bf802814c6f5ab163218a86014c15010221cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15f1b370_840552d0",
+        "filename": "appengine/monorail/search/ast2select.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-09T21:12:25Z",
+      "side": 1,
+      "message": "Nit: capitalize",
+      "range": {
+        "startLine": 154,
+        "startChar": 4,
+        "endLine": 154,
+        "endChar": 5
+      },
+      "revId": "9bf802814c6f5ab163218a86014c15010221cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3fec51f5_b1484d9e",
+        "filename": "appengine/monorail/search/test/ast2ast_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-09T21:12:25Z",
+      "side": 1,
+      "message": "Maybe to make this more readable break it out into expected_int_values and expected_str_values?",
+      "range": {
+        "startLine": 199,
+        "startChar": 19,
+        "endLine": 199,
+        "endChar": 27
+      },
+      "revId": "9bf802814c6f5ab163218a86014c15010221cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a76243cc_7d938bfa",
+        "filename": "appengine/monorail/search/test/ast2ast_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-09T21:12:25Z",
+      "side": 1,
+      "message": "Looks like this should be testPreprocessBlockingCond_WithExternalIssues",
+      "range": {
+        "startLine": 326,
+        "startChar": 20,
+        "endLine": 326,
+        "endChar": 29
+      },
+      "revId": "9bf802814c6f5ab163218a86014c15010221cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "713383fa_8267b58c",
+        "filename": "appengine/monorail/search/test/ast2ast_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-09T21:12:25Z",
+      "side": 1,
+      "message": "Can you add a test for external mergedinto too?",
+      "revId": "9bf802814c6f5ab163218a86014c15010221cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "376a7e25_df4c1473",
+        "filename": "appengine/monorail/search/test/ast2select_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-09T21:12:25Z",
+      "side": 1,
+      "message": "Is there a reason these remove the assertions for the string test cases?",
+      "range": {
+        "startLine": 63,
+        "startChar": 1,
+        "endLine": 95,
+        "endChar": 37
+      },
+      "revId": "9bf802814c6f5ab163218a86014c15010221cfdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
