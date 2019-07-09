@@ -1,0 +1,303 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbadc56c_37f2b521",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: Since the function of choosing a value seems to be core to this component beyond the component being a group of a buttons, I think it might make sense to rename this component to something like \"MrChoiceButtons\" or similar.",
+      "range": {
+        "startLine": 9,
+        "startChar": 13,
+        "endLine": 9,
+        "endChar": 26
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ff2e96a_f6ccd824",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: Indent these attributes one level.",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 16,
+        "endChar": 29
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bcbc08c_fe39d63e",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: I think it would be more standard to call this \"value\" rather than \"selection\"",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb5c8478_65e7b293",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: Rather than using a \"button\" class, since we have shadowDOM for style scoping, you can set styles on chops-button like so: \n\nchops-button {\n  // styles here\n}",
+      "range": {
+        "startLine": 36,
+        "startChar": 6,
+        "endLine": 36,
+        "endChar": 13
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9b9ce86d_d1d11bc4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: Margin-left only makes sense as a way to add spacing between the buttons if we assume that the buttons are going to be on the right side of the page. \n\nTo generalize this style, perhaps we could make the margins 3px on each side instead. \n\nIf we need to get rid of the extra 3px of left and right margin on the container, there are a few different approaches we could use: \n\n- Change the :host element to arrange the buttons in a CSS grid and use grid-gap to add the margins. \n- Use nth-child ( https://developer.mozilla.org/en-US/docs/Web/CSS/:nth-child ) to get rid of the left margin on the first button and the right margin on the last child. \n\nEither of those solutions are fine. Feel free to use whichever feels best to you.",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "98ec353e_93e615c6",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: setValue (if selection is changed to value)",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 15
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c11ec90_991c26db",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "I think \"change\" would be a better name for this event. \n\nA custom event should be named based on what it means to the component using the event, rather than the underlying event that might trigger it. In this case, the component listening to this event doesn\u0027t really need to know that the value change is caused by a click.\n\nAnother reason to avoid \"click\" is that in this case, we probably don\u0027t want to overload the native \"click\" event since clicking on anywhere in mr-button-group, including parts of the components that are not buttons, would also fire a click event.",
+      "range": {
+        "startLine": 51,
+        "startChar": 40,
+        "endLine": 51,
+        "endChar": 45
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a23dcbd7_21c26557",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "One optimization you could do here if you wanted could be to only fire an event if the click causes the value of this.selection to change. That way, you can prevent listeners from running when there is no value change, which can save some computations.",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af168598_c08bdc73",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: Consider breaking each of these values into its own line to make the entries more readable. ie: like so: \n\nthis.cells \u003d [\n  {text: \u0027Tile\u0027, value: \u0027tiles\u0027},\n  {text: \u0027IDs\u0027, value: \u0027ids\u0027},\n  {text: \u0027Counts\u0027, value: \u0027counts\u0027},\n];",
+      "range": {
+        "startLine": 58,
+        "startChar": 18,
+        "endLine": 59,
+        "endChar": 68
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7224afa4_22ba3e8d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: same comment as above",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 70
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31fe921b_cf828db9",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: currentCell is a confusing name because it sounds a bit like a currently selected cell. Perhaps it could be renamed to \"cellType\" or something similar?",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 17
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9ab2c96d_52012366",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Nit: If you do \n\nif (changedProperties.has(\u0027cells\u0027) \u0026\u0026 this.queryParams.cells) \n\nWithout the !\u003d null check, then this statement will evaluate true for the same cases, with shorter code. JavaScript automatically evaluates all values to either \"true\" or \"false\" depending on what the value is. ie: an empty string is \"false\" whereas a non empty string is \"true\". If you\u0027re curious to learn more about this, you can look up \"JavaScript truthiness\".",
+      "range": {
+        "startLine": 84,
+        "startChar": 42,
+        "endLine": 84,
+        "endChar": 72
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18d5a8a9_ea4b3b79",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T00:10:07Z",
+      "side": 1,
+      "message": "Both of these navigation cases should preserve query params set on grids when switching to different views. ie: If someone searches for a particular type of issue on the grid page, then switching to another view type should preserve that search.",
+      "range": {
+        "startLine": 141,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
