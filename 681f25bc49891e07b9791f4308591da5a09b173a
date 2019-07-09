@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9848890e_26736b30",
+        "filename": "build/packages/infra_vpython.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-09T00:00:53Z",
+      "side": 1,
+      "message": "I think this is no longer necessary, it is pure python code. To be cautious (in case we need to add more platforms later), can name it \u0027all\u0027:\n\npackage: infra/infra_vpython/all\nplatforms:\n  - linux-amd64  # build on one builder only",
+      "range": {
+        "startLine": 1,
+        "startChar": 29,
+        "endLine": 1,
+        "endChar": 40
+      },
+      "revId": "681f25bc49891e07b9791f4308591da5a09b173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "829cc14c_b304f0cc",
+        "filename": "build/packages/infra_vpython.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-09T00:00:53Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 21
+      },
+      "revId": "681f25bc49891e07b9791f4308591da5a09b173a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce153021_9fed667a",
+        "filename": ".vpython",
+        "patchSetId": 9
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-09T00:00:53Z",
+      "side": 1,
+      "message": "some stuff here is old, please bump versions to match at least https://chromium.googlesource.com/infra/infra/+/master/doc/users/vpython.md#requests-2_21_0-pyopenssl-19_0_0-cryptography-2_6_1 which is from ~\u003d April.",
+      "revId": "73ca86e0a2803a43ce78016303231147a1b4590d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
