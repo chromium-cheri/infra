@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8c5e2160_65b70826",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T22:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08511320_2bfe10b4",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 46,
+        "endChar": 21
+      },
+      "revId": "158b257b331779918034ebbb93ffb1b6dfcc1f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc7604d7_cda235b5",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "158b257b331779918034ebbb93ffb1b6dfcc1f54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64074228_c6bef0b8",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T22:30:32Z",
+      "side": 1,
+      "message": "Ah sorry I completely lost my train of thought when working on this in the last chain of comments. Thank you for reminding me again!",
+      "parentUuid": "cc7604d7_cda235b5",
+      "range": {
+        "startLine": 145,
+        "startChar": 18,
+        "endLine": 145,
+        "endChar": 33
+      },
+      "revId": "158b257b331779918034ebbb93ffb1b6dfcc1f54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

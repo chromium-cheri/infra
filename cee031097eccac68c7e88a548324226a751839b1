@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "a9ba9524_924a26d4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T22:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9074d1d3_bbfc6caf",
+      "range": {
+        "startLine": 55,
+        "startChar": 17,
+        "endLine": 55,
+        "endChar": 48
+      },
+      "revId": "cee031097eccac68c7e88a548324226a751839b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5698d2f0_f1b54843",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
         "patchSetId": 10
@@ -320,6 +344,30 @@
       "side": 1,
       "message": "target represents the element that triggered the event. currentTarget represents the element the event handler is attached to. \n\nIn most cases, target and currentTarget will be the same. Most events don\u0027t have a difference between the two, so we end up using target a lot just because it\u0027s shorter. But there is a common case where they are different: \n\nIf you add a click event handler to an element, then the \"click\" event on that element will fire even if you click the element\u0027s child. In that case, currentTarget will be the element and target will be the element\u0027s child.",
       "parentUuid": "1f079123_ea817660",
+      "range": {
+        "startLine": 145,
+        "startChar": 10,
+        "endLine": 145,
+        "endChar": 23
+      },
+      "revId": "cee031097eccac68c7e88a548324226a751839b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "57dbef6e_9ac300fa",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T22:30:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2f63aff_e14c5bd6",
       "range": {
         "startLine": 145,
         "startChar": 10,
