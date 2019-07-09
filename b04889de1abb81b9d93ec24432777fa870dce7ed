@@ -1,0 +1,211 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9c902e1d_957451bb",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:53:00Z",
+      "side": 1,
+      "message": "It feels a bit redundant to have each extractor return edit data structures that have the same value added to them. \n\nHere\u0027s a proposal for an alternate design: \n\n- Each extractor could take in only an issue (no Set or Array). \n- The extractor returns an array of keys added based on that issue. \n- extractGridData iterates through the return values for x and y and (this can probably be two separate sets of loops or it could be done in one set of nested loops, depending on which you think is cleaner): \n - Adds each key to the heading Set for x and y respectively. \n - Adds the issue to the Map for any cells it matches.",
+      "range": {
+        "startLine": 234,
+        "startChar": 24,
+        "endLine": 234,
+        "endChar": 57
+      },
+      "revId": "b04889de1abb81b9d93ec24432777fa870dce7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec0b9754_6d93d2a2",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:53:00Z",
+      "side": 1,
+      "message": "Nit: space before?",
+      "range": {
+        "startLine": 21,
+        "startChar": 65,
+        "endLine": 21,
+        "endChar": 66
+      },
+      "revId": "b04889de1abb81b9d93ec24432777fa870dce7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e57fb6b2_153c0244",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:53:00Z",
+      "side": 1,
+      "message": "Nit: Although I know linting with lit-html can be a bit finicky, one thing I like to do to make the formatting nice is to put html` on the same line as the question mark in the ternary statement, then have an indent after. ie: \n\n${this.issuesToDisplay.has(xHeading + \u0027-\u0027 + yHeading) ? html`\n  \u003ctd\u003eetc\n`",
+      "range": {
+        "startLine": 22,
+        "startChar": 4,
+        "endLine": 22,
+        "endChar": 9
+      },
+      "revId": "b04889de1abb81b9d93ec24432777fa870dce7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb1c596e_7589a9ce",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:53:00Z",
+      "side": 1,
+      "message": "FYI: queryParams support for mr-issue-link doesn\u0027t exist right now, but I was planning on adding that soon for the list view.",
+      "range": {
+        "startLine": 28,
+        "startChar": 18,
+        "endLine": 28,
+        "endChar": 50
+      },
+      "revId": "b04889de1abb81b9d93ec24432777fa870dce7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f1afd71_b2b1abf1",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:53:00Z",
+      "side": 1,
+      "message": "Nit: For custom elements, it\u0027s often okay to omit the class name because you can use the tag name as selector. For example, for styling, you can do: \n\nmr-issue-link {\n  // styles here\n}",
+      "range": {
+        "startLine": 29,
+        "startChar": 18,
+        "endLine": 29,
+        "endChar": 36
+      },
+      "revId": "b04889de1abb81b9d93ec24432777fa870dce7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c01ab92d_45c29388",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:53:00Z",
+      "side": 1,
+      "message": "Nit: The indentation here feels a bit messy. I haven\u0027t traced it through but are there any elements that could be aligned better to improve this? \n\nWith lit-element, one think you can optionally do if it makes things easier is to split up parts of rendering into sub-functions. For example, there could be a function to render a single table cell to allow making the render code a bit cleaner.",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 11
+      },
+      "revId": "b04889de1abb81b9d93ec24432777fa870dce7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4afcc376_539f2f79",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:53:00Z",
+      "side": 1,
+      "message": "Nit: Perhaps this could be called groupedIssues or similar for more clarity?",
+      "range": {
+        "startLine": 47,
+        "startChar": 6,
+        "endLine": 47,
+        "endChar": 21
+      },
+      "revId": "b04889de1abb81b9d93ec24432777fa870dce7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "107f2383_f347bc97",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:53:00Z",
+      "side": 1,
+      "message": "Nit: Would it be possible to make the table 100% width? The larger space on the right side of the page feels a bit odd. \n\nIf margins + width exceeding 100% is a concern, one you can do is to use percentage margins for the left and right and make sure they add up to 100%. ie: \n\nmargin: 20px 1%; // first value is top and bottom margins, second value is left and right\nwidth: 98%;",
+      "range": {
+        "startLine": 56,
+        "startChar": 8,
+        "endLine": 56,
+        "endChar": 19
+      },
+      "revId": "b04889de1abb81b9d93ec24432777fa870dce7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c78b0633_fc569593",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T22:53:00Z",
+      "side": 1,
+      "message": "Nit: Would it make more sense to have balance both left and right margins for issue links? On the left side, the issue links can run up against the table cell, so I think margins on the left are helpful as well. \n\nScreenshot: https://screenshot.googleplex.com/TFJ0gw5mMa9.png",
+      "range": {
+        "startLine": 69,
+        "startChar": 8,
+        "endLine": 69,
+        "endChar": 28
+      },
+      "revId": "b04889de1abb81b9d93ec24432777fa870dce7ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
