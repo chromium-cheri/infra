@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ecddd6a4_d85740ca",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-09T19:46:15Z",
+      "side": 1,
+      "message": "You don\u0027t need to append\n\n tasks :\u003d make([]..., len())\n for i, dn :\u003d range ... {\n   tasks[i] \u003d taskGenerator(dn)\n }",
+      "revId": "14339357b6339660ecc1510a6f0d24752a20c619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
