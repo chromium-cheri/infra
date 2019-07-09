@@ -22,6 +22,30 @@
       "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "359a1867_d985a573",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T15:48:09Z",
+      "side": 1,
+      "message": "Good suggestion, that does seem cleaner! Though unfortunately when I tried it, it seems that page.js doesn\u0027t naturally intercept the form submit, so the page ends up doing a full reload.",
+      "parentUuid": "a98fb7a5_4cde31aa",
+      "range": {
+        "startLine": 184,
+        "startChar": 50,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
