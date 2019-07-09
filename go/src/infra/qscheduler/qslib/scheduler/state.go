@@ -24,8 +24,6 @@ import (
 	"infra/qscheduler/qslib/protos"
 	"infra/qscheduler/qslib/protos/metrics"
 	"infra/qscheduler/qslib/tutils"
-
-	"go.chromium.org/luci/common/data/stringset"
 )
 
 // state represents the state of quota scheduler.
@@ -69,10 +67,10 @@ type TaskRequest struct {
 	EnqueueTime time.Time
 
 	// ProvisionableLabels is the set of Provisionable Labels for this task.
-	ProvisionableLabels stringset.Set
+	ProvisionableLabels StringSet
 
 	// BaseLabels is the set of base labels for this task.
-	BaseLabels stringset.Set
+	BaseLabels StringSet
 
 	// confirmedTime is the most recent time at which the Request state was
 	// provided or confirmed by external authority (via a call to Enforce or
@@ -137,7 +135,7 @@ type Worker struct {
 	ID WorkerID
 
 	// Labels represents the set of Labels that this worker possesses.
-	Labels stringset.Set
+	Labels StringSet
 
 	// runningTask is, if non-nil, the task that is currently running on the
 	// worker.
@@ -197,7 +195,7 @@ func (s *state) addNewRequest(ctx context.Context, r *TaskRequest, t time.Time, 
 }
 
 // markIdle implements MarkIdle for a given state.
-func (s *state) markIdle(workerID WorkerID, labels stringset.Set, t time.Time, e EventSink) {
+func (s *state) markIdle(workerID WorkerID, labels StringSet, t time.Time, e EventSink) {
 	w, ok := s.workers[workerID]
 	if !ok {
 		// This is a new worker, create it and return.
