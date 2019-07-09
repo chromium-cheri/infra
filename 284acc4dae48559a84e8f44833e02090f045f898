@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a83bec70_e6f50ae1",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-09T09:57:53Z",
+      "side": 1,
+      "message": "Alternatively we could make this an argument to the script and explicitly set it on puppet. According to code search, the version parameter is never used, hence always default is used.",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "284acc4dae48559a84e8f44833e02090f045f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
