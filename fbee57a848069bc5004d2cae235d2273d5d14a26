@@ -70,6 +70,30 @@
       "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47b47a98_8028d23c",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T17:41:02Z",
+      "side": 1,
+      "message": "I think this is a good idea since GET submits do inherently seem like navigation events. I looked into it and here\u0027s what I found: \n\n- Number of method\u003d\"GET\" forms in Monorail: https://cs.chromium.org/search/?q\u003dmethod%3D%22GET%22+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026type\u003dcs Not a trivial number of them but not a huge amount either. Seems enough where it\u0027s worth making a general solution but not quite enough that I think a general solution is worth it if it\u0027s complex to implement. \n- In page.js there seems to be an open issue on this topic ( https://github.com/visionmedia/page.js/issues/478 ). From this issue, I\u0027ve observed: \n - The maintainers seem generally positive on this suggestion, so we could probably do our own PR if we wanted. \n - There is an open pull request for this suggestion but it hasn\u0027t been touched since 2018. At a glance, I believe the PR doesn\u0027t handle form submits under shadowDOM, which may be an issue. \n- Form submit events have the \"bubbles\" property on them set to true but \"composable\" set to false, which means they do not propagate through the shadowDOM. This makes adding a global handler for form events tricky because:\n - Traversing through shadowDOM to find all form elements would be prohibitively expensive. \n - We could try to register form elements across the app to intercept get requests, but this might require more or as much work than adding submit handlers on each one would. However, this option might be worth it if we combine form registration with other global form functionality like discard confirmation beforeunload. \n\nUnfortunately, the path forward here is not super  straightforward to me. Given that form submit events are scoped to ShadowDOM, I think page.js globally intercepting all GET requests seems unlikely to happen even if the maintainers support it. Similarly, I think it\u0027d be difficult for us to add logic to do this without adding some way to expose forms globally. \n\nSo my thinking on what we should do for now: \n\n- Use local submit handlers for now and maybe even later add a generalized event handler for the form GET -\u003e page.js action. (basically the lowest friction option for now IMO) \n- Consider this case for a possible future design doc where we  propose a broader solution to one or more of the following larger issues: \n - Exposing key elements through ShadowDOM for global handling - May help with cases like browser extensions, autocomplete, focusing hash elements, this, etc. \n - Adding global or shared form handling logic with forms spread across a SPA in ShadowDOM - May help with this case, growing out our form discarding logic, form validation. \n\nThoughts?",
+      "parentUuid": "4d7b8293_e9d01b7f",
+      "range": {
+        "startLine": 184,
+        "startChar": 50,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
