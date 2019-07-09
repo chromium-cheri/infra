@@ -23,7 +23,10 @@ import (
 // LauncherServer represents the Tricium pRPC Launcher server.
 type launcherServer struct{}
 
-// Launch processes one launch request to the Tricium Launcher.
+// Launch processes one launch request.
+//
+// Specifically, this is responsible for generating the workflow, and enqueuing
+// subsequent requests to trigger initial workers and update datastore.
 func (r *launcherServer) Launch(c context.Context, req *admin.LaunchRequest) (res *admin.LaunchResponse, err error) {
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(c, err)
@@ -42,9 +45,7 @@ func (r *launcherServer) Launch(c context.Context, req *admin.LaunchRequest) (re
 	return &admin.LaunchResponse{}, nil
 }
 
-// validateAnalyzeRequest returns an error if the request is invalid.
-//
-// The returned error should be tagged for gRPC by the caller.
+// validateLaunchRequest returns an error if the request is invalid.
 func validateLaunchRequest(req *admin.LaunchRequest) error {
 	if req.RunId == 0 {
 		return errors.New("missing run ID")
@@ -144,7 +145,7 @@ func launch(c context.Context, req *admin.LaunchRequest, cp config.ProviderAPI, 
 	}
 	return ds.RunInTransaction(c, func(c context.Context) (err error) {
 		// Store workflow config.
-		if err := ds.Put(c, wfConfig); err != nil {
+		if err = ds.Put(c, wfConfig); err != nil {
 			return errors.Annotate(err, "failed to store workflow").Err()
 		}
 		// Run the below two operations in parallel.
