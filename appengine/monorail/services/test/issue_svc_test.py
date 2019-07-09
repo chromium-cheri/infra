@@ -53,7 +53,8 @@ def MakeIssueService(project_service, config_service, cache_manager,
       'issueformerlocations_tbl', 'comment_tbl', 'commentcontent_tbl',
       'issueupdate_tbl', 'attachment_tbl', 'reindexqueue_tbl',
       'localidcounter_tbl', 'issuephasedef_tbl', 'issue2approvalvalue_tbl',
-      'issueapproval2approver_tbl', 'issueapproval2comment_tbl']:
+      'issueapproval2approver_tbl', 'issueapproval2comment_tbl',
+      'commentimporter_tbl']:
     setattr(issue_service, table_var, my_mox.CreateMock(sql.SQLTableManager))
 
   return issue_service
@@ -1199,7 +1200,7 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.CreateIssueComment(
         self.cnxn, issue, commenter_id, 'comment text', attachments=None,
         amendments=amendments, commit=False, is_description=False,
-        kept_attachments=None)
+        kept_attachments=None, importer_id=None, timestamp=ANY)
     self.services.issue._UpdateIssuesModified(
         self.cnxn, {issue.issue_id, target_issue.issue_id},
         modified_timestamp=self.now, invalidate=True)
@@ -1248,7 +1249,7 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.CreateIssueComment(
         self.cnxn, issue, commenter_id, 'comment text', attachments=None,
         amendments=amendments, commit=False, is_description=False,
-        kept_attachments=None)
+        kept_attachments=None, importer_id=None, timestamp=ANY)
     # Call to find added blockedon issues.
     self.services.issue.GetIssues(
         self.cnxn, [blockedon_issue.issue_id]).AndReturn([blockedon_issue])
@@ -1256,7 +1257,8 @@ class IssueServiceTest(unittest.TestCase):
         self.cnxn, blockedon_issue, commenter_id, content='',
         amendments=[tracker_bizobj.MakeBlockingAmendment(
             [(issue.project_name, issue.local_id)], [],
-            default_project_name='proj')])
+            default_project_name='proj')],
+        importer_id=None, timestamp=ANY)
     # Call to find removed blockedon issues.
     self.services.issue.GetIssues(self.cnxn, []).AndReturn([])
     # Call to find added blocking issues.
@@ -1309,7 +1311,7 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.CreateIssueComment(
         self.cnxn, issue, commenter_id, 'comment text', attachments=None,
         amendments=amendments, commit=False, is_description=False,
-        kept_attachments=None)
+        kept_attachments=None, importer_id=None, timestamp=ANY)
     # Call to find added blockedon issues.
     self.services.issue.GetIssues(self.cnxn, []).AndReturn([])
     # Call to find removed blockedon issues.
@@ -1321,7 +1323,8 @@ class IssueServiceTest(unittest.TestCase):
         self.cnxn, blocking_issue, commenter_id, content='',
         amendments=[tracker_bizobj.MakeBlockedOnAmendment(
             [(issue.project_name, issue.local_id)], [],
-            default_project_name='proj')])
+            default_project_name='proj')],
+        importer_id=None, timestamp=ANY)
     # Call to find removed blocking issues.
     self.services.issue.GetIssues(self.cnxn, []).AndReturn([])
     self.services.issue._UpdateIssuesModified(
@@ -1677,7 +1680,7 @@ class IssueServiceTest(unittest.TestCase):
     self.assertEqual(expected, actual)
 
   def testDeserializeComments_Empty(self):
-    comments = self.services.issue._DeserializeComments([], [], [], [], [])
+    comments = self.services.issue._DeserializeComments([], [], [], [], [], [])
     self.assertEqual([], comments)
 
   def SetUpCommentRows(self):
@@ -1692,16 +1695,17 @@ class IssueServiceTest(unittest.TestCase):
         (1, 78901, 7890101, 'cc', 'old', 'new val', 222, None, None)]
     attachment_rows = []
     approval_rows = [(23, 7890102)]
+    importer_rows = []
     return (comment_rows, commentcontent_rows, amendment_rows,
-            attachment_rows, approval_rows)
+            attachment_rows, approval_rows, importer_rows)
 
   def testDeserializeComments_Normal(self):
     (comment_rows, commentcontent_rows, amendment_rows,
-     attachment_rows, approval_rows) = self.SetUpCommentRows()
+     attachment_rows, approval_rows, importer_rows) = self.SetUpCommentRows()
     commentcontent_rows = [(7890101, 'content', 'msg')]
     comments = self.services.issue._DeserializeComments(
         comment_rows, commentcontent_rows, amendment_rows, attachment_rows,
-        approval_rows)
+        approval_rows, importer_rows)
     self.assertEqual(2, len(comments))
 
   def MockTheRestOfGetCommentsByID(self, comment_ids):
@@ -1713,6 +1717,8 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.attachment_tbl.Select = Mock(
         return_value=[])
     self.services.issue.issueapproval2comment_tbl.Select = Mock(
+        return_value=[])
+    self.services.issue.commentimporter_tbl.Select = Mock(
         return_value=[])
 
   def testGetCommentsByID_Normal(self):
@@ -1821,6 +1827,10 @@ class IssueServiceTest(unittest.TestCase):
         self.cnxn, cols=issue_svc.ATTACHMENT_COLS,
         comment_id=cids, shard_id=mox.IsA(int)).AndReturn(attachment_rows)
 
+    self.services.issue.commentimporter_tbl.Select(
+        self.cnxn, cols=issue_svc.COMMENTIMPORTER_COLS,
+        comment_id=cids, shard_id=mox.IsA(int)).AndReturn([])
+
   def testGetComments_Empty(self):
     self.SetUpGetComments([])
     self.mox.ReplayAll()
@@ -1864,6 +1874,9 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.attachment_tbl.Select(
         self.cnxn, cols=issue_svc.ATTACHMENT_COLS,
         comment_id=[comment_id], shard_id=mox.IsA(int)).AndReturn([])
+    self.services.issue.commentimporter_tbl.Select(
+        self.cnxn, cols=issue_svc.COMMENTIMPORTER_COLS,
+        comment_id=[comment_id], shard_id=mox.IsA(int)).AndReturn([])
 
   def testGetComment_Found(self):
     self.SetUpGetComment_Found(7890101)
@@ -1892,6 +1905,9 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.attachment_tbl.Select(
         self.cnxn, cols=issue_svc.ATTACHMENT_COLS, comment_id=[],
         shard_id=mox.IsA(int)).AndReturn([])
+    self.services.issue.commentimporter_tbl.Select(
+        self.cnxn, cols=issue_svc.COMMENTIMPORTER_COLS,
+        comment_id=[], shard_id=mox.IsA(int)).AndReturn([])
 
   def testGetComment_Missing(self):
     self.SetUpGetComment_Missing(7890101)
@@ -1914,7 +1930,6 @@ class IssueServiceTest(unittest.TestCase):
     self.services.issue.GetCommentsForIssues(
         self.cnxn, issue_ids=[100001, 100002])
     self.mox.VerifyAll()
-
 
   def SetUpInsertComment(
       self, comment_id, is_spam=False, is_description=False, approval_id=None,
