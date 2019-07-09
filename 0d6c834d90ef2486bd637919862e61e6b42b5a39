@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "54b841fa_2a62766e",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-09T00:23:17Z",
+      "side": 1,
+      "message": "this binary will be called \u0027ipcpubsub\u0027, just like the directory with main.go",
+      "range": {
+        "startLine": 22,
+        "startChar": 10,
+        "endLine": 22,
+        "endChar": 20
+      },
+      "revId": "0d6c834d90ef2486bd637919862e61e6b42b5a39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
