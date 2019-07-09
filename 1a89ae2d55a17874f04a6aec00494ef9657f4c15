@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "1a71333f_d039478f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T19:38:22Z",
+      "side": 1,
+      "message": "Done. I set the grid gap to 6px because that\u0027s what it seemed to be on the current grid page. It looks a little too big to me so I might need to adjust to a smaller size.",
+      "parentUuid": "f4104ed5_28d6ea16",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "98ec353e_93e615c6",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
         "patchSetId": 3
@@ -423,6 +447,30 @@
       "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c55868ed_811c7846",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T19:38:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5fdc64c_21d4e4f9",
+      "range": {
+        "startLine": 51,
+        "startChar": 4,
+        "endLine": 51,
+        "endChar": 49
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
