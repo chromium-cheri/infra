@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "8b4fba52_94c0499c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T21:28:30Z",
+      "side": 1,
+      "message": "SGTM, small style tweaks are fine. In particular, for the tile view, making finding ways to make more data fit into less space (without feeling crammed) is generally good because low density is a concern people have raised with the grid view.",
+      "parentUuid": "1a71333f_d039478f",
+      "range": {
+        "startLine": 39,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 25
+      },
+      "revId": "1a89ae2d55a17874f04a6aec00494ef9657f4c15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "98ec353e_93e615c6",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-button-group.js",
         "patchSetId": 3

@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8c336ae9_8f276abb",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T21:28:30Z",
+      "side": 1,
+      "message": "I think Edward is suggesting this change because it makes the code a bit simpler even though the method you\u0027re using before works. ie: no ternary statement needed.",
+      "parentUuid": "e8034350_208ed6d1",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f08fd5c_64b7da5d",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
         "patchSetId": 8
@@ -93,6 +117,29 @@
       "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "d20a9d2d_4e545a8b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-09T21:28:30Z",
+      "side": 1,
+      "message": "I think this template only works if there are exactly 3 buttons. Try: \n\ngrid-auto-flow: column;\ngrid-template-columns: auto;",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
