@@ -22,6 +22,30 @@
       "revId": "80d90b35f7240ba72fb53e41ce82a3f16bc5dbc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1009fb5e_cc460b0c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-09T21:49:00Z",
+      "side": 1,
+      "message": "yes, unzipped. I\u0027ll investigate zipping time too",
+      "parentUuid": "61c6a428_fdab91a6",
+      "range": {
+        "startLine": 11,
+        "startChar": 53,
+        "endLine": 12,
+        "endChar": 24
+      },
+      "revId": "80d90b35f7240ba72fb53e41ce82a3f16bc5dbc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
