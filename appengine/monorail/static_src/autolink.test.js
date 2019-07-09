@@ -538,7 +538,8 @@ describe('autolink', () => {
     it('replace revision refs plain text', () => {
       const str = 'r63b72a71d5fbce6739c51c3846dd94bd62b91091';
       const match = refRegs[0].exec(str);
-      const actualTextRuns = replacer(match);
+      const actualTextRuns = replacer(
+        match, null, null, 'https://crrev.com/{revnum}');
       refRegs[0].lastIndex = 0;
       assert.deepEqual(
         actualTextRuns,
