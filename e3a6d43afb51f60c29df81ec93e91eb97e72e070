@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e8034350_208ed6d1",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T20:46:05Z",
+      "side": 1,
+      "message": "Is there something incorrect about the way I have this currently implemented?",
+      "parentUuid": "28c1a4ad_81f9a719",
+      "range": {
+        "startLine": 13,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 80
+      },
+      "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2f08fd5c_64b7da5d",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36909072_4340db8f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-choice-buttons.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-09T20:46:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f08fd5c_64b7da5d",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 34
+      },
+      "revId": "e3a6d43afb51f60c29df81ec93e91eb97e72e070",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
