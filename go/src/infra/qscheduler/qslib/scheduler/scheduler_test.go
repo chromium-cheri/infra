@@ -26,8 +26,6 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 
 	"infra/qscheduler/qslib/protos"
-
-	"go.chromium.org/luci/common/data/stringset"
 )
 
 // TestReprioritize tests that the scheduler correctly changes the priority
@@ -88,7 +86,7 @@ func TestSchedulerPreempt(t *testing.T) {
 			rid := RequestID(fmt.Sprintf("r%d", i))
 			wid := WorkerID(fmt.Sprintf("w%d", i))
 			s.AddRequest(ctx, NewTaskRequest(rid, "a1", nil, nil, tm0), tm0, nil, NullEventSink)
-			s.MarkIdle(ctx, wid, stringset.New(0), tm0, NullEventSink)
+			s.MarkIdle(ctx, wid, nil, tm0, NullEventSink)
 			s.state.applyAssignment(&Assignment{RequestID: rid, WorkerID: wid, Type: AssignmentIdleWorker, Priority: 1})
 		}
 		s.state.workers["w1"].runningTask.cost = Balance{0, 1, 0}
@@ -229,6 +227,6 @@ func TestUpdateBalance(t *testing.T) {
 // immediately start it running on a new worker.
 func addRunningRequest(ctx context.Context, s *Scheduler, rid RequestID, wid WorkerID, aid AccountID, pri Priority, tm time.Time) {
 	s.AddRequest(ctx, NewTaskRequest(rid, aid, nil, nil, tm), tm, nil, NullEventSink)
-	s.MarkIdle(ctx, wid, stringset.New(0), tm, NullEventSink)
+	s.MarkIdle(ctx, wid, nil, tm, NullEventSink)
 	s.state.applyAssignment(&Assignment{Priority: pri, RequestID: rid, WorkerID: wid, Type: AssignmentIdleWorker})
 }

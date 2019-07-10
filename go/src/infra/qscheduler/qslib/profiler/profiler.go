@@ -22,8 +22,6 @@ import (
 	"time"
 
 	"infra/qscheduler/qslib/scheduler"
-
-	"go.chromium.org/luci/common/data/stringset"
 )
 
 // Params defines size parameters used to construct a qscheduler state.
@@ -50,17 +48,17 @@ func NewSchedulerState(params Params) *scheduler.Scheduler {
 	}
 
 	for i := 0; i < params.Workers; i++ {
-		labels := stringset.New(params.LabelsPerWorker)
+		labels := make([]string, params.LabelsPerWorker)
 		for j := 0; j < params.LabelsPerWorker; j++ {
-			labels.Add(labelCorpus[rand.Intn(len(labelCorpus))])
+			labels[j] = labelCorpus[rand.Intn(len(labelCorpus))]
 		}
 		state.MarkIdle(ctx, scheduler.WorkerID(randomString()), labels, time.Now(), scheduler.NullEventSink)
 	}
 
 	for i := 0; i < params.Tasks; i++ {
-		labels := stringset.New(params.LabelsPerTask)
+		labels := make([]string, params.LabelsPerTask)
 		for j := 0; j < params.LabelsPerTask; j++ {
-			labels.Add(labelCorpus[rand.Intn(len(labelCorpus))])
+			labels[j] = labelCorpus[rand.Intn(len(labelCorpus))]
 		}
 		request := scheduler.NewTaskRequest(
 			scheduler.RequestID(randomString()),

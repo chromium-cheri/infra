@@ -224,8 +224,8 @@ func (s *Scheduler) UpdateTime(ctx context.Context, t time.Time) {
 // of state, then it does nothing.
 //
 // Note: calls to MarkIdle come from bot reap calls from swarming.
-func (s *Scheduler) MarkIdle(ctx context.Context, workerID WorkerID, labels stringset.Set, t time.Time, e EventSink) {
-	s.state.markIdle(workerID, labels, t, e)
+func (s *Scheduler) MarkIdle(ctx context.Context, workerID WorkerID, labels []string, t time.Time, e EventSink) {
+	s.state.markIdle(workerID, stringset.NewFromSlice(labels...), t, e)
 }
 
 // NotifyTaskRunning informs the scheduler authoritatively that the given task

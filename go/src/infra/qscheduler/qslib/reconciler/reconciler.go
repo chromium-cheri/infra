@@ -74,7 +74,7 @@ type IdleWorker struct {
 	ID scheduler.WorkerID
 
 	// Labels is the set of labels of the idle worker.
-	Labels stringset.Set
+	Labels []string
 }
 
 // Assignment represents a scheduler-initated operation to assign a task to a worker.
@@ -141,7 +141,7 @@ func (state *State) AssignTasks(ctx context.Context, s *scheduler.Scheduler, t t
 			// using the determination used within the Scheduler, because we have the
 			// newest info about worker dimensions here.
 			r, _ := s.GetRequest(scheduler.RequestID(q.TaskToAssign))
-			provisionRequired := !w.Labels.Contains(r.ProvisionableLabels)
+			provisionRequired := !stringset.NewFromSlice(w.Labels...).Contains(r.ProvisionableLabels)
 
 			assignments = append(assignments, Assignment{
 				RequestID:         scheduler.RequestID(q.TaskToAssign),

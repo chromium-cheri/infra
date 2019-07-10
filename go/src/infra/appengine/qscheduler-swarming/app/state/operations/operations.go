@@ -46,7 +46,7 @@ func AssignTasks(r *swarming.AssignTasksRequest) (types.Operation, *swarming.Ass
 		for i, v := range r.IdleBots {
 			idles[i] = &reconciler.IdleWorker{
 				ID:     scheduler.WorkerID(v.BotId),
-				Labels: stringset.NewFromSlice(v.Dimensions...),
+				Labels: v.Dimensions,
 			}
 		}
 
@@ -136,9 +136,9 @@ func notifyTaskWaiting(ctx context.Context, sp *types.QScheduler, events schedul
 	}
 	r := &reconciler.TaskWaitingRequest{
 		AccountID:           scheduler.AccountID(accountID),
-		BaseLabels:          stringset.NewFromSlice(baseLabels...),
+		BaseLabels:          baseLabels,
 		EnqueueTime:         tutils.Timestamp(n.Task.EnqueuedTime),
-		ProvisionableLabels: stringset.NewFromSlice(provisionableLabels...),
+		ProvisionableLabels: provisionableLabels,
 		RequestID:           scheduler.RequestID(n.Task.Id),
 		Tags:                n.Task.Tags,
 		Time:                tutils.Timestamp(n.Time),

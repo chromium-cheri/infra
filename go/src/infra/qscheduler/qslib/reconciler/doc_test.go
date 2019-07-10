@@ -21,8 +21,6 @@ import (
 
 	"infra/qscheduler/qslib/reconciler"
 	"infra/qscheduler/qslib/scheduler"
-
-	"go.chromium.org/luci/common/data/stringset"
 )
 
 func Example() {
@@ -35,7 +33,7 @@ func Example() {
 	// Notify the reconciler of a newly enqueued task request.
 	requestID := scheduler.RequestID("Request1")
 	accountID := scheduler.AccountID("Account1")
-	labels := stringset.NewFromSlice("label1")
+	labels := []string{"label1"}
 	t := time.Now()
 	waitRequest := &reconciler.TaskWaitingRequest{
 		AccountID:           accountID,
