@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7b3daebb_5ff4cab8",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config_converter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-10T20:41:05Z",
+      "side": 1,
+      "message": "I\u0027m not sure if I make sth wrong in golang. When I change it back, test raises \"cannot use true (type bool) as type *bool in assignment\".",
+      "parentUuid": "67b09eab_e5103911",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "212a77331918cf32adc2d15feb803c9d39ced804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2d888fee_9dca8915",
         "filename": "go/src/infra/libs/skylab/inventory/device_config_converter.go",
         "patchSetId": 5
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "2d3886c7_79c71018",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config_converter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-10T20:41:05Z",
+      "side": 1,
+      "message": "same as above. cannot use \"battery\" (type string) as type *string in assignment ?",
+      "parentUuid": "2d888fee_9dca8915",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 15
+      },
+      "revId": "212a77331918cf32adc2d15feb803c9d39ced804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "70e707c8_f9ce9226",
         "filename": "go/src/infra/libs/skylab/inventory/device_config_converter.go",
         "patchSetId": 5
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-10T17:21:37Z",
       "side": 1,
       "message": "nil is the default for proto slices, so I don\u0027t see why you\u0027d need to set this",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "212a77331918cf32adc2d15feb803c9d39ced804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5b6a01c_66920985",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config_converter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-10T20:41:05Z",
+      "side": 1,
+      "message": "I want to reset c.VideoAcceleration before appending new value to it. Does that make sense?",
+      "parentUuid": "70e707c8_f9ce9226",
       "range": {
         "startLine": 97,
         "startChar": 1,
