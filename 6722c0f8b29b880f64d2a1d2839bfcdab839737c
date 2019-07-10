@@ -46,6 +46,30 @@
       "revId": "6722c0f8b29b880f64d2a1d2839bfcdab839737c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9cfc7db5_588c8695",
+        "filename": "build/packages/send_ts_mon_values.yaml",
+        "patchSetId": 23
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1153089
+      },
+      "writtenOn": "2019-07-10T05:46:06Z",
+      "side": 1,
+      "message": "Yes, it works. I\u0027ve tested it on the bot manually.",
+      "parentUuid": "26813c6f_5e489697",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 39
+      },
+      "revId": "6722c0f8b29b880f64d2a1d2839bfcdab839737c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
