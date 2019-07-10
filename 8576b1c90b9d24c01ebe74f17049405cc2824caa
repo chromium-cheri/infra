@@ -22,6 +22,30 @@
       "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2379701a_fe501d26",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-10T20:29:22Z",
+      "side": 1,
+      "message": "I tried that, not sure why, but it didn\u0027t work, a bunch of newlines or something were rendered, I think that\u0027s why the code was written like this in the first place.",
+      "parentUuid": "3119dd4e_11f44228",
+      "range": {
+        "startLine": 104,
+        "startChar": 28,
+        "endLine": 104,
+        "endChar": 84
+      },
+      "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
