@@ -40,6 +40,10 @@ type StringSet interface {
 	Contains(other stringset.Iterable) bool
 }
 
+func toSet(values ...string) StringSet {
+	return stringset.NewFromSlice(values...)
+}
+
 // NewConfig creates an returns a new Config instance with all maps initialized.
 func NewConfig() *protos.SchedulerConfig {
 	return &protos.SchedulerConfig{
@@ -67,7 +71,7 @@ func toLabels(IDs []uint64, m map[uint64]string) StringSet {
 			panic(fmt.Sprintf("id %d does not exist in label map", id))
 		}
 	}
-	return stringset.NewFromSlice(s...)
+	return toSet(s...)
 }
 
 func newStateFromProto(sp *protos.SchedulerState) *state {

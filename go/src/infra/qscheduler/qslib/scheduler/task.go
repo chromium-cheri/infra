@@ -16,8 +16,6 @@ package scheduler
 
 import (
 	"time"
-
-	"go.chromium.org/luci/common/data/stringset"
 )
 
 // NewTaskRequest creates a new TaskRequest.
@@ -25,8 +23,8 @@ func NewTaskRequest(id RequestID, accountID AccountID, provisionableLabels []str
 	baseLabels []string, enqueueTime time.Time) *TaskRequest {
 	return &TaskRequest{
 		AccountID:           accountID,
-		BaseLabels:          stringset.NewFromSlice(baseLabels...),
-		ProvisionableLabels: stringset.NewFromSlice(provisionableLabels...),
+		BaseLabels:          toSet(baseLabels...),
+		ProvisionableLabels: toSet(provisionableLabels...),
 		EnqueueTime:         enqueueTime,
 		ID:                  id,
 	}
