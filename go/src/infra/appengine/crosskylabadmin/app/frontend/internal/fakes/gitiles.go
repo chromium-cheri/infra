@@ -64,6 +64,7 @@ func (g *GitilesClient) Refs(context.Context, *gitiles.RefsRequest, ...grpc.Call
 // Archive implements gitiles.GitilesClient interface.
 func (g *GitilesClient) Archive(ctx context.Context, in *gitiles.ArchiveRequest, opts ...grpc.CallOption) (*gitiles.ArchiveResponse, error) {
 	k := projectRefKey(in.Project, in.Ref)
+	fmt.Println("~~~~~~~~~ ref key: ", k)
 	d, ok := g.Archived[k]
 	if !ok {
 		return nil, fmt.Errorf("Unknown project reference %s", k)
@@ -120,6 +121,36 @@ func (g *GitilesClient) SetInventory(ic *config.Inventory, data InventoryData) e
 		return err
 	}
 	g.Archived[projectRefKey(ic.Project, ic.Branch)] = buf.Bytes()
+	return nil
+}
+
+// SetDeviceConfigs sets the serialized device configs as returned from gitiles.
+func (g *GitilesClient) SetDeviceConfigs(ic *config.Inventory, configs []byte) error {
+	fmt.Println("~~~~~~~~~~~~~~~~~~~")
+	var buf bytes.Buffer
+	gw := gzip.NewWriter(&buf)
+	tw := tar.NewWriter(gw)
+
+	if err := tw.WriteHeader(&tar.Header{
+		Name: ic.DeviceConfigPath,
+		Mode: 0777,
+		Size: int64(len(configs)),
+	}); err != nil {
+		return err
+	}
+	if _, err := tw.Write(configs); err != nil {
+		return err
+	}
+	if err := tw.Close(); err != nil {
+		return err
+	}
+	if err := gw.Close(); err != nil {
+		return err
+	}
+	fmt.Println("get path ~~~~~~~~~~")
+	fmt.Println(ic.DeviceConfigProject, ic.DeviceConfigBranch, ic.DeviceConfigPath)
+	fmt.Println(projectRefKey(ic.DeviceConfigProject, ic.DeviceConfigBranch))
+	g.Archived[projectRefKey(ic.DeviceConfigProject, ic.DeviceConfigBranch)] = buf.Bytes()
 	return nil
 }
 

@@ -15,6 +15,7 @@
 package gitstore
 
 import (
+	"fmt"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/libs/skylab/inventory"
 
@@ -83,6 +84,12 @@ func (g *InventoryStore) Commit(ctx context.Context, reason string) (string, err
 	if err != nil {
 		return "", errors.Annotate(err, "inventory store commit").Err()
 	}
+	fmt.Println("~~~~~~")
+	fmt.Println(ls)
+	fmt.Println("~~~~~~")
+	fmt.Println(g.latestFiles[ic.LabDataPath])
+	fmt.Println("~~~~~~")
+	fmt.Println(ls == g.latestFiles[ic.LabDataPath])
 	if ls != g.latestFiles[ic.LabDataPath] {
 		changed[ic.LabDataPath] = ls
 	}
