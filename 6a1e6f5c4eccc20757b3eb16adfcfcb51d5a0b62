@@ -16,6 +16,29 @@
       "revId": "6a1e6f5c4eccc20757b3eb16adfcfcb51d5a0b62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "415ac01e_550107f4",
+        "filename": "build/build.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-10T23:32:25Z",
+      "side": 1,
+      "message": "I think it would be slightly less adhoc to do something like:\n\nfor cp in pkg_def.get(\u0027copies\u0027, ()):\n  plat \u003d cp.get(\u0027platforms\u0027)\n  if plat and pkg_vars[\u0027platform\u0027] not in plat:\n    continue\n  ...\n\nAnd in yamls:\n\ncopies:\n  - src: vpython.exe\n    dst: vpython3.exe\n    platforms: [\u0027windows-386\u0027, \u0027windows-amd64\u0027]",
+      "range": {
+        "startLine": 173,
+        "startChar": 4,
+        "endLine": 173,
+        "endChar": 21
+      },
+      "revId": "6a1e6f5c4eccc20757b3eb16adfcfcb51d5a0b62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
