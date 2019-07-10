@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0771b098_83e45ce4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-10T23:59:47Z",
+      "side": 1,
+      "message": "This should be lower, closer to where it is used.\n\nSame for hosts, which could be one line lower.",
+      "revId": "e6b3d6b06c6c69e04304ffeca3aa24255853ec1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "baf93d2f_c004a2eb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-10T23:59:47Z",
+      "side": 1,
+      "message": "I don\u0027t think the len check is necessary since you compare them exactly below.",
+      "revId": "e6b3d6b06c6c69e04304ffeca3aa24255853ec1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
