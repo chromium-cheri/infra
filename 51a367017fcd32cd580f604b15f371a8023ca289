@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7abd072d_511db1e9",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-10T19:05:11Z",
+      "side": 1,
+      "message": "I think this would cause a duplicate key error if the same issue is edited 3 times in the same second.  Let\u0027s say that happens at time T:\n1. First edit successfully updates the old snapshot and creates a row (issue_id, T, max).\n2. Second edit updates that row to (issue_id, T, T) and inserts a new row (issue_id, T, max).\n3. Third edit updates the second row to also be (issue_id, T, T) and that causes a duplicate key error.\n\nIf we either catch-and-ignore that error, or if we pass ignore\u003dTrue to generate an IGNORE keyword in SQL, then the second row will simply not be updated.  That would cause the InsertRows() call to attempt to insert a row that is also (issue_id, T, max) which would be a duplicate.  Using replace\u003dTrue on the InsertRows() calls was probably not right in the existing code because the new row gets a new id value that replaces the one in the old row, however we have other tables that have foreign key dependencies on IssueSnapshot(id) so I believe that that statement would fail.",
+      "revId": "51a367017fcd32cd580f604b15f371a8023ca289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
