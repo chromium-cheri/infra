@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "001089b5_6ec1cc4a",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-10T14:08:10Z",
+      "side": 1,
+      "message": "There\u0027s no logical difference in the code between docker_version \u0027installed\u0027 and \u0027latest\u0027 (except logging). Maybe drop one config value?",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "87db9ff383cdef26d6b9707bf4bcf033ac31f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d27c88d5_57e360d1",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-10T14:08:10Z",
+      "side": 1,
+      "message": "nit: superfluous []",
+      "range": {
+        "startLine": 79,
+        "startChar": 11,
+        "endLine": 79,
+        "endChar": 12
+      },
+      "revId": "87db9ff383cdef26d6b9707bf4bcf033ac31f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
