@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d1a59577_278e1cfc",
+        "filename": "go/src/infra/monitoring/sysmon/cros/cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-07-10T23:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5dcfeb0_9d36425b",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 37
+      },
+      "revId": "0e85909d1ad86d70cad165799dfcb37092625e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8a9ffeba_2b7cb451",
         "filename": "go/src/infra/monitoring/sysmon/cros/cros.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "0e85909d1ad86d70cad165799dfcb37092625e6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a39155e3_17a87225",
+        "filename": "go/src/infra/monitoring/sysmon/cros/cros.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-07-10T23:06:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8a9ffeba_2b7cb451",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "0e85909d1ad86d70cad165799dfcb37092625e6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
