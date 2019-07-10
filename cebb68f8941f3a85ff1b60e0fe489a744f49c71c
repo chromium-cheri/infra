@@ -46,6 +46,30 @@
       "revId": "cebb68f8941f3a85ff1b60e0fe489a744f49c71c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "acb18d6a_5525843b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-10T02:24:38Z",
+      "side": 1,
+      "message": "though really, this is orthogonal to this CL which is just to add a profiler. I\u0027ll drop this text.",
+      "parentUuid": "2f851173_0796f4b5",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "cebb68f8941f3a85ff1b60e0fe489a744f49c71c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
