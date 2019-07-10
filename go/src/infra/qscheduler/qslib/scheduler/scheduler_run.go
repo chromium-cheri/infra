@@ -18,6 +18,7 @@ import (
 	"fmt"
 	"math"
 	"sort"
+	"sync"
 
 	"infra/qscheduler/qslib/protos/metrics"
 )
@@ -160,11 +161,24 @@ func provisionAwareMatch(w *Worker, r *TaskRequest) matchLevel {
 // and returns the matchable requests sorted by match quality.
 func computeWorkerMatch(w *Worker, requests requestList, mf matcher) []matchListItem {
 	matches := make([]matchListItem, 0, requests.Len())
+	mChan := make(chan matchListItem, 1000)
+	wg := sync.WaitGroup{}
+	wg.Add(requests.Len())
 	for current := requests.Head(); current.Element != nil; current = current.Next() {
-		m := mf(w, current.Value())
-		if m.canMatch {
-			matches = append(matches, matchListItem{matchLevel: m, request: current.Value(), node: current})
-		}
+		go func(n requestNode) {
+			m := mf(w, n.Value())
+			if m.canMatch {
+				mChan <- matchListItem{matchLevel: m, request: n.Value(), node: n}
+			}
+			wg.Done()
+		}(current)
+	}
+	go func() {
+		wg.Wait()
+		close(mChan)
+	}()
+	for match := range mChan {
+		matches = append(matches, match)
 	}
 	sort.SliceStable(matches, func(i, j int) bool {
 		return matches[i].quality > matches[j].quality
