@@ -74,11 +74,16 @@ func (tsi *TrackerServerImpl) PushBotsForAdminTasks(ctx context.Context, req *fl
 	err1 := clients.PushRepairDUTs(ctx, repairDUTs)
 	err2 := clients.PushResetDUTs(ctx, resetDUTs)
 	if err1 != nil || err2 != nil {
+		fmt.Println(err1, err2)
 		logging.Infof(ctx, "push repair duts: %v", err1)
 		logging.Infof(ctx, "push reset duts: %v", err2)
 		return nil, errors.New("failed to push repair or reset duts")
 	}
-	return &fleet.PushBotsForAdminTasksResponse{}, nil
+	return &fleet.PushBotsForAdminTasksResponse{
+		RepairHostnames: repairDUTs,
+		ResetHostnames:  resetDUTs,
+		BadHostnames:    nil,
+	}, nil
 }
 
 // RefreshBots implements the fleet.Tracker.RefreshBots() method.
@@ -109,7 +114,7 @@ func (tsi *TrackerServerImpl) RefreshBots(ctx context.Context, req *fleet.Refres
 
 	bsm := botInfoToSummary(ctx, bots)
 	logging.Infof(ctx, "Adding task info to bot summaries")
-	if err = addTaskInfoToSummaries(ctx, sc, bsm); err != nil {
+	if err := addTaskInfoToSummaries(ctx, sc, bsm); err != nil {
 		return nil, errors.Annotate(err, "failed to set idle time for bots").Err()
 	}
 	logging.Infof(ctx, "Inserting bot summaries into datastore")
@@ -351,9 +356,9 @@ func extractSingleValuedDimension(dims strpair.Map, key string) (string, error) 
 }
 
 // identifyBots identifies bots that need reset and need repair.
-func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) (repairDUTs []string, resetDUTs []string) {
-	repairDUTs = make([]string, 0, len(bots))
-	resetDUTs = make([]string, 0, len(bots))
+func identifyBots(ctx context.Context, bots []*swarming.SwarmingRpcsBotInfo) ([]string, []string) {
+	repairDUTs := make([]string, 0, len(bots))
+	resetDUTs := make([]string, 0, len(bots))
 	for _, b := range bots {
 		s := clients.GetStateDimension(b.Dimensions)
 		dims := swarmingDimensionsMap(b.Dimensions)
