@@ -29,8 +29,6 @@ import (
 	"fmt"
 	"time"
 
-	"go.chromium.org/luci/common/data/stringset"
-
 	"infra/qscheduler/qslib/protos"
 	"infra/qscheduler/qslib/protos/metrics"
 	"infra/qscheduler/qslib/tutils"
@@ -225,7 +223,7 @@ func (s *Scheduler) UpdateTime(ctx context.Context, t time.Time) {
 //
 // Note: calls to MarkIdle come from bot reap calls from swarming.
 func (s *Scheduler) MarkIdle(ctx context.Context, workerID WorkerID, labels []string, t time.Time, e EventSink) {
-	s.state.markIdle(workerID, stringset.NewFromSlice(labels...), t, e)
+	s.state.markIdle(workerID, toSet(labels...), t, e)
 }
 
 // NotifyTaskRunning informs the scheduler authoritatively that the given task

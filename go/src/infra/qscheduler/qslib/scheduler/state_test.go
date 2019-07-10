@@ -36,20 +36,20 @@ func TestMarkIdle(t *testing.T) {
 		state := newState(tm0)
 		workerID := WorkerID("w1")
 		Convey("when a worker marked idle at t=1", func() {
-			label1 := stringset.NewFromSlice("old_label")
+			label1 := toSet("old_label")
 			state.markIdle(workerID, label1, tm1, NullEventSink)
 			Convey("then the worker is added to the state.", func() {
 				So(state.workers, ShouldContainKey, workerID)
 				So(state.workers[workerID].Labels, ShouldResemble, label1)
 			})
 			Convey("when marking idle again with newer time t=2", func() {
-				state.markIdle(workerID, stringset.NewFromSlice("new_label"), tm2, NullEventSink)
+				state.markIdle(workerID, toSet("new_label"), tm2, NullEventSink)
 				Convey("then the update is applied.", func() {
-					So(state.workers[workerID].Labels, ShouldResemble, stringset.NewFromSlice("new_label"))
+					So(state.workers[workerID].Labels, ShouldResemble, toSet("new_label"))
 				})
 			})
 			Convey("when marking idle again with older time t=0", func() {
-				state.markIdle(workerID, stringset.NewFromSlice("new_label"), tm0, NullEventSink)
+				state.markIdle(workerID, toSet("new_label"), tm0, NullEventSink)
 				Convey("then the update is ignored.", func() {
 					So(state.workers[workerID].Labels, ShouldResemble, label1)
 				})
