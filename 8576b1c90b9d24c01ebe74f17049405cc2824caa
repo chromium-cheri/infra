@@ -46,6 +46,23 @@
       "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4469c1b2_cb7cb86c",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-10T20:29:44Z",
+      "side": 1,
+      "message": "unrelated to this CL. If\n\n  {{ \u0027\u0026nspb;\u0027 * (3 - len(str(percent))) }}\n\nis used, then we don\u0027t need if statements",
+      "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
