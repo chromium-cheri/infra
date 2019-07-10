@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67b09eab_e5103911",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config_converter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2019-07-10T17:21:37Z",
+      "side": 1,
+      "message": "this single line should work:\nc.Bluetooth \u003d true\n\nsimilar for all other bool assignments below",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 22
+      },
+      "revId": "212a77331918cf32adc2d15feb803c9d39ced804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d888fee_9dca8915",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config_converter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2019-07-10T17:21:37Z",
+      "side": 1,
+      "message": "the new(string) part shouldn\u0027t be needed\n\njust do\nswitch (dc.GetPower()) {\n  case ... :\n    c.Power \u003d \"whatever\"\n...",
+      "range": {
+        "startLine": 71,
+        "startChar": 0,
+        "endLine": 78,
+        "endChar": 15
+      },
+      "revId": "212a77331918cf32adc2d15feb803c9d39ced804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "70e707c8_f9ce9226",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config_converter.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1318707
+      },
+      "writtenOn": "2019-07-10T17:21:37Z",
+      "side": 1,
+      "message": "nil is the default for proto slices, so I don\u0027t see why you\u0027d need to set this",
+      "range": {
+        "startLine": 97,
+        "startChar": 1,
+        "endLine": 97,
+        "endChar": 26
+      },
+      "revId": "212a77331918cf32adc2d15feb803c9d39ced804",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
