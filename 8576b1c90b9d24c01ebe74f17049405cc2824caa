@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "7ff16c7b_72e14c2b",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-10T23:17:42Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2379701a_fe501d26",
+      "range": {
+        "startLine": 104,
+        "startChar": 28,
+        "endLine": 104,
+        "endChar": 84
+      },
+      "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4469c1b2_cb7cb86c",
         "filename": "appengine/findit/templates/coverage/project_view.html",
         "patchSetId": 1
@@ -78,6 +102,24 @@
       "side": 1,
       "message": "That\u0027s a good idea! Will change to this.",
       "parentUuid": "4469c1b2_cb7cb86c",
+      "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a83a0327_df003fc1",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-10T23:17:42Z",
+      "side": 1,
+      "message": "hmm, it shows up as: \u0026nspb;\u0026nspb; 9% (646/7135)\n\nI\u0027ll see if there is a way to work it around, and upload a separate CL.",
+      "parentUuid": "1650abc2_083bb081",
       "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
