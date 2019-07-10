@@ -39,13 +39,13 @@ message PushBotsForAdminTasksRequest {
 }
 
 message PushBotsForAdminTasksResponse {
-  // A list of hostnames need repair.
+  // repair_hostnames lists the hostnames of the hosts that need repair.
   repeated string repair_hostnames = 1;
 
-  // A list of hostnames need reset.
+  // reset_hostnames lists the hostnames of the hosts that need reset.
   repeated string reset_hostnames = 2;
 
-  // A list of hostnames which get consequent repair failures.
+  // bad_hostnames lists the hostnames of the hosts that get consequent repair failures.
   repeated string bad_hostnames = 3;
 }
 

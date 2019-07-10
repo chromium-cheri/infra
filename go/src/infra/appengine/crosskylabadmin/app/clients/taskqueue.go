@@ -37,21 +37,21 @@ func PushResetDUTs(ctx context.Context, dutNames []string) error {
 }
 
 func repairTask(dn string) *taskqueue.Task {
-	var values url.Values
+	values := url.Values{}
 	values.Set("dutName", dn)
 	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/repair/%s", dn), values)
 }
 
 func resetTask(dn string) *taskqueue.Task {
-	var values url.Values
+	values := url.Values{}
 	values.Set("dutName", dn)
 	return taskqueue.NewPOSTTask(fmt.Sprintf("/internal/task/reset/%s", dn), values)
 }
 
 func pushDUTs(ctx context.Context, dutNames []string, queueName string, taskGenerator func(string) *taskqueue.Task) error {
-	tasks := make([]*taskqueue.Task, len(dutNames))
-	for i, dn := range dutNames {
-		tasks[i] = taskGenerator(dn)
+	tasks := make([]*taskqueue.Task, 0, len(dutNames))
+	for _, dn := range dutNames {
+		tasks = append(tasks, taskGenerator(dn))
 	}
 	if err := taskqueue.Add(ctx, queueName, tasks...); err != nil {
 		return err

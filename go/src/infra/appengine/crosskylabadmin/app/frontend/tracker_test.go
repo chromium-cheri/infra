@@ -20,12 +20,55 @@ import (
 
 	"github.com/golang/mock/gomock"
 	. "github.com/smartystreets/goconvey/convey"
+	"go.chromium.org/gae/service/taskqueue"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 
 	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
 	"infra/appengine/crosskylabadmin/app/clients"
 	"infra/appengine/crosskylabadmin/app/config"
 )
+
+func TestPushBotsForAdminTasks(t *testing.T) {
+	Convey("Handling 4 different state of bots", t, func() {
+		tf, validate := newTestFixture(t)
+		defer validate()
+		tqt := taskqueue.GetTestable(tf.C)
+		tqt.CreateQueue("repair-bots")
+		tqt.CreateQueue("reset-bots")
+		bot1 := botForDUT("dut_1", "needs_repair", "")
+		bot2 := botForDUT("dut_2", "repair_failed", "")
+		bot3 := botForDUT("dut_3", "needs_reset", "")
+		bots := []*swarming.SwarmingRpcsBotInfo{
+			botForDUT("dut_1", "ready", ""),
+			bot1,
+			bot2,
+			bot3,
+		}
+		tf.MockSwarming.EXPECT().ListAliveIdleBotsInPool(
+			gomock.Any(), gomock.Eq(config.Get(tf.C).Swarming.BotPool), gomock.Any(),
+		).AnyTimes().Return(bots, nil)
+		expectDefaultPerBotRefresh(tf)
+		resp, err := tf.Tracker.PushBotsForAdminTasks(tf.C, &fleet.PushBotsForAdminTasksRequest{})
+		fmt.Println(err)
+		So(err, ShouldBeNil)
+		So(resp.RepairHostnames, ShouldHaveLength, 2)
+		h1, err := extractSingleValuedDimension(swarmingDimensionsMap(bot1.Dimensions), clients.DutNameDimensionKey)
+		if err != nil {
+			t.Fatalf("fail to extract dut_name for bot %s", bot1.BotId)
+		}
+		h2, err := extractSingleValuedDimension(swarmingDimensionsMap(bot2.Dimensions), clients.DutNameDimensionKey)
+		if err != nil {
+			t.Fatalf("fail to extract dut_name for bot %s", bot2.BotId)
+		}
+		h3, err := extractSingleValuedDimension(swarmingDimensionsMap(bot3.Dimensions), clients.DutNameDimensionKey)
+		if err != nil {
+			t.Fatalf("fail to extract dut_name for bot %s", bot3.BotId)
+		}
+		So(resp.RepairHostnames, ShouldResemble, []string{h1, h2})
+		So(resp.ResetHostnames, ShouldHaveLength, 1)
+		So(resp.ResetHostnames[0], ShouldEqual, h3)
+	})
+}
 
 // This function only validates the DutID field, to ensure that the correct
 // bots are updated/summarized.
