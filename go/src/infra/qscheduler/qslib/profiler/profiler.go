@@ -18,8 +18,8 @@ package profiler
 
 import (
 	"context"
-	"math/rand"
 	"fmt"
+	"math/rand"
 	"time"
 
 	"infra/qscheduler/qslib/scheduler"
