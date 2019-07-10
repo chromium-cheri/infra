@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "200e401e_01ba655a",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-07-10T15:41:35Z",
+      "side": 1,
+      "message": "Actually once we\u0027re on this side of things, there\u0027s no point in caring about installed or latest.\n - Latest should never hit here from puppet\u0027s point of view (it\u0027s reserved for non-cron hosts).\n - Installed is what\u0027s assigned to canary hosts, but the canary variable can be used instead.\n - Actual version is what all other hosts use and is valid.",
+      "parentUuid": "001089b5_6ec1cc4a",
+      "range": {
+        "startLine": 75,
+        "startChar": 25,
+        "endLine": 75,
+        "endChar": 36
+      },
+      "revId": "87db9ff383cdef26d6b9707bf4bcf033ac31f960",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d27c88d5_57e360d1",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 4
