@@ -18,6 +18,7 @@ package profiler
 
 import (
 	"context"
+	"fmt"
 	"math/rand"
 	"time"
 
@@ -116,6 +117,7 @@ func RunSimulation(params SimulationParams) {
 		state.RunOnce(ctx, scheduler.NullEventSink)
 
 		t = t.Add(1 * time.Minute)
+		fmt.Printf("%d/%d\n", i+1, params.Iterations)
 	}
 }
 
