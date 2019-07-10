@@ -22,6 +22,30 @@
       "revId": "cebb68f8941f3a85ff1b60e0fe489a744f49c71c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f851173_0796f4b5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-10T02:18:43Z",
+      "side": 1,
+      "message": "sorted list + binary search would be O(other) * O(log(self)) , and the sets are all small enough that log(self) ~ 1. My hunch is that the constant time overhead of map lookups will be higher than the log(self) direct array lookups in binary search.",
+      "parentUuid": "c25f37b3_01431104",
+      "range": {
+        "startLine": 10,
+        "startChar": 28,
+        "endLine": 11,
+        "endChar": 55
+      },
+      "revId": "cebb68f8941f3a85ff1b60e0fe489a744f49c71c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
