@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "738a398a_61097856",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-10T20:27:10Z",
+      "side": 1,
+      "message": "why it\u0027s not s.Controller.TerminateAll()? s is a *State, when it\u0027s used as *stateInterface, s.Controller will be automatically used?",
+      "range": {
+        "startLine": 119,
+        "startChar": 3,
+        "endLine": 119,
+        "endChar": 19
+      },
+      "revId": "e3988a704b21a7ab1d8742845bd02ce4c3415f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
