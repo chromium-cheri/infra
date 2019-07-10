@@ -20,8 +20,6 @@ import (
 	"time"
 
 	"infra/qscheduler/qslib/scheduler"
-
-	"go.chromium.org/luci/common/data/stringset"
 )
 
 func HandleAssignments([]*scheduler.Assignment) {}
@@ -46,12 +44,12 @@ func Example() {
 
 	// Create a task request, and add it to the scheduler queue.
 	requestID := scheduler.RequestID("Request1")
-	request := scheduler.NewTaskRequest(requestID, accountID, stringset.NewFromSlice("Label1"), nil, time.Now())
+	request := scheduler.NewTaskRequest(requestID, accountID, []string{"Label1"}, nil, time.Now())
 	s.AddRequest(ctx, request, time.Now(), []string{"tag1", "tag2"}, scheduler.NullEventSink)
 
 	// Inform the scheduler of the existence of an idle worker.
 	workerID := scheduler.WorkerID("Worker1")
-	s.MarkIdle(ctx, workerID, stringset.NewFromSlice("Label2"), time.Now(), scheduler.NullEventSink)
+	s.MarkIdle(ctx, workerID, []string{"Label2"}, time.Now(), scheduler.NullEventSink)
 
 	// False.
 	IsOn(requestID, workerID, s)

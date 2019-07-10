@@ -19,8 +19,6 @@ import (
 
 	"infra/qscheduler/qslib/protos"
 	"infra/qscheduler/qslib/scheduler"
-
-	"go.chromium.org/luci/common/data/stringset"
 )
 
 // State is the state of a reconciler.
@@ -35,13 +33,13 @@ type TaskWaitingRequest struct {
 	AccountID scheduler.AccountID
 
 	// BaseLabels of the request that is waiting.
-	BaseLabels stringset.Set
+	BaseLabels []string
 
 	// Time at which the task was first enqueued.
 	EnqueueTime time.Time
 
 	// ProvisionableLabels of the request that is waiting.
-	ProvisionableLabels stringset.Set
+	ProvisionableLabels []string
 
 	// RequestID of the request that is waiting.
 	RequestID scheduler.RequestID

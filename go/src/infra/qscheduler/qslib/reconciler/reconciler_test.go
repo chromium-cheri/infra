@@ -26,8 +26,6 @@ import (
 	"github.com/kylelemons/godebug/pretty"
 
 	. "github.com/smartystreets/goconvey/convey"
-
-	"go.chromium.org/luci/common/data/stringset"
 )
 
 func assertAssignments(t *testing.T, description string,
@@ -52,7 +50,7 @@ func TestOneAssignment(t *testing.T) {
 
 		Convey("given an idle task has been notified", func() {
 			aid := scheduler.AccountID("Account1")
-			labels := stringset.NewFromSlice("Label1")
+			labels := []string{"Label1"}
 			rid := scheduler.RequestID("Request1")
 			taskUpdate := &TaskWaitingRequest{
 				AccountID:           aid,
@@ -181,7 +179,7 @@ func TestQueuedAssignment(t *testing.T) {
 		s := scheduler.New(t0)
 		Convey("given a worker with a label is idle", func() {
 			preferredWorkerID := scheduler.WorkerID("Worker1")
-			labels := stringset.NewFromSlice("Label1")
+			labels := []string{"Label1"}
 			r.AssignTasks(ctx, s, t0, scheduler.NullEventSink, &IdleWorker{preferredWorkerID, labels})
 			Convey("given a request is enqueued with that label", func() {
 				rid := scheduler.RequestID("Request1")
@@ -194,7 +192,7 @@ func TestQueuedAssignment(t *testing.T) {
 				r.NotifyTaskWaiting(ctx, s, scheduler.NullEventSink, taskUpdate)
 				Convey("when a different worker without that label calls AssignTasks", func() {
 					otherWorkerID := scheduler.WorkerID("Worker2")
-					otherWorker := &IdleWorker{otherWorkerID, stringset.New(0)}
+					otherWorker := &IdleWorker{otherWorkerID, nil}
 					t1 := time.Unix(1, 0)
 					as := r.AssignTasks(ctx, s, t1, scheduler.NullEventSink, otherWorker)
 					Convey("then it is given no task.", func() {
@@ -292,7 +290,7 @@ func TestPreemption(t *testing.T) {
 
 					Convey("when AssignTasks is called for the intended worker", func() {
 						t2 := time.Unix(2, 0)
-						as := r.AssignTasks(ctx, s, t2, scheduler.NullEventSink, &IdleWorker{wid, stringset.New(0)})
+						as := r.AssignTasks(ctx, s, t2, scheduler.NullEventSink, &IdleWorker{wid, nil})
 						Convey("then it returns the preempting request.", func() {
 							So(as, ShouldHaveLength, 1)
 							So(as[0].RequestID, ShouldEqual, newRequest)
@@ -303,7 +301,7 @@ func TestPreemption(t *testing.T) {
 					Convey("when AssignTasks is called for a different worker prior to ACK of the cancellation", func() {
 						t2 := time.Unix(2, 0)
 						wid2 := scheduler.WorkerID("Worker2")
-						as := r.AssignTasks(ctx, s, t2, scheduler.NullEventSink, &IdleWorker{wid2, stringset.New(0)})
+						as := r.AssignTasks(ctx, s, t2, scheduler.NullEventSink, &IdleWorker{wid2, nil})
 						Convey("then it returns nothing.", func() {
 							So(as, ShouldHaveLength, 0)
 						})
@@ -322,7 +320,7 @@ func TestPreemption(t *testing.T) {
 						Convey("when AssignTasks is called for a different worker", func() {
 
 							wid2 := scheduler.WorkerID("Worker2")
-							as := r.AssignTasks(ctx, s, t2, scheduler.NullEventSink, &IdleWorker{wid2, stringset.New(0)})
+							as := r.AssignTasks(ctx, s, t2, scheduler.NullEventSink, &IdleWorker{wid2, nil})
 							Convey("then it returns the previously cancelled request.", func() {
 								So(as, ShouldHaveLength, 1)
 								So(as[0].RequestID, ShouldEqual, oldRequest)
@@ -332,7 +330,7 @@ func TestPreemption(t *testing.T) {
 
 						Convey("when AssignTasks is called for the intended worker and a different worker simultaneously", func() {
 							wid2 := scheduler.WorkerID("Worker2")
-							as := r.AssignTasks(ctx, s, t2, scheduler.NullEventSink, &IdleWorker{wid, stringset.New(0)}, &IdleWorker{wid2, stringset.New(0)})
+							as := r.AssignTasks(ctx, s, t2, scheduler.NullEventSink, &IdleWorker{wid, nil}, &IdleWorker{wid2, nil})
 							Convey("then intended worker receives preempting request, other receives preempted request.", func() {
 								So(as, ShouldHaveLength, 2)
 								a1 := Assignment{RequestID: newRequest, WorkerID: wid}
