@@ -25,6 +25,10 @@ root: ../../go/bin
 posix_symlinks:
   - src: vpython
     dst: vpython3
+win_copies:
+  - src: vpython${exe_suffix}
+    dst: vpython3${exe_suffix}
+    generate_bat_shim: true
 data:
   - file: vpython${exe_suffix}
     generate_bat_shim: true

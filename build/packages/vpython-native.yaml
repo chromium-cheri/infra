@@ -38,5 +38,9 @@ posix_symlinks:
     dst: python2.7
   - src: python
     dst: python3
+win_copies:
+  - src: python${exe_suffix}
+    dst: python3${exe_suffix}
+    generate_bat_shim: true
 data:
   - version_file: .versions/python${exe_suffix}.cipd_version

@@ -166,7 +166,11 @@ class PackageDef(collections.namedtuple(
       d['file'] for d in pkg_def['data'] if d.get('generate_bat_shim')
     ]
 
-    for cp in pkg_def.get('copies', ()):
+    copies = pkg_def.get('copies', ())
+    if is_targeting_windows(pkg_vars):
+      copies = list(copies) + list(pkg_def.get('win_copies', ()))
+
+    for cp in copies:
       dst = os.path.join(self.pkg_root, render_path(cp['dst'], pkg_vars))
       shutil.copy(os.path.join(self.pkg_root, render_path(cp['src'], pkg_vars)),
                   dst)
