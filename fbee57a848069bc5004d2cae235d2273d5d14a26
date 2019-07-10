@@ -214,6 +214,30 @@
       "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "718c18dc_b516ebf7",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-10T22:05:02Z",
+      "side": 1,
+      "message": "I think that\u0027s a great idea to move the code closer to what we want. :) I ended up reworking things a lot to work under this model. PTAL. \n\nThere are a few caveats: \n- We do need to be careful about using page() on non-SPA pages. If we run page() for an EZT -\u003e SPA page navigation with the SPA routes registered, then it avoid doing a full server load, which I\u0027d expect to cause page() to load a new web component on top of the EZT paage it navigated from, which might have weird results. But as long as we make sure not to register routes in our EZT pages, it should be fine, and the consistency in behavior is definitely nice.\n- This change means that on the legacy EZT page, if you try to submit a search with a query that is identical to the one you are already viewing, no page reload happens. This seems like a benefit overall, but it does have potential to confuse users if they think interpret this behavior as the submit button being broken. My thinking is to go ahead and try it since it\u0027s represents the behavior we eventually want.",
+      "parentUuid": "bb2b5b71_cb4d950b",
+      "range": {
+        "startLine": 184,
+        "startChar": 50,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
