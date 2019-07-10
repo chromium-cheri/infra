@@ -21,9 +21,14 @@ var (
 		"DUT status (Online|Offline).",
 		nil,
 		field.String("container_hostname"))
+	crosVersion = metric.NewString("dev/cros/version",
+		"CrOS version.",
+		nil,
+		field.String("cros_version"))
 
 	allMetrics = []types.Metric{
 		dutStatus,
+		crosVersion,
 	}
 )
 
@@ -72,5 +77,11 @@ func updateMetrics(c context.Context, deviceFile deviceStatusFile) {
 		dutStatus.Set(c, deviceFile.Status, deviceFile.ContainerHostname)
 	} else {
 		logging.Warningf(c, "Device status unknown")
+	}
+	if deviceFile.OSVersion != "" {
+		crosVersion.Set(c, deviceFile.OSVersion,
+			deviceFile.ContainerHostname)
+	} else {
+		logging.Warningf(c, "CrOS version unknown")
 	}
 }
