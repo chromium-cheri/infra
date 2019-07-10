@@ -220,10 +220,30 @@ func computeWorkerMatch(w *Worker, items []*requestListItem, mf matcher) []match
 // matchIdleBots matches requests with idle workers.
 func (run *schedulerRun) matchIdleBots(priority Priority, mf matcher, events EventSink) []*Assignment {
 	var output []*Assignment
+	
+	// Compute per-worker matches concurrently, to make use of multiple cores.
+	matchesPerWorker := make(map[WorkerID][]matchListItem, len(run.idleWorkers))
+	type widAndItem struct {
+		wid WorkerID
+		matches []matchListItem
+	}
+	mChan := make(chan widAndItem, len(run.idleWorkers))
+	candidates := run.requestsPerPriority[priority]
 	for wid, w := range run.idleWorkers {
-		// Try to match.
-		candidates := run.requestsPerPriority[priority]
-		matches := computeWorkerMatch(w, candidates, mf)
+		go func(wid WorkerID, w *Worker) {
+			matches := computeWorkerMatch(w, candidates, mf)
+			mChan <- widAndItem{wid: wid, matches: matches}
+		}(wid, w)
+	}
+	for item := range mChan {
+		matchesPerWorker[item.wid] = item.matches
+		if len(matchesPerWorker) == len(run.idleWorkers) {
+			break
+		}
+	}
+
+	for wid, w := range run.idleWorkers {
+		matches := matchesPerWorker[wid]
 		// select first non-throttled match
 		for _, match := range matches {
 			if run.shouldSkip(match.item.req, priority) {
