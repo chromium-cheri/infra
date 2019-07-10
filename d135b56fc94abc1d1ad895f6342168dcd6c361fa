@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfe08b2c_075f1baf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/tracker.proto",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-10T23:56:00Z",
+      "side": 1,
+      "message": "Should start with the name of the field, see selectors, dut_ids below.",
+      "revId": "d135b56fc94abc1d1ad895f6342168dcd6c361fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
