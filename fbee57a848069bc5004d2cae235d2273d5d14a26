@@ -190,6 +190,30 @@
       "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb2b5b71_cb4d950b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-10T19:47:42Z",
+      "side": 1,
+      "message": "I\u0027d prefer not to specify an action here, and handle the navigation using page on searchSubmitted. WDYT?",
+      "parentUuid": "d65212c9_74a9dfc4",
+      "range": {
+        "startLine": 184,
+        "startChar": 50,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
