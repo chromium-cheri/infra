@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cab7bff8_704614dc",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1128435
+      },
+      "writtenOn": "2019-07-10T00:15:12Z",
+      "side": 1,
+      "message": "Name this file device_config_converter?",
+      "range": {
+        "startLine": 1,
+        "startChar": 3,
+        "endLine": 1,
+        "endChar": 12
+      },
+      "revId": "ce914b72c5292cee27d67c690bd0af1e668cb7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3013cbf4_1ec26514",
+        "filename": "go/src/infra/libs/skylab/inventory/device_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1128435
+      },
+      "writtenOn": "2019-07-10T00:15:12Z",
+      "side": 1,
+      "message": "Just note that I may kill modem later. Seems like none of the device have this field set :-/",
+      "range": {
+        "startLine": 71,
+        "startChar": 3,
+        "endLine": 71,
+        "endChar": 8
+      },
+      "revId": "ce914b72c5292cee27d67c690bd0af1e668cb7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
