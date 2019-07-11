@@ -22,6 +22,30 @@
       "revId": "e1155baba865d903189122167d221f465ad21223",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "51fafb4f_7a3f18a2",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/metric_store.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-11T23:09:29Z",
+      "side": 0,
+      "message": "\u003e\u003e lol, how did it work before?\nI guess you were referring to time.time()?\n\nWell, I believe that this has never been used.....\n\nIn the current implementation,\n- _TargetFields.set_values() can be only invoked by InProcessMetricStore\n- InProcessMetricsStore methods always invokes set_values() with self._time_fn\n- Technically, InProcessMetricsStore._time_fn could be set with None, if __init__() was invoked without the param\n- However, the following line shows that it must be set with a valid time_fn. If it was set to None, then the following line would raise an exception.\nhttps://cs.chromium.org/chromium/infra/packages/infra_libs/infra_libs/ts_mon/common/metric_store.py?l\u003d199\n\nIn short, InProcessMetricStore.__init__() should have always be given a valid time_fn, and, therefore, _TargetFields.set_values() is always given a valid time_fn.",
+      "parentUuid": "45034dd8_6777e123",
+      "range": {
+        "startLine": 147,
+        "startChar": 52,
+        "endLine": 148,
+        "endChar": 46
+      },
+      "revId": "e1155baba865d903189122167d221f465ad21223",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
