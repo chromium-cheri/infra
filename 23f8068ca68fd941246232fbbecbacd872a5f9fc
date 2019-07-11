@@ -70,6 +70,30 @@
       "revId": "23f8068ca68fd941246232fbbecbacd872a5f9fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56a359ba_b61b856d",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-11T05:30:06Z",
+      "side": 1,
+      "message": "I took a closer look at the implementation while writing a unit test, and found that my initial analysis was wrong.\n\nFYI, here is the data structure used in metric_store.py\nself._value :\u003d {tuple(target_fields): {tuple(metric_fields): metric_value}}\n\nIt\u0027s still true that _TargetFields.get_value() with a default value results in the target added in _TargetFields._values, because _TargetFields._values is a defaultdict. However, the value of self_.values is not a defaultdict, but just a dict. Thus, as a result, metric_foo.get(default_value\u003dxx) doesn\u0027t actually result in xx added into the data-structure as the metric value. It just results in a new entry created for the target fields with an empty dict.\n\n---------------------\nI spent 1 day to walk through all the call paths and find possible spots that can possibly cause the missing key error, but haven\u0027t been able to find it, but I\u0027d like to submit this CL as it is now to stop the error firing. vadimsh@ and nodir@, please let me know if you have other opinions.",
+      "parentUuid": "46d8f1c7_2d45d910",
+      "range": {
+        "startLine": 180,
+        "startChar": 8,
+        "endLine": 181,
+        "endChar": 42
+      },
+      "revId": "23f8068ca68fd941246232fbbecbacd872a5f9fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
