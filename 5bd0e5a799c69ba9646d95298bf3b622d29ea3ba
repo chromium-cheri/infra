@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "aa278a13_8de67587",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-11T21:56:41Z",
+      "side": 1,
+      "message": "I think it\u0027s clearer if it were named expectTaskCreatedForDUT",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "5bd0e5a799c69ba9646d95298bf3b622d29ea3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d368c0d7_e53dafff",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/test_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-11T21:56:41Z",
+      "side": 1,
+      "message": "extra line?",
+      "revId": "5bd0e5a799c69ba9646d95298bf3b622d29ea3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
