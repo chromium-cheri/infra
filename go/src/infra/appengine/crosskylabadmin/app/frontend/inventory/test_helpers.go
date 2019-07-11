@@ -101,6 +101,9 @@ func testingContext() context.Context {
 			LabDataPath:            "data/skylab/lab.textpb",
 			InfrastructureDataPath: "data/skylab/server_db.textpb",
 			Environment:            "ENVIRONMENT_STAGING",
+			DeviceConfigProject:    "device-config-project",
+			DeviceConfigBranch:     "master",
+			DeviceConfigPath:       "deviceconfig/generated/device_configs.cfg",
 		},
 		Tasker: &config.Tasker{
 			BackgroundTaskExecutionTimeoutSecs: 3600,
@@ -158,6 +161,55 @@ func inventoryBytesFromDUTs(duts []testInventoryDut) []byte {
 		ptext.WriteString(fmt.Sprintf(dutFmt, dut.hostname, dut.id, dut.pool, dut.model))
 	}
 	return ptext.Bytes()
+}
+
+// testDeviceConfig contains a subset of device config fields.
+type testDeviceConfig struct {
+	dcID      DeviceConfigID
+	gpuFamily string
+}
+
+// setDeviceConfig sets up fake gitiles to return device configs.
+func setDeviceConfigs(c context.Context, g *fakes.GitilesClient, configs []testDeviceConfig) error {
+	return g.SetDeviceConfigs(config.Get(c).Inventory, deviceConfigBytes(configs))
+}
+
+func deviceConfigBytes(configs []testDeviceConfig) []byte {
+	dcAll := `
+	{
+		"configs": [
+			%s
+		]
+	}
+	`
+	dcSingle := `
+	{
+		"id": {
+			"platformId": {
+				"value": "%s"
+			},
+			"modelId": {
+				"value": "%s"
+			},
+			"variantId": {
+				"value": "%s"
+			},
+			"brandId": {
+				"value": "%s"
+			}
+		},
+		"gpuFamily": "%s"
+	}
+	`
+	var ptext bytes.Buffer
+	for i, dc := range configs {
+		ptext.WriteString(fmt.Sprintf(dcSingle, dc.dcID.PlatformID, dc.dcID.ModelID, dc.dcID.VariantID, dc.dcID.BrandID, dc.gpuFamily))
+		if i < len(configs)-1 {
+			// For json unmarshal
+			ptext.WriteString(",")
+		}
+	}
+	return []byte(fmt.Sprintf(dcAll, ptext.String()))
 }
 
 // testDutOnServer contains a subset of the fields in infrastructure servers.
