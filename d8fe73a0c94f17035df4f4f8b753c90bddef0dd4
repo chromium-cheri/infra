@@ -1,0 +1,58 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c362bd55_f6776804",
+        "filename": "appengine/monorail/third_party/ezt.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-11T20:43:04Z",
+      "side": 1,
+      "message": "\u003e Unused variable \u0027printer\u0027.\n\u003e To disable, add: # pylint: disable\u003dunused-variable\n\nPlease Fix",
+      "parentUuid": "18a1c413_732e0502",
+      "revId": "d8fe73a0c94f17035df4f4f8b753c90bddef0dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55485da0_dcbcac9e",
+        "filename": "appengine/monorail/third_party/markdown.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-11T20:43:04Z",
+      "side": 1,
+      "message": "\u003e Multiple imports on one line (re, md5, sys, string).\n\u003e To disable, add: # pylint: disable\u003dmultiple-imports\n\nPlease Fix",
+      "parentUuid": "23eb979a_49ec4b74",
+      "revId": "d8fe73a0c94f17035df4f4f8b753c90bddef0dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5142e7a_96924da1",
+        "filename": "appengine/monorail/third_party/markdown.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-11T20:43:04Z",
+      "side": 1,
+      "message": "\u003e Unused import string.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "875e9edf_c223e837",
+      "revId": "d8fe73a0c94f17035df4f4f8b753c90bddef0dd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
