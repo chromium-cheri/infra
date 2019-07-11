@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8c1c17fe_b3a14b4a",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-11T20:39:57Z",
+      "side": 1,
+      "message": "I think a better solution would be to make this a list of (k, v) pairs that can be cast to a dict for key-based access, but also used with enumerate to get order values for the keys, that way editing this list is easier.",
+      "revId": "801f5272cb38ba983d9d2864d58ef96a9065dabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
