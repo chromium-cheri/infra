@@ -9,8 +9,8 @@ Consumes Tricium FILES and producs Tricium RESULTS comments.
 Local testing:
 
 ```
-$ go build
-$ ./ --input=test --output=out
+$ go build -o pylint_parser
+$ ./pylint_parser --input=test --output=out
 ```
 
 ## Deployment
