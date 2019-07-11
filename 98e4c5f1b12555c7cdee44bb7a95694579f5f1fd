@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bb7064c_aebbbcdf",
+        "filename": "go/src/infra/libs/skylab/inventory/device.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1128435
+      },
+      "writtenOn": "2019-07-11T14:15:20Z",
+      "side": 1,
+      "message": "s/brand/brand_id and add comment that this match with the brand_id in device/brand_id.proto?",
+      "range": {
+        "startLine": 155,
+        "startChar": 18,
+        "endLine": 155,
+        "endChar": 23
+      },
+      "revId": "98e4c5f1b12555c7cdee44bb7a95694579f5f1fd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
