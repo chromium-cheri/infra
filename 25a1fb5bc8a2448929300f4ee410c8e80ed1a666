@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c37437cf_cfa8d124",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-07-11T21:58:05Z",
+      "side": 1,
+      "message": "this.clientLogger?",
+      "revId": "25a1fb5bc8a2448929300f4ee410c8e80ed1a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "295359ca_f264660d",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-07-11T21:58:05Z",
+      "side": 1,
+      "message": "I wonder if, instead of using an Event to propagate this state change, it would be cleaner to use Redux actions instead?\n\nI think that would mean doing `store.dispatch(issue.fetchIssueList())` here, which would imply that `queryParams` and `projectName` would be stored in the Redux store instead of passed in as properties to mr-list-page.\n\nI guess that would also cause mr-app to need to dispatch an action to update those fields in the store instead of setting the properties manually.",
+      "revId": "25a1fb5bc8a2448929300f4ee410c8e80ed1a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3b21b7_df2fe17d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1000093
+      },
+      "writtenOn": "2019-07-11T21:58:05Z",
+      "side": 1,
+      "message": "removeEventListener",
+      "revId": "25a1fb5bc8a2448929300f4ee410c8e80ed1a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
