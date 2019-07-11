@@ -300,6 +300,30 @@
     },
     {
       "key": {
+        "uuid": "cead091d_b19e8413",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-11T01:13:45Z",
+      "side": 1,
+      "message": "If the \u0027test name\u0027 format is fixed in go/luci-test-results-design. I agree that here we should use the same one.\n\nAnother question (Pardon me if I\u0027ve asked before - failed to find the old comment) is what exactly is to be used to construct the test name:\n  + is the first part of the test name to be the step_name without suffix, or isolate_target_name, or some other step related value(if so what is it and where can we find it now)?\n  + is the rest of the test name to be the same as the current test name, only replace all special characters to pipes? Do we need to normalize test name as we do now (See https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/findit/model/flake/flake.py;l\u003d205)?\n \nLet me know if we should talk off thread on this.",
+      "parentUuid": "124437f5_64b67885",
+      "range": {
+        "startLine": 89,
+        "startChar": 15,
+        "endLine": 89,
+        "endChar": 20
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "250a8140_b076b317",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 4
