@@ -135,24 +135,27 @@ func setGitilesDUTs(c context.Context, g *fakes.GitilesClient, duts []testInvent
 	})
 }
 
+const dutFmt = `duts {
+  common {
+    environment: ENVIRONMENT_STAGING
+    hostname: "%s"
+    id: "%s"
+    labels {
+      critical_pools: %s
+      model: "%s"
+    }
+  }
+}
+`
+
 func inventoryBytesFromDUTs(duts []testInventoryDut) []byte {
 	ptext := ""
-	for _, dut := range duts {
-		ptext = fmt.Sprintf(`%s
-			duts {
-				common {
-					id: "%s"
-					hostname: "%s"
-					labels {
-						model: "%s"
-						critical_pools: %s
-					}
-					environment: ENVIRONMENT_STAGING
-				}
-			}`,
-			ptext,
-			dut.id, dut.hostname, dut.model, dut.pool,
-		)
+	for id, dut := range duts {
+		if id == 0 {
+			ptext = fmt.Sprintf(dutFmt, dut.hostname, dut.id, dut.pool, dut.model)
+		} else {
+			ptext = fmt.Sprintf("%s%s", ptext, fmt.Sprintf(dutFmt, dut.hostname, dut.id, dut.pool, dut.model))
+		}
 	}
 	return []byte(ptext)
 }
