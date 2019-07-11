@@ -141,6 +141,24 @@
       "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "09c2bd68_e3d93984",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-11T21:18:56Z",
+      "side": 1,
+      "message": "I\u0027m not sure how unnecessary whitespace is related to this issues, the issue is that \u0026nspb is being reated as a literal string by jinja.",
+      "parentUuid": "c3d4ae01_dee4881e",
+      "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
