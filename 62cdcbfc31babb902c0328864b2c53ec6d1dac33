@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45a2cc21_b0bcd7bb",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-11T19:30:44Z",
+      "side": 1,
+      "message": "these variables used to be a layer of indirection to support the if statement in L82 in the Base version. We no longer have the if statement. Would inlining these variables make the code simpler?",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec9e534d_9fea4af2",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-11T19:30:44Z",
+      "side": 1,
+      "message": "should this be \n\n  assert flake_issue.issue_id !\u003d culprit_flake_issue.issue_id, ...\n\nin the very beginning of this func?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 77
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bb374a2_f9da08a7",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-11T19:30:44Z",
+      "side": 1,
+      "message": "will findit re-merge it again if human un-merged it?",
+      "range": {
+        "startLine": 153,
+        "startChar": 44,
+        "endLine": 153,
+        "endChar": 67
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
