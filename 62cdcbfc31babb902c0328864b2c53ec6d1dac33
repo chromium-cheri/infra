@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "d5f23aaa_bf039ef6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-11T20:25:21Z",
+      "side": 1,
+      "message": "sp",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "45a2cc21_b0bcd7bb",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 1
@@ -16,6 +39,29 @@
       "range": {
         "startLine": 88,
         "startChar": 2,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7720cf6a_14c1e7bc",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-11T20:25:21Z",
+      "side": 1,
+      "message": "I wonder whether we need these lines now that we don\u0027t have 2 cases. Do you think the names help readability of the code below?",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
         "endLine": 91,
         "endChar": 47
       },
