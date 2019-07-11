@@ -482,6 +482,7 @@ func TestPruneExpiredDrones(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := []*entities.Drone{
+		{ID: "jakuri", Expiration: now},
 		{ID: "harvestasha", Expiration: now.Add(time.Minute)},
 	}
 	assertSameDrones(t, want, d)

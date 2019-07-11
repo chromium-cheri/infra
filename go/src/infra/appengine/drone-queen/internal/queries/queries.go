@@ -187,6 +187,9 @@ func PruneExpiredDrones(ctx context.Context, now time.Time) error {
 	if err := datastore.GetAll(ctx, q, &d); err != nil {
 		return errors.Annotate(err, "prune expired drones: get drones").Err()
 	}
+	// Allow a grace period in case a drone's clock is slightly behind.
+	const gracePeriod = time.Second
+	now = now.Add(-gracePeriod)
 	for _, d := range d {
 		if d.Expiration.After(now) {
 			continue
