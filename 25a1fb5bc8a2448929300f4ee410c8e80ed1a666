@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c6e39ea5_eb3e68bd",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-11T22:15:06Z",
+      "side": 1,
+      "message": "Done. I decided to just replace this whole function with this.clientLogger instead for now.",
+      "parentUuid": "c37437cf_cfa8d124",
+      "revId": "25a1fb5bc8a2448929300f4ee410c8e80ed1a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "295359ca_f264660d",
         "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
         "patchSetId": 3
@@ -30,6 +48,42 @@
       "writtenOn": "2019-07-11T21:58:05Z",
       "side": 1,
       "message": "I wonder if, instead of using an Event to propagate this state change, it would be cleaner to use Redux actions instead?\n\nI think that would mean doing `store.dispatch(issue.fetchIssueList())` here, which would imply that `queryParams` and `projectName` would be stored in the Redux store instead of passed in as properties to mr-list-page.\n\nI guess that would also cause mr-app to need to dispatch an action to update those fields in the store instead of setting the properties manually.",
+      "revId": "25a1fb5bc8a2448929300f4ee410c8e80ed1a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7144d20_e8451b0f",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-11T22:15:06Z",
+      "side": 1,
+      "message": "I considered that, but I\u0027ve been trying to avoid using Redux on Monorail\u0027s header for now because it uses on the EZT pages where the state will not be populated in the same way as the rest of the app. I don\u0027t think it\u0027d make a difference in this case, but it sort of made me lean against that approach slightly. \n\nI\u0027m okay to keep thinking looking for ways to do this better",
+      "parentUuid": "295359ca_f264660d",
+      "revId": "25a1fb5bc8a2448929300f4ee410c8e80ed1a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03326971_9847ee6e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-11T22:15:06Z",
+      "side": 1,
+      "message": "I\u0027d definitely like this to use Redux eventually, but I\u0027ve been avoiding using Redux on Monorail\u0027s header for now because it uses on the EZT pages where the state will not be populated in the same way as the rest of the app. I don\u0027t think it\u0027d make a difference in this case, but it sort of made me lean against that approach slightly for now. \n\nAdded a TODO to replace this with Redux in the future for now.",
+      "parentUuid": "295359ca_f264660d",
       "revId": "25a1fb5bc8a2448929300f4ee410c8e80ed1a666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +104,24 @@
       "revId": "25a1fb5bc8a2448929300f4ee410c8e80ed1a666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0abc4d1_9b3609b0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-11T22:15:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be3b21b7_df2fe17d",
+      "revId": "25a1fb5bc8a2448929300f4ee410c8e80ed1a666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
