@@ -301,9 +301,17 @@ func TestAgent_draining_reports_lame_duck_mode(t *testing.T) {
 
 	// Set up agent.
 	c := newSpyClient()
+	c.res.AssignedDuts = []string{"ryza"}
 	a.Client = c
 	f := newStateSpyFactory()
 	a.wrapStateFunc = f.wrapState
+	b := bot.NewFakeBot()
+	b.DrainFunc = func(*bot.FakeBot) error { return nil }
+	started := make(chan struct{})
+	a.startBotFunc = func(bot.Config) (bot.Bot, error) {
+		close(started)
+		return b, nil
+	}
 
 	// Start running.
 	ctx := context.Background()
@@ -314,6 +322,11 @@ func TestAgent_draining_reports_lame_duck_mode(t *testing.T) {
 		close(done)
 	}()
 
+	select {
+	case <-started:
+	case <-time.After(time.Second):
+		t.Fatalf("agent did not start bot")
+	}
 	drain()
 drainEvents:
 	for {
@@ -324,11 +337,16 @@ drainEvents:
 		}
 	}
 	t.Run("agent reports lame duck", func(t *testing.T) {
-		res := <-c.reports
-		if got := res.LoadIndicators.DutCapacity; got != 0 {
-			t.Errorf("agent reported DutCapacity %v; want 0", got)
+		select {
+		case res := <-c.reports:
+			if got := res.LoadIndicators.DutCapacity; got != 0 {
+				t.Errorf("agent reported DutCapacity %v; want 0", got)
+			}
+		case <-time.After(time.Second):
+			t.Errorf("agent did not call ReportDrone")
 		}
 	})
+	b.Stop()
 	t.Run("agent exits", func(t *testing.T) {
 		select {
 		case <-done:

@@ -65,11 +65,11 @@ type stateInterface interface {
 // Run runs the agent until it is canceled via the context.
 func (a *Agent) Run(ctx context.Context) {
 	for {
-		if err := a.runOnce(ctx); err != nil {
-			log.Printf("Lost drone assignment: %v", err)
-		}
 		if draining.IsDraining(ctx) || ctx.Err() != nil {
 			return
+		}
+		if err := a.runOnce(ctx); err != nil {
+			log.Printf("Lost drone assignment: %v", err)
 		}
 	}
 }
