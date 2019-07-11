@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6ef5f6fb_a7215864",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-11T22:20:59Z",
+      "side": 1,
+      "message": "you can avoid additional hashmap and associated hashing by using 2 slices instead.\n\nworkers :\u003d make([]struct{w *Worker}, len(idelWorkers))    // could be avoided, if map iteration was deterministic like in C++.\nmatches :\u003d make([][]matchListItem,   len(idelWorkers))\n\ni :\u003d 0\nwg :\u003d sync.WorkGroup{}\nfor _, w :\u003d range idleWorkers {\n  workers[i] \u003d w\n  wg.Add(1)\n  go func (...){\n    matches[i] \u003d computeWorkerMatch(w, ...)\n    wg.Done(1)\n  }(i, w)\n  i++\n}\nwg.Wait()\n\nfor i, w :\u003d range workers {\n  // use matches[i] \n}\n\n\n(if you do this, i\u0027m curios how much faster/slower it becomes)",
+      "range": {
+        "startLine": 224,
+        "startChar": 1,
+        "endLine": 224,
+        "endChar": 77
+      },
+      "revId": "26dfd6fd49cf773d7c1ccb8d45bd9994dc38ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a79bde9b_f704815c",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-11T22:20:59Z",
+      "side": 1,
+      "message": "minor: I think unbuffered channel should work even better, since send/recv from it faster in Go and in your case you don\u0027t lose in concurrency anyhow.",
+      "range": {
+        "startLine": 229,
+        "startChar": 30,
+        "endLine": 229,
+        "endChar": 52
+      },
+      "revId": "26dfd6fd49cf773d7c1ccb8d45bd9994dc38ff3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
