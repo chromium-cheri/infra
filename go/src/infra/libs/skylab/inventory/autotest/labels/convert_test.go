@@ -48,6 +48,7 @@ peripherals: {
 os_type: 2
 model: "modelval"
 sku: "skuval"
+brand: "HOMH"
 ec_type: 1
 cts_cpu: 1
 cts_cpu: 2
@@ -101,6 +102,7 @@ var fullLabels = []string{
 	"cts_cpu_x86",
 	"detachablebase",
 	"device-sku:skuval",
+	"brand-code:HOMH",
 	"ec:cros",
 	"flashrom",
 	"gpu_family:gpufamilyval",
