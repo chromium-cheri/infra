@@ -79,28 +79,22 @@ def _MergeFlakeIssuesAndUpdateMonorail(culprit, culprit_flake_issue,
                  culprit_flake_issue.issue_id, flake_issue.issue_id)
     return None, None
 
-  if (monorail_util.WasCreatedByFindit(culprit_monorail_issue) and
-      not monorail_util.WasCreatedByFindit(flake_monorail_issue)):
-    # If the flake's Monorail bug was created by a human while the bug already
-    # associated with the culprit is that of Findit, merge into the human-
-    # created bug.
-    duplicate_monorail_issue = culprit_monorail_issue
-    destination_monorail_issue = flake_monorail_issue
-    duplicate_flake_issue = culprit_flake_issue
-    destination_flake_issue = flake_issue
-  else:
-    # In all other cases (both created by humans or both created by Findit,
-    # etc.), merge into the culprit's bug (first-come-first-serve).
-    duplicate_monorail_issue = flake_monorail_issue
-    destination_monorail_issue = culprit_monorail_issue
-    duplicate_flake_issue = flake_issue
-    destination_flake_issue = culprit_flake_issue
+  # Always uses the culprit's bug as the merge destination. Because
+  # 1. A comment can easily be added to the merged bug explaining the
+  #   reason when merge it, but cannot do it for the merge destination.
+  # 2. The culprit bug already has comments about the culprit and has also
+  #   been assigned to the culprit owner, while nowhere in the flake bug has
+  #   mentioned the culprit.
+  duplicate_monorail_issue = flake_monorail_issue
+  destination_monorail_issue = culprit_monorail_issue
+  duplicate_flake_issue = flake_issue
+  destination_flake_issue = culprit_flake_issue
 
   assert duplicate_flake_issue.key != destination_flake_issue.key, (
       'Merging FlakeIssue into itself! {}'.format(duplicate_flake_issue.key))
 
   # Include a comment for why the merge is taking place.
-  comment = issue_generator.GenerateDuplicateComment(culprit.commit_position)
+  comment = issue_generator.GenerateDuplicateComment(culprit)
 
   # Merge in Monorail.
   try:
