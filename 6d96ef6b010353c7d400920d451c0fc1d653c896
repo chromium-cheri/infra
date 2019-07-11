@@ -1,0 +1,293 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d2843e2b_cd105f51",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "\"provides interfaces\" \n\nwhich can be implemented by fakes, for testing purposes.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "827dad04_318ef985",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "Begin docstrings with the name of the exported symbol, so that godoc will recognize it.\n\n// Client manages ...\n\nSame below.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b9943887_b2274e08",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "end sentence with .",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "052736a3_e4f388f6",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "Docstring is confusing here and has wrong level of detail (e.g. attempts to describe the potential uses of methods rather than the methods themselves.\n\nAdequate and clearer would just be\n\n// Message describes behaviors of a pubsub message.\n\nFurther details can go on the individual methods if necessary.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe095bdc_55bb967c",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "not very clear.\n\n// Filter is a set of attribute key-values that must be present a message in order to be received by a subscriber.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d693732_560831e7",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "I believe this file is providing an implementation of the interfaces you defined in the other file.\n\nIf so, it would make more sense in a separate package.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c574674f_8b9d6a40",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "Don\u0027t have duplicate package docstrings.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "199ca4d1_53e08fcb",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "This should not be an exported type. Clients of this library should interact with only Message, Subscription, and your other interface types, not their concrete implementations.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35e05132_359cea31",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "missing space after //\n\nsufficient would be:\n\n// ID is a unique message identifier.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c18166c_a55cc5ea",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "// NewMessage creates a Message.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6cd5363f_a8769ab4",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "should return Message, not *RealMessage",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f10d4650_4a0fa748",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "same comment about not exporting concrete impementations.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e8e7ad_e94cfa23",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "no need for else, since above block is returning",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2632e62e_4215653a",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "no need for else",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c37d4b5_e07f58e2",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "should return Client",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ffb11b_54e20e92",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "What does this do? The name is cryptic and it has no docstring.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7348e0cf_17f0a625",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T21:21:57Z",
+      "side": 1,
+      "message": "The Ack calling and match filtering don\u0027t belong inside your Subscription implementation; they add significant logic and complexity to what should be a thin wrapper around the reference implementation, and causes this Receive method to behave significantly differently from the reference implementaiton (particularly, the fact that it calls Ack on messages).",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
