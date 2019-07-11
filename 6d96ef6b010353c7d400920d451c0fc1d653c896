@@ -72,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "26c18120_2056679a",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T23:15:22Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware godoc allows it. Still, we don\u0027t use that style within the chops codebase, so for consistency drop the article.",
+      "parentUuid": "ef73c8f0_09b6501a",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b9943887_b2274e08",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
         "patchSetId": 5
