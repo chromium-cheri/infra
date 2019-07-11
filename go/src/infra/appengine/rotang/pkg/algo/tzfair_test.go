@@ -1,6 +1,7 @@
 package algo
 
 import (
+	"context"
 	"infra/appengine/rotang"
 	"testing"
 	"time"
@@ -406,13 +407,15 @@ func TestGenerateTZFair(t *testing.T) {
 		t.Fatalf("as.Fetch(%q) failed: %v", "TZFair", err)
 	}
 
+	ctx := context.Background()
+
 	for _, tst := range tests {
 		var members []rotang.Member
 		for _, m := range tst.members {
 			tst.cfg.Members = append(tst.cfg.Members, stringToShiftMembers(m.members, "Test Shift")...)
 			members = append(members, stringToMembers(m.members, m.TZ)...)
 		}
-		shifts, err := generator.Generate(tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name), members, tst.numShifts)
+		shifts, err := generator.Generate(ctx, tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name), members, tst.numShifts)
 		if got, want := (err != nil), tst.fail; got != want {
 			t.Errorf("%s: Generate(_) = %t want: %t, err: %v", tst.name, got, want, err)
 			continue

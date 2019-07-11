@@ -5,6 +5,7 @@
 package algo
 
 import (
+	"context"
 	"infra/appengine/rotang"
 	"sort"
 	"time"
@@ -50,10 +51,10 @@ func NewFair() *Fair {
 // If no previous shifts are provided members are selected randomly.
 //
 // See the tests for further examples of how members are selected.
-func (f *Fair) Generate(sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
+func (f *Fair) Generate(ctx context.Context, sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
 	if len(previous) < 1 {
 		Random(members)
-		return MakeShifts(sc, start, HandleShiftMembers(sc, members), shiftsToSchedule), nil
+		return MakeShifts(ctx, sc, start, HandleShiftMembers(sc, members), shiftsToSchedule), nil
 	}
 
 	start = previous[len(previous)-1].EndTime
@@ -65,7 +66,7 @@ func (f *Fair) Generate(sc *rotang.Configuration, start time.Time, previous []ro
 		membersByShift[i] = makeFair(membersByShift[i], entriesByShift[i])
 	}
 
-	return MakeShifts(sc, start, membersByShift, shiftsToSchedule), nil
+	return MakeShifts(ctx, sc, start, membersByShift, shiftsToSchedule), nil
 }
 
 // Name returns the name of the Generator.

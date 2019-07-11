@@ -5,6 +5,7 @@
 package algo
 
 import (
+	"context"
 	"infra/appengine/rotang"
 	"time"
 )
@@ -26,12 +27,12 @@ func (r *RandomGen) TZConsider() bool {
 }
 
 // Generate generates shifts usings members at random.
-func (r *RandomGen) Generate(sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
+func (r *RandomGen) Generate(ctx context.Context, sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
 	Random(members)
 	if len(previous) > 0 {
 		start = previous[len(previous)-1].EndTime
 	}
-	return MakeShifts(sc, start, HandleShiftMembers(sc, members), shiftsToSchedule), nil
+	return MakeShifts(ctx, sc, start, HandleShiftMembers(sc, members), shiftsToSchedule), nil
 }
 
 // Name returns the name of this Generator.

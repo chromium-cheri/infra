@@ -8,6 +8,7 @@
 package algo
 
 import (
+	"context"
 	"infra/appengine/rotang"
 	"math/rand"
 	"testing"
@@ -108,9 +109,11 @@ func TestGenerateFairRandom(t *testing.T) {
 		t.Fatalf("as.Fetch(%q) failed: %v", "Fair", err)
 	}
 
+	ctx := context.Background()
+
 	for _, tst := range tests {
 		tst.cfg.Members = stringToShiftMembers(tst.members, tst.cfg.Config.Shifts.Shifts[0].Name)
-		shifts, err := generator.Generate(tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name), stringToMembers(tst.members, mtvTime), tst.numShifts)
+		shifts, err := generator.Generate(ctx, tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name), stringToMembers(tst.members, mtvTime), tst.numShifts)
 		if got, want := (err != nil), tst.fail; got != want {
 			t.Errorf("%s: Generate(_) = %t want: %t, err: %v", tst.name, got, want, err)
 			continue
@@ -348,9 +351,11 @@ func TestGenerateRandom(t *testing.T) {
 		t.Fatalf("as.Fetch(%q) failed: %v", "Random", err)
 	}
 
+	ctx := context.Background()
+
 	for _, tst := range tests {
 		tst.cfg.Members = stringToShiftMembers(tst.members, tst.cfg.Config.Shifts.Shifts[0].Name)
-		shifts, err := generator.Generate(tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name), stringToMembers(tst.members, mtvTime), tst.numShifts)
+		shifts, err := generator.Generate(ctx, tst.cfg, tst.start, stringToShifts(tst.previous, tst.cfg.Config.Shifts.Shifts[0].Name), stringToMembers(tst.members, mtvTime), tst.numShifts)
 		if got, want := (err != nil), tst.fail; got != want {
 			t.Errorf("%s: Generate(_) = %t want: %t, err: %v", tst.name, got, want, err)
 		}

@@ -1,6 +1,7 @@
 package algo
 
 import (
+	"context"
 	"infra/appengine/rotang"
 	"sort"
 	"time"
@@ -21,7 +22,7 @@ func NewTZFair() *TZFair {
 }
 
 // Generate generates rotations fairly per time-zone.
-func (t *TZFair) Generate(sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
+func (t *TZFair) Generate(ctx context.Context, sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
 	// Turns []rotang.Member into [][]rotang.Member with a slice of members per TZ.
 	// The reason for not using a map here is to have the order of TZs consistent.
 	sort.Slice(members, func(i, j int) bool {
@@ -46,7 +47,7 @@ func (t *TZFair) Generate(sc *rotang.Configuration, start time.Time, previous []
 
 	var perTZShifts [][]rotang.ShiftEntry
 	for _, ms := range tzMembers {
-		shifts, err := fairGen.Generate(&scCopy, start, previous, ms, shiftsToSchedule)
+		shifts, err := fairGen.Generate(ctx, &scCopy, start, previous, ms, shiftsToSchedule)
 		if err != nil {
 			return nil, err
 		}

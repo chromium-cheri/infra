@@ -234,7 +234,7 @@ type ShiftStorer interface {
 // RotaGenerator is used to generate oncall rotations.
 type RotaGenerator interface {
 	Name() string
-	Generate(sc *Configuration, start time.Time, previous []ShiftEntry, members []Member, shiftsToSchedule int) ([]ShiftEntry, error)
+	Generate(ctx context.Context, sc *Configuration, start time.Time, previous []ShiftEntry, members []Member, shiftsToSchedule int) ([]ShiftEntry, error)
 	TZConsider() bool
 }
 

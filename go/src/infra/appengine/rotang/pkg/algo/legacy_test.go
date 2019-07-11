@@ -5,6 +5,7 @@
 package algo
 
 import (
+	"context"
 	"testing"
 	"time"
 
@@ -229,8 +230,10 @@ func TestLegacyWithHistory(t *testing.T) {
 
 	l := NewLegacy()
 
+	ctx := context.Background()
+
 	for _, tst := range tests {
-		res, err := l.Generate(tst.cfg, time.Now(), tst.current, tst.members, tst.numShifts)
+		res, err := l.Generate(ctx, tst.cfg, time.Now(), tst.current, tst.members, tst.numShifts)
 		if got, want := (err != nil), tst.fail; got != want {
 			t.Errorf("%s: Generate() = %t want: %t, err: %v", tst.name, got, want, err)
 			continue
@@ -758,11 +761,11 @@ func TestLegacyNoHistory(t *testing.T) {
 					EndTime:   midnight.Add(5*fullDay + 12*time.Hour),
 					OnCall: []rotang.ShiftMember{
 						{
-							Email:     "bbtest@google.com",
+							Email:     "aatest@google.com",
 							ShiftName: "MTV shift",
 						},
 						{
-							Email:     "cctest@google.com",
+							Email:     "bbtest@google.com",
 							ShiftName: "MTV shift",
 						},
 					},
@@ -787,8 +790,10 @@ func TestLegacyNoHistory(t *testing.T) {
 
 	l := NewLegacy()
 
+	ctx := context.Background()
+
 	for _, tst := range tests {
-		res, err := l.Generate(tst.cfg, tst.start, nil, tst.members, tst.numShifts)
+		res, err := l.Generate(ctx, tst.cfg, tst.start, nil, tst.members, tst.numShifts)
 		if got, want := (err != nil), tst.fail; got != want {
 			t.Errorf("%s: Generate() = %t want: %t, err: %v", tst.name, got, want, err)
 			continue

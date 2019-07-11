@@ -43,6 +43,9 @@ func (h *State) scheduleShifts(ctx *router.Context, cfg *rotang.Configuration, t
 		return status.Errorf(codes.InvalidArgument, "no shifts configured for rota: %q", cfg.Config.Name)
 	}
 	shifts, err := h.shiftStore(ctx.Context).ShiftsFromTo(ctx.Context, cfg.Config.Name, t, time.Time{})
+	if err != nil && status.Code(err) != codes.NotFound {
+		return err
+	}
 	if len(shifts)/len(cfg.Config.Shifts.Shifts) > cfg.Config.Expiration {
 		logging.Infof(ctx.Context, "still enough shifts scheduled for rota: %q", cfg.Config.Name)
 		return nil
@@ -59,10 +62,19 @@ func (h *State) scheduleShifts(ctx *router.Context, cfg *rotang.Configuration, t
 		}
 		ms = append(ms, *rm)
 	}
-	ss, err := g.Generate(cfg, t, shifts, ms, cfg.Config.ShiftsToSchedule)
+
+	allShifts, err := h.shiftStore(ctx.Context).AllShifts(ctx.Context, cfg.Config.Name)
 	if err != nil {
 		return err
 	}
+
+	logging.Warningf(ctx.Context, "Before: g.Generate(%s, %v, %v, %v, %d)", cfg.Config.Name, t, allShifts, ms, cfg.Config.ShiftsToSchedule)
+	logging.Warningf(ctx.Context, "Generator: %v", cfg.Config.Shifts.Generator)
+	ss, err := g.Generate(ctx.Context, cfg, t, allShifts, ms, cfg.Config.ShiftsToSchedule)
+	if err != nil {
+		return err
+	}
+	logging.Warningf(ctx.Context, "After: g.Generate: %v", ss)
 
 	// TODO(olakar): Remove this when rotation TZ is implemented.
 	cfg.Config.Shifts.TZ = *mtvTime
@@ -77,25 +89,26 @@ func (h *State) scheduleShifts(ctx *router.Context, cfg *rotang.Configuration, t
 		}
 		logging.Infof(ctx.Context, "modifier: %q applied to generated shifts for rota: %q", m, cfg.Config.Name)
 	}
+	logging.Warningf(ctx.Context, "After Modify: %v", ss)
 
 	if err := h.shiftStore(ctx.Context).AddShifts(ctx.Context, cfg.Config.Name, ss); err != nil {
 		return err
 	}
-	resShifts, err := h.calendar.CreateEvent(ctx, cfg, ss, h.IsProduction())
-	if err != nil {
-		return err
-	}
+	// resShifts, err := h.calendar.CreateEvent(ctx, cfg, ss, h.IsProduction())
+	// if err != nil {
+	// 		return err
+	// }
 
-	shiftStore := h.shiftStore(ctx.Context)
-	for _, s := range resShifts {
-		s.Comment = genComment
-		if s.EvtID == "" {
-			logging.Warningf(ctx.Context, "scheduleShifts: No EvtID recieved for shift: %v", s)
-		}
-		if err := shiftStore.UpdateShift(ctx.Context, cfg.Config.Name, &s); err != nil {
-			return err
-		}
-	}
+	//shiftStore := h.shiftStore(ctx.Context)
+	//for _, s := range resShifts {
+	//		s.Comment = genComment
+	//		if s.EvtID == "" {
+	//			logging.Warningf(ctx.Context, "scheduleShifts: No EvtID recieved for shift: %v", s)
+	//		}
+	//		if err := shiftStore.UpdateShift(ctx.Context, cfg.Config.Name, &s); err != nil {
+	//			return err
+	//		}
+	//	}
 	logging.Infof(ctx.Context, "scheduling of shifts for rota: %q successful", cfg.Config.Name)
 	return nil
 }

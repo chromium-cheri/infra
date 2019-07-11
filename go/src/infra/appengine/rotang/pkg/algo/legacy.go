@@ -5,6 +5,7 @@
 package algo
 
 import (
+	"context"
 	"infra/appengine/rotang"
 	"sort"
 	"time"
@@ -47,7 +48,7 @@ func (l *Legacy) TZConsider() bool {
 
 // Generate tries to be similar to the legacy rotation script generator. In short it just produces a list of all members split into PDT members and others.
 // It then schedules shifts with PDT members first before dipping into the others pool.
-func (l *Legacy) Generate(sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
+func (l *Legacy) Generate(ctx context.Context, sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
 	if len(previous) > 0 {
 		start = previous[len(previous)-1].EndTime
 	}
@@ -67,5 +68,5 @@ func (l *Legacy) Generate(sc *rotang.Configuration, start time.Time, previous []
 		membersByShift[i] = append(usMembers, otherMembers...)
 	}
 
-	return MakeShifts(sc, start, membersByShift, shiftsToSchedule), nil
+	return MakeShifts(ctx, sc, start, membersByShift, shiftsToSchedule), nil
 }

@@ -1,9 +1,12 @@
 package algo
 
 import (
+	"context"
 	"infra/appengine/rotang"
 	"sort"
 	"time"
+
+	"go.chromium.org/luci/common/logging"
 )
 
 // TZRecent implements a rota Generator scheduling members according to their timezones.
@@ -18,7 +21,7 @@ func NewTZRecent() *TZRecent {
 }
 
 // Generate generates rotations fairly per time-zone.
-func (t *TZRecent) Generate(sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
+func (t *TZRecent) Generate(ctx context.Context, sc *rotang.Configuration, start time.Time, previous []rotang.ShiftEntry, members []rotang.Member, shiftsToSchedule int) ([]rotang.ShiftEntry, error) {
 	// Turns []rotang.Member into [][]rotang.Member with a slice of members per TZ.
 	// The reason for not using a map here is to have the order of TZs consistent.
 	sort.Slice(members, func(i, j int) bool {
@@ -42,12 +45,17 @@ func (t *TZRecent) Generate(sc *rotang.Configuration, start time.Time, previous 
 	recentGen := NewRecent()
 
 	var perTZShifts [][]rotang.ShiftEntry
-	for _, ms := range tzMembers {
-		shifts, err := recentGen.Generate(&scCopy, start, previous, ms, shiftsToSchedule)
+	for idx, ms := range tzMembers {
+		logging.Infof(ctx, "idx: %d members: %v", idx, ms)
+		shifts, err := recentGen.Generate(ctx, &scCopy, start, previous, ms, shiftsToSchedule)
 		if err != nil {
 			return nil, err
 		}
+		logging.Infof(ctx, "idx: %d adding: %v in to perTZShifts", idx, shifts)
 		perTZShifts = append(perTZShifts, shifts)
+	}
+	for idx, shifts := range perTZShifts {
+		logging.Infof(ctx, "idx: %d shifts: %v", idx, shifts)
 	}
 	return tzSlice(perTZShifts)
 }

@@ -35,6 +35,10 @@ func New(credFunc func(*router.Context) (*http.Client, error)) *Calendar {
 
 // CreateEvent creates new calendar events from the provided ShiftEntries.
 func (c *Calendar) CreateEvent(ctx *router.Context, cfg *rotang.Configuration, shifts []rotang.ShiftEntry, sendUpdates bool) ([]rotang.ShiftEntry, error) {
+
+	return shifts, nil
+
+	/* Temporarily disabled while troubleshooting
 	if err := ctx.Context.Err(); err != nil {
 		return nil, err
 	}
@@ -69,6 +73,7 @@ func (c *Calendar) CreateEvent(ctx *router.Context, cfg *rotang.Configuration, s
 	return eventsToShifts(ctx.Context, &gcal.Events{
 		Items: resEvt,
 	}, cfg.Config.Name, &cfg.Config.Shifts)
+	*/
 }
 
 // Event returns the information about the provided shift from the associated calendar event.
@@ -405,6 +410,8 @@ func calToTime(calTime *gcal.EventDateTime) (time.Time, error) {
 
 // UpdateEvent updates the calendar event with information from the provided updated shift.
 func (c *Calendar) UpdateEvent(ctx *router.Context, cfg *rotang.Configuration, updated *rotang.ShiftEntry) (*rotang.ShiftEntry, error) {
+	return updated, nil
+	/* Temporarly removing while troubleshooting.
 	if err := ctx.Context.Err(); err != nil {
 		return nil, err
 	}
@@ -444,10 +451,13 @@ func (c *Calendar) UpdateEvent(ctx *router.Context, cfg *rotang.Configuration, u
 
 	res := shifts[0]
 	return &res, err
+	*/
 }
 
 // DeleteEvent deletes the calendar event matching the provided shift.
 func (c *Calendar) DeleteEvent(ctx *router.Context, cfg *rotang.Configuration, shift *rotang.ShiftEntry) error {
+	return nil
+	/* Temporarily removing while troubleshooting.
 	if err := ctx.Context.Err(); err != nil {
 		return err
 	}
@@ -462,4 +472,5 @@ func (c *Calendar) DeleteEvent(ctx *router.Context, cfg *rotang.Configuration, s
 	}
 
 	return cal.Events.Delete(cfg.Config.Calendar, shift.EvtID).Do()
+	*/
 }

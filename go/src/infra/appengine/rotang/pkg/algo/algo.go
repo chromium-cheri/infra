@@ -6,11 +6,13 @@
 package algo
 
 import (
+	"context"
 	"math/rand"
 	"time"
 
 	"infra/appengine/rotang"
 
+	"go.chromium.org/luci/common/logging"
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 )
@@ -182,7 +184,7 @@ func HandleShiftMembers(sc *rotang.Configuration, cm []rotang.Member) [][]rotang
 // and split shifts.
 //
 // Eg. Members ["A", "B", "C", "D"] with shiftsToSchedule == 8 -> []rotang.ShiftEntry{"A", "B", "C", "D"}
-func MakeShifts(sc *rotang.Configuration, start time.Time, membersByShift [][]rotang.Member, shiftsToSchedule int) []rotang.ShiftEntry {
+func MakeShifts(ctx context.Context, sc *rotang.Configuration, start time.Time, membersByShift [][]rotang.Member, shiftsToSchedule int) []rotang.ShiftEntry {
 	var res []rotang.ShiftEntry
 	perShiftIdx := make([]int, len(sc.Config.Shifts.Shifts))
 	for i := 0; i < shiftsToSchedule; i++ {
@@ -205,12 +207,14 @@ func MakeShifts(sc *rotang.Configuration, start time.Time, membersByShift [][]ro
 				propMember := shiftMembers[0]
 				shiftMembers = shiftMembers[1:]
 				if PersonalOutage(shiftStart, sc.Config.Shifts.Length, sc.Config.Shifts.Shifts[shiftIdx].Duration, propMember) {
+					perShiftIdx[shiftIdx]++
 					continue
 				}
 				se.OnCall = append(se.OnCall, rotang.ShiftMember{
 					Email:     propMember.Email,
 					ShiftName: shift.Name,
 				})
+				logging.Infof(ctx, "se.OnCall: %v", se.OnCall)
 				perShiftIdx[shiftIdx]++
 				oncallIdx++
 			}
