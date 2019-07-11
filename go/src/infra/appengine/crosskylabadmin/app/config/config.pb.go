@@ -470,7 +470,14 @@ type Inventory struct {
 	// inventory.
 	DutInfoCacheValidity *duration.Duration `protobuf:"bytes,9,opt,name=dut_info_cache_validity,json=dutInfoCacheValidity,proto3" json:"dut_info_cache_validity,omitempty"`
 	// update_limit_per_minute is used to rate limit some inventory updates.
-	UpdateLimitPerMinute int32    `protobuf:"varint,10,opt,name=update_limit_per_minute,json=updateLimitPerMinute,proto3" json:"update_limit_per_minute,omitempty"`
+	UpdateLimitPerMinute int32 `protobuf:"varint,10,opt,name=update_limit_per_minute,json=updateLimitPerMinute,proto3" json:"update_limit_per_minute,omitempty"`
+	// Git project containing the device config.
+	DeviceConfigProject string `protobuf:"bytes,11,opt,name=device_config_project,json=deviceConfigProject,proto3" json:"device_config_project,omitempty"`
+	// Git branch from the device config project to be used.
+	DeviceConfigBranch string `protobuf:"bytes,12,opt,name=device_config_branch,json=deviceConfigBranch,proto3" json:"device_config_branch,omitempty"`
+	// The device config file path.
+	// e.g. deviceconfig/generated/device_configs.cfg
+	DeviceConfigPath     string   `protobuf:"bytes,13,opt,name=device_config_path,json=deviceConfigPath,proto3" json:"device_config_path,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
 	XXX_sizecache        int32    `json:"-"`
@@ -570,6 +577,27 @@ func (m *Inventory) GetUpdateLimitPerMinute() int32 {
 		return m.UpdateLimitPerMinute
 	}
 	return 0
+}
+
+func (m *Inventory) GetDeviceConfigProject() string {
+	if m != nil {
+		return m.DeviceConfigProject
+	}
+	return ""
+}
+
+func (m *Inventory) GetDeviceConfigBranch() string {
+	if m != nil {
+		return m.DeviceConfigBranch
+	}
+	return ""
+}
+
+func (m *Inventory) GetDeviceConfigPath() string {
+	if m != nil {
+		return m.DeviceConfigPath
+	}
+	return ""
 }
 
 type PoolBalancer struct {
