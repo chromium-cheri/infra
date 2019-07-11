@@ -23,6 +23,76 @@
       "revId": "7ebb7f275ca95af798ee9c0723c52dff26a9867d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7c1d862c_9975ad37",
+        "filename": "go/src/infra/qscheduler/qslib/profiler/profiler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-11T00:35:26Z",
+      "side": 1,
+      "message": "\u003e \"interation\" is a possible misspelling of \"iteration\" or \"interaction\".\n\nPlease Fix",
+      "parentUuid": "dbaa6e24_cd5405ae",
+      "range": {
+        "startLine": 92,
+        "startChar": 46,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "revId": "7ebb7f275ca95af798ee9c0723c52dff26a9867d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c666d1_21425bec",
+        "filename": "go/src/infra/qscheduler/qslib/profiler/profiler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-11T00:35:26Z",
+      "side": 1,
+      "message": "size",
+      "range": {
+        "startLine": 107,
+        "startChar": 20,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "7ebb7f275ca95af798ee9c0723c52dff26a9867d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "847f9d46_1063d4b7",
+        "filename": "go/src/infra/qscheduler/qslib/profiler/profiler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-11T00:35:26Z",
+      "side": 1,
+      "message": "is preemption a requirement for parallel CQ?",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 40
+      },
+      "revId": "7ebb7f275ca95af798ee9c0723c52dff26a9867d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
