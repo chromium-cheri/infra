@@ -177,6 +177,24 @@
       "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6da14ba6_33fba8de",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-11T21:43:41Z",
+      "side": 1,
+      "message": "Thanks! That worked, uploading another CL.",
+      "parentUuid": "d4fa1dcd_f8819cf1",
+      "revId": "8576b1c90b9d24c01ebe74f17049405cc2824caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
