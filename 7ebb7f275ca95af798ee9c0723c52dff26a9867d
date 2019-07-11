@@ -50,6 +50,30 @@
     },
     {
       "key": {
+        "uuid": "87934c36_5b7d59e7",
+        "filename": "go/src/infra/qscheduler/qslib/profiler/profiler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T00:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c1d862c_9975ad37",
+      "range": {
+        "startLine": 92,
+        "startChar": 46,
+        "endLine": 92,
+        "endChar": 56
+      },
+      "revId": "7ebb7f275ca95af798ee9c0723c52dff26a9867d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9c666d1_21425bec",
         "filename": "go/src/infra/qscheduler/qslib/profiler/profiler.go",
         "patchSetId": 4
@@ -73,6 +97,30 @@
     },
     {
       "key": {
+        "uuid": "48be623f_aca7843f",
+        "filename": "go/src/infra/qscheduler/qslib/profiler/profiler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T00:46:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9c666d1_21425bec",
+      "range": {
+        "startLine": 107,
+        "startChar": 20,
+        "endLine": 107,
+        "endChar": 21
+      },
+      "revId": "7ebb7f275ca95af798ee9c0723c52dff26a9867d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "847f9d46_1063d4b7",
         "filename": "go/src/infra/qscheduler/qslib/profiler/profiler.go",
         "patchSetId": 4
@@ -93,6 +141,30 @@
       "revId": "7ebb7f275ca95af798ee9c0723c52dff26a9867d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "911df90e_97077496",
+        "filename": "go/src/infra/qscheduler/qslib/profiler/profiler.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T00:46:07Z",
+      "side": 1,
+      "message": "Not required. It\u0027s currently disabled, and swarming doesn\u0027t yet support graceful preemption, so there is more feature work there before we can turn it on.",
+      "parentUuid": "847f9d46_1063d4b7",
+      "range": {
+        "startLine": 106,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 40
+      },
+      "revId": "7ebb7f275ca95af798ee9c0723c52dff26a9867d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
