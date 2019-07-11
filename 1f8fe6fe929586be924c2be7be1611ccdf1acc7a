@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c616ba96_687f8da8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10da92d8_7374d454",
+      "revId": "1f8fe6fe929586be924c2be7be1611ccdf1acc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8eac0e9_954c1c5b",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
         "patchSetId": 2
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "da42e3db_0bef4a71",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8eac0e9_954c1c5b",
+      "revId": "1f8fe6fe929586be924c2be7be1611ccdf1acc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d15b1f8_ff2e6610",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
         "patchSetId": 2
@@ -50,6 +86,24 @@
       "revId": "1f8fe6fe929586be924c2be7be1611ccdf1acc7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46ebe914_4d1c8373",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:00:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d15b1f8_ff2e6610",
+      "revId": "1f8fe6fe929586be924c2be7be1611ccdf1acc7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -16,6 +16,24 @@
       "revId": "c207430fe132be6a36bcdfda3dd7ab6af3264ed7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8eb8021d_548ee7be",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:00:58Z",
+      "side": 1,
+      "message": "Yeah, git-cl descriptions are weird.",
+      "parentUuid": "99aa759e_c5316760",
+      "revId": "c207430fe132be6a36bcdfda3dd7ab6af3264ed7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
