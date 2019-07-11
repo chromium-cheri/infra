@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a53f33e2_248c30ac",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/taskqueue.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-11T23:55:56Z",
+      "side": 1,
+      "message": "hmm, no, if I don\u0027t change it back, tasks[i] is nil and the test reports error...",
+      "parentUuid": "b44003de_5a638bf4",
+      "revId": "7099572901c9e411de294c85914df093d75d758f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f06004b1_44bec5da",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
         "patchSetId": 4
@@ -36,6 +54,24 @@
     },
     {
       "key": {
+        "uuid": "085e5587_6ee5ead1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-11T23:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f06004b1_44bec5da",
+      "revId": "7099572901c9e411de294c85914df093d75d758f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dab3ae65_b4074369",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
         "patchSetId": 4
@@ -50,6 +86,24 @@
       "revId": "7099572901c9e411de294c85914df093d75d758f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958e0cf3_a89197cc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-11T23:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dab3ae65_b4074369",
+      "revId": "7099572901c9e411de294c85914df093d75d758f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
