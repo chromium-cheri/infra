@@ -37,7 +37,7 @@ from model.code_coverage import SummaryCoverageData
 from waterfall import waterfall_config
 
 # List of Gerrit projects that the Code Coverage service supports.
-_PROJECTS_WHITELIST = set(['chromium/src'])
+_PROJECTS_WHITELIST = ('chromium/src', 'libassistant/internal')
 _ALLOWED_GITILES_HOST = set([
     'android.googlesource.com',
     'aomedia.googlesource.com',
@@ -672,8 +672,9 @@ class ProcessCodeCoverageData(BaseHandler):
 
     data = _GetValidatedData(gs_url)
 
-    # Save the data in json.
-    if build.builder.bucket == 'try':
+    # For presubmit coverage, save the whole data in json.
+    if build.builder.bucket in (
+        'try', 'master.tryserver.cast-chromecast-internal.gce'):
       # Assume there is only 1 patch which is true in CQ.
       assert len(build.input.gerrit_changes) == 1, 'Expect only one patchset'
       patch = build.input.gerrit_changes[0]
@@ -700,8 +701,9 @@ class ProcessCodeCoverageData(BaseHandler):
     # the cast and libassistant team.
     if IsInternalInstance():
       return (project in ('cast-chromecast-internal') and
-              bucket in ('libassistant-absolute_coverage') and
-              builder in ('master.tryserver.cast-chromecast-internal.gce'))
+              bucket in ('master.tryserver.cast-chromecast-internal.gce') and
+              builder in ('libassistant-absolute_coverage',
+                          'libassistant-incremental_coverage'))
 
     return (project in ('chromium', 'chrome') and
             bucket in ('coverage', 'ci', 'try') and
@@ -920,8 +922,22 @@ class ServeCodeCoverageData(BaseHandler):
       entity = PresubmitCoverageData.Get(
           server_host=host, change=change, patchset=patchset)
       if not entity:
-        return BaseHandler.CreateError(
-            'Requested coverage data is not found.', 404, allowed_origin='*')
+        # For internal project, git-on-borg support two kinds of host name.
+        # {project-host}.git.corp.google.com and {project-host}.googlesource.com
+        # For gerrit review service, there are also two kinds of host name:
+        # {project-host}-review.git.corp.google.com and
+        # {project-host}-review.googlesource.com
+        # We should try another host if current one failed.
+        if IsInternalInstance():
+          if host.find('googlesource') >= 0:
+            host = host.replace('googlesource', 'git.corp.google')
+          elif host.find('git.corp.google') >= 0:
+            host = host.replace('git.corp.google', 'googlesource')
+          entity = PresubmitCoverageData.Get(
+              server_host=host, change=change, patchset=patchset)
+        if not entity:
+          return BaseHandler.CreateError(
+              'Requested coverage data is not found.', 404, allowed_origin='*')
 
       data = entity.data
       formatted_data = {'files': []}
