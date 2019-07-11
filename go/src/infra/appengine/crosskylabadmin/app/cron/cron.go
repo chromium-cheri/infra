@@ -63,6 +63,12 @@ func pushBotsForAdminTasksCronHandler(c *router.Context) (err error) {
 		pushBotsForAdminTasksCronHandlerTick.Add(c.Context, 1, err == nil)
 	}()
 
+	cfg := config.Get(c.Context).Cron
+	if cfg.DisablePushBotsForAdminTasks {
+		logging.Infof(c.Context, "PushBotsForAdminTasks is disabled via config.")
+		return nil
+	}
+
 	tsi := frontend.TrackerServerImpl{}
 	if _, err := tsi.PushBotsForAdminTasks(c.Context, &fleet.PushBotsForAdminTasksRequest{}); err != nil {
 		return err
@@ -94,6 +100,11 @@ func ensureBackgroundTasksCronHandler(c *router.Context) (err error) {
 	}()
 
 	cfg := config.Get(c.Context).Cron
+	if cfg.DisableEnsureBackgroundTasks {
+		logging.Infof(c.Context, "EnableBackgroundTasks is disabled via config.")
+		return nil
+	}
+
 	ttypes := []fleet.TaskType{fleet.TaskType_Cleanup, fleet.TaskType_Reset, fleet.TaskType_Repair}
 	tsi := frontend.TaskerServerImpl{}
 	for _, ttype := range ttypes {
@@ -126,6 +137,11 @@ func triggerRepairOnIdleCronHandler(c *router.Context) (err error) {
 	}()
 
 	cfg := config.Get(c.Context).Cron
+	if cfg.DisableTriggerRepairOnIdle {
+		logging.Infof(c.Context, "TriggerRepairOnIdle is disabled via config.")
+		return nil
+	}
+
 	tsi := frontend.TaskerServerImpl{}
 	resp, err := tsi.TriggerRepairOnIdle(c.Context, &fleet.TriggerRepairOnIdleRequest{
 		IdleDuration: cfg.RepairIdleDuration,
@@ -146,6 +162,11 @@ func triggerRepairOnRepairFailedCronHandler(c *router.Context) (err error) {
 	}()
 
 	cfg := config.Get(c.Context).Cron
+	if cfg.DisableTriggerRepairOnRepairFailed {
+		logging.Infof(c.Context, "TriggerRepairOnRepairFailed is disabled via config.")
+		return nil
+	}
+
 	tsi := frontend.TaskerServerImpl{}
 	resp, err := tsi.TriggerRepairOnRepairFailed(c.Context, &fleet.TriggerRepairOnRepairFailedRequest{
 		Priority:            cfg.FleetAdminTaskPriority,
