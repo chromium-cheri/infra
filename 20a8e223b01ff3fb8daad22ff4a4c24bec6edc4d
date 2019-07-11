@@ -22,6 +22,30 @@
       "revId": "20a8e223b01ff3fb8daad22ff4a4c24bec6edc4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95819cb3_f94c89b1",
+        "filename": "appengine/monorail/static_src/elements/shared/test-fakes.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-11T21:55:38Z",
+      "side": 1,
+      "message": "Client logger uses global data that\u0027s not available in the testing environment like google analytics information. \n\nWe will need something like this as well eventually if we try to test client logger metrics in the future as well, so I think this class will become useful for future test cases. In general, I\u0027d like to start out building more standard testing helpers for common cases to encourage ourselves to make tests more consistent.",
+      "parentUuid": "02ae2107_49c73d4e",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 29
+      },
+      "revId": "20a8e223b01ff3fb8daad22ff4a4c24bec6edc4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
