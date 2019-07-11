@@ -504,6 +504,24 @@
       "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e1c145e_7078200c",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T23:13:31Z",
+      "side": 1,
+      "message": "I don\u0027t remember suggesting that users of this interface shouldnh\u0027t be exposed to Ack() of messages. If I did, then that was a mistake.\n\nI expect the Subscribe function in cmd/subscribe.go to be responsible for filtering and Acking messages. That allows the library that wraps the pubsub v1 interface to be a thin wrapper, essentially a pass through. The biggest benefit of that being that the wrapper implemention is very simple code to read.\n\nIf the goal were to provide a compatability layer between pubsub v1 and v2 then that\u0027s an interesting and potentially worthy goal to, but it\u0027s not what this library is doing either, because it includes unrelated concepts like message filtering and conditional Acking.",
+      "parentUuid": "b5840d90_874b6646",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
