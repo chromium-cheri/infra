@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7ea2324c_efe0887d",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2843e2b_cd105f51",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "827dad04_318ef985",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
         "patchSetId": 5
@@ -33,6 +51,24 @@
       "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef73c8f0_09b6501a",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "No, godoc allows an optional article to precede the symbol name.",
+      "parentUuid": "827dad04_318ef985",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "4948653c_1fe540a0",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9943887_b2274e08",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "052736a3_e4f388f6",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
         "patchSetId": 5
@@ -67,6 +121,24 @@
       "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b5161ee_732710e8",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "So a contentless docstring, basically. Sure, can do.",
+      "parentUuid": "052736a3_e4f388f6",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "a28da5e2_1e5e4015",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/interface.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "fe095bdc_55bb967c",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d693732_560831e7",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
         "patchSetId": 5
@@ -98,6 +188,24 @@
       "writtenOn": "2019-07-11T21:21:57Z",
       "side": 1,
       "message": "I believe this file is providing an implementation of the interfaces you defined in the other file.\n\nIf so, it would make more sense in a separate package.",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1051f32_3baa7c80",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "Keeping the reference implementation in the same package as the interface makes more sense to me. Why split them up?",
+      "parentUuid": "3d693732_560831e7",
       "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -189,6 +297,24 @@
     },
     {
       "key": {
+        "uuid": "8d7e38a1_2a2bced0",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "I\u0027m not sure that\u0027s correct. See below about NewClient",
+      "parentUuid": "6cd5363f_a8769ab4",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f10d4650_4a0fa748",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
         "patchSetId": 5
@@ -223,6 +349,24 @@
     },
     {
       "key": {
+        "uuid": "889ccf44_881d8f28",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "No, the else is needed for ex to remain in scope.",
+      "parentUuid": "c8e8e7ad_e94cfa23",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2632e62e_4215653a",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
         "patchSetId": 5
@@ -237,6 +381,24 @@
       "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94d32b4a_60cd4202",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "As above, s/ex/conf/",
+      "parentUuid": "2632e62e_4215653a",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -257,6 +419,24 @@
     },
     {
       "key": {
+        "uuid": "1316e920_05b0581b",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "No. It needs to be usable to talk with the pubsub service, and for that it needs to be the type of Client which can talk with the pubsub service.",
+      "parentUuid": "0c37d4b5_e07f58e2",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b8ffb11b_54e20e92",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
         "patchSetId": 5
@@ -274,6 +454,24 @@
     },
     {
       "key": {
+        "uuid": "f655bf51_501087a1",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "It takes an arbitrary topic and returns one with the same characteristics which can be used to interface directly with the pubsub service. It\u0027s required to have this implement the interface and still be able to interact with the service.",
+      "parentUuid": "b8ffb11b_54e20e92",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7348e0cf_17f0a625",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
         "patchSetId": 5
@@ -285,6 +483,24 @@
       "writtenOn": "2019-07-11T21:21:57Z",
       "side": 1,
       "message": "The Ack calling and match filtering don\u0027t belong inside your Subscription implementation; they add significant logic and complexity to what should be a thin wrapper around the reference implementation, and causes this Receive method to behave significantly differently from the reference implementaiton (particularly, the fact that it calls Ack on messages).",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5840d90_874b6646",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-11T21:59:26Z",
+      "side": 1,
+      "message": "The alternative is worse.\n\nFollowing your past suggestion, I don\u0027t want to expose message acking to callers. But if message.Ack() isn\u0027t exposed to callers, then it can\u0027t happen in Subscribe. If it doesn\u0027t happen in Subscribe, and it doesn\u0027t happen in Receive, then it will never happen. So either it has to happen here, or it has to be exposed as part of the interface and called in Subscribe.\n\nAdditionally, I have the interface defined to match the interface of Pubsub v2, which does filtering on its end. That code isn\u0027t accessible outside google3, but the changes made to the API from v1 to v2 are ones I agree with, so that API is the one I\u0027m treating as the reference implementation.\n(This also has the long-term benefit that when/if Pubsub v2 becomes open source and cloud platform migrates to it, changes to this would be minimal, but that\u0027s a minor fringe benefit.)",
+      "parentUuid": "7348e0cf_17f0a625",
       "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
