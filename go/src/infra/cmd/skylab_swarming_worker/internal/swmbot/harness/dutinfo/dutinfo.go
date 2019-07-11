@@ -23,9 +23,10 @@ import (
 
 // Store holds a DUT's inventory info and adds a Close method.
 type Store struct {
-	DUT        *inventory.DeviceUnderTest
-	oldLabels  *inventory.SchedulableLabels
-	updateFunc UpdateFunc
+	DUT                    *inventory.DeviceUnderTest
+	oldLabels              *inventory.SchedulableLabels
+	updateFunc             UpdateFunc
+	skipUpdateDeviceConfig bool
 }
 
 // Close updates the DUT's inventory info.  This method does nothing on
@@ -41,6 +42,10 @@ func (s *Store) Close() error {
 	new := c.GetLabels()
 	if new.GetUselessSwitch() {
 		*new.UselessSwitch = false
+	}
+	if s.skipUpdateDeviceConfig {
+		log.Printf("Check if skipping updating device config")
+		inventory.CopyDCAmongLabels(new, s.oldLabels)
 	}
 	if proto.Equal(new, s.oldLabels) {
 		log.Printf("Skipping label update since there are no changes")
@@ -101,9 +106,10 @@ func load(ctx context.Context, b *swmbot.Info, uf UpdateFunc, gf getDutInfoFunc)
 		return nil, errors.Annotate(err, "load DUT host info").Err()
 	}
 	return &Store{
-		DUT:        &d,
-		oldLabels:  proto.Clone(d.GetCommon().GetLabels()).(*inventory.SchedulableLabels),
-		updateFunc: uf,
+		DUT:                    &d,
+		oldLabels:              proto.Clone(d.GetCommon().GetLabels()).(*inventory.SchedulableLabels),
+		updateFunc:             uf,
+		skipUpdateDeviceConfig: false,
 	}, nil
 }
 
