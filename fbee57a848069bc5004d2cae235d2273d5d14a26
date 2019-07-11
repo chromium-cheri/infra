@@ -238,6 +238,30 @@
       "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e279d467_57b5f843",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-header/mr-search-bar.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-11T19:52:48Z",
+      "side": 1,
+      "message": "Ack.\nI think we should reload the page, since the user might know there are new issues for the same query.",
+      "parentUuid": "718c18dc_b516ebf7",
+      "range": {
+        "startLine": 184,
+        "startChar": 50,
+        "endLine": 184,
+        "endChar": 54
+      },
+      "revId": "fbee57a848069bc5004d2cae235d2273d5d14a26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
