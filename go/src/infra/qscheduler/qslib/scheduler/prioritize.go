@@ -39,21 +39,25 @@ func (s *Scheduler) prioritizeRequests(fanoutCounter *fanoutCounter) [NumPriorit
 		prioritized[i] = make([]*requestListItem, 0, len(s.state.queuedRequests))
 	}
 
+	requestsPerAccount := make(map[AccountID][]*TaskRequest)
 	for _, req := range state.queuedRequests {
-		if req.ID == "" {
-			panic("empty request ID")
-		}
-		var p Priority
-		if fanoutCounter.getRemaining(req) <= 0 {
-			p = FreeBucket
-		} else {
-			p = BestPriorityFor(state.balances[req.AccountID])
-		}
+		requestsPerAccount[req.AccountID] = append(requestsPerAccount[req.AccountID], req)
+	}
 
-		prioritized[p] = append(prioritized[p], &requestListItem{
-			req:     req,
-			matched: false,
-		})
+	for accountID, reqs := range requestsPerAccount {
+		p := FreeBucket
+		if balance, ok := state.balances[accountID]; ok {
+			p = BestPriorityFor(balance)
+		}
+		for _, req := range reqs {
+			if fanoutCounter.getRemaining(req) <= 0 {
+				p = FreeBucket
+			}
+			prioritized[p] = append(prioritized[p], &requestListItem{
+				req:     req,
+				matched: false,
+			})
+		}
 	}
 
 	for _, p := range prioritized {
