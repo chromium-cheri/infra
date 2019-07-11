@@ -47,6 +47,11 @@ type GerritChangeEdit struct {
 	Subject     string
 }
 
+// GetLastChangeNumber returns the last generated CL's change number.
+func (gc *GerritClient) GetLastChangeNumber() int64 {
+	return gc.nextNumber - 1
+}
+
 // GetChange implements the gerrit.GerritClient interface.
 func (gc *GerritClient) GetChange(ctx context.Context, in *gerrit.GetChangeRequest, opts ...grpc.CallOption) (*gerrit.ChangeInfo, error) {
 	for _, c := range gc.Changes {

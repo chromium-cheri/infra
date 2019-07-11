@@ -101,6 +101,9 @@ func testingContext() context.Context {
 			LabDataPath:            "data/skylab/lab.textpb",
 			InfrastructureDataPath: "data/skylab/server_db.textpb",
 			Environment:            "ENVIRONMENT_STAGING",
+			DeviceConfigProject:    "device-config-project",
+			DeviceConfigBranch:     "master",
+			DeviceConfigPath:       "deviceconfig/generated/device_configs.cfg",
 		},
 		Tasker: &config.Tasker{
 			BackgroundTaskExecutionTimeoutSecs: 3600,
@@ -158,6 +161,73 @@ func inventoryBytesFromDUTs(duts []testInventoryDut) []byte {
 		ptext.WriteString(fmt.Sprintf(dutFmt, dut.hostname, dut.id, dut.pool, dut.model))
 	}
 	return ptext.Bytes()
+}
+
+// testDeviceConfig contains a subset of device config fields.
+type testDeviceConfig struct {
+	platformID string
+	modelID    string
+	variantID  string
+	brandID    string
+	gpuFamily  string
+}
+
+// setDeviceConfig sets up fake gitiles to return device configs.
+func setDeviceConfigs(c context.Context, g *fakes.GitilesClient, configs []testDeviceConfig) error {
+	return g.SetDeviceConfigs(config.Get(c).Inventory, deviceConfigBytes(configs))
+}
+
+func deviceConfigBytes(configs []testDeviceConfig) []byte {
+	dcAll := `
+	{
+		"configs": [
+			%s
+		]
+	}
+	`
+	dcSingle := `
+	{
+		"id": {
+			"platformId": {
+				"value": "%s"
+			},
+			"modelId": {
+				"value": "%s"
+			},
+			"variantId": {
+				"value": "%s"
+			},
+			"brandId": {
+				"value": "%s"
+			}
+		},
+		"carrier": "",
+		"formFactor": "FORM_FACTOR_UNSPECIFIED",
+		"gpuFamily": "%s",
+		"graphics": "GRAPHICS_UNSPECIFIED",
+		"hardwareFeatures": [
+			"HARDWARE_FEATURE_BLUETOOTH",
+			"HARDWARE_FEATURE_INTERNAL_DISPLAY",
+			"HARDWARE_FEATURE_WEBCAM",
+			"HARDWARE_FEATURE_TOUCHPAD",
+			"HARDWARE_FEATURE_STYLUS"
+		],
+		"power": "POWER_SUPPLY_BATTERY",
+		"storage": "STORAGE_MMC",
+		"videoAccelerationSupports": [
+			"VIDEO_ACCELERATION_H264",
+			"VIDEO_ACCELERATION_ENC_H264",
+			"VIDEO_ACCELERATION_VP8",
+			"VIDEO_ACCELERATION_ENC_VP8",
+			"VIDEO_ACCELERATION_ENC_VP9"
+		]
+	}
+	`
+	c := ""
+	for _, dc := range configs {
+		c = fmt.Sprintf("%s%s", c, fmt.Sprintf(dcSingle, dc.platformID, dc.modelID, dc.variantID, dc.brandID, dc.gpuFamily))
+	}
+	return []byte(fmt.Sprintf(dcAll, c))
 }
 
 // testDutOnServer contains a subset of the fields in infrastructure servers.

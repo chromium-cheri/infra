@@ -28,6 +28,29 @@ import (
 	"golang.org/x/net/context"
 )
 
+// GitStore manages git information for fetching.
+type GitStore struct {
+	GitilesC    gitiles.GitilesClient
+	Project     string
+	Branch      string
+	Paths       []string
+	LatestSHA1  string
+	LatestFiles map[string]string
+}
+
+// FetchFiles download files from gitiles.
+func (g *GitStore) FetchFiles(ctx context.Context) (err error) {
+	g.LatestSHA1, err = fetchLatestSHA1(ctx, g.GitilesC, g.Project, g.Branch)
+	if err != nil {
+		return errors.Annotate(err, "fail to fetch latest SHA1").Err()
+	}
+	g.LatestFiles, err = fetchFilesFromGitiles(ctx, g.GitilesC, g.Project, g.LatestSHA1, g.Paths)
+	if err != nil {
+		return errors.Annotate(err, "fail to fetch device config file").Err()
+	}
+	return nil
+}
+
 // fetchLatestSHA1 fetches the SHA1 for the latest commit on a branch.
 func fetchLatestSHA1(ctx context.Context, gc gitiles.GitilesClient, project string, branch string) (string, error) {
 	resp, err := gc.Log(ctx, &gitiles.LogRequest{
@@ -113,7 +136,7 @@ func extractGitilesArchive(ctx context.Context, data []byte, paths []string) (ma
 			continue
 		}
 
-		logging.Debugf(ctx, "Inventory data file %s size %s", h.Name, humanize.Bytes(uint64(h.Size)))
+		logging.Debugf(ctx, "file: %s, size: %s", h.Name, humanize.Bytes(uint64(h.Size)))
 		data := make([]byte, h.Size)
 		if _, err := io.ReadFull(tr, data); err != nil {
 			return res, errors.Annotate(err, "extract gitiles archive").Err()

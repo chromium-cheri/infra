@@ -169,7 +169,12 @@ func (is *ServerImpl) UpdateDeviceConfig(ctx context.Context, req *fleet.UpdateD
 func updateDeviceConfig(ctx context.Context, deviceConfigs map[string]*device.Config, s *gitstore.InventoryStore) (string, error) {
 	for _, d := range s.Lab.GetDuts() {
 		c := d.GetCommon()
-		dcID := getDeviceConfigIDStr(ctx, c.GetLabels())
+		l := c.GetLabels()
+		variantID := ""
+		if len(l.GetVariant()) > 0 {
+			variantID = l.GetVariant()[0]
+		}
+		dcID := getDeviceConfigIDStr(ctx, l.GetPlatform(), l.GetModel(), variantID, l.GetBrand())
 		standardDC, ok := deviceConfigs[dcID]
 		if !ok {
 			continue

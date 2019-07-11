@@ -123,6 +123,32 @@ func (g *GitilesClient) SetInventory(ic *config.Inventory, data InventoryData) e
 	return nil
 }
 
+// SetDeviceConfigs sets the serialized device configs as returned from gitiles.
+func (g *GitilesClient) SetDeviceConfigs(ic *config.Inventory, configs []byte) error {
+	var buf bytes.Buffer
+	gw := gzip.NewWriter(&buf)
+	tw := tar.NewWriter(gw)
+
+	if err := tw.WriteHeader(&tar.Header{
+		Name: ic.DeviceConfigPath,
+		Mode: 0777,
+		Size: int64(len(configs)),
+	}); err != nil {
+		return err
+	}
+	if _, err := tw.Write(configs); err != nil {
+		return err
+	}
+	if err := tw.Close(); err != nil {
+		return err
+	}
+	if err := gw.Close(); err != nil {
+		return err
+	}
+	g.Archived[projectRefKey(ic.DeviceConfigProject, ic.DeviceConfigBranch)] = buf.Bytes()
+	return nil
+}
+
 func projectRefKey(project, ref string) string {
 	// gitiles inconsistently expects the "refs/heads/" prefix. Always strip the
 	// prefix before storing refs.
