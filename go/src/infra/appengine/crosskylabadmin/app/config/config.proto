@@ -143,6 +143,16 @@ message Inventory {
 
   // update_limit_per_minute is used to rate limit some inventory updates.
   int32 update_limit_per_minute = 10;
+
+  // Git project containing the device config.
+  string device_config_project = 11;
+
+  // Git branch from the device config project to be used.
+  string device_config_branch = 12;
+
+  // The device config file path.
+  // e.g. deviceconfig/generated/device_configs.cfg
+  string device_config_path = 13;
 }
 
 message PoolBalancer {
