@@ -39,6 +39,14 @@ message PushBotsForAdminTasksRequest {
 }
 
 message PushBotsForAdminTasksResponse {
+  // repair_hostnames lists the hostnames of the hosts that need repair.
+  repeated string repair_hostnames = 1;
+
+  // reset_hostnames lists the hostnames of the hosts that need reset.
+  repeated string reset_hostnames = 2;
+
+  // bad_hostnames lists the hostnames of the hosts that get consequent repair failures.
+  repeated string bad_hostnames = 3;
 }
 
 // RefreshBotsRequest can be used to restrict the Swarming bots to refresh via
