@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "69fdee74_93147149",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-11T21:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5f23aaa_bf039ef6",
+      "range": {
+        "startLine": 7,
+        "startChar": 39,
+        "endLine": 7,
+        "endChar": 44
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "45a2cc21_b0bcd7bb",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 1
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "637e43f5_d95e5c57",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-11T21:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7720cf6a_14c1e7bc",
+      "range": {
+        "startLine": 88,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "65921dce_5d2c638f",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-11T21:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45a2cc21_b0bcd7bb",
+      "range": {
+        "startLine": 88,
+        "startChar": 2,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec9e534d_9fea4af2",
         "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
         "patchSetId": 1
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "91b9609d_2eb1c559",
+        "filename": "appengine/findit/services/actions/flake_analysis_actions.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-11T21:12:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec9e534d_9fea4af2",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 94,
+        "endChar": 77
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9bb374a2_f9da08a7",
         "filename": "appengine/findit/services/issue_generator.py",
         "patchSetId": 1
@@ -105,6 +201,30 @@
       "writtenOn": "2019-07-11T19:30:44Z",
       "side": 1,
       "message": "will findit re-merge it again if human un-merged it?",
+      "range": {
+        "startLine": 153,
+        "startChar": 44,
+        "endLine": 153,
+        "endChar": 67
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce665012_00637924",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-11T21:12:27Z",
+      "side": 1,
+      "message": "If another analysis for this flake ends with the same culprit, and the original flake bug has been synced with monorail, yes it\u0027s possible.\n\nThough if multiple analyses find the same culprit, it should increase the reliability of the result, right? So we should allow the re-merging?",
+      "parentUuid": "9bb374a2_f9da08a7",
       "range": {
         "startLine": 153,
         "startChar": 44,
