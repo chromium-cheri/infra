@@ -455,6 +455,24 @@
     },
     {
       "key": {
+        "uuid": "6b9758c1_1c3f6a41",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-11T23:44:28Z",
+      "side": 1,
+      "message": "Client is an interface, that RealClient implements.\n\nYou can return an instance of RealClient, but this function should have return type Client. Callers to this library shouldn\u0027t know what RealClient is.",
+      "parentUuid": "1316e920_05b0581b",
+      "revId": "6d96ef6b010353c7d400920d451c0fc1d653c896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b8ffb11b_54e20e92",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/lib_wrapper.go",
         "patchSetId": 5
