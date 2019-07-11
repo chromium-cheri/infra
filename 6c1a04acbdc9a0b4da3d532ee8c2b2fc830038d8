@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3b91c532_a2c9ab51",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-11T21:59:30Z",
+      "side": 1,
+      "message": "Simplifies, and title line \u0027simply\u0027 -\u003e \u0027simplify\u0027",
+      "parentUuid": "10274021_07a296c9",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 16
+      },
+      "revId": "6c1a04acbdc9a0b4da3d532ee8c2b2fc830038d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
