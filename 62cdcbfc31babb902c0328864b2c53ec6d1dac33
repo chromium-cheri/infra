@@ -234,6 +234,30 @@
       "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe2c7399_2026a76f",
+        "filename": "appengine/findit/services/issue_generator.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-11T21:31:39Z",
+      "side": 1,
+      "message": "yeah, i am just curious if humans have control \"I know what I am doing, please stop merging\". I don\u0027t know if it is actually important though. In case it is, we might want to consider a monorail label that express that.\n\nresolving",
+      "parentUuid": "ce665012_00637924",
+      "range": {
+        "startLine": 153,
+        "startChar": 44,
+        "endLine": 153,
+        "endChar": 67
+      },
+      "revId": "62cdcbfc31babb902c0328864b2c53ec6d1dac33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
