@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f2f48561_9e7c0ffe",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-11T22:03:09Z",
+      "side": 1,
+      "message": "Oh I see, that sucks.  Can you add a comment that this should be in alphabetical order?\n\nIdeally, we should add a new test specifically to test the empty commit case.",
+      "revId": "e0bdaaa4f1a155792f85f0ed00fa2cbf05cfb1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c0e2b2b0_5011e229",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-11T22:03:09Z",
+      "side": 1,
+      "message": "This is very inefficient, use a string builder\n\nhttps://golang.org/pkg/bytes/#Buffer\nhttps://golang.org/pkg/strings/#Builder (but doesn\u0027t existing in Go 1.9)",
+      "revId": "e0bdaaa4f1a155792f85f0ed00fa2cbf05cfb1b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
