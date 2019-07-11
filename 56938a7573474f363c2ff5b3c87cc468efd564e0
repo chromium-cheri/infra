@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bca7796_6da1ee84",
+        "filename": "go/src/infra/appengine/arquebus/app/dispatch.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-11T22:40:22Z",
+      "side": 0,
+      "message": "gerrit is not great at displaying \"symlink -\u003e file\" diffs... New contents of the file is:\n\ndispatch:\n  - url: \"*/static/*\"\n    module: static",
+      "revId": "56938a7573474f363c2ff5b3c87cc468efd564e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
