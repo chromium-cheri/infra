@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "00431fec_48011e95",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-12T20:57:00Z",
+      "side": 1,
+      "message": "I don\u0027t see any related code in the CL. Does this work auto-magically based on table\u0027s schema?",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "80dc95a38b3feb9220dfdaefd7b25c82a0eab983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91097152_f483bc15",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-12T20:57:00Z",
+      "side": 1,
+      "message": "should we add them back?",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 32
+      },
+      "revId": "80dc95a38b3feb9220dfdaefd7b25c82a0eab983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
