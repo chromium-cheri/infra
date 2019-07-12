@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "81e4a86a_4740191a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-12T19:54:49Z",
+      "side": 1,
+      "message": "Nit: to avoid linter errors while still having nice formatting, you could format this code like so: \n\n${this.issueCount \u003d\u003d\u003d 1 ? html`\n    ${this.issueCount} issue shown\n  ` : html`\n    ${this.issueCount} issues shown\n  `}",
+      "parentUuid": "6c7577ce_c305d040",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 47,
+        "endChar": 10
+      },
+      "revId": "f2ec47d938a56e1385728e09e3bc42390e6131ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c1af44_d4423d90",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-12T19:54:49Z",
+      "side": 1,
+      "message": "Nit: Rather than having a larger outer ternary statement, you could instead do something like: \n\n${this.issueCount} ${this.issueCount \u003d\u003d\u003d 1 ? \u0027issue\u0027 : \u0027issues\u0027} shown\n\nThat makes the code a bit simpler and makes it easier to reason about what part of the string is being changed by the if check.",
+      "range": {
+        "startLine": 47,
+        "startChar": 34,
+        "endLine": 47,
+        "endChar": 39
+      },
+      "revId": "f2ec47d938a56e1385728e09e3bc42390e6131ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
