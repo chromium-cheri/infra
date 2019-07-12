@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8bc2193d_9fe5604e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-12T19:45:21Z",
+      "side": 1,
+      "message": "should this function return an error while the real functionality is unimplemented?",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87d7296d_34f47ff7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-12T19:45:21Z",
+      "side": 1,
+      "message": "I think this error check should be moved up three lines.",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "305bc01d_efb5372e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-12T19:45:21Z",
+      "side": 1,
+      "message": "consider `\"no commit for empty diff\"`",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a6008ef0_c812c9a7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-12T19:45:21Z",
+      "side": 1,
+      "message": "why does this error check happen here and not after line 180.",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
