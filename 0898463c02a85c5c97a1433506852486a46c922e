@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9fbb9ef6_7ad5d0a9",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-12T23:53:12Z",
+      "side": 1,
+      "message": "Neat! I\u0027ve never seen or used \"every\" before",
+      "range": {
+        "startLine": 275,
+        "startChar": 31,
+        "endLine": 275,
+        "endChar": 36
+      },
+      "revId": "0898463c02a85c5c97a1433506852486a46c922e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "60d3831b_21694f25",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-launch-overview/mr-phase.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-12T23:53:12Z",
+      "side": 1,
+      "message": "Nit: \u003d\u003d\u003d ?",
+      "range": {
+        "startLine": 276,
+        "startChar": 18,
+        "endLine": 276,
+        "endChar": 20
+      },
+      "revId": "0898463c02a85c5c97a1433506852486a46c922e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
