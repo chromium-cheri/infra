@@ -88,24 +88,25 @@ func (h *State) scheduleShifts(ctx *router.Context, cfg *rotang.Configuration, t
 		logging.Infof(ctx.Context, "modifier: %q applied to generated shifts for rota: %q", m, cfg.Config.Name)
 	}
 
-	if err = h.shiftStore(ctx.Context).AddShifts(ctx.Context, cfg.Config.Name, ss); err != nil {
-		return err
-	}
-	resShifts, err := h.calendar.CreateEvent(ctx, cfg, ss, h.IsProduction())
-	if err != nil {
-		return err
-	}
+	return h.shiftStore(ctx.Context).AddShifts(ctx.Context, cfg.Config.Name, ss)
+	//if err = h.shiftStore(ctx.Context).AddShifts(ctx.Context, cfg.Config.Name, ss); err != nil {
+	//	return err
+	//}
+	//resShifts, err := h.calendar.CreateEvent(ctx, cfg, ss, h.IsProduction())
+	//if err != nil {
+	//	return err
+	//}
 
-	shiftStore := h.shiftStore(ctx.Context)
-	for _, s := range resShifts {
-		s.Comment = genComment
-		if s.EvtID == "" {
-			logging.Warningf(ctx.Context, "scheduleShifts: No EvtID received for shift: %v", s)
-		}
-		if err := shiftStore.UpdateShift(ctx.Context, cfg.Config.Name, &s); err != nil {
-			return err
-		}
-	}
-	logging.Infof(ctx.Context, "scheduling of shifts for rota: %q successful", cfg.Config.Name)
-	return nil
+	//shiftStore := h.shiftStore(ctx.Context)
+	//for _, s := range resShifts {
+	//	s.Comment = genComment
+	//	if s.EvtID == "" {
+	//		logging.Warningf(ctx.Context, "scheduleShifts: No EvtID received for shift: %v", s)
+	//	}
+	//	if err := shiftStore.UpdateShift(ctx.Context, cfg.Config.Name, &s); err != nil {
+	//		return err
+	//	}
+	//}
+	//logging.Infof(ctx.Context, "scheduling of shifts for rota: %q successful", cfg.Config.Name)
+	//return nil
 }

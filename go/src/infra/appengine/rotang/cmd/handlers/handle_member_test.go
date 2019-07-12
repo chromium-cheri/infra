@@ -203,9 +203,11 @@ func TestMemberGET(t *testing.T) {
 			},
 		},
 		want: MemberInfo{
-			Member: rotang.Member{
-				Name:  "Test Member",
-				Email: "test@member.com",
+			Member: JSONMember{
+				Member: rotang.Member{
+					Name:  "Test Member",
+					Email: "test@member.com",
+				},
 			},
 			Shifts: []RotaShift{
 				{
@@ -322,9 +324,11 @@ func TestMemberGET(t *testing.T) {
 			},
 		},
 		want: MemberInfo{
-			Member: rotang.Member{
-				Name:  "Test Member",
-				Email: "test@member.com",
+			Member: JSONMember{
+				Member: rotang.Member{
+					Name:  "Test Member",
+					Email: "test@member.com",
+				},
 			},
 		},
 	},
@@ -387,7 +391,7 @@ func TestMemberPOST(t *testing.T) {
 		name       string
 		fail       bool
 		ctx        *router.Context
-		member     *rotang.Member
+		member     *JSONMember
 		want       *rotang.Member
 		memberPool []rotang.Member
 	}{{
@@ -406,14 +410,16 @@ func TestMemberPOST(t *testing.T) {
 					"Preferences":null
 				}`)),
 		},
-		member: &rotang.Member{
-			Name:  "Test Testson",
-			Email: "test@user.com",
-			OOO: []rotang.OOO{{
-				Start:    midnight,
-				Duration: time.Hour * 72,
-				Comment:  "Out and about",
-			},
+		member: &JSONMember{
+			Member: rotang.Member{
+				Name:  "Test Testson",
+				Email: "test@user.com",
+				OOO: []rotang.OOO{{
+					Start:    midnight,
+					Duration: time.Hour * 72,
+					Comment:  "Out and about",
+				},
+				},
 			},
 		},
 		want: &rotang.Member{
@@ -450,14 +456,16 @@ func TestMemberPOST(t *testing.T) {
 					"Preferences":null
 				}`)),
 		},
-		member: &rotang.Member{
-			Name:  "Test Testson",
-			Email: "test@user.com",
-			OOO: []rotang.OOO{{
-				Start:    midnight,
-				Duration: time.Hour * 72,
-				Comment:  "Out and about",
-			},
+		member: &JSONMember{
+			Member: rotang.Member{
+				Name:  "Test Testson",
+				Email: "test@user.com",
+				OOO: []rotang.OOO{{
+					Start:    midnight,
+					Duration: time.Hour * 72,
+					Comment:  "Out and about",
+				},
+				},
 			},
 		},
 		memberPool: []rotang.Member{
@@ -487,14 +495,16 @@ func TestMemberPOST(t *testing.T) {
 					"Preferences":null,
 				}`)),
 		},
-		member: &rotang.Member{
-			Name:  "Test Testson",
-			Email: "test@user.com",
-			OOO: []rotang.OOO{{
-				Start:    midnight,
-				Duration: time.Hour * 72,
-				Comment:  "Out and about",
-			},
+		member: &JSONMember{
+			Member: rotang.Member{
+				Name:  "Test Testson",
+				Email: "test@user.com",
+				OOO: []rotang.OOO{{
+					Start:    midnight,
+					Duration: time.Hour * 72,
+					Comment:  "Out and about",
+				},
+				},
 			},
 		},
 		memberPool: []rotang.Member{
@@ -519,14 +529,16 @@ func TestMemberPOST(t *testing.T) {
 					"Preferences":null
 				}`)),
 		},
-		member: &rotang.Member{
-			Name:  "Test Testson",
-			Email: "test@user.com",
-			OOO: []rotang.OOO{{
-				Start:    midnight,
-				Duration: time.Hour * 72,
-				Comment:  "Out and about",
-			},
+		member: &JSONMember{
+			Member: rotang.Member{
+				Name:  "Test Testson",
+				Email: "test@user.com",
+				OOO: []rotang.OOO{{
+					Start:    midnight,
+					Duration: time.Hour * 72,
+					Comment:  "Out and about",
+				},
+				},
 			},
 		},
 		memberPool: []rotang.Member{

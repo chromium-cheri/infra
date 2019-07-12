@@ -36,40 +36,45 @@ func New(credFunc func(*router.Context) (*http.Client, error)) *Calendar {
 
 // CreateEvent creates new calendar events from the provided ShiftEntries.
 func (c *Calendar) CreateEvent(ctx *router.Context, cfg *rotang.Configuration, shifts []rotang.ShiftEntry, sendUpdates bool) ([]rotang.ShiftEntry, error) {
-	if err := ctx.Context.Err(); err != nil {
-		return nil, err
-	}
-	client, err := c.credentials(ctx)
-	if err != nil {
-		return nil, err
-	}
-	cal, err := gcal.New(client)
-	if err != nil {
-		return nil, err
-	}
 
-	events, err := shiftsToEvents(cfg, shifts)
-	if err != nil {
-		return nil, err
-	}
+	return shifts, nil
 
-	var resEvt []*gcal.Event
-	for _, evt := range events {
-		insert := cal.Events.Insert(cfg.Config.Calendar, evt)
-		if sendUpdates {
-			insert = insert.SendUpdates("all")
+	/*
+		if err := ctx.Context.Err(); err != nil {
+			return nil, err
 		}
-		e, err := insert.Do()
+		client, err := c.credentials(ctx)
+		if err != nil {
+			return nil, err
+		}
+		cal, err := gcal.New(client)
 		if err != nil {
 			return nil, err
 		}
 
-		resEvt = append(resEvt, e)
-	}
+		events, err := shiftsToEvents(cfg, shifts)
+		if err != nil {
+			return nil, err
+		}
 
-	return eventsToShifts(ctx.Context, &gcal.Events{
-		Items: resEvt,
-	}, cfg.Config.Name, &cfg.Config.Shifts)
+		var resEvt []*gcal.Event
+		for _, evt := range events {
+			insert := cal.Events.Insert(cfg.Config.Calendar, evt)
+			if sendUpdates {
+				insert = insert.SendUpdates("all")
+			}
+			e, err := insert.Do()
+			if err != nil {
+				return nil, err
+			}
+
+			resEvt = append(resEvt, e)
+		}
+
+		return eventsToShifts(ctx.Context, &gcal.Events{
+			Items: resEvt,
+		}, cfg.Config.Name, &cfg.Config.Shifts)
+	*/
 }
 
 // eventsRange specifies the time-range used when finding and matching Google calendar events to RotaNG shifts.
@@ -472,18 +477,23 @@ func (c *Calendar) UpdateEvent(ctx *router.Context, cfg *rotang.Configuration, u
 
 // DeleteEvent deletes the calendar event matching the provided shift.
 func (c *Calendar) DeleteEvent(ctx *router.Context, cfg *rotang.Configuration, shift *rotang.ShiftEntry) error {
-	if err := ctx.Context.Err(); err != nil {
-		return err
-	}
 
-	client, err := c.credentials(ctx)
-	if err != nil {
-		return err
-	}
-	cal, err := gcal.New(client)
-	if err != nil {
-		return err
-	}
+	return nil
 
-	return cal.Events.Delete(cfg.Config.Calendar, shift.EvtID).Do()
+	/*
+		if err := ctx.Context.Err(); err != nil {
+			return err
+		}
+
+		client, err := c.credentials(ctx)
+		if err != nil {
+			return err
+		}
+		cal, err := gcal.New(client)
+		if err != nil {
+			return err
+		}
+
+		return cal.Events.Delete(cfg.Config.Calendar, shift.EvtID).Do()
+	*/
 }
