@@ -42,6 +42,9 @@ export class MrGridControls extends LitElement {
     </div>
     </div>
     <div class="view-selector">
+      ${this.issueCount === 1?
+        html`${this.issueCount} issue shown`:
+        html`${this.issueCount} issues shown`}
       <mr-choice-buttons
         .options=${this.viewSelector}
         @change=${this._viewSelected}
@@ -76,6 +79,7 @@ export class MrGridControls extends LitElement {
       viewSelector: {type: Array},
       queryParams: {type: Object},
       customIssueProperties: {type: Array},
+      issueCount: {type: Number},
     };
   };
 
