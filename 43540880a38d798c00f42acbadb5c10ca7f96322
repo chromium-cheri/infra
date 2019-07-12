@@ -22,6 +22,30 @@
       "revId": "43540880a38d798c00f42acbadb5c10ca7f96322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cfa0f4a_a6723038",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-12T23:42:08Z",
+      "side": 0,
+      "message": "I think the only other use I found for this was in mr-comment for displaying issues in deltas: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/issue-detail/mr-comment-list/mr-comment.js?q\u003dtext%3D+file:%5Einfra/appengine/monorail/static_src/+package:%5Echromium$\u0026dr\u003dC\u0026l\u003d186 \n\nI looked into it a bit and it looked like the text override was useful because the delta string would sometimes include stuff like \"-\". \n\nI figured I\u0027d leave it for now since I wasn\u0027t completely sure what the right way to approach that case was.",
+      "parentUuid": "5ba7e6db_495a1549",
+      "range": {
+        "startLine": 26,
+        "startChar": 9,
+        "endLine": 26,
+        "endChar": 0
+      },
+      "revId": "43540880a38d798c00f42acbadb5c10ca7f96322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
