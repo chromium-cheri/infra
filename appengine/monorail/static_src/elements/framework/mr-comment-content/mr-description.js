@@ -42,10 +42,6 @@ export class MrDescription extends LitElement {
 
   static get styles() {
     return css`
-      .select-container {
-        width: 100%;
-        float: left;
-      }
       select {
         float: right;
       }
@@ -57,19 +53,17 @@ export class MrDescription extends LitElement {
       (this.descriptionList || [])[this.selectedIndex] || {};
 
     return html`
-      <div class="select-container">
-        <select
-          @change=${this._selectChanged}
-          ?hidden=${!this.descriptionList || this.descriptionList.length <= 1}
-          aria-label="Description history menu">
-          ${this.descriptionList.map((description, index) => html`
-            <option value=${index} ?selected=${index === this.selectedIndex}>
-              Description #${index + 1} by ${description.commenter.displayName}
-              (${_relativeTime(description.timestamp)})
-            </option>
-          `)}
-        </select>
-      </div>
+      <select
+        @change=${this._selectChanged}
+        ?hidden=${!this.descriptionList || this.descriptionList.length <= 1}
+        aria-label="Description history menu">
+        ${this.descriptionList.map((description, index) => html`
+          <option value=${index} ?selected=${index === this.selectedIndex}>
+            Description #${index + 1} by ${description.commenter.displayName}
+            (${_relativeTime(description.timestamp)})
+          </option>
+        `)}
+      </select>
       <mr-comment-content
         .content=${selectedDescription.content}
       ></mr-comment-content>
