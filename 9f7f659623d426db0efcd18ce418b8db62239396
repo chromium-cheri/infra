@@ -2,6 +2,46 @@
   "comments": [
     {
       "key": {
+        "uuid": "556b50e4_e45c76f4",
+        "filename": "appengine/findit/model/test/test_inventory_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T16:46:45Z",
+      "side": 1,
+      "message": "not sure what\u0027s the value of this test. Most of it seems to be testing LuciTest.query().fetch() which is implemented by ndb, not our code. The only piece of our code that this test is testing if LuciTest.Create. For that, this could be just checking that Create() return value is indeed a LuciTest and that the key is \u0027luci_project@normalized_step@normalized_test1\u0027\n\nin general, i am not a big fan of Entity.Create() functions. How is it going to be used? Compare:\n\n  entity \u003d MyEntity.Create(key_component1, key_component2, key_component3)\n  entity.my_attribute1 \u003d 1\n  entity.my_attribute2 \u003d 2\n  entity.my_attribute3 \u003d 3\n\nvs\n\n  entity \u003d MyEntity(\n    key\u003dMyEntity.CreateKey(key_component1, key_component2, key_component3),\n    my_attribute1 \u003d 1,\n    my_attribute2 \u003d 2,\n    my_attribute3 \u003d 3,\n  )\n\ni find the latter more readable",
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9575ee4_664139fd",
+        "filename": "appengine/findit/model/test/test_inventory_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T16:46:45Z",
+      "side": 1,
+      "message": "i think this test would be more readable if these variables were inlined. Some of them are used only once\n\nsame below",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 45
+      },
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "0fad2669_31602670",
         "filename": "appengine/findit/model/test/test_inventory_test.py",
         "patchSetId": 6
@@ -18,6 +58,52 @@
         "startChar": 0,
         "endLine": 48,
         "endChar": 39
+      },
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "af53db29_6ce157b6",
+        "filename": "appengine/findit/model/test/test_inventory_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T16:46:45Z",
+      "side": 1,
+      "message": "this is 4 different tests clobbered into one. Should we start using parameterized tests in this code base?\n\nhttps://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/test/swarming_test.py?type\u003dcs\u0026q\u003dparameterized+f:buildbucket\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d639\u0026rcl\u003d50cb56da6a5bf7ebd5dfa8d84ea7bbd212007d80",
+      "range": {
+        "startLine": 60,
+        "startChar": 0,
+        "endLine": 71,
+        "endChar": 4
+      },
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01986d00_8c9a3c31",
+        "filename": "appengine/findit/model/test/test_inventory_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T16:46:45Z",
+      "side": 1,
+      "message": "dropping parameter names here and below would be more consistent with L26",
+      "range": {
+        "startLine": 83,
+        "startChar": 8,
+        "endLine": 83,
+        "endChar": 21
       },
       "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -65,6 +151,29 @@
     },
     {
       "key": {
+        "uuid": "5ffa87fb_79b64869",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T16:46:45Z",
+      "side": 1,
+      "message": "\u0027expected a list or set, got %r\u0027 % disabled_test_variants\n\nsame below",
+      "range": {
+        "startLine": 29,
+        "startChar": 39,
+        "endLine": 29,
+        "endChar": 74
+      },
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8530b37f_7e17d6fe",
         "filename": "appengine/findit/model/test_inventory.py",
         "patchSetId": 6
@@ -81,6 +190,52 @@
         "startChar": 4,
         "endLine": 43,
         "endChar": 75
+      },
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3d93622_02d86bca",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T16:46:45Z",
+      "side": 1,
+      "message": "please document exact format:\n\n  \u0027{luci_project}@{normalized_step_name}@{normalized_test_name}\u0027\n\nkey format is a public API of this entity because someone may need to load all tests of a given project using key range search, e.g. key \u003e\u003d \u0027chromium@\u0027 AND key \u003c \u0027chromiumA\u0027, or load all entities with a given project and stepname prefix\n\nalso please mention that this is a root entity, i.e. that it does not have a parent entity",
+      "range": {
+        "startLine": 54,
+        "startChar": 26,
+        "endLine": 54,
+        "endChar": 31
+      },
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "708504c9_29875b24",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T16:46:45Z",
+      "side": 1,
+      "message": "test_id \u003d cls._GetId(luci_project, normalized_step_name, normalized_test_name)\n \nwould be more readable and more consistent with L135",
+      "range": {
+        "startLine": 77,
+        "startChar": 14,
+        "endLine": 80,
+        "endChar": 50
       },
       "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -105,6 +260,40 @@
         "endLine": 95,
         "endChar": 14
       },
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e55f41c2_206c755c",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T16:46:45Z",
+      "side": 1,
+      "message": "note that this is an internal URL in public code. \nConsider using https://luci-config.appspot.com instead",
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc141b04_1e53e448",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T16:46:45Z",
+      "side": 1,
+      "message": "+1 to clear explanations. Currently it is in a docstring of a private func. Can we move it to the public docstring. Class docstring seems best candidate because we talk about luci_project, normalized_step_name and normalized_test_name there, but don\u0027t really explain what it is",
       "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
