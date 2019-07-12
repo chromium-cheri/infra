@@ -13,24 +13,24 @@ dev:
 #------------------------------------------------------------
 # Arquebus PROD
 deploy-prod: gen
-	gae.py upload -A arquebus --app-dir $(projdir)/app
+	gae.py upload -A arquebus --app-dir $(projdir)/app/appengine
 
 switch-prod:
-	gae.py switch -A arquebus --app-dir $(projdir)/app
+	gae.py switch -A arquebus --app-dir $(projdir)/app/appengine
 
 versions-cleanup-prod:
-	gae.py cleanup -A arquebus --app-dir $(projdir)/app
+	gae.py cleanup -A arquebus --app-dir $(projdir)/app/appengine
 
 #------------------------------------------------------------
 # Arquebus STAGING
 deploy-staging: gen
-	gae.py upload -A arquebus-staging --app-dir $(projdir)/app
+	gae.py upload -A arquebus-staging --app-dir $(projdir)/app/appengine
 
 switch-staging:
-	gae.py switch -A arquebus-staging --app-dir $(projdir)/app
+	gae.py switch -A arquebus-staging --app-dir $(projdir)/app/appengine
 
 versions-cleanup-staging:
-	gae.py cleanup -A arquebus-staging --app-dir $(projdir)/app
+	gae.py cleanup -A arquebus-staging --app-dir $(projdir)/app/appengine
 
 test: gen
 	go test ./...
