@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "76a3a461_16de1304",
+        "filename": "go/src/infra/appengine/arquebus/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-12T23:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44195717_af1962f9",
+      "revId": "3aa8a2176984fe61cd81de4c4973974d5af0ab79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "19be56d4_602be03f",
         "filename": "go/src/infra/appengine/arquebus/Makefile",
         "patchSetId": 1
@@ -66,6 +84,30 @@
     },
     {
       "key": {
+        "uuid": "dd8b411e_3122bc29",
+        "filename": "go/src/infra/appengine/arquebus/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-12T23:47:37Z",
+      "side": 1,
+      "message": "Thanks for detail explanation. I found that all the problems are because app.yaml was renamed to service-default.yaml. After renaming it back to app.yaml, all work as you described.",
+      "parentUuid": "00502538_3856dcc6",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "3aa8a2176984fe61cd81de4c4973974d5af0ab79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1fa37657_2f9bf0b5",
         "filename": "go/src/infra/appengine/arquebus/app/appengine/service-default.yaml",
         "patchSetId": 1
@@ -80,6 +122,24 @@
       "revId": "3aa8a2176984fe61cd81de4c4973974d5af0ab79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27c265aa_df1715ac",
+        "filename": "go/src/infra/appengine/arquebus/app/appengine/service-default.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-12T23:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fa37657_2f9bf0b5",
+      "revId": "3aa8a2176984fe61cd81de4c4973974d5af0ab79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -103,6 +163,30 @@
       "revId": "3aa8a2176984fe61cd81de4c4973974d5af0ab79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c33148e_db11e730",
+        "filename": "go/src/infra/appengine/arquebus/app/static/service-static.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-12T23:47:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35d792d9_9877d9d9",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 18
+      },
+      "revId": "3aa8a2176984fe61cd81de4c4973974d5af0ab79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
