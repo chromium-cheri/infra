@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bd24d617_ace6a491",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-12T18:22:39Z",
+      "side": 1,
+      "message": "Could we use work_env for this?",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 55
+      },
+      "revId": "af0e45446cbb6cb24d7a76c5c847f71a22b52d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
