@@ -70,6 +70,30 @@
       "revId": "3394eaa8629a4bdd9da3f06077172df335a99d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ccb4fb73_54ff05ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-12T21:53:54Z",
+      "side": 1,
+      "message": "The list in question is of length 0 most of the time.",
+      "parentUuid": "5fc055a6_6bf28c91",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "3394eaa8629a4bdd9da3f06077172df335a99d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
