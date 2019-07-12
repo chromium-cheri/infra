@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "899252e6_13b44b46",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-12T22:00:31Z",
+      "side": 1,
+      "message": "Just glanced at this patch after submit and noticed this. It looks like there was a merge conflict left in that got submitted by accident. \n\nYou can submit a follow up CL to fix this.",
+      "revId": "5a8a437d8f836b14b51ce7fbcb1b369e8fbf3584",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
