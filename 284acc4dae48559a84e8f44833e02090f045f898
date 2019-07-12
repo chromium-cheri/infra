@@ -22,6 +22,30 @@
       "revId": "284acc4dae48559a84e8f44833e02090f045f898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43965e04_e5262578",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-07-12T14:26:58Z",
+      "side": 1,
+      "message": "I\u0027m curious why this version won\u0027t work on xenial:\n# apt-cache show docker-ce | grep \u0027^Filename: .*18.06.3~ce~3-0~ubuntu\u0027\nFilename: dists/xenial/pool/stable/amd64/docker-ce_18.06.3~ce~3-0~ubuntu_amd64.deb\n\nIt exists in their repo.  I\u0027d like to keep all docker versions static regardless of os if possible.\n\nI think this will be a lot easier to do in puppet where all the needed info is already defined.  I can expand that module to accept default versions for each ubuntu release if you like, but again, if it\u0027s possible to keep them static, I\u0027d rather do that.",
+      "parentUuid": "a83bec70_e6f50ae1",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "284acc4dae48559a84e8f44833e02090f045f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
