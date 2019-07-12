@@ -22,6 +22,30 @@
       "revId": "af0e45446cbb6cb24d7a76c5c847f71a22b52d82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33315ece_8d213e73",
+        "filename": "appengine/monorail/services/api_svc_v1.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-12T23:50:39Z",
+      "side": 1,
+      "message": "I added a TODO for it.  There are a lot of direct calls to the services layer in this code and I think it would be most clear to address them in a refactor-only CL.",
+      "parentUuid": "bd24d617_ace6a491",
+      "range": {
+        "startLine": 559,
+        "startChar": 0,
+        "endLine": 559,
+        "endChar": 55
+      },
+      "revId": "af0e45446cbb6cb24d7a76c5c847f71a22b52d82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
