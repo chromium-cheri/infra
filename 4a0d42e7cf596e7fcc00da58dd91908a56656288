@@ -22,6 +22,30 @@
       "revId": "4a0d42e7cf596e7fcc00da58dd91908a56656288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d36fce55_5e48f86f",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_run.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-12T21:12:39Z",
+      "side": 0,
+      "message": "I don\u0027t care about stability, as requests in matchableRequestList are not in any stable order anyway.",
+      "parentUuid": "fb8b4e47_30890b6e",
+      "range": {
+        "startLine": 244,
+        "startChar": 11,
+        "endLine": 244,
+        "endChar": 17
+      },
+      "revId": "4a0d42e7cf596e7fcc00da58dd91908a56656288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
