@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "19be56d4_602be03f",
+        "filename": "go/src/infra/appengine/arquebus/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-12T07:10:53Z",
+      "side": 1,
+      "message": "vadimsh@, I am not sure how I can deploy changes for static.\nRunning this command results in only service-default.yaml deployed.\n\nI tried the following commands, but all failed.\n\n$ gae.py upload --app-dir app/appengine default static\n# gae.py: error: No such service: static\n\n$ gae.py upload --app-dir app/appengine default --app-dir app/static static\n# gae.py: error: Default service is missing\n\n$ gae.py upload --app-dir app/static static\n# gae.py: error: Default service is missing\n\n-------------------------------\nThe below URL is the endpoint of a version that has been only deployed to default service only, but, surprisingly, it is able to serve a file that belongs to static_package, although I cannot find the file if I click on \"Debug\" on the app version in Cloud Console, and browse the app directory.\n: https://24376-d291bee-ddoman-switch-to-go-111-dot-arquebus-staging.appspot.com/static/bootstrap/js/bootstrap.min.js\n\n\nPlease let me know if I misunderstand the file structure of appengine packages.",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 61
+      },
+      "revId": "3aa8a2176984fe61cd81de4c4973974d5af0ab79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
