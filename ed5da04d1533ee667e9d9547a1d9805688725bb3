@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3a16e208_b954a97f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-12T07:10:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8315354e_218fc100",
+      "range": {
+        "startLine": 125,
+        "startChar": 36,
+        "endLine": 125,
+        "endChar": 47
+      },
+      "revId": "ed5da04d1533ee667e9d9547a1d9805688725bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "75f45d5f_bb7ab21a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-11T22:53:32Z",
       "side": 1,
       "message": "What do you think about making getDeviceConfigIDStr take a d.GetCommon(), and doing the unpacking/variant id getting inside that function?",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 30
+      },
+      "revId": "ed5da04d1533ee667e9d9547a1d9805688725bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65e0ff0b_34d7af7c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-12T07:10:22Z",
+      "side": 1,
+      "message": "make sense. Changed.",
+      "parentUuid": "75f45d5f_bb7ab21a",
       "range": {
         "startLine": 176,
         "startChar": 10,
