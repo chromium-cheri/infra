@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "19ef91ca_ce569b32",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T21:02:52Z",
+      "side": 1,
+      "message": "it is outside of this CL. The table is managed by running bqschemaupdater locally.",
+      "parentUuid": "00431fec_48011e95",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 48
+      },
+      "revId": "80dc95a38b3feb9220dfdaefd7b25c82a0eab983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "91097152_f483bc15",
         "filename": "appengine/cr-buildbucket/bq.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "80dc95a38b3feb9220dfdaefd7b25c82a0eab983",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f40085_4e3ee645",
+        "filename": "appengine/cr-buildbucket/bq.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-12T21:02:52Z",
+      "side": 1,
+      "message": "yes, once we stop writing to the old table.",
+      "parentUuid": "91097152_f483bc15",
+      "range": {
+        "startLine": 164,
+        "startChar": 4,
+        "endLine": 168,
+        "endChar": 32
+      },
+      "revId": "80dc95a38b3feb9220dfdaefd7b25c82a0eab983",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
