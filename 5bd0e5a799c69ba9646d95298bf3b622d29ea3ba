@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7f5c85cf_1d61717e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tasker_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-12T00:20:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa278a13_8de67587",
+      "range": {
+        "startLine": 38,
+        "startChar": 2,
+        "endLine": 38,
+        "endChar": 27
+      },
+      "revId": "5bd0e5a799c69ba9646d95298bf3b622d29ea3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d368c0d7_e53dafff",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/test_common.go",
         "patchSetId": 1
@@ -36,6 +60,24 @@
       "writtenOn": "2019-07-11T21:56:41Z",
       "side": 1,
       "message": "extra line?",
+      "revId": "5bd0e5a799c69ba9646d95298bf3b622d29ea3ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30c4adc8_84f3ea00",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/test_common.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-12T00:20:32Z",
+      "side": 1,
+      "message": "oops, removed.",
+      "parentUuid": "d368c0d7_e53dafff",
       "revId": "5bd0e5a799c69ba9646d95298bf3b622d29ea3ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
