@@ -22,6 +22,30 @@
       "revId": "c36dc59baa2f3fe72e7b6ba72323c992eb341e07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12b9eae5_a49d3f9d",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-12T16:43:51Z",
+      "side": 1,
+      "message": "It doesn\u0027t grow forever because it only includes labels that currently exist on a task or worker (not historical labels). In other words, the map is regenerated on each proto roundtrip.",
+      "parentUuid": "2e7306d0_aa1c0824",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "c36dc59baa2f3fe72e7b6ba72323c992eb341e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
