@@ -16,6 +16,24 @@
       "revId": "801f5272cb38ba983d9d2864d58ef96a9065dabe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a7c4fc1_94771a74",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-07-12T23:33:45Z",
+      "side": 1,
+      "message": "Another option is to use OrderedDict, which remembers the order keys are inserted:\n https://docs.python.org/2/library/collections.html#collections.OrderedDict",
+      "parentUuid": "8c1c17fe_b3a14b4a",
+      "revId": "801f5272cb38ba983d9d2864d58ef96a9065dabe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
