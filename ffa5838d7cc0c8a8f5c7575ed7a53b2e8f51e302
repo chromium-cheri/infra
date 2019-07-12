@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "b087f965_3697cb4b",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "Thanks for directing me to this information. Changed.",
+      "parentUuid": "b7fbc0cb_1cd910d5",
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c5bf2cba_953c443f",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 4
@@ -39,6 +57,30 @@
       "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95e1e92c_f4a76c59",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "To answer to question about why we opted for set of tuples instead of list of lists, it is because the service which will maintain this entities requires frequent membership checks.\n\nBased on offline discussion, this has been changed to JsonProperty. Two additional methods \"_to_base_type\" and \"_from_base_type\" have been added which allow disabled_test_variants to be stored as a list (enabling json serialization), but be read as a set.",
+      "parentUuid": "c5bf2cba_953c443f",
+      "range": {
+        "startLine": 8,
+        "startChar": 35,
+        "endLine": 8,
+        "endChar": 49
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "1140a49b_de48be71",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "Discussed offline. Method is automatically called upon trying to set the disabled_test_variants entity.",
+      "parentUuid": "de6bf7b2_c2264844",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 61
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "83077316_0c299186",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 4
@@ -79,6 +145,24 @@
       "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b929378_367416d3",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "Agreed. This is now included.",
+      "parentUuid": "83077316_0c299186",
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -122,6 +206,48 @@
     },
     {
       "key": {
+        "uuid": "adf37298_7c6a9d08",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "In theory yes. Based on offline discussion it seems that there are still decisions on naming conventions with LUCI Test Results that need to be made, before it can actually be compatible.",
+      "parentUuid": "9c31ba27_b9cb2098",
+      "range": {
+        "startLine": 24,
+        "startChar": 5,
+        "endLine": 24,
+        "endChar": 10
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5212860d_26312300",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "3b1c5490_74537242",
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77d43198_31c24788",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 4
@@ -145,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "2d792504_7c2788b8",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "You are correct, I have removed it. If in the future I can make this information accessible via a property.",
+      "parentUuid": "77d43198_31c24788",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 0
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07cf7942_af74356b",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 4
@@ -156,6 +306,30 @@
       "writtenOn": "2019-07-01T20:24:58Z",
       "side": 1,
       "message": "i failed to parse this. Do you mean that each tuple is a condition and individual configs are connected with logical OR?",
+      "range": {
+        "startLine": 56,
+        "startChar": 25,
+        "endLine": 56,
+        "endChar": 65
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5ef266d_90d3e04b",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "I meant that each tuple corresponds to one test variant. I have edited this comment accordingly by borrowing language from go/luci-test-results-design. I hope it is now more clear, please let me know otherwise.",
+      "parentUuid": "07cf7942_af74356b",
       "range": {
         "startLine": 56,
         "startChar": 25,
@@ -214,6 +388,54 @@
     },
     {
       "key": {
+        "uuid": "18e39b09_6f230837",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "They should be consistent. Thanks for pointing it out.",
+      "parentUuid": "7d9b280f_0c994349",
+      "range": {
+        "startLine": 59,
+        "startChar": 28,
+        "endLine": 59,
+        "endChar": 29
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "906cc664_3d7d9ddf",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "Yes. From my understanding of go/luci-test-results-design, each tuple is the set of key-value pairs (represented as strings) which define a test variant. I have edited the comment to more easily convey this. And have modified the design doc to use similar language to that of go/luci-test-results-design.",
+      "parentUuid": "f9baf682_dc0a6c92",
+      "range": {
+        "startLine": 59,
+        "startChar": 13,
+        "endLine": 59,
+        "endChar": 20
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f17803ad_caf7019b",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 4
@@ -237,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "84e48c53_5895f110",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 63,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "The service that is used to maintain these entities will need to search by this.\n\nThis can also be useful once test prefixes are finalized and we will need to update that information in these entities.",
+      "parentUuid": "f17803ad_caf7019b",
+      "range": {
+        "startLine": 63,
+        "startChar": 43,
+        "endLine": 63,
+        "endChar": 50
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9327c740_306c4663",
         "filename": "appengine/findit/model/luci_test.py",
         "patchSetId": 4
@@ -251,6 +497,24 @@
       "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b23fde61_96073666",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "We currently do not have a way to express this. A future step for the disabled test dashboard project is to analyze the individual test variants and be able to express such information.",
+      "parentUuid": "9327c740_306c4663",
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -274,6 +538,30 @@
       "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7fdf0d1f_9bd957af",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39689e93_f86f20f0",
+      "range": {
+        "startLine": 87,
+        "startChar": 13,
+        "endLine": 87,
+        "endChar": 16
+      },
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -362,6 +650,24 @@
       "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e974acf_5544752f",
+        "filename": "appengine/findit/model/luci_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-12T02:55:59Z",
+      "side": 1,
+      "message": "I agree with your points. Removed.",
+      "parentUuid": "250a8140_b076b317",
+      "revId": "ffa5838d7cc0c8a8f5c7575ed7a53b2e8f51e302",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
