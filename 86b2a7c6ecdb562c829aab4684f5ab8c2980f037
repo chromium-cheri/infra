@@ -22,6 +22,30 @@
       "revId": "86b2a7c6ecdb562c829aab4684f5ab8c2980f037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9883bf05_ac266eb2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-12T02:09:13Z",
+      "side": 1,
+      "message": "yeah, I was triggering gc like crazy because of all this unnecssary allocation",
+      "parentUuid": "153af24c_de943bd2",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 65
+      },
+      "revId": "86b2a7c6ecdb562c829aab4684f5ab8c2980f037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
