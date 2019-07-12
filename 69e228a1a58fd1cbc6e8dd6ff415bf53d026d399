@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ca97de32_4f0c8860",
+        "filename": "go/src/infra/qscheduler/qslib/profiler/profiler_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-12T22:47:27Z",
+      "side": 1,
+      "message": "based on latest SchedulerSimulation test.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 21
+      },
+      "revId": "69e228a1a58fd1cbc6e8dd6ff415bf53d026d399",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
