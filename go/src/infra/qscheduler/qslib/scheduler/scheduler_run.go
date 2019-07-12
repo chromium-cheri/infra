@@ -335,6 +335,15 @@ func (run *schedulerRun) reprioritizeRunningTasks(priority Priority, events Even
 		workersAt[ap] = append(workersAt[ap], worker)
 	}
 
+	workersBelow := func(p Priority, a AccountID) []*Worker {
+		var ans []*Worker
+		for i := 0; i<int(p); i++ {
+			ap := accountPriority{Priority(i), a}
+			ans = append(ans, workersAt[ap]...)
+		}
+		return ans
+	}
+
 	// TODO(akeshet): jobs that are currently running, but have no corresponding account,
 	// should be demoted immediately to the FreeBucket (probably their account
 	// was deleted while running).
@@ -359,7 +368,7 @@ func (run *schedulerRun) reprioritizeRunningTasks(priority Priority, events Even
 		case demote && chargeRate < 0:
 			doDemote(state, runningAtP, chargeRate, priority, events)
 		case promote && chargeRate > 0:
-			runningBelowP := workersBelow(state.workers, priority, accountID)
+			runningBelowP := workersBelow(priority, accountID)
 			doPromote(state, runningBelowP, chargeRate, priority, events)
 		}
 	}
@@ -401,20 +410,6 @@ func doPromote(state *state, candidates []*Worker, chargeRate float32, priority 
 		))
 		toPromote.runningTask.priority = priority
 	}
-}
-
-// workersBelow is a helper function that returns the workers with a given
-// account id and below a given running.
-func workersBelow(ws map[WorkerID]*Worker, priority Priority, accountID AccountID) []*Worker {
-	ans := make([]*Worker, 0, len(ws))
-	for _, worker := range ws {
-		if !worker.IsIdle() &&
-			worker.runningTask.request.AccountID == accountID &&
-			worker.runningTask.priority > priority {
-			ans = append(ans, worker)
-		}
-	}
-	return ans
 }
 
 // preemptRunningTasks interrupts lower priority already-running tasks, and
