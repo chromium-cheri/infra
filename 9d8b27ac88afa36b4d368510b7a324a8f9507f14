@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3983c376_65130191",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-12T20:02:11Z",
+      "side": 1,
+      "message": "Nit: \"grid-area\" - It can be a bit confusing at times but we use double quotes for HTML and single quotes for JavaScript. This is just to follow conventions common to each language. For scanning having different quote styles can make it slightly quicker to recognize HTML apart from JavaScript.",
+      "range": {
+        "startLine": 17,
+        "startChar": 14,
+        "endLine": 17,
+        "endChar": 25
+      },
+      "revId": "9d8b27ac88afa36b4d368510b7a324a8f9507f14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
