@@ -46,6 +46,30 @@
       "revId": "3394eaa8629a4bdd9da3f06077172df335a99d3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fc055a6_6bf28c91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-12T21:37:43Z",
+      "side": 1,
+      "message": "Reflection is constant time overhead; the longer the list to sort, the less it matters.\n\nas for readability, i guess it\u0027s personal. I prefer the former variant, but I can see why you may like the new version, so lgtm.",
+      "parentUuid": "7f0be576_0d5c5a60",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 51
+      },
+      "revId": "3394eaa8629a4bdd9da3f06077172df335a99d3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
