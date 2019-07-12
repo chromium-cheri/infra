@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e7306d0_aa1c0824",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/types.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-12T06:34:25Z",
+      "side": 1,
+      "message": "how do you ensure that it doesn\u0027t grow forever? Or are relying on number of keys in dimensions to be rather small?",
+      "range": {
+        "startLine": 126,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 0
+      },
+      "revId": "c36dc59baa2f3fe72e7b6ba72323c992eb341e07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
