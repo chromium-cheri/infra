@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d9b7e2f_ae7a1e66",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-13T00:22:52Z",
+      "side": 1,
+      "message": "You could eliminate this if-else by passing MAX_BATCH_SIZE as default_value to GetIntParam().",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31fafe0e_df37669a",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-13T00:22:52Z",
+      "side": 1,
+      "message": "Style: Need spaces around /.",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ab4dccca_e0f6c5cd",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-13T00:22:52Z",
+      "side": 1,
+      "message": "style: need spaces around %.",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c6fb7eb_28a83bd5",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-13T00:22:52Z",
+      "side": 1,
+      "message": "Style: need spaces around *.",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00a0370c_f342115c",
+        "filename": "appengine/monorail/queue.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-13T00:22:52Z",
+      "side": 1,
+      "message": "Extra whitespace.",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
