@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "6d5108f4_3fb0408b",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-13T00:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7d9b7e2f_ae7a1e66",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "31fafe0e_df37669a",
         "filename": "appengine/monorail/framework/deleteusers.py",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49d10171_0261b92f",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-13T00:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31fafe0e_df37669a",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "39fd0cf0_737f6793",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-13T00:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab4dccca_e0f6c5cd",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4c6fb7eb_28a83bd5",
         "filename": "appengine/monorail/framework/deleteusers.py",
         "patchSetId": 7
@@ -70,6 +124,24 @@
     },
     {
       "key": {
+        "uuid": "f1246866_43418925",
+        "filename": "appengine/monorail/framework/deleteusers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-13T00:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c6fb7eb_28a83bd5",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "00a0370c_f342115c",
         "filename": "appengine/monorail/queue.yaml",
         "patchSetId": 7
@@ -84,6 +156,24 @@
       "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee8b2668_38680728",
+        "filename": "appengine/monorail/queue.yaml",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-13T00:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00a0370c_f342115c",
+      "revId": "387ddd6942e1746003f93797ae66d52a9e2032dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
