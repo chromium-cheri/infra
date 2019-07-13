@@ -112,12 +112,6 @@ func GetSerializedDUTByHostname(ctx context.Context, hostname string) (data *Dev
 	}
 }
 
-func deleteDUTEntityIgnoringErrors(ctx context.Context, e *dutEntity) {
-	if err := datastore.Delete(ctx, e); err != nil {
-		logging.Warningf(ctx, "failed to delete dutEntity with ID %s: %s", e.ID, err)
-	}
-}
-
 func filterDUTEntitiesByHostname(es []*dutEntity, hostname string) []*dutEntity {
 	r := make([]*dutEntity, 0, len(es))
 	for _, e := range es {
@@ -143,9 +137,7 @@ func getLatestDUTEntity(es []*dutEntity) *dutEntity {
 
 func getDUTIfNotStale(ctx context.Context, e *dutEntity) (*DeviceUnderTest, error) {
 	if isEntityStale(ctx, e) {
-		logging.Infof(ctx, "Found stale dutEntity with ID %s. Purging.", e.ID)
-		deleteDUTEntityIgnoringErrors(ctx, e)
-		return nil, datastore.ErrNoSuchEntity
+		logging.Infof(ctx, "Found stale dutEntity with ID %s. Warning.", e.ID)
 	}
 	return &DeviceUnderTest{
 		Data:    e.Data,
