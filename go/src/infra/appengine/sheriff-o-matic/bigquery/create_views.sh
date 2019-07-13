@@ -1,0 +1,11 @@
+#!/bin/bash
+
+APP_ID=sheriff-o-matic-staging
+PROJECT=chromeos
+
+sed -e s/APP_ID/$APP_ID/g -e s/PROJECT/$PROJECT/g step_status_transitions.sql | bq query --use_legacy_sql=false
+sed -e s/APP_ID/$APP_ID/g -e s/PROJECT/$PROJECT/g latest_failing_step_transitions.sql | bq query --use_legacy_sql=false
+sed -e s/APP_ID/$APP_ID/g -e s/PROJECT/$PROJECT/g latest_build_status.sql | bq query --use_legacy_sql=false
+sed -e s/APP_ID/$APP_ID/g -e s/PROJECT/$PROJECT/g failing_steps.sql | bq query --use_legacy_sql=false
+sed -e s/APP_ID/$APP_ID/g -e s/PROJECT/$PROJECT/g sheriffable_failures.sql | bq query --use_legacy_sql=false
+
