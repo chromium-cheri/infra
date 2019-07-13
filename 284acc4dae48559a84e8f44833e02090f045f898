@@ -46,6 +46,30 @@
       "revId": "284acc4dae48559a84e8f44833e02090f045f898",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "702c5e60_b94043ae",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-13T18:55:07Z",
+      "side": 1,
+      "message": "It perfectly works. The problem is that the preinstalled version is newer (or the puppet installed version?) and the command below doesn\u0027t allow downgrades. If we\u0027d just allow downgrades or install the older version in the first place, there are no problems. We could just upgrade to this version at some point when all hosts are on Xenial.",
+      "parentUuid": "43965e04_e5262578",
+      "range": {
+        "startLine": 66,
+        "startChar": 26,
+        "endLine": 66,
+        "endChar": 38
+      },
+      "revId": "284acc4dae48559a84e8f44833e02090f045f898",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
