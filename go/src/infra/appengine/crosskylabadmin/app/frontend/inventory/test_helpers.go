@@ -223,11 +223,15 @@ func deviceConfigBytes(configs []testDeviceConfig) []byte {
 		]
 	}
 	`
-	c := ""
-	for _, dc := range configs {
-		c = fmt.Sprintf("%s%s", c, fmt.Sprintf(dcSingle, dc.platformID, dc.modelID, dc.variantID, dc.brandID, dc.gpuFamily))
+	var ptext bytes.Buffer
+	for i, dc := range configs {
+		ptext.WriteString(fmt.Sprintf(dcSingle, dc.platformID, dc.modelID, dc.variantID, dc.brandID, dc.gpuFamily))
+		if i < len(configs)-1 {
+			// For json unmarshal
+			ptext.WriteString(",")
+		}
 	}
-	return []byte(fmt.Sprintf(dcAll, c))
+	return []byte(fmt.Sprintf(dcAll, ptext.String()))
 }
 
 // testDutOnServer contains a subset of the fields in infrastructure servers.
