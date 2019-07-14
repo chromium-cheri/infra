@@ -30,11 +30,55 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
+	"infra/libs/skylab/inventory"
 )
 
 // getDeviceConfigIDStr generates device id for a DUT.
 func getDeviceConfigIDStr(ctx context.Context, platformID string, modelID string, variantID string, brandID string) string {
 	return strings.Join([]string{platformID, modelID, variantID, brandID}, ".")
+}
+
+func unmashalDeviceConfig(dce *deviceConfigEntity) (*device.Config, error) {
+	var dc device.Config
+	if err := proto.Unmarshal(dce.DeviceConfig, &dc); err != nil {
+		return nil, errors.Annotate(err, "fail to unmarshal device config for id %s", dce.ID).Err()
+	}
+	return &dc, nil
+}
+
+func getDeviceConfigIDStrForLabels(ctx context.Context, l *inventory.SchedulableLabels) string {
+	return getDeviceConfigIDStr(ctx, l.GetBoard(), l.GetModel(), l.GetSku(), l.GetBrand())
+}
+
+// SyncDeviceConfig sync device config to skylab inventory labels.
+func SyncDeviceConfig(ctx context.Context, l *inventory.SchedulableLabels) error {
+	dcID := getDeviceConfigIDStrForLabels(ctx, l)
+	if dcID == getDeviceConfigIDStr(ctx, "", "", "", "") {
+		return errors.Reason("no platform, model, variant, brand are specified in inventory labels").Err()
+	}
+	dce := &deviceConfigEntity{
+		ID: dcID,
+	}
+	if err := datastore.Get(ctx, dce); err != nil {
+		if datastore.IsErrNoSuchEntity(err) {
+			logging.Infof(ctx, "cannot find device id %s in datastore, no sync", dcID)
+			return nil
+		}
+		return errors.Annotate(err, "fail to get device config by id %s", dcID).Err()
+	}
+
+	dc, err := unmashalDeviceConfig(dce)
+	if err != nil {
+		return err
+	}
+	spec := &inventory.CommonDeviceSpecs{
+		Labels: &inventory.SchedulableLabels{},
+	}
+	inventory.ConvertDeviceConfig(dc, spec)
+	logging.Infof(ctx, "successfully convert device config")
+	inventory.CopyDCAmongLabels(l, spec.GetLabels())
+	logging.Infof(ctx, "successfully copy device config")
+	return nil
 }
 
 // GetDeviceConfig fetch device configs from git.
