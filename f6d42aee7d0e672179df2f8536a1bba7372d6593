@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1de3205a_e987ae6e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-14T06:37:56Z",
+      "side": 1,
+      "message": "empty map is ok as if so no config will be updated. you remind me, I add a test for empty device config map.",
+      "parentUuid": "8bc2193d_9fe5604e",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "87d7296d_34f47ff7",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 4
@@ -30,6 +48,24 @@
       "writtenOn": "2019-07-12T19:45:21Z",
       "side": 1,
       "message": "I think this error check should be moved up three lines.",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d29cabd_5e140623",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-14T06:37:56Z",
+      "side": 1,
+      "message": "nice catch. done.",
+      "parentUuid": "87d7296d_34f47ff7",
       "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "60fb647c_7784ee37",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-14T06:37:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "305bc01d_efb5372e",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a6008ef0_c812c9a7",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 4
@@ -64,6 +118,24 @@
       "writtenOn": "2019-07-12T19:45:21Z",
       "side": 1,
       "message": "why does this error check happen here and not after line 180.",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c85defb_9ee7bcc4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-14T06:37:56Z",
+      "side": 1,
+      "message": "emptyErr won\u0027t be reported.",
+      "parentUuid": "a6008ef0_c812c9a7",
       "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

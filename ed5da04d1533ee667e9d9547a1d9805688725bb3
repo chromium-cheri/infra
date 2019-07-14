@@ -93,6 +93,30 @@
       "revId": "ed5da04d1533ee667e9d9547a1d9805688725bb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e17d1e4_84ef2e6a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-14T06:37:56Z",
+      "side": 1,
+      "message": "After a second thought, change it back. It\u0027s also used for device.Config to generate configID, not only for commonspec in skylab inventory.",
+      "parentUuid": "65e0ff0b_34d7af7c",
+      "range": {
+        "startLine": 176,
+        "startChar": 10,
+        "endLine": 176,
+        "endChar": 30
+      },
+      "revId": "ed5da04d1533ee667e9d9547a1d9805688725bb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
