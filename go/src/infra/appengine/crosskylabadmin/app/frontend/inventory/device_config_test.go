@@ -18,9 +18,7 @@ import (
 	"fmt"
 	"testing"
 
-	"github.com/golang/protobuf/proto"
 	. "github.com/smartystreets/goconvey/convey"
-	"go.chromium.org/chromiumos/infra/proto/go/device"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/errors"
 	"golang.org/x/net/context"
@@ -28,6 +26,7 @@ import (
 	"infra/appengine/crosskylabadmin/app/config"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/fakes"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/gitstore"
+	"infra/libs/skylab/inventory"
 )
 
 func setDeviceConfigsHelper(ctx context.Context, gitC *fakes.GitilesClient, pIDs, mIDs, vIDs, bIDs, GPUs []string) error {
@@ -119,12 +118,100 @@ func TestSaveDeviceConfig(t *testing.T) {
 	})
 }
 
+func TestSyncDeviceConfig(t *testing.T) {
+	ctx := testingContext()
+	tf, validate := newTestFixtureWithContext(ctx, t)
+	defer validate()
+	Convey("Sync device config with empty old labels", t, func() {
+		l := &inventory.SchedulableLabels{}
+		err := SyncDeviceConfig(ctx, l)
+		So(err, ShouldNotBeNil)
+	})
+
+	Convey("Sync device config with existing device config ID", t, func() {
+		pIDs := []string{"board1", "board2"}
+		mIDs := []string{"model1", "model2"}
+		vIDs := []string{"variant1", "variant2"}
+		bIDs := []string{"brand1", "brand2"}
+		GPUs := []string{"gpu1", "gpu2"}
+		err := setDeviceConfigsHelper(ctx, tf.FakeGitiles, pIDs, mIDs, vIDs, bIDs, GPUs)
+		So(err, ShouldBeNil)
+		deviceConfigs, err := GetDeviceConfig(ctx, tf.FakeGitiles)
+		So(err, ShouldBeNil)
+		err = SaveDeviceConfig(ctx, deviceConfigs)
+		So(err, ShouldBeNil)
+
+		l := newSchedulableLabels(pIDs[0], mIDs[0], vIDs[0], bIDs[0])
+		err = SyncDeviceConfig(ctx, l)
+		So(err, ShouldBeNil)
+		So(l.GetCapabilities().GetGpuFamily(), ShouldEqual, GPUs[0])
+	})
+
+	Convey("Sync device config with non-existing device config ID", t, func() {
+		pIDs := []string{"board1", "board2"}
+		mIDs := []string{"model1", "model2"}
+		vIDs := []string{"variant1", "variant2"}
+		bIDs := []string{"brand1", "brand2"}
+		GPUs := []string{"gpu1", "gpu2"}
+		err := setDeviceConfigsHelper(ctx, tf.FakeGitiles, pIDs, mIDs, vIDs, bIDs, GPUs)
+		So(err, ShouldBeNil)
+		deviceConfigs, err := GetDeviceConfig(ctx, tf.FakeGitiles)
+		So(err, ShouldBeNil)
+		err = SaveDeviceConfig(ctx, deviceConfigs)
+		So(err, ShouldBeNil)
+
+		l := newSchedulableLabels(pIDs[0], mIDs[1], vIDs[0], bIDs[1])
+		err = SyncDeviceConfig(ctx, l)
+		So(err, ShouldBeNil)
+	})
+}
+
 func getGpuFromDeviceConfigEntity(dce *deviceConfigEntity) (string, error) {
-	var dc device.Config
-	if err := proto.Unmarshal(dce.DeviceConfig, &dc); err != nil {
-		return "", errors.Annotate(err, "fail to unmarshal device config for id %s", dce.ID).Err()
+	dc, err := unmashalDeviceConfig(dce)
+	if err != nil {
+		return "", err
 	}
 	return dc.GetGpuFamily(), nil
+}
+
+func newSchedulableLabels(board, model, variant, brand string) *inventory.SchedulableLabels {
+	return &inventory.SchedulableLabels{
+		Board: &board,
+		Model: &model,
+		Sku:   &variant,
+		Brand: &brand,
+		Capabilities: &inventory.HardwareCapabilities{
+			Atrus:           new(bool),
+			Bluetooth:       new(bool),
+			Detachablebase:  new(bool),
+			Carrier:         new(inventory.HardwareCapabilities_Carrier),
+			Flashrom:        new(bool),
+			GpuFamily:       new(string),
+			Graphics:        new(string),
+			Hotwording:      new(bool),
+			InternalDisplay: new(bool),
+			Lucidsleep:      new(bool),
+			Modem:           new(string),
+			Power:           new(string),
+			Storage:         new(string),
+			Telephony:       new(string),
+			Touchpad:        new(bool),
+			Webcam:          new(bool),
+		},
+		Peripherals: &inventory.Peripherals{
+			AudioBoard:          new(bool),
+			AudioBox:            new(bool),
+			AudioLoopbackDongle: new(bool),
+			Chameleon:           new(bool),
+			ChameleonType:       new(inventory.Peripherals_ChameleonType),
+			Conductive:          new(bool),
+			Huddly:              new(bool),
+			Mimo:                new(bool),
+			Servo:               new(bool),
+			Stylus:              new(bool),
+			Wificell:            new(bool),
+		},
+	}
 }
 
 const dut = `duts {
