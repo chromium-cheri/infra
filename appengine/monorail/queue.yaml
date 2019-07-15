@@ -44,4 +44,11 @@ queue:
     task_age_limit: 1h
     min_backoff_seconds: 30
 
+- name: wipeoutfetchusers
+  rate: 5/s
+  retry_parameters:
+    task_retry_limit: 6
+    task_age_limit: 1h
+    min_backoff_seconds: 30
+
 

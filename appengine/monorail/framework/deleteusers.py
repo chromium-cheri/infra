@@ -23,6 +23,7 @@ from oauth2client.client import GoogleCredentials
 
 WIPEOUT_ENDPOINT = 'https://emporia-pa.googleapis.com/v1/apps/%s'
 MAX_BATCH_SIZE = 10000
+MAX_DELETE_USERS_SIZE = 1000
 
 
 def authorize():
@@ -52,6 +53,10 @@ class WipeoutSyncCron(jsonfeed.InternalTask):
           url=urls.SEND_WIPEOUT_USER_LISTS_TASK + '.do', params=params,
           queue_name=framework_constants.QUEUE_SEND_WIPEOUT_USER_LISTS)
 
+    taskqueue.add(
+        url=urls.FETCH_WIPEOUT_DELETED_USERS_TASK + '.do',
+        queue_name=framework_constants.QUEUE_FETCH_WIPEOUT_DELETED_USERS)
+
 
 class SendWipeoutUserListsTask(jsonfeed.InternalTask):
 
@@ -78,14 +83,44 @@ class SendWipeoutUserListsTask(jsonfeed.InternalTask):
         'Received response, %s with contents, %s', resp, data)
 
 
+class FetchWipeoutDeletedUsersTask(jsonfeed.InternalTask):
+
+  def HandleRequest(self, _mr):
+    deleted_emails = self.fetchDeletedUsers()
+    total_batches = int(len(deleted_users) / MAX_DELETE_USERS_SIZE)
+    if len(deleted_emails) % MAX_DELETE_USERS_SIZE:
+      total_batches += 1
+
+    for i in range(total_batches):
+      start = i * MAX_DELETE_USERS_SIZE
+      end = start + MAX_DELETE_USERS_SIZE
+      params = dict(emails=deleted_users[start:end])
+      taskqueue.add(
+          url=urls.DELETE_USERS_TASK + '.do', params=params,
+          queue_name=framework_constants.QUEUE_DELETE_USERS)
+
+
+  def fetchDeletedUsers(self):
+    service = authorize()
+    app_id = app_identity.get_application_id()
+    endpoint = WIPEOUT_ENDPOINT % app_id
+    resp, data = service.request(
+        '%s/deletedaccounts' % endpoint,
+        method='GET',
+        headers={'Content-Type': 'application/json; charset=UTF-8'})
+    logging.info(
+        'Received response, %s with contents, %s', resp, data)
+    return [user_object['id'] for user_object in data]
+
+
 class DeleteUsersTask(jsonfeed.InternalTask):
 
   def HandleRequest(self, mr):
     """Delete users with the emails given in the 'emails' param."""
     emails = mr.GetListParam('emails', default_value=[])
-    assert len(emails) <= framework_constants.MAX_DELETE_USERS_SIZE, (
+    assert len(emails) <= MAX_DELETE_USERS_SIZE, (
         'We cannot delete more than %d users at once, current users: %d' %
-        (framework_constants.MAX_DELETE_USERS_SIZE, len(emails)))
+        (MAX_DELETE_USERS_SIZE, len(emails)))
     if len(emails) == 0:
       logging.info("No user emails found in deletion request")
       return
