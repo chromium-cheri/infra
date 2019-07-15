@@ -22,6 +22,30 @@
       "revId": "7dfa575845caead1c51c82e7edc36805a2bdf31f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "439e0a82_140b6a2f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/inventory/duts.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-15T23:50:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37d31fbc_80917ac6",
+      "range": {
+        "startLine": 138,
+        "startChar": 5,
+        "endLine": 138,
+        "endChar": 21
+      },
+      "revId": "7dfa575845caead1c51c82e7edc36805a2bdf31f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
