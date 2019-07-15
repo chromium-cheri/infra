@@ -83,7 +83,7 @@
           {% if user_info and user_info.is_admin or datum.visible %}
             <tr>
               <td>
-                <a href="https://crrev.com/{{datum.commit_position}}">{{datum.commit_position}}</a>
+                <a href="https://libassistant-internal.googlesource.com/libassistant/internal/+/{{datum.gitiles_commit.revision}}">{{datum.gitiles_commit.revision}}</a>
               </td>
               <td>
                 {{datum.commit_timestamp}}
@@ -105,7 +105,7 @@
                 </td>
               {% endfor %}
               <td>
-                <a href="https://ci.chromium.org/b/{{datum.build_id}}">Build</a>
+                <a href="http://go/cast-cq/build/{{datum.build_id}}">Build</a>
               </td>
               {% if user_info and user_info.is_admin %}
                 <td>{{datum.visible}}</td>
