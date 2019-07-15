@@ -39,7 +39,7 @@ from model.code_coverage import SummaryCoverageData
 from waterfall import waterfall_config
 
 # List of Gerrit projects that the Code Coverage service supports.
-_PROJECTS_WHITELIST = set(['chromium/src'])
+_PROJECTS_WHITELIST = ('chromium/src', 'libassistant/internal')
 _ALLOWED_GITILES_HOST = set([
     'android.googlesource.com',
     'aomedia.googlesource.com',
