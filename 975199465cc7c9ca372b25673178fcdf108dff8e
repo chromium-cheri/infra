@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e5684737_c2db8e6e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-15T17:18:42Z",
+      "side": 1,
+      "message": "I believe using GetDisablePushBotsForAdminTasks() is preffered:\nhttps://cs.chromium.org/chromium/infra/go/src/infra/appengine/crosskylabadmin/app/config/config.pb.go?l\u003d400\u0026rcl\u003df9644c897b14c203224ca341e77ceedd914cac53",
+      "range": {
+        "startLine": 67,
+        "startChar": 44,
+        "endLine": 67,
+        "endChar": 72
+      },
+      "revId": "975199465cc7c9ca372b25673178fcdf108dff8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
