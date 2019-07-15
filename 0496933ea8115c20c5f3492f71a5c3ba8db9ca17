@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a2acfe7f_6bc6b822",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-15T23:54:00Z",
+      "side": 1,
+      "message": "s/asynchronizely/asynchronously/",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "0496933ea8115c20c5f3492f71a5c3ba8db9ca17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a068d0a9_73ba4cc1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-15T23:54:00Z",
+      "side": 1,
+      "message": "Should be named inventory_test.go if it\u0027s testing something in inventory.go",
+      "revId": "0496933ea8115c20c5f3492f71a5c3ba8db9ca17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a14b9ad_e7fbfd83",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-15T23:54:00Z",
+      "side": 1,
+      "message": "Function should only add its own context, see https://github.com/golang/go/issues/32437#issuecomment-503297387\n\ne.g., UpdateDeviceConfig should add the context \"update device configs\".  is.newGitilesClient should be the one adding the context \"create gitiles client\".",
+      "range": {
+        "startLine": 147,
+        "startChar": 35,
+        "endLine": 147,
+        "endChar": 93
+      },
+      "revId": "0496933ea8115c20c5f3492f71a5c3ba8db9ca17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
