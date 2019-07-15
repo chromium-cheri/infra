@@ -39,3 +39,7 @@ cron:
 - description: Update open FlakeIssue entities to reflect on what's in Monorail.
   url: /auto-action/cron/update-open-flake-issues
   schedule: every 2 hours
+
+- description: Poll libassistant coverage builds
+  url: /coverage/cron/poll-coverage-builds
+  schedule: every 10 minutes

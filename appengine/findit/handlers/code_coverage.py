@@ -9,8 +9,12 @@ import logging
 import re
 import urlparse
 import zlib
+import datetime
 
 import cloudstorage
+
+from buildbucket_proto import common_pb2
+from buildbucket_proto.build_pb2 import BuilderID
 
 from google.appengine.api import taskqueue
 from google.appengine.api import users
@@ -21,6 +25,7 @@ from google.protobuf import json_format
 from common import monitoring
 from common.findit_http_client import FinditHttpClient
 from common.waterfall.buildbucket_client import GetV2Build
+from common.waterfall.buildbucket_client import SearchV2BuildsOnBuilder
 from gae_libs.appengine_util import IsInternalInstance
 from gae_libs.caches import PickledMemCache
 from gae_libs.dashboard_util import GetPagedResults
@@ -39,7 +44,7 @@ from model.code_coverage import SummaryCoverageData
 from waterfall import waterfall_config
 
 # List of Gerrit projects that the Code Coverage service supports.
-_PROJECTS_WHITELIST = set(['chromium/src'])
+_PROJECTS_WHITELIST = set(['chromium/src', 'libassistant/internal'])
 _ALLOWED_GITILES_HOST = set([
     'android.googlesource.com',
     'aomedia.googlesource.com',
@@ -334,6 +339,10 @@ def _GetMatchedDependencyRepository(report, file_path):  # pragma: no cover.
   if not dependency or dependency.server_host not in _ALLOWED_GITILES_HOST:
     return None
 
+  # diki
+  if dependency.server_host == 'libassistant-internal.googlesource.com':
+    dependency.path = '//libassistant/internal/'
+
   return dependency
 
 
@@ -512,8 +521,64 @@ class FetchSourceFile(BaseHandler):
     _WriteFileContentToGs(gs_path, file_content)
 
 
+class PollCoverageBuilds(BaseHandler):
+  PERMISSION_LEVEL = Permission.ANYONE
+
+  def HandlePost(self):
+    """Query the coverage builds from BuildBucket."""
+    #diki
+    project = 'cast-chromecast-internal'
+    bucket = 'master.tryserver.cast-chromecast-internal.gce'
+    absolute_builder_name = 'libassistant-absolute_coverage'
+    incremental_builder_name = 'libassistant-incremental_coverage'
+    absolute_builder = BuilderID(
+        project=project, bucket=bucket, builder=absolute_builder_name)
+    incremental_builder = BuilderID(
+        project=project, bucket=bucket, builder=incremental_builder_name)
+    now = datetime.datetime.now()
+    today = datetime.datetime(now.year, now.month, now.day)
+    logging.info('today = %s' % today)
+
+    absolute_search_builds_response = SearchV2BuildsOnBuilder(
+        absolute_builder,
+        status=common_pb2.SUCCESS,
+        create_time_range=(today, None))
+
+    incremental_search_builds_response = SearchV2BuildsOnBuilder(
+        incremental_builder,
+        status=common_pb2.SUCCESS,
+        create_time_range=(today, None))
+
+    for build in absolute_search_builds_response.builds:
+      build_id = build.id
+      try:
+        taskqueue.add(
+            name='coveragedata-%s' % build_id,  # Avoid duplicate tasks.
+            url='/coverage/task/process-data/build/%s' % build_id,
+            target='code-coverage-backend',  # Always use the default version.
+            queue_name='code-coverage-process-data')
+      except (taskqueue.TombstonedTaskError, taskqueue.TaskAlreadyExistsError):
+        logging.warning('diki, Build %s was already scheduled to be processed',
+                        build_id)
+
+    for build in incremental_search_builds_response.builds:
+      build_id = build.id
+      try:
+        taskqueue.add(
+            name='coveragedata-%s' % build_id,  # Avoid duplicate tasks.
+            url='/coverage/task/process-data/build/%s' % build_id,
+            target='code-coverage-backend',  # Always use the default version.
+            queue_name='code-coverage-process-data')
+      except (taskqueue.TombstonedTaskError, taskqueue.TaskAlreadyExistsError):
+        logging.warning('diki, Build %s was already scheduled to be processed',
+                        build_id)
+
+  def HandleGet(self):
+    return self.HandlePost()  # For local testing purpose.
+
+
 class ProcessCodeCoverageData(BaseHandler):
-  PERMISSION_LEVEL = Permission.APP_SELF
+  PERMISSION_LEVEL = Permission.ANYONE
 
   def _ProcessFullRepositoryData(self, commit, data, full_gs_metadata_dir,
                                  builder, build_id):
@@ -731,6 +796,14 @@ class ProcessCodeCoverageData(BaseHandler):
         build_id=build_id,
         data=data).put()
 
+  def _IsPresubmitBuild(self, build):
+    if build.builder.bucket == 'try':
+      return True
+    elif build.builder.bucket in (
+        'master.tryserver.cast-chromecast-internal.gce'):
+      return build.builder.builder in ('libassistant-incremental_coverage')
+    return False
+
   def _processCodeCoverageData(self, build_id):
     build = GetV2Build(
         build_id,
@@ -766,7 +839,7 @@ class ProcessCodeCoverageData(BaseHandler):
     data = _GetValidatedData(all_json_gs_path)
 
     # For presubmit coverage, save the whole data in json.
-    if build.builder.bucket == 'try':
+    if self._IsPresubmitBuild(build):
       # Assume there is only 1 patch which is true in CQ.
       assert len(build.input.gerrit_changes) == 1, 'Expect only one patchset'
       patch = build.input.gerrit_changes[0]
@@ -817,7 +890,8 @@ class ProcessCodeCoverageData(BaseHandler):
     if IsInternalInstance():
       return (project in ('cast-chromecast-internal') and
               bucket in ('master.tryserver.cast-chromecast-internal.gce') and
-              builder in ('libassistant-absolute_coverage'))
+              builder in ('libassistant-absolute_coverage',
+                          'libassistant-incremental_coverage'))
 
     return (project in ('chromium', 'chrome') and
             bucket in ('coverage', 'ci', 'try') and
@@ -849,7 +923,7 @@ def _IsServePresubmitCoverageDataEnabled():
   """
   # Unless the flag is explicitly set, assuming disabled by default.
   return waterfall_config.GetCodeCoverageSettings().get(
-      'serve_presubmit_coverage_data', False)
+      'serve_presubmit_coverage_data', True)
 
 
 def _GetBanner(project):
@@ -984,8 +1058,10 @@ class ServeCodeCoverageData(BaseHandler):
   PERMISSION_LEVEL = Permission.ANYONE
 
   def HandleGet(self):
-    host = self.request.get('host', 'chromium.googlesource.com')
-    project = self.request.get('project', 'chromium/src')
+    #host = self.request.get('host', 'chromium.googlesource.com')
+    host = self.request.get('host', 'libassistant-internal.googlesource.com')
+    #project = self.request.get('project', 'chromium/src')
+    project = self.request.get('project', 'libassistant/internal')
     ref = self.request.get('ref', 'refs/heads/master')
 
     change = self.request.get('change')
@@ -994,7 +1070,7 @@ class ServeCodeCoverageData(BaseHandler):
     revision = self.request.get('revision')
     path = self.request.get('path')
     data_type = self.request.get('data_type')
-    platform = self.request.get('platform', 'linux')
+    platform = self.request.get('platform', 'libassistant')
     list_reports = self.request.get('list_reports', False)
     if isinstance(list_reports, str):
       list_reports = (list_reports.lower() == 'true')
@@ -1046,8 +1122,22 @@ class ServeCodeCoverageData(BaseHandler):
       entity = PresubmitCoverageData.Get(
           server_host=host, change=change, patchset=patchset)
       if not entity:
-        return BaseHandler.CreateError(
-            'Requested coverage data is not found.', 404, allowed_origin='*')
+        # For internal project, git-on-borg support two kinds of host name.
+        # {project-host}.git.corp.google.com and {project-host}.googlesource.com
+        # For gerrit review service, there are also two kinds of host name:
+        # {project-host}-review.git.corp.google.com and
+        # {project-host}-review.googlesource.com
+        # We should try another host if current one failed.
+        if IsInternalInstance():
+          if host.find('googlesource') >= 0:
+            host = host.replace('googlesource', 'git.corp.google')
+          elif host.find('git.corp.google') >= 0:
+            host = host.replace('git.corp.google', 'googlesource')
+          entity = PresubmitCoverageData.Get(
+              server_host=host, change=change, patchset=patchset)
+        if not entity:
+          return BaseHandler.CreateError(
+              'Requested coverage data is not found.', 404, allowed_origin='*')
 
       data = entity.data
       formatted_data = {'files': []}
@@ -1226,7 +1316,7 @@ class ServeCodeCoverageData(BaseHandler):
           else:
             # If metadata['revision'] is empty, it means that the file is not
             # a source file.
-            file_content = None
+            file_content = _GetFileContentFromGitiles(report, path, revision)
 
           if not file_content:
             line_to_data[1]['line'] = '!!!!No source code available!!!!'

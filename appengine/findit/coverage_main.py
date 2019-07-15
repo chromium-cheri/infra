@@ -12,6 +12,7 @@ from handlers import code_coverage
 
 # "code-coverage-backend" module.
 code_coverage_backend_handler_mappings = [
+    ('.*/coverage/cron/poll-coverage-builds', code_coverage.PollCoverageBuilds),
     ('.*/coverage/task/fetch-source-file', code_coverage.FetchSourceFile),
     ('.*/coverage/task/process-data/.*', code_coverage.ProcessCodeCoverageData),
 ]
