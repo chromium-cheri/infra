@@ -223,6 +223,16 @@ func (client testIssueClient) ListIssues(c context.Context, in *monorail.ListIss
 	}, nil
 }
 
+func (client testIssueClient) GetIssue(c context.Context, in *monorail.GetIssueRequest, opts ...grpc.CallOption) (*monorail.IssueResponse, error) {
+	for _, issue := range client.storage.issuesToList {
+		if issue.ProjectName == in.IssueRef.ProjectName &&
+			issue.LocalId == in.IssueRef.LocalId {
+			return &monorail.IssueResponse{Issue: issue}, nil
+		}
+	}
+	return nil, nil
+}
+
 func mockListIssues(c context.Context, issues ...*monorail.Issue) {
 	getMonorailClient(c).(testIssueClient).storage.issuesToList = issues
 }

@@ -16,9 +16,12 @@ package backend
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net/url"
 	"strings"
+	"sync"
+	"sync/atomic"
 
 	"github.com/golang/protobuf/proto"
 	"github.com/golang/protobuf/ptypes/wrappers"
@@ -44,7 +47,7 @@ func issueLink(c context.Context, issue *monorail.Issue) string {
 }
 
 // searchAndUpdateIssues searches and update issues for the Assigner.
-func searchAndUpdateIssues(c context.Context, assigner *model.Assigner, task *model.Task) (int, error) {
+func searchAndUpdateIssues(c context.Context, assigner *model.Assigner, task *model.Task) (int32, error) {
 	assignee, ccs, err := findAssigneeAndCCs(c, assigner, task)
 	if err != nil {
 		task.WriteLog(c, "Failed to find assignees and CCs; %s", err)
@@ -65,7 +68,17 @@ func searchAndUpdateIssues(c context.Context, assigner *model.Assigner, task *mo
 		task.WriteLog(c, "Failed to search issues; %s", err)
 		return 0, err
 	}
-	return updateIssues(c, mc, assigner, task, issues, assignee, ccs)
+
+	nUpdated, nFailed := updateIssues(c, mc, assigner, task, issues, assignee, ccs)
+	switch {
+	case nUpdated > 0:
+		// As long as it succeeded to update at least one issue, the task is
+		// not marked as failed.
+		return nUpdated, nil
+	case nFailed > 0:
+		return 0, errors.New("All issue updates failed")
+	}
+	return 0, nil
 }
 
 func searchIssues(c context.Context, mc monorail.IssuesClient, assigner *model.Assigner, task *model.Task) ([]*monorail.Issue, error) {
@@ -102,69 +115,106 @@ func searchIssues(c context.Context, mc monorail.IssuesClient, assigner *model.A
 	if err != nil {
 		return nil, err
 	}
-	if len(res.Issues) == 0 {
-	}
 
 	task.WriteLog(c, "Found %d issues", len(res.Issues))
 	return res.Issues, nil
 }
 
-func updateIssues(c context.Context, mc monorail.IssuesClient, assigner *model.Assigner, task *model.Task, issues []*monorail.Issue, assignee *monorail.UserRef, ccs []*monorail.UserRef) (int, error) {
-	nUpdated := 0
+// updateIssues update the issues with the desired status and property values.
+//
+// It is expected that Monorail may become flaky, unavailable, or slow
+// temporarily but at any time. updateIssues tries to update as many issues as
+// possible.
+func updateIssues(c context.Context, mc monorail.IssuesClient, assigner *model.Assigner, task *model.Task, issues []*monorail.Issue, assignee *monorail.UserRef, ccs []*monorail.UserRef) (nUpdated, nFailed int32) {
+	var wg sync.WaitGroup
+	c = task.WithLogLock(c)
 
-	for _, issue := range issues {
-		delta, actionable := createIssueDelta(c, task, issue, assignee, ccs)
-		if !actionable {
-			// no delta found - skip updating the issue.
-			continue
-		}
-
-		task.WriteLog(c, "Updating %s", issueLink(c, issue))
-		if assigner.IsDryRun {
-			task.WriteLog(
-				c, "Dry-run is set; skip updating %s", issueLink(c, issue),
-			)
-			continue
-		}
-		// TODO(crbug/monorail/5629) - If Monorail supports test-and-update API
-		// for issues, then use the API instead.
-		_, err := mc.UpdateIssue(c, &monorail.UpdateIssueRequest{
+	getUpdate := func(issue *monorail.Issue) {
+		defer wg.Done()
+		// Monorail search responses often contain several minutes old
+		// snapshot of Issue property values. Therefore, it is necessary to
+		// invoke GetIssues() to get the fresh data before generating
+		// IssueDelta.
+		link := issueLink(c, issue)
+		res, err := mc.GetIssue(c, &monorail.GetIssueRequest{
 			IssueRef: &monorail.IssueRef{
 				ProjectName: issue.ProjectName,
 				LocalId:     issue.LocalId,
 			},
-			SendEmail:      true,
-			Delta:          delta,
-			CommentContent: genCommentContent(c, assigner, task),
 		})
-
 		if err != nil {
-			logging.Errorf(c, "failed to update the issue: %s", err)
-			task.WriteLog(c, "Failed to update the issue: %s", err)
-		} else {
-			nUpdated++
+			logging.Errorf(c, "GetIssue(%s) failed: %s", link, err)
+			task.WriteLog(c, "GetIssue(%s) failed: %s", link, err)
+			atomic.AddInt32(&nFailed, 1)
+			return
+		}
+		if issue = res.GetIssue(); issue == nil {
+			task.WriteLog(c, "The issue(%s) no longer exists", link)
+			return
+		}
+		delta := createIssueDelta(c, task, res.Issue, assignee, ccs)
+
+		switch {
+		case delta == nil:
+			// no delta found - skip updating the issue.
+			task.WriteLog(c, "No delta found; skip updating %s", link)
+			return
+
+		case assigner.IsDryRun == true:
+			task.WriteLog(c, "Dry-run is set; skip updating %s", link)
+			return
+
+		default:
+			task.WriteLog(c, "Updating %s", link)
+			// TODO(crbug/monorail/5629) - If Monorail supports
+			// test-and-update API, use it instead of GetIssue() + UpdateIssue()
+			_, err := mc.UpdateIssue(c, &monorail.UpdateIssueRequest{
+				IssueRef: &monorail.IssueRef{
+					ProjectName: issue.ProjectName,
+					LocalId:     issue.LocalId,
+				},
+				SendEmail:      true,
+				Delta:          delta,
+				CommentContent: genCommentContent(c, assigner, task),
+			})
+			if err != nil {
+				logging.Errorf(c, "UpdateIssue(%s) failed: %s", link, err)
+				task.WriteLog(c, "UpdateIssue(%s) failed: %s", link, err)
+				atomic.AddInt32(&nFailed, 1)
+				return
+			}
+			atomic.AddInt32(&nUpdated, 1)
 		}
 	}
-	task.WriteLog(c, "%d issues updated", nUpdated)
-	return nUpdated, nil
+
+	for _, issue := range issues {
+		wg.Add(1)
+		go getUpdate(issue)
+	}
+	wg.Wait()
+	return
 }
 
-func createIssueDelta(c context.Context, task *model.Task, issue *monorail.Issue, assignee *monorail.UserRef, ccs []*monorail.UserRef) (delta *monorail.IssueDelta, actionable bool) {
+func createIssueDelta(c context.Context, task *model.Task, issue *monorail.Issue, assignee *monorail.UserRef, ccs []*monorail.UserRef) *monorail.IssueDelta {
 	// Note that Arquebus never unassigns issues from the current owner.
-	delta = &monorail.IssueDelta{
+	delta := &monorail.IssueDelta{
 		Status:    &wrappers.StringValue{Value: "Assigned"},
 		CcRefsAdd: findCcsToAdd(task, issue.CcRefs, ccs),
 	}
+	needUpdate := false
 	if assignee != nil && !proto.Equal(issue.OwnerRef, assignee) {
-		actionable = true
+		needUpdate = true
 		delta.OwnerRef = assignee
 		task.WriteLog(c, "Found a new issue owner %s", assignee.DisplayName)
 	}
 	if len(delta.CcRefsAdd) > 0 {
-		actionable = true
+		needUpdate = true
 		task.WriteLog(c, "Found %s to add in CC", delta.CcRefsAdd)
 	}
-	return
+	if needUpdate {
+		return delta
+	}
+	return nil
 }
 
 // findCcsToAdd() returns a list of UserRefs that have not been cc-ed yet, but
