@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "af4e55b0_cc98f74e",
+        "filename": "appengine/findit/model/test/test_inventory_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:45:10Z",
+      "side": 1,
+      "message": "didn\u0027t realize other models also have Create() method. To me, instead of copying Create and CreateKey methods in each data model (this is unrelated to your work. This has been happening before), a better approach would  be have a common base class with methods:\n\n  @classmethod\n  def Create(cls, *args, **kwargs):\n    return cls(key\u003dcls.CreateKey(*args, **kwargs)\n\n  @classmethod\n  def CreateKey(cls, **args, **kwargs):\n    return ndb.Key(cls, cls._GetId(*args, **kwargs))\n\nwhere a concrete derived class must implement only _GetId\n\nbut again, I am still not sure about the value in the first place (don\u0027t have the full picture), so I am not necessarily suggesting to actually do that :)",
+      "parentUuid": "dfe52cdd_a823c965",
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9575ee4_664139fd",
         "filename": "appengine/findit/model/test/test_inventory_test.py",
         "patchSetId": 6
