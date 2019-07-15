@@ -1,0 +1,348 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e1d91865_e052e76e",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "sql file is the only changing part. consider a bash loop",
+      "range": {
+        "startLine": 11,
+        "startChar": 50,
+        "endLine": 11,
+        "endChar": 74
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3959336a_1058636a",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "comments below explain individual problems. Overall this query can be simpler and cheaper, without expensive joins and without using additional views:\n\nWITH latest_builds AS (\n  SELECT \n    b.builder.project,\n    b.builder.bucket,\n    b.builder.builder,\n    ARRAY_AGG(b ORDER BY number DESC LIMIT 1)[OFFSET(0)] latest\n  FROM `cr-buildbucket.builds.completed_BETA` AS b\n  WHERE create_time \u003e TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 2 DAY)\n    AND builder.project \u003d \u0027chromium\u0027\n  GROUP BY 1, 2, 3\n)\nSELECT \n  project,\n  bucket,\n  builder,\n  latest.number,\n  JSON_EXTRACT_SCALAR(latest.input.properties, \"$.mastername\") AS mastername,\n  b.latest.output.gitiles_commit,\n  s.name step\nFROM latest_builds b, b.latest.steps s\nWHERE b.latest.status \u003d \u0027FAILURE\u0027 AND s.status \u003d \u0027FAILURE\u0027\n  AND latest.output.gitiles_commit.position IS NOT NULL\n\nalso it works for all LUCI projects, not only chromium. I recommend `builder.project IN $WHITLIST\u0027 though",
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf0ee642_3b0059ad",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "the table is already limited to the same project? all rows will have the same project",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ded33041_3b0802d0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "we already know that this step has status \u0027FAILURE\u0027?",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 18,
+        "endChar": 29
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aadc7388_3e59b9f7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 30,
+        "startChar": 4,
+        "endLine": 30,
+        "endChar": 10
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6fb767e_e4695e62",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "unused",
+      "range": {
+        "startLine": 33,
+        "startChar": 4,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "888d2798_81ea0220",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "this is triple join with itself, essentially\n\njoining with itself is #1 anti-pattern https://cloud.google.com/bigquery/docs/best-practices-performance-patterns#self-joins",
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ea8ccd4_3a7aa395",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "this join condition is incomplete. It is quite possible to have same builder names in different buckets.",
+      "range": {
+        "startLine": 39,
+        "startChar": 1,
+        "endLine": 40,
+        "endChar": 27
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d009eaf_4e5a6bf3",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "this traverses all builds in the history of buildbucket. This would be unnecessarily expensive. Can we limit, maybe to the last few days?\n\nalso filters must be applied before joins https://cloud.google.com/bigquery/docs/best-practices-performance-communication#reduce_data_before_using_a_join",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 5
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ecf1c2e_99a98762",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "these seem to be unnecessary? there can be only one value for a given (project, bucket, builder, number).\n\nconsider https://cloud.google.com/bigquery/docs/reference/standard-sql/functions-and-operators#any_value instead in SELECT instead",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 8
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2e0a9e_f3b1d2e0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "there is only one master for a given build. Why is this needed? \n\ni suspect (5) was build number before. In general, i recommend using column names when there is a lot of SELECTed columns",
+      "range": {
+        "startLine": 61,
+        "startChar": 2,
+        "endLine": 61,
+        "endChar": 9
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8ac7b4b_6c00d237",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/latest_build_status.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "not sure we still need this view. I wonder if it was created before the other view didn\u0027t use WITH FOO AS (BAR).\n\nbut if we still need this view, consider the sub-query in the prev file",
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2155d3a1_4b8cee90",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/latest_build_status.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "nit: $.mastername",
+      "range": {
+        "startLine": 33,
+        "startChar": 9,
+        "endLine": 33,
+        "endChar": 24
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8187fa2_f05d1ae8",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/latest_build_status.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "unnecessary, expensive self-join",
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c077f9_4a9ae989",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/latest_build_status.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "ANY_VALUE should be used instead",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 7
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c8f6c29_78e2dac7",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/latest_build_status.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-15T16:11:28Z",
+      "side": 1,
+      "message": "first column is status, thus \"Each row represents the latest build status of each builder.\" is not satisfied\n\nalso please consider using column names. It would make the query more readable",
+      "range": {
+        "startLine": 51,
+        "startChar": 2,
+        "endLine": 51,
+        "endChar": 3
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
