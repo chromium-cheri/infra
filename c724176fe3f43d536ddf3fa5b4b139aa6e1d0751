@@ -2,6 +2,121 @@
   "comments": [
     {
       "key": {
+        "uuid": "64d980fa_ccab05d4",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-16T23:13:26Z",
+      "side": 1,
+      "message": "I assume that this is already validated and so this is just an extra check?",
+      "range": {
+        "startLine": 205,
+        "startChar": 37,
+        "endLine": 205,
+        "endChar": 42
+      },
+      "revId": "c724176fe3f43d536ddf3fa5b4b139aa6e1d0751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9c8a6cf_5c580e0a",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-16T23:13:26Z",
+      "side": 1,
+      "message": "it would be nice to have an assertion message here",
+      "range": {
+        "startLine": 245,
+        "startChar": 22,
+        "endLine": 245,
+        "endChar": 23
+      },
+      "revId": "c724176fe3f43d536ddf3fa5b4b139aa6e1d0751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ae5d76ab_34c7e963",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-16T23:13:26Z",
+      "side": 1,
+      "message": "this may not be good; it\u0027s possible that the order matter and it\u0027s different than the lexicographic order. e.g.\n\n  zz/must_be_first/bin\n  other_stuff/bin\n\n(I would at least add a TODO for this, if you don\u0027t want to fix it)",
+      "range": {
+        "startLine": 295,
+        "startChar": 22,
+        "endLine": 295,
+        "endChar": 28
+      },
+      "revId": "c724176fe3f43d536ddf3fa5b4b139aa6e1d0751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9345fba8_448bb026",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-16T23:13:26Z",
+      "side": 1,
+      "message": "todo: also skip this for luci runner builds",
+      "range": {
+        "startLine": 376,
+        "startChar": 6,
+        "endLine": 376,
+        "endChar": 12
+      },
+      "revId": "c724176fe3f43d536ddf3fa5b4b139aa6e1d0751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed82a48e_3ae2cb91",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 384,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-16T23:13:26Z",
+      "side": 1,
+      "message": "todo: we should probably remove this too (and mediate access to the buildername property via the buildbucket module)",
+      "range": {
+        "startLine": 384,
+        "startChar": 7,
+        "endLine": 384,
+        "endChar": 18
+      },
+      "revId": "c724176fe3f43d536ddf3fa5b4b139aa6e1d0751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "60c138da_35408625",
         "filename": "appengine/cr-buildbucket/test/swarming_test.py",
         "patchSetId": 7
@@ -13,6 +128,30 @@
       "writtenOn": "2019-07-12T00:01:26Z",
       "side": 1,
       "message": "recipe\n\nEAGLE EYE. :)",
+      "range": {
+        "startLine": 154,
+        "startChar": 8,
+        "endLine": 154,
+        "endChar": 14
+      },
+      "revId": "c724176fe3f43d536ddf3fa5b4b139aa6e1d0751",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "666bde72_699fd432",
+        "filename": "appengine/cr-buildbucket/test/swarming_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-16T23:13:26Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "60c138da_35408625",
       "range": {
         "startLine": 154,
         "startChar": 8,
