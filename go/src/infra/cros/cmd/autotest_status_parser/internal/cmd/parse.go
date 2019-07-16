@@ -10,7 +10,9 @@ import (
 	"io"
 	"io/ioutil"
 	"path"
+	"strconv"
 	"strings"
+	"syscall"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/maruel/subcommands"
@@ -21,10 +23,10 @@ import (
 const (
 	testSubdir         = "autoserv_test"
 	resultsSummaryFile = "status.log"
+	exitStatusFile     = ".autoserv_execute"
 
 	verdictStringPrefix = "END "
 	undefinedName       = "----"
-	serverJobName       = "SERVER_JOB"
 )
 
 // Parse subcommand: Extract test case results from status.log.
@@ -63,7 +65,14 @@ func (c *parseRun) innerRun(a subcommands.Application, args []string, env subcom
 	}
 	dir := c.Flags.Args()[0]
 
-	result := getTestResults(dir)
+	testDir := path.Join(dir, testSubdir)
+	autotestResult := getTestResults(testDir)
+
+	result := skylab_test_runner.Result{
+		Harness: &skylab_test_runner.Result_AutotestResult{
+			AutotestResult: &autotestResult,
+		},
+	}
 
 	return printProtoJSON(a.GetOut(), &result)
 }
@@ -77,31 +86,36 @@ func (c *parseRun) validateArgs() error {
 
 // getTestResults extracts all test case results from the status.log file
 // inside the given results directory.
-func getTestResults(dir string) skylab_test_runner.Result {
-	resultsSummaryPath := path.Join(dir, testSubdir, resultsSummaryFile)
+func getTestResults(dir string) skylab_test_runner.Result_Autotest {
+	resultsSummaryPath := path.Join(dir, resultsSummaryFile)
 	resultsSummaryContent, err := ioutil.ReadFile(resultsSummaryPath)
 
 	if err != nil {
 		// Errors in reading status.log are expected when the server
 		// job is aborted.
-		return skylab_test_runner.Result{
-			Harness: &skylab_test_runner.Result_AutotestResult{
-				AutotestResult: &skylab_test_runner.Result_Autotest{
-					Incomplete: true,
-				},
-			},
+		return skylab_test_runner.Result_Autotest{
+			Incomplete: true,
 		}
 	}
 
 	testCases := parseResultsFile(string(resultsSummaryContent))
 
-	// TODO(zamorzaev): also look at the exit value file.
-	return skylab_test_runner.Result{
-		Harness: &skylab_test_runner.Result_AutotestResult{
-			AutotestResult: &skylab_test_runner.Result_Autotest{
-				TestCases: testCases,
-			},
-		},
+	exitStatusFilePath := path.Join(dir, exitStatusFile)
+	exitStatusContent, err := ioutil.ReadFile(exitStatusFilePath)
+
+	if err != nil {
+		// Declare failure if can't read the status code.
+		return skylab_test_runner.Result_Autotest{
+			TestCases:  testCases,
+			Incomplete: true,
+		}
+	}
+
+	incomplete := exitedWithErrors(string(exitStatusContent))
+
+	return skylab_test_runner.Result_Autotest{
+		TestCases:  testCases,
+		Incomplete: incomplete,
 	}
 
 }
@@ -163,6 +177,33 @@ func parseVerdict(verdict string) skylab_test_runner.Result_Autotest_TestCase_Ve
 		return skylab_test_runner.Result_Autotest_TestCase_VERDICT_PASS
 	}
 	return skylab_test_runner.Result_Autotest_TestCase_VERDICT_FAIL
+}
+
+// exitedWithErrors parses the exit status file and returns true iff it
+// determines that the server job exited with errors.
+func exitedWithErrors(content string) bool {
+	lines := strings.Split(content, "\n")
+	if len(lines) < 2 {
+		// Declare failure if can't find the status code.
+		return true
+	}
+
+	statusCode, err := strconv.Atoi(lines[1])
+	if err != nil {
+		// Declare failure if can't parse the status code.
+		return true
+	}
+
+	status := syscall.WaitStatus(statusCode)
+	if !status.Exited() {
+		// Server job was aborted by a signal.
+		return true
+	}
+	if status.ExitStatus() != 0 {
+		// Server job process completed with an error.
+		return true
+	}
+	return false
 }
 
 // printProtoJSON prints the parsed test cases as a JSON-pb to stdout.
