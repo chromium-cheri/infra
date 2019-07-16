@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5072028c_cb0c118d",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-16T18:16:17Z",
+      "side": 1,
+      "message": "when ctx is terminated:\ngoroutine1 (g1) will call BlockDUTs, TerminateAll(), then quit.\ng2 will get readyToExit and quit.\ng3 will blockDUTs and Wait() then quit.\nforloop will stop reporting and return nil.\n\nwhen ctx is draining:\ng1 get readyToExit and quit.\ng2 do sth and quit.\ng3 blockDUTs and wait, then quit.\nforloop stop reporting and return nil.\n\nIf everything is fine:\ng1, g2 and g3 get stucked at select(), forloop keep reporting.\n\nDo I understand right?",
+      "range": {
+        "startLine": 136,
+        "startChar": 1,
+        "endLine": 136,
+        "endChar": 12
+      },
+      "revId": "6e511824594d31391602b465a9182abee82e11d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
