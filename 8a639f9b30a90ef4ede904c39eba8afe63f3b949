@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2bc800ba_c32cfe29",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T19:14:03Z",
+      "side": 1,
+      "message": "These checks will only work with cellMode is lowercase. I\u0027d consider doing something like: \n\ncellMode \u003d cellMode.toLowerCase(); \n\nAt the beginning of this function.",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4bb2b55d_6e6cfc96",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T19:14:03Z",
+      "side": 1,
+      "message": "Nit: Indent one less",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a5fb821f_2fa36511",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T19:14:03Z",
+      "side": 1,
+      "message": "Nit: Since this key is computed several times in this function, I\u0027d recommend computing it earlier on and storing the result in a variable to ensure consistency between places where the key is computed.",
+      "range": {
+        "startLine": 52,
+        "startChar": 45,
+        "endLine": 52,
+        "endChar": 70
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9c047c_1d7e36db",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T19:14:03Z",
+      "side": 1,
+      "message": "For standardization, you could use issueRefToUrl here: https://cs.chromium.org/chromium/infra/appengine/monorail/static_src/elements/shared/converters.js?q\u003dissueRefTo\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d107\n\nAlso, make sure to preserve query params in this link if you can. issueRefToUrl has functionality for that.",
+      "range": {
+        "startLine": 54,
+        "startChar": 19,
+        "endLine": 54,
+        "endChar": 75
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5db6f059_76de3613",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T19:14:03Z",
+      "side": 1,
+      "message": "Rather than manually building a URL, I\u0027d recommend using qs.stringify on a queryParams object here. \n\nI\u0027d do it something like this: \n\n// Deep copy this.queryParams to make sure we\u0027re not directly editing the object. \nlet params \u003d Object.assign({}, this.queryParams);\n\nparams.q \u003d computedMonorailQuery;\n\nurl +\u003d qs.stringify(params);\n\nThere are a few advantages to this approach: \n\n- You automatically carry all query params over, not just can and q. \n- Building query param URLs have a lot of edge cases that a library like qs.stringify handles. For example, what if queryParams.q has \"\u003d\" as part of the search query?",
+      "range": {
+        "startLine": 69,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 18
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bd7014c_2444b872",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T19:14:03Z",
+      "side": 1,
+      "message": "Just for my own understanding: Are there vases other than Blocked where \u0027No\u0027 and \u0027Yes\u0027 are used?",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
