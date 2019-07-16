@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0794f0e1_0f670f69",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:50:30Z",
+      "side": 1,
+      "message": "Do we still need label update after this?  I think we can just delete this code entirely instead of adding a skip flag to flip.",
+      "revId": "47bddd2ef9c145e4dd9cee0616d54c34654d102e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
