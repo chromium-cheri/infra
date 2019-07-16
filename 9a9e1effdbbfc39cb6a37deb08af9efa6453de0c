@@ -46,6 +46,30 @@
       "revId": "9a9e1effdbbfc39cb6a37deb08af9efa6453de0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b18e9430_2c624dcd",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-16T17:55:41Z",
+      "side": 1,
+      "message": "ack, so the context is canceled when the agent is terminated?",
+      "parentUuid": "94333f97_d489f102",
+      "range": {
+        "startLine": 205,
+        "startChar": 36,
+        "endLine": 205,
+        "endChar": 52
+      },
+      "revId": "9a9e1effdbbfc39cb6a37deb08af9efa6453de0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
