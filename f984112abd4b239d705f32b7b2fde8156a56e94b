@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "724c27fc_dc3a7fa4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T01:24:18Z",
+      "side": 0,
+      "message": "I feel like a lot of awkward code could be fixed if you just made getDeviceConfigIDStr take a Labels or struct so you don\u0027t have to pass around lots of individual strings all over the place and make helper functions to pack and unpack all of these ID strings.",
+      "range": {
+        "startLine": 173,
+        "startChar": 10,
+        "endLine": 173,
+        "endChar": 30
+      },
+      "revId": "f984112abd4b239d705f32b7b2fde8156a56e94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
