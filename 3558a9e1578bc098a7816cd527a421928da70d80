@@ -1,0 +1,175 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f83da0fe_59556fa9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:32:24Z",
+      "side": 1,
+      "message": "You should defer close these in case an error returns early.",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b0849f1_8b93dc73",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:32:24Z",
+      "side": 1,
+      "message": "Add context to errors",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 12
+      },
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1e0ba55_b9c72dcf",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:32:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure what the point of this GitStore is.  Can\u0027t this just be a function\n\nfunc FetchFiles(ctx ..., c, project, branch, paths) Files, error\n\ntype Files {\n SHA1\n Files\n}\n\nYou can group the project,branch,paths into a struct if you think that\u0027s cleaner\n\ntype FilesSpec {\n Project\n Branch\n Paths\n}\n\nAlso, it doesn\u0027t look like you use the SHA1 at all?",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ff56d3b_b9507e37",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:32:24Z",
+      "side": 1,
+      "message": "Forgot to check the error",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd6ed062_6c3d77ae",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:32:24Z",
+      "side": 1,
+      "message": "can be const\n\n const (\n   platformID \u003d \"...\"\n   foo \u003d \"...\"\n )",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eca74ef_afbbca9d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:32:24Z",
+      "side": 1,
+      "message": "I think it\u0027s better/easier to do a static check\n\nwant :\u003d someMap{\n  \"coral-mm-vv-whatever\": someConfig{\n    platformID: ...\n }\n}\nSo(deviceConfigs, ShouldEqual, want)  // whatever the check is for maps\n\nIt\u0027s easier to tell when reading the test what the exact expectation is.",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad65566d_08da4679",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:32:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure what this is testing, it\u0027s just testing the return URL?  Based on \"Update DUTs with empty device config\", I expect this to look like:\n\ninput :\u003d someConfig{...}\nstore :\u003d fakeStore()\nurl, err :\u003d updateDeviceConfig(C, deviceConfigs, store)\n// Check stuff about the url\n// Check that the store contains the right info\nSo(store.something, ShouldEqual, want)\n\nIt doesn\u0027t look like you\u0027re checking the store at all, and you\u0027re also depending on GetDeviceConfig, so if GetDeviceConfig breaks, the UpdateDeviceConfig test fails even though UpdateDeviceConfig may be working.\n\nIf you want to test things about getDeviceConfig, you should make specific tests instead of lumping them together with the updateDeviceCOnfig tests.",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a4a8c75_2c784419",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:32:24Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is a useful check, since we don\u0027t really care what the CL number that Gerrit generates is, and it\u0027s usually better to avoid exposing special methods just for tests, and GetLastChangeNumber is only used to check this.",
+      "range": {
+        "startLine": 141,
+        "startChar": 44,
+        "endLine": 141,
+        "endChar": 76
+      },
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029a95af_12ca209d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:32:24Z",
+      "side": 1,
+      "message": "Why not just use a JSON marshaller for this?",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
