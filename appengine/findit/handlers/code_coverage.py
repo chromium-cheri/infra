@@ -39,7 +39,7 @@ from model.code_coverage import SummaryCoverageData
 from waterfall import waterfall_config
 
 # List of Gerrit projects that the Code Coverage service supports.
-_PROJECTS_WHITELIST = set(['chromium/src'])
+_PROJECTS_WHITELIST = ('chromium/src', 'libassistant/internal')
 _ALLOWED_GITILES_HOST = set([
     'android.googlesource.com',
     'aomedia.googlesource.com',
@@ -731,6 +731,14 @@ class ProcessCodeCoverageData(BaseHandler):
         build_id=build_id,
         data=data).put()
 
+  def _IsPresubmitBuild(self, build):
+    if build.builder.bucket == 'try':
+      return True
+    elif build.builder.bucket in (
+        'master.tryserver.cast-chromecast-internal.gce'):
+      return build.builder.builder in ('libassistant-incremental_coverage')
+    return False
+
   def _processCodeCoverageData(self, build_id):
     build = GetV2Build(
         build_id,
@@ -766,7 +774,7 @@ class ProcessCodeCoverageData(BaseHandler):
     data = _GetValidatedData(all_json_gs_path)
 
     # For presubmit coverage, save the whole data in json.
-    if build.builder.bucket == 'try':
+    if self._IsPresubmitBuild(build):
       # Assume there is only 1 patch which is true in CQ.
       assert len(build.input.gerrit_changes) == 1, 'Expect only one patchset'
       patch = build.input.gerrit_changes[0]
@@ -817,7 +825,8 @@ class ProcessCodeCoverageData(BaseHandler):
     if IsInternalInstance():
       return (project in ('cast-chromecast-internal') and
               bucket in ('master.tryserver.cast-chromecast-internal.gce') and
-              builder in ('libassistant-absolute_coverage'))
+              builder in ('libassistant-absolute_coverage',
+                          'libassistant-incremental_coverage'))
 
     return (project in ('chromium', 'chrome') and
             bucket in ('coverage', 'ci', 'try') and
