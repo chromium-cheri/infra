@@ -334,6 +334,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5307c83a_703a628c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-07-16T23:26:13Z",
+      "side": 1,
+      "message": "Sure. But currently normalizing the host name at builder side is not doable since CQ has frozen their code in Q3. How about use output.properties.gerrit_change_host instead of build.input.gerrit_changes[0]?  the previous is normalized.",
+      "parentUuid": "faf7ebd4_2c795b0c",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
