@@ -1,0 +1,39 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b75bef1f_5ee336f3",
+        "filename": "appengine/monorail/features/pubsub.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-16T17:39:30Z",
+      "side": 1,
+      "message": "There are two return statements with a value rather than nothing.  I think this should be \"On success, returns None.  If there is an error, then ...\"",
+      "revId": "64fb73d0be951acb8852ac490ac5fde33ed21c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c380f8a_b7e90ba8",
+        "filename": "appengine/monorail/features/pubsub.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-16T17:39:30Z",
+      "side": 1,
+      "message": "\u003e Undefined variable \u0027sys\u0027.\n\u003e This check could give false positives when there are wildcard imports\n\u003e (from module import *). It is recommended to avoid wildcard imports; see\n\u003e https://www.python.org/dev/peps/pep-0008/#imports.\n\u003e To disable, add: # pylint: disable\u003dundefined-variable\n\nPlease Fix",
+      "parentUuid": "19f75b1f_ca82f19d",
+      "revId": "64fb73d0be951acb8852ac490ac5fde33ed21c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
