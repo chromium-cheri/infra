@@ -22,6 +22,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03aac571_1f7db2b5",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-07-16T17:09:42Z",
+      "side": 1,
+      "message": "It is for all internal project on git-on-borg. Without this, the plugin can not work correctly. Actually, I think the buildbucket has this issue too. For example, When you access a Cl with libassistant-internal-review.git.corp.google.com, you will see all build information. But if you access the CL with libassistant-internal-review.googlesource.com, you cannot see any build information.\nBecause the model use the host name as a key to store coverage/build information, if the key does not match, you cannot get the coverage/build information.\nCurrently, sometimes we use hostname as *googlesource*, and sometimes we use *git.corp.google*",
+      "parentUuid": "f274fc75_c1d512fe",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
