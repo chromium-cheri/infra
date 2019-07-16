@@ -6,6 +6,7 @@ package main
 
 import (
 	"context"
+	"sync"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/ptypes"
@@ -13,6 +14,7 @@ import (
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
+	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/grpcutil"
 
 	apibq "infra/tricium/api/bigquery"
@@ -124,6 +126,7 @@ func streamToBigQuery(c context.Context, comment *track.Comment) error {
 	return nil
 }
 
+// getFunctionRun returns the FunctionRun ancestor of a comment.
 func getFunctionRun(c context.Context, comment *track.Comment) (*track.FunctionRun, error) {
 	commentKey := ds.KeyForObj(c, comment)
 	functionKey := commentKey.Parent().Parent()
@@ -133,4 +136,77 @@ func getFunctionRun(c context.Context, comment *track.Comment) (*track.FunctionR
 	}
 	err := ds.Get(c, function)
 	return function, err
+}
+
+// fetchCommentsWithNotUsefulFeedback fetches all comments for a given CL that
+// have had not-useful feedback.
+func fetchCommentsWithNotUsefulFeedback(c context.Context, host, change string) ([]*track.Comment, error) {
+	arKeys, err := fetchRequestKeysByChange(c, host, change)
+	if err != nil {
+		return nil, err
+	}
+	cfKeys, err := fetchAllCommentFeedback(c, arKeys)
+	if err != nil {
+		return nil, err
+	}
+	var comments []*track.Comment
+	for _, k := range cfKeys {
+		comments = append(comments, &track.Comment{
+			Parent: k.Parent().Parent(),
+			ID:     k.Parent().IntID(),
+		})
+	}
+	err = ds.Get(c, comments)
+	return comments, err
+}
+
+// fetchRequestKeysByChange returns keys for all AnalyzeRequest entities that
+// are for one particular CL.
+func fetchRequestKeysByChange(c context.Context, host, change string) ([]*ds.Key, error) {
+	// If an empty string is passed, there is no Gerrit change to match.
+	if host == "" || change == "" {
+		logging.Warningf(c, "Unexpectedly got empty host or change.")
+		return nil, nil
+	}
+	q := ds.NewQuery("AnalyzeRequest").Eq("GerritHost", host).Eq("GerritChange", change)
+	var keys []*ds.Key
+	if err := ds.GetAll(c, q.KeysOnly(true), &keys); err != nil {
+		logging.WithError(err).Errorf(c, "Failed to get AnalyzeRequest keys.")
+		return nil, err
+	}
+	return keys, nil
+}
+
+// FetchAllCommentFeedback fetches keys of CommentFeedback entities
+// that have at least one "not useful" report.
+//
+// This does multiple ancestor queries in parallel for some number of
+// AnalyzeRequest keys, and returns the keys of all CommentFeedback entities
+// with "not useful" reports.
+func fetchAllCommentFeedback(c context.Context, arKeys []*ds.Key) ([]*ds.Key, error) {
+	// There will be multiple queries running in different goroutines, and
+	// appending them to a slice is not threadsafe; one way to handle this
+	// is to hold a lock while adding results to the slice.
+	var mux sync.Mutex
+	var cfKeys []*ds.Key
+	err := parallel.FanOutIn(func(taskC chan<- func() error) {
+		for _, arKey := range arKeys {
+			ancestor := arKey // Declare a new variable for the closure below.
+			taskC <- func() error {
+				ks := []*ds.Key{}
+				q := ds.NewQuery("CommentFeedback").Ancestor(ancestor).Gt("NotUsefulReports", 0)
+				err := ds.GetAll(c, q.KeysOnly(true), &ks)
+				mux.Lock()
+				for _, k := range ks {
+					cfKeys = append(cfKeys, k)
+				}
+				mux.Unlock()
+				return err
+			}
+		}
+	})
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to fetch CommentFeedback keys").Err()
+	}
+	return cfKeys, nil
 }
