@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "601858ab_0ea41afc",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T18:00:30Z",
+      "side": 1,
+      "message": "For a component that has only two rows and a layout that is not a data table, it would be better to use flexbox, grid, or a different modern CSS API over a table. \n\nFlexbox is more performant than tables and a lot of styling options are more intuitive using flexbox over tables. Flexbox and grid are newer APIs than tables and replaces them for almost all use cases except actual data tables. (ie: it\u0027s okay for the main grid layout to be a table)",
+      "range": {
+        "startLine": 12,
+        "startChar": 4,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "8c0162b39f079e4712ebbf58ddc73fdd224c253c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cfc483b_b78a6219",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T18:00:30Z",
+      "side": 1,
+      "message": "This div tag seems to be unnecessary. It\u0027s better not to have extra tags if you can avoid them.",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 13
+      },
+      "revId": "8c0162b39f079e4712ebbf58ddc73fdd224c253c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e2b88cb_3e78d0af",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T18:00:30Z",
+      "side": 1,
+      "message": "Nit: This is indentation here is wrong.",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 31,
+        "endChar": 14
+      },
+      "revId": "8c0162b39f079e4712ebbf58ddc73fdd224c253c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69466628_8be57688",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T18:00:30Z",
+      "side": 1,
+      "message": "This if statement is unnecessary. this.issue will always be undefined in the constructor",
+      "range": {
+        "startLine": 46,
+        "startChar": 4,
+        "endLine": 46,
+        "endChar": 22
+      },
+      "revId": "8c0162b39f079e4712ebbf58ddc73fdd224c253c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f62ac556_b544561c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T18:00:30Z",
+      "side": 1,
+      "message": "It would be be better to set this.issue \u003d {} rather than to an object with initialized values. Empty string, for example, is an invalid value for localId, and it\u0027s better to leave values empty than to hardcode invalid placeholders.",
+      "range": {
+        "startLine": 47,
+        "startChar": 19,
+        "endLine": 47,
+        "endChar": 71
+      },
+      "revId": "8c0162b39f079e4712ebbf58ddc73fdd224c253c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "66feb956_a1e90208",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T18:00:30Z",
+      "side": 1,
+      "message": "FYI: Setting display: flex on a table row removes its table row functionality. In general, I think this component seems to be using tables as not tables, and in this case, it\u0027s definitely better to not use table tags.",
+      "range": {
+        "startLine": 81,
+        "startChar": 6,
+        "endLine": 83,
+        "endChar": 7
+      },
+      "revId": "8c0162b39f079e4712ebbf58ddc73fdd224c253c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
