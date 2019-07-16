@@ -139,6 +139,24 @@
       "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4f539e9_0f9ae150",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-16T00:05:53Z",
+      "side": 1,
+      "message": "I get it. Why can you have an error that is empty according to `gitstore.IsEmptyErr` but is not `nil`?",
+      "parentUuid": "7c85defb_9ee7bcc4",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
