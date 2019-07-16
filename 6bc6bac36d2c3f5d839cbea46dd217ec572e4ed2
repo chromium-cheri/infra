@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30e06de2_a76ad501",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-16T09:59:11Z",
+      "side": 1,
+      "message": "Can I assume that pRPC clients are thread-safe?",
+      "range": {
+        "startLine": 144,
+        "startChar": 14,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "6bc6bac36d2c3f5d839cbea46dd217ec572e4ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
