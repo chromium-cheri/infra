@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "36bbd486_8dc631ce",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-16T19:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2acfe7f_6bc6b822",
+      "range": {
+        "startLine": 59,
+        "startChar": 25,
+        "endLine": 59,
+        "endChar": 39
+      },
+      "revId": "0496933ea8115c20c5f3492f71a5c3ba8db9ca17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a068d0a9_73ba4cc1",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
         "patchSetId": 9
@@ -39,6 +63,24 @@
       "revId": "0496933ea8115c20c5f3492f71a5c3ba8db9ca17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa34d5bf_cf4af625",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-16T19:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a068d0a9_73ba4cc1",
+      "revId": "0496933ea8115c20c5f3492f71a5c3ba8db9ca17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "0496933ea8115c20c5f3492f71a5c3ba8db9ca17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b16e9846_5c4fdb6d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-16T19:14:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a14b9ad_e7fbfd83",
+      "range": {
+        "startLine": 147,
+        "startChar": 35,
+        "endLine": 147,
+        "endChar": 93
+      },
+      "revId": "0496933ea8115c20c5f3492f71a5c3ba8db9ca17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
