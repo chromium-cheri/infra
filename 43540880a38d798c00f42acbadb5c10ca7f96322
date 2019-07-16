@@ -22,6 +22,30 @@
       "revId": "43540880a38d798c00f42acbadb5c10ca7f96322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ebad7af_c60c1804",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/metadata/mr-metadata/mr-issue-metadata.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T16:23:28Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "e33c4610_dfa75520",
+      "range": {
+        "startLine": 244,
+        "startChar": 6,
+        "endLine": 244,
+        "endChar": 23
+      },
+      "revId": "43540880a38d798c00f42acbadb5c10ca7f96322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
