@@ -238,6 +238,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb2e3214_5d46d803",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-16T21:08:00Z",
+      "side": 1,
+      "message": "do I understand correctly that *the only* source of corp hostname is gerrit plugins? including buildbucket plugin in case it schedules a tryjob with non-normalized hostname? if so, it sounds to me that we need to implement the normalization in the buildbucket plugin too",
+      "parentUuid": "1df05e05_8207817d",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
