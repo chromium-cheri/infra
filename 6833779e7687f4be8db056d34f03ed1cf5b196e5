@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64d5585f_d68e3d43",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T23:21:50Z",
+      "side": 1,
+      "message": "Comment not necessary, code says the same clearly below.",
+      "revId": "6833779e7687f4be8db056d34f03ed1cf5b196e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c77a2f07_ab7ee1a1",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T23:21:50Z",
+      "side": 1,
+      "message": "drop \"it determines that\"",
+      "revId": "6833779e7687f4be8db056d34f03ed1cf5b196e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18a9e5c6_e05e1bdc",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T23:21:50Z",
+      "side": 1,
+      "message": "\"Couldn\u0027t find the status code\"",
+      "revId": "6833779e7687f4be8db056d34f03ed1cf5b196e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22163622_239ae900",
+        "filename": "go/src/infra/cros/cmd/autotest_status_parser/internal/cmd/parse.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T23:21:50Z",
+      "side": 1,
+      "message": "\"Couldn\u0027t parse the status code\"",
+      "revId": "6833779e7687f4be8db056d34f03ed1cf5b196e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
