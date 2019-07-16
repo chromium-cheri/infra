@@ -96,6 +96,63 @@
       "revId": "22247b2fedeae99f0dd20f5a979990f8e361a08c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1dd818a_61f77d9d",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-16T18:07:41Z",
+      "side": 1,
+      "message": "I would try to make this traversal in sorted order by master name. To make the output deterministic (i.e. you can diff the output of this script over time)",
+      "revId": "22247b2fedeae99f0dd20f5a979990f8e361a08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dae1f17_66ce96d5",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-16T18:07:41Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "22247b2fedeae99f0dd20f5a979990f8e361a08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "abee04f7_cb9b6f35",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-16T18:07:41Z",
+      "side": 1,
+      "message": "nit: cast to list and sort. We want the output to be as deterministic as possible so that we can compare before and after changes to the allocated capacity.",
+      "range": {
+        "startLine": 134,
+        "startChar": 8,
+        "endLine": 134,
+        "endChar": 19
+      },
+      "revId": "22247b2fedeae99f0dd20f5a979990f8e361a08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
