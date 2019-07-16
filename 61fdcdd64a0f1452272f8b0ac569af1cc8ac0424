@@ -16,6 +16,24 @@
       "revId": "61fdcdd64a0f1452272f8b0ac569af1cc8ac0424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d64d6be_e6e3ea5c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-16T23:51:15Z",
+      "side": 1,
+      "message": "We want it in order to eventually trigger log.Fatalf to get an error return code, right?",
+      "parentUuid": "9e8fa6e3_bc570035",
+      "revId": "61fdcdd64a0f1452272f8b0ac569af1cc8ac0424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
