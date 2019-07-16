@@ -166,6 +166,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "69117b62_0c927ced",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-07-16T18:32:41Z",
+      "side": 1,
+      "message": "Let me make it clear.\nThe root cause of the problem is that we use the host name as a key to store/access coverage data. It depends on which host user use to access the CL and trigger the coverage build.\n\nTo do this in plugin is a workaround, it only solve the issue for plugin. But for other user/client who want to access the per-CL coverage data, they still have the same issue. So to solve this issue thoroughly, we have two options:\noption 1:  normalize the host name to *googlesource* when we store perCL coverage data, then we can always use the *googlesource* host name to access our coverage data.\noption 2:  my current solution, try both host name.\nWDYT?",
+      "parentUuid": "68a111a4_8cb23ddb",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
