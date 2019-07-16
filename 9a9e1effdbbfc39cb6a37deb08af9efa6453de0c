@@ -70,6 +70,30 @@
       "revId": "9a9e1effdbbfc39cb6a37deb08af9efa6453de0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c04d6e11_14443d7c",
+        "filename": "go/src/infra/cmd/drone-agent/internal/agent/agent.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T18:49:03Z",
+      "side": 1,
+      "message": "Yes, see https://chromium.googlesource.com/infra/infra/+/refs/changes/57/1699457/1/go/src/infra/cmd/drone-agent/signal.go",
+      "parentUuid": "b18e9430_2c624dcd",
+      "range": {
+        "startLine": 205,
+        "startChar": 36,
+        "endLine": 205,
+        "endChar": 52
+      },
+      "revId": "9a9e1effdbbfc39cb6a37deb08af9efa6453de0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
