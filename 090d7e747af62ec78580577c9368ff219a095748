@@ -214,6 +214,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1df05e05_8207817d",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-07-16T19:38:45Z",
+      "side": 1,
+      "message": "which way to go?  do it in plugin or option 1, normalizing the host name in coverage service?\n\nI agree that we should make the coverage service as general as possible. What is your plan for the config file? what properties you need from the build properties?\nFor static properties, we could put them in config file.\nFor dynamic properties, we\u0027d better use build properties.",
+      "parentUuid": "5c338446_941873b4",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
