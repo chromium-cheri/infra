@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "285c3de6_646011e9",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-16T17:46:54Z",
+      "side": 1,
+      "message": "I think you will need some sort of 3-way dance when landing this to not break things. If you land this as is, it will:\n1) Install the latest version, because docker_version is not provided yet.\n2) Once it is provided, it might fail below in line 94 again, because downgrades are not allowed.\n\nOr maybe allow downgrades?",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
