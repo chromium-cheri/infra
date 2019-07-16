@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72528e05_1f08690c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T23:40:33Z",
+      "side": 1,
+      "message": "Nit: In most of the codebase, we just do \n\nthis.issue.localId ? \n\nInstead of hasOwnProperty. In most cases that this code would run through the results are the same. \n\nThere are a few subtle differences: hasOwnProperty is a bit more loose because, for example because: \n\nthis.issue \u003d {localId: false};\nconsole.log(this.issue.hasOwnProperty(\u0027localId\u0027) \u003d\u003d true); // true\nconsole.log(this.issue.localId \u003d\u003d true); // true\n\nIn this case, I think it\u0027s a bit better to skip hasOwnProperty because the code is a bit cleaner. And although it\u0027s not super important, I think it\u0027s not a bad thing to handle empty/false cases the same as undefined cases.",
+      "range": {
+        "startLine": 11,
+        "startChar": 16,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "04ad7a5039c3a23d9dd4fdc627d74f3d4443f051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11903339_37a50c72",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T23:40:33Z",
+      "side": 1,
+      "message": "Nit: Perhaps call this tile-header, tile-title, or something similar instead? Only mentioning because I got a bit confused at first and wondered if this referred to the \"labels\" used on Monorail issues.",
+      "range": {
+        "startLine": 13,
+        "startChar": 20,
+        "endLine": 13,
+        "endChar": 25
+      },
+      "revId": "04ad7a5039c3a23d9dd4fdc627d74f3d4443f051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77294fd1_05ec2ab7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T23:40:33Z",
+      "side": 1,
+      "message": "Nit: One less indentation level?",
+      "range": {
+        "startLine": 26,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 12
+      },
+      "revId": "04ad7a5039c3a23d9dd4fdc627d74f3d4443f051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7e2d96_87d92fa7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T23:40:33Z",
+      "side": 1,
+      "message": "Nit: Although this seems to work (probably because of Webpack), we add file extensions to local imports in our codebase. ie: \n\nimport {MrGridTile} from \u0027./mr-grid-tile.js\u0027;",
+      "range": {
+        "startLine": 5,
+        "startChar": 25,
+        "endLine": 5,
+        "endChar": 42
+      },
+      "revId": "04ad7a5039c3a23d9dd4fdc627d74f3d4443f051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cec45712_84a3dfb7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T23:40:33Z",
+      "side": 1,
+      "message": "Nit: To make tests easier to read, one thing you can do is to split up tests into more smaller tests. For example, here you could make a separate it() test case for each property type so there\u0027s more smaller tests.",
+      "range": {
+        "startLine": 23,
+        "startChar": 6,
+        "endLine": 23,
+        "endChar": 39
+      },
+      "revId": "04ad7a5039c3a23d9dd4fdc627d74f3d4443f051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "91dc9f38_57ad8693",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.test.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T23:40:33Z",
+      "side": 1,
+      "message": "Nit: Since there\u0027s an element.updateComplete later, before you run querySelector, you can skip this initial element.updateComplete. \n\nGenerally, you need an element.updateComplete before anything that interacts with the DoM. ie: anything using element.shadowRoot.querySelector() and similar functions.",
+      "range": {
+        "startLine": 24,
+        "startChar": 4,
+        "endLine": 24,
+        "endChar": 33
+      },
+      "revId": "04ad7a5039c3a23d9dd4fdc627d74f3d4443f051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
