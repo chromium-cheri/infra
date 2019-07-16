@@ -70,6 +70,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73525a29_7cef381c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-07-16T17:40:33Z",
+      "side": 1,
+      "message": "I hope we can use the canonical gerrit host only. But there is a place we cannot control.\nWhen the coverage plugin try to get the host name from the window, it depends on which host user use to access the CL.  User could use both *googlesource* and *git.corp.google*.\nUsually people use git.corp.google for internal project by default.\n\nIn our build to upload the coverage results, we use *googlesource* for consistency since we use the same host name for authentication. But in some CQ provisioned build properties, it use *git.corp.google*.\n\nIt is impossible to force all people to use *googlesource* at the moment.",
+      "parentUuid": "0361d35e_e9c846c4",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
