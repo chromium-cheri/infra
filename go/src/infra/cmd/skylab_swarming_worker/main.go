@@ -142,9 +142,12 @@ func mainInner(a *args) error {
 		defer fc.Close()
 		ta.LogDogFile = fifoPath
 	}
+
 	if err := runLuciferTask(i, a, annotWriter, ta); err != nil {
-		return errors.Wrap(err, "run lucifer task")
+		// Ignore lucifer errors - attempt to parse results regardless.
+		log.Printf("Run lucifer task error: %s", err)
 	}
+
 	if a.isolatedOutdir != "" {
 		blob, err := parser.GetResults(i.ParserArgs(), annotWriter)
 		if err != nil {
