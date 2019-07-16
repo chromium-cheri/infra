@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ae4db45d_5d5264ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T18:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f2ebf52_755b3560",
+      "range": {
+        "startLine": 11,
+        "startChar": 46,
+        "endLine": 11,
+        "endChar": 52
+      },
+      "revId": "82d68b46e7ddf18a57ae38f7dec266955aac425e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "7766a7e2_2b13f4be",
         "filename": "/COMMIT_MSG",
         "patchSetId": 5
@@ -68,6 +92,30 @@
       "revId": "82d68b46e7ddf18a57ae38f7dec266955aac425e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b02af5d6_a5a1f74a",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T18:45:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9eb52f69_1aa5221e",
+      "range": {
+        "startLine": 361,
+        "startChar": 63,
+        "endLine": 361,
+        "endChar": 64
+      },
+      "revId": "82d68b46e7ddf18a57ae38f7dec266955aac425e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
