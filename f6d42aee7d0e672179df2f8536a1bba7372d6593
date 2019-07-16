@@ -157,6 +157,24 @@
       "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "84b4cf67_24fa296b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T00:37:55Z",
+      "side": 1,
+      "message": "gitstore.IsEmptyErr as in, an error because the commit was empty, not as in no error.\n\nCompare https://golang.org/pkg/os/#IsExist",
+      "parentUuid": "e4f539e9_0f9ae150",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
