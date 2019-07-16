@@ -22,6 +22,30 @@
       "revId": "2aab652c745402fb759be1a8c6e4369a7a33aa5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6b8cdce7_d95654b0",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-07-16T13:33:03Z",
+      "side": 1,
+      "message": "I forgot to update this, sorry.  PTAL latest patch.",
+      "parentUuid": "feb6fa51_704c6145",
+      "range": {
+        "startLine": 313,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 74
+      },
+      "revId": "2aab652c745402fb759be1a8c6e4369a7a33aa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
