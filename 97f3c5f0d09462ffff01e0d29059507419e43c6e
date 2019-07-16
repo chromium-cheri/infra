@@ -26,6 +26,30 @@
     },
     {
       "key": {
+        "uuid": "b953ae7f_7ec66cb4",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-16T22:34:14Z",
+      "side": 1,
+      "message": "Does it make sense to add copyright statements to bash files?",
+      "parentUuid": "2d28b5ba_f22b8687",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1d91865_e052e76e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
         "patchSetId": 4
