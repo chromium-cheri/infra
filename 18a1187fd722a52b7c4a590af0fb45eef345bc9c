@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7d015d14_3ccca2b6",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-07-16T21:59:51Z",
+      "side": 1,
+      "message": "Not strictly necessary, but it might be nice to follow as much as possible g3doc style. I\u0027m sure some good thought went into how to make markdown more readable as source, etc. http://go/g3doc-style",
+      "revId": "18a1187fd722a52b7c4a590af0fb45eef345bc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d5319e7_efe9e2ec",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-07-16T21:59:51Z",
+      "side": 1,
+      "message": "nit: e.g.",
+      "range": {
+        "startLine": 7,
+        "startChar": 180,
+        "endLine": 7,
+        "endChar": 183
+      },
+      "revId": "18a1187fd722a52b7c4a590af0fb45eef345bc9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
