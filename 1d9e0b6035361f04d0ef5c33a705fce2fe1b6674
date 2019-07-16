@@ -36,6 +36,41 @@
     },
     {
       "key": {
+        "uuid": "db1c80f3_7022dc8d",
+        "filename": "appengine/monorail/karma.conf.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-07-16T22:17:54Z",
+      "side": 1,
+      "message": "Should these also be one per line?",
+      "parentUuid": "9246af3f_fa3b75e4",
+      "revId": "1d9e0b6035361f04d0ef5c33a705fce2fe1b6674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "334a373e_37a81344",
+        "filename": "appengine/monorail/static_src/elements/shared/federated.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-07-16T22:17:54Z",
+      "side": 1,
+      "message": "This whole block seems a little hacky... and above in isShortLinkValid. What about a mapping from RegEx test to appropriate IssueTracker? The exceptional situation is no such matching tracker exists, not finding the right one.",
+      "revId": "1d9e0b6035361f04d0ef5c33a705fce2fe1b6674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a6d3c93c_c5090f3f",
         "filename": "appengine/monorail/static_src/elements/shared/federated.js",
         "patchSetId": 1
@@ -64,6 +99,40 @@
       "writtenOn": "2019-07-16T19:43:56Z",
       "side": 1,
       "message": "I made a new error class to split out implementation errors from run-time errors.",
+      "revId": "1d9e0b6035361f04d0ef5c33a705fce2fe1b6674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c571a28b_449d1795",
+        "filename": "appengine/monorail/static_src/elements/shared/gapi-loader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-07-16T22:17:54Z",
+      "side": 1,
+      "message": "Somewhere we should link to gapi documentation so someone wanting to understand why the code you are reading is correct could go learn more about the other end of this API",
+      "revId": "1d9e0b6035361f04d0ef5c33a705fce2fe1b6674",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01235fce_5a5b125f",
+        "filename": "appengine/monorail/static_src/elements/shared/gapi-loader.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1303432
+      },
+      "writtenOn": "2019-07-16T22:17:54Z",
+      "side": 1,
+      "message": "Should we have some sort of singleton module rather than polluting the global window scope to hold this API? I thought we were moving away from that sort of approach as we implement the SPA? Unless this is how we have to handle gapi.js",
       "revId": "1d9e0b6035361f04d0ef5c33a705fce2fe1b6674",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
