@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "35f7acec_26c06564",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T01:04:48Z",
+      "side": 1,
+      "message": "This may be a nil pointer panic if there is an error above.",
+      "revId": "f984112abd4b239d705f32b7b2fde8156a56e94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa195c06_9637044f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T01:04:48Z",
+      "side": 1,
+      "message": "I don\u0027t think these functions are very useful.\n\nFor example this one, instead of doing\n\npID :\u003d\nmIDs :\u003d\n...\n...\n...\n...\nsetDeviceConfigsHelper(...)\n\nYou can do\n\ncfgs :\u003d []testDeviceConfig{...}\nsetDeviceCOnfigs(..., cfgs)",
+      "revId": "f984112abd4b239d705f32b7b2fde8156a56e94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6cad2d5_54e94776",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-16T01:04:48Z",
+      "side": 1,
+      "message": "This is horrible.  Why not make it\n\nfunc ...(..., cgfs []config)\n\ntype config struct {\n  ....\n}",
+      "revId": "f984112abd4b239d705f32b7b2fde8156a56e94b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
