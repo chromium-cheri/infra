@@ -22,6 +22,30 @@
       "revId": "6bc6bac36d2c3f5d839cbea46dd217ec572e4ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f029d073_62a758ba",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-16T10:06:08Z",
+      "side": 1,
+      "message": "i.e., should each goroutine be given and use a separate Monorail pRPC client?",
+      "parentUuid": "30e06de2_a76ad501",
+      "range": {
+        "startLine": 144,
+        "startChar": 14,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "6bc6bac36d2c3f5d839cbea46dd217ec572e4ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
