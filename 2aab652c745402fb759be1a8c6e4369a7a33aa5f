@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "feb6fa51_704c6145",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-16T07:35:19Z",
+      "side": 1,
+      "message": "I still don\u0027t know why you make this distinction between installed and latest if the code isn\u0027t making any distinction. Why not only keep one?\n\nOr are you planning to give the two a different meaning in the future? (or I\u0027m overlooking something...)",
+      "range": {
+        "startLine": 313,
+        "startChar": 12,
+        "endLine": 314,
+        "endChar": 74
+      },
+      "revId": "2aab652c745402fb759be1a8c6e4369a7a33aa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
