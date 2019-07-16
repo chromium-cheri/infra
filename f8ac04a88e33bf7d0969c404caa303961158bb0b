@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5e903b81_ebba97fb",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/autotest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-16T18:34:07Z",
+      "side": 1,
+      "message": "Why not allow an empty value to use a the default AFE (i.e. no \"-w\" option in run_suite)?",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 87
+      },
+      "revId": "f8ac04a88e33bf7d0969c404caa303961158bb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
