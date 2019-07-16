@@ -22,6 +22,30 @@
       "revId": "f8ac04a88e33bf7d0969c404caa303961158bb0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "302e01b2_e0f497a9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/autotest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T19:48:28Z",
+      "side": 1,
+      "message": "Because that runs by default against prod; I want the safety of making it a requirement to specify prod in order to run in prod.",
+      "parentUuid": "5e903b81_ebba97fb",
+      "range": {
+        "startLine": 112,
+        "startChar": 0,
+        "endLine": 112,
+        "endChar": 87
+      },
+      "revId": "f8ac04a88e33bf7d0969c404caa303961158bb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
