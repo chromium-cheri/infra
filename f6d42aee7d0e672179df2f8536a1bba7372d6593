@@ -175,6 +175,24 @@
       "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "144d082c_574094fc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-16T00:41:00Z",
+      "side": 1,
+      "message": "thumbsup",
+      "parentUuid": "84b4cf67_24fa296b",
+      "revId": "f6d42aee7d0e672179df2f8536a1bba7372d6593",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
