@@ -16,6 +16,24 @@
       "revId": "47bddd2ef9c145e4dd9cee0616d54c34654d102e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6e5b790_f4446f51",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/internal/swmbot/harness/dutinfo/dutinfo.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-16T19:00:00Z",
+      "side": 1,
+      "message": "I will hold this CL as I think check on server side is better.",
+      "parentUuid": "0794f0e1_0f670f69",
+      "revId": "47bddd2ef9c145e4dd9cee0616d54c34654d102e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
