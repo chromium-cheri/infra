@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2a2baf04_1ffb9d48",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-16T08:05:26Z",
+      "side": 1,
+      "message": "i think this \"needed\" logic belongs to _GetSupportingFinditBots, not here. This function looks like it returns all dimensions, but actually it returns only some. The \"some\" part is really only needed in L91",
+      "revId": "22247b2fedeae99f0dd20f5a979990f8e361a08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d75ead65_9d62b6bd",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-16T08:05:26Z",
+      "side": 1,
+      "message": "split(\u0027:\u0027, 1)\n\nin case dimension value has :",
+      "range": {
+        "startLine": 43,
+        "startChar": 42,
+        "endLine": 43,
+        "endChar": 43
+      },
+      "revId": "22247b2fedeae99f0dd20f5a979990f8e361a08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c6922af2_f4654989",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-16T08:05:26Z",
+      "side": 1,
+      "message": "this happens to work today, but is not guaranteed. The \"official\" way to retrieve master-\u003ebucket mapping is luci-migration app: \n\nhttps://luci-migration.appspot.com/masters/chromium.linux?format\u003djson\n\nwe could make such request for each \"supported\" master",
+      "revId": "22247b2fedeae99f0dd20f5a979990f8e361a08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b4dcda3_de482de9",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-16T08:05:26Z",
+      "side": 1,
+      "message": "nit: dims or dimensions would be a better name, because this is a list of dimensions, not bot information in general",
+      "range": {
+        "startLine": 88,
+        "startChar": 16,
+        "endLine": 88,
+        "endChar": 19
+      },
+      "revId": "22247b2fedeae99f0dd20f5a979990f8e361a08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "67a85594_1632c43e",
+        "filename": "appengine/findit/util_scripts/remote_queries/check_trybot_mapping.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-16T08:05:26Z",
+      "side": 1,
+      "message": "nit: if dims was a set of key-value tuples, rather than a more complex {key:[value]} dict, then loop would be the inner loop would be simpler. This whole func could be just\n\n  return [\n    bot_id\n    for bot_id, bot_dims in bots_in_pool.iteritems() \n    if all(d in bot_dims for d in builder_dimensions if d[0] in (\u0027os\u0027, \u0027cpu\u0027))\n  ]",
+      "revId": "22247b2fedeae99f0dd20f5a979990f8e361a08c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
