@@ -1,0 +1,208 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9ce74ca7_46727e60",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "nit: sort these imports into stdlib section vs. other\n\ne.g.\n\nimport (\n  \"context\"\n  \"fmt\"\n  \"time\"\n\n   ... everything else\n)",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32f955a6_3d70ba99",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "This spacing is still funky.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0d42337_0aa169b7",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "Largely optional musings:\n\nwhy does Subscribe need an errs channel? It complicates it\u0027s API and testing surface. Errors on the part of the sending side of the msgs channel should be handled by the sending side of the channel.\n\nOn further thought, I\u0027m also not sure it needs a done channel as an argument either; Subscribe indicates that it is done simply by returning. That\u0027s a cleaner API. If the sending side of a channel needs a done indication, then that should be handled by the caller to subscribe.\n\nIt\u0027s also more normal for a function to return a channel that it promises to close eventually, rather than to close a channel that it received as an argument.\n\nIn light of these, I think something like the following behavior would be cleaner:\n\n\n// the actual subscribe behavior, plumbed in to a real pubsub channel sender.\nfunc doSubscribe(ctx, pubsubclient) ([][]byte, error) {\n cctx, cancel :\u003d context.WithCancel(ctx)\n defer cancel()\n // receiveIntoChannel receives messages in a separate goroutine, until context is cancelled.\n // The msgs channel is closed once all the receiving is finished or cancelled.\n msgs, err :\u003d receiveIntoChannel(cctx, pubsubclient, etc)\n if err !\u003d nil {\n    // error setting up the receive process.\n    return nil, err\n }\n bodies, err :\u003d Subscribe(ctx, msgs, messageCount, filter)\n}\n\n\nThis makes the testing surface of Subscribe a lot smaller.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92c4b0b5_7cecdfbd",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "drop commented-out code.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51cfdd98_088bd6fa",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "boilerplate needed",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a8b8341_b6a0e06a",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "Simpler would be:\n\nfunc inputMessages(ms []pubsublib.Message) \u003c-chan pubsublib.Message {\n   c :\u003d make(chan pubsublib.Message)\n   // .. your existing goroutine\n   return c\n}",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f764a4d_04b1c2e9",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "Unless absolutely necessary, avoid time.Sleep inside of tests, it makes tests take longer. This in particular will make the test take len(ms) seconds which is quite a long time.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3309e8e0_5fb6e5eb",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "I don\u0027t think this tests adds enough value that it justifies the complication of the inputMessages accepting a channel to write into, or the sleeps and long execution time.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b67d4c38_196b56d5",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "you can just omit these nils, and nil will be the default.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41ac976a_22e42a71",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "package comment in wrong place.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c001c44_4867e6a1",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "additional musing, related to that on Subscribe:\n\nThis method doesn\u0027t really need a done channel argument; callers can cancel this by cancelling the context they passed in.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52857fdc_7d5424a6",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-16T22:13:04Z",
+      "side": 1,
+      "message": "this shouldn\u0027t be in the body of the case, it should be one of the cases itself\n\nAs written, this checks the done channel or context to see if cancelled; if not, blocks indefinitely on msgs channel write. What you want instead is for the select to unblock on the first out of done channel, context, or msgs channel.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
