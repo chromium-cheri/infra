@@ -46,6 +46,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0361d35e_e9c846c4",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-16T17:15:09Z",
+      "side": 1,
+      "message": "i think the problem is in the way we tag builds, not the buildbucket plugin. I think we should use the canonical gerrit host, which in general should be gs, not corp, because corp is not visible to externals.\n\ni\u0027d argue we should apply the same logic here: more standardization and less ad-hoc usage. Otherwise we will have to implement this kind of logic everywhere where code loads coverage data. That wouldn\u0027t scale.\n\nCan we use libassistant-internal-review.googlesource.com when uploading coverage results?",
+      "parentUuid": "03aac571_1f7db2b5",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
