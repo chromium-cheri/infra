@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import {LitElement, html, css} from 'lit-element';
-import {extractGridData} from './extract-grid-data.js';
+import {extractGridData, EMPTY_HEADER_VALUE} from './extract-grid-data.js';
 
 export class MrGrid extends LitElement {
   render() {
@@ -19,21 +19,81 @@ export class MrGrid extends LitElement {
             <th>${yHeading}</th>
             ${this.xHeadings.map((xHeading) => html`
               ${this.groupedIssues.has(xHeading + '-' + yHeading) ? html`
-                <td>${this.groupedIssues.get(
-                  xHeading + '-' + yHeading).map((issue) => html`
-                    <mr-issue-link
-                      .projectName=${this.projectName}
-                      .issue=${issue}
-                      .text=${issue.localId}
-                      .queryParams=${this.queryParams}
-                    ></mr-issue-link>
-                `)} </td>`: html`<td></td>
+                <td>
+                  ${this.renderCellMode(this.cellMode, xHeading, yHeading)}
+                </td>`: html`
+                <td></td>
               `}
             `)}
           </tr>
         `)}
       </table>
     `;
+  }
+
+  // TODO(juliacordero, zosha): Add option for cells=tiles
+  renderCellMode(cellMode, xHeading, yHeading) {
+    if (cellMode === 'ids') {
+      return html`
+        ${this.groupedIssues.get(
+          xHeading + '-' + yHeading).map((issue) => html`
+            <mr-issue-link
+            .projectName=${this.projectName}
+            .issue=${issue}
+            .text=${issue.localId}
+            .queryParams=${this.queryParams}
+          ></mr-issue-link>
+        `)}
+      `;
+    } else if (cellMode === 'counts') {
+      const itemCount =
+        this.groupedIssues.get(xHeading + '-' + yHeading).length;
+      if (itemCount === 1) {
+        const issue = this.groupedIssues.get(xHeading + '-' + yHeading)[0];
+        return html`
+          <a href="/p/${this.projectName}/issues/detail?id=${issue.localId}"
+          >1 item</a>
+        `;
+      } else {
+        return html`
+          <a href=${this.formatCountsURL(xHeading, yHeading)}>
+            ${itemCount} items
+          </a>
+        `;
+      }
+    }
+  }
+
+  formatCountsURL(xHeading, yHeading) {
+    let url = 'list?';
+    if (this.queryParams.can) {
+      url += 'can=' + this.queryParams.can;
+    }
+    let params = '&q=';
+
+    params = this.addHeadingsToURL(params, xHeading, this.xAttr);
+    params = this.addHeadingsToURL(params, yHeading, this.yAttr);
+
+    if (this.queryParams.q) {
+      params += ' ' + this.queryParams.q;
+    }
+    url += params;
+    return url;
+  }
+
+  addHeadingsToURL(params, heading, attr) {
+    if (attr) {
+      if (heading === EMPTY_HEADER_VALUE) {
+        params += ' -has:' + attr;
+      } else if (heading === 'No') {
+        params += ' -is:' + attr;
+      } else if (heading === 'Yes') {
+        params += ' is:' + attr;
+      } else {
+        params += ' ' + attr + '=' + heading;
+      }
+    }
+    return params;
   }
 
   static get properties() {
@@ -45,6 +105,8 @@ export class MrGrid extends LitElement {
       issues: {type: Array},
       cellMode: {type: String},
       groupedIssues: {type: Map},
+      queryParams: {type: Object},
+      projectName: {type: String},
     };
   }
 
