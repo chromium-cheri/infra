@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0942f54d_81ffdda6",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-16T17:14:54Z",
+      "side": 1,
+      "message": "It would be good to include a screenshot indicating where to click.  There seems to be a lot of info and buttons on that spinnaker page.",
+      "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "669081c4_6606fdf1",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-16T17:14:54Z",
+      "side": 1,
+      "message": "When following that link, I get \"You don\u0027t have permission to list builds and triggers in this project.\"",
+      "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c1a9c61_96665c66",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-16T17:14:54Z",
+      "side": 1,
+      "message": "A screenshot of these options would also be good.",
+      "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3fba875_f655e37e",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-16T17:14:54Z",
+      "side": 1,
+      "message": "This line seems to have some tabs or other funny characters that show up as small \"\u003e\u003e\" symbols in gerrit around the word \"waiting\".  There are about 10 more cases of this on the lines below.",
+      "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
