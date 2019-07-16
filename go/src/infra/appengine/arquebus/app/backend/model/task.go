@@ -17,6 +17,7 @@ package model
 import (
 	"context"
 	"fmt"
+	"sync"
 	"time"
 
 	"go.chromium.org/gae/service/datastore"
@@ -32,11 +33,14 @@ const (
 	taskKind = "Task"
 )
 
+var ctxTaskLogLock = "task log lock"
+
 // Task keeps track of a single Assigner invocation before, during, and after
 // its execution.
 type Task struct {
-	_kind  string                `gae:"$kind,Task"`
-	_extra datastore.PropertyMap `gae:"-,extra"`
+	_kind    string                `gae:"$kind,Task"`
+	_extra   datastore.PropertyMap `gae:"-,extra"`
+	_logLock sync.Mutex            `gae:"-"`
 
 	ID          int64          `gae:"$id"`
 	AssignerKey *datastore.Key `gae:"$parent"`
@@ -62,8 +66,31 @@ type Task struct {
 	Logs []logEntry `gae:",noindex"`
 }
 
+// WithLogLock enables a lock for WriteLog.
+func (task *Task) WithLogLock(c context.Context) context.Context {
+	var enable = true
+	task._logLock.Lock()
+	ctx := context.WithValue(c, &ctxTaskLogLock, &enable)
+	task._logLock.Unlock()
+	return ctx
+}
+
 // WriteLog appends a new line with the message into the Task entity.
 func (task *Task) WriteLog(c context.Context, format string, args ...interface{}) {
+	// context.Value() is safe for simultaneous use by multiple goroutines.
+	if c.Value(&ctxTaskLogLock) != nil {
+		// (1) This package doesn't provide unsetLogLock().
+		// (2) Therefore, once a lock-flag is set on a context, it remains
+		// the same until the end of the context.
+		// (3) The passed context remains valid at least until the function
+		// returns.
+		//
+		// Therefore, it is not necessary to acquire another lock to ensure
+		// that the value of the lock-flag remains the same until the following
+		// append() is executed.
+		task._logLock.Lock()
+		defer task._logLock.Unlock()
+	}
 	task.Logs = append(task.Logs, logEntry{
 		Timestamp: clock.Now(c).UTC(),
 		Message:   fmt.Sprintf(format, args...),
