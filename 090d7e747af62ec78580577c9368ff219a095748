@@ -262,6 +262,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "183ae953_16aeb68b",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-07-16T21:46:50Z",
+      "side": 1,
+      "message": "No, the actual source is the user input. plugin just gets the hostname from the window which depends on which hostname user inputs.\n\nThere are some different behavior for different gob host.\nFor eureka-internal\neureka-internal-review.googlesource.com will be redirected to eureka-internal-review.git.corp.google.com automatically.\n\nFor libassistant-internal\nboth could serve.\n\nIt is interesting that chromium also supports *git.corp.google* host name for git and gerrit review.",
+      "parentUuid": "fb2e3214_5d46d803",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
