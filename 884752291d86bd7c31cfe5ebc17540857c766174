@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c7f0720c_15aeb143",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-16T18:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0942f54d_81ffdda6",
+      "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "669081c4_6606fdf1",
         "filename": "appengine/monorail/doc/deployment.md",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "219df24b_25d689c1",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-16T18:35:50Z",
+      "side": 1,
+      "message": "In the process of creating mdb group and adding as viewer of chrome-infra-spinnaker",
+      "parentUuid": "669081c4_6606fdf1",
+      "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "651dc463_ecca19e5",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-16T18:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c1a9c61_96665c66",
+      "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b3fba875_f655e37e",
         "filename": "appengine/monorail/doc/deployment.md",
         "patchSetId": 4
@@ -67,6 +121,24 @@
       "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dcd6bb76_eb897ada",
+        "filename": "appengine/monorail/doc/deployment.md",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-16T18:35:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3fba875_f655e37e",
+      "revId": "884752291d86bd7c31cfe5ebc17540857c766174",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
