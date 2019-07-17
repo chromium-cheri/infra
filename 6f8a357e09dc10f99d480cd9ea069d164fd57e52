@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39b884ec_4a59698c",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-17T02:37:04Z",
+      "side": 1,
+      "message": "Remove this paragraph since it seems to be outdated, \u0027webkit_layout_tests\u0027 and \u0027site_per_process_webkit_layout_tests\u0027 both have \u0027blink_web_tests_exparchive\u0027 as the normalized step name now.",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "6f8a357e09dc10f99d480cd9ea069d164fd57e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
