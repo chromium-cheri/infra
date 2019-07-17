@@ -1,0 +1,115 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f912f2cb_3ecc815b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-17T23:57:56Z",
+      "side": 1,
+      "message": "Out of curiosity. Why use class instead of id to select a row?",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1452c60_15ea6042",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-17T23:57:56Z",
+      "side": 1,
+      "message": "If I type j or k when focusing on the search bar, I get taken to the next issue.",
+      "range": {
+        "startLine": 216,
+        "startChar": 19,
+        "endLine": 216,
+        "endChar": 30
+      },
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "577ee4de_5321ba64",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-17T23:57:56Z",
+      "side": 1,
+      "message": "\u003e This line has a length of 82. Maximum allowed is 80.\n\u003e To disable, add: // eslint-disable-line max-len\n\nPlease Fix",
+      "parentUuid": "5e8e5dbc_8b9902f8",
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "314aa4c3_fdc30074",
+        "filename": "appengine/monorail/static_src/elements/shared/dom-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-17T23:57:56Z",
+      "side": 1,
+      "message": "Why not make this a const array?",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1690620_e3a25bf0",
+        "filename": "appengine/monorail/static_src/elements/shared/dom-helpers.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-17T23:57:56Z",
+      "side": 1,
+      "message": "\u003e Missing copyright statement.\n\u003e Use the following for BSD:\n\u003e Copyright \u003cyear\u003e The \u003cgroup\u003e Authors. All rights reserved.\n\u003e Use of this source code is governed by a BSD-style license that can be\n\u003e found in the LICENSE file.\n\u003e \n\u003e See: https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers\n\u003e \n\u003e Or the following for MIT: Copyright \u003cyear\u003e The \u003cgroup\u003e Authors\n\u003e \n\u003e Use of this source code is governed by a MIT-style\n\u003e license that can be found in the LICENSE file or at\n\u003e https://opensource.org/licenses/MIT.\n\nPlease Fix",
+      "parentUuid": "a5d69df5_4f93a2be",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
