@@ -16,21 +16,6 @@ import './mr-grid.js';
 export class MrGridPage extends connectStore(LitElement) {
   render() {
     return html`
-<<<<<<< HEAD
-      <div id="grid-area">
-        <mr-grid-controls
-          .queryParams=${this.queryParams}
-          .customIssueProperties=${this.fields}>
-        </mr-grid-controls>
-        <br>
-        <mr-grid
-          .issues=${this.issues}
-          .xAttr=${this.queryParams.x}
-          .yAttr=${this.queryParams.y}
-          .cellMode=${this.queryParams.cells}
-        ></mr-grid>
-      </div>
-=======
     <mr-grid-controls
       .queryParams=${this.queryParams}
       .customIssueProperties=${this.fields}
@@ -50,7 +35,6 @@ export class MrGridPage extends connectStore(LitElement) {
         .yAttr=${this.queryParams.y}
         .cellMode=${this.queryParams.cells}
       ></mr-grid>
->>>>>>> b70222051be37c8dace6c0a59b89e53dcbf49b85
     `;
   }
 
