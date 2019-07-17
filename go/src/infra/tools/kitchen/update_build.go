@@ -23,7 +23,6 @@ import (
 	"go.chromium.org/luci/buildbucket"
 	"go.chromium.org/luci/buildbucket/deprecated"
 	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
-	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
@@ -242,22 +241,39 @@ var (
 
 // outputCommitFromLegacyProperties synthesizes an output commit from
 // legacy got_revision and got_revision_cp properties.
-// Uses "repository" property as a repo, which isn't entirely correct.
 func outputCommitFromLegacyProperties(props *structpb.Struct) (*buildbucketpb.GitilesCommit, error) {
-	repo := props.Fields["repository"].GetStringValue()
 	gotRevision := props.Fields["got_revision"].GetStringValue()
-	cp := props.Fields["got_revision_cp"].GetStringValue()
-
-	if gotRevision == "" || repo == "" {
+	if gotRevision == "" {
 		return nil, nil
 	}
 
-	// Parse repository.
-	var err error
-	ret := &buildbucketpb.GitilesCommit{Ref: "refs/heads/master"}
-	if ret.Host, ret.Project, err = gitiles.ParseRepoURL(repo); err != nil {
-		return nil, err
+	ret := &buildbucketpb.GitilesCommit{}
+
+	// Retrieve gitiles host and project from build input, using buildbucket
+	// internal property.
+	buildInput := props.Fields["$recipe_engine/buildbucket"].GetStructValue().
+		GetFields()["build"].GetStructValue().
+		GetFields()["input"].GetStructValue()
+	inputCommit := buildInput.GetFields()["gitilesCommit"].GetStructValue()
+	inputGerritChanges := buildInput.GetFields()["gerritChanges"].GetListValue()
+	switch {
+	case inputCommit != nil:
+		ret.Host = inputCommit.GetFields()["host"].GetStringValue()
+		ret.Project = inputCommit.GetFields()["project"].GetStringValue()
+		ret.Ref = inputCommit.GetFields()["ref"].GetStringValue()
+	case len(inputGerritChanges.GetValues()) == 1:
+		cl := inputGerritChanges.Values[0].GetStructValue()
+		ret.Host = cl.GetFields()["host"].GetStringValue()
+		ret.Project = cl.GetFields()["project"].GetStringValue()
 	}
+	if ret.Host == "" || ret.Project == "" {
+		return nil, fmt.Errorf("failed to determine gitiles host or repository")
+	}
+	if ret.Ref == "" {
+		ret.Ref = "refs/heads/master"
+	}
+
+	cp := props.Fields["got_revision_cp"].GetStringValue()
 
 	// Parse got_revision.
 	switch {
