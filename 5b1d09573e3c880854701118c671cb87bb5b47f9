@@ -125,6 +125,24 @@
     },
     {
       "key": {
+        "uuid": "b1b52726_ce5dbd03",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T20:01:07Z",
+      "side": 1,
+      "message": "I don\u0027t think your proposed alternative is any better. Technically Subscribe has a smaller testing surface, yes, but only because that testing surface has been moved to doSubscribe. And there is opaque requirements about the properties of doSubscribe, like the fact that it must create a cancellable context and then cancel that context when it\u0027s done processing messages.\n\nThat\u0027s what I mean by easy to misuse: rather than set the requirements for correct use in the type signature of Subscribe, we set them by a vague convention of how it should be used. Convention is less reliable than type signature.",
+      "parentUuid": "81df7a49_6a2d1006",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92c4b0b5_7cecdfbd",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
         "patchSetId": 1
@@ -242,6 +260,24 @@
       "side": 1,
       "message": "What is the benefit in this case?\n\nThis method is closing a channel that it didn\u0027t create; which is an unusual behavior. It\u0027s unsafe to call it twice against the same channel (it will panic due to attempting to send on a closed channel).",
       "parentUuid": "cdbd61cc_a43d45a5",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0899619d_39660ee9",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T20:01:07Z",
+      "side": 1,
+      "message": "The benefit is being able to test receiving messages sent after the listener starts.",
+      "parentUuid": "b477c3d2_89f495ff",
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -371,6 +407,24 @@
     },
     {
       "key": {
+        "uuid": "f9ed4e99_1af48c0f",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T20:01:07Z",
+      "side": 1,
+      "message": "I can see what you mean w.r.t. nondeterminism, but not the first part. How could this fail to affect the test\u0027s verdict?",
+      "parentUuid": "955dadba_20701f0e",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b67d4c38_196b56d5",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
         "patchSetId": 1
@@ -488,6 +542,24 @@
       "side": 1,
       "message": "All contexts should be considered cancelleable, by their recipient.",
       "parentUuid": "6cd76bc0_af141906",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1730094a_b661ffc0",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T20:01:07Z",
+      "side": 1,
+      "message": "That doesn\u0027t answer my question. Is there a way for the recipient to *require* that the context it is passed be cancellable by the caller?\n\nIf that exists, we can use it, and then any caller which does not retain the ability to cancel the context they pass in will either get a compile-time error or will intentionally be violating Receive\u0027s contract. This prevents a user from accidentally misusing it.\n\nIf that does *not* exist, I prefer this approach, since while ugly, it is explicit about the callers needing to pass it a method of cancelling it.",
+      "parentUuid": "fc3bd2f4_17f16cd8",
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
