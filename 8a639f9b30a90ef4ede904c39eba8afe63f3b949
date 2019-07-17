@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9d29bfad_0614db36",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-17T19:20:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2bc800ba_c32cfe29",
+      "range": {
+        "startLine": 36,
+        "startChar": 8,
+        "endLine": 36,
+        "endChar": 17
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4bb2b55d_6e6cfc96",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "342e7c83_515431d4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-17T19:20:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bb2b55d_6e6cfc96",
+      "range": {
+        "startLine": 40,
+        "startChar": 12,
+        "endLine": 40,
+        "endChar": 26
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "cb1d7d9b_121f460f",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-17T19:20:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5fb821f_2fa36511",
+      "range": {
+        "startLine": 52,
+        "startChar": 45,
+        "endLine": 52,
+        "endChar": 70
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9a9c047c_1d7e36db",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
         "patchSetId": 1
@@ -91,6 +163,30 @@
       "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a42634d_d9b65cf5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-17T19:20:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9a9c047c_1d7e36db",
+      "range": {
+        "startLine": 54,
+        "startChar": 19,
+        "endLine": 54,
+        "endChar": 75
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -128,6 +224,30 @@
       "writtenOn": "2019-07-16T19:14:03Z",
       "side": 1,
       "message": "Just for my own understanding: Are there vases other than Blocked where \u0027No\u0027 and \u0027Yes\u0027 are used?",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5170fa_9f724b3a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1349501
+      },
+      "writtenOn": "2019-07-17T19:20:48Z",
+      "side": 1,
+      "message": "As of right now, I don\u0027t think so, although there might be custom fields later on that do. To make this cleaner, I thought of making a dictionary with special headers and their corresponding \u0027is/has\u0027 values that could be added to later. I didn\u0027t add it in this patchset because I thought it might be a little overkill for now. But I can add it in if it would be better for code health, long-term!",
+      "parentUuid": "6bd7014c_2444b872",
       "range": {
         "startLine": 88,
         "startChar": 6,
