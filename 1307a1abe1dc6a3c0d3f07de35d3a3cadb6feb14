@@ -190,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "4e8acd06_4bf37145",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-17T18:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bc491b6_cb687a2f",
+      "range": {
+        "startLine": 70,
+        "startChar": 21,
+        "endLine": 70,
+        "endChar": 46
+      },
+      "revId": "1307a1abe1dc6a3c0d3f07de35d3a3cadb6feb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "59be5602_96a30ff9",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 13
@@ -331,6 +355,30 @@
     },
     {
       "key": {
+        "uuid": "468265ee_30b47ddb",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-17T18:31:21Z",
+      "side": 1,
+      "message": "Implementation of this function has changed. No longer has a return value.",
+      "parentUuid": "6bb625c2_dc9893fa",
+      "range": {
+        "startLine": 118,
+        "startChar": 11,
+        "endLine": 118,
+        "endChar": 32
+      },
+      "revId": "1307a1abe1dc6a3c0d3f07de35d3a3cadb6feb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "538d7ca7_099bcb4d",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 13
@@ -449,6 +497,30 @@
     },
     {
       "key": {
+        "uuid": "a1a67ca7_ce8e9420",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-17T18:31:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6903fc42_7352fea2",
+      "range": {
+        "startLine": 186,
+        "startChar": 0,
+        "endLine": 187,
+        "endChar": 40
+      },
+      "revId": "1307a1abe1dc6a3c0d3f07de35d3a3cadb6feb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "35075300_c2d920c0",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 13
@@ -517,6 +589,30 @@
       "revId": "1307a1abe1dc6a3c0d3f07de35d3a3cadb6feb14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4270592_33d12d25",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-17T18:31:21Z",
+      "side": 1,
+      "message": "Design has changed, this function no longer has a return value.",
+      "parentUuid": "0631ad89_0678f6fe",
+      "range": {
+        "startLine": 194,
+        "startChar": 9,
+        "endLine": 194,
+        "endChar": 35
+      },
+      "revId": "1307a1abe1dc6a3c0d3f07de35d3a3cadb6feb14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
