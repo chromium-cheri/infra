@@ -70,6 +70,24 @@
       "revId": "61fdcdd64a0f1452272f8b0ac569af1cc8ac0424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "661315d1_019cff93",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T19:16:10Z",
+      "side": 1,
+      "message": "oops, I looked at wrong patchset.",
+      "parentUuid": "db3d462d_74364e1b",
+      "revId": "61fdcdd64a0f1452272f8b0ac569af1cc8ac0424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

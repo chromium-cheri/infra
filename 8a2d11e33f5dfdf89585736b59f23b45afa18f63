@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1d68182f_e55123ce",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T19:16:10Z",
+      "side": 1,
+      "message": "\"encountered error, continuing with result parsing anyway\"",
+      "revId": "8a2d11e33f5dfdf89585736b59f23b45afa18f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
