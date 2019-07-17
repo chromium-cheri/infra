@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
-import {ChopsSignin} from './index.js';
+import {ChopsSignin, init} from './index.js';
 import {auditA11y} from '../../test-helpers';
 
 let element;
