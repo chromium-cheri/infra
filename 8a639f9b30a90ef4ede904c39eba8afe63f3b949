@@ -257,6 +257,30 @@
       "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e5b1951_080dfb01",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-17T19:33:33Z",
+      "side": 1,
+      "message": "I think it\u0027s okay to leave it as is, but I\u0027d recommend leaving a comment that these cases are only for handling blocked issues.",
+      "parentUuid": "8b5170fa_9f724b3a",
+      "range": {
+        "startLine": 88,
+        "startChar": 6,
+        "endLine": 88,
+        "endChar": 36
+      },
+      "revId": "8a639f9b30a90ef4ede904c39eba8afe63f3b949",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "182c36d9_24f567b7",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-17T19:33:33Z",
+      "side": 1,
+      "message": "Nit: It doesn\u0027t make too much of a difference here since navigation is about to happen, but it would be better not to directly edit this.queryParams. \n\nthis.queryParams is a representation of the currently query parameters in the URL. Its data is updated whenever the URL changes. Changing the data directly causes this variable to get out of sync with the URL, which means that other components that use this value might get unexpected results when using it. \n\nTo copy this.queryParams instead of directly editing it, you can do something like: \n\nconst params \u003d Object.assign({}, this.queryParams, {x: \u0027\u0027});",
+      "revId": "129f0defdbba8f471dcf82a6b73ac4aa311d4575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365e85f1_e24c5032",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-17T19:33:33Z",
+      "side": 1,
+      "message": "Nit: Consider naming this function something like addHeadingToSearch rather than addHeadingsToURL. In this form, the data being generated isn\u0027t necessarily a URL but rather a search string that could be entered into the search bar.",
+      "range": {
+        "startLine": 84,
+        "startChar": 2,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "129f0defdbba8f471dcf82a6b73ac4aa311d4575",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
