@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "c14b3202_f01e9d28",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-07-17T16:36:03Z",
+      "side": 1,
+      "message": "Nice - I wasn\u0027t sure how to escape those fields but if they\u0027re guaranteed to not contain / chars this is good.  Been burned before by assuming too much about what stuff users put into these fields.",
+      "parentUuid": "32c82684_823f8fcf",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 14
+      },
+      "revId": "3e908d94d48f00e0171e2a8a5f3e89577c9327df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f6086352_6cd4d401",
         "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
         "patchSetId": 7
@@ -105,6 +129,30 @@
       "writtenOn": "2019-07-17T08:07:20Z",
       "side": 1,
       "message": "i finally read this CL up to this point. If we don\u0027t plan to use other views independently from \"sheriffable_failures\", I think this whole thing can be much simpler.\n\nOne pattern I see is that we compute something large, take a small portion of it, and then throw the rest away, for example we compute all transitions, but take only the last one, essentially\n\nI am not sure I understand why do we need to join with \"currently failing steps\". If we see that the latest transition was to FAILURE, we already know that the step is currently failing.\n\nplease see if the following accomplishes what these 3 views intend to accomplish\n\nSELECT\n  FORMAT(\u0027%s/%s/%s\u0027, b.builder.project, b.builder.bucket, b.builder.builder) builder_id, \n  s.name step_name,\n  ARRAY_AGG(\n    IF(s.status \u003d \u0027SUCCESS\u0027, STRUCT(b.output.gitiles_commit, b.number), NULL) \n    IGNORE NULLS ORDER BY b.output.gitiles_commit.position DESC LIMIT 1\n  )[OFFSET(0)] latest_success,\n  ARRAY_AGG(\n    IF(s.status \u003d \u0027FAILURE\u0027, STRUCT(b.output.gitiles_commit, b.number), NULL) \n    IGNORE NULLS ORDER BY b.output.gitiles_commit.position DESC LIMIT 1\n  )[OFFSET(0)] latest_failure\nFROM `cr-buildbucket.builds.completed_BETA` b, UNNEST(steps) AS s\nWHERE\n  create_time \u003e TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 2 DAY)\n  AND b.output.gitiles_commit.position IS NOT NULL\nGROUP BY builder_id, step_name\nHAVING latest_failure.gitiles_commit.position \u003e latest_success.gitiles_commit.position",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "3e908d94d48f00e0171e2a8a5f3e89577c9327df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec01ff86_cbeffe99",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-07-17T16:36:03Z",
+      "side": 1,
+      "message": "This query is really close to what we need!\n\nOne nit: while we do want the build number from the latest failure (to show how many builds have failed on this step so far), we want the gitiles_commit info from the *first failure after the latest success* (which is not always the latest failure. In fact it never is, for builds that have failed multiple times in a row) - that\u0027s where the breaking change is likely to be. \n\nI\u0027m not immediately concerned about another issue here, but I wonder how this query could handle builders that build different branches from run to run (official builders do this IIRC, but there may be others). If we just add\n  AND latest_failure.gitiles_commit.host \u003d latest_success.gitiles_commit.host\n  AND latest_failure.gitiles_commit.project \u003d latest_success.gitiles_commit.project\n  AND latest_failure.gitiles_commit.ref \u003d latest_success.gitiles_commit.ref\nto the outer WHERE clause, is that sufficient ensure that the ORDER BYs in the ARRAY_AGG() parts will only sort commits from the same branch?\n\nRe reusing views: I was thinking of using the failing_steps view for a gatekeeper replacement. \nAnd the transitions table might be useful for other analyses: finding flakes, crediting CLs (and their authors!) for fixing builds etc.",
+      "parentUuid": "562c58b5_84a6331b",
       "range": {
         "startLine": 60,
         "startChar": 2,
