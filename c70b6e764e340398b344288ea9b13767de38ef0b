@@ -46,6 +46,30 @@
       "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47a6ec1c_eaf678f4",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2019-07-17T07:56:46Z",
+      "side": 1,
+      "message": "OK, but please watch also the V8 swarm_docker bots when landing this (i.e. watch them until one of them reboots).",
+      "parentUuid": "222e3309_f19ef038",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
