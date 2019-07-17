@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "430f2cc9_ee144ddf",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1325055
+      },
+      "writtenOn": "2019-07-17T14:46:23Z",
+      "side": 1,
+      "message": "Maybe add comments here and the next for to indicate which is reading builders from JSON config and which is reading from gitiles?",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 108,
+        "endChar": 3
+      },
+      "revId": "375858202eb9f8d84c13f781218bd501c8c4842d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "79822eac_9deb9636",
         "filename": "go/src/infra/appengine/sheriff-o-matic/backend/main.go",
         "patchSetId": 4
