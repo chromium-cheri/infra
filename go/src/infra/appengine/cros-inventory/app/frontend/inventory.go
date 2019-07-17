@@ -15,10 +15,22 @@
 package frontend
 
 import (
+	"go.chromium.org/chromiumos/infra/proto/go/lab"
+	"net/http"
+
+	"github.com/golang/protobuf/proto"
+	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/grpc/grpcutil"
+	"go.chromium.org/luci/grpc/prpc"
+	"go.chromium.org/luci/server/auth"
 	"golang.org/x/net/context"
 
 	"infra/appengine/cros-inventory/api"
+	"infra/appengine/cros-inventory/app/config"
+	"infra/appengine/cros-inventory/app/frontend/datastore"
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/libs/skylab/inventory"
 )
 
 // InventoryServerImpl implements service interfaces.
@@ -62,5 +74,41 @@ func (is *InventoryServerImpl) Sync(ctx context.Context, req *api.SyncRequest) (
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(ctx, err)
 	}()
+	// This app is authorized to make API calls to crosskylabadmin service.
+	t, err := auth.GetRPCTransport(ctx, auth.AsSelf)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to get RPC transport").Err()
+	}
+	prpcClient := &prpc.Client{
+		C:    &http.Client{Transport: t},
+		Host: config.Get(ctx).AdminService.Host,
+	}
+	ic := fleet.NewInventoryPRPCClient(prpcClient)
+	// TODO(xixuan): implement GetAllDutInfo RPC in crosskylabadmin.
+	dutInfo, err := ic.GetAllDutInfo(ctx, &fleet.GetAllDutInfoRequest{})
+	if err != nil {
+		return nil, errors.Annotate(err, "cannot get all dut info").Err()
+	}
+
+	var dut inventory.DeviceUnderTest
+	labConfigs := make([]*lab.DeviceUnderTest, 0, len(dutInfo.Specs))
+	for _, s := range dutInfo.Specs {
+		if err := proto.Unmarshal(s, &dut); err != nil {
+			logging.Infof(ctx, "fail to unmarshal dut %v: %s", s, err.Error())
+			continue
+		}
+		c := dut.GetCommon()
+		logging.Infof(ctx, "successfully unmarshal host %s", c.GetHostname())
+		lc, err := InventoryToLabConfig(&dut)
+		if err != nil {
+			logging.Infof(ctx, "fail to extract lab config: %s", err.Error())
+			continue
+		}
+		labConfigs = append(labConfigs, lc)
+	}
+	r, err := datastore.AddOrUpdateDevices(ctx, labConfigs)
+	if err != nil {
+		return nil, err
+	}
 	return &api.SyncResponse{}, nil
 }
