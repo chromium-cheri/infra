@@ -34,6 +34,24 @@
       "revId": "61fdcdd64a0f1452272f8b0ac569af1cc8ac0424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a665499_320b216c",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T00:03:26Z",
+      "side": 1,
+      "message": "I don\u0027t know about the desired logging behavior. I just think that we should not be returning nil on 166 if we received an error here.\n\nWe can log this message here, but then should store the error to return on 166.",
+      "parentUuid": "7d64d6be_e6e3ea5c",
+      "revId": "61fdcdd64a0f1452272f8b0ac569af1cc8ac0424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
