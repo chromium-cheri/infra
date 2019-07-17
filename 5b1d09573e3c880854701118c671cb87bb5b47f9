@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "5d081fe0_02eb058a",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "32f955a6_3d70ba99",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a0d42337_0aa169b7",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
         "patchSetId": 1
@@ -47,6 +65,24 @@
       "writtenOn": "2019-07-16T22:13:04Z",
       "side": 1,
       "message": "Largely optional musings:\n\nwhy does Subscribe need an errs channel? It complicates it\u0027s API and testing surface. Errors on the part of the sending side of the msgs channel should be handled by the sending side of the channel.\n\nOn further thought, I\u0027m also not sure it needs a done channel as an argument either; Subscribe indicates that it is done simply by returning. That\u0027s a cleaner API. If the sending side of a channel needs a done indication, then that should be handled by the caller to subscribe.\n\nIt\u0027s also more normal for a function to return a channel that it promises to close eventually, rather than to close a channel that it received as an argument.\n\nIn light of these, I think something like the following behavior would be cleaner:\n\n\n// the actual subscribe behavior, plumbed in to a real pubsub channel sender.\nfunc doSubscribe(ctx, pubsubclient) ([][]byte, error) {\n cctx, cancel :\u003d context.WithCancel(ctx)\n defer cancel()\n // receiveIntoChannel receives messages in a separate goroutine, until context is cancelled.\n // The msgs channel is closed once all the receiving is finished or cancelled.\n msgs, err :\u003d receiveIntoChannel(cctx, pubsubclient, etc)\n if err !\u003d nil {\n    // error setting up the receive process.\n    return nil, err\n }\n bodies, err :\u003d Subscribe(ctx, msgs, messageCount, filter)\n}\n\n\nThis makes the testing surface of Subscribe a lot smaller.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03e44aa2_1df0e805",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "I strongly prefer a cluttered API to one which opaquely requires specific ways of using it. I\u0027d rather have a messy API which is difficult to misuse than a clean API which is easy to misuse.",
+      "parentUuid": "a0d42337_0aa169b7",
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -70,6 +106,24 @@
     },
     {
       "key": {
+        "uuid": "bbb8a944_4ca2b4fe",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "92c4b0b5_7cecdfbd",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51cfdd98_088bd6fa",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
         "patchSetId": 1
@@ -84,6 +138,24 @@
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03cd9e41_dc6f2fb3",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "51cfdd98_088bd6fa",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -121,6 +193,24 @@
     },
     {
       "key": {
+        "uuid": "17584c4d_8d96e744",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "You\u0027ve misread the goroutine, and also it\u0027s absolutely necessary. This Sleep is activated at most once per test case, and if all tests pass it activates 0 times; this test file passes in \u003c0.5s if run with `go test -s` (skipping TestReceiveMessageSentAfterSubscribe), and \u003c2s if run normally.\n\nThis line and the line following it deal with cases where a test requires more messages than it is supplied with; if that happens, this code makes the channel close and the test case error out after 1 second, instead of making the whole execution hang for 10m, which is the default test timeout.",
+      "parentUuid": "1f764a4d_04b1c2e9",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3309e8e0_5fb6e5eb",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
         "patchSetId": 1
@@ -135,6 +225,24 @@
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11e927e7_6b0c38ed",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "Being able to receive messages sent after the subscriber began listening is a fairly critical part of the behavior. Maybe this is the wrong way to test it, but it needs to be tested somehow. \n\nTesting that behavior requires that inputMessages accept a pre-existing channel. Which is a tiny cost, since it\u0027s purely testing code and not part of any API.\n\nAlso, the testing.Short flag suppresses this test if you want sub-second test runtime.\n\nThis also will only wait 1s. The suite, with this included, runs in \u003c2s.",
+      "parentUuid": "3309e8e0_5fb6e5eb",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -155,6 +263,24 @@
     },
     {
       "key": {
+        "uuid": "08615d69_1b65375e",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "Ack, but I prefer to be explicit, especially in test cases.",
+      "parentUuid": "b67d4c38_196b56d5",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41ac976a_22e42a71",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
         "patchSetId": 1
@@ -169,6 +295,24 @@
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "473c5434_5e0155e4",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41ac976a_22e42a71",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -189,6 +333,24 @@
     },
     {
       "key": {
+        "uuid": "6cd76bc0_af141906",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "Is there a way to require a cancelable context in the type signature? If not, I prefer this approach.",
+      "parentUuid": "9c001c44_4867e6a1",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "52857fdc_7d5424a6",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
         "patchSetId": 1
@@ -203,6 +365,24 @@
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ec9bd5e_1584c5ec",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T17:16:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52857fdc_7d5424a6",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
