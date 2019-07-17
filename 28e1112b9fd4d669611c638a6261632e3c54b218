@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "68541ba1_8a3faad2",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-07-17T15:05:33Z",
+      "side": 1,
+      "message": "is there a missing \u0027or\u0027 part to this comment?",
+      "range": {
+        "startLine": 255,
+        "startChar": 49,
+        "endLine": 256,
+        "endChar": 8
+      },
+      "revId": "28e1112b9fd4d669611c638a6261632e3c54b218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b643f2bd_a64921f7",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 324,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-07-17T15:05:33Z",
+      "side": 1,
+      "message": "Observation: it\u0027s odd that jsonpb offers a default Unmarshal func, but no Marshal func.",
+      "revId": "28e1112b9fd4d669611c638a6261632e3c54b218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
