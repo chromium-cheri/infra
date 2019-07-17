@@ -22,6 +22,30 @@
       "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "222e3309_f19ef038",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-07-17T02:34:02Z",
+      "side": 1,
+      "message": "I think we have another trick we can employ... \n\nThis code is deployed via versioned cipd packages.  We should be able to commit this, let cipd build the new package, then in the other puppet CL, we also roll the cipd package version to this new committed version, so this would then land at the same time as the puppet changes.",
+      "parentUuid": "285c3de6_646011e9",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
