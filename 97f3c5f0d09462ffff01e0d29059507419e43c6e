@@ -156,6 +156,24 @@
     },
     {
       "key": {
+        "uuid": "3a451d89_23fb3118",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-17T08:07:20Z",
+      "side": 1,
+      "message": "buildbucket uses project-specific views exclusively for authorization: https://cloud.google.com/bigquery/docs/authorized-views\n\nyes, for a multi-tenant service such as SOM, it is better to use the project-agnostic table",
+      "parentUuid": "5474dc6e_35cd6dce",
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf0ee642_3b0059ad",
         "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/failing_steps.sql",
         "patchSetId": 4
