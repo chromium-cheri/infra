@@ -107,6 +107,24 @@
     },
     {
       "key": {
+        "uuid": "81df7a49_6a2d1006",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T18:53:52Z",
+      "side": 1,
+      "message": "I don\u0027t agree that an API with more independent arguments and behaviors is harder to misuse. Most of the time the exact opposite is true.\n\nTo put it another way, this Subscribe function now accepts several arguments which lead to behaviors that aren\u0027t covered by any of your tests (e.g. there\u0027s no test of what happens when an err is sent on err channel in a variety of conditions; there are no tests that the done channel is closed, etc). You could add a bunch of tests for all these behaviors, but really it\u0027s simpler to cull the unnecessary behaviors.",
+      "parentUuid": "03e44aa2_1df0e805",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92c4b0b5_7cecdfbd",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
         "patchSetId": 1
@@ -212,6 +230,24 @@
     },
     {
       "key": {
+        "uuid": "b477c3d2_89f495ff",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T18:53:52Z",
+      "side": 1,
+      "message": "What is the benefit in this case?\n\nThis method is closing a channel that it didn\u0027t create; which is an unusual behavior. It\u0027s unsafe to call it twice against the same channel (it will panic due to attempting to send on a closed channel).",
+      "parentUuid": "cdbd61cc_a43d45a5",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f764a4d_04b1c2e9",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
         "patchSetId": 1
@@ -247,6 +283,24 @@
     },
     {
       "key": {
+        "uuid": "d6f3672a_03ff7618",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T18:53:52Z",
+      "side": 1,
+      "message": "This sleep is unnecessary. Removing it should have no impact on any of your test case verdicts, other than possibly making them take longer to arrive at.\n\nIf this sleep is required for any test to pass, then that test is inherently racy and flaky because it is relying on nondeterministic relative timing of different operations or sleeps.",
+      "parentUuid": "17584c4d_8d96e744",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3309e8e0_5fb6e5eb",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
         "patchSetId": 1
@@ -279,6 +333,41 @@
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9f6d4258_5896f4fc",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T18:53:52Z",
+      "side": 1,
+      "message": "There\u0027s no well defined \"before/after\" in this test, you are relying on relative timing of different goroutines and sleeps. So, this doesn\u0027t reliably test that the messages were sent \"after\" Subscribe was called. If you really want deterministic relative timing between these events, you can accomplish that with some more signalling channels or contexts, but I don\u0027t think its worth the complexity, because the behavior you\u0027re testing is pretty much the automatic behavior of channels. Suggest deleting this test.",
+      "parentUuid": "11e927e7_6b0c38ed",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "955dadba_20701f0e",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T18:53:52Z",
+      "side": 1,
+      "message": "this sleep is unnecessary, it can\u0027t affect your test\u0027s verdict (and if it could, then the test would be nondeterministic + flaky)",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
@@ -381,6 +470,24 @@
       "side": 1,
       "message": "Is there a way to require a cancelable context in the type signature? If not, I prefer this approach.",
       "parentUuid": "9c001c44_4867e6a1",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc3bd2f4_17f16cd8",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T18:53:52Z",
+      "side": 1,
+      "message": "All contexts should be considered cancelleable, by their recipient.",
+      "parentUuid": "6cd76bc0_af141906",
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true

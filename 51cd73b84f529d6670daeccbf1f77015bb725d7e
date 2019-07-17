@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02efc46c_305436ed",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T18:53:52Z",
+      "side": 1,
+      "message": "Why? Now this Receive has a different behavior than the pubsub lib\u0027s Receive. It\u0027s simpler to wrap the pubsub lib with a method that has a similar behavior.\n\nIn general, functions that deal with channels and concurrency should be of two flavors:\n\n 1) Non-blocking. Receive mostly non-channel arguments (common exception: a cancellation signal channel to read from); launch any goroutines as needed internally; and return channels where the future data/computations will be sent; these channels are closed once this function and all its goroutines are done, as a signal to readers that no more data is coming.\n\n 2) Blocking (and possibly context-cancellable). Accept channels to read from and process. Return non-channel processed data once they are finished their work, leaving no goroutines behind.\n\nThis function is now a mix of both.",
+      "revId": "51cd73b84f529d6670daeccbf1f77015bb725d7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
