@@ -143,6 +143,24 @@
     },
     {
       "key": {
+        "uuid": "ed219073_b88e767a",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T20:25:51Z",
+      "side": 1,
+      "message": "Worker functions that run until their context is cancelled or their input channels terminate is not a vague convention, it is an extremely commonly followed one.\n\nAdding additional arguments with redundant ways to signal termination, and relying on docstrings to explain their use, is a vague convention.",
+      "parentUuid": "b1b52726_ce5dbd03",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92c4b0b5_7cecdfbd",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
         "patchSetId": 1
@@ -425,6 +443,24 @@
     },
     {
       "key": {
+        "uuid": "b42d82fd_1e67f3ab",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T20:25:51Z",
+      "side": 1,
+      "message": "My skim of your tests suggests to me that this doesn\u0027t affect any of their verdicts. I didn\u0027t run them with and without this line, so I could be wrong.\n\nMy point was either a) this doesn\u0027t affect any verdicts or b) the tests are nondeterministic. So this line is either redundant or is papering over nondeterminism.",
+      "parentUuid": "f9ed4e99_1af48c0f",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b67d4c38_196b56d5",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
         "patchSetId": 1
@@ -560,6 +596,24 @@
       "side": 1,
       "message": "That doesn\u0027t answer my question. Is there a way for the recipient to *require* that the context it is passed be cancellable by the caller?\n\nIf that exists, we can use it, and then any caller which does not retain the ability to cancel the context they pass in will either get a compile-time error or will intentionally be violating Receive\u0027s contract. This prevents a user from accidentally misusing it.\n\nIf that does *not* exist, I prefer this approach, since while ugly, it is explicit about the callers needing to pass it a method of cancelling it.",
       "parentUuid": "fc3bd2f4_17f16cd8",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9854801d_5ea58dee",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T20:25:51Z",
+      "side": 1,
+      "message": "From the recipient\u0027s perspective, all contexts are cancellable. Even context.Background() is just another implementation of the context interface, it just so happens that nothing ever cancels it.\n\nMapping your question to a different question, is there a way to require that callers eventually cancel the context that they passed? No. But neither is there a way to require that they eventually close the done channel passed in here.\n\nAddition an additional done channel is just adding a new way of cancelling Receive.",
+      "parentUuid": "1730094a_b661ffc0",
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
