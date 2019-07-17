@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6723ee03_45074e45",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-17T01:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8eeca3d_ff1afb30",
+      "range": {
+        "startLine": 30,
+        "startChar": 42,
+        "endLine": 30,
+        "endChar": 43
+      },
+      "revId": "94f69a9f7a6a4512d7ffbc920b3d0e2c948ef54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "029c6b54_8f42e967",
         "filename": "appengine/findit/model/test_inventory.py",
         "patchSetId": 7
@@ -39,6 +63,24 @@
       "revId": "94f69a9f7a6a4512d7ffbc920b3d0e2c948ef54d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20efeacb_b37ed6ba",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-17T01:08:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "029c6b54_8f42e967",
+      "revId": "94f69a9f7a6a4512d7ffbc920b3d0e2c948ef54d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "b3b12d2f_8cf30884",
+        "filename": "appengine/findit/model/test/test_inventory_test.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-17T01:08:01Z",
+      "side": 1,
+      "message": "Interesting... I see your point and I like what you are proposing. I will be working on refactoring the Flake data model to be compatible with LuciTest. Perhaps I can look into incorporating this structure at that point.",
+      "parentUuid": "af4e55b0_cc98f74e",
+      "revId": "9f7f659623d426db0efcd18ce418b8db62239396",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9575ee4_664139fd",
         "filename": "appengine/findit/model/test/test_inventory_test.py",
         "patchSetId": 6
