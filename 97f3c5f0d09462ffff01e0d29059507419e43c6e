@@ -50,6 +50,30 @@
     },
     {
       "key": {
+        "uuid": "a1d1ec15_0d9f16b6",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
+        "patchSetId": 4
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-07-17T00:40:39Z",
+      "side": 1,
+      "message": "No, but we apparently really really want them anyways :)",
+      "parentUuid": "b953ae7f_7ec66cb4",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "97f3c5f0d09462ffff01e0d29059507419e43c6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e1d91865_e052e76e",
         "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/create_views.sh",
         "patchSetId": 4
