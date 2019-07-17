@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "06cf544d_6e4a0e06",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T06:37:35Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "2f203f3b_21c9d73b",
+      "revId": "cb2acac40483411143e229663876734770dd9d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "eb9bc605_3d59e180",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
         "patchSetId": 4
@@ -30,6 +48,30 @@
       "writtenOn": "2019-07-16T01:24:18Z",
       "side": 1,
       "message": "don\u0027t use l as variable name",
+      "range": {
+        "startLine": 49,
+        "startChar": 56,
+        "endLine": 49,
+        "endChar": 57
+      },
+      "revId": "cb2acac40483411143e229663876734770dd9d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6761ca1d_a7a97e59",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T06:37:35Z",
+      "side": 1,
+      "message": "Remove this func.",
+      "parentUuid": "eb9bc605_3d59e180",
       "range": {
         "startLine": 49,
         "startChar": 56,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "0e822465_3ca6c73b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T06:37:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3bc81eed_c7082d6b",
+      "range": {
+        "startLine": 54,
+        "startChar": 5,
+        "endLine": 54,
+        "endChar": 21
+      },
+      "revId": "cb2acac40483411143e229663876734770dd9d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b71e84f1_8989c3e5",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
         "patchSetId": 4
@@ -76,6 +142,24 @@
       "writtenOn": "2019-07-16T01:24:18Z",
       "side": 1,
       "message": "Same comment on previous CLs about not having six string slices",
+      "revId": "cb2acac40483411143e229663876734770dd9d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8190521a_a4e43b67",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T06:37:35Z",
+      "side": 1,
+      "message": "Reorganized.",
+      "parentUuid": "b71e84f1_8989c3e5",
       "revId": "cb2acac40483411143e229663876734770dd9d3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "d59f5e3e_2bd16369",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T06:37:35Z",
+      "side": 1,
+      "message": "Replace it with a fake device config map.",
+      "parentUuid": "6aef3c27_9e4220ca",
+      "revId": "cb2acac40483411143e229663876734770dd9d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ce8e5da9_6250d6a7",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
         "patchSetId": 4
@@ -110,6 +212,30 @@
       "writtenOn": "2019-07-16T01:24:18Z",
       "side": 1,
       "message": "Don\u0027t make changes in a function called if.  Check functions should only check and not change stuff around.  This is like an isEven function that silently adds 1 every time you call it on a number.",
+      "range": {
+        "startLine": 235,
+        "startChar": 11,
+        "endLine": 235,
+        "endChar": 27
+      },
+      "revId": "cb2acac40483411143e229663876734770dd9d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7c2bbfd_6c4e1fb7",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T06:37:35Z",
+      "side": 1,
+      "message": "renamed function.",
+      "parentUuid": "ce8e5da9_6250d6a7",
       "range": {
         "startLine": 235,
         "startChar": 11,
