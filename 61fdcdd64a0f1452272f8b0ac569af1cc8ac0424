@@ -52,6 +52,24 @@
       "revId": "61fdcdd64a0f1452272f8b0ac569af1cc8ac0424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db3d462d_74364e1b",
+        "filename": "go/src/infra/cmd/skylab_swarming_worker/main.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-17T00:17:16Z",
+      "side": 1,
+      "message": "That\u0027s exactly what I do in patch #2.",
+      "parentUuid": "2a665499_320b216c",
+      "revId": "61fdcdd64a0f1452272f8b0ac569af1cc8ac0424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
