@@ -70,6 +70,70 @@
       "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45ff5a70_183324f4",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-17T20:29:56Z",
+      "side": 1,
+      "message": "Staging gets the latest CIPD package automatically. Please test out this new arg there before proceeding to prod.",
+      "parentUuid": "47a6ec1c_eaf678f4",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3714dcf3_2646e3c1",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-17T20:29:56Z",
+      "side": 1,
+      "message": "Gross. When this condition is false, what other values for docker_version are we expecting?",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5720059b_dfa3e3aa",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-17T20:29:56Z",
+      "side": 1,
+      "message": "Keep this on the same line as the \u0027def ...\u0027",
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
