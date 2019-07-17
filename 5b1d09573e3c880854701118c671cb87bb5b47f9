@@ -161,6 +161,24 @@
     },
     {
       "key": {
+        "uuid": "af75ebd6_0803bc6f",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-07-17T20:44:28Z",
+      "side": 1,
+      "message": "The docstrings are basically superfluous, the type signature and variable names are doing 90% of the work here. (Named returns would push that even higher.)\n\nI do not think it is a good idea to have an API that includes implicit requirements about how it should be used that don\u0027t show up in its type signature. If we\u0027re going to write doSubscribe as you have it above, it should be the public method DoSubscribe and this method should be the private method subscribe.\n\nThat would mean that the public method doesn\u0027t match up with the testable method, but to make the API more prone to user error entirely in order to make it easier to test, is an instance of the tail wagging the dog.",
+      "parentUuid": "ed219073_b88e767a",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92c4b0b5_7cecdfbd",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
         "patchSetId": 1
