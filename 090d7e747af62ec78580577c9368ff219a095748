@@ -358,6 +358,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd51fd4_8ee00aef",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-17T07:01:35Z",
+      "side": 1,
+      "message": "oh, that\u0027s unfortunate... To help out, I\u0027m fine with a *temporary* hack, with the intention to remove it as soon as CQ is unfrozen.\n\nre gerrit_change_host property: unlike buildbucket-level standard build.input.gerrit_changes[0], output.properties.gerrit_change_host is ad-hoc, so it is not great either.",
+      "parentUuid": "5307c83a_703a628c",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
