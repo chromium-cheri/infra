@@ -124,6 +124,7 @@ func streamToBigQuery(c context.Context, comment *track.Comment) error {
 	return nil
 }
 
+// getFunctionRun returns the FunctionRun ancestor of a comment.
 func getFunctionRun(c context.Context, comment *track.Comment) (*track.FunctionRun, error) {
 	commentKey := ds.KeyForObj(c, comment)
 	functionKey := commentKey.Parent().Parent()

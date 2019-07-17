@@ -70,19 +70,27 @@ type AnalyzeRequest struct {
 	// the configuration and project details that are used in
 	// this analyze request.
 	Project string
+
 	// Files listed in the request, including metadata.
 	Files []tricium.Data_File `gae:",noindex"`
 	// Paths is retained for backward compatibility but should not be used
 	// in new entities. Files is used instead. See crbug.com/934246.
 	Paths []string `gae:",noindex"`
+
 	// Full URL of Git repository hosting files in the request.
 	GitURL string `gae:",noindex"`
-	// Git ref to use in the git repo.
+	// Git ref to use in the git repo. For a Gerrit change, this ref includes
+	// the patchset number.
 	GitRef string `gae:",noindex"`
+
 	// Gerrit details if applicable.
-	GerritHost    string `gae:",noindex"`
+	// GerritHost and GerritChange can be used to uniquely identify a Gerrit
+	// change; these fields are indexed to enable querying for all runs for a
+	// particular change.
+	GerritHost    string
 	GerritProject string `gae:",noindex"`
-	GerritChange  string `gae:",noindex"`
+	// GerritChange includes project, branch, and Change-Id footer.
+	GerritChange string
 	// Disabled Gerrit reporting means that no progress or result messages
 	// are sent to Gerrit.
 	GerritReportingDisabled bool `gae:",noindex"`

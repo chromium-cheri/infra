@@ -167,18 +167,27 @@ func streamAnalysisResultsToBigQuery(c context.Context, wres *track.WorkerRunRes
 	return common.ResultsLog.Insert(c, &bq.Row{Message: run})
 }
 
-// Given the |request| and |comments| create an array of track.CommentSelection
-// the same size (and order) as |comments|. If |request| is for a Gerrit change
-// then also set CommentSelection.Included if the comment is to be reported to
-// Gerrit.
-func createCommentSelections(c context.Context, request *track.AnalyzeRequest, comments []*track.Comment) ([]*track.CommentSelection, error) {
+// createCommentSelections creates and puts track.CommentSelection entities.
+//
+// The CommentSelection determines whether the parent Comment is "included"
+// (will be posted to Gerrit). The comment should generally be included if:
+//  - It is within the changed lines.
+//  - It is not similar to a previously-reported "not useful" comment.
+//
+// In the future when there are multi-platform results, this could also
+// decide which platform's results will be included. See: crbug.com/869177.
+//
+// The returned slice of track.CommentSelection will have the same size and
+// order as |comments|.
+func createCommentSelections(c context.Context, request *track.AnalyzeRequest,
+	comments []*track.Comment) ([]*track.CommentSelection, error) {
 	selections := make([]*track.CommentSelection, len(comments))
 	for i, comment := range comments {
 		commentKey := ds.KeyForObj(c, comment)
 		selections[i] = &track.CommentSelection{
 			ID:       1,
 			Parent:   commentKey,
-			Included: true, // Default value, will override below.
+			Included: true, // Default value, may be overridden below.
 		}
 	}
 
@@ -186,29 +195,43 @@ func createCommentSelections(c context.Context, request *track.AnalyzeRequest, c
 		return selections, nil
 	}
 
-	// Get the changed lines for this revision.
+	// Get the changed lines info for all files for this revision.
 	changedLines, err := gerrit.FetchChangedLines(c, request.GerritHost, request.GerritChange, request.GitRef)
 	if err != nil {
-		// Upon error return a valid slice of selections which are all *not*
-		// included.
+		// Upon error, mark all comments as not selected.
 		for _, s := range selections {
 			s.Included = false
 		}
 		return selections, errors.Annotate(err, "failed to get changed lines").Err()
 	}
-
 	gerrit.FilterRequestChangedLines(request, &changedLines)
-
 	for path, lines := range changedLines {
 		logging.Debugf(c, "Num changed lines for %s is %d.", path, len(lines))
 	}
 
+	// Get the not-useful comments for this change.
+	notUsefulComments, err := fetchCommentsWithNotUsefulFeedback(c, request.GerritHost, request.GerritChange)
+	if err != nil {
+		// Upon error, mark all comments as not selected.
+		for _, s := range selections {
+			s.Included = false
+		}
+		return selections, errors.Annotate(err, "failed to fetch previous not useful comments").Err()
+	}
+
 	for i, comment := range comments {
-		// TODO(crbug.com/869177): Merge results.
-		selections[i].Included = gerrit.CommentIsInChangedLines(c, comment, changedLines)
+		selections[i].Included = gerrit.CommentIsInChangedLines(c, comment, changedLines) ||
+			isSuppressedComment(c, comment, notUsefulComments)
 	}
 
 	return selections, nil
+}
+
+// isSuppressedComment returns true if the given comment matches at least one
+// of the given set of "not useful" comments.
+func isSuppressedComment(c context.Context, comment *track.Comment, notUseful []*track.Comment) bool {
+	// XXX
+	return false
 }
 
 func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common.IsolateAPI) error {
@@ -499,7 +522,8 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 
 // collectComments collects the comments in the results from the analyzer.
 //
-// Either isolatedNamespace and isolatedOutputHash, or buildbucketOutput, should be populated.
+// Either isolatedNamespace and isolatedOutputHash, or buildbucketOutput,
+// should be populated.
 func collectComments(c context.Context, isolator common.IsolateAPI, isolateServerURL, isolatedNamespace, isolatedOutputHash, buildbucketOutput, analyzerName string, workerKey *ds.Key) ([]*track.Comment, error) {
 	var comments []*track.Comment
 	results := tricium.Data_Results{}

@@ -83,7 +83,6 @@ func TestFetchRecentRequests(t *testing.T) {
 
 func TestTrackHelperFunctions(t *testing.T) {
 	Convey("Test Environment", t, func() {
-
 		ctx := triciumtest.Context()
 
 		// Add completed request.
