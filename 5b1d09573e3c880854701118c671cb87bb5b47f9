@@ -179,6 +179,24 @@
     },
     {
       "key": {
+        "uuid": "18789e38_cd327cbe",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-17T21:10:34Z",
+      "side": 1,
+      "message": "\u003e I do not think it is a good idea to have an API that includes implicit requirements about how it should be used that don\u0027t show up in its type signature.\n\nEffectively all APIs have requirements beyond their type signature. Having a minimum of arguments, a minimum of behaviors, sufficient but not extraneous documentation, and most importantly tests that exercise all the supported behaviors is the only way to tame that that I know of.\n\nIn this example, the fact that errs is of type \u003c-chan error and that done is of type chan\u003c-interface{} doesn\u0027t explicitly specify their nontrivial behavior. For example, the type signature isn\u0027t telling the caller that errs is only inspected in the case that msgs channel closes prior to nMessages received. Nor is it telling the callers that done is always closed simultanously with the function\u0027s return (making it a redundant signal of the same event). So, these additional arguments are doing precisely what you\u0027re against, adding implicit requirements about how the function should be used.",
+      "parentUuid": "af75ebd6_0803bc6f",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92c4b0b5_7cecdfbd",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
         "patchSetId": 1
