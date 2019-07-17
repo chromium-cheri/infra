@@ -121,6 +121,30 @@
     },
     {
       "key": {
+        "uuid": "4e34e3fc_56b1248f",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-17T22:37:03Z",
+      "side": 1,
+      "message": "\u003e Latest or canary? \n\nhttps://chrome-internal.googlesource.com/infra/puppet/+/a008e6e997f8b7b6f64a8acaff18fd60317f47cf/puppetm/etc/puppet/hieradata/cipd.yaml#489\n\n\u003e I might switch it to canary to help this rollout...  This will be tricky.  I suppose I could split the docker module CL into a canary for the new changes and non-canary for the unchanged code?\n\nChose whichever option you think leads to a safer rollout. (More logic in puppet isn\u0027t strictly safe in itself, at least from what I\u0027ve seen.)",
+      "parentUuid": "9dafb42c_ed7cc8cb",
+      "range": {
+        "startLine": 77,
+        "startChar": 26,
+        "endLine": 77,
+        "endChar": 35
+      },
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3714dcf3_2646e3c1",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 6
@@ -156,6 +180,30 @@
       "side": 1,
       "message": "It should only be the version string from an ubuntu compatible apt repo... should I add more foolproofness here?",
       "parentUuid": "3714dcf3_2646e3c1",
+      "range": {
+        "startLine": 81,
+        "startChar": 11,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "667290c4_ede02d99",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-17T22:37:03Z",
+      "side": 1,
+      "message": "If it\u0027s always going to be a version from apt, just remove this check? IDK what it\u0027s trying to prevent.",
+      "parentUuid": "f73943de_b80dfd4f",
       "range": {
         "startLine": 81,
         "startChar": 11,
@@ -215,6 +263,24 @@
       "side": 1,
       "message": "** Presubmit ERRORS **\nPylint (1 files) (1.35s) failed\n************* Module infra.services.swarm_docker.main_helpers\nC:102, 0: Line too long (88/80) (line-too-long)",
       "parentUuid": "df50b90b_43558d61",
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36bb67b1_fa0983a5",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-17T22:37:03Z",
+      "side": 1,
+      "message": "https://codesearch.chromium.org/chromium/infra/infra/services/swarm_docker/main_helpers.py?rcl\u003d4f28229355015bf203b3591a320b1ad9b78b1083\u0026l\u003d188",
+      "parentUuid": "4b45d5d7_1a104e36",
       "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
