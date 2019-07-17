@@ -200,6 +200,24 @@
       "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "4b45d5d7_1a104e36",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-07-17T20:47:56Z",
+      "side": 1,
+      "message": "** Presubmit ERRORS **\nPylint (1 files) (1.35s) failed\n************* Module infra.services.swarm_docker.main_helpers\nC:102, 0: Line too long (88/80) (line-too-long)",
+      "parentUuid": "df50b90b_43558d61",
+      "revId": "c70b6e764e340398b344288ea9b13767de38ef0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
