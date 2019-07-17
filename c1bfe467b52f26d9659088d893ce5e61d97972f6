@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a64eb348_a435c230",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-17T05:45:32Z",
+      "side": 1,
+      "message": "The param was not added by this CL, and there are other places named with the same convention in Arquebus.\ne.g.,\n- nOncallers\n- nUpdated\n- nFailed\n- etc...\n\nI will send a separate CL to discuss what other alternatives there are and change all together.",
+      "parentUuid": "30814669_86efff69",
+      "range": {
+        "startLine": 265,
+        "startChar": 53,
+        "endLine": 265,
+        "endChar": 54
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c764c15c_440dd7fd",
         "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd3c19b_52635800",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-17T05:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c764c15c_440dd7fd",
+      "range": {
+        "startLine": 82,
+        "startChar": 24,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "1bfa2133_9208ae5a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-17T05:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c1b1fae_17cf4da4",
+      "range": {
+        "startLine": 176,
+        "startChar": 24,
+        "endLine": 176,
+        "endChar": 32
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4985506e_ffa7fa51",
         "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "657169f6_e7174036",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-17T05:45:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4985506e_ffa7fa51",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 10
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "0f41c8f3_42cb58eb",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-17T05:45:32Z",
+      "side": 1,
+      "message": "Thanks for a good suggestion. This still uses WaitGroup to separately run a worker for GetIssue() and workers for UpdateIssues().\n\nIf this code block could look simpler with parallel.WorkPool, then please let me know.",
+      "parentUuid": "0ca016ae_74294be4",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 10
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3adb11c4_059e8258",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 9
@@ -140,6 +260,30 @@
     },
     {
       "key": {
+        "uuid": "8ed65078_0d8add38",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-17T05:45:32Z",
+      "side": 1,
+      "message": "The naming convention was derived from other project code.\nhttps://cs.chromium.org/search/?q\u003d_kind+gae:%5C\"%5C$kind+file:%5Einfra/go/src/+package:%5Echromium$\u0026type\u003dcs\n\nThere are other struct(s) having fields named with _ in Arquebus.\nI will send a separate CL to rename all at once.",
+      "parentUuid": "3adb11c4_059e8258",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 6
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "de519389_eefc6e44",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 9
@@ -160,6 +304,30 @@
       "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d18c30fa_1eec8097",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-17T05:45:32Z",
+      "side": 1,
+      "message": "Agreed and removed.",
+      "parentUuid": "de519389_eefc6e44",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
