@@ -237,6 +237,30 @@
     },
     {
       "key": {
+        "uuid": "a983b3da_2f94c96a",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-17T20:10:22Z",
+      "side": 1,
+      "message": "Your new code not is not parallel enough, since GetIssue are called sequentially. Assuming UpdateIssue is roughly as fast as GetIssue, its parallelism will be ~\u003d2 calls at the same time (and not adjustable).\n\nWhy not use parallel.WorkPool with getUpdate? Something like\n\nparallel.WorkPool(8, func(tasks chan\u003c- func() error) {\n  for _, issue :\u003d range issues {\n    issue :\u003d issue\n    tasks \u003c- func() error {\n      getUpdate(issue, issueLink(c, issue))\n      return nil\n    }\n  }\n})\n\n(And get rid of WaitGroup in getUpdate).\n\nThis is same as you had, except now the parallelism is capped at 8 workers.",
+      "parentUuid": "0f41c8f3_42cb58eb",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 10
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3adb11c4_059e8258",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 9
