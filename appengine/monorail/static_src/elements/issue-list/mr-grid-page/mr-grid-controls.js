@@ -140,11 +140,17 @@ export class MrGridControls extends LitElement {
 
   _rowChanged(e) {
     this.queryParams.y = e.target.selection;
+    if (this.queryParams.y === 'None') {
+      this.queryParams.y = '';
+    }
     this._changeUrlParams(this.queryParams);
   }
 
   _colChanged(e) {
     this.queryParams.x = e.target.selection;
+    if (this.queryParams.x === 'None') {
+      this.queryParams.x = '';
+    }
     this._changeUrlParams(this.queryParams);
   }
 
