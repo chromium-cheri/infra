@@ -22,6 +22,23 @@
       "revId": "6f8a357e09dc10f99d480cd9ea069d164fd57e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fb304a7_b44a536b",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-17T06:41:51Z",
+      "side": 1,
+      "message": "wow, i didn\u0027t know about this. nice!",
+      "revId": "6f8a357e09dc10f99d480cd9ea069d164fd57e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
