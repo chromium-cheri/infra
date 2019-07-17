@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "301bc73d_4d183592",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T05:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f83da0fe_59556fa9",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b0849f1_8b93dc73",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "e08ccc05_b4f0df9e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T05:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b0849f1_8b93dc73",
+      "range": {
+        "startLine": 137,
+        "startChar": 9,
+        "endLine": 137,
+        "endChar": 12
+      },
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1e0ba55_b9c72dcf",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
         "patchSetId": 5
@@ -56,6 +98,24 @@
       "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41dcd316_a5ab7401",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/gitstore/gitiles.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T05:16:15Z",
+      "side": 1,
+      "message": "Done. Remove GitStore, added filesSpec.",
+      "parentUuid": "c1e0ba55_b9c72dcf",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +136,24 @@
     },
     {
       "key": {
+        "uuid": "d6a55090_fac90bd2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T05:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ff56d3b_b9507e37",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "bd6ed062_6c3d77ae",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
         "patchSetId": 5
@@ -87,6 +165,24 @@
       "writtenOn": "2019-07-16T00:32:24Z",
       "side": 1,
       "message": "can be const\n\n const (\n   platformID \u003d \"...\"\n   foo \u003d \"...\"\n )",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6b0ee26_9df6c518",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T05:16:15Z",
+      "side": 1,
+      "message": "It\u0027s only used for this test, does it need to be a const?",
+      "parentUuid": "bd6ed062_6c3d77ae",
       "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -110,6 +206,24 @@
     },
     {
       "key": {
+        "uuid": "aee061f9_fee5282f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T05:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eca74ef_afbbca9d",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ad65566d_08da4679",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
         "patchSetId": 5
@@ -121,6 +235,30 @@
       "writtenOn": "2019-07-16T00:32:24Z",
       "side": 1,
       "message": "I\u0027m not sure what this is testing, it\u0027s just testing the return URL?  Based on \"Update DUTs with empty device config\", I expect this to look like:\n\ninput :\u003d someConfig{...}\nstore :\u003d fakeStore()\nurl, err :\u003d updateDeviceConfig(C, deviceConfigs, store)\n// Check stuff about the url\n// Check that the store contains the right info\nSo(store.something, ShouldEqual, want)\n\nIt doesn\u0027t look like you\u0027re checking the store at all, and you\u0027re also depending on GetDeviceConfig, so if GetDeviceConfig breaks, the UpdateDeviceConfig test fails even though UpdateDeviceConfig may be working.\n\nIf you want to test things about getDeviceConfig, you should make specific tests instead of lumping them together with the updateDeviceCOnfig tests.",
+      "range": {
+        "startLine": 108,
+        "startChar": 14,
+        "endLine": 108,
+        "endChar": 32
+      },
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbcb2663_57aabc45",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T05:16:15Z",
+      "side": 1,
+      "message": "use pre-defined deviceConfigs",
+      "parentUuid": "ad65566d_08da4679",
       "range": {
         "startLine": 108,
         "startChar": 14,
@@ -156,6 +294,30 @@
     },
     {
       "key": {
+        "uuid": "7c7ad6ad_d36b941d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config_test.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T05:16:15Z",
+      "side": 1,
+      "message": "replace with So(url, ShouldContainSubstring, config.Get(ctx).Inventory.GerritHost)",
+      "parentUuid": "1a4a8c75_2c784419",
+      "range": {
+        "startLine": 141,
+        "startChar": 44,
+        "endLine": 141,
+        "endChar": 76
+      },
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "029a95af_12ca209d",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
         "patchSetId": 5
@@ -167,6 +329,24 @@
       "writtenOn": "2019-07-16T00:32:24Z",
       "side": 1,
       "message": "Why not just use a JSON marshaller for this?",
+      "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30552f06_5e1d435c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/test_helpers.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 188,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-17T05:16:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "029a95af_12ca209d",
       "revId": "3558a9e1578bc098a7816cd527a421928da70d80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
