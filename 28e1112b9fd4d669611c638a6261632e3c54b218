@@ -25,6 +25,29 @@
     },
     {
       "key": {
+        "uuid": "75b0ae26_30340aa6",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-17T21:22:22Z",
+      "side": 1,
+      "message": "either ... or \u003cwhat\u003e?",
+      "range": {
+        "startLine": 255,
+        "startChar": 49,
+        "endLine": 256,
+        "endChar": 8
+      },
+      "revId": "28e1112b9fd4d669611c638a6261632e3c54b218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b643f2bd_a64921f7",
         "filename": "go/src/infra/tools/kitchen/update_build.go",
         "patchSetId": 2
@@ -36,6 +59,46 @@
       "writtenOn": "2019-07-17T15:05:33Z",
       "side": 1,
       "message": "Observation: it\u0027s odd that jsonpb offers a default Unmarshal func, but no Marshal func.",
+      "revId": "28e1112b9fd4d669611c638a6261632e3c54b218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6f7f150_2d0cc4a2",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-17T21:22:22Z",
+      "side": 1,
+      "message": "nit - not realistic: doesn\u0027t gitilesCommit require a hash or a ref\nhttps://cs.chromium.org/chromium/infra/appengine/cr-buildbucket/test/validation_test.py?type\u003dcs\u0026q\u003dGitilesCommit+validate\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d115\n?",
+      "revId": "28e1112b9fd4d669611c638a6261632e3c54b218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "07f8c2bb_4c29d781",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-17T21:22:22Z",
+      "side": 1,
+      "message": "what if tryjob is on a refs/heads/x?",
+      "range": {
+        "startLine": 390,
+        "startChar": 22,
+        "endLine": 390,
+        "endChar": 43
+      },
       "revId": "28e1112b9fd4d669611c638a6261632e3c54b218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
