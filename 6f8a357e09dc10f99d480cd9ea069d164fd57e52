@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6c6d7aa8_42999876",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-17T16:28:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39b884ec_4a59698c",
+      "range": {
+        "startLine": 76,
+        "startChar": 0,
+        "endLine": 81,
+        "endChar": 30
+      },
+      "revId": "6f8a357e09dc10f99d480cd9ea069d164fd57e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5fb304a7_b44a536b",
         "filename": "appengine/findit/model/test_inventory.py",
         "patchSetId": 8
@@ -36,6 +60,24 @@
       "writtenOn": "2019-07-17T06:41:51Z",
       "side": 1,
       "message": "wow, i didn\u0027t know about this. nice!",
+      "revId": "6f8a357e09dc10f99d480cd9ea069d164fd57e52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "34f9a33b_bc3b149c",
+        "filename": "appengine/findit/model/test_inventory.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-17T16:28:04Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "5fb304a7_b44a536b",
       "revId": "6f8a357e09dc10f99d480cd9ea069d164fd57e52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
