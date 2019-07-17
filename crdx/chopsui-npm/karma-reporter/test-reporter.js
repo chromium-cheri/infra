@@ -29,13 +29,13 @@ const ChOpsJSONReporter = function(
   baseReporterDecorator(this);
   const reporterConfig = config.chopsUiReporter || {};
   const stdout = typeof reporterConfig.stdout !== 'undefined' ?
-    reporterConfig.stdout : false;
+    reporterConfig.stdout : true;
   const outputFile = reporterConfig.outputFile
     ? helper.normalizeWinPath(path.resolve(
       config.basePath, reporterConfig.outputFile))
     : null;
   const builderName = reporterConfig.builderName || 'infra-try-frontend';
-  const buildNumber = reporterConfig.buildNumber;
+  const buildNumber = reporterConfig.buildNumber || new Date().getTime();
   const history = {
     builder_name: builderName,
     build_number: buildNumber,
