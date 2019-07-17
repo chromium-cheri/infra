@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "30814669_86efff69",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/backend.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-17T02:35:29Z",
+      "side": 1,
+      "message": "suffixes like that are also not go friendly",
+      "range": {
+        "startLine": 265,
+        "startChar": 53,
+        "endLine": 265,
+        "endChar": 54
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c764c15c_440dd7fd",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-17T02:35:29Z",
+      "side": 1,
+      "message": "errors in golang are not capitalized",
+      "range": {
+        "startLine": 82,
+        "startChar": 24,
+        "endLine": 82,
+        "endChar": 25
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c1b1fae_17cf4da4",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-17T02:35:29Z",
+      "side": 1,
+      "message": "del",
+      "range": {
+        "startLine": 176,
+        "startChar": 24,
+        "endLine": 176,
+        "endChar": 32
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4985506e_ffa7fa51",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-17T02:35:29Z",
+      "side": 1,
+      "message": "just move it outside of switch {...} statement to reduce unnecessary nesting",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 10
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ca016ae_74294be4",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-17T02:35:29Z",
+      "side": 1,
+      "message": "Consider using parallel.WorkPool instead to limit the concurrency (e.g. to 8 workers). Running a ton of stuff at the same time starts to hurt after some point on GAE (there are limits on number of concurrent RPCs and on GAE 1.11 approaching this limits causes flaky i/o timeouts). \n\nMonorail itself will also will be thankful. Also I believe it has short term quota, so doing ton of parallel RPCs may just fail.\n\nhttps://cs.chromium.org/search/?q\u003dparallel.WorkPool\u0026sq\u003dpackage:chromium\u0026type\u003dcs",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 10
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3adb11c4_059e8258",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-17T02:35:29Z",
+      "side": 1,
+      "message": "nit: identifiers that start with \u0027_\u0027 doesn\u0027t really look like go code. Just being lowercase is sufficient to declare that they are private.",
+      "range": {
+        "startLine": 41,
+        "startChar": 1,
+        "endLine": 41,
+        "endChar": 6
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de519389_eefc6e44",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-17T02:35:29Z",
+      "side": 1,
+      "message": "Just use the lock always, it is extremely fast. If you insist on doing this context mutation, then I have more comments about it...",
+      "range": {
+        "startLine": 68,
+        "startChar": 0,
+        "endLine": 93,
+        "endChar": 2
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

@@ -46,6 +46,30 @@
       "revId": "6bc6bac36d2c3f5d839cbea46dd217ec572e4ed2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8f8a0765_a0450f52",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-17T02:35:29Z",
+      "side": 1,
+      "message": "pRPC client is safe for concurrent use.",
+      "parentUuid": "f029d073_62a758ba",
+      "range": {
+        "startLine": 144,
+        "startChar": 14,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "6bc6bac36d2c3f5d839cbea46dd217ec572e4ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
