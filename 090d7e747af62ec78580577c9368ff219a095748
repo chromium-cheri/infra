@@ -382,6 +382,30 @@
       "revId": "090d7e747af62ec78580577c9368ff219a095748",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cd01cb9c_5700be70",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1070,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-18T21:49:22Z",
+      "side": 1,
+      "message": "I\u0027m not seeing any new changes related to this thread? What\u0027s the plan?",
+      "parentUuid": "2cd51fd4_8ee00aef",
+      "range": {
+        "startLine": 1058,
+        "startChar": 0,
+        "endLine": 1070,
+        "endChar": 65
+      },
+      "revId": "090d7e747af62ec78580577c9368ff219a095748",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

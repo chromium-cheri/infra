@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89ff259a_42cf56a5",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 734,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-18T21:49:22Z",
+      "side": 1,
+      "message": "self is not used at all, so I think it\u0027s better to move this out side of the class.",
+      "range": {
+        "startLine": 734,
+        "startChar": 24,
+        "endLine": 734,
+        "endChar": 30
+      },
+      "revId": "2fd8ec750988ed19cfb45cb432f1af9c46c1dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6893b665_f3676c47",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 740,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-18T21:49:22Z",
+      "side": 1,
+      "message": "return build.builder.bucket in (...) and build.builder.builder in (...)",
+      "range": {
+        "startLine": 737,
+        "startChar": 0,
+        "endLine": 740,
+        "endChar": 16
+      },
+      "revId": "2fd8ec750988ed19cfb45cb432f1af9c46c1dd8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
