@@ -230,6 +230,41 @@
     },
     {
       "key": {
+        "uuid": "b9eff8c5_c1d9fa85",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-18T18:37:23Z",
+      "side": 1,
+      "message": "Thanks for pointing that out, the query can indeed be optimized.\n\nWe have some options.\n + I\u0027m proposing to drop master_name and build_number and use group by to reduce the output size. We can always get the most recent build from a builder and then to normalize step names - which should also be cached to avoid RPC per row.\n + Another option is process query data by page. In this case we should also cache the normalized step names.",
+      "parentUuid": "ccb78aa8_4b55f96f",
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be2aa1dd_6d35f511",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-18T18:37:23Z",
+      "side": 1,
+      "message": "If we keep last_updated_time, then it needs to be updated here.",
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ec8bcf9a_ff1930a0",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 16
@@ -265,6 +300,30 @@
       "side": 1,
       "message": "- We can pass it in as a variable. I will remove the caching.\nTo get the query time I was following an example I had seen in another service. But after talking to Chan just now it seems that the other service has an alternate use case for it that we don\u0027t have. Therefore the caching is unnecessary in this case.\n\nInteresting... given our conversation on the data model I decided to go ahead and create a doc with the current solution and the one you had proposed in the comments. Let\u0027s discuss further there go/cr-disabled-test-dashboard-maintenance-doc",
       "parentUuid": "ec8bcf9a_ff1930a0",
+      "range": {
+        "startLine": 113,
+        "startChar": 43,
+        "endLine": 113,
+        "endChar": 74
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d322290_4a3acf7f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-18T18:37:23Z",
+      "side": 1,
+      "message": "Re cacheing timestamp:\nWe need a cached query time when detect hidden flakes because we are using one task to run different queries for different types of flakes, while query for hidden flakes should be less frequent. \n\nIt\u0027s not the case for disabled tests, so we don\u0027t it here.\n\nRe LuciTest.last_updated_time, if we determine a timestamp is needed when updating not anymore disabled tests, we can potentially change the timestamp name as \u0027last_disabled_info_update_time\u0027. Though it makes the whole timestamp idea less optimal.",
+      "parentUuid": "138ae74c_77f22c18",
       "range": {
         "startLine": 113,
         "startChar": 43,
