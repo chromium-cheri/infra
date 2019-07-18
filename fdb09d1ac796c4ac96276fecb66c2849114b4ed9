@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ce6ee78f_f0a964fe",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-18T18:40:18Z",
+      "side": 1,
+      "message": "I think we still want the order clause here to guarantee that we get up to max_oc.._count starting at the most recent, otherwise we could skip over some occurrences.",
+      "revId": "fdb09d1ac796c4ac96276fecb66c2849114b4ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be2d5ec9_c2ef300b",
+        "filename": "appengine/findit/handlers/flake/detection/flake_detection_utils.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 275,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-07-18T18:40:18Z",
+      "side": 1,
+      "message": "for type in: [A,B,C,D]:\n  oc.extend(_FetchFlakeOccurrences(flake, type, max_occurrence_count-len(oc))\n  if len(oc) \u003e\u003d max_occurrence_count:\n    break",
+      "range": {
+        "startLine": 266,
+        "startChar": 3,
+        "endLine": 275,
+        "endChar": 15
+      },
+      "revId": "fdb09d1ac796c4ac96276fecb66c2849114b4ed9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
