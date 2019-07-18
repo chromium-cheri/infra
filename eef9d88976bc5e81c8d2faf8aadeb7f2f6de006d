@@ -22,6 +22,30 @@
       "revId": "eef9d88976bc5e81c8d2faf8aadeb7f2f6de006d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c37c3afd_a32bc670",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-18T21:47:52Z",
+      "side": 1,
+      "message": "\u003e10K+ strings going over the wire is fine here\n\ngRPC has support for transparent compression, and DeclareDuts is trivially mappable to AddDut/RemoveDut calls that only send the diff of DUTs, so I\u0027m not too worried about the request becoming too heavy.\n\n\u003edoes any other info need to go .... any state based details?\n\nNope, by design the public queen contract is very simple: \"Give me the list of DUTs, and I will guarantee that there are Swarming bots running for them, unless everything is literally on fire.\"",
+      "parentUuid": "5b7ff15d_dbe2f4e0",
+      "range": {
+        "startLine": 254,
+        "startChar": 59,
+        "endLine": 254,
+        "endChar": 63
+      },
+      "revId": "eef9d88976bc5e81c8d2faf8aadeb7f2f6de006d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
