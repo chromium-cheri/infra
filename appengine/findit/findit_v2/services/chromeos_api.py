@@ -13,6 +13,7 @@ from findit_v2.services.failure_type import StepTypeEnum
 from findit_v2.services.project_api import ProjectAPI
 
 _COMPILE_FAILURE_OUTPUT_NAME = 'build_compile_failure_output'
+_TEST_FAILURE_OUTPUT_NAME = 'build_test_failure_output'
 
 
 class ChromeOSProjectAPI(ProjectAPI):
@@ -76,22 +77,25 @@ class ChromeOSProjectAPI(ProjectAPI):
         'step_name': {
           'failures': {
             frozenset(['target1', 'target2']): {
-              'rule': 'emerge',
               'first_failed_build': {
                 'id': 8765432109,
                 'number': 123,
                 'commit_id': 654321
               },
               'last_passed_build': None,
+              'properties': {
+                # Arbitrary information about the failure if exists.
+              }
             },
-            ...
-          },
           'first_failed_build': {
             'id': 8765432109,
             'number': 123,
             'commit_id': 654321
           },
           'last_passed_build': None,
+          'properties': {
+            # Arbitrary information about the failure if exists.
+          }
         },
       }
     """
@@ -130,12 +134,95 @@ class ChromeOSProjectAPI(ProjectAPI):
       # "{\"category\": \"chromeos-base\", \"packageName\": \"cryptohome\"}"
       output_targets = frozenset(failure['output_targets'])
       failures_dict[output_targets] = {
-          'rule': failure.get('rule'),
+          'properties': {
+              'rule': failure.get('rule')
+          },
           'first_failed_build': build_info,
           'last_passed_build': None,
       }
 
     return detailed_compile_failures
+
+  def GetTestFailures(self, build, test_steps):
+    """Returns the detailed compile failures from a failed build.
+
+    For ChromeOS builds, the failures are stored in the build's output
+    property 'build_test_failure_output'.
+
+    Args:
+      build (buildbucket build.proto): ALL info about the build.
+      test_steps (list of buildbucket step.proto): The failed test steps.
+
+    Returns:
+      (dict): Information about detailed test failures.
+      {
+        'step_name1': {
+          'failures': {},
+          'first_failed_build': {
+            'id': 8765432109,
+            'number': 123,
+            'commit_id': 654321
+          },
+          'last_passed_build': None,
+          'properties': {
+            'failure_type': 'xx_test_failures',
+            'test_spec': 'test_spec'
+          }
+        },
+        ...
+      }
+    """
+    # pylint: disable=unused-argument
+    build_info = {
+        'id': build.id,
+        'number': build.number,
+        'commit_id': build.input.gitiles_commit.id
+    }
+
+    # The format of build_test_failure_output is like:
+    # 'build_test_failure_output': {
+    #   'xx_test_failures': [
+    #     {
+    #       'failed_step': 'results|xx test results|[FAILED] <suite1>',
+    #       'test_spec': 'json serialized proto for xx tests'
+    #     }
+    #   ],
+    #   'yy_test_failures': [
+    #     {
+    #       'failed_step': 'results|yy test results|[FAILED] <suite2>',
+    #       'test_spec': 'json serialized proto for yy tests'
+    #     }
+    #   ],
+    # }
+    build_test_failure_output = self._GetFailureOutput(
+        build, _TEST_FAILURE_OUTPUT_NAME)
+
+    if not build_test_failure_output:
+      logging.error('No %s for ChromeOS build %d.', _TEST_FAILURE_OUTPUT_NAME,
+                    build.id)
+      return {}
+
+    detailed_test_failures = {}
+    for failure_type, failures in build_test_failure_output.iteritems():
+      for failure in failures:
+        if not failure.get('failed_step') or not failure.get('test_spec'):
+          logging.error('Malformed %s for ChromeOs build %d: %s.',
+                        _TEST_FAILURE_OUTPUT_NAME, build.id,
+                        build_test_failure_output)
+          continue
+
+        failed_step = failure['failed_step']
+        detailed_test_failures[failed_step] = {
+            'failures': {},
+            'first_failed_build': build_info,
+            'last_passed_build': None,
+            'properties': {
+                'failure_type': failure_type,
+                'test_spec': failure['test_spec']
+            }
+        }
+
+    return detailed_test_failures
 
   def GetFailuresWithMatchingCompileFailureGroups(
       self, context, build, first_failures_in_current_build):
@@ -176,7 +263,7 @@ class ChromeOSProjectAPI(ProjectAPI):
       {
         'failures': {
           'install packages': {
-            'output_targets': [
+            'atomic_failures': [
               frozenset(['target4']),
               frozenset(['target1', 'target2'])],
             'last_passed_build': {
@@ -233,12 +320,12 @@ class ChromeOSProjectAPI(ProjectAPI):
           continue
 
         failed_targets_in_current_build = frozenset.union(
-            *step_failure['output_targets'])
+            *step_failure['atomic_failures'])
         if not failed_targets_in_current_build == set(
             failures_in_group[step_ui_name]):
           continue
         # Matching failure found in the group. Should reuse this group.
-        for output_target_frozenset in step_failure['output_targets']:
+        for output_target_frozenset in step_failure['atomic_failures']:
           failures_with_existing_group[step_ui_name][
               output_target_frozenset] = group.key.id()
 

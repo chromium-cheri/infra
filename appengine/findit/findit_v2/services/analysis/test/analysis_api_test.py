@@ -158,7 +158,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
 
     failures = {
         frozenset(['target1', 'target2']): {
-            'rule': 'CXX',
+            'properties': {
+                'rule': 'CXX'
+            },
             'first_failed_build': self.build_info,
             'last_passed_build': None,
         },
@@ -231,7 +233,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
 
     failures = {
         frozenset(['target1', 'target2']): {
-            'rule': 'CXX',
+            'properties': {
+                'rule': 'CXX'
+            },
             'first_failed_build': self.build_info,
             'last_passed_build': None,
         },
@@ -292,7 +296,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
 
     failure = {
         frozenset(['target1', 'target2']): {
-            'rule': 'CXX',
+            'properties': {
+                'rule': 'CXX'
+            },
             'first_failed_build': self.build_info,
             'last_passed_build': None,
         },
@@ -383,7 +389,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target3']): {
-                    'rule': 'ACTION',
+                    'properties': {
+                        'rule': 'ACTION'
+                    },
                     'first_failed_build': build_122_info,
                     'last_passed_build': None,
                 },
@@ -397,12 +405,16 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target3']): {
-                    'rule': 'ACTION',
+                    'properties': {
+                        'rule': 'ACTION'
+                    },
                     'first_failed_build': build_121_info,
                     'last_passed_build': None,
                 },
                 frozenset(['target1', 'target2']): {
-                    'rule': 'CXX',
+                    'properties': {
+                        'rule': 'CXX'
+                    },
                     'first_failed_build': build_121_info,
                     'last_passed_build': None,
                 },
@@ -416,7 +428,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target4']): {
-                    'rule': 'CC',
+                    'properties': {
+                        'rule': 'CC'
+                    },
                     'first_failed_build': build_120_info,
                     'last_passed_build': None,
                 },
@@ -431,12 +445,16 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target1', 'target2']): {
-                    'rule': 'CXX',
+                    'properties': {
+                        'rule': 'CXX'
+                    },
                     'first_failed_build': self.build_info,
                     'last_passed_build': None,
                 },
                 frozenset(['target3']): {
-                    'rule': 'ACTION',
+                    'properties': {
+                        'rule': 'ACTION'
+                    },
                     'first_failed_build': self.build_info,
                     'last_passed_build': None,
                 },
@@ -453,12 +471,16 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target1', 'target2']): {
-                    'rule': 'CXX',
+                    'properties': {
+                        'rule': 'CXX'
+                    },
                     'first_failed_build': self.build_info,
                     'last_passed_build': build_122_info,
                 },
                 frozenset(['target3']): {
-                    'rule': 'ACTION',
+                    'properties': {
+                        'rule': 'ACTION'
+                    },
                     'first_failed_build': build_121_info,
                     'last_passed_build': build_120_info,
                 },
@@ -507,7 +529,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target1', 'target2']): {
-                    'rule': 'CXX',
+                    'properties': {
+                        'rule': 'CXX'
+                    },
                     'first_failed_build': self.build_info,
                     'last_passed_build': None,
                 },
@@ -524,7 +548,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target1', 'target2']): {
-                    'rule': 'CXX',
+                    'properties': {
+                        'rule': 'CXX'
+                    },
                     'first_failed_build': self.build_info,
                     'last_passed_build': build_121_info,
                 },
@@ -546,7 +572,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target1', 'target2']): {
-                    'rule': 'CXX',
+                    'properties': {
+                        'rule': 'CXX'
+                    },
                     'first_failed_build': self.build_info,
                     'last_passed_build': build_122_info,
                 },
@@ -588,7 +616,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target1', 'target2']): {
-                    'rule': 'CXX',
+                    'properties': {
+                        'rule': 'CXX'
+                    },
                     'first_failed_build': build_122_info,
                     'last_passed_build': build_121_info,
                 },
@@ -611,7 +641,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target1', 'target2']): {
-                    'rule': 'CXX',
+                    'properties': {
+                        'rule': 'CXX'
+                    },
                     'first_failed_build': self.build_info,
                     'last_passed_build': None,
                 },
@@ -701,17 +733,23 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'compile': {
             'failures': {
                 frozenset(['target1', 'target2']): {
-                    'rule': 'CXX',
+                    'properties': {
+                        'rule': 'CXX'
+                    },
                     'first_failed_build': self.build_info,
                     'last_passed_build': build_122_info,
                 },
                 frozenset(['target3']): {
-                    'rule': 'ACTION',
+                    'properties': {
+                        'rule': 'ACTION'
+                    },
                     'first_failed_build': build_122_info,
                     'last_passed_build': None,
                 },
                 frozenset(['target4']): {
-                    'rule': 'ACTION',
+                    'properties': {
+                        'rule': 'ACTION'
+                    },
                     'first_failed_build': self.build_info,
                     'last_passed_build': build_121_info,
                 },
@@ -743,7 +781,7 @@ class AnalysisAPITest(wf_testcase.TestCase):
             'failures': {
                 frozenset(['target1', 'target2']): {
                     'properties': {
-                        'rule': 'CXX',
+                        'rule': 'CXX'
                     },
                     'first_failed_build': {
                         'id': 8000000000121,
@@ -856,14 +894,18 @@ class AnalysisAPITest(wf_testcase.TestCase):
             'failures': {
                 frozenset(['target1', 'target2']): {
                     'properties': {
-                        'rule': 'CXX',
+                        'properties': {
+                            'rule': 'CXX'
+                        },
                     },
                     'first_failed_build': self.build_info,
                     'last_passed_build': build_120_info,
                 },
                 frozenset(['target3']): {
                     'properties': {
-                        'rule': 'ACTION',
+                        'properties': {
+                            'rule': 'ACTION'
+                        },
                     },
                     'first_failed_build': self.build_info,
                     'last_passed_build': None,
@@ -917,14 +959,18 @@ class AnalysisAPITest(wf_testcase.TestCase):
             'failures': {
                 frozenset(['target1', 'target2']): {
                     'properties': {
-                        'rule': 'CXX',
+                        'properties': {
+                            'rule': 'CXX'
+                        },
                     },
                     'first_failed_build': self.build_info,
                     'last_passed_build': build_120_info,
                 },
                 frozenset(['target3']): {
                     'properties': {
-                        'rule': 'ACTION',
+                        'properties': {
+                            'rule': 'ACTION'
+                        },
                     },
                     'first_failed_build': self.build_info,
                     'last_passed_build': None,
@@ -1013,14 +1059,18 @@ class AnalysisAPITest(wf_testcase.TestCase):
             'failures': {
                 frozenset(['target1']): {
                     'properties': {
-                        'rule': 'CXX',
+                        'properties': {
+                            'rule': 'CXX'
+                        },
                     },
                     'first_failed_build': self.build_info,
                     'last_passed_build': build_121_info,
                 },
                 frozenset(['target2']): {
                     'properties': {
-                        'rule': 'ACTION',
+                        'properties': {
+                            'rule': 'ACTION'
+                        },
                     },
                     'first_failed_build': self.build_info,
                     'last_passed_build': build_121_info,
