@@ -16,6 +16,24 @@
       "revId": "9b8d0136e02936163282cbf87430ed309c93bde0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4dde92b_9df12f20",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-18T21:42:23Z",
+      "side": 1,
+      "message": "I see the queen as agnostic to where the inventory info comes from.  Currently it comes for crosskylabadmin; it may come from elsewhere later.  The logic for transforming the upstream inventory data to the subset the queen needs belongs in the inventory provider and not the queen.  e.g., migrating from crosskylabadmin to inventory v2/3 should not require rewriting logic in the queen.\n\nFurther, the inventory provider knows when the inventory changes and should push updates down, rather than the queen having to constantly poll even if the inventory hasn\u0027t changed.  (I know I implemented it here as a cron job, for simplicity.)",
+      "parentUuid": "78eaec53_6585cd12",
+      "revId": "9b8d0136e02936163282cbf87430ed309c93bde0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
