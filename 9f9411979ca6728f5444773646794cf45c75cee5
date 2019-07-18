@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71f67511_d33c1afe",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-18T19:04:43Z",
+      "side": 1,
+      "message": "Do you also plan to add a validation that if there\u0027s a quota account specified then the pool is DUT_POOL_QUOTA? Perhaps, add a TODO.",
+      "range": {
+        "startLine": 84,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 67
+      },
+      "revId": "9f9411979ca6728f5444773646794cf45c75cee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
