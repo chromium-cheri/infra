@@ -66,6 +66,7 @@ class CompileFailure(AtomicFailure):
         last_passed_build_id, failure_group_build_id, files, properties)
     instance.output_targets = output_targets or []
     instance.rule = rule
+    print 'model', rule
     instance.dependencies = dependencies or []
     instance.merged_failure_key = merged_failure_key
     return instance
