@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78eaec53_6585cd12",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/appengine/cron.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-18T21:19:02Z",
+      "side": 1,
+      "message": "just from a coupling perspective ... i don\u0027t understand this\n\ninventory exists w/out queen, but not vice versa\n\nwhy doesn\u0027t queen call inventory instead",
+      "revId": "9b8d0136e02936163282cbf87430ed309c93bde0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
