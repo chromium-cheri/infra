@@ -63,7 +63,7 @@ def _SpamHashFeatures(content, num_features):
   features = [0] * num_features
   total = 0.0
   for blob in content:
-    words = re.split('|'.join(DELIMITERS), blob)
+    words = re.split('|'.join(DELIMITERS).encode('utf-8'), blob)
     for word in words:
       feature_index = int(int(hashlib.sha1(word).hexdigest(), 16)
                           % num_features)
@@ -87,7 +87,6 @@ def GenerateFeaturesRaw(content, num_features, top_words=None):
   for idx, value in enumerate(content):
     if isinstance(value, unicode):
       content[idx] = value.encode('utf-8')
-
   if top_words:
     return { 'word_features': _ComponentFeatures(content,
                                                    num_features,
@@ -96,20 +95,25 @@ def GenerateFeaturesRaw(content, num_features, top_words=None):
   return { 'word_hashes': _SpamHashFeatures(content, num_features)}
 
 
-def transform_spam_csv_to_features(csv_training_data):
-  X = []
-  y = []
-  for row in csv_training_data:
-    verdict, subject, content = row
-    X.append(GenerateFeaturesRaw([str(subject), str(content)],
+def transform_spam_csv_to_features(contents, labels):
+  """Generate arrys of features and targets.
+  """
+  features = []
+  targets = []
+  for i in range(len(contents)):
+    subject, content = contents[i]
+    label = labels[i]
+    features.append(GenerateFeaturesRaw([str(subject), str(content)],
                                  SPAM_FEATURE_HASHES))
-    y.append(1 if verdict == 'spam' else 0)
-  return X, y
+    targets.append(1 if label == 'spam' else 0)
+  return features, targets
 
 
-def transform_component_csv_to_features(csv_training_data, top_list):
-  X = []
-  y = []
+def transform_component_csv_to_features(contents, labels, top_list):
+  """Generate arrays of features are targets given arrys of contents and labels.
+  """
+  features = []
+  targets = []
   top_words = {}
 
   for i in range(len(top_list)):
@@ -119,8 +123,9 @@ def transform_component_csv_to_features(csv_training_data, top_list):
   index_to_component = {}
   component_index = 0
 
-  for row in csv_training_data:
-    component, content = row
+  for i in range(len(contents)):
+    component = labels[i]
+    content = contents[i]
     component = str(component).split(",")[0]
 
     if component not in component_to_index:
@@ -128,37 +133,39 @@ def transform_component_csv_to_features(csv_training_data, top_list):
       index_to_component[component_index] = component
       component_index += 1
 
-    X.append(GenerateFeaturesRaw([content],
+    features.append(GenerateFeaturesRaw([content],
                                  COMPONENT_FEATURES,
                                  top_words))
-    y.append(component_to_index[component])
+    targets.append(component_to_index[component])
 
-  return X, y, index_to_component
+  return features, targets, index_to_component
 
 
 def spam_from_file(f):
-  """Reads a training data file and returns an array."""
-  rows = []
+  """Reads a training data file and returns arrays of contents and labels."""
+  contents = []
+  labels = []
   skipped_rows = 0
   for row in csv.reader(f):
-    if len(row) == len(SPAM_COLUMNS):
+    if len(row) >= len(LEGACY_CSV_COLUMNS):
       # Throw out email field.
-      rows.append(row[:3])
-    elif len(row) == len(LEGACY_CSV_COLUMNS):
-      rows.append(row)
+      contents.append(row[1:3])
+      labels.append(row[0])
     else:
       skipped_rows += 1
-  return rows, skipped_rows
+  return contents, labels, skipped_rows
 
 
 def component_from_file(f):
-  """Reads a training data file and returns an array."""
-  rows = []
+  """Reads a training data file and returns arrays of contents and labels."""
+  contents = []
+  labels = []
   csv.field_size_limit(sys.maxsize)
   for row in csv.reader(f):
-    rows.append(row)
-
-  return rows
+    label, content = row
+    contents.append(content)
+    labels.append(label)
+  return contents, labels
 
 
 def setup_ml_engine():
