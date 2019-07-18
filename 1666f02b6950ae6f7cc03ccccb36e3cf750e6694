@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d22cf93_fc29e275",
+        "filename": "crdx/chopsui-npm/elements/chops-signin/chops-signin-api.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-18T18:49:59Z",
+      "side": 1,
+      "message": "\u003e There should be no space after \u0027{\u0027.\n\u003e To disable, add: // eslint-disable-line object-curly-spacing\n\nPlease Fix",
+      "parentUuid": "fd47fa6b_3413655b",
+      "revId": "1666f02b6950ae6f7cc03ccccb36e3cf750e6694",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
