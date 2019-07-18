@@ -8,6 +8,7 @@ import (
 	"context"
 	"encoding/json"
 	"strconv"
+	"sync"
 
 	"github.com/golang/protobuf/jsonpb"
 	"github.com/golang/protobuf/proto"
@@ -17,6 +18,7 @@ import (
 	tq "go.chromium.org/gae/service/taskqueue"
 	"go.chromium.org/luci/common/bq"
 	"go.chromium.org/luci/common/clock"
+	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
 	"go.chromium.org/luci/common/sync/parallel"
@@ -32,6 +34,10 @@ import (
 )
 
 // WorkerDone tracks the completion of a worker.
+//
+// Specifically, when a worker is done, we process the resulting comments,
+// store the comments in datastore, update the status of other entities,
+// and finally trigger a request to report results to Gerrit if applicable.
 func (*trackerServer) WorkerDone(c context.Context, req *admin.WorkerDoneRequest) (res *admin.WorkerDoneResponse, err error) {
 	defer func() {
 		err = grpcutil.GRPCifyAndLogErr(c, err)
@@ -428,7 +434,7 @@ func createAnalysisResults(wres *track.WorkerRunResult, areq *track.AnalyzeReque
 // decide which platform's results will be included. See: crbug.com/869177.
 //
 // The returned slice of track.CommentSelection will have the same size and
-// order as |comments|.
+// order as |comments|. The returned have not been put in datastore.
 func createCommentSelections(c context.Context, request *track.AnalyzeRequest, comments []*track.Comment) ([]*track.CommentSelection, error) {
 	selections := make([]*track.CommentSelection, len(comments))
 	for i, comment := range comments {
@@ -453,15 +459,25 @@ func createCommentSelections(c context.Context, request *track.AnalyzeRequest, c
 		}
 		return selections, errors.Annotate(err, "failed to get changed lines").Err()
 	}
-
 	gerrit.FilterRequestChangedLines(request, &changedLines)
-
 	for path, lines := range changedLines {
 		logging.Debugf(c, "Num changed lines for %s is %d.", path, len(lines))
 	}
 
+	// Get the not-useful comments for this change.
+	categories := suppressedCategories(c, request.GerritHost, request.GerritChange)
+
 	for i, comment := range comments {
-		selections[i].Included = gerrit.CommentIsInChangedLines(c, comment, changedLines)
+		isChanged := gerrit.CommentIsInChangedLines(c, comment, changedLines)
+		isSuppressed := categories.Has(comment.Category)
+		// TODO(qyearsley): Remove logging after verifying
+		// correct behavior for crbug.com/890545.
+		logging.Fields{
+			"notUsefulCategories": categories,
+			"isSuppressed":        isSuppressed,
+			"category":            comment.Category,
+		}.Debugf(c, "Setting included for comment.")
+		selections[i].Included = isChanged && !isSuppressed
 	}
 
 	return selections, nil
@@ -469,11 +485,13 @@ func createCommentSelections(c context.Context, request *track.AnalyzeRequest, c
 
 // collectComments collects the comments in the results from the analyzer.
 //
-// Either isolatedNamespace and isolatedOutputHash, or buildbucketOutput, should be populated.
+// Either isolatedNamespace and isolatedOutputHash, or buildbucketOutput,
+// should be populated.
 func collectComments(c context.Context, isolator common.IsolateAPI, isolateServerURL, isolatedNamespace, isolatedOutputHash, buildbucketOutput, analyzerName string, workerKey *ds.Key) ([]*track.Comment, error) {
 	var comments []*track.Comment
 	results := tricium.Data_Results{}
-	// If isolate is present, fetch the data. Otherwise, unmarshal the buildbucket output.
+	// If isolate is present, fetch the data. Otherwise, unmarshal the
+	// buildbucket output.
 	if isolatedOutputHash != "" {
 		resultsStr, err := isolator.FetchIsolatedResults(c, isolateServerURL, isolatedNamespace, isolatedOutputHash)
 		if err != nil {
@@ -509,4 +527,94 @@ func collectComments(c context.Context, isolator common.IsolateAPI, isolateServe
 		})
 	}
 	return comments, nil
+}
+
+// notUsefulCategories returns the categories of comments that have been
+// reported as not useful for a given Gerrit CL.
+//
+// In the case of an error, this function will only log an error and
+// return an empty set.
+func suppressedCategories(c context.Context, host, change string) stringset.Set {
+	comments, err := fetchNotUsefulComments(c, host, change)
+	if err != nil {
+		// Upon error, log an error and return an empty set.
+		logging.WithError(err).Errorf(c, "Failed to fetch past not useful comments.")
+		return stringset.NewFromSlice()
+	}
+	categories := stringset.New(len(comments))
+	for _, comment := range comments {
+		categories.Add(comment.Category)
+	}
+	return categories
+}
+
+// Returns all comments for a given CL that have had not-useful feedback.
+func fetchNotUsefulComments(c context.Context, host, change string) ([]*track.Comment, error) {
+	arKeys, err := fetchRequestKeysByChange(c, host, change)
+	if err != nil {
+		return nil, err
+	}
+	cfKeys, err := fetchAllCommentFeedback(c, arKeys)
+	if err != nil {
+		return nil, err
+	}
+	var comments []*track.Comment
+	for _, k := range cfKeys {
+		comments = append(comments, &track.Comment{
+			Parent: k.Parent().Parent(),
+			ID:     k.Parent().IntID(),
+		})
+	}
+	err = ds.Get(c, comments)
+	return comments, err
+}
+
+// fetchRequestKeysByChange returns keys for all AnalyzeRequest entities that
+// are for one particular CL.
+func fetchRequestKeysByChange(c context.Context, host, change string) ([]*ds.Key, error) {
+	// If an empty string is passed, there is no Gerrit change to match.
+	// Return nil, representing an empty set of
+	if host == "" || change == "" {
+		return nil, errors.Reason("unexpectedly got an empty host or change").Err()
+	}
+	q := ds.NewQuery("AnalyzeRequest").Eq("GerritHost", host).Eq("GerritChange", change)
+	var keys []*ds.Key
+	if err := ds.GetAll(c, q.KeysOnly(true), &keys); err != nil {
+		return nil, errors.Annotate(err, "failed to get AnalyzeRequest keys").Err()
+	}
+	return keys, nil
+}
+
+// FetchAllCommentFeedback fetches keys of CommentFeedback entities
+// that have at least one "not useful" report.
+//
+// This does multiple ancestor queries in parallel for some number of
+// AnalyzeRequest keys, and returns the keys of all CommentFeedback entities
+// with "not useful" reports.
+func fetchAllCommentFeedback(c context.Context, arKeys []*ds.Key) ([]*ds.Key, error) {
+	// There will be multiple queries running in different goroutines, and
+	// appending them to a slice is not threadsafe; one way to handle this
+	// is to hold a lock while adding results to the slice.
+	var mux sync.Mutex
+	var cfKeys []*ds.Key
+	err := parallel.FanOutIn(func(taskC chan<- func() error) {
+		for _, arKey := range arKeys {
+			ancestor := arKey // Declare a new variable for the closure below.
+			taskC <- func() error {
+				ks := []*ds.Key{}
+				q := ds.NewQuery("CommentFeedback").Ancestor(ancestor).Gt("NotUsefulReports", 0)
+				err := ds.GetAll(c, q.KeysOnly(true), &ks)
+				mux.Lock()
+				for _, k := range ks {
+					cfKeys = append(cfKeys, k)
+				}
+				mux.Unlock()
+				return err
+			}
+		}
+	})
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to fetch CommentFeedback keys").Err()
+	}
+	return cfKeys, nil
 }
