@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8cf2d46b_b60a6d82",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-18T00:46:12Z",
+      "side": 1,
+      "message": "I still haven\u0027t totally figured out what the conventions for using ids vs. classes with ShadowDOM should be, but I lean towards using classes instead of IDs for a few reasons: \n\n- For CSS (not applicable here but in general), several CSS guides recommend against using IDs because styles applied by IDs are very difficult to override. See: https://maintainablecss.com/chapters/ids/ \n- With Shadow DOM and web components, multiple components might have the same ID on a given page. Although they\u0027ll each be under a ShadowDOM so they\u0027re unique relative to their own ShadowDOM, I think it might be a good idea to err against using IDs frequently because we might want to save IDs in the future for some cases that are intended to be global even outside ShadowDOM (ie: linking to hashes on a page).\n\nAgain, not totally decided on what the best practice is here, but those are my reasons against IDs.",
+      "parentUuid": "f912f2cb_3ecc815b",
+      "range": {
+        "startLine": 75,
+        "startChar": 15,
+        "endLine": 75,
+        "endChar": 23
+      },
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a1452c60_15ea6042",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "26c0cd08_7e1de7f6",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-18T00:46:12Z",
+      "side": 1,
+      "message": "Fixed. I forgot to account for ShadowRoot. Added tests for this behavior, both with and without ShadowDOM.",
+      "parentUuid": "a1452c60_15ea6042",
+      "range": {
+        "startLine": 216,
+        "startChar": 19,
+        "endLine": 216,
+        "endChar": 30
+      },
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "577ee4de_5321ba64",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.test.js",
         "patchSetId": 1
@@ -63,6 +111,24 @@
       "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c53fe4fe_5ce5c386",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-18T00:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "577ee4de_5321ba64",
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -89,6 +155,30 @@
     },
     {
       "key": {
+        "uuid": "ed30ba44_0c56c874",
+        "filename": "appengine/monorail/static_src/elements/shared/dom-helpers.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-18T00:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "314aa4c3_fdc30074",
+      "range": {
+        "startLine": 16,
+        "startChar": 17,
+        "endLine": 16,
+        "endChar": 27
+      },
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1690620_e3a25bf0",
         "filename": "appengine/monorail/static_src/elements/shared/dom-helpers.test.js",
         "patchSetId": 1
@@ -110,6 +200,30 @@
       "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "10fe73c6_603ae1cf",
+        "filename": "appengine/monorail/static_src/elements/shared/dom-helpers.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-18T00:46:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1690620_e3a25bf0",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "fbf944701c8cf9103813fe3e7bf75a8a26789895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
