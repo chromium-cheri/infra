@@ -12,6 +12,8 @@ from buildbucket_proto.step_pb2 import Step
 from findit_v2.model.compile_failure import CompileFailure
 from findit_v2.model.compile_failure import CompileFailureGroup
 from findit_v2.model.luci_build import LuciFailedBuild
+from findit_v2.model.test_failure import TestFailure
+from findit_v2.model.test_failure import TestFailureGroup
 from findit_v2.services.chromeos_api import ChromeOSProjectAPI
 from findit_v2.services.context import Context
 from findit_v2.services.failure_type import StepTypeEnum
@@ -475,3 +477,88 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
 
     self.assertEqual(expected_failures,
                      ChromeOSProjectAPI().GetTestFailures(build, [step]))
+
+  def testGetFailuresWithMatchingTestFailureGroupsNoExistingGroup(self):
+    build_id = 8000000000122
+    build = Build(builder=self.builder, number=122, id=build_id)
+    build.input.gitiles_commit.host = 'gitiles.host.com'
+    build.input.gitiles_commit.project = 'project/name'
+    build.input.gitiles_commit.ref = 'ref/heads/master'
+    build.input.gitiles_commit.id = 'git_sha'
+
+    last_passed_build_info = {
+        'id': 8000000000121,
+        'number': 121,
+        'commit_id': 'git_sha_121'
+    }
+
+    first_failures_in_current_build = {
+        'failures': {
+            'step': {
+                'atomic_failures': [],
+                'last_passed_build': last_passed_build_info,
+            },
+        },
+        'last_passed_build': last_passed_build_info
+    }
+
+    self.assertEqual(
+        {},
+        ChromeOSProjectAPI().GetFailuresWithMatchingTestFailureGroups(
+            self.context, build, first_failures_in_current_build))
+
+  def testGetFailuresWithMatchingTestFailureGroupsWithExistingGroup(self):
+    build_id = 8000000000122
+    build = Build(builder=self.builder, number=122, id=build_id)
+    build.input.gitiles_commit.host = 'gitiles.host.com'
+    build.input.gitiles_commit.project = 'project/name'
+    build.input.gitiles_commit.ref = 'ref/heads/master'
+    build.input.gitiles_commit.id = 'git_sha'
+
+    last_passed_build_info = {
+        'id': 8000000000121,
+        'number': 121,
+        'commit_id': 'git_sha_121'
+    }
+
+    first_failures_in_current_build = {
+        'failures': {
+            'step': {
+                'atomic_failures': [],
+                'last_passed_build': last_passed_build_info,
+            },
+        },
+        'last_passed_build': last_passed_build_info
+    }
+
+    test_failure = TestFailure.Create(
+        self.group_build.key,
+        'step',
+        None,
+        first_failed_build_id=self.group_build_id,
+        last_passed_build_id=8000000000160)
+    test_failure.put()
+
+    TestFailureGroup.Create(
+        luci_project=self.context.luci_project_name,
+        luci_bucket=build.builder.bucket,
+        build_id=self.group_build_id,
+        gitiles_host=self.context.gitiles_host,
+        gitiles_project=self.context.gitiles_project,
+        gitiles_ref=self.context.gitiles_ref,
+        last_passed_gitiles_id=last_passed_build_info['commit_id'],
+        last_passed_commit_position=654321,
+        first_failed_gitiles_id=self.first_failed_commit_id,
+        first_failed_commit_position=654340,
+        test_failure_keys=[test_failure.key]).put()
+
+    expected_failures_with_existing_group = {
+        'step': {
+            None: self.group_build_id
+        }
+    }
+
+    self.assertEqual(
+        expected_failures_with_existing_group,
+        ChromeOSProjectAPI().GetFailuresWithMatchingTestFailureGroups(
+            self.context, build, first_failures_in_current_build))

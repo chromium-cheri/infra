@@ -9,6 +9,7 @@ import logging
 from google.protobuf import json_format
 
 from findit_v2.model.compile_failure import CompileFailureGroup
+from findit_v2.model.test_failure import TestFailureGroup
 from findit_v2.services.failure_type import StepTypeEnum
 from findit_v2.services.project_api import ProjectAPI
 
@@ -328,6 +329,85 @@ class ChromeOSProjectAPI(ProjectAPI):
         for output_target_frozenset in step_failure['atomic_failures']:
           failures_with_existing_group[step_ui_name][
               output_target_frozenset] = group.key.id()
+
+    return failures_with_existing_group
+
+  def GetFailuresWithMatchingTestFailureGroups(self, context, build,
+                                               first_failures_in_current_build):
+    """Gets reusable failure groups for given test failure(s).
+
+    Each failure will be updated with the failure group it belongs to if an
+    existing failure group is found for it.
+
+    Criteria for a matching group:
+      + same project,
+      + group contains exactly the same failed steps,
+      + same regression range.
+
+    Args:
+      context (findit_v2.services.context.Context): Scope of the analysis.
+      build (buildbucket build.proto): ALL info about the build.
+      first_failures_in_current_build (dict): A dict for failures that happened
+      the first time in current build.
+      {
+        'failures': {
+          'step1': {
+            'atomic_failures': [],
+            'last_passed_build': {
+              'id': 8765432109,
+              'number': 122,
+              'commit_id': 'git_sha1'
+            },
+          },
+        },
+        'last_passed_build': {
+          'id': 8765432109,
+          'number': 122,
+          'commit_id': 'git_sha1'
+        }
+      }
+
+    Returns:
+      failures_with_existing_group (dict): A dict of failures from
+        first_failures_in_current_build that found a matching group.
+        {
+          'step': {
+            frozenset(['target4']):  8765432000,
+        }
+    """
+    groups = TestFailureGroup.query(
+        TestFailureGroup.luci_project == build.builder.project).filter(
+            TestFailureGroup.first_failed_commit.gitiles_id == build.input
+            .gitiles_commit.id).fetch()
+
+    failures_with_existing_group = defaultdict(dict)
+
+    # Looks for existing groups to reuse.
+    for group in groups:
+      group_last_passed_commit = group.last_passed_commit
+
+      if (context.gitiles_host != group_last_passed_commit.gitiles_host or
+          context.gitiles_project != group_last_passed_commit.gitiles_project or
+          context.gitiles_ref !=
+          group_last_passed_commit.gitiles_ref):  # pragma: no cover
+        logging.debug(
+            'Group %d and build %d have commits from different repo'
+            ' or branch.', group.key.id(), build.id)
+        continue
+
+      failures_in_group = group.test_failures
+      for step_ui_name, step_failure in first_failures_in_current_build[
+          'failures'].iteritems():
+        if (step_ui_name not in failures_in_group or
+            step_failure['last_passed_build']['commit_id'] !=
+            group_last_passed_commit.gitiles_id):
+          # The group doesn't have failures in the step or the group has a
+          # different regression range.
+          continue
+
+        # Currently there's no test level failure info for ChromeOS builds.
+        # Use None as key to indicate the failure group is for a failed step.
+        failures_with_existing_group[step_ui_name][None] = group.key.id()
 
     return failures_with_existing_group
 
