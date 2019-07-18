@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "a3dd55a1_0e2cc3d1",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-18T16:25:53Z",
+      "side": 1,
+      "message": "Yikes, you are correct. Will be fixed in next patchset.",
+      "parentUuid": "419003f5_8c5a8b9f",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 9
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9baaeb63_a83e6686",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 16
@@ -68,6 +92,30 @@
       "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03b9bb75_f2eda526",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-18T16:25:53Z",
+      "side": 1,
+      "message": "No, not the intention. Intended to starts with os. I meant to use parenthesis. Will be fixed in next patchset.",
+      "parentUuid": "9baaeb63_a83e6686",
+      "range": {
+        "startLine": 23,
+        "startChar": 39,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +142,30 @@
     },
     {
       "key": {
+        "uuid": "22c1b4ff_4e72123a",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-18T16:25:53Z",
+      "side": 1,
+      "message": "This function has been removed based on discussion below. Time will be passed in as a parameter.",
+      "parentUuid": "6a605860_8d79adb2",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d965703f_c07c9e7f",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 16
@@ -114,6 +186,30 @@
       "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb72896a_bacd58d9",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-18T16:25:53Z",
+      "side": 1,
+      "message": "This function has been removed based on discussion below. Time will be passed in as a parameter.\n\nTo answer your question: I believe that piece of code is not relevant to us, I borrowed the time caching logic from somewhere else in the code base and should have looked at it with more scrutiny.",
+      "parentUuid": "d965703f_c07c9e7f",
+      "range": {
+        "startLine": 37,
+        "startChar": 46,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -145,6 +241,30 @@
       "writtenOn": "2019-07-18T01:37:58Z",
       "side": 1,
       "message": "is this the only place we intend to read query time? why don\u0027t we simply pass it as a variable from ProcessQueryForDisabledTests?\n\nbut stepping back, this code will loose its current guarantees as soon as we update LuciTest entities for other reasons. Imagine, while this cron job is running, another part of the code updates another attribute of a LuciTest entity. The update_time is updated, but it was updated by someone else.",
+      "range": {
+        "startLine": 113,
+        "startChar": 43,
+        "endLine": 113,
+        "endChar": 74
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "138ae74c_77f22c18",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-18T16:25:53Z",
+      "side": 1,
+      "message": "- We can pass it in as a variable. I will remove the caching.\nTo get the query time I was following an example I had seen in another service. But after talking to Chan just now it seems that the other service has an alternate use case for it that we don\u0027t have. Therefore the caching is unnecessary in this case.\n\nInteresting... given our conversation on the data model I decided to go ahead and create a doc with the current solution and the one you had proposed in the comments. Let\u0027s discuss further there go/cr-disabled-test-dashboard-maintenance-doc",
+      "parentUuid": "ec8bcf9a_ff1930a0",
       "range": {
         "startLine": 113,
         "startChar": 43,
