@@ -1,0 +1,176 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6516c83_47711ec4",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-18T01:37:58Z",
+      "side": 1,
+      "message": "BigQuery",
+      "range": {
+        "startLine": 9,
+        "startChar": 26,
+        "endLine": 9,
+        "endChar": 34
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "419003f5_8c5a8b9f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-18T01:37:58Z",
+      "side": 1,
+      "message": "nit: this seems not sorted?",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 9
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9baaeb63_a83e6686",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-18T01:37:58Z",
+      "side": 1,
+      "message": "this searches for a string that starts with either o or s. Was this the intention?",
+      "range": {
+        "startLine": 23,
+        "startChar": 39,
+        "endLine": 23,
+        "endChar": 48
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a605860_8d79adb2",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-18T01:37:58Z",
+      "side": 1,
+      "message": "will not expire",
+      "range": {
+        "startLine": 34,
+        "startChar": 25,
+        "endLine": 34,
+        "endChar": 44
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d965703f_c07c9e7f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-18T01:37:58Z",
+      "side": 1,
+      "message": "in what case it is not None and not datetime?\nshould we instead assert that it is either none or a datetime?\n\nstepping back, in what case it is none?",
+      "range": {
+        "startLine": 37,
+        "startChar": 46,
+        "endLine": 38,
+        "endChar": 46
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb78aa8_4b55f96f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-18T01:37:58Z",
+      "side": 1,
+      "message": "this attempts to load ~277 GB into memory\nin particular, ~50547815 rows\ni don\u0027t see how it may work.\n\ni see that other parts of this file call NormalizeStepName that (unexpectedly) require build number and make an RPC, for each row.",
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec8bcf9a_ff1930a0",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-18T01:37:58Z",
+      "side": 1,
+      "message": "is this the only place we intend to read query time? why don\u0027t we simply pass it as a variable from ProcessQueryForDisabledTests?\n\nbut stepping back, this code will loose its current guarantees as soon as we update LuciTest entities for other reasons. Imagine, while this cron job is running, another part of the code updates another attribute of a LuciTest entity. The update_time is updated, but it was updated by someone else.",
+      "range": {
+        "startLine": 113,
+        "startChar": 43,
+        "endLine": 113,
+        "endChar": 74
+      },
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9881949d_3d4f7bb1",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-18T01:37:58Z",
+      "side": 1,
+      "message": "although we succeeded running the query, we didn\u0027t save results yet\nit is possible that after saving query time, the code below fails",
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
