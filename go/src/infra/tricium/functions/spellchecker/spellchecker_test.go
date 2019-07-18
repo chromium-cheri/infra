@@ -144,6 +144,27 @@ func TestSpellCheckerAnalyzeFiles(t *testing.T) {
 		So(results.Comments, ShouldBeEmpty)
 	})
 
+	Convey("Email addresses are ignored regardless of prefix part.", t, func() {
+		fileContent := "...someting@chromium.org... \n\nTBR=alph@chromium.org\n"
+		results := &tricium.Data_Results{}
+		analyzeFile(bufio.NewScanner(strings.NewReader(fileContent)), "test.txt", true, cp[".txt"], results)
+		So(results.Comments, ShouldBeEmpty)
+	})
+
+	Convey("URLs are ignored regardless of prefix part.", t, func() {
+		fileContent := "URL: (https://exmaple.com/urrl)"
+		results := &tricium.Data_Results{}
+		analyzeFile(bufio.NewScanner(strings.NewReader(fileContent)), "test.txt", true, cp[".txt"], results)
+		So(results.Comments, ShouldBeEmpty)
+	})
+
+	Convey("TODOs are ignored even if there's no space beforehand", t, func() {
+		fileContent := "//TODO(exmaple): ..."
+		results := &tricium.Data_Results{}
+		analyzeFile(bufio.NewScanner(strings.NewReader(fileContent)), "test.txt", true, cp[".txt"], results)
+		So(results.Comments, ShouldBeEmpty)
+	})
+
 	Convey("Analyzing a .c file with several comments.", t, func() {
 		fileContent := "// The misspelling iminent is mapped to three possible fixes.\n" +
 			"This is not in a comment so aberation shouldn't be flagged.\n" +
