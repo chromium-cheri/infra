@@ -22,6 +22,30 @@
       "revId": "063493237f636716329c3c91a313df6cb8c14063",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2997bdfb_c1e19505",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-07-18T16:50:48Z",
+      "side": 1,
+      "message": "docker-version is always set as it\u0027s pre-defined in docker.pp.  I added some sanity checking.",
+      "parentUuid": "f6e8b446_767a39b7",
+      "range": {
+        "startLine": 313,
+        "startChar": 26,
+        "endLine": 313,
+        "endChar": 33
+      },
+      "revId": "063493237f636716329c3c91a313df6cb8c14063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
