@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cefcba4d_6a76bf32",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-18T22:58:41Z",
+      "side": 1,
+      "message": "Note: In the initial version here, to decide \"similar to a past comment\" it just checks comment category (e.g. \"Pylint/line-too-long\", or \"Spellchecker\"), which would imply that one report for spellchecker would silence spellchecker for that CL, which may be OK? Another alternative would be to match on verbatim comment text.",
+      "revId": "40267521ae4b2b7b8cabbf2d189c9d378acd1762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c692167_b48d87df",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-18T22:58:41Z",
+      "side": 1,
+      "message": "I\u0027m unsure whether this is a good way to do this, or whether there\u0027s a better way.",
+      "revId": "40267521ae4b2b7b8cabbf2d189c9d378acd1762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
