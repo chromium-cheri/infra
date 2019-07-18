@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5b7ff15d_dbe2f4e0",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-18T21:14:32Z",
+      "side": 1,
+      "message": "10K+ strings going over the wire is fine here....\n\ndoes any other info need to go .... any state based details?",
+      "range": {
+        "startLine": 254,
+        "startChar": 59,
+        "endLine": 254,
+        "endChar": 63
+      },
+      "revId": "eef9d88976bc5e81c8d2faf8aadeb7f2f6de006d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
