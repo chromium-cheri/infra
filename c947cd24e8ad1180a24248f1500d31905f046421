@@ -22,6 +22,30 @@
       "revId": "c947cd24e8ad1180a24248f1500d31905f046421",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd6fc013_11c087bf",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-18T19:41:51Z",
+      "side": 1,
+      "message": "will do in follow-up which adds quota-account support; that adds a test case with the right setup to make this convenient.",
+      "parentUuid": "cc67629f_266a4a2e",
+      "range": {
+        "startLine": 437,
+        "startChar": 45,
+        "endLine": 437,
+        "endChar": 61
+      },
+      "revId": "c947cd24e8ad1180a24248f1500d31905f046421",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
