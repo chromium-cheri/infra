@@ -688,6 +688,23 @@
       "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9591d48d_7594808f",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-18T03:33:15Z",
+      "side": 1,
+      "message": "Related to my concern that the Subscribe method takes too many arguments with subtle behaviors, I realized that this actually introduces a bug.\n\nYou are attempting to write to the errs channel here; however, if this is an unbuffered channel (which Receive cannot guarantee against) then this write will block until Subscribe reads it on the other end of the channel; but Subscribe doesn\u0027t read from errs until the msgs channel is closed, which doesn\u0027t happen until below. So, Receive and Subscribe are deadlocked.\n\nPossible resolutions:\n - (if Receive is blocking) drop the errs chan entirely, and make this Receive method just return error\n - (if Receive is nonblocking) construct the errs channel within this Receive method as a buffered channel of size 1, and return it to caller.",
+      "revId": "5b1d09573e3c880854701118c671cb87bb5b47f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
