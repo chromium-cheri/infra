@@ -6,10 +6,12 @@ package fileset
 
 import (
 	"fmt"
+	"io"
 	"io/ioutil"
 	"os"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -122,6 +124,34 @@ func TestSet(t *testing.T) {
 			"F filelink",
 		})
 	})
+
+	Convey("Materialize works", t, func(c C) {
+		s := prepSet()
+		So(s.Files(), ShouldHaveLength, 5)
+
+		d := newTempDir(c)
+		So(s.Materialize(d.join("")), ShouldBeNil)
+
+		scan := &Set{}
+		So(scan.AddFromDisk(d.join(""), ""), ShouldBeNil)
+		So(scan.Files(), ShouldHaveLength, 5)
+
+		// Metadata is correct.
+		So(removeBodies(s.Files()), ShouldResemble, removeBodies(scan.Files()))
+
+		// Bodies are correct too.
+		bodies := map[string]string{}
+		for _, f := range scan.Files() {
+			bodies[f.Path] = read(f)
+		}
+		So(bodies, ShouldResemble, map[string]string{
+			"dir":   "",
+			"dir/f": "another",
+			"exe":   "executable",
+			"f":     "hello",
+			"rw":    "read-write",
+		})
+	})
 }
 
 func collect(s *Set) []string {
@@ -138,12 +168,51 @@ func collect(s *Set) []string {
 }
 
 func read(f File) string {
+	if f.Directory {
+		return ""
+	}
 	r, err := f.Body()
 	So(err, ShouldBeNil)
 	defer r.Close()
 	body, err := ioutil.ReadAll(r)
 	So(err, ShouldBeNil)
 	return string(body)
+}
+
+func prepSet() *Set {
+	s := &Set{}
+	s.Add(memFile("f", "hello"))
+	s.Add(File{Path: "dir", Directory: true})
+	s.Add(memFile("dir/f", "another"))
+
+	rw := memFile("rw", "read-write")
+	rw.Writable = true
+	s.Add(rw)
+
+	exe := memFile("exe", "executable")
+	exe.Executable = true
+	s.Add(exe)
+
+	return s
+}
+
+func memFile(path, body string) File {
+	return File{
+		Path: path,
+		Size: int64(len(body)),
+		Body: func() (io.ReadCloser, error) {
+			return ioutil.NopCloser(strings.NewReader(body)), nil
+		},
+	}
+}
+
+func removeBodies(fs []File) []File {
+	out := make([]File, len(fs))
+	for i, f := range fs {
+		f.Body = nil
+		out[i] = f
+	}
+	return out
 }
 
 type tmpDir struct {
