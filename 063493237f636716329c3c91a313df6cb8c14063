@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f6e8b446_767a39b7",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 313,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-18T16:29:27Z",
+      "side": 1,
+      "message": "What happens if canary is false and we don\u0027t pass in a --docker-version arg? (We\u0027d end up running `apt-get install docker-ce\u003d` yeah? Does apt-get like that trailing \u0027\u003d\u0027?)",
+      "range": {
+        "startLine": 313,
+        "startChar": 26,
+        "endLine": 313,
+        "endChar": 33
+      },
+      "revId": "063493237f636716329c3c91a313df6cb8c14063",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
