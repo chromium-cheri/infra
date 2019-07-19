@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6de2868_ac5936eb",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-19T20:00:12Z",
+      "side": 1,
+      "message": "maybe doc that it does nothing with existing files (i.e. you can use this multiple times on the same root to overlay things)",
+      "range": {
+        "startLine": 152,
+        "startChar": 17,
+        "endLine": 152,
+        "endChar": 37
+      },
+      "revId": "c27109f75e862699445810bc7a735cf3d65b5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
