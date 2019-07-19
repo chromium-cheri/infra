@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d7446854_1fa3b9c4",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/main.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-19T02:47:21Z",
+      "side": 1,
+      "message": "Already replied.",
+      "parentUuid": "4f781018_3832852f",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "revId": "ed10af05018da73537a3051f47f8bcdd4daa1f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfd501fb_b679f869",
         "filename": "go/src/infra/cmd/cloudbuildhelper/registry/registry.go",
         "patchSetId": 7
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "77ced2f3_a88dbb75",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/registry/registry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-19T02:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "365a12d7_0dc4b8b6",
+      "range": {
+        "startLine": 181,
+        "startChar": 6,
+        "endLine": 181,
+        "endChar": 32
+      },
+      "revId": "ed10af05018da73537a3051f47f8bcdd4daa1f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "53435ab0_b9319f1f",
         "filename": "go/src/infra/cmd/cloudbuildhelper/registry/registry.go",
         "patchSetId": 7
@@ -91,6 +139,30 @@
       "revId": "ed10af05018da73537a3051f47f8bcdd4daa1f2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "848ad6f8_54ef2d81",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/registry/registry.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-19T02:47:21Z",
+      "side": 1,
+      "message": "\"reference\" comes from docker registry docs. It is either a tag (e.g. \"latest\") or a digest string (e.g. \"sha256:abc...\"). \"latest\" is a tag.",
+      "parentUuid": "53435ab0_b9319f1f",
+      "range": {
+        "startLine": 222,
+        "startChar": 60,
+        "endLine": 222,
+        "endChar": 63
+      },
+      "revId": "ed10af05018da73537a3051f47f8bcdd4daa1f2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

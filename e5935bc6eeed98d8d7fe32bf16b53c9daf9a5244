@@ -22,6 +22,30 @@
       "revId": "e5935bc6eeed98d8d7fe32bf16b53c9daf9a5244",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "149a14ee_c550ffea",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/main.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-19T02:47:21Z",
+      "side": 1,
+      "message": "This whole main() {...} function. I needed a way to manually test calls.",
+      "parentUuid": "38e59272_ee124b21",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 37
+      },
+      "revId": "e5935bc6eeed98d8d7fe32bf16b53c9daf9a5244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
