@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "8dea049c_53c677ab",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2019-07-19T17:37:08Z",
+      "side": 1,
+      "message": "Yes -- updated commit message to reflect that",
+      "parentUuid": "b3a0f330_458fc3ee",
+      "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1a976f55_69434656",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 2
@@ -56,6 +74,30 @@
       "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "366f3cde_c972ab37",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2019-07-19T17:37:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a976f55_69434656",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -94,6 +136,30 @@
       "side": 1,
       "message": "Yep, it\u0027s a bit silly sounding when you put it together, but that\u0027s what it\u0027s called:\nhttps://ci.chromium.org/p/tricium/builders/try/tricium",
       "parentUuid": "7ab7d347_3a22df30",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "484d176d_105b804f",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2019-07-19T17:37:08Z",
+      "side": 1,
+      "message": "Hmm thinking about it I might actually remove this, and just switch those three analyzers -- it wouldn\u0027t work, anyways, since I\u0027ve gotten rid of all of the swarming-override code.",
+      "parentUuid": "73c7d950_5e10d71c",
       "range": {
         "startLine": 62,
         "startChar": 13,
