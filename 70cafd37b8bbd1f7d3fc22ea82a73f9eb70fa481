@@ -248,6 +248,24 @@
     },
     {
       "key": {
+        "uuid": "1a01efa9_c414fb39",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 16
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T20:54:53Z",
+      "side": 1,
+      "message": "\u003e Thanks for pointing that out, the query can indeed be optimized.\n\u003e \n\u003e We have some options.\n\u003e  + I\u0027m proposing to drop master_name and build_number and use group by to reduce the output size. We can always get the most recent build from a builder and then to normalize step names - which should also be cached to avoid RPC per row.\n\n+1. I don\u0027t think we should be loading per-build information. \n\nusing DISTINCT might be more efficient/simpler than GROUP BY\n\n\u003e  + Another option is process query data by page. In this case we should also cache the normalized step names.\n\nhopefully we won\u0027t have to implement paging with DISTINCT",
+      "parentUuid": "b9eff8c5_c1d9fa85",
+      "revId": "70cafd37b8bbd1f7d3fc22ea82a73f9eb70fa481",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "be2aa1dd_6d35f511",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 16
