@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "02d15da9_d0c10f8e",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-19T22:53:57Z",
+      "side": 1,
+      "message": "don\u0027t fully understand why these are separate calls since it\u0027s just for debugging purposes\n\nmaybe my comment is more for the skylab invocation of this",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "ba95df9dd351c0bc47398709afd511fbf8c54f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
