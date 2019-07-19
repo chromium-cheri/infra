@@ -193,6 +193,30 @@
       "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dae072f5_9678b2f5",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1271098
+      },
+      "writtenOn": "2019-07-19T21:05:57Z",
+      "side": 1,
+      "message": "I\u0027ll make a config change to remove it, since it isn\u0027t used :) https://chromium-review.googlesource.com/c/infra/tricium/+/1709727",
+      "parentUuid": "369bb802_ca9dfe39",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
