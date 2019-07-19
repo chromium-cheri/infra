@@ -169,6 +169,30 @@
       "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "369bb802_ca9dfe39",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-19T17:39:24Z",
+      "side": 1,
+      "message": "SGTM. Also, maybe out of scope for now, but this means that the luci.tricium.try \"tricium\" builder is really the \"no-op testing\" builder, future recipe-based analyzers will not there, and will not used that builder...",
+      "parentUuid": "484d176d_105b804f",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
