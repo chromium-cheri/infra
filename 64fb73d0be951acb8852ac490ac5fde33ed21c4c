@@ -2,6 +2,24 @@
   "comments": [
     {
       "key": {
+        "uuid": "9663280c_d3ce4546",
+        "filename": "appengine/monorail/features/pubsub.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T23:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7cb01ae_1e2169ca",
+      "revId": "64fb73d0be951acb8852ac490ac5fde33ed21c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b75bef1f_5ee336f3",
         "filename": "appengine/monorail/features/pubsub.py",
         "patchSetId": 6
@@ -16,6 +34,24 @@
       "revId": "64fb73d0be951acb8852ac490ac5fde33ed21c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1dfb1b1_bf66e229",
+        "filename": "appengine/monorail/features/pubsub.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T23:11:16Z",
+      "side": 1,
+      "message": "Removed the \u0027params\u0027 and \u0027notified\u0027 fields and turned \u0027message\u0027 into \u0027error\u0027, and updated the docstring. LMKWYT",
+      "parentUuid": "b75bef1f_5ee336f3",
+      "revId": "64fb73d0be951acb8852ac490ac5fde33ed21c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -34,6 +70,24 @@
       "revId": "64fb73d0be951acb8852ac490ac5fde33ed21c4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97357340_0203f355",
+        "filename": "appengine/monorail/features/pubsub.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T23:11:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c380f8a_b7e90ba8",
+      "revId": "64fb73d0be951acb8852ac490ac5fde33ed21c4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
