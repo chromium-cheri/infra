@@ -45,6 +45,30 @@
       "revId": "e7ef908d78dc4af76c692116eeb08fade11c2b10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2460f3a2_0594912e",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-19T19:25:01Z",
+      "side": 1,
+      "message": "I was think about adding them in the next CL, but I\u0027m happy to add them now if you can provide me the details for them.",
+      "parentUuid": "ef306c7e_5c89db0a",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 27
+      },
+      "revId": "e7ef908d78dc4af76c692116eeb08fade11c2b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
