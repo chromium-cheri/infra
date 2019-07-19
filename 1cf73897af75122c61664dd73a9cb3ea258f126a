@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bdb6df3a_58ade3c7",
+        "filename": "go/src/infra/monitoring/sysmon/cros/cros_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-19T18:11:51Z",
+      "side": 1,
+      "message": "I\u0027d test out the averaging logic by giving more than one val to a thermal zone here.",
+      "revId": "1cf73897af75122c61664dd73a9cb3ea258f126a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
