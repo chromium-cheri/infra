@@ -2,6 +2,63 @@
   "comments": [
     {
       "key": {
+        "uuid": "328f78dd_8be5e6c1",
+        "filename": "go/src/infra/tricium/api/v1/function.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-19T17:09:26Z",
+      "side": 1,
+      "message": "Neat, first time I\u0027ve seen this \"deprecated\" flag.\n\nMight be worth noting that they\u0027re deprecated because the recipe will be determined by the builder config (in cr-buildbucket.cfg) -- and is properties also deprecated because that will also be specified in the buildbucket cfg?",
+      "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b3a0f330_458fc3ee",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-19T17:09:26Z",
+      "side": 1,
+      "message": "Does this CL also switch to Buildbucket V2 API?",
+      "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1a976f55_69434656",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-19T17:09:26Z",
+      "side": 1,
+      "message": "Optional: or maybe just \"parameters\" rather than \"builder IDs\".",
+      "range": {
+        "startLine": 59,
+        "startChar": 27,
+        "endLine": 59,
+        "endChar": 38
+      },
+      "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "7ab7d347_3a22df30",
         "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
         "patchSetId": 2
@@ -22,6 +79,30 @@
       "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73c7d950_5e10d71c",
+        "filename": "go/src/infra/tricium/appengine/common/buildbucket.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-19T17:09:26Z",
+      "side": 1,
+      "message": "Yep, it\u0027s a bit silly sounding when you put it together, but that\u0027s what it\u0027s called:\nhttps://ci.chromium.org/p/tricium/builders/try/tricium",
+      "parentUuid": "7ab7d347_3a22df30",
+      "range": {
+        "startLine": 62,
+        "startChar": 13,
+        "endLine": 62,
+        "endChar": 20
+      },
+      "revId": "45bc922d6bda15e82a6f38cc5dab39c69497c9e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
