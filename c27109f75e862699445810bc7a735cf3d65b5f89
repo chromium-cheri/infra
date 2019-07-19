@@ -22,6 +22,30 @@
       "revId": "c27109f75e862699445810bc7a735cf3d65b5f89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "439088f4_184d4703",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-19T22:03:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6de2868_ac5936eb",
+      "range": {
+        "startLine": 152,
+        "startChar": 17,
+        "endLine": 152,
+        "endChar": 37
+      },
+      "revId": "c27109f75e862699445810bc7a735cf3d65b5f89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
