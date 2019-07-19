@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7797dae7_a113a580",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-07-19T21:23:00Z",
+      "side": 1,
+      "message": "nit: Why not use triple \u0027\u0027\u0027 or \"\"\" quotes instead of concatenating strings?",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "0519159282d27eef3c4a1e8f085f5a33b08ebbc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
