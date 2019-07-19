@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c9f413e7_0864b138",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-19T18:24:39Z",
+      "side": 1,
+      "message": "Still defaults to empty string here. Make this a required arg?",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "3b46b80782ab65d2940b7c273ca79c44feafa9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
