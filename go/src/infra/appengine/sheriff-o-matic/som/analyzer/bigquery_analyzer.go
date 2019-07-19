@@ -11,6 +11,8 @@ import (
 	"time"
 )
 
+// TODO: customize the WHERE clause for chromium.  I suspect
+// just using the project field isn't quite right.
 const failuresQuery = `
 SELECT
   Project,
@@ -30,6 +32,38 @@ FROM
 	` + "`%s.events.sheriffable_failures`" + `
 WHERE
 	project = %q
+	AND
+	bucket != "try"
+LIMIT
+	1000
+`
+
+const androidFailuresQuery = `
+SELECT
+  Project,
+  Bucket,
+  Builder,
+  MasterName,
+  StepName,
+  BuildRangeBegin,
+  BuildRangeEnd,
+  CPRangeBegin,
+  CPRangeEnd,
+  StartTime,
+  GitProject,
+  GitRef,
+  GitHost
+FROM
+	` + "`%s.events.sheriffable_failures`" + `
+WHERE
+MasterName IN ("internal.client.clank",
+    "internal.client.clank_tot",
+    "chromium.android")
+  OR (MasterName = "chromium"
+    AND builder="Android")
+  OR (MasterName = "chromium.webkit"
+    AND builder IN ("Android Builder",
+      "Webkit Android (Nexus4)"))
 LIMIT
 	1000
 `
@@ -40,16 +74,16 @@ type failureRow struct {
 	Builder         string
 	Bucket          string
 	Project         string
-	BuildRangeBegin int64
-	BuildRangeEnd   int64
-	CPRangeBegin    int
-	CPRangeEnd      int
-	StartTime       time.Time
-	GitProject      string
-	GitRef          string
-	GitHost         string
-	GitHashBegin    string
-	GitHashEnd      string
+	BuildRangeBegin bigquery.NullInt64
+	BuildRangeEnd   bigquery.NullInt64
+	CPRangeBegin    bigquery.NullInt64
+	CPRangeEnd      bigquery.NullInt64
+	StartTime       bigquery.NullTimestamp
+	GitProject      bigquery.NullString
+	GitRef          bigquery.NullString
+	GitHost         bigquery.NullString
+	GitHashBegin    bigquery.NullString
+	GitHashEnd      bigquery.NullString
 }
 
 // This type is a catch-all for every kind of failure. In a better,
@@ -101,6 +135,9 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]messages.BuildFailur
 		return nil, err
 	}
 	queryStr := fmt.Sprintf(failuresQuery, appID, tree)
+	if tree == "android" {
+		queryStr = fmt.Sprintf(androidFailuresQuery, appID)
+	}
 	logging.Infof(ctx, "query: %q", queryStr)
 	q := client.Query(queryStr)
 	it, err := q.Read(ctx)
@@ -123,20 +160,20 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]messages.BuildFailur
 			Bucket:        r.Bucket,
 			Name:          r.Builder,
 			Master:        r.MasterName,
-			FirstFailure:  r.BuildRangeBegin,
-			LatestFailure: r.BuildRangeEnd,
+			FirstFailure:  r.BuildRangeBegin.Int64,
+			LatestFailure: r.BuildRangeEnd.Int64,
 			URL:           fmt.Sprintf("https://ci.chromium.org/p/%s/builders/%s/%s", r.Project, r.Bucket, r.Builder),
 			LatestPassingRev: &messages.RevisionSummary{
-				Position: r.CPRangeBegin,
-				Branch:   r.GitRef,
-				Host:     r.GitHost,
-				Repo:     r.GitProject,
+				Position: int(r.CPRangeBegin.Int64),
+				Branch:   r.GitRef.StringVal,
+				Host:     r.GitHost.StringVal,
+				Repo:     r.GitProject.StringVal,
 			},
 			FirstFailingRev: &messages.RevisionSummary{
-				Position: r.CPRangeEnd,
-				Branch:   r.GitRef,
-				Host:     r.GitHost,
-				Repo:     r.GitProject,
+				Position: int(r.CPRangeEnd.Int64),
+				Branch:   r.GitRef.StringVal,
+				Host:     r.GitHost.StringVal,
+				Repo:     r.GitProject.StringVal,
 			},
 		}
 		forStep, ok := alertedBuildersByStep[r.StepName]
@@ -169,15 +206,21 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]messages.BuildFailur
 		// whatever is in the recipes.
 		regressionRanges := []*messages.RegressionRange{}
 		if latestRev != nil && earliestRev != nil {
-			regressionRanges = append(regressionRanges, &messages.RegressionRange{
+			regRange := &messages.RegressionRange{
 				Repo: earliestRev.Repo,
-				Positions: []string{
+				Host: earliestRev.Host,
+				// TODO: Ref.
+			}
+			if earliestRev.GitHash != "" && latestRev.GitHash != "" {
+				regRange.Revisions = []string{earliestRev.GitHash, latestRev.GitHash}
+			}
+			if earliestRev.Position != 0 && latestRev.Position  != 0 {
+				regRange.Positions = []string{
 					fmt.Sprintf("%s@{#%d}", earliestRev.Branch, earliestRev.Position),
 					fmt.Sprintf("%s@{#%d}", latestRev.Branch, latestRev.Position),
-				},
-				Revisions: []string{earliestRev.GitHash, latestRev.GitHash},
-				Host:      earliestRev.Host,
-			})
+				}
+			}
+			regressionRanges = append(regressionRanges, regRange)
 		}
 
 		reason := &bqFailure{
