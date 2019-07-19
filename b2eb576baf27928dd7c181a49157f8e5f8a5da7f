@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "951014f8_ee41148b",
+        "filename": "appengine/monorail/tools/ml/local_trainer/__init__.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T21:52:44Z",
+      "side": 1,
+      "message": "Directory name nit: since this model isn\u0027t just for local training, tools/ml/local_trainer might be too specific. Can we name the directory something like tools/ml/tf2/? (to make it clear why it\u0027s a different folder)\n\nAnd similarly - can you add a quick bit to tools/ml/README.md explaining that the new TF2 models are in this directory and are intended to replace the existing models eventually?",
+      "revId": "b2eb576baf27928dd7c181a49157f8e5f8a5da7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6efc24bf_426ef2a8",
+        "filename": "appengine/monorail/tools/ml/local_trainer/model.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T21:52:44Z",
+      "side": 1,
+      "message": "I don\u0027t think these are necessary in python 3",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 37
+      },
+      "revId": "b2eb576baf27928dd7c181a49157f8e5f8a5da7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02d1dfba_e03533a3",
+        "filename": "appengine/monorail/tools/ml/local_trainer/task.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T21:52:44Z",
+      "side": 1,
+      "message": "Here too",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 37
+      },
+      "revId": "b2eb576baf27928dd7c181a49157f8e5f8a5da7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d7b399b5_706320b2",
+        "filename": "appengine/monorail/tools/ml/local_trainer/train_ml_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T21:52:44Z",
+      "side": 1,
+      "message": "Instead of copying this code in here, would it be possible to symlink the file into the tools/ml/local_trainer directory? (see how it\u0027s done in tools/ml as an example)",
+      "revId": "b2eb576baf27928dd7c181a49157f8e5f8a5da7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26dfca3f_84662d53",
+        "filename": "appengine/monorail/tools/ml/local_trainer/train_ml_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T21:52:44Z",
+      "side": 1,
+      "message": "And here",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 38
+      },
+      "revId": "b2eb576baf27928dd7c181a49157f8e5f8a5da7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdcb6379_7f805f78",
+        "filename": "appengine/monorail/tools/ml/local_trainer/train_ml_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T21:52:44Z",
+      "side": 1,
+      "message": "(I saw there are a bunch of pylint errors above in DELIMITERS)\n\nInstead of using re.split, would it be possible to use tf.keras.preprocessing.text.text_to_word_sequence instead?\nhttps://www.tensorflow.org/api_docs/python/tf/keras/preprocessing/text/text_to_word_sequence?hl\u003den\n\nAt a higher level we could potentially use tf.keras.preprocessing.text.hashing_trick to replace this entire function.\nhttps://www.tensorflow.org/api_docs/python/tf/keras/preprocessing/text/hashing_trick?hl\u003den\n\nIf it\u0027s easy to swap in those API methods, go for it, otherwise don\u0027t worry about it.",
+      "range": {
+        "startLine": 58,
+        "startChar": 12,
+        "endLine": 58,
+        "endChar": 41
+      },
+      "revId": "b2eb576baf27928dd7c181a49157f8e5f8a5da7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64bd6c46_b6ad05c2",
+        "filename": "appengine/monorail/tools/ml/local_trainer/train_ml_helpers.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-19T21:52:44Z",
+      "side": 1,
+      "message": "I\u0027m still not sure why we use top_words for the component model and not for the spam model. Ideally both models should preprocess text identically. This isn\u0027t a constructive comment, just complaining 😆. I\u0027ll file a bug.\n\n(update: filed a bug https://bugs.chromium.org/p/monorail/issues/detail?id\u003d5999)",
+      "range": {
+        "startLine": 103,
+        "startChar": 4,
+        "endLine": 103,
+        "endChar": 39
+      },
+      "revId": "b2eb576baf27928dd7c181a49157f8e5f8a5da7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
