@@ -1,0 +1,498 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "605b3c55_eebe7954",
+        "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "can it be there, but empty?",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8a50dde3_8de6e87b",
+        "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "step_ui_name is an indexed property. Why are we doing this filtering in python, as opposed inside datastore?  cls.query(ancestor\u003dbuild_key).filter(cls.step_ui_name \u003d\u003d step_ui_name)\n\nstrictly speaking, this can be applied to atomic failures, if we add a computed property that is a hash of the failure identifier\n\n---\n\nstepping back, it seems AtomicFailure id is auto-generated number (not very useful). Did we consider\n\n  \"{step_ui_name}|{hash_of_failure_identifiers}\"\n\nthen this function would essentially turn into CreateKey\n\neither that, or we should be checking that atomic_failures is a subset of failure.GetFailureIdentifier()\n\n\n---\n\ni suspect this will alleviate the need for CompileFailure.merged_failure_key property",
+      "range": {
+        "startLine": 109,
+        "startChar": 10,
+        "endLine": 109,
+        "endChar": 46
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3f9d3ad_2f362f56",
+        "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "it seems this must be a set to work? \nlet\u0027s assert that it is a set indeed somewhere in the beginning in the function, otherwise this func may silently work incorrectly",
+      "range": {
+        "startLine": 110,
+        "startChar": 44,
+        "endLine": 110,
+        "endChar": 59
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "012de769_1ec04e7a",
+        "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "compile failure returns a frozenset, which is not a list",
+      "range": {
+        "startLine": 121,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05e8f496_6c7a5ba8",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "this means this func can return values of different types. What will break if we use empty set here instead of None? would it have a different semantics?",
+      "range": {
+        "startLine": 75,
+        "startChar": 70,
+        "endLine": 75,
+        "endChar": 74
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "561dc64e_3df8591c",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "unrelated to this CL: surprise to see a side-effect in a function that looks read-only (starts with Get)",
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e7d4db9_a0025eb9",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "strictly speaking, this won\u0027t work for projects which did not enable build numbers.\nwe can achieve the same goal by comparing create_time, which is always there and is guaranteed to have same order as number",
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "27e71ebf_bfef5216",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "what is \"type\"? is there a small set of types that we support?",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d653808a_fa5dffaf",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "what is the dict key?",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3303563_5260275b",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "indent",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56e73d83_7e71b3e0",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "only set would be simpler. What is the justification for this complexity? i.e. why not a set with one string?",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c61ffd4f_96273bb6",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "unclear what this function returns",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd2177d_e08c12cd",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "doesn\u0027t build already contain steps?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6026eac7_f626fc30",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "this looks like atomic_failures is a list of frozensets. Is it?",
+      "range": {
+        "startLine": 70,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3a5710e7_851600ae",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "dead code? if there is a failure, it would be an exception and this could wouldn\u0027t run",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 143,
+        "endChar": 17
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "21c59196_772baefb",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "this seems to be copy-pasta of code below? Can the same be achieved by \n\n  failures \u003d {None: {}}\n\nwithout `continue`?",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 0
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5191457_7d6e10ec",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "step_ui_name is the key in this dict. This means we are iterating entire dict just to find the specified key which is already indexed. Why not \"detailed_failures[prev_step_ui_name]\"? consider extracting the body of this loop to a separate func and use it directly in the place where we call _UpdateFailuresWithPreviousBuildInfo with non-None prev_step_ui_name",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 16
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d5c6a1b_11ec2e68",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "nit: inline",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 205,
+        "endChar": 14
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf5dd25c_d0116aec",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "let\u0027s ensure that this is a set (as opposed to list) so that this is not quadratic",
+      "range": {
+        "startLine": 228,
+        "startChar": 21,
+        "endLine": 228,
+        "endChar": 38
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d5d8212_88150328",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "what is this build? is this the build with first failure?",
+      "range": {
+        "startLine": 248,
+        "startChar": 39,
+        "endLine": 248,
+        "endChar": 64
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "892b4973_8226788e",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "creation time",
+      "range": {
+        "startLine": 283,
+        "startChar": 59,
+        "endLine": 283,
+        "endChar": 65
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccbd13e8_fdb8566f",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T18:24:54Z",
+      "side": 1,
+      "message": "list(step_info[\u0027failures\u0027])\n\nL451-454 are not needed?",
+      "range": {
+        "startLine": 448,
+        "startChar": 31,
+        "endLine": 448,
+        "endChar": 33
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
