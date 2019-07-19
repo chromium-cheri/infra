@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bc68e3a5_cd51f150",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-19T19:57:00Z",
+      "side": 1,
+      "message": "does this need the ability to remap file locations? e.g. SourceAbsPath + TargetRelPath?",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22e16e2d_e8deccf2",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-19T19:57:00Z",
+      "side": 1,
+      "message": "would it be simpler to only support this on *nix? I don\u0027t think we\u0027ll ever have cause to bundle a cloud application from windows.",
+      "range": {
+        "startLine": 22,
+        "startChar": 37,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00f59fd1_fa31a377",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-19T19:57:00Z",
+      "side": 1,
+      "message": "Why not just keep the index into f.Path?\n\n   for i, chr :\u003d range f.Path {\n     if chr \u003d\u003d \u0027/\u0027 {\n       cur :\u003d f.Path[:i]\n       // stuff\n     }\n   }    \n\nI think this would end up saving a lot of generated garbage and allocations (not sure if golang str +\u003d has the same quadratic behavior as python, but it seems unnecessary anyway)",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6bdb34e4_3783ac4e",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-19T19:57:00Z",
+      "side": 1,
+      "message": "boo, extra stats. TODO + followup CL?",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 33
+      },
+      "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
