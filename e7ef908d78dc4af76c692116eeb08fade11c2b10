@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b782338_3c61a18c",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1288,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-19T16:53:31Z",
+      "side": 1,
+      "message": "I understand this is a hard-coding, but I plan to refactor it in the next CL when actually add java.",
+      "range": {
+        "startLine": 1288,
+        "startChar": 45,
+        "endLine": 1288,
+        "endChar": 50
+      },
+      "revId": "e7ef908d78dc4af76c692116eeb08fade11c2b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
