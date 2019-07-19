@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f05e9950_5c5e7aa4",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-07-19T17:26:46Z",
+      "side": 1,
+      "message": "Why give the cmdline arg a default, but then error out when that default is used? Just make the cmdline arg required.",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "8a5ea6c7c865d5f457f6fdc47122239ad6ac3d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
