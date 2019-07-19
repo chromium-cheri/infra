@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3adac5bf_e8a634d9",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T17:23:07Z",
+      "side": 1,
+      "message": "remove?",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "8f3f5a4bf9570ede225eaf0c64a475a6879606b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "76a3a5c7_f7e59aa6",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T17:23:07Z",
+      "side": 1,
+      "message": "are there a lot of failure types and failures? it can be hard to tell which one is malformed from this message. In particular, the message is same, repeated N times, if there are N malformed failures.\n\nconsider adding some info specific to the failure",
+      "revId": "8f3f5a4bf9570ede225eaf0c64a475a6879606b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41a7346_a0097008",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T17:23:07Z",
+      "side": 1,
+      "message": "do we have a guarantee that a step is associated with at most one failure? if no, consider doing `if failed_step in detailed_test_failures` check here, similar to the defensive programming we do in L245",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 43
+      },
+      "revId": "8f3f5a4bf9570ede225eaf0c64a475a6879606b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
