@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "91cba0f2_ff06d9be",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-19T21:51:37Z",
+      "side": 1,
+      "message": "fileset.Set is not responsible for remapping individual files. It\u0027s just a container. It\u0027s responsibility of whoever builds the set to feed it correct File.",
+      "parentUuid": "bc68e3a5_cd51f150",
+      "range": {
+        "startLine": 21,
+        "startChar": 5,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22e16e2d_e8deccf2",
         "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e7a0ef7_836ea7ce",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-19T21:51:37Z",
+      "side": 1,
+      "message": "It doesn\u0027t take a lot of effort to have most of Windows bits. I prefer to keep them, since if for whatever reason we need Windows (docker on windows is a thing), it will be difficult to add them back. I won\u0027t go great lengths if windows support require a lot of additional code though (but it wasn\u0027t the case so far).",
+      "parentUuid": "22e16e2d_e8deccf2",
+      "range": {
+        "startLine": 22,
+        "startChar": 37,
+        "endLine": 22,
+        "endChar": 50
+      },
+      "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "b49aca07_d0d5c39a",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-19T21:51:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00f59fd1_fa31a377",
+      "range": {
+        "startLine": 84,
+        "startChar": 6,
+        "endLine": 84,
+        "endChar": 20
+      },
+      "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6bdb34e4_3783ac4e",
         "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71b7d8d8_268d081d",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/fileset/fileset.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-19T21:51:37Z",
+      "side": 1,
+      "message": "This was ~\u003d intentional, since I want to follow symlinks. Readdir doesn\u0027t, but Readdirnames + os.Stat does. \n\nI changed it to use ioutil.ReadDir, check fi.Mode()\u0026os.ModeSymlink and call os.Stat only on symlinks. Will degrade performance for cases when majority of files are symlinks (installed CIPD packages, oops), but be faster in the common case of regular files.",
+      "parentUuid": "6bdb34e4_3783ac4e",
+      "range": {
+        "startLine": 189,
+        "startChar": 1,
+        "endLine": 189,
+        "endChar": 33
+      },
+      "revId": "4788ffeec692e48998e0660fe4c34e6a876c4fe6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
