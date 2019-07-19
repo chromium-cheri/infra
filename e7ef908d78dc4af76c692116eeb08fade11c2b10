@@ -95,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "274b83fd_8b735186",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1293682
+      },
+      "writtenOn": "2019-07-19T20:38:42Z",
+      "side": 1,
+      "message": "Sure, \u0027branch\u0027 should be a general metric for all languages I think while \u0027instruction\u0027 is specific for Java. maybe:\n\nJava bytecode instruction coverage provides information about the amount of code that has been executed or missed. This metric is completely independent from source formatting and always available, even in absence of debug information in the class files.",
+      "parentUuid": "2460f3a2_0594912e",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 27
+      },
+      "revId": "e7ef908d78dc4af76c692116eeb08fade11c2b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94384949_c0259b1f",
         "filename": "appengine/findit/services/code_coverage.py",
         "patchSetId": 5
