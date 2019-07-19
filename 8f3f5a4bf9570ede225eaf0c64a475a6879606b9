@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d29a891_a8552401",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-19T18:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3adac5bf_e8a634d9",
+      "range": {
+        "startLine": 30,
+        "startChar": 7,
+        "endLine": 30,
+        "endChar": 8
+      },
+      "revId": "8f3f5a4bf9570ede225eaf0c64a475a6879606b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76a3a5c7_f7e59aa6",
         "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "8f3f5a4bf9570ede225eaf0c64a475a6879606b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d9c3e7f_0d9e006b",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-19T18:07:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76a3a5c7_f7e59aa6",
+      "revId": "8f3f5a4bf9570ede225eaf0c64a475a6879606b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "8f3f5a4bf9570ede225eaf0c64a475a6879606b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0ca52f7_6b95b85e",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-19T18:07:44Z",
+      "side": 1,
+      "message": "At the moment there\u0027re only step level failure info for CrOS, so it\u0027s guaranteed that a step is associated with only one failure.\n\nIIUC, CrOS is waiting for Luci Tests to surface test level failure info, and at that time we should also change Findit to get failures from Luci Tests, which means this method will be removed by then.",
+      "parentUuid": "d41a7346_a0097008",
+      "range": {
+        "startLine": 251,
+        "startChar": 8,
+        "endLine": 251,
+        "endChar": 43
+      },
+      "revId": "8f3f5a4bf9570ede225eaf0c64a475a6879606b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
