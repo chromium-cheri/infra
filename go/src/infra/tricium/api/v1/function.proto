@@ -142,16 +142,16 @@ message Impl {
 // Specification of a recipe for a recipe-based analyzer.
 message Recipe {
   // Recipe CIPD package.
-  string cipd_package = 1;
+  string cipd_package = 1 [deprecated=true];
 
   // CIPD package version.
-  string cipd_version = 2;
+  string cipd_version = 2 [deprecated=true];
 
   // Extra recipe properties to add, as a JSON mapping of keys to values.
-  string properties = 3;
+  string properties = 3 [deprecated=true];
 
   // Name of the recipe to run.
-  string name = 4;
+  string name = 4 [deprecated=true];
 
   // Project ID, e.g. "chromium".
   string project = 5;
