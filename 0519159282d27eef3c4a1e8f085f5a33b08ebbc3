@@ -22,6 +22,30 @@
       "revId": "0519159282d27eef3c4a1e8f085f5a33b08ebbc3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65310532_f269c79c",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-19T21:34:51Z",
+      "side": 1,
+      "message": "That\u0027s cleaner, and avoided escaping \u0027.",
+      "parentUuid": "7797dae7_a113a580",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 10,
+        "endChar": 44
+      },
+      "revId": "0519159282d27eef3c4a1e8f085f5a33b08ebbc3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
