@@ -1,0 +1,131 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97078d8b_7ea47708",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T22:22:20Z",
+      "side": 1,
+      "message": "in the descriptions above, the first statement above explains \"is\" relationship. Let\u0027s be consistent.\n\nsame below",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44acec0f_e5e289df",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T22:22:20Z",
+      "side": 1,
+      "message": "\"branches\"?",
+      "range": {
+        "startLine": 22,
+        "startChar": 72,
+        "endLine": 22,
+        "endChar": 78
+      },
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73e11f56_6c476c5e",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T22:22:20Z",
+      "side": 1,
+      "message": "i find this description useless. This can be said about all metrics",
+      "range": {
+        "startLine": 26,
+        "startChar": 46,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fdab4f9_5b2730d6",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T22:22:20Z",
+      "side": 1,
+      "message": "this does not answer the question \"what is this?\"",
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9f2c926c_f6c349b2",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T22:22:20Z",
+      "side": 1,
+      "message": "\u003e \"explaination\" is a possible misspelling of \"explanation\".\n\nPlease Fix",
+      "parentUuid": "43e45697_c911bb7d",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6a0cac8_d9b1f277",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-19T22:22:20Z",
+      "side": 1,
+      "message": "not done",
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
