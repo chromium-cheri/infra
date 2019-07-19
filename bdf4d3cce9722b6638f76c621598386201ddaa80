@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "dcca963e_e804ca4e",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-19T22:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97078d8b_7ea47708",
+      "range": {
+        "startLine": 22,
+        "startChar": 27,
+        "endLine": 22,
+        "endChar": 31
+      },
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb955d9a_52cd00a5",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-19T22:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44acec0f_e5e289df",
+      "range": {
+        "startLine": 22,
+        "startChar": 72,
+        "endLine": 22,
+        "endChar": 78
+      },
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "73e11f56_6c476c5e",
         "filename": "appengine/findit/services/code_coverage.py",
         "patchSetId": 7
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-19T22:22:20Z",
       "side": 1,
       "message": "i find this description useless. This can be said about all metrics",
+      "range": {
+        "startLine": 26,
+        "startChar": 46,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7f57b93_843d4079",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-19T22:35:12Z",
+      "side": 1,
+      "message": "Yun, do you mind taking a look at this comment and the other one: this does not answer the question \"what is this?\"",
+      "parentUuid": "73e11f56_6c476c5e",
       "range": {
         "startLine": 26,
         "startChar": 46,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "c6fb5a45_2b3890a2",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-19T22:35:12Z",
+      "side": 1,
+      "message": "Closing this one, let\u0027s continue the discussion on the other comment.",
+      "parentUuid": "6fdab4f9_5b2730d6",
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "9f2c926c_f6c349b2",
         "filename": "appengine/findit/services/code_coverage.py",
         "patchSetId": 7
@@ -112,6 +202,30 @@
     },
     {
       "key": {
+        "uuid": "9f8dd0d0_222cd333",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-19T22:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2c926c_f6c349b2",
+      "range": {
+        "startLine": 42,
+        "startChar": 21,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e6a0cac8_d9b1f277",
         "filename": "appengine/findit/services/code_coverage.py",
         "patchSetId": 7
@@ -126,6 +240,24 @@
       "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba0ba6c3_eb79549c",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-19T22:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e6a0cac8_d9b1f277",
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
