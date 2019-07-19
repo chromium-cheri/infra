@@ -22,6 +22,30 @@
       "revId": "8a5ea6c7c865d5f457f6fdc47122239ad6ac3d2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c2d438a_34c247f8",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-07-19T18:18:32Z",
+      "side": 1,
+      "message": "Done.\n\nI added \"REQUIRED\" to the help to show it\u0027s required even though it has dashes. https://stackoverflow.com/questions/24180527/argparse-required-arguments-listed-under-optional-arguments",
+      "parentUuid": "f05e9950_5c5e7aa4",
+      "range": {
+        "startLine": 81,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 25
+      },
+      "revId": "8a5ea6c7c865d5f457f6fdc47122239ad6ac3d2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
