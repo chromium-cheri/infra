@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ca29d9b_362f5995",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-19T18:30:35Z",
+      "side": 1,
+      "message": "Why is this in cmd/skylab/internal/cmd/ and not libs/skylab/? Do you want to force all the other potential callers to construct a test_platform themselves rather than use this simpler library?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "f985b1e9ce79c3c308f61f323eac5e65efceda64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "986ef02b_2dcb99ea",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-19T18:30:35Z",
+      "side": 1,
+      "message": "Do we want to prohibit MANAGED_POOL_UNSPECIFIED at this stage?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 82
+      },
+      "revId": "f985b1e9ce79c3c308f61f323eac5e65efceda64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89c063f8_39c54395",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-19T18:30:35Z",
+      "side": 1,
+      "message": "\"foo-image\" for consistency.",
+      "range": {
+        "startLine": 39,
+        "startChar": 88,
+        "endLine": 39,
+        "endChar": 95
+      },
+      "revId": "f985b1e9ce79c3c308f61f323eac5e65efceda64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b140f8d0_75535c4d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-19T18:30:35Z",
+      "side": 1,
+      "message": "Why convey in one test case and pretty in the other? Does convey not give good diffs?",
+      "range": {
+        "startLine": 62,
+        "startChar": 12,
+        "endLine": 62,
+        "endChar": 18
+      },
+      "revId": "f985b1e9ce79c3c308f61f323eac5e65efceda64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
