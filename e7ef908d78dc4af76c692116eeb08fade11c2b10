@@ -22,6 +22,29 @@
       "revId": "e7ef908d78dc4af76c692116eeb08fade11c2b10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ef306c7e_5c89db0a",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1293682
+      },
+      "writtenOn": "2019-07-19T19:02:15Z",
+      "side": 1,
+      "message": "should have mapping for \u0027branch\u0027 and \u0027instruction\u0027 as well?",
+      "range": {
+        "startLine": 6,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 27
+      },
+      "revId": "e7ef908d78dc4af76c692116eeb08fade11c2b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
