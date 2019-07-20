@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f450b037_6b290faa",
+        "filename": "appengine/monorail/features/test/pubsub_test.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-20T00:34:41Z",
+      "side": 1,
+      "message": "\u003e Unused import json.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix.  This file has several.",
+      "parentUuid": "a1503dcc_b76ba31e",
+      "revId": "1764f689ebc14cb6775350eac4288854f84cb046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
