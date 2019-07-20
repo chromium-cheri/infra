@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "244fde4b_9008cfbb",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-20T00:51:43Z",
+      "side": 1,
+      "message": "You need () at the end of the line to call the function.",
+      "revId": "bd949d5eb04fa049b2926bc0bf2599a87ae16358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0729fea_28bf5e0f",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-20T00:51:43Z",
+      "side": 1,
+      "message": "So, this will be a 404?  That\u0027s OK, I am just checking that I understand.",
+      "revId": "bd949d5eb04fa049b2926bc0bf2599a87ae16358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
