@@ -22,6 +22,30 @@
       "revId": "ba95df9dd351c0bc47398709afd511fbf8c54f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b0331e_e3685bae",
+        "filename": "go/src/infra/appengine/drone-queen/api/service.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-20T00:20:49Z",
+      "side": 1,
+      "message": "good point, no real reason.  On the CLI side it\u0027s easier to script if each command only prints a single table so I matched the APIs to that model.\n\nThese aren\u0027t intended for \"real\" use so I\u0027m not concerned about the API design.",
+      "parentUuid": "02d15da9_d0c10f8e",
+      "range": {
+        "startLine": 34,
+        "startChar": 17,
+        "endLine": 34,
+        "endChar": 34
+      },
+      "revId": "ba95df9dd351c0bc47398709afd511fbf8c54f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
