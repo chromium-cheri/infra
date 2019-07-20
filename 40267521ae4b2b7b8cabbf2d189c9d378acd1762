@@ -19,6 +19,40 @@
     },
     {
       "key": {
+        "uuid": "a8c17ec2_22b6414b",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-20T00:30:19Z",
+      "side": 1,
+      "message": "Self-evident, you can remove this comment.",
+      "revId": "40267521ae4b2b7b8cabbf2d189c9d378acd1762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1e9bcfe7_faec3a37",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-20T00:30:19Z",
+      "side": 1,
+      "message": "Not sure how many there are but I think if you make cfKeys 2D (cfKeys :\u003d make([][]*dsKey, len(arKeys)) then you can avoid locking by blindly setting cfKeys[i] \u003d ks. Since each closure is using a different i nothing conflicts. At the end you would have to flatten into a []*dsKey though. Anyways this is probably fine as is.",
+      "revId": "40267521ae4b2b7b8cabbf2d189c9d378acd1762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2c692167_b48d87df",
         "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
         "patchSetId": 8
@@ -30,6 +64,52 @@
       "writtenOn": "2019-07-18T22:58:41Z",
       "side": 1,
       "message": "I\u0027m unsure whether this is a good way to do this, or whether there\u0027s a better way.",
+      "revId": "40267521ae4b2b7b8cabbf2d189c9d378acd1762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f184ca39_86de2748",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-20T00:30:19Z",
+      "side": 1,
+      "message": "are",
+      "range": {
+        "startLine": 585,
+        "startChar": 19,
+        "endLine": 585,
+        "endChar": 21
+      },
+      "revId": "40267521ae4b2b7b8cabbf2d189c9d378acd1762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c16bf6b1_c6cda547",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 599,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-20T00:30:19Z",
+      "side": 1,
+      "message": "extraneous space",
+      "range": {
+        "startLine": 599,
+        "startChar": 35,
+        "endLine": 599,
+        "endChar": 36
+      },
       "revId": "40267521ae4b2b7b8cabbf2d189c9d378acd1762",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
