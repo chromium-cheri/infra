@@ -162,6 +162,30 @@
       "revId": "3e908d94d48f00e0171e2a8a5f3e89577c9327df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3bd471e_abbf4b74",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/bigquery/sheriffable_failures.sql",
+        "patchSetId": 7
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-21T02:46:05Z",
+      "side": 1,
+      "message": "i\u0027ve updated  the query to make display the most recent success-\u003efailure transition, with numbers and positions. It handles different branches by grouping by ref too.\n\nWITH steps AS (\n  SELECT\n    FORMAT(\u0027%s/%s/%s\u0027, b.builder.project, b.builder.bucket, b.builder.builder) builder_id,\n    b.output.gitiles_commit.ref,\n    s.name as step_name,\n    STRUCT(s.status, b.number, output.gitiles_commit.position as pos) as res\n  FROM `cr-buildbucket.builds.completed_BETA` b, UNNEST(steps) AS s\n  WHERE\n    create_time \u003e TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 2 DAY)\n    AND b.output.gitiles_commit.position IS NOT NULL\n    AND s.status IN (\u0027FAILURE\u0027, \u0027SUCCESS\u0027)\n    AND b.input.gitiles_commit.id !\u003d \u0027\u0027\n),\nsteps_with_prev AS (\n  SELECT *, LAG(res) OVER (PARTITION BY builder_id, ref, step_name ORDER BY res.pos) prev\n  FROM steps s\n)\nSELECT   \n  builder_id,\n  ref,\n  s.step_name,\n  ARRAY_AGG(STRUCT(res as curr, prev) ORDER BY res.pos DESC LIMIT 1)[OFFSET(0)] latest\nFROM steps_with_prev s\nGROUP BY builder_id, ref, step_name\nHAVING latest.curr.status \u003d \u0027FAILURE\u0027 and latest.prev.status \u003d \u0027SUCCESS\u0027\n\nit reads \u003c1gb and finishes in \u003c3s",
+      "parentUuid": "ec01ff86_cbeffe99",
+      "range": {
+        "startLine": 60,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 30
+      },
+      "revId": "3e908d94d48f00e0171e2a8a5f3e89577c9327df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
