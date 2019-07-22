@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "ded7a06b_1cc3f8eb",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-22T20:50:10Z",
+      "side": 1,
+      "message": "also, why transaction here?",
+      "revId": "9e0a5150bfea9c920681173987ba4e8c2901d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6626597_c56469fc",
         "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
         "patchSetId": 9
