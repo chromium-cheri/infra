@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "5b21fff6_4b7e1734",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 917,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-22T19:23:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "244fde4b_9008cfbb",
+      "revId": "bd949d5eb04fa049b2926bc0bf2599a87ae16358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d0729fea_28bf5e0f",
         "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
         "patchSetId": 4
@@ -33,6 +51,24 @@
       "revId": "bd949d5eb04fa049b2926bc0bf2599a87ae16358",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c160cee_68e71783",
+        "filename": "appengine/monorail/templates/sitewide/user-profile-page.ezt",
+        "patchSetId": 4
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-22T19:23:00Z",
+      "side": 1,
+      "message": "yes, after the user is deleted successfully, the URL that originally went to their profile will be 404.",
+      "parentUuid": "d0729fea_28bf5e0f",
+      "revId": "bd949d5eb04fa049b2926bc0bf2599a87ae16358",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
