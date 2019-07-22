@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "43c525b8_5815b7d0",
+        "filename": "appengine/monorail/tools/ml/trainer2/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-22T22:22:31Z",
+      "side": 1,
+      "message": "eval-steps is 100 by default.",
+      "parentUuid": "7249381d_298aac71",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "ac15b605_29698435",
         "filename": "appengine/monorail/tools/ml/trainer2/model.py",
         "patchSetId": 6
@@ -40,6 +58,30 @@
       "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e8325c4_19bdaadb",
+        "filename": "appengine/monorail/tools/ml/trainer2/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-22T22:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac15b605_29698435",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -66,6 +108,30 @@
     },
     {
       "key": {
+        "uuid": "71ae1cc8_24df9db0",
+        "filename": "appengine/monorail/tools/ml/trainer2/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-22T22:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08f571a0_20b4e16a",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "56257e24_e0f5654f",
         "filename": "appengine/monorail/tools/ml/trainer2/task.py",
         "patchSetId": 6
@@ -80,6 +146,24 @@
       "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7ac64b30_d9485bcd",
+        "filename": "appengine/monorail/tools/ml/trainer2/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-22T22:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56257e24_e0f5654f",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -100,6 +184,24 @@
     },
     {
       "key": {
+        "uuid": "96d88ff3_7bbbd696",
+        "filename": "appengine/monorail/tools/ml/trainer2/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-22T22:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c1c19a3_c16badf8",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e8a502ae_5d40b410",
         "filename": "appengine/monorail/tools/ml/trainer2/task.py",
         "patchSetId": 6
@@ -111,6 +213,30 @@
       "writtenOn": "2019-07-22T18:26:43Z",
       "side": 1,
       "message": "Nit: is there a word missing here? Maybe\n\n    # Store component conversion evaluation results locally.",
+      "range": {
+        "startLine": 135,
+        "startChar": 20,
+        "endLine": 135,
+        "endChar": 38
+      },
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "937b4a89_af90d2ef",
+        "filename": "appengine/monorail/tools/ml/trainer2/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-22T22:22:31Z",
+      "side": 1,
+      "message": "This is actually meant to store a map of component id to labels",
+      "parentUuid": "e8a502ae_5d40b410",
       "range": {
         "startLine": 135,
         "startChar": 20,
@@ -147,6 +273,30 @@
     },
     {
       "key": {
+        "uuid": "0835b876_9ef80ccb",
+        "filename": "appengine/monorail/tools/ml/trainer2/top_words.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-22T22:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b68de3_01eb0635",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2e36b3e5_b78afd5e",
         "filename": "appengine/monorail/tools/ml/trainer2/top_words.py",
         "patchSetId": 6
@@ -164,6 +314,24 @@
     },
     {
       "key": {
+        "uuid": "f62b727c_dd235457",
+        "filename": "appengine/monorail/tools/ml/trainer2/top_words.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-22T22:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e36b3e5_b78afd5e",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e91af2f8_44d32b0f",
         "filename": "appengine/monorail/tools/ml/trainer2/train_ml_helpers.py",
         "patchSetId": 6
@@ -178,6 +346,24 @@
       "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d8166f8_52e27e95",
+        "filename": "appengine/monorail/tools/ml/trainer2/train_ml_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-22T22:22:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e91af2f8_44d32b0f",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
