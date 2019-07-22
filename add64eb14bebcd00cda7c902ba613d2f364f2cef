@@ -16,6 +16,24 @@
       "revId": "add64eb14bebcd00cda7c902ba613d2f364f2cef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a888794_6ad40259",
+        "filename": "appengine/monorail/doc/terms.md",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-22T22:46:34Z",
+      "side": 1,
+      "message": "Also, maybe link to a Google help page about how to delete a google account and/or a gmail account.",
+      "parentUuid": "b504fa70_f069e010",
+      "revId": "add64eb14bebcd00cda7c902ba613d2f364f2cef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
