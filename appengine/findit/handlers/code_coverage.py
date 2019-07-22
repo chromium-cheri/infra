@@ -74,23 +74,33 @@ _POSTSUBMIT_PLATFORM_INFO_MAP = {
     'linux': {
         'bucket': 'coverage',
         'builder': 'linux-code-coverage',
-        'ui_name': 'Linux',
+        'language': 'clang',
+        'ui_name': 'Linux (C/C++)',
     },
     'chromeos-vm': {
         'bucket': 'ci',
         'builder': 'chromeos-vm-code-coverage',
-        'ui_name': 'ChromeOS VM',
+        'language': 'clang',
+        'ui_name': 'ChromeOS VM (C/C++)',
     },
     'linux-chromeos': {
         'bucket': 'ci',
         'builder': 'linux-chromeos-code-coverage',
-        'ui_name': 'ChromeOS on Linux',
+        'language': 'clang',
+        'ui_name': 'ChromeOS on Linux (C/C++)',
     },
     'oobe-code-mauve': {
         'bucket': 'ci',
         'builder': 'linux-chromeos-oobe-code-coverage',
-        'ui_name': 'ChromeOS on Linux for OOBE',
+        'language': 'clang',
+        'ui_name': 'ChromeOS on Linux for OOBE (C/C++)',
         'hidden': True,
+    },
+    'android-java': {
+        'bucket': 'ci',
+        'builder': 'android-code-coverage',
+        'language': 'java',
+        'ui_name': 'Android (Java)'
     },
     'libassistant': {
         'bucket': 'master.tryserver.cast-chromecast-internal.gce',
@@ -820,12 +830,12 @@ class ProcessCodeCoverageData(BaseHandler):
               bucket in ('master.tryserver.cast-chromecast-internal.gce') and
               builder in ('libassistant-absolute_coverage'))
 
-    return (project in ('chromium', 'chrome') and
-            bucket in ('coverage', 'ci', 'try') and
-            builder in ('chromeos-vm-code-coverage',
-                        'linux-chromeos-code-coverage',
-                        'linux-chromeos-oobe-code-coverage',
-                        'linux-code-coverage', 'linux-coverage-rel'))
+    return (
+        project in ('chromium', 'chrome') and
+        bucket in ('coverage', 'ci', 'try') and
+        builder in ('chromeos-vm-code-coverage', 'linux-chromeos-code-coverage',
+                    'linux-chromeos-oobe-code-coverage', 'linux-code-coverage',
+                    'linux-coverage-rel', 'android-code-coverage'))
 
   def HandlePost(self):
     """Loads the data from GS bucket, and dumps them into ndb."""
@@ -1285,7 +1295,8 @@ class ServeCodeCoverageData(BaseHandler):
               'path_root':
                   path_root,
               'metrics':
-                  GetMetricsBasedOnLanguage('clang'),
+                  GetMetricsBasedOnLanguage(
+                      _POSTSUBMIT_PLATFORM_INFO_MAP[platform]['language']),
               'data':
                   data,
               'data_type':
