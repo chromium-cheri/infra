@@ -1,0 +1,183 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7249381d_298aac71",
+        "filename": "appengine/monorail/tools/ml/trainer2/README.md",
+        "patchSetId": 6
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-22T18:26:43Z",
+      "side": 1,
+      "message": "Any reason this is missing --eval-steps?",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac15b605_29698435",
+        "filename": "appengine/monorail/tools/ml/trainer2/model.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-22T18:26:43Z",
+      "side": 1,
+      "message": "My guess is that Tricium doesn\u0027t like the end part?\n\n    or at\n    # https://developers.google.com/open-source/licenses/bsd\n\nYou could put it on a separate line:\n\n    Copyright 2019 The Chromium Authors. All rights reserved.\n    Use of this source code is governed by a BSD-style license that can be\n    found in the LICENSE file.\n    Or see https://developers.google.com/open-source/licenses/bsd.",
+      "parentUuid": "dc736056_4b17a7a9",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "08f571a0_20b4e16a",
+        "filename": "appengine/monorail/tools/ml/trainer2/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-22T18:26:43Z",
+      "side": 1,
+      "message": "Could you also add a requirements.txt in this directory so that people can easily install the correct dependencies? I think something like this might work:\n\n    pip freeze | grep \"tensorflow\\|sklearn\" | tee requirements.txt",
+      "range": {
+        "startLine": 12,
+        "startChar": 7,
+        "endLine": 12,
+        "endChar": 17
+      },
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56257e24_e0f5654f",
+        "filename": "appengine/monorail/tools/ml/trainer2/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-22T18:26:43Z",
+      "side": 1,
+      "message": "Nit: formatting should be:\n\nArgs\n  trainer_type: asdf\n  ...\n\nReturns:\n  Input function",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2c1c19a3_c16badf8",
+        "filename": "appengine/monorail/tools/ml/trainer2/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-22T18:26:43Z",
+      "side": 1,
+      "message": "Nit: I think a comment at the beginning of the function should be a docstring:\n\n    def _input_fn():\n      \"\"\"Generator function to...\"\"\"",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8a502ae_5d40b410",
+        "filename": "appengine/monorail/tools/ml/trainer2/task.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-22T18:26:43Z",
+      "side": 1,
+      "message": "Nit: is there a word missing here? Maybe\n\n    # Store component conversion evaluation results locally.",
+      "range": {
+        "startLine": 135,
+        "startChar": 20,
+        "endLine": 135,
+        "endChar": 38
+      },
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0b68de3_01eb0635",
+        "filename": "appengine/monorail/tools/ml/trainer2/top_words.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-22T18:26:43Z",
+      "side": 1,
+      "message": "\u003e Incorrect copyright statement.\n\u003e Use the following for BSD:\n\u003e Copyright \u003cyear\u003e The \u003cgroup\u003e Authors. All rights reserved.\n\u003e Use of this source code is governed by a BSD-style license that can be\n\u003e found in the LICENSE file.\n\u003e \n\u003e See: https://chromium.googlesource.com/chromium/src/+/master/styleguide/c++/c++.md#file-headers\n\u003e \n\u003e Or the following for MIT: Copyright \u003cyear\u003e The \u003cgroup\u003e Authors\n\u003e \n\u003e Use of this source code is governed by a MIT-style\n\u003e license that can be found in the LICENSE file or at\n\u003e https://opensource.org/licenses/MIT.\n\nPlease Fix - I think it\u0027s the same issue as the other file.",
+      "parentUuid": "32d20cc4_d545e383",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e36b3e5_b78afd5e",
+        "filename": "appengine/monorail/tools/ml/trainer2/top_words.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-22T18:26:43Z",
+      "side": 1,
+      "message": "Nit: It might be cleaner to do this with a `with` block:\n\n    with open(...) as f:",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e91af2f8_44d32b0f",
+        "filename": "appengine/monorail/tools/ml/trainer2/train_ml_helpers.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-22T18:26:43Z",
+      "side": 1,
+      "message": "Can you add a TODO saying this file is duplicated and to eventually merge it with the existing train_ml_helpers? You can assign it to me - TODO(jeffcarp)",
+      "revId": "5285476cf801476cfe2141988d53cfbde25f4d67",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
