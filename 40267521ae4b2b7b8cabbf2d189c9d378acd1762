@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "e01e1a34_1ed585c7",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-22T20:49:38Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f0c0111d_b84a0ae3",
+      "revId": "40267521ae4b2b7b8cabbf2d189c9d378acd1762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a8c17ec2_22b6414b",
         "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
         "patchSetId": 8
@@ -125,6 +143,30 @@
       "side": 1,
       "message": "The most relevant-looking recent CL there is https://chromium-review.googlesource.com/c/infra/luci/luci-go/+/1700143, which reduces the value of automatic_scaling/max_concurrent_requests in app.yaml, and the doc says that that field limits \"number of concurrent requests an automatic scaling instance can accept before the scheduler spawns a new instance\", and the default value is 10 for F1.\n\n(now added to this CL)\n\nI\u0027m not sure exactly how/why this would help, is the idea that it would reduce the number of concurrent datastore queries?",
       "parentUuid": "0d522c7c_576360c8",
+      "range": {
+        "startLine": 610,
+        "startChar": 17,
+        "endLine": 610,
+        "endChar": 26
+      },
+      "revId": "40267521ae4b2b7b8cabbf2d189c9d378acd1762",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86a59d25_1e260081",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-22T20:49:38Z",
+      "side": 1,
+      "message": "tl;dr I meant please use https://godoc.org/go.chromium.org/luci/common/sync/parallel#WorkPool instead of FanOut.\n\n\nif you have N incoming concurrent requests per instance \n  and\n  each requests ends up calling this func, which may issue M \u003d len(arKeys) datastore RPCs.\nthen\n  how many datastore RPCs would be issued in parallel?\n\nCurrently, you\u0027ll have very difficult time answering it, because M\u003dlen(arKeys) is hard to constrain.\nHence, I suggest you constrain M by hardcoding it.",
+      "parentUuid": "c76fdcf5_6cd04c3f",
       "range": {
         "startLine": 610,
         "startChar": 17,

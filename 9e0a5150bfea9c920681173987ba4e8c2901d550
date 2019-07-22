@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e6626597_c56469fc",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-22T20:49:38Z",
+      "side": 1,
+      "message": "why is this necessary? you are doing a bunch of reads, it\u0027s very rare that you need a transaction -- only all the mutators for the data being read also use transactions to ensure overall atomicity.",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 64
+      },
+      "revId": "9e0a5150bfea9c920681173987ba4e8c2901d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23585c54_434bd339",
+        "filename": "go/src/infra/tricium/appengine/frontend/app.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1141499
+      },
+      "writtenOn": "2019-07-22T20:49:38Z",
+      "side": 1,
+      "message": "please, undo. \n\nIf anything, consider increasing this (in a different CL) if you are running \u003e2-3 instances since it\u0027d increase utilization. The reason to shrink this is if requets start timing out or running out of RAM.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 51
+      },
+      "revId": "9e0a5150bfea9c920681173987ba4e8c2901d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
