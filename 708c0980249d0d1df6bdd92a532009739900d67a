@@ -46,6 +46,30 @@
       "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6fd25a8f_13ef5d31",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-07-22T23:25:33Z",
+      "side": 1,
+      "message": "Sure, we can wait for it if the C++ coverage will only come later. I was under the impression they would happen at the same time.",
+      "parentUuid": "deebe74a_4400bb08",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 27
+      },
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
