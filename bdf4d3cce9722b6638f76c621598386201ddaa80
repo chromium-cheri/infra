@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "e4c99617_d30284bc",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-22T16:18:12Z",
+      "side": 1,
+      "message": "Thanks Yun. I\u0027ll use:\nJava instruction coverage is the percentage of the Java byte code instructions which have been executed at least once.",
+      "parentUuid": "5a064e1d_eb482e54",
+      "range": {
+        "startLine": 26,
+        "startChar": 46,
+        "endLine": 27,
+        "endChar": 58
+      },
+      "revId": "bdf4d3cce9722b6638f76c621598386201ddaa80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6fdab4f9_5b2730d6",
         "filename": "appengine/findit/services/code_coverage.py",
         "patchSetId": 7
