@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "7eba9d2a_4c259e67",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/stepcopy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-22T23:31:02Z",
+      "side": 1,
+      "message": "Done. But I believe the go convention is avoid \u0027_\u0027 in filenames.",
+      "parentUuid": "8ebab505_4e532cb1",
+      "revId": "36d2f0129296673b310b9cd1b33e5fa42875373b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4dd492d8_6186a93c",
         "filename": "go/src/infra/cmd/cloudbuildhelper/builder/stepgobuild.go",
         "patchSetId": 2
@@ -62,6 +80,30 @@
       "revId": "36d2f0129296673b310b9cd1b33e5fa42875373b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d3fad10_08c394d8",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-22T23:31:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d092749_11814581",
+      "range": {
+        "startLine": 74,
+        "startChar": 54,
+        "endLine": 74,
+        "endChar": 76
+      },
+      "revId": "36d2f0129296673b310b9cd1b33e5fa42875373b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
