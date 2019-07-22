@@ -1,5 +1,7 @@
 service: default
 runtime: go111
+automatic_scaling:
+  max_concurrent_requests: 8  # Default value is 10
 
 handlers:
  - url: /rpcexplorer/?
