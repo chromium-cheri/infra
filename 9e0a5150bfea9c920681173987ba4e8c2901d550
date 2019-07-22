@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "1051dadd_8102947d",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-22T23:31:45Z",
+      "side": 1,
+      "message": "This was *also* just experimenting with trying to make this work, since I was seeing \"API error 1 (datastore_v3: BAD_REQUEST): queries inside transactions must have ancestors\". When I added this I hadn\u0027t realized that this was within a call to RunInTransaction... this should be removed.",
+      "parentUuid": "ded7a06b_1cc3f8eb",
+      "revId": "9e0a5150bfea9c920681173987ba4e8c2901d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e6626597_c56469fc",
         "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
         "patchSetId": 9
@@ -30,6 +48,30 @@
       "writtenOn": "2019-07-22T20:49:38Z",
       "side": 1,
       "message": "why is this necessary? you are doing a bunch of reads, it\u0027s very rare that you need a transaction -- only all the mutators for the data being read also use transactions to ensure overall atomicity.",
+      "range": {
+        "startLine": 615,
+        "startChar": 11,
+        "endLine": 615,
+        "endChar": 64
+      },
+      "revId": "9e0a5150bfea9c920681173987ba4e8c2901d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c28d824c_71755d8b",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 615,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-22T23:31:45Z",
+      "side": 1,
+      "message": "As noted in in-person chat, I was trying to see if this would work to \"fix\" the error I was seeing here (API error 1 (datastore_v3: BAD_REQUEST): cross-group transaction need to be explicitly specified).\n\nThen we discovered that this part is within another RunInTransaction (and also within another parallel.FanOutIn), and the best solution here will be move it out of that transaction (and also out of that FanOutIn). I\u0027d like to do this in a separate CL first :-)",
+      "parentUuid": "e6626597_c56469fc",
       "range": {
         "startLine": 615,
         "startChar": 11,
@@ -62,6 +104,30 @@
       "revId": "9e0a5150bfea9c920681173987ba4e8c2901d550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a89b6f25_cfd03230",
+        "filename": "go/src/infra/tricium/appengine/frontend/app.yaml",
+        "patchSetId": 9
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-22T23:31:45Z",
+      "side": 1,
+      "message": "Undone.",
+      "parentUuid": "23585c54_434bd339",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 4,
+        "endChar": 51
+      },
+      "revId": "9e0a5150bfea9c920681173987ba4e8c2901d550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
