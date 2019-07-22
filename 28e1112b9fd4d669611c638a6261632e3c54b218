@@ -148,6 +148,24 @@
     },
     {
       "key": {
+        "uuid": "b526ae2c_cfaf9e55",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-22T17:47:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f6f7f150_2d0cc4a2",
+      "revId": "28e1112b9fd4d669611c638a6261632e3c54b218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "07f8c2bb_4c29d781",
         "filename": "go/src/infra/tools/kitchen/update_build_test.go",
         "patchSetId": 2
@@ -168,6 +186,30 @@
       "revId": "28e1112b9fd4d669611c638a6261632e3c54b218",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d6eed22_83f6579f",
+        "filename": "go/src/infra/tools/kitchen/update_build_test.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-22T17:47:23Z",
+      "side": 1,
+      "message": "not supported :(",
+      "parentUuid": "07f8c2bb_4c29d781",
+      "range": {
+        "startLine": 390,
+        "startChar": 22,
+        "endLine": 390,
+        "endChar": 43
+      },
+      "revId": "28e1112b9fd4d669611c638a6261632e3c54b218",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
