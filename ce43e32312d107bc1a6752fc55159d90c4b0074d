@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ec6aed81_f4962045",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdstage.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-22T23:11:49Z",
+      "side": 1,
+      "message": "*shrug* just pointing out a potential sharp edge.",
+      "parentUuid": "04b2655b_df4be4dd",
+      "range": {
+        "startLine": 81,
+        "startChar": 12,
+        "endLine": 81,
+        "endChar": 21
+      },
+      "revId": "ce43e32312d107bc1a6752fc55159d90c4b0074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ffc22770_649131e3",
         "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
         "patchSetId": 2
