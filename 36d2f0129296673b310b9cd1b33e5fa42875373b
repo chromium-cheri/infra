@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8ebab505_4e532cb1",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/stepcopy.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-22T22:26:16Z",
+      "side": 1,
+      "message": "nit: step_copy.go and step_gobuild.go could be more readable in a directory listing (especially once more steps are added)",
+      "revId": "36d2f0129296673b310b9cd1b33e5fa42875373b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4dd492d8_6186a93c",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/builder/stepgobuild.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-22T22:26:16Z",
+      "side": 1,
+      "message": "100% of the time I read this as \u0027goblin\u0027",
+      "range": {
+        "startLine": 24,
+        "startChar": 43,
+        "endLine": 24,
+        "endChar": 49
+      },
+      "revId": "36d2f0129296673b310b9cd1b33e5fa42875373b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d092749_11814581",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-22T22:26:16Z",
+      "side": 1,
+      "message": "missing a word?",
+      "range": {
+        "startLine": 74,
+        "startChar": 54,
+        "endLine": 74,
+        "endChar": 76
+      },
+      "revId": "36d2f0129296673b310b9cd1b33e5fa42875373b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
