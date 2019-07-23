@@ -70,6 +70,30 @@
       "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "927d273f_57ed68d6",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-23T02:40:53Z",
+      "side": 1,
+      "message": "I don\u0027t think so, Android C++ coverage is targeting end of Q3, and Yun just started prototyping today, so I don\u0027t think it\u0027s happening any time soon.",
+      "parentUuid": "6fd25a8f_13ef5d31",
+      "range": {
+        "startLine": 102,
+        "startChar": 8,
+        "endLine": 102,
+        "endChar": 27
+      },
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
