@@ -19,6 +19,160 @@
     },
     {
       "key": {
+        "uuid": "f8dac635_624ce47f",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "yes, just put this in an importable Go package.",
+      "parentUuid": "b59c686f_3e6482d4",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5215a283_88fe5be9",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "This should return the slices instead of using an output parameter.",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3c388dc_5c4650c0",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c246ec6b_bc1bcab4",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "can be moved out to a helper function, e.g. makeDevicesMap()",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ca9ad04_259c12cf",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "needs a continue here?",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c6e4c1_3b319aff",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "Don\u0027t use l as variable name",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12844b48_d572f390",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "This is redundant/inefficient, just\n\n labels.Brand \u003d \u0026b",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5402c2ae_534edc2c",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2acc378_62fa26b8",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "Check error?",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "e46cbcd8_3e3e82ea",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
         "patchSetId": 3
@@ -30,6 +184,23 @@
       "writtenOn": "2019-07-15T16:49:48Z",
       "side": 1,
       "message": "Can we split the label name at the top of the function?\n\nI think this will fail in the following case:\n\n```\nlabelName \u003d \"abc\"\nl \u003d \"abcdef:value\"\n```",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71ae65f1_c9b09c0d",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-23T01:43:43Z",
+      "side": 1,
+      "message": "This isn\u0027t exactly right.  For example, what happens if called on:\n\n [\"some-label:foo\", \"some:bar\"], \"some\"\n\nThis will return foo instead of bar.",
       "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
