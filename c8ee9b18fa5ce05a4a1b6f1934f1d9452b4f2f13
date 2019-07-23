@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0883d514_6c76b3fb",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/fakes/gitiles.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-07-23T03:11:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0389154_9124b559",
+      "range": {
+        "startLine": 137,
+        "startChar": 8,
+        "endLine": 137,
+        "endChar": 12
+      },
+      "revId": "c8ee9b18fa5ce05a4a1b6f1934f1d9452b4f2f13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23e9e06a_a7e35211",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/device_config.go",
         "patchSetId": 8
