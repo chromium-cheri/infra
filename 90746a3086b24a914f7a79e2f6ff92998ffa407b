@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "be0e5a44_3647e900",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/dockerfile/resolve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-23T17:52:07Z",
+      "side": 1,
+      "message": "so the official dockerfile parser is here... https://godoc.org/github.com/moby/buildkit/frontend/dockerfile/parser\n\nHowever it looks like it only spits out a very primitive structure which may not be helpful. I think there\u0027s a library (dockerfile2llb) which could be used to resolve from statements, but it looks pretty overkill (and also not well documented).\n\nStill, the low level parser would at least handle backslashes, comments, whitespace, etc.\n\nWorth considering?",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "90746a3086b24a914f7a79e2f6ff92998ffa407b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
