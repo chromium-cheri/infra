@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7db03e42_e2306d02",
+        "filename": "appengine/monorail/framework/test/sql_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-23T21:25:20Z",
+      "side": 1,
+      "message": "This is to avoid a potential test flake when the test runs with the clock right on the second boundary.",
+      "revId": "a968b2a07bd89dbfe643c79ec41ef5240a7d723d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
