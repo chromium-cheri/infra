@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c65e0a36_b937622e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-23T17:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "008cb6e4_804f2d82",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "4d00c1cbcfc5e10a130256bc2e7f9aa8c7a3f5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6d60d564_c4675719",
         "filename": "appengine/monorail/tools/ml/README.md",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "4d00c1cbcfc5e10a130256bc2e7f9aa8c7a3f5f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05274d10_9ebd7f5b",
+        "filename": "appengine/monorail/tools/ml/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-23T17:40:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d60d564_c4675719",
+      "range": {
+        "startLine": 15,
+        "startChar": 78,
+        "endLine": 15,
+        "endChar": 88
+      },
+      "revId": "4d00c1cbcfc5e10a130256bc2e7f9aa8c7a3f5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
