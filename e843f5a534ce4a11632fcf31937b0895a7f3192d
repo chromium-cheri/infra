@@ -1,0 +1,153 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "73050590_58e43676",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-23T22:31:18Z",
+      "side": 1,
+      "message": "Optional nit: The name Commitcheck doesn\u0027t really convey to me that it checks the description/message, I wonder if there\u0027s a better name...",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "3d01e412_55b99611",
+        "filename": "go/src/infra/tricium/functions/commitcheck/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-23T22:31:18Z",
+      "side": 1,
+      "message": "commitcheck",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0c715946_f449cac6",
+        "filename": "go/src/infra/tricium/functions/commitcheck/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-23T22:31:18Z",
+      "side": 1,
+      "message": "commitcheck",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88314996_4654a80f",
+        "filename": "go/src/infra/tricium/functions/commitcheck/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-23T22:31:18Z",
+      "side": 1,
+      "message": "Nit: capitalize Gerrit",
+      "range": {
+        "startLine": 7,
+        "startChar": 70,
+        "endLine": 7,
+        "endChar": 76
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2be0b636_8788af6c",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-23T22:31:18Z",
+      "side": 1,
+      "message": "Since input.CommitMessage is already a string loaded in memory rather than a file, you could split the string into a slice of lines (e.g. with https://golang.org/pkg/strings/#Split) before iterating through the lines.",
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a49577de_bb18b734",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-23T22:31:18Z",
+      "side": 1,
+      "message": "If you extract a function from here with the main logic, you could add a few simple unit tests :-)",
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49f7bb68_315732fa",
+        "filename": "go/src/infra/tricium/functions/commitcheck/test/tricium/data/git_file_details.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-23T22:31:18Z",
+      "side": 1,
+      "message": "This part is actually not provided to the analyzer -- even though it appears when you view Commit Message in Gerrit UI. It could be removed from here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 278
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
