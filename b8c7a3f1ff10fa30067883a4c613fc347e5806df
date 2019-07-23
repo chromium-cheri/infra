@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "670e3fc1_8f17e9dd",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-23T04:28:04Z",
+      "side": 1,
+      "message": "I decided I\u0027d prefer to have repetitive, but self-contained image *.yamls: they all will refer to same pins.yaml (thus repetition), but to build one you need only to do `cloudbuildhelper build some/image.yaml\u0027 (and it will discover the rest based on what\u0027s in the manifest).",
+      "range": {
+        "startLine": 84,
+        "startChar": 1,
+        "endLine": 84,
+        "endChar": 46
+      },
+      "revId": "b8c7a3f1ff10fa30067883a4c613fc347e5806df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
