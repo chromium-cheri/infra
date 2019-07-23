@@ -26,9 +26,10 @@ const FETCH_HOTLISTS_START = 'FETCH_HOTLISTS_START';
 const FETCH_HOTLISTS_SUCCESS = 'FETCH_HOTLISTS_SUCCESS';
 const FETCH_HOTLISTS_FAILURE = 'FETCH_HOTLISTS_FAILURE';
 
-const FETCH_ISSUE_LIST_START = 'FETCH_ISSUE_LIST_START';
-const FETCH_ISSUE_LIST_SUCCESS = 'FETCH_ISSUE_LIST_SUCCESS';
-const FETCH_ISSUE_LIST_FAILURE = 'FETCH_ISSUE_LIST_FAILURE';
+const FETCH_ISSUE_LIST_DATA_START = 'FETCH_ISSUE_LIST_DATA_START';
+const FETCH_ISSUE_LIST_DATA_UPDATE = 'FETCH_ISSUE_LIST_DATA_UPDATE';
+const FETCH_ISSUE_LIST_DATA_SUCCESS = 'FETCH_ISSUE_LIST_DATA_SUCCESS';
+const FETCH_ISSUE_LIST_DATA_FAILURE = 'FETCH_ISSUE_LIST_DATA_FAILURE';
 
 const FETCH_PERMISSIONS_START = 'FETCH_PERMISSIONS_START';
 const FETCH_PERMISSIONS_SUCCESS = 'FETCH_PERMISSIONS_SUCCESS';
@@ -92,7 +93,7 @@ const UPDATE_APPROVAL_FAILURE = 'UPDATE_APPROVAL_FAILURE';
   currentIssue: Object,
 
   hotlists: Array,
-  issueList: Array,
+  issueListData: Object,
   comments: Array,
   commentReferences: Map,
   relatedIssues: Map,
@@ -106,7 +107,7 @@ const UPDATE_APPROVAL_FAILURE = 'UPDATE_APPROVAL_FAILURE';
   requests: {
     fetch: Object,
     fetchHotlists: Object,
-    fetchIssueList: Object,
+    fetchIssueListData: Object,
     fetchPermissions: Object,
     star: Object,
     presubmit: Object,
@@ -161,8 +162,9 @@ const hotlistsReducer = createReducer([], {
   [FETCH_HOTLISTS_SUCCESS]: (_, action) => action.hotlists,
 });
 
-const issueListReducer = createReducer([], {
-  [FETCH_ISSUE_LIST_SUCCESS]: (_state, action) => action.issueList,
+const issueListDataReducer = createReducer([], {
+  [FETCH_ISSUE_LIST_DATA_SUCCESS]: (_state, action) => action.issueListData,
+  [FETCH_ISSUE_LIST_DATA_UPDATE]: (_state, action) => action.issueListData,
 });
 
 const commentsReducer = createReducer([], {
@@ -222,10 +224,10 @@ const requestsReducer = combineReducers({
     FETCH_START, FETCH_SUCCESS, FETCH_FAILURE),
   fetchHotlists: createRequestReducer(
     FETCH_HOTLISTS_START, FETCH_HOTLISTS_SUCCESS, FETCH_HOTLISTS_FAILURE),
-  fetchIssueList: createRequestReducer(
-    FETCH_ISSUE_LIST_START,
-    FETCH_ISSUE_LIST_SUCCESS,
-    FETCH_ISSUE_LIST_FAILURE),
+  fetchIssueListData: createRequestReducer(
+    FETCH_ISSUE_LIST_DATA_START,
+    FETCH_ISSUE_LIST_DATA_SUCCESS,
+    FETCH_ISSUE_LIST_DATA_FAILURE),
   fetchPermissions: createRequestReducer(
     FETCH_PERMISSIONS_START,
     FETCH_PERMISSIONS_SUCCESS,
@@ -277,7 +279,7 @@ export const reducer = combineReducers({
   currentIssue: currentIssueReducer,
 
   hotlists: hotlistsReducer,
-  issueList: issueListReducer,
+  issueListData: issueListDataReducer,
   comments: commentsReducer,
   commentReferences: commentReferencesReducer,
   relatedIssues: relatedIssuesReducer,
@@ -307,7 +309,9 @@ export const comments = (state) => state.issue.comments;
 export const commentsLoaded = (state) => state.issue.commentsLoaded;
 export const commentReferences = (state) => state.issue.commentReferences;
 export const hotlists = (state) => state.issue.hotlists;
-export const issueList = (state) => state.issue.issueList;
+export const issueList = (state) => state.issue.issueListData.issues;
+export const totalIssues = (state) => state.issue.issueListData.totalResults;
+export const issueProgress = (state) => state.issue.issueListData.progress;
 export const issueLoaded = (state) => state.issue.issueLoaded;
 export const permissions = (state) => state.issue.permissions;
 export const presubmitResponse = (state) => state.issue.presubmitResponse;
@@ -689,10 +693,20 @@ export const fetchHotlists = (issue) => async (dispatch) => {
   };
 };
 
-export const fetchIssueList = (params, projectName, pagination = {}) =>
-  async (dispatch) => {
-    dispatch({type: FETCH_ISSUE_LIST_START});
+export const fetchIssueListData =
+  (params, projectName, pagination = {}, maxCalls = 1) => async (dispatch) => {
+    let issueListData = {};
+    const promises = [];
+    const issues = [];
+    let issueLimit;
+    let totalIssues;
+    let totalCalls;
+    const itemsPerCall = (pagination.maxItems || 1000);
 
+    dispatch({type: FETCH_ISSUE_LIST_DATA_START});
+
+    // initial api call made to determine total number of issues matching
+    // the query.
     try {
       const resp = await prpcClient.call(
         'monorail.Issues', 'ListIssues', {
@@ -704,11 +718,62 @@ export const fetchIssueList = (params, projectName, pagination = {}) =>
           sortSpec: params.sort,
         });
 
-      const issueList = (resp.issues || []);
-      dispatch({type: FETCH_ISSUE_LIST_SUCCESS, issueList});
+      issueListData = (resp || {});
+      issues[0] = issueListData.issues;
+      issueLimit = Math.min(issueListData.totalResults || 6000);
+
+      // determine correct issues to load and number of calls to be made.
+      if (issueLimit > (itemsPerCall * maxCalls)) {
+        totalIssues = itemsPerCall * maxCalls;
+        totalCalls = maxCalls - 1;
+      } else {
+        totalIssues = issueLimit;
+        totalCalls = Math.ceil(issueLimit/itemsPerCall) - 1;
+      }
+
+      issueListData.progress =
+        issueListData.issues.length / totalIssues;
+      dispatch({type: FETCH_ISSUE_LIST_DATA_UPDATE, issueListData});
     } catch (error) {
-      dispatch({type: FETCH_ISSUE_LIST_FAILURE, error});
+      dispatch({type: FETCH_ISSUE_LIST_DATA_FAILURE, error});
     };
+
+    // remaining api calls are made.
+    if (totalCalls > 0) {
+      for (let interval = 1;
+        interval <= totalCalls;
+        interval++) {
+        promises[interval-1] = (async () => {
+          try {
+            const resp = await prpcClient.call(
+              'monorail.Issues', 'ListIssues', {
+                query: params.q,
+                cannedQuery: params.can,
+                projectNames: [projectName],
+                pagination:
+                  {start: interval * itemsPerCall, maxItems: itemsPerCall},
+                groupBySpec: params.groupby,
+                sortSpec: params.sort,
+              });
+            issues[interval] = (resp.issues || []);
+            // sort the issues in the correct order.
+            issueListData.issues = [];
+            issues.forEach( (issue) => {
+              issueListData.issues = issueListData.issues.concat(issue);
+            });
+            issueListData.progress =
+              issueListData.issues.length / totalIssues;
+            dispatch({type: FETCH_ISSUE_LIST_DATA_UPDATE, issueListData});
+          } catch (error) {
+            dispatch({type: FETCH_ISSUE_LIST_DATA_FAILURE, error});
+          };
+        })();
+      }
+
+      await Promise.all(promises);
+    }
+
+    dispatch({type: FETCH_ISSUE_LIST_DATA_SUCCESS, issueListData});
   };
 
 export const fetchPermissions = (message) => async (dispatch) => {
