@@ -19,5 +19,9 @@ describe('mr-grid-page', () => {
   it('initializes', () => {
     assert.instanceOf(element, MrGridPage);
   });
+
+  it('loads total issues', async () => {
+    await element.updateComplete;
+  });
 });
 
