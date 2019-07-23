@@ -80,13 +80,13 @@ export class MrListPage extends connectStore(LitElement) {
   }
 
   refresh() {
-    store.dispatch(issue.fetchIssueList(this.queryParams, this.projectName,
+    store.dispatch(issue.fetchIssueListData(this.queryParams, this.projectName,
       {maxItems: 100, start: 0}));
   }
 
   stateChanged(state) {
     this.issues = (issue.issueList(state) || []);
-    this.fetchingIssueList = issue.requests(state).fetchIssueList.requesting;
+    this.fetchingIssueList = issue.requests(state).fetchIssueListData.requesting;
   }
 };
 customElements.define('mr-list-page', MrListPage);
