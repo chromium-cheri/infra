@@ -261,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "0abc75da_0b59620e",
+        "filename": "go/src/infra/appengine/arquebus/app/backend/issue.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-07-23T04:22:40Z",
+      "side": 1,
+      "message": "You are absolutely right. Whether UpdateIssue() is slower than GetIssue() or not, there are no benefits from separating execution of GetIssue() and UpdateIssue() via the channel.\n\nUpdated to use WorkPool. PTAL",
+      "parentUuid": "a983b3da_2f94c96a",
+      "range": {
+        "startLine": 201,
+        "startChar": 1,
+        "endLine": 206,
+        "endChar": 10
+      },
+      "revId": "c1bfe467b52f26d9659088d893ce5e61d97972f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3adb11c4_059e8258",
         "filename": "go/src/infra/appengine/arquebus/app/backend/model/task.go",
         "patchSetId": 9
