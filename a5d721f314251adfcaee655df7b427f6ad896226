@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1ac7182_c2c35c28",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-07-23T01:20:33Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0db3e75_85ce8511",
+      "range": {
+        "startLine": 57,
+        "startChar": 26,
+        "endLine": 57,
+        "endChar": 32
+      },
+      "revId": "a5d721f314251adfcaee655df7b427f6ad896226",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
