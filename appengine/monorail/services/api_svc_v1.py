@@ -902,7 +902,7 @@ class MonorailApi(remote.Service):
       cc_ids = []
       if request.cc:
         cc_ids = list(self._services.user.LookupUserIDs(
-            mar.cnxn, [ap.name for ap in request.cc if ap.name],
+            mar.cnxn, [ap.name for ap in request.cc],
             autocreate=True).values())
       comp_ids = api_pb2_v1_helpers.convert_component_ids(
           mar.config, request.components)
@@ -1173,8 +1173,8 @@ class MonorailApi(remote.Service):
     user_emails.update([mar.auth.email] + request.admin + request.cc)
     user_ids_dict = self._services.user.LookupUserIDs(
         mar.cnxn, list(user_emails), autocreate=False)
-    admin_ids = [user_ids_dict[uname] for uname in request.admin]
-    cc_ids = [user_ids_dict[uname] for uname in request.cc]
+    admin_ids = [user_ids_dict[uname] for uname in request.admin if uname]
+    cc_ids = [user_ids_dict[uname] for uname in request.cc if uname]
     label_ids = []  # TODO(jrobbins): allow API clients to specify this too.
 
     component_id = self._services.config.CreateComponentDef(
@@ -1282,11 +1282,11 @@ class MonorailApi(remote.Service):
       elif update.field == api_pb2_v1.ComponentUpdateFieldID.ADMIN:
         user_ids_dict = self._services.user.LookupUserIDs(
             mar.cnxn, list(update.admin), autocreate=True)
-        new_admin_ids = [user_ids_dict[email] for email in update.admin]
+        new_admin_ids = user_ids_dict.values()
       elif update.field == api_pb2_v1.ComponentUpdateFieldID.CC:
         user_ids_dict = self._services.user.LookupUserIDs(
             mar.cnxn, list(update.cc), autocreate=True)
-        new_cc_ids = [user_ids_dict[email] for email in update.cc]
+        new_cc_ids = user_ids_dict.values()
         update_filterrule = True
       elif update.field == api_pb2_v1.ComponentUpdateFieldID.DEPRECATED:
         new_deprecated = update.deprecated
