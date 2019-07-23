@@ -46,6 +46,30 @@
       "revId": "90746a3086b24a914f7a79e2f6ff92998ffa407b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "513b9014_8cd26986",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/dockerfile/resolve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-23T18:05:15Z",
+      "side": 1,
+      "message": "Seems reasonable, just wanted to make sure you saw it was an option",
+      "parentUuid": "eb634b73_7f4a2825",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "90746a3086b24a914f7a79e2f6ff92998ffa407b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
