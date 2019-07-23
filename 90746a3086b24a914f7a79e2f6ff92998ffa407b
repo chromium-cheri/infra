@@ -22,6 +22,30 @@
       "revId": "90746a3086b24a914f7a79e2f6ff92998ffa407b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb634b73_7f4a2825",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/dockerfile/resolve.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-23T17:58:47Z",
+      "side": 1,
+      "message": "I saw it. I\u0027m wary of pulling dependencies of this parser. While the package itself might not depend on much code, it is a part of a larger Go module that has 67 dependencies (https://github.com/moby/buildkit/blob/master/go.mod). When we switch to go.mod, we\u0027ll have to inherit all this crap. Even before we switch to go.mod, I\u0027m not sure glide abomination can handle `pick a subpackage of a repo and its dependencies and *ONLY THEM*`.\n\nI\u0027m not too concerned about \"backslashes, comments, whitespaces\". \"FROM\" lines are usually primitive.",
+      "parentUuid": "be0e5a44_3647e900",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 44,
+        "endChar": 11
+      },
+      "revId": "90746a3086b24a914f7a79e2f6ff92998ffa407b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
