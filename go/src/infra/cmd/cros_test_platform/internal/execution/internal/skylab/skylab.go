@@ -38,6 +38,7 @@ type TaskSet struct {
 	testRuns     []*testRun
 	params       *test_platform.Request_Params
 	workerConfig *config.Config_SkylabWorker
+	retries      int32
 }
 
 type testRun struct {
@@ -199,45 +200,100 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.G
 	complete = true
 
 	for _, testRun := range r.testRuns {
-		attempt := testRun.attempts[len(testRun.attempts)-1]
-		if attempt.autotestResult != nil {
+		latestAttempt := testRun.attempts[len(testRun.attempts)-1]
+		if latestAttempt.autotestResult != nil {
 			continue
 		}
 
-		results, err := client.GetResults(ctx, []string{attempt.taskID})
+		results, err := client.GetResults(ctx, []string{latestAttempt.taskID})
 		if err != nil {
-			return false, errors.Annotate(err, "wait for task %s", attempt.taskID).Err()
+			return false, errors.Annotate(err, "wait for task %s", latestAttempt.taskID).Err()
 		}
 
-		result, err := unpackResult(results, attempt.taskID)
+		result, err := unpackResult(results, latestAttempt.taskID)
 		if err != nil {
-			return false, errors.Annotate(err, "wait for task %s", attempt.taskID).Err()
+			return false, errors.Annotate(err, "wait for task %s", latestAttempt.taskID).Err()
 		}
 
 		state, err := swarming.AsTaskState(result.State)
 		if err != nil {
-			return false, errors.Annotate(err, "wait for task %s", attempt.taskID).Err()
+			return false, errors.Annotate(err, "wait for task %s", latestAttempt.taskID).Err()
 		}
-		attempt.state = state
+		latestAttempt.state = state
 
+		var autotestResult *skylab_test_runner.Result_Autotest
 		switch {
 		// Task ran to completion.
 		case swarming.CompletedTaskStates[state]:
 			r, err := getAutotestResult(ctx, result, gf)
 			if err != nil {
-				return false, errors.Annotate(err, "wait for task %s", attempt.taskID).Err()
+				return false, errors.Annotate(err, "wait for task %s", latestAttempt.taskID).Err()
 			}
-			attempt.autotestResult = r
+			autotestResult = r
 		// Task no longer running, but didn't run to completion.
 		case !swarming.UnfinishedTaskStates[state]:
-			attempt.autotestResult = &skylab_test_runner.Result_Autotest{Incomplete: true}
+			autotestResult = &skylab_test_runner.Result_Autotest{Incomplete: true}
 		// Task still pending or running; at least 1 task not complete.
 		default:
 			complete = false
+			continue
+		}
+		latestAttempt.autotestResult = autotestResult
+
+		shouldRetry, err := r.shouldRetry(testRun)
+		if err != nil {
+			return false, errors.Annotate(err, "wait for task %s", latestAttempt.taskID).Err()
+		}
+		if shouldRetry {
+			logging.Debugf(ctx, "retrying test %s", testRun.test.Name)
+			if err := r.launchSingle(ctx, client, testRun); err != nil {
+				return false, errors.Annotate(err, "wait for task %s", latestAttempt.taskID).Err()
+			}
+			r.retries++
 		}
 	}
 
 	return complete, nil
+}
+
+// shouldRetry computes if the given testRun should be retried.
+//
+// This will panic if the testRun has never been launched.
+func (r *TaskSet) shouldRetry(testRun *testRun) (bool, error) {
+	if r.params.Retry == nil {
+		return false, nil
+	}
+	if !r.params.Retry.Allow {
+		return false, nil
+	}
+	max := r.params.Retry.Max
+	if max != 0 && r.retries > max {
+		return false, nil
+	}
+	if !testRun.test.AllowRetries {
+		return false, nil
+	}
+	attempts := len(testRun.attempts)
+	if attempts < 1 {
+		return false, errors.Reason("should retry: can't retry a never-tried test").Err()
+	}
+	// Allow up to MaxRetries + 1 total attempts of a given test.
+	if attempts > int(testRun.test.MaxRetries) {
+		return false, nil
+	}
+	latestAttempt := testRun.attempts[attempts-1]
+	switch verdict := flattenToVerdict(latestAttempt.autotestResult.GetTestCases()); verdict {
+	case test_platform.TaskState_VERDICT_NO_VERDICT:
+		fallthrough
+	case test_platform.TaskState_VERDICT_FAILED:
+		return true, nil
+	case test_platform.TaskState_VERDICT_UNSPECIFIED:
+		fallthrough
+	case test_platform.TaskState_VERDICT_PASSED:
+		return false, nil
+	default:
+		return false, errors.Reason("should retry: unknown verdict %s", verdict.String()).Err()
+	}
 }
 
 func toInventoryLabels(params *test_platform.Request_Params, deps []*build_api.AutotestTaskDependency) (*inventory.SchedulableLabels, error) {
