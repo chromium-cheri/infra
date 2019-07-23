@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f5bf6827_458b96e4",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-23T05:45:39Z",
+      "side": 1,
+      "message": "clang is a compiler, not a language. Should the key be \"compiler\" maybe?",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbe75ecc_5fd75a13",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
@@ -91,6 +114,46 @@
         "endLine": 102,
         "endChar": 27
       },
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9b5f413f_08ff6a6b",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-23T05:45:39Z",
+      "side": 1,
+      "message": "this bug is marked closed, but the config is still hardcoded",
+      "range": {
+        "startLine": 813,
+        "startChar": 9,
+        "endLine": 813,
+        "endChar": 25
+      },
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c83b4cb_21b37cf3",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-23T05:45:39Z",
+      "side": 1,
+      "message": "we should be using macros, as opposed to copy blocks of code 3 times\nhttp://jinja.pocoo.org/docs/2.10/templates/#macros\n\ni see the high/medium/low below is copy-pasted too\n\nfor another CL",
       "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
