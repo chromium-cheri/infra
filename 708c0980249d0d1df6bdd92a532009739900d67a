@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "efef65cb_98d1fe95",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-23T21:30:41Z",
+      "side": 1,
+      "message": "Actually, I think coverage_tool is more accurate. wdyt?",
+      "parentUuid": "f5bf6827_458b96e4",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbe75ecc_5fd75a13",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
@@ -143,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "8efa321c_253fed94",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-23T21:30:41Z",
+      "side": 1,
+      "message": "Updated to another bug.",
+      "parentUuid": "9b5f413f_08ff6a6b",
+      "range": {
+        "startLine": 813,
+        "startChar": 9,
+        "endLine": 813,
+        "endChar": 25
+      },
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c83b4cb_21b37cf3",
         "filename": "appengine/findit/templates/coverage/summary_view.html",
         "patchSetId": 2
@@ -154,6 +202,24 @@
       "writtenOn": "2019-07-23T05:45:39Z",
       "side": 1,
       "message": "we should be using macros, as opposed to copy blocks of code 3 times\nhttp://jinja.pocoo.org/docs/2.10/templates/#macros\n\ni see the high/medium/low below is copy-pasted too\n\nfor another CL",
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2377f9c6_4be13998",
+        "filename": "appengine/findit/templates/coverage/summary_view.html",
+        "patchSetId": 2
+      },
+      "lineNbr": 241,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-23T21:30:41Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5c83b4cb_21b37cf3",
       "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
