@@ -11,6 +11,7 @@ import (
 	"io/ioutil"
 	"path"
 	"path/filepath"
+	"strings"
 
 	"gopkg.in/yaml.v2"
 
@@ -22,6 +23,12 @@ import (
 // Comments here describe the structure of the manifest file on disk. In the
 // loaded form all paths use filepath.Separator as a directory separator.
 type Manifest struct {
+	// Target is a name of this target, required.
+	//
+	// When building Docker images it is an image name (without registry or any
+	// tags).
+	Target string `yaml:"target"`
+
 	// Dockerfile is a unix-style path to the image's Dockerfile, relative to this
 	// YAML file.
 	//
@@ -199,6 +206,9 @@ func Read(r io.Reader, cwd string) (*Manifest, error) {
 // Must be called if Manifest{} was allocated in the code (e.g. in unit tests)
 // rather than was read via Read(...).
 func (m *Manifest) Initialize(cwd string) error {
+	if err := validateTarget(m.Target); err != nil {
+		return errors.Annotate(err, `bad "target" field`).Err()
+	}
 	normPath(&m.Dockerfile, cwd)
 	normPath(&m.ContextDir, cwd)
 	normPath(&m.ImagePins, cwd)
@@ -211,6 +221,19 @@ func (m *Manifest) Initialize(cwd string) error {
 		}
 	}
 	return nil
+}
+
+// validateTarget validates "target" field in the manifest.
+func validateTarget(t string) error {
+	const forbidden = "/\\:@"
+	switch {
+	case t == "":
+		return errors.Reason("can't be empty, it's required").Err()
+	case strings.ContainsAny(t, forbidden):
+		return errors.Reason("%q contains forbidden symbols (any of %q)", t, forbidden).Err()
+	default:
+		return nil
+	}
 }
 
 func initAndSetDefaults(bs *BuildStep, cwd string) error {

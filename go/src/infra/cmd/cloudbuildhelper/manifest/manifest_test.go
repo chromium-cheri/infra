@@ -16,10 +16,20 @@ import (
 func TestManifest(t *testing.T) {
 	t.Parallel()
 
-	Convey("Reading empty", t, func() {
-		m, err := Read(strings.NewReader(``), "some/dir")
+	Convey("Minimal", t, func() {
+		m, err := Read(strings.NewReader(`target: zzz`), "some/dir")
 		So(err, ShouldBeNil)
-		So(m, ShouldResemble, &Manifest{})
+		So(m, ShouldResemble, &Manifest{Target: "zzz"})
+	})
+
+	Convey("No target", t, func() {
+		_, err := Read(strings.NewReader(``), "some/dir")
+		So(err, ShouldErrLike, `bad "target" field: can't be empty, it's required`)
+	})
+
+	Convey("Bad target", t, func() {
+		_, err := Read(strings.NewReader(`target: cheat:tag`), "some/dir")
+		So(err, ShouldErrLike, `bad "target" field: "cheat:tag" contains forbidden symbols (any of "/\\:@")`)
 	})
 
 	Convey("Not yaml", t, func() {
@@ -29,20 +39,22 @@ func TestManifest(t *testing.T) {
 
 	Convey("Resolving contextdir", t, func() {
 		m, err := Read(
-			strings.NewReader(`contextdir: ../../../blarg/`),
+			strings.NewReader("target: zzz\ncontextdir: ../../../blarg/"),
 			filepath.FromSlash("root/1/2/3/4"))
 		So(err, ShouldBeNil)
 		So(m, ShouldResemble, &Manifest{
+			Target:     "zzz",
 			ContextDir: filepath.FromSlash("root/1/blarg"),
 		})
 	})
 
 	Convey("Deriving contextdir from dockerfile", t, func() {
 		m, err := Read(
-			strings.NewReader(`dockerfile: ../../../blarg/Dockerfile`),
+			strings.NewReader("target: zzz\ndockerfile: ../../../blarg/Dockerfile"),
 			filepath.FromSlash("root/1/2/3/4"))
 		So(err, ShouldBeNil)
 		So(m, ShouldResemble, &Manifest{
+			Target:     "zzz",
 			Dockerfile: filepath.FromSlash("root/1/blarg/Dockerfile"),
 			ContextDir: filepath.FromSlash("root/1/blarg"),
 		})
@@ -50,30 +62,31 @@ func TestManifest(t *testing.T) {
 
 	Convey("Resolving imagepins", t, func() {
 		m, err := Read(
-			strings.NewReader(`imagepins: ../../../blarg/pins.yaml`),
+			strings.NewReader("target: zzz\nimagepins: ../../../blarg/pins.yaml"),
 			filepath.FromSlash("root/1/2/3/4"))
 		So(err, ShouldBeNil)
 		So(m, ShouldResemble, &Manifest{
+			Target:    "zzz",
 			ImagePins: filepath.FromSlash("root/1/blarg/pins.yaml"),
 		})
 	})
 
 	Convey("Empty build step", t, func() {
-		_, err := Read(strings.NewReader(`{"build": [
+		_, err := Read(strings.NewReader(`{"target": "zzz", "build": [
 			{"dest": "zzz"}
 		]}`), "")
 		So(err, ShouldErrLike, "bad build step #1: unrecognized or empty")
 	})
 
 	Convey("Ambiguous build step", t, func() {
-		_, err := Read(strings.NewReader(`{"build": [
+		_, err := Read(strings.NewReader(`{"target": "zzz", "build": [
 			{"copy": "zzz", "go_binary": "zzz"}
 		]}`), "")
 		So(err, ShouldErrLike, "bad build step #1: ambiguous")
 	})
 
 	Convey("Defaults in CopyBuildStep", t, func() {
-		m, err := Read(strings.NewReader(`{"build": [
+		m, err := Read(strings.NewReader(`{"target": "zzz", "build": [
 			{"copy": "../../../blarg/zzz"}
 		]}`), filepath.FromSlash("root/1/2/3/4"))
 		So(err, ShouldBeNil)
@@ -85,7 +98,7 @@ func TestManifest(t *testing.T) {
 	})
 
 	Convey("Defaults in GoBuildStep", t, func() {
-		m, err := Read(strings.NewReader(`{"build": [
+		m, err := Read(strings.NewReader(`{"target": "zzz", "build": [
 			{"go_binary": "go.pkg/some/tool"}
 		]}`), filepath.FromSlash("root/1/2/3/4"))
 		So(err, ShouldBeNil)
