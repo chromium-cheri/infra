@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "008cb6e4_804f2d82",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-23T15:26:09Z",
+      "side": 1,
+      "message": "To be more specific, can this be:\n\n    Add new TF2.0 spam and component ML models\n\nAnd maybe add a couple lines below it explain why this CL adds a new directory:\n\n    This CL adds the ability to train new ML models locally\n    for spam and component prediction. The models are written in\n    TensorFlow 2.0, which is currently in beta. They\u0027re added\n    to a new directory instead of replacing the old ones so that\n    we can continue to train TensorFlow 1.x models until we no\n    longer use them in production.",
+      "range": {
+        "startLine": 7,
+        "startChar": 11,
+        "endLine": 7,
+        "endChar": 36
+      },
+      "revId": "4d00c1cbcfc5e10a130256bc2e7f9aa8c7a3f5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d60d564_c4675719",
+        "filename": "appengine/monorail/tools/ml/README.md",
+        "patchSetId": 8
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-23T15:26:09Z",
+      "side": 1,
+      "message": "This is the tiniest nit of all nits, but:\n\ns/Tensorflow/TensorFlow/",
+      "range": {
+        "startLine": 15,
+        "startChar": 78,
+        "endLine": 15,
+        "endChar": 88
+      },
+      "revId": "4d00c1cbcfc5e10a130256bc2e7f9aa8c7a3f5f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
