@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "97328ab0_aa45b685",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-07-23T22:44:46Z",
+      "side": 1,
+      "message": "commitmsg? Assuming general names with expansion possibilities is better for analyzers like this but could make it hyper-specific CommitMesageBugAndTestChecker if that\u0027s the preferred route.",
+      "parentUuid": "73050590_58e43676",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3d01e412_55b99611",
         "filename": "go/src/infra/tricium/functions/commitcheck/Makefile",
         "patchSetId": 7
@@ -139,6 +163,30 @@
       "writtenOn": "2019-07-23T22:31:18Z",
       "side": 1,
       "message": "This part is actually not provided to the analyzer -- even though it appears when you view Commit Message in Gerrit UI. It could be removed from here.",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 278
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62cbb9f7_9b657962",
+        "filename": "go/src/infra/tricium/functions/commitcheck/test/tricium/data/git_file_details.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-07-23T22:44:46Z",
+      "side": 1,
+      "message": "I think without those the line number for the gerrit comment will be off, suggestions?",
+      "parentUuid": "49f7bb68_315732fa",
       "range": {
         "startLine": 10,
         "startChar": 20,
