@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7adac56b_b6abf3ea",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-23T22:36:01Z",
+      "side": 1,
+      "message": "Did you mean to move this? It makes more sense to not put it between getting and checking taskid.",
+      "range": {
+        "startLine": 86,
+        "startChar": 1,
+        "endLine": 86,
+        "endChar": 33
+      },
+      "revId": "e41c068e954c2f9ba77ff767161880ac6aa6d81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5db1885_a822b0b0",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-task.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-23T22:36:01Z",
+      "side": 1,
+      "message": "Should it be empty since it\u0027s not really a logs url?",
+      "range": {
+        "startLine": 158,
+        "startChar": 15,
+        "endLine": 158,
+        "endChar": 16
+      },
+      "revId": "e41c068e954c2f9ba77ff767161880ac6aa6d81b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
