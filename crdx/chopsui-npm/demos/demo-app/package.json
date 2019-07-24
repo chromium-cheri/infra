@@ -1,0 +1,22 @@
+{
+  "name": "chops-header-demo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start:dev": "webpack-dev-server"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@chopsui/chops-header": "file:../../elements/chops-header",
+    "webpack": "^4.35.2"
+  },
+  "devDependencies": {
+    "@webpack-cli/serve": "^0.1.8",
+    "ts-loader": "^6.0.4",
+    "webpack-cli": "^3.3.5",
+    "webpack-dev-server": "^3.7.2"
+  }
+}
