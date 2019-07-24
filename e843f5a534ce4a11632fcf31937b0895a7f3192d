@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8d82f953_8cf0c1bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-24T18:15:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure -- the longer a name is, the more unwieldy it is. CommitMessageCheck is already getting a bit long.\n\nOther possibilities might be MessageCheck, DescriptionCheck, or CommitMsgCheck -- but Commitcheck is also fine. I think that with context and the full comment message, it should be obvious what the warning is for.",
+      "parentUuid": "97328ab0_aa45b685",
+      "range": {
+        "startLine": 7,
+        "startChar": 13,
+        "endLine": 7,
+        "endChar": 24
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3d01e412_55b99611",
         "filename": "go/src/infra/tricium/functions/commitcheck/Makefile",
         "patchSetId": 7
@@ -135,6 +159,46 @@
     },
     {
       "key": {
+        "uuid": "26089430_0d1d8b0b",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-24T18:15:13Z",
+      "side": 1,
+      "message": "The Comment should include a Category field, which is usually of the form AnalyzerName/WarningType, e.g.:\n\n    Commitchecker/InvalidBugFlag\n    Commitchecker/MissingBugFlag\n    Commitchecker/MissingTestFlag\n\n    etc.\n\nhttps://cs.chromium.org/chromium/infra/go/src/infra/tricium/api/v1/data.proto?l\u003d151\n\n(Same in other places that specify comments).",
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c7a54bd9_8808a16b",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-24T18:15:13Z",
+      "side": 1,
+      "message": "To make it a line comment, you only need to specify StartLine. (Same in other places that specify comments).",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a49577de_bb18b734",
         "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
         "patchSetId": 7
@@ -187,6 +251,30 @@
       "side": 1,
       "message": "I think without those the line number for the gerrit comment will be off, suggestions?",
       "parentUuid": "49f7bb68_315732fa",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 278
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "02a16524_0aa556ad",
+        "filename": "go/src/infra/tricium/functions/commitcheck/test/tricium/data/git_file_details.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-24T18:15:13Z",
+      "side": 1,
+      "message": "Since the analyzer only receives the part without the header lines, but there are always exactly the same number of header lines, Tricium takes this into account and adjusts the line numbers for the comments posted to Gerrit (see https://chromium-review.googlesource.com/c/infra/infra/+/1684135).",
+      "parentUuid": "62cbb9f7_9b657962",
       "range": {
         "startLine": 10,
         "startChar": 20,
