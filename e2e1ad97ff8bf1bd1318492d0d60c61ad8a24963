@@ -94,6 +94,30 @@
       "revId": "e2e1ad97ff8bf1bd1318492d0d60c61ad8a24963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c054f283_5395b07b",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-24T18:10:13Z",
+      "side": 1,
+      "message": "Landing this now, but let\u0027s continue the discussion.",
+      "parentUuid": "91fcaafe_67dff193",
+      "range": {
+        "startLine": 835,
+        "startChar": 22,
+        "endLine": 838,
+        "endChar": 72
+      },
+      "revId": "e2e1ad97ff8bf1bd1318492d0d60c61ad8a24963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
