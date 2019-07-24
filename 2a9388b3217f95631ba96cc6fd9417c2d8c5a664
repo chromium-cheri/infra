@@ -16,6 +16,24 @@
       "revId": "2a9388b3217f95631ba96cc6fd9417c2d8c5a664",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64dc4a2e_d474fad9",
+        "filename": "appengine/monorail/api/issues_servicer.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:45:23Z",
+      "side": 0,
+      "message": "I can do that! Thank you!",
+      "parentUuid": "a7d9f554_cc9fe881",
+      "revId": "2a9388b3217f95631ba96cc6fd9417c2d8c5a664",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
