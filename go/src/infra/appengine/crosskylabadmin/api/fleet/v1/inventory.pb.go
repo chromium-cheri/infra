@@ -1412,6 +1412,8 @@ type RemoveDutsFromDronesRequest_Item struct {
 	//
 	// If specified, the DUT must currently be assigned to the
 	// specified drone.
+	//
+	// This is ignored if the DUT is assigned to a queen drone.
 	DroneHostname string `protobuf:"bytes,2,opt,name=drone_hostname,json=droneHostname,proto3" json:"drone_hostname,omitempty"`
 	// removal_reason is the reason for removal.
 	//
@@ -1627,9 +1629,7 @@ type AssignDutsToDronesRequest_Item struct {
 	//
 	// Exactly one of dut_id or hostname must be provided.
 	DutHostname string `protobuf:"bytes,3,opt,name=dut_hostname,json=dutHostname,proto3" json:"dut_hostname,omitempty"`
-	// drone_hostname is the drone to assign the dut to.
-	//
-	// if absent, inventory service will use a heuristic to select a drone.
+	// drone_hostname is deprecated and does nothing.
 	DroneHostname        string   `protobuf:"bytes,2,opt,name=drone_hostname,json=droneHostname,proto3" json:"drone_hostname,omitempty"`
 	XXX_NoUnkeyedLiteral struct{} `json:"-"`
 	XXX_unrecognized     []byte   `json:"-"`
