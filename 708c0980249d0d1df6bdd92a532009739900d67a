@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8f86169d_21ab8f73",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-24T02:30:37Z",
+      "side": 1,
+      "message": "SGTM. Python doesn\u0027t have a compiler, but still would have coverage\n\nplease update https://cs.chromium.org/chromium/infra/appengine/findit/services/code_coverage.py?q\u003dGetMetricsBasedOnLanguage\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d30 too",
+      "parentUuid": "efef65cb_98d1fe95",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dbe75ecc_5fd75a13",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
