@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "b6f9e04b_3e0c268f",
+        "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "That\u0027s possible. Changed in https://chromium-review.googlesource.com/c/infra/infra/+/1708208",
+      "parentUuid": "605b3c55_eebe7954",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 50
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8a50dde3_8de6e87b",
         "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
         "patchSetId": 5
@@ -36,6 +60,30 @@
       "writtenOn": "2019-07-19T18:24:54Z",
       "side": 1,
       "message": "step_ui_name is an indexed property. Why are we doing this filtering in python, as opposed inside datastore?  cls.query(ancestor\u003dbuild_key).filter(cls.step_ui_name \u003d\u003d step_ui_name)\n\nstrictly speaking, this can be applied to atomic failures, if we add a computed property that is a hash of the failure identifier\n\n---\n\nstepping back, it seems AtomicFailure id is auto-generated number (not very useful). Did we consider\n\n  \"{step_ui_name}|{hash_of_failure_identifiers}\"\n\nthen this function would essentially turn into CreateKey\n\neither that, or we should be checking that atomic_failures is a subset of failure.GetFailureIdentifier()\n\n\n---\n\ni suspect this will alleviate the need for CompileFailure.merged_failure_key property",
+      "range": {
+        "startLine": 109,
+        "startChar": 10,
+        "endLine": 109,
+        "endChar": 46
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c172a54_b65bdf97",
+        "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "In the most common cases, Findit should bulk update merged_failure_key to all failures in one build, so current solution will request datastore O(N builds with first failures). If change to suggested solution, Findit needs to request datastore O(N first failures). And usually failures start to happen in the same build.",
+      "parentUuid": "8a50dde3_8de6e87b",
       "range": {
         "startLine": 109,
         "startChar": 10,
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "9bcce5ac_cdeb7071",
+        "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Actually atomic_failures in test_failure case is a string. Special cased this in child classes.",
+      "parentUuid": "e3f9d3ad_2f362f56",
+      "range": {
+        "startLine": 110,
+        "startChar": 44,
+        "endLine": 110,
+        "endChar": 59
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "012de769_1ec04e7a",
         "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
         "patchSetId": 5
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "fffcd318_35e04ae0",
+        "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "It actually depends on failure type. removed this.",
+      "parentUuid": "012de769_1ec04e7a",
+      "range": {
+        "startLine": 121,
+        "startChar": 5,
+        "endLine": 121,
+        "endChar": 9
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "05e8f496_6c7a5ba8",
         "filename": "appengine/findit/findit_v2/model/compile_failure.py",
         "patchSetId": 5
@@ -114,6 +210,30 @@
       "revId": "665c927c053d056553b53fc3a93264ecdf668299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e6989e7_3f75dd88",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "05e8f496_6c7a5ba8",
+      "range": {
+        "startLine": 75,
+        "startChar": 70,
+        "endLine": 75,
+        "endChar": 74
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +271,24 @@
     },
     {
       "key": {
+        "uuid": "91ffe5b7_22137675",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "I\u0027ll fix this in a follow-up CL",
+      "parentUuid": "5e7d4db9_a0025eb9",
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "27e71ebf_bfef5216",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 5
@@ -162,6 +300,30 @@
       "writtenOn": "2019-07-19T18:24:54Z",
       "side": 1,
       "message": "what is \"type\"? is there a small set of types that we support?",
+      "range": {
+        "startLine": 29,
+        "startChar": 7,
+        "endLine": 29,
+        "endChar": 11
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99f6ba9_63b57730",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "This is to classify the failed steps by compile/test/infra - and Findit only supports compile or test failures.\n\nStep types are defined at https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/findit/findit_v2/services/failure_type.py;l\u003d6",
+      "parentUuid": "27e71ebf_bfef5216",
       "range": {
         "startLine": 29,
         "startChar": 7,
@@ -197,6 +359,30 @@
     },
     {
       "key": {
+        "uuid": "ae08dec2_05242769",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Updated.",
+      "parentUuid": "d653808a_fa5dffaf",
+      "range": {
+        "startLine": 37,
+        "startChar": 23,
+        "endLine": 37,
+        "endChar": 27
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e3303563_5260275b",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 5
@@ -217,6 +403,30 @@
       "revId": "665c927c053d056553b53fc3a93264ecdf668299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5c00d81_658c5503",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3303563_5260275b",
+      "range": {
+        "startLine": 38,
+        "startChar": 8,
+        "endLine": 40,
+        "endChar": 11
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -243,6 +453,30 @@
     },
     {
       "key": {
+        "uuid": "ee83a46e_df3045b3",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56e73d83_7e71b3e0",
+      "range": {
+        "startLine": 44,
+        "startChar": 30,
+        "endLine": 44,
+        "endChar": 37
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c61ffd4f_96273bb6",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 5
@@ -266,6 +500,30 @@
     },
     {
       "key": {
+        "uuid": "aafe6296_e5a45b75",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c61ffd4f_96273bb6",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 11
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6dd2177d_e08c12cd",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 5
@@ -277,6 +535,30 @@
       "writtenOn": "2019-07-19T18:24:54Z",
       "side": 1,
       "message": "doesn\u0027t build already contain steps?",
+      "range": {
+        "startLine": 54,
+        "startChar": 6,
+        "endLine": 54,
+        "endChar": 18
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b989ad76_e0c3383b",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Yes, it does. Though it\u0027s likely that Findit is only interested in a subset of failed steps in one build - for example when Findit looks for first failures from previous builds.",
+      "parentUuid": "6dd2177d_e08c12cd",
       "range": {
         "startLine": 54,
         "startChar": 6,
@@ -312,6 +594,30 @@
     },
     {
       "key": {
+        "uuid": "e5064ee0_4e05244c",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Changed other parts of code, so now it is.",
+      "parentUuid": "6026eac7_f626fc30",
+      "range": {
+        "startLine": 70,
+        "startChar": 31,
+        "endLine": 70,
+        "endChar": 32
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3a5710e7_851600ae",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 5
@@ -332,6 +638,30 @@
       "revId": "665c927c053d056553b53fc3a93264ecdf668299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3e61b8d_5a0498ff",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a5710e7_851600ae",
+      "range": {
+        "startLine": 142,
+        "startChar": 25,
+        "endLine": 143,
+        "endChar": 17
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -358,6 +688,30 @@
     },
     {
       "key": {
+        "uuid": "6c6fb30a_f24aef54",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21c59196_772baefb",
+      "range": {
+        "startLine": 155,
+        "startChar": 8,
+        "endLine": 171,
+        "endChar": 0
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f5191457_7d6e10ec",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 5
@@ -378,6 +732,30 @@
       "revId": "665c927c053d056553b53fc3a93264ecdf668299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "df3b46f9_ca1cc02c",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5191457_7d6e10ec",
+      "range": {
+        "startLine": 196,
+        "startChar": 6,
+        "endLine": 198,
+        "endChar": 16
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -404,6 +782,30 @@
     },
     {
       "key": {
+        "uuid": "276d33db_a957b9cd",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d5c6a1b_11ec2e68",
+      "range": {
+        "startLine": 205,
+        "startChar": 6,
+        "endLine": 205,
+        "endChar": 14
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cf5dd25c_d0116aec",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 5
@@ -415,6 +817,30 @@
       "writtenOn": "2019-07-19T18:24:54Z",
       "side": 1,
       "message": "let\u0027s ensure that this is a set (as opposed to list) so that this is not quadratic",
+      "range": {
+        "startLine": 228,
+        "startChar": 21,
+        "endLine": 228,
+        "endChar": 38
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "789d8a74_1e2f1342",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 228,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "changed to check detailed_failures.get(s.name) since detailed_failures is a dict",
+      "parentUuid": "cf5dd25c_d0116aec",
       "range": {
         "startLine": 228,
         "startChar": 21,
@@ -450,6 +876,30 @@
     },
     {
       "key": {
+        "uuid": "795a6fdc_37667853",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "It\u0027s the build that currently is being analyzed.",
+      "parentUuid": "4d5d8212_88150328",
+      "range": {
+        "startLine": 248,
+        "startChar": 39,
+        "endLine": 248,
+        "endChar": 64
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "892b4973_8226788e",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 5
@@ -461,6 +911,30 @@
       "writtenOn": "2019-07-19T18:24:54Z",
       "side": 1,
       "message": "creation time",
+      "range": {
+        "startLine": 283,
+        "startChar": 59,
+        "endLine": 283,
+        "endChar": 65
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fcbee6a9_41ed0269",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "I\u0027ll fix this in a follow-up CL",
+      "parentUuid": "892b4973_8226788e",
       "range": {
         "startLine": 283,
         "startChar": 59,
@@ -493,6 +967,30 @@
       "revId": "665c927c053d056553b53fc3a93264ecdf668299",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f9032ca_5aa67bf3",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-24T02:34:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccbd13e8_fdb8566f",
+      "range": {
+        "startLine": 448,
+        "startChar": 31,
+        "endLine": 448,
+        "endChar": 33
+      },
+      "revId": "665c927c053d056553b53fc3a93264ecdf668299",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
