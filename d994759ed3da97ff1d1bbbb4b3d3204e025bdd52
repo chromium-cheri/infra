@@ -1,0 +1,367 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5c40a7cd_9f01fe97",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "This is something you can do later but some general style feedback: While I do like the look of the loading bar, I think it doesn\u0027t completely feel like it fits the rest of the style of the UI. Here are a few ideas that could help with that: \n\n- Material design spec on progress indicators: https://material.io/design/components/progress-indicators.html#usage - We loosely follow Material Material, but it might give you some ideas for styling. \n- You could probably copy the CSS from Charts\u0027 loading bar if you want. I think the thinner border helps with matching Monorail\u0027s look since Monorail uses mostly very subtle borders. \n- In modern loading indicators, it\u0027s okay to omit the percentage progress count since users don\u0027t usually need precise loading numbers. If you want to still have this information available you could put it in the \"title\" attribute of the \u003cprogress\u003e bar, so that users can still find it if they need. With a title, you\u0027d have more space to include information as well: For example, it could say: \"33% - 1000 / 3000 issues loaded\"",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da3abc49_8020c87d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "In the demo, I\u0027m still seeing a lot of decimal percentages in the percentage number: https://screenshot.googleplex.com/nTeu8NKWZrQ.png",
+      "range": {
+        "startLine": 33,
+        "startChar": 11,
+        "endLine": 33,
+        "endChar": 42
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c79673_c384c2a5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Nit: Indent one level.",
+      "range": {
+        "startLine": 89,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 5
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd7d19d0_698f0084",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "\u003e This line has a length of 81. Maximum allowed is 80.\n\u003e To disable, add: // eslint-disable-line max-len\n\nPlease Fix",
+      "parentUuid": "73a6eacc_68c0e505",
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d41804c7_33842d46",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Since this Object\u0027s shape is completely computed within this code, I think it\u0027d be better to document is like: \n\nissueListData: {\n  issues: Array,\n  // etc\n}\n\nThis is similar to the \"requests\" doc below. That way it will be easier to tell what kind of Object the code here is producing.",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d88ebbe_dac56df3",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027s okay to keep this name as \"fetchIssueList\" - This function name and the action types\u0027 names are getting a bit long, and I think it\u0027s still a fine name since the list of issues is still the most important part of the data this function fetches.",
+      "range": {
+        "startLine": 696,
+        "startChar": 13,
+        "endLine": 696,
+        "endChar": 31
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "484df6f9_d54f89da",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Nit: Perhaps call this issuesByRequest or something similar? I got a bit confused at first when reading this variable name later on in the code.",
+      "range": {
+        "startLine": 700,
+        "startChar": 10,
+        "endLine": 700,
+        "endChar": 16
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5697c08_ccf8502c",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Since there\u0027s currently two limits coded into this function in the form of maxCalls and the 6000 limit here, could we get away with using only one? \n\nie: the combination of issues per page and maxCalls creates a limit of 6,000, so there\u0027s no need to code 6000 in here. \n\nAnother approach we could use could be to change maxCalls to maxIssues and compute how many calls to make using maxIssues instead. Either way is fine. (I think you might have asked me about this earlier, and I didn\u0027t totally understand what you meant to apologies if I\u0027m contradicting myself here)",
+      "range": {
+        "startLine": 723,
+        "startChar": 58,
+        "endLine": 723,
+        "endChar": 62
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e953c0e_1720c734",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "I think this is meant to be Math.min(issueListData.totalResults, 6000);\n\nWith the OR, Math.min() only receives one parameter so it returns whatever the value of the OR result is.",
+      "range": {
+        "startLine": 723,
+        "startChar": 19,
+        "endLine": 723,
+        "endChar": 64
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e093b42_d787f51a",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Nit: spaces around?",
+      "range": {
+        "startLine": 731,
+        "startChar": 41,
+        "endLine": 731,
+        "endChar": 42
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8892d350_dcbbffb5",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "In the error case, we probably want to make sure this function stops executing. Right now, if there\u0027s an error, the code will keep progressing towards the \"// remaining api calls are made.\" line and further because catching an error prevents it from stopping execution. \n\nOne way you could potentially do this, and make the code a bit cleaner would be to make a single try-catch wrap around all of the API calls made, including with Promise.all(). This prevents you from needing two separate sets of try-catch blocks and will also cause the code to move to the \"catch\" section whenever an error is encountered, skipping the rest of the code.",
+      "range": {
+        "startLine": 737,
+        "startChar": 6,
+        "endLine": 739,
+        "endChar": 6
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2f475f7_0e3a5e6d",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Nit: This check doesn\u0027t seem to be necessary because if totalCalls \u003c\u003d 0, then interval will never be \u003c\u003d totalCalls, which means the for loop would never run.",
+      "range": {
+        "startLine": 742,
+        "startChar": 4,
+        "endLine": 742,
+        "endChar": 25
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3105554f_c2b8b745",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Nit: It\u0027s standard in programming to use \"i\" as the index of a for loop. So you could do something like:\n\nfor (let i \u003d 1; i \u003c\u003d totalCalls; i++)\n\nThat way the for clause will be on one line as well, which will make it easier to read.",
+      "range": {
+        "startLine": 743,
+        "startChar": 6,
+        "endLine": 745,
+        "endChar": 21
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f99522fd_1dd3f713",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Nit: A try catch around Promise.all() would handle catching errors for each request since Promise.all() errors when any of the requests it calls errors. I think that would be slightly easier to read since the code in this function is already a bit complex.",
+      "range": {
+        "startLine": 747,
+        "startChar": 10,
+        "endLine": 747,
+        "endChar": 15
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da001a8a_cb73568b",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Nit: Remove space?",
+      "range": {
+        "startLine": 761,
+        "startChar": 27,
+        "endLine": 761,
+        "endChar": 28
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6ab0c2f_3953b887",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-24T19:00:22Z",
+      "side": 1,
+      "message": "Just an FYI that a function calls Array,flat() exists in JavaScript that can take a 2D array and turn it into a 1D array. See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat \n\nUnfortunately I think we can\u0027t use this yet since it\u0027s not supported in Edge, but I thought it might be useful to mention since one day this function hopefully will be Edge. :)",
+      "range": {
+        "startLine": 761,
+        "startChar": 12,
+        "endLine": 763,
+        "endChar": 15
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
