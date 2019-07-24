@@ -22,6 +22,30 @@
       "revId": "f9a923a5eb5edc0150550b9377903ba75e781648",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "661d158e_d24f6ae1",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-24T16:52:42Z",
+      "side": 1,
+      "message": "Sorry for late reply -- that seems reasonable since urlPattern above also has \\S... Done.\n\nAlthough in practice I think it shouldn\u0027t make a difference in behavior -- it\u0027s not obvious here, but splitting on spaces is done before trying to match these patterns, so each string that we test these patterns against is guaranteed to have no spaces.",
+      "parentUuid": "d5e2c00f_af690b2e",
+      "range": {
+        "startLine": 81,
+        "startChar": 40,
+        "endLine": 81,
+        "endChar": 41
+      },
+      "revId": "f9a923a5eb5edc0150550b9377903ba75e781648",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
