@@ -22,6 +22,30 @@
       "revId": "e2e1ad97ff8bf1bd1318492d0d60c61ad8a24963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3be00a5e_2e86e5e5",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-24T16:22:51Z",
+      "side": 1,
+      "message": "The plan is to move to a config.\n\nMy concern with checking \"coverage_gs_bucket\" property is that even though a new builder has \"coverage_gs_bucket\" property set, but it may not necessarily mean its data is ready to be processed, and doing that may results in errors/alerts at service side.",
+      "parentUuid": "b6c5e847_b5b1f805",
+      "range": {
+        "startLine": 835,
+        "startChar": 22,
+        "endLine": 838,
+        "endChar": 72
+      },
+      "revId": "e2e1ad97ff8bf1bd1318492d0d60c61ad8a24963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
