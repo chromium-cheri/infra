@@ -1,0 +1,20 @@
+syntax = "proto2";
+
+package chopsui.demos.demoapp;
+
+message Example {
+  optional int64 id = 1;
+  optional string name = 2;
+}
+
+message ExampleRequest {}
+
+message ExampleResponse {
+  optional Example example = 1;
+}
+
+// TODO: Figure out how generated service bindings should work with pRPC.
+
+service DemoService {
+  rpc DoUnary(ExampleRequest) returns (ExampleResponse) {}
+}

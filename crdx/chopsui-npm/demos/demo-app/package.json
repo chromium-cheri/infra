@@ -1,0 +1,27 @@
+{
+  "name": "chops-header-demo",
+  "version": "1.0.0",
+  "description": "",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "build:proto": "mkdir -p ./generated & protoc --plugin='protoc-gen-ts=./node_modules/.bin/protoc-gen-ts' --js_out='import_style=commonjs,binary:./generated' --ts_out='service=true:./generated' demo.proto",
+    "build:dist": "webpack",
+    "lint": "tslint --project ./",
+    "start:dev": "webpack-dev-server"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@chopsui/chops-header": "file:../../elements/chops-header"
+  },
+  "devDependencies": {
+    "@webpack-cli/serve": "^0.1.8",
+    "ts-loader": "^6.0.4",
+    "ts-protoc-gen": "^0.10.0",
+    "tslint": "^5.18.0",
+    "webpack": "^4.35.2",
+    "webpack-cli": "^3.3.5",
+    "webpack-dev-server": "^3.7.2"
+  }
+}
