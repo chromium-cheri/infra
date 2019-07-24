@@ -73,6 +73,30 @@
     },
     {
       "key": {
+        "uuid": "e4f3dc36_ebadf27f",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-24T03:44:34Z",
+      "side": 1,
+      "message": "It\u0027s already included in the latest patchset.",
+      "parentUuid": "8f86169d_21ab8f73",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 26
+      },
+      "revId": "708c0980249d0d1df6bdd92a532009739900d67a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dbe75ecc_5fd75a13",
         "filename": "appengine/findit/handlers/code_coverage.py",
         "patchSetId": 2
