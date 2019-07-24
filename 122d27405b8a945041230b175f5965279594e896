@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebea5a20_fc4a3894",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-24T19:16:36Z",
+      "side": 1,
+      "message": "This commit message talks about implementation details, I think it would be more helpful to mention goals (what problem is this CL trying to solve), that way, reviewers can also help evaluate if this is the right solution to approach the problem.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 67
+      },
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4751829_9de2fee7",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-24T19:16:36Z",
+      "side": 1,
+      "message": "I really like your intention to make variables descriptive, but I think this is a little bit too long. Why are these two special? What\u0027s common in them so that they\u0027re different from the others? in the step metadata?",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d691881f_929e3667",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-24T19:16:36Z",
+      "side": 1,
+      "message": "builder_name is missing from the docstring.",
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8e8c736_bf570b7d",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-24T19:16:36Z",
+      "side": 1,
+      "message": "I think this documentation looks great! Add them to the GetCanonicalStepNameByBuilderAndBuildNumber method as well?",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 58
+      },
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d483d3d_a4c702e7",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-24T19:16:36Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem to me this is the best place to add this function. This file is supposed to be generic, however, this method contains application specific knowledge/logic: what is normalized? The definition of normalized can have different meaning for different use cases.\n\nI\u0027d suggest moving this to somewhere closer to the caller site.",
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
