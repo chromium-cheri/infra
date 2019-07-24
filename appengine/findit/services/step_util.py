@@ -26,8 +26,8 @@ from waterfall import waterfall_config
 
 _HTTP_CLIENT = FinditHttpClient()
 
-# Caches canonical name of a step for a week.
-_CANONICAL_NAME_CACHE_EXPIRE_TIME_SECONDS = 7 * 24 * 60 * 60
+# Caches canonical name and isolate target of a step for a week.
+_ISOLATE_TARGET_AND_CANONICAL_NAME_CACHE_EXPIRE_TIME_SECONDS = 7 * 24 * 60 * 60
 
 # Caches metadata of a step in a specific build for 2 days.
 _METADATA_CACHE_EXPIRE_TIME_SECONDS = 2 * 24 * 60 * 60
@@ -476,11 +476,40 @@ def GetStepMetadata(master_name, builder_name, build_number, step_name):
 @Cached(
     PickledMemCache(),
     namespace='step_metadata',
-    expire_time=_CANONICAL_NAME_CACHE_EXPIRE_TIME_SECONDS,
+    expire_time=_METADATA_CACHE_EXPIRE_TIME_SECONDS,
+    result_validator=lambda step_metadata: isinstance(step_metadata, dict))
+def GetStepMetadataByBuilderAndBuildNumber(luci_project, bucket, builder_name,
+                                           build_number, step_name):
+  build = buildbucket_client.GetV2BuildByBuilderAndBuildNumber(
+      luci_project, bucket, builder_name, build_number,
+      FieldMask(paths=['steps']))
+  if not build:
+    return None
+  return GetStepLogFromBuildObject(build, step_name, FinditHttpClient(),
+                                   'step_metadata')
+
+
+@Cached(
+    PickledMemCache(),
+    namespace='step_metadata',
+    expire_time=_ISOLATE_TARGET_AND_CANONICAL_NAME_CACHE_EXPIRE_TIME_SECONDS,
     key_generator=_CanonicalStepNameKeyGenerator)
 def GetCanonicalStepName(master_name, builder_name, build_number, step_name):
   step_metadata = GetStepMetadata(master_name, builder_name, build_number,
                                   step_name)
+  return step_metadata.get(
+      'canonical_step_name') if step_metadata else step_name
+
+
+@Cached(
+    PickledMemCache(),
+    namespace='step_metadata',
+    expire_time=_ISOLATE_TARGET_AND_CANONICAL_NAME_CACHE_EXPIRE_TIME_SECONDS,
+    key_generator=_CanonicalStepNameKeyGenerator)
+def GetCanonicalStepNameByBuilderAndBuildNumber(
+    luci_project, bucket, builder_name, build_number, step_name):
+  step_metadata = GetStepMetadataByBuilderAndBuildNumber(
+      luci_project, bucket, builder_name, build_number, step_name)
   return step_metadata.get(
       'canonical_step_name') if step_metadata else step_name
 
@@ -501,6 +530,29 @@ def GetIsolateTargetName(master_name, builder_name, build_number, step_name):
   """
   step_metadata = GetStepMetadata(master_name, builder_name, build_number,
                                   step_name)
+  return step_metadata.get('isolate_target_name') if step_metadata else None
+
+
+@Cached(
+    PickledMemCache(),
+    namespace='isolate_target',
+    expire_time=_ISOLATE_TARGET_AND_CANONICAL_NAME_CACHE_EXPIRE_TIME_SECONDS,
+    key_generator=_CanonicalStepNameKeyGenerator)
+def GetIsolateTargetNameByBuilderAndBuildNumber(
+    luci_project, bucket, builder_name, build_number, step_name):
+  """ Returns the isolate_target_name in the step_metadata.
+
+  Args:
+    luci_project: Luci project of the build.
+    bucket: Luci bucket of the build.
+    build_number: Build number of the build.
+    step_name: The original step name to get isolate_target_name for.
+
+  Returns:
+    The isolate_target_name if it exists, otherwise, None.
+  """
+  step_metadata = GetStepMetadataByBuilderAndBuildNumber(
+      luci_project, bucket, builder_name, build_number, step_name)
   return step_metadata.get('isolate_target_name') if step_metadata else None
 
 
@@ -526,3 +578,44 @@ def GetStepStartAndEndTime(build, full_step_name):
       return step.start_time.ToDatetime(), step.end_time.ToDatetime()
 
   return None, None
+
+
+def GetNormalizedStepName(luci_project, bucket, builder_name, build_number,
+                          step_name):
+  """Normalizes step name according to the mentioned definitions.
+
+  normalized_step_name is the base test target name of a step where tests
+  are actually defined.
+
+  The most reliable solution to obtain base test target names is to add a
+  base_test_target field in the GN templates that define the tests and expose
+  them through step_metadata, but unfortunately, it doesn't exist yet.
+
+  The closest thing that exists is isolate_target_name in the step_metadata.
+  Though the isolate_target_name may go away eventually, it will be kept as
+  it is until base_test_target is in place, so it is safe to use
+  isolate_target_name as a temporary workaround.
+  """
+  isolate_target_name = GetIsolateTargetNameByBuilderAndBuildNumber(
+      luci_project, bucket, builder_name, build_number, step_name)
+  if isolate_target_name:
+    if 'webkit_layout_tests' in isolate_target_name:
+      return 'webkit_layout_tests'
+    return isolate_target_name
+
+  # In case isolate_target_name doesn't exist, fall back to
+  # canonical_step_name or step_name.split()[0].
+  logging.error(
+      ('Failed to obtain isolate_target_name for step: %s in build: %s/%s. '
+       'Fall back to use canonical_step_name.') % (step_name, builder_name,
+                                                   build_number))
+  canonical_step_name = GetCanonicalStepNameByBuilderAndBuildNumber(
+      luci_project, bucket, builder_name, build_number, step_name)
+  if canonical_step_name:
+    return canonical_step_name
+
+  logging.error(
+      ('Failed to obtain canonical_step_name for step: %s in build: %s/%s. '
+       'Fall back to use step_name.split()[0].') % (step_name, builder_name,
+                                                    build_number))
+  return step_name.split()[0]

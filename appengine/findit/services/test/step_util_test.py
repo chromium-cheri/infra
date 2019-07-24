@@ -7,6 +7,8 @@ import json
 import logging
 import mock
 
+from parameterized import parameterized
+
 from buildbucket_proto import common_pb2
 from buildbucket_proto.build_pb2 import Build
 from buildbucket_proto.step_pb2 import Step
@@ -251,6 +253,36 @@ class StepUtilTest(wf_testcase.WaterfallTestCase):
         step_util.IsStepSupportedByFindit(
             GtestTestResults(None), 'browser_tests', 'm'))
 
+  @parameterized.expand([
+      ({
+          'build_return': Build(),
+          'step_log_return': wf_testcase.SAMPLE_STEP_METADATA,
+          'expected_step_metadata': wf_testcase.SAMPLE_STEP_METADATA
+      },),
+      ({
+          'build_return': Build(),
+          'step_log_return': None,
+          'expected_step_metadata': None
+      },),
+      ({
+          'build_return': None,
+          'expected_step_metadata': None
+      },),
+  ])
+  @mock.patch.object(step_util, 'GetStepLogFromBuildObject')
+  @mock.patch.object(buildbucket_client, 'GetV2BuildByBuilderAndBuildNumber')
+  def testGetStepMetadataByBuilderAndBuildNumber(self, cases, mock_build,
+                                                 mock_step_log):
+    mock_build.return_value = cases['build_return']
+    # Function returns before this function is executed
+    if 'step_log_return' in cases:
+      mock_step_log.return_value = cases['step_log_return']
+
+    step_metadata = step_util.GetStepMetadataByBuilderAndBuildNumber(
+        'project', 'bucket', 'builder', 123, 'step')
+
+    self.assertEqual(cases['expected_step_metadata'], step_metadata)
+
   @mock.patch.object(
       logdog_util, '_GetAnnotationsProtoForPath', return_value='step')
   @mock.patch.object(
@@ -440,6 +472,20 @@ class StepUtilTest(wf_testcase.WaterfallTestCase):
         step_util.GetCanonicalStepName('m', 'b', 200,
                                        'step_name on a platform'))
 
+  @parameterized.expand([({
+      'canonical_step_name': 'step_name'
+  }, 'step_name'), (None, 'full step name'), ({
+      'a': 'b'
+  }, None)])
+  @mock.patch.object(step_util, 'GetStepMetadataByBuilderAndBuildNumber')
+  def testGetCanonicalStepByBuilderAndBuildNumber(
+      self, step_metadata, expected_canonical_step, mocked_get_step):
+    mocked_get_step.return_value = step_metadata
+    self.assertEqual(
+        expected_canonical_step,
+        step_util.GetCanonicalStepNameByBuilderAndBuildNumber(
+            'project', 'bucket', 'builder_name', 123, 'full step name'))
+
   @mock.patch.object(
       step_util,
       'GetStepMetadata',
@@ -464,6 +510,20 @@ class StepUtilTest(wf_testcase.WaterfallTestCase):
         step_util.GetIsolateTargetName(
             'm', 'b', 200, 'viz_browser_tests (with patch) on Android'))
 
+  @parameterized.expand([({
+      'isolate_target_name': 'isolate_target'
+  }, 'isolate_target'), (None, None), ({
+      'a': 'b'
+  }, None)])
+  @mock.patch.object(step_util, 'GetStepMetadataByBuilderAndBuildNumber')
+  def testGetIsolateTargetNameByBuilderAndBuildNumber(
+      self, step_metadata, expected_isolate_target, mocked_get_stepmeta):
+    mocked_get_stepmeta.return_value = step_metadata
+    self.assertEqual(
+        expected_isolate_target,
+        step_util.GetIsolateTargetNameByBuilderAndBuildNumber(
+            'project', 'bucket', 'builder_name', 123, 'full step name'))
+
   def testGetStepStartAndEndTime(self):
     build_id = '8945610992972640896'
     start_time = datetime.datetime(2019, 3, 6)
@@ -480,3 +540,35 @@ class StepUtilTest(wf_testcase.WaterfallTestCase):
                      step_util.GetStepStartAndEndTime(build, 's'))
     self.assertEqual((None, None), step_util.GetStepStartAndEndTime(
         build, 's2'))
+
+  @parameterized.expand(
+      [({
+          'isolate_return_value': 'isolate_target',
+          'expected_step_name': 'isolate_target'
+      },),
+       ({
+           'isolate_return_value': 'isolate_webkit_layout_tests',
+           'expected_step_name': 'webkit_layout_tests'
+       },),
+       ({
+           'isolate_return_value': None,
+           'canonical_return_value': 'canonical_name',
+           'expected_step_name': 'canonical_name'
+       },),
+       ({
+           'isolate_return_value': None,
+           'canonical_return_value': None,
+           'expected_step_name': 'full_step_name'
+       },)])
+  @mock.patch.object(step_util, 'GetCanonicalStepNameByBuilderAndBuildNumber')
+  @mock.patch.object(step_util, 'GetIsolateTargetNameByBuilderAndBuildNumber')
+  def testGetNormalizedStepName(self, cases, mock_isolate, mock_canonical):
+    mock_isolate.return_value = cases['isolate_return_value']
+    # Function returns before this function is executed
+    if 'canonical_return_value' in cases:
+      mock_canonical.return_value = cases['canonical_return_value']
+
+    step_name = step_util.GetNormalizedStepName(
+        'project', 'bucket', 'builder_name', 123, 'full_step_name')
+
+    self.assertEqual(cases['expected_step_name'], step_name)
