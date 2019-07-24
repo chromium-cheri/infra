@@ -16,6 +16,24 @@
       "revId": "45f79bee66d0785a6f74965c4c87b4395e8255b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d3d96fd_1aee9e52",
+        "filename": "appengine/monorail/features/commands.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-07-24T22:45:52Z",
+      "side": 1,
+      "message": "Ok done,\nso an empty value will result in NoSuchUserException",
+      "parentUuid": "a76700ae_35c028a7",
+      "revId": "45f79bee66d0785a6f74965c4c87b4395e8255b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
