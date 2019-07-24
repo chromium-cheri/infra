@@ -22,6 +22,30 @@
       "revId": "e92f7422bf0cbaaf9d7b10e7cc14323812f4d8be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6da68d_263197f8",
+        "filename": "recipes/recipe_modules/cloudkms/api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1231539
+      },
+      "writtenOn": "2019-07-24T18:49:10Z",
+      "side": 1,
+      "message": "Oops. Good catch, thanks!",
+      "parentUuid": "bb57231d_6c529396",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 35
+      },
+      "revId": "e92f7422bf0cbaaf9d7b10e7cc14323812f4d8be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
