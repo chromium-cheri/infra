@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a2949ba4_ae616c02",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-24T21:52:24Z",
+      "side": 1,
+      "message": "The file may be potentially quite large. There\u0027s no harm in caching it on disk (the integrity of the temp file is verified when it is uploaded).",
+      "parentUuid": "49451391_d7ab9391",
+      "range": {
+        "startLine": 82,
+        "startChar": 57,
+        "endLine": 82,
+        "endChar": 66
+      },
+      "revId": "21d7a27be631de9de2384f3a497b7b9cf50e6138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "49761fed_ca9095c6",
         "filename": "go/src/infra/cmd/cloudbuildhelper/storage/storage.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "21d7a27be631de9de2384f3a497b7b9cf50e6138",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cea79216_972ef890",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/storage/storage.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-24T21:52:24Z",
+      "side": 1,
+      "message": "I want \u0027storage\u0027 package to expose minimal required API. I think it improves code readability and simplifies mocking stuff. ObjectAttrs has a lot of attributes I don\u0027t want to be relied upon by callers.",
+      "parentUuid": "49761fed_ca9095c6",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "21d7a27be631de9de2384f3a497b7b9cf50e6138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
