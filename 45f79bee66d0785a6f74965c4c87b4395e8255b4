@@ -34,6 +34,24 @@
       "revId": "45f79bee66d0785a6f74965c4c87b4395e8255b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ab613e85_7b8305e6",
+        "filename": "appengine/monorail/features/commands.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-24T22:51:48Z",
+      "side": 1,
+      "message": "OK, that is fine for now.  Ideally we would give the user a helpful error message in that case, but that doesn\u0027t need to be past of this CL.",
+      "parentUuid": "9d3d96fd_1aee9e52",
+      "revId": "45f79bee66d0785a6f74965c4c87b4395e8255b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
