@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
+import sinon from 'sinon';
 import * as issue from './issue.js';
 import {fieldTypes} from 'elements/shared/field-types.js';
 
@@ -365,6 +366,12 @@ describe('issue', () => {
         applicableType: 'None'},
     ]);
   });
+
+  // it('correct number of api calls made', () => {
+  //   const dispatch = sinon.stub();
+  //   const action = issue.fetchIssueListData('', '', {maxItems: 1}, 2);
+  //   action(dispatch);
+  // });
 });
 
 function wrapIssue(currentIssue) {
