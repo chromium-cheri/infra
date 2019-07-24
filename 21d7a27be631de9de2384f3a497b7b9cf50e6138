@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "49451391_d7ab9391",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-24T17:57:16Z",
+      "side": 1,
+      "message": "why not in-memory? Or will we re-use this temp file for something else later?",
+      "range": {
+        "startLine": 82,
+        "startChar": 57,
+        "endLine": 82,
+        "endChar": 66
+      },
+      "revId": "21d7a27be631de9de2384f3a497b7b9cf50e6138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49761fed_ca9095c6",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/storage/storage.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-24T17:57:16Z",
+      "side": 1,
+      "message": "why not just embed storage.ObjectAttrs in Object?",
+      "range": {
+        "startLine": 76,
+        "startChar": 17,
+        "endLine": 76,
+        "endChar": 25
+      },
+      "revId": "21d7a27be631de9de2384f3a497b7b9cf50e6138",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
