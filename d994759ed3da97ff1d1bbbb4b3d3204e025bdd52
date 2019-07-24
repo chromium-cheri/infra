@@ -112,6 +112,30 @@
     },
     {
       "key": {
+        "uuid": "ed35524d_a693315b",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d41804c7_33842d46",
+      "range": {
+        "startLine": 96,
+        "startChar": 2,
+        "endLine": 96,
+        "endChar": 24
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1d88ebbe_dac56df3",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
         "patchSetId": 8
@@ -135,6 +159,30 @@
     },
     {
       "key": {
+        "uuid": "68c07e1f_3fdf3ff2",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 696,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d88ebbe_dac56df3",
+      "range": {
+        "startLine": 696,
+        "startChar": 13,
+        "endLine": 696,
+        "endChar": 31
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "484df6f9_d54f89da",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
         "patchSetId": 8
@@ -155,6 +203,30 @@
       "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35d1cdd6_36cedbad",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "484df6f9_d54f89da",
+      "range": {
+        "startLine": 700,
+        "startChar": 10,
+        "endLine": 700,
+        "endChar": 16
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -204,6 +276,54 @@
     },
     {
       "key": {
+        "uuid": "d21fc4c7_7e3334a4",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "So would this be under the assumption the call to fetchIssueList will never request a number of calls that would exceed 6000 issues. I had this here in the case that maxCalls was set to a value that would retrieve too many issues.",
+      "parentUuid": "b5697c08_ccf8502c",
+      "range": {
+        "startLine": 723,
+        "startChar": 58,
+        "endLine": 723,
+        "endChar": 62
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d1b277f_1b8061ef",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e953c0e_1720c734",
+      "range": {
+        "startLine": 723,
+        "startChar": 19,
+        "endLine": 723,
+        "endChar": 64
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6e093b42_d787f51a",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
         "patchSetId": 8
@@ -224,6 +344,30 @@
       "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "44a1e608_bbe08e97",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 731,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e093b42_d787f51a",
+      "range": {
+        "startLine": 731,
+        "startChar": 41,
+        "endLine": 731,
+        "endChar": 42
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -250,6 +394,30 @@
     },
     {
       "key": {
+        "uuid": "7a009b79_c2af7e61",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 739,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8892d350_dcbbffb5",
+      "range": {
+        "startLine": 737,
+        "startChar": 6,
+        "endLine": 739,
+        "endChar": 6
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d2f475f7_0e3a5e6d",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
         "patchSetId": 8
@@ -270,6 +438,30 @@
       "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18811197_71bc77e9",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 742,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2f475f7_0e3a5e6d",
+      "range": {
+        "startLine": 742,
+        "startChar": 4,
+        "endLine": 742,
+        "endChar": 25
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -296,6 +488,30 @@
     },
     {
       "key": {
+        "uuid": "c79915c2_54a4bba3",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 745,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3105554f_c2b8b745",
+      "range": {
+        "startLine": 743,
+        "startChar": 6,
+        "endLine": 745,
+        "endChar": 21
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f99522fd_1dd3f713",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
         "patchSetId": 8
@@ -316,6 +532,30 @@
       "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dcda4d0_9239c236",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 747,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f99522fd_1dd3f713",
+      "range": {
+        "startLine": 747,
+        "startChar": 10,
+        "endLine": 747,
+        "endChar": 15
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -342,6 +582,30 @@
     },
     {
       "key": {
+        "uuid": "4d585b61_7ef0eac9",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da001a8a_cb73568b",
+      "range": {
+        "startLine": 761,
+        "startChar": 27,
+        "endLine": 761,
+        "endChar": 28
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f6ab0c2f_3953b887",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
         "patchSetId": 8
@@ -353,6 +617,30 @@
       "writtenOn": "2019-07-24T19:00:22Z",
       "side": 1,
       "message": "Just an FYI that a function calls Array,flat() exists in JavaScript that can take a 2D array and turn it into a 1D array. See: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/flat \n\nUnfortunately I think we can\u0027t use this yet since it\u0027s not supported in Edge, but I thought it might be useful to mention since one day this function hopefully will be Edge. :)",
+      "range": {
+        "startLine": 761,
+        "startChar": 12,
+        "endLine": 763,
+        "endChar": 15
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "016de76c_e8ec023a",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 763,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-24T19:36:54Z",
+      "side": 1,
+      "message": "this is good to know! Thank you :)",
+      "parentUuid": "f6ab0c2f_3953b887",
       "range": {
         "startLine": 761,
         "startChar": 12,
