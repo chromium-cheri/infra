@@ -1,0 +1,221 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b86bb310_955e8ddb",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "Is LUCI executable defined somewhere?",
+      "range": {
+        "startLine": 8,
+        "startChar": 15,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3176309b_7fb183f9",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "I don\u0027t understand from this which \"swarming\" field is used.",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f581b5_6272545f",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "Meaning what, it keeps enqueuing tasks to sync build and swarming task? Also what does sync mean in this context?",
+      "range": {
+        "startLine": 14,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 73
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cd32e5f_37b916ff",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "Why not set _PUBSUB_TOPIC \u003d \u0027projects/%s/topics/swarming\u0027 % app_identity.get_application_id()? get_application_id is all string ops so it\u0027s \"fast\", but it\u0027s also Python so it\u0027s \"slow\".",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c1754b67_a95451e6",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "If you don\u0027t plan to do these TODOs can you put TODO(crbug/...) instead? That way there\u0027s a bug (hopefully with context) for future maintainers.",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c4f0105e_7e64970e",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "Could set a global for this this too, but it\u0027s just os.getenv without any further string ops.",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "180b3623_c1ecaa90",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "IMO add unit tests for this separately from the tests of compute_task_def, there\u0027s a lot going on.",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9067d5b8_33a6a075",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "IIUC each dimension\u0027s expiration seconds matches one of the cache wait times. Is that true? I assume whatever is true has been validated somewhere?",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 29
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c975e1f_80e63db1",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "Arbitrary limit on number of slices?",
+      "range": {
+        "startLine": 245,
+        "startChar": 22,
+        "endLine": 245,
+        "endChar": 23
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "296b9837_a12ab109",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "Why, is some other code somewhere setting build.proto.scheduling_timeout.seconds incorrectly?",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e71ded05_14541e38",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-24T22:12:33Z",
+      "side": 1,
+      "message": "Same comment about having a var, I assume this code will be called a lot.",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
