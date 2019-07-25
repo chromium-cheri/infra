@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cc2a7ccc_e6ee0c6f",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-25T21:37:49Z",
+      "side": 1,
+      "message": "Technically prefer shorter names in go but I\u0027m fine with this since it\u0027s consistent with the long names used everywhere in tricium.",
+      "revId": "76aeb40681bf5b6d183ad67a37efbcdc4d5c3fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
