@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7f3206d1_57e58aab",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-25T16:31:25Z",
+      "side": 1,
+      "message": "Question: Is this comma needed?",
+      "range": {
+        "startLine": 219,
+        "startChar": 38,
+        "endLine": 219,
+        "endChar": 39
+      },
+      "revId": "c0b87b153bf3c290cf59704958bba68086abe65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
