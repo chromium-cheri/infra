@@ -118,6 +118,30 @@
       "revId": "e2e1ad97ff8bf1bd1318492d0d60c61ad8a24963",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56dd4990_3da31ad9",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:23:56Z",
+      "side": 1,
+      "message": "does this mean that we keep a tainted version on staging server, where the tainted version has this set expanded? and then if that works, we commit that change and upload to prod?\n\nif so, then ok. Fixing that requires an architectural change and we don\u0027t want that now",
+      "parentUuid": "c054f283_5395b07b",
+      "range": {
+        "startLine": 835,
+        "startChar": 22,
+        "endLine": 838,
+        "endChar": 72
+      },
+      "revId": "e2e1ad97ff8bf1bd1318492d0d60c61ad8a24963",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
