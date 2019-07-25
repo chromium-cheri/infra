@@ -305,6 +305,7 @@ func init() {
 	r.POST("/upload", protected, h.HandleUpload)
 	r.POST("/enabledisable", protected, h.HandleEnableDisable)
 	r.POST("/memberjson", protected, h.HandleMember)
+	r.POST("/_simulate", protected, h.HandleSimulate)
 
 	// Recurring jobs.
 	r.GET("/cron/joblegacy", tmw, h.JobLegacy)
