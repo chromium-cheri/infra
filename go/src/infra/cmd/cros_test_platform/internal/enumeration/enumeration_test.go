@@ -32,7 +32,7 @@ func TestGetForTests(t *testing.T) {
 			tests := enumeration.GetForTests(m, []*test_platform.Request_Test{{Name: c.request}})
 			got := extractTestNames(tests)
 			if diff := pretty.Compare(c.want, got); diff != "" {
-				t.Errorf("enumerated tests differ, -want +got: %s", diff)
+				t.Errorf("enumerated tests differ in for request '%s', -want +got: %s", c.request, diff)
 			}
 		})
 	}

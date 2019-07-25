@@ -13,8 +13,7 @@ import (
 
 // GetForTests returns the test metadata for specified tests.
 func GetForTests(metadata *api.AutotestTestMetadata, tests []*test_platform.Request_Test) []*steps.EnumerationResponse_AutotestInvocation {
-	tNames := testNames(tests)
-	return testsByName(metadata.GetTests(), tNames)
+	return testsForRequests(metadata.GetTests(), tests)
 }
 
 // GetForSuites returns the test metadata for specified suites.
@@ -29,6 +28,23 @@ func testsByName(tests []*api.AutotestTest, names stringset.Set) []*steps.Enumer
 	for _, t := range tests {
 		if names.Has(t.GetName()) {
 			ret = append(ret, &steps.EnumerationResponse_AutotestInvocation{Test: t})
+		}
+	}
+	return ret
+}
+
+func testsForRequests(tests []*api.AutotestTest, requests []*test_platform.Request_Test) []*steps.EnumerationResponse_AutotestInvocation {
+	var ret []*steps.EnumerationResponse_AutotestInvocation
+	// TODO(akeshet): This loop is O(requested tests) * O(tests in corpus); it could be
+	// optimized for better peformance.
+	for _, r := range requests {
+		if r.Harness != test_platform.Request_Test_HARNESS_AUTOTEST {
+			continue
+		}
+		for _, t := range tests {
+			if t.Name == r.Name {
+				ret = append(ret, &steps.EnumerationResponse_AutotestInvocation{Test: t, TestArgs: r.TestArgs})
+			}
 		}
 	}
 	return ret
