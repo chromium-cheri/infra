@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b1af6dae_6852b888",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-25T22:57:21Z",
+      "side": 1,
+      "message": "ah, it was this line that caused \"not an App Engine context\" error?\n\n\"oauth2\" is too smart and it does different thing when compiled with \"+appengine\" build tag (which happens when using go1.9). On go1.11 \"+appengine\" tag is no longer used and oauth2 library switches to code path that doesn\u0027t depend on GAE context.\n\nThis could have also been solved with\n\nt, err :\u003d auth.GetRPCTransport(ctx, auth.AsSelf)\n...\nh :\u003d \u0026http.Client{Transport: t}\n\n(this works on any version of GAE)",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 31
+      },
+      "revId": "4ece9383a208f016f9e49761f233a2a8727d6c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
