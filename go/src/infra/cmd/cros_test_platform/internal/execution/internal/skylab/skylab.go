@@ -35,18 +35,18 @@ import (
 // TaskSet encapsulates the running state of a set of tasks, to satisfy
 // a Skylab Execution.
 type TaskSet struct {
-	testRuns     []*testRun
+	runs         []*run
 	params       *test_platform.Request_Params
 	workerConfig *config.Config_SkylabWorker
 	retries      int32
 }
 
-type testRun struct {
-	test     *build_api.AutotestTest
-	attempts []*attempt
+type run struct {
+	invocation *steps.EnumerationResponse_AutotestInvocation
+	attempts   []*attempt
 }
 
-func (t *testRun) RequestArgs(params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker) (request.Args, error) {
+func (t *run) RequestArgs(params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker) (request.Args, error) {
 	isClient, err := t.isClientTest()
 	if err != nil {
 		return request.Args{}, errors.Annotate(err, "create request args").Err()
@@ -63,13 +63,13 @@ func (t *testRun) RequestArgs(params *test_platform.Request_Params, workerConfig
 	}
 
 	cmd := &worker.Command{
-		TaskName:        t.test.Name,
+		TaskName:        t.invocation.Test.Name,
 		ClientTest:      isClient,
 		OutputToIsolate: true,
 	}
 	cmd.Config(wrap(workerConfig))
 
-	labels, err := toInventoryLabels(params, t.test.Dependencies)
+	labels, err := toInventoryLabels(params, t.invocation.Test.Dependencies)
 	if err != nil {
 		return request.Args{}, errors.Annotate(err, "create request args").Err()
 	}
@@ -89,10 +89,10 @@ func (t *testRun) RequestArgs(params *test_platform.Request_Params, workerConfig
 	return args, nil
 }
 
-func (t *testRun) isClientTest() (bool, error) {
-	isClient, ok := isClientTest[t.test.ExecutionEnvironment]
+func (t *run) isClientTest() (bool, error) {
+	isClient, ok := isClientTest[t.invocation.Test.ExecutionEnvironment]
 	if !ok {
-		return false, errors.Reason("unknown exec environment %s", t.test.ExecutionEnvironment).Err()
+		return false, errors.Reason("unknown exec environment %s", t.invocation.Test.ExecutionEnvironment).Err()
 	}
 	return isClient, nil
 }
@@ -122,13 +122,13 @@ func (a *attempt) complete() bool {
 }
 
 // NewTaskSet creates a new TaskSet.
-func NewTaskSet(tests []*build_api.AutotestTest, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker) *TaskSet {
-	testRuns := make([]*testRun, len(tests))
+func NewTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker) *TaskSet {
+	testRuns := make([]*run, len(tests))
 	for i, test := range tests {
-		testRuns[i] = &testRun{test: test}
+		testRuns[i] = &run{invocation: test}
 	}
 	return &TaskSet{
-		testRuns:     testRuns,
+		runs:         testRuns,
 		params:       params,
 		workerConfig: workerConfig,
 	}
@@ -155,7 +155,7 @@ var isClientTest = map[build_api.AutotestTest_ExecutionEnvironment]bool{
 }
 
 func (r *TaskSet) launchAll(ctx context.Context, swarming swarming.Client) error {
-	for _, testRun := range r.testRuns {
+	for _, testRun := range r.runs {
 		if err := r.launchSingle(ctx, swarming, testRun); err != nil {
 			return err
 		}
@@ -163,23 +163,23 @@ func (r *TaskSet) launchAll(ctx context.Context, swarming swarming.Client) error
 	return nil
 }
 
-func (r *TaskSet) launchSingle(ctx context.Context, swarming swarming.Client, testRun *testRun) error {
+func (r *TaskSet) launchSingle(ctx context.Context, swarming swarming.Client, testRun *run) error {
 	args, err := testRun.RequestArgs(r.params, r.workerConfig)
 	if err != nil {
-		return errors.Annotate(err, "launch test named %s", testRun.test.Name).Err()
+		return errors.Annotate(err, "launch test named %s", testRun.invocation.Test.Name).Err()
 	}
 
 	req, err := request.New(args)
 	if err != nil {
-		return errors.Annotate(err, "launch test named %s", testRun.test.Name).Err()
+		return errors.Annotate(err, "launch test named %s", testRun.invocation.Test.Name).Err()
 	}
 
 	resp, err := swarming.CreateTask(ctx, req)
 	if err != nil {
-		return errors.Annotate(err, "launch test named %s", testRun.test.Name).Err()
+		return errors.Annotate(err, "launch test named %s", testRun.invocation.Test.Name).Err()
 	}
 
-	logging.Infof(ctx, "Launched test named %s as task %s", testRun.test.Name, swarming.GetTaskURL(resp.TaskId))
+	logging.Infof(ctx, "Launched test named %s as task %s", testRun.invocation.Test.Name, swarming.GetTaskURL(resp.TaskId))
 
 	testRun.attempts = append(testRun.attempts, &attempt{taskID: resp.TaskId})
 	return nil
@@ -203,7 +203,7 @@ func (r *TaskSet) wait(ctx context.Context, swarming swarming.Client, gf isolate
 func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.GetterFactory) (complete bool, err error) {
 	complete = true
 
-	for _, testRun := range r.testRuns {
+	for _, testRun := range r.runs {
 		latestAttempt := testRun.attempts[len(testRun.attempts)-1]
 		if latestAttempt.complete() {
 			continue
@@ -224,7 +224,7 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.G
 		}
 		if shouldRetry {
 			complete = false
-			logging.Debugf(ctx, "retrying test %s", testRun.test.Name)
+			logging.Debugf(ctx, "retrying test %s", testRun.invocation.Test.Name)
 			if err := r.launchSingle(ctx, client, testRun); err != nil {
 				return false, errors.Annotate(err, "tick for task %s: retry test", latestAttempt.taskID).Err()
 			}
@@ -275,7 +275,7 @@ func (r *TaskSet) fetchResults(ctx context.Context, a *attempt, client swarming.
 // shouldRetry computes if the given testRun should be retried.
 //
 // This will panic if the testRun has never been launched.
-func (r *TaskSet) shouldRetry(testRun *testRun) (bool, error) {
+func (r *TaskSet) shouldRetry(testRun *run) (bool, error) {
 	if r.params.Retry == nil {
 		return false, nil
 	}
@@ -286,7 +286,7 @@ func (r *TaskSet) shouldRetry(testRun *testRun) (bool, error) {
 	if max != 0 && r.retries >= max {
 		return false, nil
 	}
-	if !testRun.test.AllowRetries {
+	if !testRun.invocation.Test.AllowRetries {
 		return false, nil
 	}
 	attempts := len(testRun.attempts)
@@ -294,7 +294,7 @@ func (r *TaskSet) shouldRetry(testRun *testRun) (bool, error) {
 		return false, errors.Reason("should retry: can't retry a never-tried test").Err()
 	}
 	// Allow up to MaxRetries + 1 total attempts of a given test.
-	if attempts > int(testRun.test.MaxRetries) {
+	if attempts > int(testRun.invocation.Test.MaxRetries) {
 		return false, nil
 	}
 	latestAttempt := testRun.attempts[attempts-1]
@@ -427,7 +427,7 @@ var taskStateToLifeCycle = map[jsonrpc.TaskState]test_platform.TaskState_LifeCyc
 // TaskSet.
 func (r *TaskSet) Response(swarming swarming.URLer) *steps.ExecuteResponse {
 	resp := &steps.ExecuteResponse{}
-	resp.TaskResults = toTaskResults(r.testRuns, swarming)
+	resp.TaskResults = toTaskResults(r.runs, swarming)
 
 	// TODO(akeshet): Compute overall execution task state.
 	return resp
