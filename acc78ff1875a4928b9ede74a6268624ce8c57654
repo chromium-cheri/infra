@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5169fc8f_a02524b2",
+        "filename": "appengine/monorail/tools/ml/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-25T04:27:15Z",
+      "side": 1,
+      "message": "Should this job name be comp_trainer_...?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 21
+      },
+      "revId": "acc78ff1875a4928b9ede74a6268624ce8c57654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96d5ff8f_b3261bdb",
+        "filename": "appengine/monorail/tools/ml/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-25T04:27:15Z",
+      "side": 1,
+      "message": "Can you indent this as well?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 37
+      },
+      "revId": "acc78ff1875a4928b9ede74a6268624ce8c57654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c5cd58_9ae369ac",
+        "filename": "appengine/monorail/tools/ml/Makefile",
+        "patchSetId": 3
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-25T04:27:15Z",
+      "side": 1,
+      "message": "I was able to run tf2_train_local_spam, but for this one I get the error:\n\n    FileNotFoundError: [Errno 2] No such file or directory: \u0027./stopwords.txt\u0027\n\nThe ways to fix this I can think of are:\n- Make the file opening in trainer2/top_words.py relative\n- Wrap this command in (cd trainer2 \u0026\u0026 python3 ./task.py ...)\n- Turn stopwords.txt into stopwords.py that contains a python list of the words",
+      "range": {
+        "startLine": 158,
+        "startChar": 0,
+        "endLine": 168,
+        "endChar": 25
+      },
+      "revId": "acc78ff1875a4928b9ede74a6268624ce8c57654",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
