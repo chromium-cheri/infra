@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "d27302f7_eac6c416",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-25T21:50:10Z",
+      "side": 1,
+      "message": "I still don\u0027t understand what this is saying. What does \"integration overrides the default behavior\" mean? Are you saying that the \"swarming configuration\" in a build overrides the \"swarming\" field in cr-buildbucket.cfg? I don\u0027t know what \"integration\" and \"default behavior\" refer to.",
+      "parentUuid": "a59301c2_510dfdab",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94f581b5_6272545f",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -178,6 +202,24 @@
     },
     {
       "key": {
+        "uuid": "568c945d_fff223e2",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-25T21:50:10Z",
+      "side": 1,
+      "message": "I had this assumption in Python Machine Provider, with a module-level constant calling app_identity.get_application_id and it seemed to work. I\u0027m not sure what global state is needed to call this, get_application_id is only looking at os.environ. Shouldn\u0027t that be static for the entire lifetime of the program?\n\nI\u0027m not insisting.",
+      "parentUuid": "cc300e96_8764332f",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1754b67_a95451e6",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -248,6 +290,24 @@
     },
     {
       "key": {
+        "uuid": "276261f4_d8b1e680",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-25T21:50:10Z",
+      "side": 1,
+      "message": "How is top-level X \u003d fn() additional complexity? Regardless, the reason is that you\u0027re using this as a const in multiple places. I\u0027m not insisting.",
+      "parentUuid": "5cbfaeb8_05a9eac1",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "180b3623_c1ecaa90",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -280,6 +340,24 @@
       "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5a517e2_70c96543",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-25T21:50:10Z",
+      "side": 1,
+      "message": "That\u0027s my point, test_dimensions_and_cache_fallback is testing compute_task_def. Anyways whatever.",
+      "parentUuid": "f781bcf9_f8a97d30",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -327,6 +405,30 @@
       "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5b26ab1_3d6ffae3",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-25T21:50:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f2f02fb9_e328f675",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 29
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -409,6 +511,24 @@
       "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec8d00ff_704638ea",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-25T21:50:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "42c187a6_3929f047",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
