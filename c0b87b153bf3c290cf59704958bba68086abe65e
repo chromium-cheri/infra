@@ -22,6 +22,30 @@
       "revId": "c0b87b153bf3c290cf59704958bba68086abe65e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20ff11af_36870643",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-25T17:34:10Z",
+      "side": 1,
+      "message": "I believe it is. I tested without the comma and I am getting a type error",
+      "parentUuid": "7f3206d1_57e58aab",
+      "range": {
+        "startLine": 219,
+        "startChar": 38,
+        "endLine": 219,
+        "endChar": 39
+      },
+      "revId": "c0b87b153bf3c290cf59704958bba68086abe65e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
