@@ -4,7 +4,7 @@
 
 // TODO(juliacordero): Handle pRPC errors with a FE page
 
-import {LitElement, html} from 'lit-element';
+import {LitElement, html, css} from 'lit-element';
 import {store, connectStore} from 'elements/reducers/base.js';
 import * as issue from 'elements/reducers/issue.js';
 import * as project from 'elements/reducers/project.js';
@@ -15,13 +15,19 @@ import './mr-grid.js';
 
 export class MrGridPage extends connectStore(LitElement) {
   render() {
+    const doneLoading = this.progress === 1;
     return html`
       <div id="grid-area">
         <mr-grid-controls
+          title='${Math.round(this.progress * 100)}%'
           .queryParams=${this.queryParams}
           .customIssueProperties=${this.fields}
           .issueCount=${this.issues.length}>
         </mr-grid-controls>
+        <progress
+          value=${this.progress}
+          ?hidden=${doneLoading}
+        ></progress>
         <br>
         <mr-grid
           .issues=${this.issues}
@@ -43,6 +49,8 @@ export class MrGridPage extends connectStore(LitElement) {
       userDisplayName: {type: String},
       issues: {type: Array},
       fields: {type: Array},
+      fetchingIssueList: {type: Boolean},
+      progress: {type: Number},
     };
   };
 
@@ -50,19 +58,45 @@ export class MrGridPage extends connectStore(LitElement) {
     super();
     this.issues = [];
     this.fields = [];
+    this.fetchingIssueList = false;
+    this.progress = 0;
   };
 
   updated(changedProperties) {
     if (changedProperties.has('projectName') ||
         changedProperties.has('queryParams')) {
-      store.dispatch(issue.fetchIssueList(this.queryParams, this.projectName));
+      store.dispatch(issue.fetchIssueList(this.queryParams, this.projectName, {maxItems: 1}, 6));
       store.dispatch(project.fetchFieldsList(this.projectName));
     }
   }
 
   stateChanged(state) {
     this.issues = (issue.issueList(state) || []);
+    this.fetchingIssueList =
+      issue.requests(state).fetchIssueList.requesting;
+    if (this.fetchingIssueList) {
+      this.progress = (issue.issueProgress(state) || 0);
+    }
     this.fields = (project.fieldsList(state) || []);
+  }
+
+  static get styles() {
+    return css `
+      progress {
+        background-color: white;
+        border: 1px solid var(--chops-gray-300);
+        width: 25%;
+        visibility: visible;
+        margin-left: 1.5em;
+      }
+      ::-webkit-progress-bar {
+        background-color: white;
+      }
+      progress::-webkit-progress-value {
+        transition: width 1s;
+        background-color: var(--chops-gray-300);
+      }
+    `;
   }
 };
 customElements.define('mr-grid-page', MrGridPage);
