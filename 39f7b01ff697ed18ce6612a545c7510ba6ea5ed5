@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ccdc137b_988ca7e9",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-25T21:50:27Z",
+      "side": 1,
+      "message": "Nit: I think this if check is probably not necessary since the rendering code already handles whether the progress is displayed or not based on its value.",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "39f7b01ff697ed18ce6612a545c7510ba6ea5ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a2cc8c9a_1104d159",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-25T21:50:27Z",
+      "side": 1,
+      "message": "Nit: spaces between?",
+      "range": {
+        "startLine": 744,
+        "startChar": 18,
+        "endLine": 744,
+        "endChar": 19
+      },
+      "revId": "39f7b01ff697ed18ce6612a545c7510ba6ea5ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "333026f6_531271a0",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-25T21:50:27Z",
+      "side": 1,
+      "message": "If you want, you can have a nested describe() function in a test suite that has its own beforeEach and afterEach. If you do that, then you can create and restore the stubs for both of these tests in the beforeEach and afterEach, to avoid having to do that multiple times in the test code.",
+      "range": {
+        "startLine": 372,
+        "startChar": 4,
+        "endLine": 372,
+        "endChar": 52
+      },
+      "revId": "39f7b01ff697ed18ce6612a545c7510ba6ea5ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec2602da_cc8a8c28",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-25T21:50:27Z",
+      "side": 1,
+      "message": "I didn\u0027t actually realize you could do this haha. I\u0027ve been using Promises for return values in PRPC stubs myself because await waits for a Promise to finish. But I think await *does* work even if the value being awaited for is not a promise, so this is actually a trick that could simplify our test code.",
+      "range": {
+        "startLine": 398,
+        "startChar": 35,
+        "endLine": 398,
+        "endChar": 76
+      },
+      "revId": "39f7b01ff697ed18ce6612a545c7510ba6ea5ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

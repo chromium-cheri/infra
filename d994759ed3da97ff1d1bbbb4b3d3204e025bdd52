@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "a2490243_ec9f7fb8",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-25T21:50:27Z",
+      "side": 1,
+      "message": "SG, I think blue is a good color. The color you have right now is fine if you want to keep it. You could try using --chops-blue-700 since we use that for a lot of accent colors on the site. \n\nThose blues are from the 2014 Material Design color palette ( https://material.io/design/color/#color-theme-creation ), so you can also try other blues from that palette as well.",
+      "parentUuid": "dac45720_7bbc7d6a",
+      "range": {
+        "startLine": 26,
+        "startChar": 8,
+        "endLine": 26,
+        "endChar": 17
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "da3abc49_8020c87d",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
         "patchSetId": 8
@@ -393,6 +417,30 @@
       "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "28c5abbd_a69a6461",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-25T21:50:27Z",
+      "side": 1,
+      "message": "I think it\u0027s okay to assume that maxCalls will be used to set the limit. That way, if we want to increase the limit later, there would only be one value we have to change (maxCalls).",
+      "parentUuid": "d21fc4c7_7e3334a4",
+      "range": {
+        "startLine": 723,
+        "startChar": 58,
+        "endLine": 723,
+        "endChar": 62
+      },
+      "revId": "d994759ed3da97ff1d1bbbb4b3d3204e025bdd52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
