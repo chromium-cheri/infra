@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "226131b6_89707b31",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-25T23:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccdc137b_988ca7e9",
+      "range": {
+        "startLine": 77,
+        "startChar": 4,
+        "endLine": 77,
+        "endChar": 33
+      },
+      "revId": "39f7b01ff697ed18ce6612a545c7510ba6ea5ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a2cc8c9a_1104d159",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "39f7b01ff697ed18ce6612a545c7510ba6ea5ed5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6a55a8c_b09f7d27",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 744,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-25T23:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2cc8c9a_1104d159",
+      "range": {
+        "startLine": 744,
+        "startChar": 18,
+        "endLine": 744,
+        "endChar": 19
+      },
+      "revId": "39f7b01ff697ed18ce6612a545c7510ba6ea5ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "96055b49_8b252618",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-25T23:09:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "333026f6_531271a0",
+      "range": {
+        "startLine": 372,
+        "startChar": 4,
+        "endLine": 372,
+        "endChar": 52
+      },
+      "revId": "39f7b01ff697ed18ce6612a545c7510ba6ea5ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ec2602da_cc8a8c28",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
         "patchSetId": 13
@@ -82,6 +154,30 @@
       "writtenOn": "2019-07-25T21:50:27Z",
       "side": 1,
       "message": "I didn\u0027t actually realize you could do this haha. I\u0027ve been using Promises for return values in PRPC stubs myself because await waits for a Promise to finish. But I think await *does* work even if the value being awaited for is not a promise, so this is actually a trick that could simplify our test code.",
+      "range": {
+        "startLine": 398,
+        "startChar": 35,
+        "endLine": 398,
+        "endChar": 76
+      },
+      "revId": "39f7b01ff697ed18ce6612a545c7510ba6ea5ed5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5e9e63ae_b80737d5",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-25T23:09:10Z",
+      "side": 1,
+      "message": "Aw! I am so glad :)",
+      "parentUuid": "ec2602da_cc8a8c28",
       "range": {
         "startLine": 398,
         "startChar": 35,
