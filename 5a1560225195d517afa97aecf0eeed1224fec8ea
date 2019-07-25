@@ -22,6 +22,30 @@
       "revId": "5a1560225195d517afa97aecf0eeed1224fec8ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f8253d59_a922ee67",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-25T21:47:30Z",
+      "side": 1,
+      "message": "That\u0027s ok! Thanks for helping me through it!",
+      "parentUuid": "f118878f_b7182cbe",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "5a1560225195d517afa97aecf0eeed1224fec8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
