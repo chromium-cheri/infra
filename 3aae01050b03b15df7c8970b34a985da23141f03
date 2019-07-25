@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c080137a_d8f699a1",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-25T23:56:45Z",
+      "side": 1,
+      "message": "Can\u0027t you do this block outside the transaction too? You can prepare entities in the same loop as L220 and just Put them here.",
+      "revId": "3aae01050b03b15df7c8970b34a985da23141f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
