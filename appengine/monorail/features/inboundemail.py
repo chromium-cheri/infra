@@ -195,6 +195,29 @@ class InboundEmail(webapp2.RequestHandler):
 
     return None
 
+  def FindAlertIssue(self, cnxn, project_id, incident_label):
+    """Find the existing alert issue created with the incident label."""
+    label_id = self.services.config.LookupLabelID(
+        cnxn, project_id, incident_label)
+    if not label_id:
+      return None
+    issue_ids = self.services.issue.GetIIDsByLabelIDs(
+        cnxn, [label_id], project_id, None)
+
+    # There should always be only one issue for a given incident ID.
+    # If there are more than one issues, there is a bug in this module.
+    # If a new notification with the same incident ID is sent, it should result
+    # in a new comment posted into the existing issue.
+    #
+    # Or, issues were manually modified to have the same incident ID, or by
+    # another program. In any cases, the latest issue should have been used.
+    # - An engineer may close a still-active issue by mistake.
+    # - A closed incident may be re-opned.
+    issues = self.services.issue.GetIssues(cnxn, issue_ids)
+    if issues:
+      return max(issues, key=(lambda issue: issue.modified_timestamp))
+    return None
+
   def ProcessAlert(
       self, cnxn, project, project_addr, from_addr, auth,
       subject, body, incident_id, label=None):
@@ -253,59 +276,27 @@ class InboundEmail(webapp2.RequestHandler):
     mc = monorailcontext.MonorailContext(self.services, auth=auth, cnxn=cnxn)
     mc.LookupLoggedInUserPerms(project)
     with work_env.WorkEnv(mc, self.services) as we:
-      updated_issue = None
+      alert_issue = None
       owner_id = None
-
       if incident_id:
         incident_label = 'Incident-Id-' + incident_id
         labels.add(incident_label)
-
-        label_id = self.services.config.LookupLabelID(
+        alert_issue = self.FindAlertIssue(
             cnxn, project.project_id, incident_label)
 
-        if label_id:
-          issue_ids = self.services.issue.GetIIDsByLabelIDs(
-              cnxn, [label_id], project.project_id, None)
-
-          issues, _ = self.services.issue.GetOpenAndClosedIssues(
-              cnxn, issue_ids)
-
-          latest_issue = None
-          # Find the most recently modified open issue.
-          for issue in issues:
-            if not latest_issue:
-              latest_issue = issue
-            elif issue.modified_timestamp > latest_issue.modified_timestamp:
-              latest_issue = issue
-
-          if latest_issue:
-            updated_issue = latest_issue
-            # Find all comments on the issue by the current user.
-            comments = self.services.issue.GetComments(cnxn,
-                issue_id=[updated_issue.issue_id], commenter_id=[auth.user_id])
-
-            # Timestamp for 24 hours ago in seconds from epoch.
-            yesterday = int(time.time()) - 24 * 60 * 60
-
-            for comment in comments:
-              # Stop early if we find a comment created in the last 24 hours.
-              if comment.timestamp > yesterday:
-                  logging.info('Alert fired again with incident id: %s',
-                      incident_id)
-                  return None
-
-            # Add a reply to the existing issue for this incident.
-            self.services.issue.CreateIssueComment(
-                cnxn, updated_issue, auth.user_id, formatted_body)
-
-      if not updated_issue:
-        updated_issue, _ = we.CreateIssue(
+      if alert_issue:
+        # Add a reply to the existing issue for this incident.
+        self.services.issue.CreateIssueComment(
+            cnxn, alert_issue, auth.user_id, formatted_body)
+      else:
+        # Cireate a new issue for this incident.
+        alert_issue, _ = we.CreateIssue(
             project.project_id, subject, status, owner_id,
             cc_ids, list(labels), [], component_ids, formatted_body)
 
       # Update issue using commands.
       lines = body.strip().split('\n')
-      uia = commitlogcommands.UpdateIssueAction(updated_issue.local_id)
+      uia = commitlogcommands.UpdateIssueAction(alert_issue.local_id)
       commands_found = uia.Parse(
           cnxn, project.project_name, auth.user_id, lines,
           self.services, strip_quoted_lines=True)
