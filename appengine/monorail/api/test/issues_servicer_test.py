@@ -215,7 +215,8 @@ class IssuesServicerTest(unittest.TestCase):
     patcher = patch(
         'search.frontendsearchpipeline.FrontendSearchPipeline',
         spec=True, visible_results=[self.issue_1, self.issue_2],
-        users_by_id=users_by_id, harmonized_config=config)
+        users_by_id=users_by_id, harmonized_config=config,
+        pagination=type('obj', (object,), {'total_count' : 2}))
     mock_pipeline = patcher.start()
     mock_pipeline.SearchForIIDs = Mock()
     mock_pipeline.MergeAndSortIssues = Mock()
