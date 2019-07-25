@@ -45,16 +45,23 @@ class AnalysisAPITest(wf_testcase.TestCase):
     build.input.gitiles_commit.project = 'project/name'
     build.input.gitiles_commit.ref = 'ref/heads/master'
     build.input.gitiles_commit.id = gitiles_commit_id
-    build.create_time.FromDatetime(self.create_time)
-    build.start_time.FromDatetime(self.create_time + timedelta(minutes=1))
-    build.end_time.FromDatetime(self.create_time + timedelta(minutes=30))
+    create_time = self.create_time + timedelta(
+        hours=build_number - self.build_number)
+    build.create_time.FromDatetime(create_time)
+    build.start_time.FromDatetime(create_time + timedelta(minutes=1))
+    build.end_time.FromDatetime(create_time + timedelta(minutes=30))
     return build
 
   def _GetBuildInfo(self, build_number):
     return {
-        'id': 8000000000000 + build_number,
-        'number': build_number,
-        'commit_id': 'git_sha_%d' % build_number
+        'id':
+            8000000000000 + build_number,
+        'number':
+            build_number,
+        'commit_id':
+            'git_sha_%d' % build_number,
+        'create_time':
+            self.create_time + timedelta(hours=build_number - self.build_number)
     }
 
   def setUp(self):

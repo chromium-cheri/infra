@@ -15,7 +15,7 @@ from services import git
 
 
 def _GetEarlierBuild(build1, build2):
-  if (not build1 or (build2 and build1['number'] > build2['number'])):
+  if (not build1 or (build2 and build1['create_time'] > build2['create_time'])):
     return build2
   return build1
 
@@ -60,7 +60,9 @@ class AnalysisAPI(object):
               'first_failed_build': {
                 'id': 8765432109,
                 'number': 123,
-                'commit_id': 654321
+                'commit_id': 654321,
+                'create_time': datetime(2019, 1, 1),
+
               },
               'last_passed_build': None,
               'properties': {
@@ -70,7 +72,8 @@ class AnalysisAPI(object):
           'first_failed_build': {
             'id': 8765432109,
             'number': 123,
-            'commit_id': 654321
+            'commit_id': 654321,
+            'create_time': datetime(2019, 1, 1),
           },
           'last_passed_build': None,
           'properties': {
@@ -102,7 +105,8 @@ class AnalysisAPI(object):
             'last_passed_build': {
               'id': 8765432109,
               'number': 122,
-              'commit_id': 'git_sha1'
+              'commit_id': 'git_sha1',
+              'create_time': datetime(2019, 1, 1),
             },
           },
         },
@@ -111,7 +115,8 @@ class AnalysisAPI(object):
           # analyzed passed.
           'id': 8765432108,
           'number': 121,
-          'commit_id': 'git_sha0'
+          'commit_id': 'git_sha0',
+          'create_time': datetime(2019, 1, 1),
         }
       }
     """
@@ -151,7 +156,8 @@ class AnalysisAPI(object):
               'first_failed_build': {
                 'id': 8765432109,
                 'number': 123,
-                'commit_id': 654321
+                'commit_id': 654321,
+              'create_time': datetime(2019, 1, 1),
               },
               'last_passed_build': None,
               'properties': {
@@ -161,7 +167,8 @@ class AnalysisAPI(object):
           'first_failed_build': {
             'id': 8765432109,
             'number': 123,
-            'commit_id': 654321
+            'commit_id': 654321,
+            'create_time': datetime(2019, 1, 1),
           },
           'last_passed_build': None,
           'properties': {
@@ -186,7 +193,8 @@ class AnalysisAPI(object):
               'first_failed_build': {
                 'id': 8765432109,
                 'number': 123,
-                'commit_id': 654321
+                'commit_id': 654321,
+                'create_time': datetime(2019, 1, 1),
               },
               'last_passed_build': None,
               'properties': {}
@@ -196,7 +204,8 @@ class AnalysisAPI(object):
           'first_failed_build': {
             'id': 8765432109,
             'number': 123,
-            'commit_id': 654321
+            'commit_id': 654321,
+            'create_time': datetime(2019, 1, 1),
           },
           'last_passed_build': None
         },
@@ -292,7 +301,8 @@ class AnalysisAPI(object):
                 'first_failed_build': {
                   'id': 8765432109,
                   'number': 123,
-                  'commit_id': 654321
+                  'commit_id': 654321,
+                  'create_time': datetime(2019, 1, 1),
                 },
                 'last_passed_build': None,
                 'properties': {
@@ -304,7 +314,8 @@ class AnalysisAPI(object):
             'first_failed_build': {
               'id': 8765432109,
               'number': 123,
-              'commit_id': 654321
+              'commit_id': 654321,
+              'create_time': datetime(2019, 1, 1),
             },
             'last_passed_build': None,
             'properties': {
@@ -317,8 +328,8 @@ class AnalysisAPI(object):
     project_api = projects.GetProjectAPI(luci_project)
     assert project_api, 'Unsupported project {}'.format(luci_project)
 
-    # Gets previous builds, the builds are sorted by build number in descending
-    # order.
+    # Gets previous builds, the builds are sorted by build create_time in
+    # descending order.
     # No steps info in each build considering the response size.
     # Requests to buildbucket for each failed build separately.
     search_builds_response = buildbucket_client.SearchV2BuildsOnBuilder(
@@ -337,7 +348,8 @@ class AnalysisAPI(object):
       prev_build_info = {
           'id': prev_build.id,
           'number': prev_build.number,
-          'commit_id': prev_build.input.gitiles_commit.id
+          'commit_id': prev_build.input.gitiles_commit.id,
+          'create_time': prev_build.create_time.ToDatetime()
       }
 
       if prev_build.status == common_pb2.SUCCESS:
@@ -416,7 +428,8 @@ class AnalysisAPI(object):
                 'first_failed_build': {
                   'id': 8765432109,
                   'number': 123,
-                  'commit_id': 654321
+                  'commit_id': 654321,
+                  'create_time': datetime(2019, 1, 1),
                 },
                 'last_passed_build': None,
                 'properties': {
@@ -428,7 +441,8 @@ class AnalysisAPI(object):
             'first_failed_build': {
               'id': 8765432109,
               'number': 123,
-              'commit_id': 654321
+              'commit_id': 654321,
+              'create_time': datetime(2019, 1, 1),
             },
             'last_passed_build': None,
             'properties': {
@@ -448,7 +462,8 @@ class AnalysisAPI(object):
             'last_passed_build': {
               'id': 8765432109,
               'number': 122,
-              'commit_id': 'git_sha1'
+              'commit_id': 'git_sha1',
+              'create_time': datetime(2019, 1, 1),
             },
           },
         },
@@ -457,7 +472,8 @@ class AnalysisAPI(object):
           # analyzed passed.
           'id': 8765432108,
           'number': 121,
-          'commit_id': 'git_sha0'
+          'commit_id': 'git_sha0',
+          'create_time': datetime(2019, 1, 1),
         }
       }
     """
@@ -534,14 +550,16 @@ class AnalysisAPI(object):
               'last_passed_build': {
                 'id': 8765432109,
                 'number': 122,
-                'commit_id': 'git_sha1'
+                'commit_id': 'git_sha1',
+                'create_time': datetime(2019, 1, 1),
               },
             },
           },
           'last_passed_build': {
             'id': 8765432109,
             'number': 122,
-            'commit_id': 'git_sha1'
+            'commit_id': 'git_sha1',
+            'create_time': datetime(2019, 1, 1),
           }
         }
       failures_with_existing_group (dict): Failures with their failure group id.
@@ -633,14 +651,16 @@ class AnalysisAPI(object):
               'last_passed_build': {
                 'id': 8765432109,
                 'number': 122,
-                'commit_id': 'git_sha1'
+                'commit_id': 'git_sha1',
+                'create_time': datetime(2019, 1, 1),
               },
             },
           },
           'last_passed_build': {
             'id': 8765432109,
             'number': 122,
-            'commit_id': 'git_sha1'
+            'commit_id': 'git_sha1',
+            'create_time': datetime(2019, 1, 1),
           }
         }
 
@@ -679,14 +699,16 @@ class AnalysisAPI(object):
             'last_passed_build': {
               'id': 8765432109,
               'number': 122,
-              'commit_id': 'git_sha1'
+              'commit_id': 'git_sha1',
+              'create_time': datetime(2019, 1, 1),
             },
           },
         },
         'last_passed_build': {
           'id': 8765432109,
           'number': 122,
-          'commit_id': 'git_sha1'
+          'commit_id': 'git_sha1',
+          'create_time': datetime(2019, 1, 1),
         }
       }
     """
@@ -726,14 +748,16 @@ class AnalysisAPI(object):
               'last_passed_build': {
                 'id': 8765432109,
                 'number': 122,
-                'commit_id': 'git_sha1'
+                'commit_id': 'git_sha1',
+                'create_time': datetime(2019, 1, 1),
               },
             },
           },
           'last_passed_build': {
             'id': 8765432109,
             'number': 122,
-            'commit_id': 'git_sha1'
+            'commit_id': 'git_sha1',
+            'create_time': datetime(2019, 1, 1),
           }
         }
       should_group_failures (bool): Project config for if failures should be

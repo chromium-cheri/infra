@@ -34,6 +34,8 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
     self.builder = BuilderID(
         project='chromeos', bucket='postsubmit', builder='builder-postsubmit')
 
+    self.create_time = datetime(2019, 3, 27)
+
     self.group_build_id = 8000000000189
     self.group_build = LuciFailedBuild.Create(
         luci_project=self.context.luci_project_name,
@@ -59,6 +61,8 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
     build.input.gitiles_commit.project = 'project/name'
     build.input.gitiles_commit.ref = 'ref/heads/master'
     build.input.gitiles_commit.id = 'git_sha'
+    build.create_time.FromDatetime(self.create_time)
+
     return build
 
   def _CreateBuildbucketBuildForCompile(
@@ -231,7 +235,8 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
                     'first_failed_build': {
                         'id': build_id,
                         'number': build_number,
-                        'commit_id': 'git_sha'
+                        'commit_id': 'git_sha',
+                        'create_time': self.create_time,
                     },
                     'last_passed_build': None,
                 },
@@ -239,7 +244,8 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
             'first_failed_build': {
                 'id': build_id,
                 'number': build_number,
-                'commit_id': 'git_sha'
+                'commit_id': 'git_sha',
+                'create_time': self.create_time,
             },
             'last_passed_build': None,
         },
@@ -313,7 +319,8 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
     last_passed_build_info = {
         'id': 8000000000121,
         'number': 121,
-        'commit_id': 'git_sha_121'
+        'commit_id': 'git_sha_121',
+        'create_time': self.create_time,
     }
 
     output_target1 = json.dumps({
@@ -357,7 +364,8 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
     last_passed_build_info = {
         'id': 8000000000121,
         'number': 121,
-        'commit_id': 'git_sha_121'
+        'commit_id': 'git_sha_121',
+        'create_time': self.create_time,
     }
 
     first_failures_in_current_build = {
@@ -411,7 +419,8 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
     last_passed_build_info = {
         'id': 8000000000121,
         'number': 121,
-        'commit_id': 'git_sha_121'
+        'commit_id': 'git_sha_121',
+        'create_time': self.create_time,
     }
 
     first_failures_in_current_build = {

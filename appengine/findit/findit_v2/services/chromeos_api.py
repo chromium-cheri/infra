@@ -138,7 +138,8 @@ class ChromeOSProjectAPI(ProjectAPI):
     build_info = {
         'id': build.id,
         'number': build.number,
-        'commit_id': build.input.gitiles_commit.id
+        'commit_id': build.input.gitiles_commit.id,
+        'create_time': build.create_time.ToDatetime()
     }
 
     build_compile_failure_output = self._GetFailureOutput(

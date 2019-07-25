@@ -35,7 +35,8 @@ class ProjectAPI(object):  # pragma: no cover.
               'first_failed_build': {
                 'id': 8765432109,
                 'number': 123,
-                'commit_id': 654321
+                'commit_id': 654321,
+                'create_time': datetime(2019, 1, 1),
               },
               'last_passed_build': None,
               'properties': {
@@ -85,7 +86,8 @@ class ProjectAPI(object):  # pragma: no cover.
           'first_failed_build': {
             'id': 8765432109,
             'number': 123,
-            'commit_id': 654321
+            'commit_id': 654321,
+            'create_time': datetime(2019, 1, 1),
           },
           'last_passed_build': None
           'properties': None,
@@ -149,7 +151,8 @@ class ProjectAPI(object):  # pragma: no cover.
             'last_passed_build': {
               'id': 8765432109,
               'number': 122,
-              'commit_id': 'git_sha1'
+              'commit_id': 'git_sha1',
+              'create_time': datetime(2019, 1, 1),
             },
           },
         },
@@ -158,7 +161,8 @@ class ProjectAPI(object):  # pragma: no cover.
           # analyzed passed.
           'id': 8765432108,
           'number': 121,
-          'commit_id': 'git_sha0'
+          'commit_id': 'git_sha0',
+          'create_time': datetime(2019, 1, 1),
         }
       }
     """
