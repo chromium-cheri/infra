@@ -16,6 +16,24 @@
       "revId": "ce5c3d080a8ff76d287bc0af31f085fc5e05191c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bf11022_f5ab2fe4",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-25T17:18:13Z",
+      "side": 1,
+      "message": "Yeah, I tried both.\n\nI used to use dedent when the text is complicate, for example: https://cs.chromium.org/chromium/infra/appengine/findit/services/issue_generator.py?q\u003ddedent+file:%5Einfra/appengine/findit/+package:%5Echromium$\u0026dr\u003dC\u0026l\u003d35.\n\nBut for simple text, I feel like directly using \"\" is even simpler.",
+      "parentUuid": "ecaf2049_c2bf07a5",
+      "revId": "ce5c3d080a8ff76d287bc0af31f085fc5e05191c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
