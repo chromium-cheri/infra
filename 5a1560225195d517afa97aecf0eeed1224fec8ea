@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f118878f_b7182cbe",
+        "filename": "appengine/monorail/api/test/issues_servicer_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-25T21:39:32Z",
+      "side": 1,
+      "message": "This might break if the arguments change positions, and it\u0027s not very clear to read. So I think it\u0027s better if we don\u0027t test this.\nSorry about that.",
+      "range": {
+        "startLine": 231,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 0
+      },
+      "revId": "5a1560225195d517afa97aecf0eeed1224fec8ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
