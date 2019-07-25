@@ -207,8 +207,21 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 	if err := ds.Get(c, request); err != nil {
 		return errors.Reason("failed to get AnalyzeRequest entity (run ID: %d): %v", req.RunId, err).Err()
 	}
-	var selections []*track.CommentSelection
+	selections, err := createCommentSelections(c, request, comments)
+	// Even on error, createCommentSelections is expected to return
+	// a slice of CommentSelection that may be used below.
+	if err != nil {
+		logging.Warningf(c, "Error creating comment selections: %v", err)
+	}
+	if len(selections) != len(comments) {
+		return errors.Reason("unexpected number of selections").Err()
+	}
 	numSelectedComments := 0
+	for _, s := range selections {
+		if s.Included {
+			numSelectedComments++
+		}
+	}
 
 	// Now that all prerequisite data was loaded, run the mutations in a transaction.
 	if err := ds.RunInTransaction(c, func(c context.Context) (err error) {
@@ -216,27 +229,18 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 		// and CommentSelection entities.
 		if len(comments) > 0 {
 			if err = ds.Put(c, comments); err != nil {
-				return errors.Annotate(err, "failed to add Comment entries").Err()
+				return errors.Annotate(err, "failed to add Comment entities ").Err()
 			}
-			entities := make([]interface{}, 0, len(comments)*2)
-			selections, err = createCommentSelections(c, request, comments)
-			if err != nil {
-				logging.Warningf(c, "Error creating comment selections: %v", err)
-				// On error still write the comment selections which specify they
-				// were not included.
-			}
-			for i, comment := range comments {
+			var feedbacks []*track.CommentFeedback
+			for _, comment := range comments {
 				commentKey := ds.KeyForObj(c, comment)
-				entities = append(entities, []interface{}{
-					selections[i],
-					&track.CommentFeedback{ID: 1, Parent: commentKey},
-				}...)
-				if selections[i].Included {
-					numSelectedComments++
-				}
+				feedbacks = append(feedbacks, &track.CommentFeedback{ID: 1, Parent: commentKey})
 			}
-			if err := ds.Put(c, entities); err != nil {
-				return errors.Annotate(err, "failed to add CommentSelection/CommentFeedback entries").Err()
+			if err := ds.Put(c, feedbacks); err != nil {
+				return errors.Annotate(err, "failed to add CommentFeedback entries").Err()
+			}
+			if err := ds.Put(c, selections); err != nil {
+				return errors.Annotate(err, "failed to add CommentSelection entries").Err()
 			}
 			// Monitor comment count per category.
 			commentCount.Set(c, int64(len(comments)), functionName, platformName)
