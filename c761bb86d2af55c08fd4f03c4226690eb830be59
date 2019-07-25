@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e7cd3d95_e092d0f0",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "https://chromium.googlesource.com/infra/luci/luci-go/+/master/buildbucket/proto/common.proto#55",
+      "parentUuid": "b86bb310_955e8ddb",
+      "range": {
+        "startLine": 8,
+        "startChar": 15,
+        "endLine": 8,
+        "endChar": 30
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3176309b_7fb183f9",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a59301c2_510dfdab",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "clarified that this is in cr-buildbucket.cfg. There is only one \"swarming\" field.",
+      "parentUuid": "3176309b_7fb183f9",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "a27e25ef_37fab857",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "answered in the file",
+      "parentUuid": "94f581b5_6272545f",
+      "range": {
+        "startLine": 14,
+        "startChar": 49,
+        "endLine": 14,
+        "endChar": 73
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5cd32e5f_37b916ff",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -85,6 +157,24 @@
       "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc300e96_8764332f",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "are you suggesting to initialize _PUBSUB_TOPIC during method initializations? this assumes that appengine global state is initialized by the time the python module is initialized. I am not sure it is a safe assumption. I\u0027ve inlined _PUBSUB_TOPIC instead. It is not used anywhere else",
+      "parentUuid": "5cd32e5f_37b916ff",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +195,24 @@
     },
     {
       "key": {
+        "uuid": "aca258f1_6bbb8fe0",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "replaced with iannucci. I don\u0027t think filing a bug for each such thing would be very valuable.",
+      "parentUuid": "c1754b67_a95451e6",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c4f0105e_7e64970e",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -116,6 +224,24 @@
       "writtenOn": "2019-07-24T22:12:33Z",
       "side": 1,
       "message": "Could set a global for this this too, but it\u0027s just os.getenv without any further string ops.",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cbfaeb8_05a9eac1",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "what would be a justification for this additional complexity?",
+      "parentUuid": "c4f0105e_7e64970e",
       "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -139,6 +265,24 @@
     },
     {
       "key": {
+        "uuid": "f781bcf9_f8a97d30",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "this is tested by test_dimensions_and_cache_fallback?",
+      "parentUuid": "180b3623_c1ecaa90",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9067d5b8_33a6a075",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -150,6 +294,30 @@
       "writtenOn": "2019-07-24T22:12:33Z",
       "side": 1,
       "message": "IIUC each dimension\u0027s expiration seconds matches one of the cache wait times. Is that true? I assume whatever is true has been validated somewhere?",
+      "range": {
+        "startLine": 212,
+        "startChar": 9,
+        "endLine": 212,
+        "endChar": 29
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2f02fb9_e328f675",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "no, the opposite: each cache wait time corresponds to one dimension expiration. But there may be non-cache dimension expirations too, e.g.if someone specifies a dimension with an expiration.\n\nyes, i\u0027m just moving code around. This isn\u0027t new code.",
+      "parentUuid": "9067d5b8_33a6a075",
       "range": {
         "startLine": 212,
         "startChar": 9,
@@ -185,6 +353,30 @@
     },
     {
       "key": {
+        "uuid": "76e8da4a_fdb30c1c",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "this is a swarming limitation. Added a comment",
+      "parentUuid": "6c975e1f_80e63db1",
+      "range": {
+        "startLine": 245,
+        "startChar": 22,
+        "endLine": 245,
+        "endChar": 23
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "296b9837_a12ab109",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -196,6 +388,24 @@
       "writtenOn": "2019-07-24T22:12:33Z",
       "side": 1,
       "message": "Why, is some other code somewhere setting build.proto.scheduling_timeout.seconds incorrectly?",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42c187a6_3929f047",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "Not sure. M-A wrote this code (see L366 on the left), there is no comment and M-A is on vacation.",
+      "parentUuid": "296b9837_a12ab109",
       "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -216,6 +426,24 @@
       "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "740e0261_bd767938",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-25T02:08:22Z",
+      "side": 1,
+      "message": "same here. I think this is a premature optimization",
+      "parentUuid": "e71ded05_14541e38",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
