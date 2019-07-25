@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7725d3a9_6b020fb3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/api/fleet/v1/inventory.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 491,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-25T17:56:12Z",
+      "side": 1,
+      "message": "Add [deprecated \u003d true] if it\u0027s truly deprecated.",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 491,
+        "endChar": 30
+      },
+      "revId": "c00450274c7f190602c411ef7b93da7101d88082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa962189_333077d2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-25T17:56:12Z",
+      "side": 1,
+      "message": "I assume we\u0027re getting rid of newInvCache eventually? If yes, add a TODO somewhere.\nIf no, newGlobalInvCache and newInvCache should probably share some code as they share most of the non-boilerplate logic.",
+      "range": {
+        "startLine": 153,
+        "startChar": 0,
+        "endLine": 153,
+        "endChar": 77
+      },
+      "revId": "c00450274c7f190602c411ef7b93da7101d88082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9462f6c0_69c7ee87",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-25T17:56:12Z",
+      "side": 1,
+      "message": "This sounds strange in the queen world. Mention that the \"drone\" is fake and/or that the real assignment is delegated to the queen.",
+      "range": {
+        "startLine": 218,
+        "startChar": 22,
+        "endLine": 218,
+        "endChar": 48
+      },
+      "revId": "c00450274c7f190602c411ef7b93da7101d88082",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
