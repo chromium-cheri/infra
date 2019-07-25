@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3ec2bc39_29d909b2",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-25T22:39:14Z",
+      "side": 1,
+      "message": "Why not still call them test runs - \"run\" is ambiguous? It\u0027s still the case that one invocation \u003d one \"autotest test\".",
+      "range": {
+        "startLine": 38,
+        "startChar": 17,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "a3758a457d312aef226e8fca1f66cbca88c4a7f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
