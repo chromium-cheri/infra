@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d058861_033232f3",
+        "filename": "appengine/monorail/tools/ml/trainer2/top_words.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-25T17:56:50Z",
+      "side": 1,
+      "message": "\u003e map/filter on lambda could be replaced by comprehension.\n\u003e To disable, add: # pylint: disable\u003ddeprecated-lambda\n\nPlease Fix",
+      "parentUuid": "d6647e5f_1499541a",
+      "revId": "a3bd51779423ed284d29b82b5c7cc972b7c0f802",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
