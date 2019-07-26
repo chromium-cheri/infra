@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8efa7b75_721bcb14",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-26T02:07:42Z",
+      "side": 1,
+      "message": "Same here, \n  return step_metadata.get(\n      \u0027canonical_step_name\u0027) if step_metadata else step_name.split()[0]",
+      "range": {
+        "startLine": 503,
+        "startChar": 51,
+        "endLine": 503,
+        "endChar": 60
+      },
+      "revId": "ffed6c218a8a991a6a7548cb3442fca678f8b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9821c179_977cfd54",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-26T02:07:42Z",
+      "side": 1,
+      "message": "Could you do me a favor and fallback to step_name.split()[0] instead?",
+      "range": {
+        "startLine": 525,
+        "startChar": 51,
+        "endLine": 525,
+        "endChar": 60
+      },
+      "revId": "ffed6c218a8a991a6a7548cb3442fca678f8b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "841c88f3_db7cd391",
+        "filename": "appengine/findit/services/test/flake_util_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-26T02:07:42Z",
+      "side": 1,
+      "message": "Did you add this empty line? Or it\u0027s automatically added when you run make format?",
+      "revId": "ffed6c218a8a991a6a7548cb3442fca678f8b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c1114e1_c6af8b1f",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-26T02:07:42Z",
+      "side": 1,
+      "message": "Nit: trailing space.",
+      "range": {
+        "startLine": 30,
+        "startChar": 32,
+        "endLine": 30,
+        "endChar": 34
+      },
+      "revId": "ffed6c218a8a991a6a7548cb3442fca678f8b7a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
