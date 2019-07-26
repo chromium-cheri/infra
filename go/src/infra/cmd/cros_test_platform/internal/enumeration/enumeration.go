@@ -25,7 +25,7 @@ func GetForTests(metadata *api.AutotestTestMetadata, tests []*test_platform.Requ
 			for _, a := range autotestTests {
 				if a.Name == h.Autotest.Name {
 					invs = append(invs, &steps.EnumerationResponse_AutotestInvocation{
-						Test: a,
+						Test:     a,
 						TestArgs: h.Autotest.TestArgs,
 					})
 					// Autotest test names are unique, so bail out of searching

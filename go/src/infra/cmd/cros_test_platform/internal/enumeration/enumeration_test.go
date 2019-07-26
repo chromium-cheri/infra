@@ -45,7 +45,7 @@ func TestGetForTests(t *testing.T) {
 
 func TestGetForTestsWithArgs(t *testing.T) {
 	var cases = []struct {
-		testArgs string
+		testArgs   string
 		expectArgs string
 	}{
 		{"foo-test-args", "foo-test-args"},
@@ -53,7 +53,7 @@ func TestGetForTestsWithArgs(t *testing.T) {
 	}
 	m := &api.AutotestTestMetadata{}
 	addTestMetadata(m, "foo-test")
-	for _, c := range cases{
+	for _, c := range cases {
 		tests, err := enumeration.GetForTests(m, []*test_platform.Request_Test{
 			{Harness: &test_platform.Request_Test_Autotest_{Autotest: &test_platform.Request_Test_Autotest{Name: "foo-test", TestArgs: c.testArgs}}}})
 		if len(tests) != 1 {
@@ -67,7 +67,6 @@ func TestGetForTestsWithArgs(t *testing.T) {
 			t.Errorf("expected test args %s, got %s", c.expectArgs, tests[0].TestArgs)
 		}
 	}
-
 
 }
 
