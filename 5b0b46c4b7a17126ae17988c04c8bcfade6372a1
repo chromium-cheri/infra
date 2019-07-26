@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "43fb2a75_e7c048cf",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T17:58:22Z",
+      "side": 1,
+      "message": "i think you wanted to switch this to startTime? this refactoring CL seems to be the perfect place to do it",
+      "range": {
+        "startLine": 18,
+        "startChar": 40,
+        "endLine": 18,
+        "endChar": 46
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6afc2c8b_4446e624",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T17:58:22Z",
+      "side": 1,
+      "message": "nit: space before (, consistent with L50\nsame below",
+      "range": {
+        "startLine": 35,
+        "startChar": 21,
+        "endLine": 35,
+        "endChar": 22
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0af3249a_b18fa006",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T17:58:22Z",
+      "side": 1,
+      "message": "not sure why this additional level of nesting is needed. Wouldn\u0027t it be simpler to inline \"failures\"?\n\ni would understand if \"failures\" was a list, or if the same structure was used in some other place. Is it?",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4c14762_ddd4844f",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T17:58:22Z",
+      "side": 1,
+      "message": "the ids generated for Failure objects are not deterministic. Do I understand correctly that \n- this happens outside of a transaction\n- if this fails, a lower frame in the stack retries the whole thing\n- if this partially failed (some failures were created and some or not), or if this succeeded, but we have an exception later, THEN we have orphaned Failure entities in the data store, not referenced by anything, and DO NOT query for failures\n\nit is possible that this is a common problem in Findit code and we shouldn\u0027t solve it in this CL",
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed09c3c9_a4b8eb1d",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T17:58:22Z",
+      "side": 1,
+      "message": "do we assume here that prev_build_info points to a *passed* build? should at least assert that it is passed, and ideally mention that in the doc string, or rename the param to clearly communicate that it must be green?",
+      "range": {
+        "startLine": 238,
+        "startChar": 65,
+        "endLine": 238,
+        "endChar": 80
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
