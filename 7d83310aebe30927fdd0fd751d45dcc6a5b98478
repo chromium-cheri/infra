@@ -70,6 +70,30 @@
       "revId": "7d83310aebe30927fdd0fd751d45dcc6a5b98478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55a04e79_f02be88c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-26T23:51:20Z",
+      "side": 1,
+      "message": "c.TaskName says it specifies the name to be used for the swarming task that runs the suite. That concept is orthogonal to buildbucket operation. (in fact, the swarming tasks that buildbucket creates seem to be their entire own namespace, and can\u0027t be specified by this tool).",
+      "parentUuid": "08e2b814_c066cc16",
+      "range": {
+        "startLine": 68,
+        "startChar": 10,
+        "endLine": 68,
+        "endChar": 28
+      },
+      "revId": "7d83310aebe30927fdd0fd751d45dcc6a5b98478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
