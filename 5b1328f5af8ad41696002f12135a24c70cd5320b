@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6d17e474_c0c0462e",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 11
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-26T21:54:20Z",
+      "side": 1,
+      "message": "Confirmed behavior by deploying to dev and checking in https://chromium-review.googlesource.com/c/playground/gerrit-tricium/+/1710606, removing this debug logging",
+      "range": {
+        "startLine": 467,
+        "startChar": 0,
+        "endLine": 473,
+        "endChar": 46
+      },
+      "revId": "5b1328f5af8ad41696002f12135a24c70cd5320b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
