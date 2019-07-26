@@ -48,6 +48,29 @@
     },
     {
       "key": {
+        "uuid": "382107df_8f60795f",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-26T21:56:13Z",
+      "side": 1,
+      "message": "(after testing) I don\u0027t think the update_time is being set correctly for me, all the rows in IssueSnapshotsToUpdate are 4294967295 for me.\n\nFull table:\n\n  MariaDB [monorail]\u003e select * from IssueSnapshotsToUpdate;\n  +------+----------+--------------+-------------+\n  | id   | issue_id | period_start | update_time |\n  +------+----------+--------------+-------------+\n  |  442 |        3 |   1559150712 |  4294967295 |\n  |  447 |        3 |   1559152686 |  4294967295 |\n  |  449 |        3 |   1559152865 |  4294967295 |\n  |  452 |        3 |   1559152924 |  4294967295 |\n  +------+----------+--------------+-------------+\n  4 rows in set (0.00 sec)\n\n(the number of rows and IDs are correct, just the update_time seems incorrect?)",
+      "range": {
+        "startLine": 12,
+        "startChar": 64,
+        "endLine": 12,
+        "endChar": 75
+      },
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "11532c0f_bfdbd720",
         "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
         "patchSetId": 2
