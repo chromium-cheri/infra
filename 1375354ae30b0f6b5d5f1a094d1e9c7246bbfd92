@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "464fd22a_31f6ff21",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-26T21:25:27Z",
+      "side": 1,
+      "message": "Nit: the logging convention now is \n\n\n    logging.error(\n        (\u0027Failed to obtain canonical_step_name for step: %s in build id: %s. \u0027\n         \u0027Fall back to use step_name.split()[0].\u0027, step_name, build_id)",
+      "range": {
+        "startLine": 246,
+        "startChar": 0,
+        "endLine": 248,
+        "endChar": 75
+      },
+      "revId": "1375354ae30b0f6b5d5f1a094d1e9c7246bbfd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aaf348d3_f2e55003",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-26T21:25:27Z",
+      "side": 1,
+      "message": "We\u0027ll need to use (builder_name, step_name) to generate the key to platform.\n\nSo this function should have builder_name in the argument list.",
+      "range": {
+        "startLine": 575,
+        "startChar": 0,
+        "endLine": 575,
+        "endChar": 49
+      },
+      "revId": "1375354ae30b0f6b5d5f1a094d1e9c7246bbfd92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
