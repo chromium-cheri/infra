@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "683fbbe8_5f17419a",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-26T21:50:51Z",
+      "side": 1,
+      "message": "Can you expand a tiny bit more on this? Like maybe:\n\n  Update all IssueSnapshot rows that incorrectly have their period_end set to the maximum value 4294967295. For all affected rows, this script updates their period_end to be",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e2b94dc1_5a279b42",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-26T21:50:51Z",
+      "side": 1,
+      "message": "You can link it like:\n\n-- Bug: crbug.com/monorail/6020",
+      "range": {
+        "startLine": 8,
+        "startChar": 3,
+        "endLine": 8,
+        "endChar": 73
+      },
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11532c0f_bfdbd720",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-26T21:50:51Z",
+      "side": 1,
+      "message": "Since this is such a huge SQL query, could you please add some comments in here to explain what\u0027s supposed to be happening? Like for this line you could add:\n\n  -- Get the latest period_start for all snapshots by issue_id\n\nMaybe one comment per SELECT statement might be nice?",
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b6a83938_6d7e325a",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-26T21:50:51Z",
+      "side": 1,
+      "message": "This should also delete the IssueSnapshotsToUpdate table when finished",
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
