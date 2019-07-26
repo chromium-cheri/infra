@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "63a7b81c_d3f12ae9",
+        "filename": "appengine/monorail/tools/backfill-delete-duplicate-issue-snapshots.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-26T20:00:02Z",
+      "side": 1,
+      "message": "Can you add a little description of what this script is supposed to accomplish and link to the bug?",
+      "revId": "887b614d6946e993968c096029b66119b88927e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "137ff14d_45a5574f",
+        "filename": "appengine/monorail/tools/backfill-delete-duplicate-issue-snapshots.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-26T20:00:02Z",
+      "side": 1,
+      "message": "Is there a way to accomplish this without these two temporary tables? It\u0027d be a bit more elegant that way.",
+      "range": {
+        "startLine": 8,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 111
+      },
+      "revId": "887b614d6946e993968c096029b66119b88927e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12729eee_11c0a266",
+        "filename": "appengine/monorail/tools/backfill-delete-duplicate-issue-snapshots.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-26T20:00:02Z",
+      "side": 1,
+      "message": "Are these being deleted? It looks like this script is just updating snapshots?",
+      "range": {
+        "startLine": 10,
+        "startChar": 12,
+        "endLine": 10,
+        "endChar": 34
+      },
+      "revId": "887b614d6946e993968c096029b66119b88927e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
