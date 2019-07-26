@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ad1b8520_a800c51c",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-26T23:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "683fbbe8_5f17419a",
+      "range": {
+        "startLine": 7,
+        "startChar": 3,
+        "endLine": 7,
+        "endChar": 38
+      },
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e2b94dc1_5a279b42",
         "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6e87e895_8ff5bd78",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-26T23:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2b94dc1_5a279b42",
+      "range": {
+        "startLine": 8,
+        "startChar": 3,
+        "endLine": 8,
+        "endChar": 73
+      },
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "93b3135d_508cc88f",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-26T23:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "382107df_8f60795f",
+      "range": {
+        "startLine": 12,
+        "startChar": 64,
+        "endLine": 12,
+        "endChar": 75
+      },
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "11532c0f_bfdbd720",
         "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
         "patchSetId": 2
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "ad28daf1_5e8d255d",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-26T23:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11532c0f_bfdbd720",
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b6a83938_6d7e325a",
         "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
         "patchSetId": 2
@@ -102,6 +192,24 @@
       "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "56f0274a_5c5d0adf",
+        "filename": "appengine/monorail/tools/backfill-update-duplicate-issue-snapshots.sql",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-26T23:35:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b6a83938_6d7e325a",
+      "revId": "b5829b974708c9398ad29f040bb3a9bf7bfc05f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
