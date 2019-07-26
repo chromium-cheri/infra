@@ -108,6 +108,248 @@
       "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bccaefa7_290ef283",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "nvm, it is an internal function",
+      "parentUuid": "ed09c3c9_a4b8eb1d",
+      "range": {
+        "startLine": 238,
+        "startChar": 65,
+        "endLine": 238,
+        "endChar": 80
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1b6acfbc_c6d8c81e",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "nit: trailing comma",
+      "range": {
+        "startLine": 340,
+        "startChar": 56,
+        "endLine": 340,
+        "endChar": 57
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fa6b98f_f32fe53a",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "FWIU, if we encounter at least one situation where we need to go back, we will always go back\n\nshould need_go_back\u003dFalse be INSIDE the loop, in the beginning?",
+      "range": {
+        "startLine": 395,
+        "startChar": 13,
+        "endLine": 395,
+        "endChar": 25
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9a9a8ef5_c80a085a",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 403,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "boundary",
+      "range": {
+        "startLine": 403,
+        "startChar": 75,
+        "endLine": 403,
+        "endChar": 80
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e394bc1e_78ac4d0a",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 476,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "i didn\u0027t understand this comment",
+      "range": {
+        "startLine": 475,
+        "startChar": 8,
+        "endLine": 476,
+        "endChar": 17
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f983804_98cfda15",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "nit: consider reducing indentation by inverting the condition and using \"continue\",",
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "354bc09b_cc504a9b",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "nit: please extract to a variable and reuse in L571",
+      "range": {
+        "startLine": 569,
+        "startChar": 30,
+        "endLine": 570,
+        "endChar": 29
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "db45799e_3102bc3f",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "nit: trailing comma",
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45925e7f_1de26a97",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "did you mean failures_without_existing_group?\n\nthe intention seems to be to take min of step_failure[\u0027last_passed_build\u0027]",
+      "range": {
+        "startLine": 583,
+        "startChar": 16,
+        "endLine": 583,
+        "endChar": 47
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "365c217e_a3831785",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 708,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "this can be simpler\n\nreturn [\n  f for f in failure_entities\n  if f.GetFailureIdentifier() in first_failures.get(f.step_ui_name, [])\n]",
+      "range": {
+        "startLine": 699,
+        "startChar": 4,
+        "endLine": 708,
+        "endChar": 23
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3634b1f_10a1e5eb",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 749,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T20:53:25Z",
+      "side": 1,
+      "message": "to analyze.",
+      "range": {
+        "startLine": 749,
+        "startChar": 32,
+        "endLine": 749,
+        "endChar": 59
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
