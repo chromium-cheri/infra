@@ -48,6 +48,30 @@
     },
     {
       "key": {
+        "uuid": "bff0019c_f42ed0a5",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-26T01:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4751829_9de2fee7",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 60
+      },
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12b495b7_3f2edebe",
         "filename": "appengine/findit/services/step_util.py",
         "patchSetId": 2
@@ -71,6 +95,30 @@
     },
     {
       "key": {
+        "uuid": "266e6158_a748bda2",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-26T01:44:26Z",
+      "side": 1,
+      "message": "No worries! Simple change :)",
+      "parentUuid": "12b495b7_3f2edebe",
+      "range": {
+        "startLine": 481,
+        "startChar": 4,
+        "endLine": 481,
+        "endChar": 42
+      },
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d691881f_929e3667",
         "filename": "appengine/findit/services/step_util.py",
         "patchSetId": 2
@@ -85,6 +133,24 @@
       "revId": "122d27405b8a945041230b175f5965279594e896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ecaa421_cc8cd077",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 547,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-26T01:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d691881f_929e3667",
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +177,30 @@
     },
     {
       "key": {
+        "uuid": "4354c8c7_77e3a4e0",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 552,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-26T01:44:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8e8c736_bf570b7d",
+      "range": {
+        "startLine": 552,
+        "startChar": 0,
+        "endLine": 552,
+        "endChar": 58
+      },
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4d483d3d_a4c702e7",
         "filename": "appengine/findit/services/step_util.py",
         "patchSetId": 2
@@ -125,6 +215,24 @@
       "revId": "122d27405b8a945041230b175f5965279594e896",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "006e0d6f_40cb8af8",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 587,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-07-26T01:44:26Z",
+      "side": 1,
+      "message": "After discussing with chanli@, we decided to make the change directly to the current NormalizeStepName function in Flake.py. However, the flake analysis pipeline still relies on buildbot info/master name. Therefore we kept the previous function as Legacy and made changes to dependencies as needed (all the new files added since previous upload). A bug has been filed to remove this (crbug.com/987718).",
+      "parentUuid": "4d483d3d_a4c702e7",
+      "revId": "122d27405b8a945041230b175f5965279594e896",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
