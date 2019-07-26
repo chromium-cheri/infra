@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "fcda0c7d_129c5d34",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-26T21:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0b477a_1e6f8a78",
+      "revId": "2923444ab0d60269f559adba4fddc2d3e8974ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "776e3937_0c75a2db",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
         "patchSetId": 2
@@ -30,6 +48,30 @@
       "writtenOn": "2019-07-26T21:48:06Z",
       "side": 1,
       "message": "What\u0027s this for?",
+      "range": {
+        "startLine": 112,
+        "startChar": 16,
+        "endLine": 112,
+        "endChar": 20
+      },
+      "revId": "2923444ab0d60269f559adba4fddc2d3e8974ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "852e607b_a18822d5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-26T21:59:25Z",
+      "side": 1,
+      "message": "This was for testing. I tried to find an easy way to stub page.js for testing, and this was the best I could come up with for now. \n\nTotally open to suggestions if you know better ways to handle this problem. \n\nThe fundamental issue is that page is imported locally into each file that uses it, so the instance of page that this component is using is exposed to the tests through this variable. \n\nAdded a comment about this in the code.",
+      "parentUuid": "776e3937_0c75a2db",
       "range": {
         "startLine": 112,
         "startChar": 16,
@@ -56,6 +98,24 @@
       "revId": "2923444ab0d60269f559adba4fddc2d3e8974ee0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b13e797_6ec7c18a",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-26T21:59:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a6c0eff1_ede0b053",
+      "revId": "2923444ab0d60269f559adba4fddc2d3e8974ee0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
