@@ -1,0 +1,4180 @@
+{
+	"builder_name": "infra-try-frontend",
+	"build_number": "1564112599842",
+	"interrupted": false,
+	"num_failures_by_type": {
+		"FAIL": 2,
+		"PASS": 555
+	},
+	"path_delimiter": "/",
+	"seconds_since_epoch": 1564112600.329,
+	"tests": {
+		"autolink": {
+			"crbug component functions": {
+				"Extract crbug project and local ids": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120257,
+					"end": 1564113120266,
+					"time": 9
+				},
+				"Extract crbug default project name": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120266,
+					"end": 1564113120267,
+					"time": 1
+				},
+				"Extract crbug passed project name is ignored": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120267,
+					"end": 1564113120267,
+					"time": 0
+				},
+				"Replace crbug with found components": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120267,
+					"end": 1564113120268,
+					"time": 1
+				},
+				"Replace crbug with found components, with comment": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120268,
+					"end": 1564113120269,
+					"time": 1
+				},
+				"Replace crbug with default project_name": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120269,
+					"end": 1564113120269,
+					"time": 0
+				},
+				"Replace crbug incomplete responses": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120269,
+					"end": 1564113120270,
+					"time": 1
+				},
+				"Replace crbug passed project name is ignored": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120270,
+					"end": 1564113120270,
+					"time": 0
+				},
+				"Replace crbug with no found components": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120270,
+					"end": 1564113120270,
+					"time": 0
+				},
+				"Replace crbug with no issue summary": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120270,
+					"end": 1564113120271,
+					"time": 1
+				}
+			},
+			"regular tracker component functions": {
+				"Extract tracker projects and local ids": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120271,
+					"end": 1564113120271,
+					"time": 0
+				},
+				"Replace tracker refs.": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120272,
+					"end": 1564113120272,
+					"time": 0
+				},
+				"Replace tracker refs mixed case refs.": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120272,
+					"end": 1564113120273,
+					"time": 1
+				}
+			},
+			"user email component functions": {
+				"Extract user email": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120273,
+					"end": 1564113120273,
+					"time": 0
+				},
+				"Replace existing user.": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120273,
+					"end": 1564113120274,
+					"time": 1
+				},
+				"Replace non-existent user.": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120274,
+					"end": 1564113120274,
+					"time": 0
+				}
+			},
+			"full url component functions.": {
+				"test full link regex string": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120275,
+					"end": 1564113120275,
+					"time": 0
+				},
+				"Replace URL existing http": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120275,
+					"end": 1564113120276,
+					"time": 1
+				},
+				"Replace URL with short-link as substring": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120276,
+					"end": 1564113120276,
+					"time": 0
+				},
+				"Replace URL with email as substring": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120276,
+					"end": 1564113120276,
+					"time": 0
+				}
+			},
+			"shorthand url component functions.": {
+				"Short link does not match URL with short-link as substring": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120277,
+					"end": 1564113120277,
+					"time": 0
+				},
+				"test short link regex string": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120277,
+					"end": 1564113120277,
+					"time": 0
+				},
+				"test numeric short link regex string": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120277,
+					"end": 1564113120278,
+					"time": 1
+				},
+				"test implied link regex string": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120278,
+					"end": 1564113120278,
+					"time": 0
+				},
+				"Replace URL plain text": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120278,
+					"end": 1564113120279,
+					"time": 1
+				},
+				"Replace short link existing http": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120279,
+					"end": 1564113120279,
+					"time": 0
+				},
+				"Replace short-link plain text": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120279,
+					"end": 1564113120280,
+					"time": 1
+				},
+				"Replace short-link plain text initial characters": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120280,
+					"end": 1564113120280,
+					"time": 0
+				},
+				"Replace URL short link": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120280,
+					"end": 1564113120281,
+					"time": 1
+				},
+				"Replace URL numeric short link": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120281,
+					"end": 1564113120281,
+					"time": 0
+				}
+			},
+			"versioncontrol component functions.": {
+				"test git hash regex": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120282,
+					"end": 1564113120282,
+					"time": 0
+				},
+				"test svn regex": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120282,
+					"end": 1564113120282,
+					"time": 0
+				},
+				"replace revision refs plain text": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120282,
+					"end": 1564113120283,
+					"time": 1
+				},
+				"replace revision refs plain text different template": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120283,
+					"end": 1564113120283,
+					"time": 0
+				}
+			},
+			"markupAutolinks tests": {
+				"empty string does not cause error": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120283,
+					"end": 1564113120284,
+					"time": 1
+				},
+				"no nested autolinking": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120284,
+					"end": 1564113120285,
+					"time": 1
+				},
+				"URLs are autolinked": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120285,
+					"end": 1564113120285,
+					"time": 0
+				},
+				"different component types are correctly linked": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120285,
+					"end": 1564113120286,
+					"time": 1
+				},
+				"Invalid issue refs do not get linked": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120286,
+					"end": 1564113120286,
+					"time": 0
+				},
+				"Only existing issues get linked": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120286,
+					"end": 1564113120287,
+					"time": 1
+				},
+				"multilined bolds are not bolded": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120287,
+					"end": 1564113120288,
+					"time": 1
+				},
+				"comments are correctly linked": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120288,
+					"end": 1564113120288,
+					"time": 0
+				},
+				"comments that should not be linked": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120289,
+					"end": 1564113120289,
+					"time": 0
+				},
+				"issue/comment that should be linked": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120289,
+					"end": 1564113120289,
+					"time": 0
+				},
+				"issue/comment that should not be linked": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120289,
+					"end": 1564113120290,
+					"time": 1
+				}
+			},
+			"getReferencedArtifacts": {
+				"filters invalid issue refs": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113120290,
+					"end": 1564113120294,
+					"time": 4
+				}
+			}
+		},
+		"mr-activity-table": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120303,
+				"end": 1564113120305,
+				"time": 2
+			},
+			"no comments makes empty activity array": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120305,
+				"end": 1564113120311,
+				"time": 6
+			},
+			"activity array handles old comments": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120312,
+				"end": 1564113120317,
+				"time": 5
+			}
+		},
+		"mr-day-icon": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120318,
+				"end": 1564113120319,
+				"time": 1
+			}
+		},
+		"mr-comment-table": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120319,
+				"end": 1564113120320,
+				"time": 1
+			}
+		},
+		"mr-profile-page": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120320,
+				"end": 1564113120320,
+				"time": 0
+			}
+		},
+		"chops-autocomplete": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120321,
+				"end": 1564113120322,
+				"time": 1
+			},
+			"registers child input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120322,
+				"end": 1564113120366,
+				"time": 44
+			},
+			"completeValue sets input value": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120429,
+				"end": 1564113120431,
+				"time": 2
+			},
+			"completeValue can run a custom replacer": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120502,
+				"end": 1564113120504,
+				"time": 2
+			},
+			"completions render": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120512,
+				"end": 1564113120516,
+				"time": 4
+			},
+			"completions bold matched section when rendering": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120523,
+				"end": 1564113120525,
+				"time": 2
+			},
+			"showCompletions populates completions with matches": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120533,
+				"end": 1564113120535,
+				"time": 2
+			},
+			"showCompletions matches docs": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120547,
+				"end": 1564113120548,
+				"time": 1
+			},
+			"showCompletions caps completions at max": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120554,
+				"end": 1564113120555,
+				"time": 1
+			},
+			"hideCompletions hides completions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120573,
+				"end": 1564113120575,
+				"time": 2
+			},
+			"clicking completion completes it": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120581,
+				"end": 1564113120583,
+				"time": 2
+			},
+			"aria-activedescendant set based on selected option": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120601,
+				"end": 1564113120603,
+				"time": 2
+			},
+			"hovering over a completion selects it": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120607,
+				"end": 1564113120609,
+				"time": 2
+			},
+			"ArrowDown moves through completions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120623,
+				"end": 1564113120625,
+				"time": 2
+			},
+			"ArrowUp moves through completions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120633,
+				"end": 1564113120635,
+				"time": 2
+			},
+			"Enter completes with selected completion": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120640,
+				"end": 1564113120641,
+				"time": 1
+			},
+			"Escape hides completions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120650,
+				"end": 1564113120651,
+				"time": 1
+			}
+		},
+		"chops-button": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120678,
+				"end": 1564113120679,
+				"time": 1
+			},
+			"initial a11y": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120680,
+				"end": 1564113120712,
+				"time": 32
+			},
+			"chops-button can be disabled": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120719,
+				"end": 1564113120720,
+				"time": 1
+			}
+		},
+		"chops-checkbox": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120725,
+				"end": 1564113120725,
+				"time": 0
+			},
+			"clicking checkbox dispatches checked-change event": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120726,
+				"end": 1564113120728,
+				"time": 2
+			}
+		},
+		"mr-chip-input": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120733,
+				"end": 1564113120734,
+				"time": 1
+			},
+			"adding values creates chips": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120735,
+				"end": 1564113120739,
+				"time": 4
+			},
+			"immutable values render": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120748,
+				"end": 1564113120751,
+				"time": 3
+			},
+			"chip input is focused when chip is focused": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120758,
+				"end": 1564113120763,
+				"time": 5
+			},
+			"chip input is focused when add value input is focused": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120769,
+				"end": 1564113120770,
+				"time": 1
+			},
+			"clicking close button removes chip": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120775,
+				"end": 1564113120778,
+				"time": 3
+			},
+			"pressing left arrow key with chip focused changes focus": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120783,
+				"end": 1564113120788,
+				"time": 5
+			},
+			"pressing right arrow key with chip focused changes focus": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120796,
+				"end": 1564113120800,
+				"time": 4
+			},
+			"pressing left arrow key from input moves to last chip": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120804,
+				"end": 1564113120808,
+				"time": 4
+			},
+			"pressing backspace from input deletes last chip": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120814,
+				"end": 1564113120817,
+				"time": 3
+			},
+			"pressing backspace with chip focused deletes chip": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120822,
+				"end": 1564113120825,
+				"time": 3
+			},
+			"pressing backspace on last chip focuses add value input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120830,
+				"end": 1564113120832,
+				"time": 2
+			},
+			"input values with commas are turned into chips": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120838,
+				"end": 1564113120841,
+				"time": 3
+			},
+			"getValues finds trailing non-chip value": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120846,
+				"end": 1564113120848,
+				"time": 2
+			},
+			"undo restores old values": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120858,
+				"end": 1564113120860,
+				"time": 2
+			},
+			"undo stack caps at max size": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120870,
+				"end": 1564113120871,
+				"time": 1
+			}
+		},
+		"chops-chip": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120886,
+				"end": 1564113120887,
+				"time": 1
+			},
+			"icon is visible when defined": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120887,
+				"end": 1564113120888,
+				"time": 1
+			},
+			"clicking icon fires event": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120892,
+				"end": 1564113120893,
+				"time": 1
+			}
+		},
+		"chops-collapse": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120901,
+				"end": 1564113120902,
+				"time": 1
+			},
+			"toggling chops-collapse changes aria-hidden": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120902,
+				"end": 1564113120902,
+				"time": 0
+			}
+		},
+		"chops-dialog": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120902,
+				"end": 1564113120903,
+				"time": 1
+			},
+			"chops-dialog is visible when open": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120903,
+				"end": 1564113120905,
+				"time": 2
+			}
+		},
+		"chops-snackbar": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120910,
+				"end": 1564113120911,
+				"time": 1
+			},
+			"hides after timeout": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120911,
+				"end": 1564113120913,
+				"time": 2
+			},
+			"hides when closed": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120919,
+				"end": 1564113120920,
+				"time": 1
+			}
+		},
+		"chops-timestamp-helpers": {
+			"standardTime": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120924,
+				"end": 0,
+				"time": -1564113120924
+			},
+			"standardTimeShort": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120927,
+				"end": 0,
+				"time": -1564113120927
+			},
+			"relativeTime future": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120928,
+				"end": 0,
+				"time": -1564113120928
+			},
+			"relativeTime past": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120928,
+				"end": 234234000,
+				"time": -1563878886928
+			}
+		},
+		"chops-timestamp": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120929,
+				"end": 0,
+				"time": -1564113120929
+			},
+			"changing timestamp changes date": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120930,
+				"end": 0,
+				"time": -1564113120930
+			},
+			"parses ISO dates": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120938,
+				"end": 0,
+				"time": -1564113120938
+			},
+			"invalid timestamp format": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120957,
+				"end": 0,
+				"time": -1564113120957
+			},
+			"short time renders shorter time": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120959,
+				"end": 0,
+				"time": -1564113120959
+			}
+		},
+		"chops-toggle": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120969,
+				"end": 1564113120970,
+				"time": 1
+			},
+			"clicking toggle dispatches checked-change event": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120970,
+				"end": 1564113120972,
+				"time": 2
+			}
+		},
+		"mr-bulk-approval-update": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120976,
+				"end": 1564113120977,
+				"time": 1
+			},
+			"_computeIssueRefs: missing information": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120977,
+				"end": 1564113120978,
+				"time": 1
+			},
+			"_computeIssueRefs: normal": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120978,
+				"end": 1564113120979,
+				"time": 1
+			},
+			"fetchApprovals: applicable fields exist": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113120979,
+				"end": 1564113120983,
+				"time": 4
+			},
+			"fetchApprovals: applicable fields dont exist": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121025,
+				"end": 1564113121026,
+				"time": 1
+			},
+			"save: normal": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121051,
+				"end": 1564113121056,
+				"time": 5
+			},
+			"save: no updates": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121071,
+				"end": 1564113121074,
+				"time": 3
+			}
+		},
+		"mr-crbug-link": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121088,
+				"end": 1564113121088,
+				"time": 0
+			},
+			"In prod, link to crbug.com with project name specified": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121089,
+				"end": 1564113121090,
+				"time": 1
+			},
+			"In prod, link to crbug.com with implicit project name": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121106,
+				"end": 1564113121107,
+				"time": 1
+			},
+			"does not redirects to approval page for regular issues": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121121,
+				"end": 1564113121122,
+				"time": 1
+			}
+		},
+		"mr-hotlist-link": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121145,
+				"end": 1564113121145,
+				"time": 0
+			}
+		},
+		"mr-issue-link": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121146,
+				"end": 1564113121146,
+				"time": 0
+			},
+			"strikethrough when closed": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121146,
+				"end": 1564113121148,
+				"time": 2
+			},
+			"shortens link text when short is true": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121158,
+				"end": 1564113121158,
+				"time": 0
+			},
+			"shows projectName only when different from global": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121159,
+				"end": 1564113121160,
+				"time": 1
+			},
+			"shows links for issues": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121175,
+				"end": 1564113121175,
+				"time": 0
+			},
+			"shows links for federated issues": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121188,
+				"end": 1564113121189,
+				"time": 1
+			},
+			"shows title when summary is defined": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121209,
+				"end": 1564113121210,
+				"time": 1
+			}
+		},
+		"mr-user-link": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121233,
+				"end": 1564113121234,
+				"time": 1
+			},
+			"no link when no userId and displayName is null value": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121235,
+				"end": 1564113121236,
+				"time": 1
+			},
+			"link when displayName": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121241,
+				"end": 1564113121243,
+				"time": 2
+			},
+			"link when userId": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121254,
+				"end": 1564113121255,
+				"time": 1
+			},
+			"show availability": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121273,
+				"end": 1564113121273,
+				"time": 0
+			},
+			"dont show availability": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121291,
+				"end": 1564113121292,
+				"time": 1
+			},
+			"show availability text": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121304,
+				"end": 1564113121305,
+				"time": 1
+			}
+		},
+		"mr-autocomplete": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121338,
+				"end": 1564113121339,
+				"time": 1
+			},
+			"sets properties based on vocabularies": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121339,
+				"end": 1564113121341,
+				"time": 2
+			}
+		},
+		"mr-code-font-toggle": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121354,
+				"end": 1564113121355,
+				"time": 1
+			},
+			"toggle font": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121355,
+				"end": 1564113121358,
+				"time": 3
+			}
+		},
+		"mr-attachment": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121368,
+				"end": 1564113121369,
+				"time": 1
+			},
+			"shows image thumbnail": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121370,
+				"end": 1564113121372,
+				"time": 2
+			},
+			"shows video thumbnail": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121377,
+				"end": 1564113121382,
+				"time": 5
+			},
+			"does not show image thumbnail if deleted": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121390,
+				"end": 1564113121391,
+				"time": 1
+			},
+			"does not show video thumbnail if deleted": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121410,
+				"end": 1564113121412,
+				"time": 2
+			},
+			"deletes attachment": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121416,
+				"end": 1564113121418,
+				"time": 2
+			},
+			"undeletes attachment": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121442,
+				"end": 1564113121444,
+				"time": 2
+			},
+			"view link is not displayed if not given": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121489,
+				"end": 1564113121490,
+				"time": 1
+			},
+			"view link is displayed if given": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121504,
+				"end": 1564113121505,
+				"time": 1
+			},
+			"download link is not displayed if not given": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121520,
+				"end": 1564113121521,
+				"time": 1
+			},
+			"download link is displayed if given": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121538,
+				"end": 1564113121539,
+				"time": 1
+			}
+		},
+		"mr-comment-content": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121557,
+				"end": 1564113121558,
+				"time": 1
+			},
+			"does not render spurious spaces": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121559,
+				"end": 1564113121560,
+				"time": 1
+			}
+		},
+		"mr-description": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121570,
+				"end": 1564113121571,
+				"time": 1
+			},
+			"changes rendered description on select change": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121571,
+				"end": 1564113121574,
+				"time": 3
+			},
+			"hides selector when only one description": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121604,
+				"end": 1564113121606,
+				"time": 2
+			}
+		},
+		"mr-account-dropdown": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121617,
+				"end": 1564113121618,
+				"time": 1
+			}
+		},
+		"mr-dropdown": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121618,
+				"end": 1564113121619,
+				"time": 1
+			},
+			"toggle changes opened state": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121619,
+				"end": 1564113121620,
+				"time": 1
+			},
+			"clicking outside element closes menu": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121620,
+				"end": 1564113121620,
+				"time": 0
+			},
+			"items with handlers are handled": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121621,
+				"end": 1564113121624,
+				"time": 3
+			}
+		},
+		"mr-header": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121638,
+				"end": 1564113121648,
+				"time": 10
+			},
+			"presentationConfig renders": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121649,
+				"end": 1564113121656,
+				"time": 7
+			}
+		},
+		"mr-search-bar": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121672,
+				"end": 1564113121672,
+				"time": 0
+			},
+			"render user saved queries": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121673,
+				"end": 1564113121676,
+				"time": 3
+			},
+			"render project saved queries": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121686,
+				"end": 1564113121689,
+				"time": 3
+			},
+			"spell check is off for search bar": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121702,
+				"end": 1564113121704,
+				"time": 2
+			},
+			"search form submit": {
+				"submit prevents default": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121708,
+					"end": 1564113121712,
+					"time": 4
+				},
+				"submit uses default values when no form changes": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121721,
+					"end": 1564113121723,
+					"time": 2
+				},
+				"submit adds form values to url": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121736,
+					"end": 1564113121738,
+					"time": 2
+				},
+				"submit only keeps kept query params": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121757,
+					"end": 1564113121760,
+					"time": 3
+				}
+			}
+		},
+		"mr-issue-list": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121770,
+				"end": 1564113121771,
+				"time": 1
+			},
+			"issue summaries render": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121771,
+				"end": 1564113121774,
+				"time": 3
+			},
+			"selected disabled when selectionEnabled is false": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121790,
+				"end": 1564113121792,
+				"time": 2
+			},
+			"selected issues render selected attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121814,
+				"end": 1564113121816,
+				"time": 2
+			},
+			"selected issues added when issues checked": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113121825,
+				"end": 1564113121828,
+				"time": 3
+			},
+			"hot keys": {
+				"global keydown listener removed on disconnect": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121837,
+					"end": 1564113121841,
+					"time": 4
+				},
+				"pressing j defaults to first issue": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121852,
+					"end": 1564113121856,
+					"time": 4
+				},
+				"pressing j focuses next issue": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121880,
+					"end": 1564113121884,
+					"time": 4
+				},
+				"pressing j at the end of the list loops around": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121907,
+					"end": 1564113121911,
+					"time": 4
+				},
+				"pressing k defaults to last issue": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121919,
+					"end": 1564113121924,
+					"time": 5
+				},
+				"pressing k focuses previous issue": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113121970,
+					"end": 1564113121974,
+					"time": 4
+				},
+				"pressing k at the start of the list loops around": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113122018,
+					"end": 1564113122022,
+					"time": 4
+				},
+				"j and k keys treat row as focused if child is focused": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113122027,
+					"end": 1564113122031,
+					"time": 4
+				},
+				"j and k keys stay on one element when one issue": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113122036,
+					"end": 1564113122038,
+					"time": 2
+				},
+				"j and k no-op when event is from input": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113122043,
+					"end": 1564113122048,
+					"time": 5
+				},
+				"j and k no-op when event is from shadowDOM input": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113122053,
+					"end": 1564113122056,
+					"time": 3
+				},
+				"pressing x selects focused issue": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113122061,
+					"end": 1564113122064,
+					"time": 3
+				},
+				"pressing o navigates to focused issue": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113122068,
+					"end": 1564113122072,
+					"time": 4
+				},
+				"pressing shift+o opens focused issue in new tab": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113122076,
+					"end": 1564113122079,
+					"time": 3
+				}
+			}
+		},
+		"mr-keystrokes": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122084,
+				"end": 1564113122085,
+				"time": 1
+			},
+			"? and esc open and close dialog": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122087,
+				"end": 1564113122095,
+				"time": 8
+			}
+		},
+		"mr-site-banner": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122100,
+				"end": 1564113122101,
+				"time": 1
+			},
+			"displays a banner message": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122101,
+				"end": 1564113122102,
+				"time": 1
+			},
+			"displays the banner timestamp": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122107,
+				"end": 1564113122108,
+				"time": 1
+			},
+			"hides when there is no banner message": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122112,
+				"end": 1564113122113,
+				"time": 1
+			}
+		},
+		"mr-star-button": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122118,
+				"end": 1564113122119,
+				"time": 1
+			},
+			"clicking star toggles star": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122119,
+				"end": 1564113122122,
+				"time": 3
+			},
+			"starring is disabled when user is not logged in": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122127,
+				"end": 1564113122129,
+				"time": 2
+			},
+			"starring is disabled when _starringIssue true": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122133,
+				"end": 1564113122135,
+				"time": 2
+			},
+			"starring is disabled when _fetchingIsStarred true": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122139,
+				"end": 1564113122140,
+				"time": 1
+			},
+			"_isStarred changes displayed icon": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122145,
+				"end": 1564113122147,
+				"time": 2
+			}
+		},
+		"mr-upload": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122151,
+				"end": 1564113122154,
+				"time": 3
+			},
+			"reset clears files": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122154,
+				"end": 1564113122156,
+				"time": 2
+			},
+			"editing file selector adds files": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122157,
+				"end": 1564113122158,
+				"time": 1
+			},
+			"files are rendered": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122158,
+				"end": 1564113122162,
+				"time": 4
+			},
+			"clicking removes file": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122166,
+				"end": 1564113122170,
+				"time": 4
+			},
+			"duplicate files are ignored": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122174,
+				"end": 1564113122176,
+				"time": 2
+			},
+			"dragging file into window expands element": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122176,
+				"end": 1564113122179,
+				"time": 3
+			},
+			"dragging non-file into window does not expands element": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122180,
+				"end": 1564113122181,
+				"time": 1
+			},
+			"dragging file over element highlights it": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122181,
+				"end": 1564113122183,
+				"time": 2
+			},
+			"dropping file over element selects it": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122183,
+				"end": 1564113122185,
+				"time": 2
+			},
+			"loadFiles loads files": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122185,
+				"end": 1564113122190,
+				"time": 5
+			}
+		},
+		"mr-click-throughs": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122192,
+				"end": 1564113122193,
+				"time": 1
+			},
+			"stateChanged": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122193,
+				"end": 1564113122194,
+				"time": 1
+			},
+			"anon does not see privacy dialog": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122194,
+				"end": 1564113122195,
+				"time": 1
+			},
+			"signed in user sees no privacy dialog before prefs load": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122195,
+				"end": 1564113122196,
+				"time": 1
+			},
+			"signed in user sees no privacy dialog if dismissal pref set": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122196,
+				"end": 1564113122197,
+				"time": 1
+			},
+			"signed in user sees privacy dialog if dismissal pref missing": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122197,
+				"end": 1564113122197,
+				"time": 0
+			},
+			"anon does not see corp mode dialog": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122198,
+				"end": 1564113122198,
+				"time": 0
+			},
+			"signed in user sees no corp mode dialog before prefs load": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122199,
+				"end": 1564113122199,
+				"time": 0
+			},
+			"signed in user sees no corp mode dialog if dismissal pref set": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122200,
+				"end": 1564113122200,
+				"time": 0
+			},
+			"non-corp user sees no corp mode dialog": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122201,
+				"end": 1564113122201,
+				"time": 0
+			},
+			"corp user sees corp mode dialog if dismissal pref missing": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122201,
+				"end": 1564113122202,
+				"time": 1
+			},
+			"corp user sees no corp mode dialog in members-only project": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122202,
+				"end": 1564113122203,
+				"time": 1
+			}
+		},
+		"mr-cue": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122203,
+				"end": 1564113122205,
+				"time": 2
+			},
+			"stateChanged": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122205,
+				"end": 1564113122206,
+				"time": 1
+			},
+			"cues are hidden before prefs load": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122206,
+				"end": 1564113122207,
+				"time": 1
+			},
+			"cue is hidden if user already dismissed it": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122207,
+				"end": 1564113122208,
+				"time": 1
+			},
+			"cue is hidden if no relevent message": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122208,
+				"end": 1564113122209,
+				"time": 1
+			},
+			"cue is shown if relevent message has not been dismissed": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122209,
+				"end": 1564113122216,
+				"time": 7
+			},
+			"code of conduct is specific to the project": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122218,
+				"end": 1564113122219,
+				"time": 1
+			},
+			"availability cue is hidden if no relevent issue particpants": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122220,
+				"end": 1564113122221,
+				"time": 1
+			},
+			"availability cue is shown if issue particpants are unavailable": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122221,
+				"end": 1564113122224,
+				"time": 3
+			},
+			"switch_to_parent_account cue is hidden if no linked account": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122225,
+				"end": 1564113122226,
+				"time": 1
+			},
+			"switch_to_parent_account is shown if user has parent account": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122226,
+				"end": 1564113122229,
+				"time": 3
+			},
+			"search_for_numbers cue is hidden if no number was used": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122233,
+				"end": 1564113122234,
+				"time": 1
+			},
+			"search_for_numbers cue is shown if jumped to issue ID": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122235,
+				"end": 1564113122236,
+				"time": 1
+			},
+			"cue is dismissible unless there is attribute nondismissible": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122241,
+				"end": 1564113122242,
+				"time": 1
+			}
+		},
+		"mr-convert-issue": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122246,
+				"end": 1564113122247,
+				"time": 1
+			},
+			"no template chosen": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122248,
+				"end": 1564113122258,
+				"time": 10
+			}
+		},
+		"mr-edit-description": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122262,
+				"end": 1564113122264,
+				"time": 2
+			},
+			"selects last issue description": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122265,
+				"end": 1564113122270,
+				"time": 5
+			},
+			"selects last survey": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122275,
+				"end": 1564113122277,
+				"time": 2
+			},
+			"toggle sendEmail": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122282,
+				"end": 1564113122286,
+				"time": 4
+			}
+		},
+		"mr-move-copy-issue": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122290,
+				"end": 1564113122291,
+				"time": 1
+			}
+		},
+		"mr-related-issues": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122291,
+				"end": 1564113122292,
+				"time": 1
+			},
+			"computes blocked on table rows": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122293,
+				"end": 1564113122294,
+				"time": 1
+			}
+		},
+		"mr-update-issue-hotlists": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122294,
+				"end": 1564113122301,
+				"time": 7
+			},
+			"no changes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122305,
+				"end": 1564113122307,
+				"time": 2
+			},
+			"selecting new issues produces changes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122311,
+				"end": 1564113122314,
+				"time": 3
+			},
+			"adding new issue produces changes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122319,
+				"end": 1564113122321,
+				"time": 2
+			},
+			"reset changes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122325,
+				"end": 1564113122327,
+				"time": 2
+			}
+		},
+		"mr-edit-field": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122332,
+				"end": 1564113122334,
+				"time": 2
+			},
+			"reset input value": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122334,
+				"end": 1564113122337,
+				"time": 3
+			},
+			"input updates when initialValues change": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122342,
+				"end": 1564113122343,
+				"time": 1
+			},
+			"initial value does not change after setValue": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122347,
+				"end": 1564113122348,
+				"time": 1
+			},
+			"input updates when setValue is called": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122353,
+				"end": 1564113122354,
+				"time": 1
+			},
+			"initial value does not change after user input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122358,
+				"end": 1564113122360,
+				"time": 2
+			},
+			"get value after user input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122365,
+				"end": 1564113122367,
+				"time": 2
+			},
+			"input value was added": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122372,
+				"end": 1564113122374,
+				"time": 2
+			},
+			"input value was removed": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122378,
+				"end": 1564113122380,
+				"time": 2
+			},
+			"input value was changed": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122384,
+				"end": 1564113122386,
+				"time": 2
+			},
+			"edit select updates value when initialValues change": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122390,
+				"end": 1564113122394,
+				"time": 4
+			},
+			"edit enum updates value on reset": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122398,
+				"end": 1564113122403,
+				"time": 5
+			}
+		},
+		"mr-edit-status": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122407,
+				"end": 1564113122408,
+				"time": 1
+			},
+			"delta empty when no changes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122408,
+				"end": 1564113122409,
+				"time": 1
+			},
+			"change status": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122410,
+				"end": 1564113122416,
+				"time": 6
+			},
+			"mark as duplicate": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122425,
+				"end": 1564113122428,
+				"time": 3
+			},
+			"remove mark as duplicate": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122432,
+				"end": 1564113122436,
+				"time": 4
+			}
+		},
+		"mr-multi-checkbox": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122441,
+				"end": 1564113122442,
+				"time": 1
+			}
+		},
+		"mr-multi-input": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122442,
+				"end": 1564113122443,
+				"time": 1
+			},
+			"input updates when initialValues change": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122444,
+				"end": 1564113122448,
+				"time": 4
+			},
+			"input updates when setValues is called": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122452,
+				"end": 1564113122454,
+				"time": 2
+			},
+			"initial value does not change after user input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122458,
+				"end": 1564113122459,
+				"time": 1
+			},
+			"resetting input to initial value works": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122464,
+				"end": 1564113122465,
+				"time": 1
+			},
+			"get value after user input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122470,
+				"end": 1564113122471,
+				"time": 1
+			},
+			"input value was added": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122476,
+				"end": 1564113122477,
+				"time": 1
+			},
+			"input value was removed": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122481,
+				"end": 1564113122483,
+				"time": 2
+			},
+			"input value was changed": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122487,
+				"end": 1564113122489,
+				"time": 2
+			}
+		},
+		"mr-edit-issue": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122494,
+				"end": 1564113122497,
+				"time": 3
+			},
+			"scrolls into view": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122497,
+				"end": 1564113122510,
+				"time": 13
+			},
+			"shows current status even if not defined for project": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122516,
+				"end": 1564113122521,
+				"time": 5
+			},
+			"ignores deprecated statuses, unless used on current issue": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122525,
+				"end": 1564113122531,
+				"time": 6
+			},
+			"filter out empty or deleted user owners": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122536,
+				"end": 1564113122537,
+				"time": 1
+			},
+			"presubmits issue on change": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122537,
+				"end": 1564113122542,
+				"time": 5
+			},
+			"predicts components for chromium": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122547,
+				"end": 1564113122552,
+				"time": 5
+			},
+			"does not predict components for other projects": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122557,
+				"end": 1564113122561,
+				"time": 4
+			}
+		},
+		"mr-edit-metadata": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122568,
+				"end": 1564113122569,
+				"time": 1
+			},
+			"saves on form submit": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122570,
+				"end": 1564113122584,
+				"time": 14
+			},
+			"disconnecting element reports form is not dirty": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122589,
+				"end": 1564113122592,
+				"time": 3
+			},
+			"empty delta disables saving": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113122592,
+				"end": 1564113123414,
+				"time": 822
+			},
+			"saving disables save button": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113123419,
+				"end": 1564113123848,
+				"time": 429
+			},
+			"save button is enabled if request fails": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113123861,
+				"end": 1564113124277,
+				"time": 416
+			},
+			"delta empty when no changes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124303,
+				"end": 1564113124304,
+				"time": 1
+			},
+			"toggling checkbox toggles sendEmail": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124304,
+				"end": 1564113124312,
+				"time": 8
+			},
+			"changing status produces delta change": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124337,
+				"end": 1564113124344,
+				"time": 7
+			},
+			"invalid status throws": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124358,
+				"end": 1564113124366,
+				"time": 8
+			},
+			"cannot block an issue on itself": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124377,
+				"end": 1564113124384,
+				"time": 7
+			},
+			"cannot merge an issue into itself": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124395,
+				"end": 1564113124402,
+				"time": 7
+			},
+			"cannot set invalid emails": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124528,
+				"end": 1564113124536,
+				"time": 8
+			},
+			"can remove invalid values": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124562,
+				"end": 1564113124572,
+				"time": 10
+			},
+			"not changing status produces no delta": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124702,
+				"end": 1564113124709,
+				"time": 7
+			},
+			"changing status to duplicate produces delta change": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124726,
+				"end": 1564113124734,
+				"time": 8
+			},
+			"changing summary produces delta change": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124807,
+				"end": 1564113124813,
+				"time": 6
+			},
+			"changing custom fields produces delta": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124822,
+				"end": 1564113124832,
+				"time": 10
+			},
+			"changing approvers produces delta": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124841,
+				"end": 1564113124846,
+				"time": 5
+			},
+			"changing blockedon produces delta change": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124851,
+				"end": 1564113124858,
+				"time": 7
+			},
+			"_optionsForField computes options": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124872,
+				"end": 1564113124873,
+				"time": 1
+			},
+			"changing enum fields produces delta": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124873,
+				"end": 1564113124883,
+				"time": 10
+			},
+			"changing multiple single valued enum fields": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124887,
+				"end": 1564113124895,
+				"time": 8
+			},
+			"adding components produces delta": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113124899,
+				"end": 1564113124907,
+				"time": 8
+			},
+			"approver input appears when user has privileges": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113125128,
+				"end": 1564113125132,
+				"time": 4
+			},
+			"reset empties form values": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113125416,
+				"end": 1564113125424,
+				"time": 8
+			},
+			"edit issue permissions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113126078,
+				"end": 1564113126089,
+				"time": 11
+			},
+			"duplicate issue is rendered correctly": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113126980,
+				"end": 1564113126988,
+				"time": 8
+			},
+			"duplicate issue on different project is rendered correctly": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113126994,
+				"end": 1564113127002,
+				"time": 8
+			},
+			"blocking issues are rendered correctly": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127028,
+				"end": 1564113127035,
+				"time": 7
+			},
+			"filter out deleted users": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127046,
+				"end": 1564113127053,
+				"time": 7
+			},
+			"renders predicted component if it exists": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127064,
+				"end": 1564113127072,
+				"time": 8
+			},
+			"does not show predicted component if already selected": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127096,
+				"end": 1564113127104,
+				"time": 8
+			}
+		},
+		"mr-field-values": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127127,
+				"end": 1564113127128,
+				"time": 1
+			},
+			"renders empty if no values": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127128,
+				"end": 1564113127129,
+				"time": 1
+			},
+			"renders user links when type is user": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127140,
+				"end": 1564113127142,
+				"time": 2
+			},
+			"renders URLs when type is url": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127147,
+				"end": 1564113127148,
+				"time": 1
+			},
+			"renders generic field when field is string": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127206,
+				"end": 1564113127208,
+				"time": 2
+			}
+		},
+		"mr-issue-metadata": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127260,
+				"end": 1564113127262,
+				"time": 2
+			},
+			"labels render": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127262,
+				"end": 1564113127267,
+				"time": 5
+			},
+			"update hotlist button is shown to users": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127279,
+				"end": 1564113127282,
+				"time": 3
+			},
+			"update hotlist button is not shown to anon": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127318,
+				"end": 1564113127320,
+				"time": 2
+			}
+		},
+		"mr-metadata": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127325,
+				"end": 1564113127325,
+				"time": 0
+			},
+			"has table role set": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127326,
+				"end": 1564113127326,
+				"time": 0
+			}
+		},
+		"metadata-helpers": {
+			"fieldValueMapKey": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127326,
+				"end": 1564113127327,
+				"time": 1
+			},
+			"fieldDefsWithoutGroup ignores non applicable types": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127327,
+				"end": 1564113127327,
+				"time": 0
+			},
+			"fieldDefsWithoutGroup filters grouped fields": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127327,
+				"end": 1564113127327,
+				"time": 0
+			},
+			"fieldDefsWithGroup filters by type": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127328,
+				"end": 1564113127328,
+				"time": 0
+			}
+		},
+		"mr-approval-card": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127328,
+				"end": 1564113127329,
+				"time": 1
+			},
+			"_isApprover true when user is an approver": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127330,
+				"end": 1564113127330,
+				"time": 0
+			},
+			"site admins have approver privileges": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127331,
+				"end": 1564113127344,
+				"time": 13
+			},
+			"site admins see all approval statuses except NotSet": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127357,
+				"end": 1564113127358,
+				"time": 1
+			},
+			"approvers see all approval statuses except NotSet": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127358,
+				"end": 1564113127359,
+				"time": 1
+			},
+			"non-approvers see non-restricted approval statuses": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127359,
+				"end": 1564113127360,
+				"time": 1
+			},
+			"non-approvers see restricted approval status when set": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127360,
+				"end": 1564113127360,
+				"time": 0
+			},
+			"expands to show focused comment": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127361,
+				"end": 1564113127373,
+				"time": 12
+			},
+			"does not expand to show focused comment on other elements": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127608,
+				"end": 1564113127616,
+				"time": 8
+			}
+		},
+		"mr-comment-list": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127871,
+				"end": 1564113127872,
+				"time": 1
+			},
+			"scrolls to comment": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127872,
+				"end": 1564113127882,
+				"time": 10
+			},
+			"scrolls to hidden comment": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127886,
+				"end": 1564113127891,
+				"time": 5
+			},
+			"doesnt scroll to unknown comment": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127896,
+				"end": 1564113127900,
+				"time": 4
+			},
+			"edit-metadata is displayed if user has addissuecomment": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127905,
+				"end": 1564113127909,
+				"time": 4
+			},
+			"edit-metadata is hidden if user has no addissuecomment": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127913,
+				"end": 1564113127918,
+				"time": 5
+			}
+		},
+		"mr-comment": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127922,
+				"end": 1564113127923,
+				"time": 1
+			},
+			"scrolls to comment": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127924,
+				"end": 1564113127928,
+				"time": 4
+			}
+		},
+		"mr-flipper": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127933,
+				"end": 1564113127935,
+				"time": 2
+			},
+			"renders links": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127935,
+				"end": 1564113127939,
+				"time": 4
+			}
+		},
+		"mr-issue-details": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127944,
+				"end": 1564113127944,
+				"time": 0
+			}
+		},
+		"mr-issue-header": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127945,
+				"end": 1564113127946,
+				"time": 1
+			},
+			"updating issue id changes header": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127946,
+				"end": 1564113127947,
+				"time": 1
+			},
+			"_issueOptions toggles spam": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127948,
+				"end": 1564113127949,
+				"time": 1
+			},
+			"_issueOptions toggles convert issue": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127949,
+				"end": 1564113127950,
+				"time": 1
+			},
+			"_issueOptions toggles delete": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127950,
+				"end": 1564113127950,
+				"time": 0
+			},
+			"_issueOptions toggles move and copy": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127951,
+				"end": 1564113127951,
+				"time": 0
+			},
+			"_issueOptions toggles edit description": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127951,
+				"end": 1564113127952,
+				"time": 1
+			}
+		},
+		"mr-issue-page": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127952,
+				"end": 1564113127962,
+				"time": 10
+			},
+			"issue not loaded yet": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127963,
+				"end": 1564113127972,
+				"time": 9
+			},
+			"no loading on future issue fetches": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127976,
+				"end": 1564113127992,
+				"time": 16
+			},
+			"fetch error": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113127997,
+				"end": 1564113128000,
+				"time": 3
+			},
+			"deleted issue": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128004,
+				"end": 1564113128006,
+				"time": 2
+			},
+			"normal issue": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128010,
+				"end": 1564113128023,
+				"time": 13
+			},
+			"code font pref toggles attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128028,
+				"end": 1564113128031,
+				"time": 3
+			},
+			"undeleting issue only shown if you have permissions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128035,
+				"end": 1564113128037,
+				"time": 2
+			},
+			"undeleting issue updates page with issue": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128042,
+				"end": 1564113128068,
+				"time": 26
+			},
+			"issue has moved": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128073,
+				"end": 1564113128077,
+				"time": 4
+			},
+			"moving to a restricted issue": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128085,
+				"end": 1564113128088,
+				"time": 3
+			}
+		},
+		"mr-restriction-indicator": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128092,
+				"end": 1564113128093,
+				"time": 1
+			},
+			"shows element only when restricted or showWarning": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128093,
+				"end": 1564113128094,
+				"time": 1
+			},
+			"displays view restrictions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128099,
+				"end": 1564113128100,
+				"time": 1
+			},
+			"displays edit restrictions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128104,
+				"end": 1564113128106,
+				"time": 2
+			},
+			"displays comment restrictions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128110,
+				"end": 1564113128111,
+				"time": 1
+			},
+			"displays public issue notice, if the user has that pref": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128116,
+				"end": 1564113128117,
+				"time": 1
+			}
+		},
+		"mr-launch-overview": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128122,
+				"end": 1564113128123,
+				"time": 1
+			}
+		},
+		"mr-phase": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128123,
+				"end": 1564113128124,
+				"time": 1
+			}
+		},
+		"chops-chart": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113128125,
+				"end": 1564113128126,
+				"time": 1
+			}
+		},
+		"mr-chart": {
+			"initializes": {
+				"renders": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128126,
+					"end": 1564113128130,
+					"time": 4
+				},
+				"sets this.projectname": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128223,
+					"end": 1564113128224,
+					"time": 1
+				}
+			},
+			"data loading": {
+				"makes a series of XHR calls": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128257,
+					"end": 1564113128286,
+					"time": 29
+				},
+				"sets indices and correctly re-orders values": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128295,
+					"end": 1564113128332,
+					"time": 37
+				},
+				"if issue count is null, defaults to 0": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128342,
+					"end": 1564113128385,
+					"time": 43
+				},
+				"Retrieve data under groupby feature": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128394,
+					"end": 1564113128437,
+					"time": 43
+				}
+			},
+			"start date change detection": {
+				"illegal query: start-date is greater than end-date": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128448,
+					"end": 1564113128470,
+					"time": 22
+				},
+				"illegal query: end_date - start_date requires more than 90 queries": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128490,
+					"end": 1564113128521,
+					"time": 31
+				}
+			},
+			"end date change detection": {
+				"changes URL param when end_date input changes": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128580,
+					"end": 1564113128625,
+					"time": 45
+				}
+			},
+			"progress bar": {
+				"visible based on loading progress": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113128658,
+					"end": 1564113128749,
+					"time": 91
+				}
+			},
+			"static methods": {
+				"sortInBisectOrder": {
+					"orders first, last, median recursively": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113128761,
+						"end": 1564113128762,
+						"time": 1
+					}
+				},
+				"makeTimestamps": {
+					"throws an error if endDate not passed": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113128869,
+						"end": 1564113128871,
+						"time": 2
+					},
+					"returns an array of in seconds": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113128995,
+						"end": 1564113128996,
+						"time": 1
+					},
+					"tests frequency greater than 1": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129089,
+						"end": 1564113129090,
+						"time": 1
+					}
+				},
+				"dateStringToDate": {
+					"returns null if no input": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129127,
+						"end": 1564113129128,
+						"time": 1
+					},
+					"returns a new Date at EOD UTC": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129163,
+						"end": 1564113129164,
+						"time": 1
+					}
+				},
+				"getSearchParams": {
+					"returns URLSearchParams": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129196,
+						"end": 1564113129197,
+						"time": 1
+					}
+				},
+				"getEndDate": {
+					"returns end date if in URL params": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129231,
+						"end": 10000,
+						"time": -1564113119231
+					},
+					"returns EOD of current date if not in URL params": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129268,
+						"end": 10000,
+						"time": -1564113119268
+					},
+					"returns EOD of URL param is empty": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129305,
+						"end": 10000,
+						"time": -1564113119305
+					}
+				},
+				"getStartDate": {
+					"returns start date if in URL params": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129338,
+						"end": 10000,
+						"time": -1564113119338
+					},
+					"returns EOD of current date if not in URL params": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129378,
+						"end": 10000,
+						"time": -1564113119378
+					}
+				},
+				"makeIndices": {
+					"returns dates in mm/dd/yyy format": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129419,
+						"end": 1564113129423,
+						"time": 4
+					}
+				},
+				"getPredictedData": {
+					"get predicted data shown in daily": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129470,
+						"end": 1564113129473,
+						"time": 3
+					},
+					"get predicted data shown in weekly": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129515,
+						"end": 1564113129519,
+						"time": 4
+					}
+				},
+				"getErrorData": {
+					"get error data with perfect regression": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129583,
+						"end": 1564113129585,
+						"time": 2
+					},
+					"get error data with nonperfect regression": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129792,
+						"end": 1564113129794,
+						"time": 2
+					}
+				},
+				"getSortedLines": {
+					"return all lines for less than n lines": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129836,
+						"end": 1564113129838,
+						"time": 2
+					},
+					"return top n lines in sorted order for more than n lines": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129876,
+						"end": 1564113129877,
+						"time": 1
+					}
+				},
+				"getGroupByURL": {
+					"get group by label object from URL": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129924,
+						"end": 1564113129927,
+						"time": 3
+					},
+					"get group by is open object from URL": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129967,
+						"end": 1564113129969,
+						"time": 2
+					},
+					"get group by none object from URL": {
+						"expected": "PASS",
+						"actual": "PASS",
+						"start": 1564113129999,
+						"end": 1564113130001,
+						"time": 2
+					}
+				}
+			}
+		},
+		"extract headings from x and y attributes": {
+			"Extract headings from Blocked attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130040,
+				"end": 1564113130041,
+				"time": 1
+			},
+			"Extract headings from BlockedOn attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130041,
+				"end": 1564113130041,
+				"time": 0
+			},
+			"Extract headings from Blocking attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130042,
+				"end": 1564113130042,
+				"time": 0
+			},
+			"Extract headings from Component attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130042,
+				"end": 1564113130043,
+				"time": 1
+			},
+			"Extract headings from Reporter attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130043,
+				"end": 1564113130043,
+				"time": 0
+			},
+			"Extract headings from Stars attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130043,
+				"end": 1564113130044,
+				"time": 1
+			},
+			"Extract headings from Status attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130044,
+				"end": 1564113130044,
+				"time": 0
+			},
+			"Extract headings from the Type attribute": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130044,
+				"end": 1564113130045,
+				"time": 1
+			}
+		},
+		"mr-choice-buttons": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130045,
+				"end": 1564113130046,
+				"time": 1
+			}
+		},
+		"mr-grid-controls": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130046,
+				"end": 1564113130046,
+				"time": 0
+			},
+			"selection creates url params": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130047,
+				"end": 1564113130053,
+				"time": 6
+			},
+			"button selection creates url params": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130057,
+				"end": 1564113130063,
+				"time": 6
+			}
+		},
+		"mr-grid-dropdown": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130068,
+				"end": 1564113130068,
+				"time": 0
+			}
+		},
+		"mr-grid-page": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130069,
+				"end": 1564113130069,
+				"time": 0
+			}
+		},
+		"mr-grid-tile": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130070,
+				"end": 1564113130070,
+				"time": 0
+			},
+			"properly links": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130070,
+				"end": 1564113130072,
+				"time": 2
+			},
+			"summary displays": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130076,
+				"end": 1564113130077,
+				"time": 1
+			},
+			"status displays": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130082,
+				"end": 1564113130082,
+				"time": 0
+			},
+			"id displays": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130087,
+				"end": 1564113130088,
+				"time": 1
+			}
+		},
+		"mr-grid": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130093,
+				"end": 1564113130094,
+				"time": 1
+			},
+			"renders issues in ID mode": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130094,
+				"end": 1564113130099,
+				"time": 5
+			},
+			"renders one issue in counts mode": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130103,
+				"end": 1564113130105,
+				"time": 2
+			},
+			"computes href for multiple items in counts mode": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130110,
+				"end": 1564113130112,
+				"time": 2
+			},
+			"computes href when grouped by row, counts": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130116,
+				"end": 1564113130118,
+				"time": 2
+			},
+			"computes href when grouped by col, counts": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130122,
+				"end": 1564113130124,
+				"time": 2
+			},
+			"computes href when grouped by row and col, counts": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130128,
+				"end": 1564113130130,
+				"time": 2
+			}
+		},
+		"mr-list-page": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130135,
+				"end": 1564113130136,
+				"time": 1
+			},
+			"shows loading only when issues loading": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130136,
+				"end": 1564113130140,
+				"time": 4
+			},
+			"edit actions": {
+				"bulk edit stops user when no issues selected": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130144,
+					"end": 1564113130146,
+					"time": 2
+				},
+				"bulk edit redirects to bulk edit page": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130147,
+					"end": 1564113130149,
+					"time": 2
+				},
+				"flag issue as spam stops user when no issues selected": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130149,
+					"end": 1564113130151,
+					"time": 2
+				},
+				"un-flag issue as spam stops user when no issues selected": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130151,
+					"end": 1564113130152,
+					"time": 1
+				},
+				"flagging issues as spam sends pRPC request": {
+					"expected": "PASS",
+					"actual": "FAIL",
+					"start": 1564113130153,
+					"end": 1564113130161,
+					"time": 8
+				},
+				"un-flagging issues as spam sends pRPC request": {
+					"expected": "PASS",
+					"actual": "FAIL",
+					"start": 1564113130166,
+					"end": 1564113130170,
+					"time": 4
+				}
+			}
+		},
+		"mr-app": {
+			"initializes": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130175,
+				"end": 1564113130183,
+				"time": 8
+			},
+			"_loadIssuePage loads issue page": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130183,
+				"end": 1564113130209,
+				"time": 26
+			}
+		},
+		"issue": {
+			"issue": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130236,
+				"end": 1564113130237,
+				"time": 1
+			},
+			"fieldValues": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130237,
+				"end": 1564113130237,
+				"time": 0
+			},
+			"type computes type from custom field": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130237,
+				"end": 1564113130238,
+				"time": 1
+			},
+			"type computes type from label": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130238,
+				"end": 1564113130238,
+				"time": 0
+			},
+			"restrictions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130238,
+				"end": 1564113130239,
+				"time": 1
+			},
+			"isOpen": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130239,
+				"end": 1564113130239,
+				"time": 0
+			},
+			"blockingIssues": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130239,
+				"end": 1564113130240,
+				"time": 1
+			},
+			"blockedOnIssues": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130240,
+				"end": 1564113130240,
+				"time": 0
+			},
+			"sortedBlockedOn": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130240,
+				"end": 1564113130241,
+				"time": 1
+			},
+			"mergedInto": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130241,
+				"end": 1564113130242,
+				"time": 1
+			},
+			"fieldValueMap": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130242,
+				"end": 1564113130242,
+				"time": 0
+			},
+			"fieldDefs filters fields by applicable type": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130242,
+				"end": 1564113130243,
+				"time": 1
+			},
+			"fieldDefs skips approval fields for all issues": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130243,
+				"end": 1564113130244,
+				"time": 1
+			},
+			"fieldDefs includes non applicable fields when values defined": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130244,
+				"end": 1564113130244,
+				"time": 0
+			}
+		},
+		"project": {
+			"fieldDefs": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130244,
+				"end": 1564113130244,
+				"time": 0
+			},
+			"labelDefMap": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130244,
+				"end": 1564113130245,
+				"time": 1
+			},
+			"enumFieldDefs": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130245,
+				"end": 1564113130245,
+				"time": 0
+			},
+			"optionsPerEnumField": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130246,
+				"end": 1564113130246,
+				"time": 0
+			},
+			"fieldDefsByApprovalName": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130246,
+				"end": 1564113130247,
+				"time": 1
+			}
+		},
+		"sitewide": {
+			"getServerStatus": {
+				"gets server status": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130247,
+					"end": 1564113130248,
+					"time": 1
+				},
+				"gets empty status": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130252,
+					"end": 1564113130253,
+					"time": 1
+				},
+				"fails": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130257,
+					"end": 1564113130258,
+					"time": 1
+				}
+			}
+		},
+		"displayNameToUserRef": {
+			"converts displayName": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130262,
+				"end": 1564113130263,
+				"time": 1
+			},
+			"throws on invalid email": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130263,
+				"end": 1564113130263,
+				"time": 0
+			}
+		},
+		"labelStringToRef": {
+			"converts label": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130263,
+				"end": 1564113130264,
+				"time": 1
+			}
+		},
+		"fieldNameToLabelPrefix": {
+			"converts fieldName": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130264,
+				"end": 1564113130264,
+				"time": 0
+			}
+		},
+		"componentStringToRef": {
+			"converts component": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130264,
+				"end": 1564113130264,
+				"time": 0
+			}
+		},
+		"issueStringToRef": {
+			"converts issue default project": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130265,
+				"end": 1564113130265,
+				"time": 0
+			},
+			"converts issue with project": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130265,
+				"end": 1564113130265,
+				"time": 0
+			},
+			"converts external issue references": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130265,
+				"end": 1564113130266,
+				"time": 1
+			},
+			"throws on invalid input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130266,
+				"end": 1564113130266,
+				"time": 0
+			}
+		},
+		"issueStringToBlockingRef": {
+			"converts issue default project": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130266,
+				"end": 1564113130266,
+				"time": 0
+			},
+			"converts issue with project": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130266,
+				"end": 1564113130267,
+				"time": 1
+			},
+			"throws on invalid input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130267,
+				"end": 1564113130267,
+				"time": 0
+			},
+			"throws when blocking an issue on itself": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130267,
+				"end": 1564113130268,
+				"time": 1
+			}
+		},
+		"issueRefToString": {
+			"no ref": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130268,
+				"end": 1564113130268,
+				"time": 0
+			},
+			"ref with no project name": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130268,
+				"end": 1564113130269,
+				"time": 1
+			},
+			"ref with different project name": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130269,
+				"end": 1564113130269,
+				"time": 0
+			},
+			"ref with same project name": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130269,
+				"end": 1564113130269,
+				"time": 0
+			},
+			"external ref": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130269,
+				"end": 1564113130270,
+				"time": 1
+			}
+		},
+		"issueRefToUrl": {
+			"no ref": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130270,
+				"end": 1564113130270,
+				"time": 0
+			},
+			"issue ref": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130270,
+				"end": 1564113130270,
+				"time": 0
+			},
+			"issue ref with params": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130271,
+				"end": 1564113130271,
+				"time": 0
+			},
+			"federated issue ref": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130271,
+				"end": 1564113130272,
+				"time": 1
+			}
+		},
+		"commentListToDescriptionList": {
+			"empty list": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130272,
+				"end": 1564113130272,
+				"time": 0
+			},
+			"first comment is description": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130272,
+				"end": 1564113130273,
+				"time": 1
+			},
+			"some descriptions": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130273,
+				"end": 1564113130273,
+				"time": 0
+			}
+		},
+		"valueToFieldValue": {
+			"converts field ref and value": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130273,
+				"end": 1564113130274,
+				"time": 1
+			}
+		},
+		"cron": {
+			"calls task periodically": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130274,
+				"end": 2000,
+				"time": -1564113128274
+			}
+		},
+		"isTextInput": {
+			"returns true for select": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130276,
+				"end": 1564113130277,
+				"time": 1
+			},
+			"returns true for input tags that take text input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130277,
+				"end": 1564113130277,
+				"time": 0
+			},
+			"returns false for input tags without text input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130277,
+				"end": 1564113130278,
+				"time": 1
+			},
+			"returns true for textarea": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130278,
+				"end": 1564113130278,
+				"time": 0
+			},
+			"returns true for contenteditable": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130278,
+				"end": 1564113130279,
+				"time": 1
+			},
+			"returns false for non-input": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130279,
+				"end": 1564113130279,
+				"time": 0
+			}
+		},
+		"isShortlinkValid": {
+			"Returns true for valid links": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130279,
+				"end": 1564113130280,
+				"time": 1
+			},
+			"Returns false for invalid links": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130280,
+				"end": 1564113130280,
+				"time": 0
+			}
+		},
+		"fromShortlink": {
+			"Returns an issue class for valid links": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130280,
+				"end": 1564113130280,
+				"time": 0
+			},
+			"Returns null for invalid links": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130280,
+				"end": 1564113130281,
+				"time": 1
+			}
+		},
+		"GoogleIssueTrackerIssue": {
+			"constructor": {
+				"Sets this.shortlink and this.issueID": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130281,
+					"end": 1564113130281,
+					"time": 0
+				},
+				"Throws when given an invalid shortlink.": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130281,
+					"end": 1564113130282,
+					"time": 1
+				}
+			},
+			"toURL": {
+				"Returns a valid URL.": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130282,
+					"end": 1564113130282,
+					"time": 0
+				}
+			}
+		},
+		"hasPrefix": {
+			"only true when has prefix": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130282,
+				"end": 1564113130282,
+				"time": 0
+			},
+			"ignores case when checking prefix": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130282,
+				"end": 1564113130283,
+				"time": 1
+			}
+		},
+		"immutableSplice": {
+			"does not edit original array": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130283,
+				"end": 1564113130283,
+				"time": 0
+			},
+			"removes multiple items": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130283,
+				"end": 1564113130283,
+				"time": 0
+			},
+			"adds items": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130283,
+				"end": 1564113130284,
+				"time": 1
+			}
+		},
+		"linearRegression": {
+			"calculate slope and intercept using formula": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130284,
+				"end": 1564113130284,
+				"time": 0
+			},
+			"calculate slope and intercept using last n data points": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130284,
+				"end": 1564113130284,
+				"time": 0
+			}
+		},
+		"ClientLogger": {
+			"constructor": {
+				"assigns this.category": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130285,
+					"end": 1564113130293,
+					"time": 8
+				},
+				"gets started events from sessionStorage": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130293,
+					"end": 1564113130294,
+					"time": 1
+				}
+			},
+			"records ts_mon metrics": {
+				"bogus": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130294,
+					"end": 1564113130296,
+					"time": 2
+				},
+				"new-issue": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130296,
+					"end": 1564113130298,
+					"time": 2
+				},
+				"issue-update": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130298,
+					"end": 1564113130300,
+					"time": 2
+				},
+				"populate-options": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130300,
+					"end": 1564113130302,
+					"time": 2
+				}
+			},
+			"logStart": {
+				"creates a new startedEvent if none": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130302,
+					"end": 5000,
+					"time": -1564113125302
+				},
+				"uses an existing startedEvent": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130303,
+					"end": 5000,
+					"time": -1564113125303
+				}
+			},
+			"logPause": {
+				"throws if no label given": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130305,
+					"end": 5000,
+					"time": -1564113125305
+				},
+				"exits early if no start event exists": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130306,
+					"end": 5000,
+					"time": -1564113125306
+				},
+				"exits early if no label exists": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130307,
+					"end": 5000,
+					"time": -1564113125307
+				},
+				"adds elapsed time to start event": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130309,
+					"end": 5000,
+					"time": -1564113125309
+				}
+			},
+			"logResume": {
+				"throws if no label given": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130310,
+					"end": 6000,
+					"time": -1564113124310
+				},
+				"exits early if no start event exists": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130311,
+					"end": 6000,
+					"time": -1564113124311
+				},
+				"exits early if the label was never paused": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130313,
+					"end": 6000,
+					"time": -1564113124313
+				},
+				"sets start event time to current time": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130314,
+					"end": 6000,
+					"time": -1564113124314
+				}
+			},
+			"logEnd": {
+				"returns early if no event was started": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130315,
+					"end": 10000,
+					"time": -1564113120315
+				},
+				"returns early if label was not started": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130317,
+					"end": 10000,
+					"time": -1564113120317
+				},
+				"does not log non-labeled events over threshold": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130318,
+					"end": 10000,
+					"time": -1564113120318
+				},
+				"does not log labeled events over threshold": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130319,
+					"end": 10000,
+					"time": -1564113120319
+				},
+				"calls ga() with timing and event info for all labels": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130321,
+					"end": 10000,
+					"time": -1564113120321
+				},
+				"calling with a label calls ga() only for that label": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130323,
+					"end": 10000,
+					"time": -1564113120323
+				},
+				"calling logStart, logPause, logResume, and logEnd works for labels": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130328,
+					"end": 13000,
+					"time": -1564113117328
+				},
+				"logs some events when others are above threshold": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130329,
+					"end": 10000,
+					"time": -1564113120329
+				}
+			}
+		},
+		"MonorailTSMon": {
+			"generateClientId": {
+				"expected": "PASS",
+				"actual": "PASS",
+				"start": 1564113130331,
+				"end": 1564113130334,
+				"time": 3
+			},
+			"constructor": {
+				"initializes a prpcClient": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130339,
+					"end": 1564113130346,
+					"time": 7
+				},
+				"sets a client ID": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130351,
+					"end": 1564113130358,
+					"time": 7
+				},
+				"disables sending after next flush": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130368,
+					"end": 1564113130382,
+					"time": 14
+				}
+			},
+			"recordUserTiming": {
+				"records a timing metric only if matches": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130388,
+					"end": 1564113130395,
+					"time": 7
+				}
+			},
+			"recordPageLoadTiming": {
+				"records page load on issue list page": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130401,
+					"end": 1564113130408,
+					"time": 7
+				},
+				"records page load on issue detail page": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130414,
+					"end": 1564113130421,
+					"time": 7
+				},
+				"does not record page load timing on other pages": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130427,
+					"end": 1564113130433,
+					"time": 6
+				},
+				"does not record page load timing if over max threshold": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130439,
+					"end": 1564113130449,
+					"time": 10
+				},
+				"records page load on issue detail page if under threshold": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130459,
+					"end": 1564113130467,
+					"time": 8
+				}
+			},
+			"getGlobalClient": {
+				"only creates one global client": {
+					"expected": "PASS",
+					"actual": "PASS",
+					"start": 1564113130479,
+					"end": 1564113130488,
+					"time": 9
+				}
+			}
+		}
+	},
+	"version": 3
+}
