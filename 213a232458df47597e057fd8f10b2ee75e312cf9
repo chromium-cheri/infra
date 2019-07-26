@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b3749ac8_6ef78c37",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-26T16:30:46Z",
+      "side": 1,
+      "message": "The format looks really weird, could you please try adding a \u0027,\u0027 after \u0027}\u0027 and then try formatting again?\n\n},]",
+      "range": {
+        "startLine": 373,
+        "startChar": 29,
+        "endLine": 373,
+        "endChar": 30
+      },
+      "revId": "213a232458df47597e057fd8f10b2ee75e312cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a49648c2_d74ffeaf",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 598,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-26T16:30:46Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 598,
+        "startChar": 22,
+        "endLine": 598,
+        "endChar": 23
+      },
+      "revId": "213a232458df47597e057fd8f10b2ee75e312cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1593529_6becd455",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 627,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-26T16:30:46Z",
+      "side": 1,
+      "message": "Here.",
+      "range": {
+        "startLine": 627,
+        "startChar": 22,
+        "endLine": 627,
+        "endChar": 23
+      },
+      "revId": "213a232458df47597e057fd8f10b2ee75e312cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1c0db14_af3a5af5",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-26T16:30:46Z",
+      "side": 1,
+      "message": "here.",
+      "range": {
+        "startLine": 979,
+        "startChar": 21,
+        "endLine": 979,
+        "endChar": 22
+      },
+      "revId": "213a232458df47597e057fd8f10b2ee75e312cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d75b000_2f0ae358",
+        "filename": "appengine/findit/services/test_failure/test/test_failure_analysis_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1041,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-26T16:30:46Z",
+      "side": 1,
+      "message": "here.",
+      "range": {
+        "startLine": 1041,
+        "startChar": 26,
+        "endLine": 1041,
+        "endChar": 27
+      },
+      "revId": "213a232458df47597e057fd8f10b2ee75e312cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5846e77c_b359e860",
+        "filename": "appengine/findit/waterfall/flake/step_mapper.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-26T16:30:46Z",
+      "side": 1,
+      "message": "Let\u0027s avoid adding these, I think you can do:\n\nstep_metadata \u003d (cq_build_step.step_metadata or step_util.LegacyGetStepMetadata(\n      cq_build_step.master_name, cq_build_step.builder_name,\n      cq_build_step.build_number, cq_build_step.step_name))\n\nAnd then run formatter.",
+      "range": {
+        "startLine": 30,
+        "startChar": 0,
+        "endLine": 30,
+        "endChar": 32
+      },
+      "revId": "213a232458df47597e057fd8f10b2ee75e312cf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
