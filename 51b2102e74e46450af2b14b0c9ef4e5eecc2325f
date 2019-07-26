@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5848f79c_caf25eb5",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-26T22:18:21Z",
+      "side": 1,
+      "message": "i didn\u0027t realize this will cause more code in other places\n\ni see you already have build ids. Build ids are monotonically decreasing, so the earliest build has a greater id. Then we don\u0027t have to add more complexity in other places",
+      "revId": "51b2102e74e46450af2b14b0c9ef4e5eecc2325f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
