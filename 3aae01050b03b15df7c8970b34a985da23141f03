@@ -16,6 +16,24 @@
       "revId": "3aae01050b03b15df7c8970b34a985da23141f03",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a7abd75_4b12a1c0",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-26T17:34:13Z",
+      "side": 1,
+      "message": "The Comment keys (parent keys of CommentFeedback and CommentSelection entities) aren\u0027t created until the comments are put into the datastore in line 231.",
+      "parentUuid": "c080137a_d8f699a1",
+      "revId": "3aae01050b03b15df7c8970b34a985da23141f03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
