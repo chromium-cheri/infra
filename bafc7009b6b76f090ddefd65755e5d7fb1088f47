@@ -22,6 +22,30 @@
       "revId": "bafc7009b6b76f090ddefd65755e5d7fb1088f47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1fb01d05_d297eb29",
+        "filename": "appengine/monorail/templates/features/cues-conduct.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-07-26T21:25:57Z",
+      "side": 1,
+      "message": "Yeah, but in python for the API, which this page does not use.  This page will be replaced by a LitElement version later this quarter.  I\u0027ll have this info in the API by then.",
+      "parentUuid": "f6e29255_022b556f",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 8,
+        "endChar": 5
+      },
+      "revId": "bafc7009b6b76f090ddefd65755e5d7fb1088f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
