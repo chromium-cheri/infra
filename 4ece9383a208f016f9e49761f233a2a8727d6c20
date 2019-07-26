@@ -22,6 +22,30 @@
       "revId": "4ece9383a208f016f9e49761f233a2a8727d6c20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1e397eae_efe4ded2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/inventory.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-26T00:24:17Z",
+      "side": 1,
+      "message": "No, the error was coming from the actual RPC call DeclareDuts below.\n\nhttps://github.com/golang/appengine/blob/master/internal/api.go#L465\n\ncalled by\n\nhttps://github.com/golang/appengine/blob/master/identity.go#L80\n\ncalled by\n\nhttps://chromium.googlesource.com/infra/luci/gae/+/master/impl/prod/info.go#44\n\ncalled by\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/master/server/auth/client.go#540\n\nwhich is set here\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/master/server/auth/client.go#503\n\nAnd called here\n\nhttps://chromium.googlesource.com/infra/luci/luci-go/+/master/server/auth/client.go#384\n\nSo oauth2 is not complicit at all, but the root cause appears to be a build flag as you say, just in the appengine package rather than th eoauth2 package.",
+      "parentUuid": "b1af6dae_6852b888",
+      "range": {
+        "startLine": 250,
+        "startChar": 1,
+        "endLine": 250,
+        "endChar": 31
+      },
+      "revId": "4ece9383a208f016f9e49761f233a2a8727d6c20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
