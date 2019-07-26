@@ -513,7 +513,7 @@ def GetCanonicalStepName(build_id, step_name):
 
   Args:
     build_id: Build id of the build.
-    step_name: The original step name to get isolate_target_name for, and the
+    step_name: The original step name to get canonical_step_name for, and the
                step name may contain hardware information and 'with(out) patch'
                suffixes.
 
@@ -556,16 +556,35 @@ def GetIsolateTargetName(build_id, step_name):
   """ Returns the isolate_target_name in the step_metadata.
 
   Args:
-    luci_project: Luci project of the build.
-    bucket: Luci bucket of the build.
-    build_number: Build number of the build.
-    step_name: The original step name to get isolate_target_name for.
+    build_id: Build id of the build.
+    step_name: The original step name to get isolate_target_name for, and the
+               step name may contain hardware information and 'with(out) patch'
+               suffixes.
 
   Returns:
     The isolate_target_name if it exists, otherwise, None.
   """
   step_metadata = GetStepMetadata(build_id, step_name)
   return step_metadata.get('isolate_target_name') if step_metadata else None
+
+
+@Cached(
+    PickledMemCache(),
+    namespace='platform',
+    expire_time=_METADATA_ELEMENT_CACHE_EXPIRE_TIME_SECONDS,
+    key_generator=_CanonicalStepNameKeyGenerator)
+def GetPlatform(build_id, step_name):
+  """ Returns the platform in the step_metadata.
+
+  Args:
+    build_id: Build id of the build.
+    step_name: The original step name used to get the step metadata.
+
+  Returns:
+    The platform if it exists, otherwise, None.
+  """
+  step_metadata = GetStepMetadata(build_id, step_name)
+  return step_metadata.get('dimensions').get('os') if step_metadata else None
 
 
 def StepIsSupportedForMaster(master_name, builder_name, build_number,
