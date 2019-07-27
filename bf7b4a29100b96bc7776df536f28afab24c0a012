@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "727d9ae1_773d3700",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/cmd/enumerate.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-27T00:12:43Z",
+      "side": 1,
+      "message": "You want a different error variable here - err might have a non-nil value from the previous step which we want to use in writeResponse.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 37
+      },
+      "revId": "bf7b4a29100b96bc7776df536f28afab24c0a012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "964abc47_91d0f25b",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/enumeration/enumeration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-27T00:12:43Z",
+      "side": 1,
+      "message": "t.GetHarness() to stay consistent with the rest of the functions which assume possible nils.",
+      "range": {
+        "startLine": 44,
+        "startChar": 16,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "bf7b4a29100b96bc7776df536f28afab24c0a012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5dbda238_41096062",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/enumeration/enumeration.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-27T00:12:43Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 21
+      },
+      "revId": "bf7b4a29100b96bc7776df536f28afab24c0a012",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
