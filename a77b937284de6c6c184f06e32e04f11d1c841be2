@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6dbe0fe2_17124e97",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cloudbuild/cloudbuild.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-27T04:22:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0569f3e9_f3476c0b",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "a77b937284de6c6c184f06e32e04f11d1c841be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c6b0ba8_741b2797",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cloudbuild/cloudbuild.go",
         "patchSetId": 3
@@ -45,6 +69,30 @@
       "revId": "a77b937284de6c6c184f06e32e04f11d1c841be2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be75b56c_379998ce",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cloudbuild/cloudbuild.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-27T04:22:41Z",
+      "side": 1,
+      "message": "We can pin it and there\u0027s a way to check the pin value (assuming we trust Cloud Build API), but I do think it is too paranoid (presumably \u0027docker\u0027 version should not have affect on semantic meaning of resulting images). \n\nAlso I\u0027m not too keen on manually managing this pin. \"gcloud build submit\" uses exact same unpinned invocation, so I assume there are dedicated people who babysit this pin... But looking at https://pantheon.corp.google.com/gcr/images/cloud-builders/GLOBAL/docker?gcrImageListsize\u003d30 and how \"latest\" is suspiciously points to the latest uploaded version...\n\nOk, added the pin (but not verifying it, we either trust Cloud Build API or not, and if not, there\u0027s no way to check what docker version were really used).",
+      "parentUuid": "5c6b0ba8_741b2797",
+      "range": {
+        "startLine": 140,
+        "startChar": 33,
+        "endLine": 140,
+        "endChar": 39
+      },
+      "revId": "a77b937284de6c6c184f06e32e04f11d1c841be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
