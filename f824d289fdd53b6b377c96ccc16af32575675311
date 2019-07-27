@@ -22,6 +22,30 @@
       "revId": "f824d289fdd53b6b377c96ccc16af32575675311",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4759fe32_6fb538ef",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/registry/req.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-27T04:00:38Z",
+      "side": 1,
+      "message": "(otherwise... \"yo dog, I heard you liked errors, so I put some errors in your error so you can fail while you fail\")",
+      "parentUuid": "219451fd_673df16b",
+      "range": {
+        "startLine": 24,
+        "startChar": 1,
+        "endLine": 24,
+        "endChar": 7
+      },
+      "revId": "f824d289fdd53b6b377c96ccc16af32575675311",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
