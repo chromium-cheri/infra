@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0569f3e9_f3476c0b",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cloudbuild/cloudbuild.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-27T03:21:29Z",
+      "side": 1,
+      "message": "can we comment why?",
+      "range": {
+        "startLine": 107,
+        "startChar": 8,
+        "endLine": 107,
+        "endChar": 13
+      },
+      "revId": "a77b937284de6c6c184f06e32e04f11d1c841be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c6b0ba8_741b2797",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cloudbuild/cloudbuild.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-27T03:21:29Z",
+      "side": 1,
+      "message": "should this be pinned, or is that too paranoid? I guess we have no way to verify the pin is respected, so maybe it\u0027s not useful...",
+      "range": {
+        "startLine": 140,
+        "startChar": 33,
+        "endLine": 140,
+        "endChar": 39
+      },
+      "revId": "a77b937284de6c6c184f06e32e04f11d1c841be2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
