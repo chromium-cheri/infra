@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33349c2a_92b05e44",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-27T15:44:12Z",
+      "side": 1,
+      "message": "curious why iteritems was replaced with items",
+      "range": {
+        "startLine": 501,
+        "startChar": 70,
+        "endLine": 501,
+        "endChar": 75
+      },
+      "revId": "28133bc969c53c1e166fa6e5f385fc7ead7033f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2e7b2d_e4222097",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-27T15:44:12Z",
+      "side": 1,
+      "message": "all _GetEarlierBuild calls are made with foo[\u0027last_passed_build\u0027] and bar[\u0027last_passed_build\u0027], and then assigned to foo[\u0027last_passed_build\u0027]. Please add a helper function, so that the code is simply _UpdateToEarliest(foo, bar), or update the existing function",
+      "range": {
+        "startLine": 508,
+        "startChar": 12,
+        "endLine": 508,
+        "endChar": 28
+      },
+      "revId": "28133bc969c53c1e166fa6e5f385fc7ead7033f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

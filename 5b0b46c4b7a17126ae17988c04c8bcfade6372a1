@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "5d9528ce_5a2c111f",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-27T15:44:12Z",
+      "side": 1,
+      "message": "makes sense",
+      "parentUuid": "b5495123_e806e9ed",
+      "range": {
+        "startLine": 58,
+        "startChar": 10,
+        "endLine": 58,
+        "endChar": 23
+      },
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d4c14762_ddd4844f",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 7
@@ -172,6 +196,24 @@
       "side": 1,
       "message": "Ah, yes this is indeed a problem. I\u0027ll need to fix the data_model to better handle failures and retries in a separate CL.",
       "parentUuid": "d4c14762_ddd4844f",
+      "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01c31bbf_dec1ff4a",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 7
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-27T15:44:12Z",
+      "side": 1,
+      "message": "note that using a deterministic id would solve this problem too",
+      "parentUuid": "d8ae04a4_05a79ed7",
       "revId": "5b0b46c4b7a17126ae17988c04c8bcfade6372a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
