@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "55d2f940_45781450",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bcc5bb0d_e6cad4bc",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5a7a407b_75c83ed8",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
@@ -71,6 +95,54 @@
     },
     {
       "key": {
+        "uuid": "1d53a0be_914c20c7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "The other capitalization problems in other files or just this file? I can do that in another commit, but I want to restrict the number of files touched by this commit.\n\nI think the capitalization issues as I understand them in this file specifically are resolved.",
+      "parentUuid": "a038d511_436b0f27",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9e3963b3_e7ef45ff",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a7a407b_75c83ed8",
+      "range": {
+        "startLine": 29,
+        "startChar": 39,
+        "endLine": 29,
+        "endChar": 67
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15ad94fa_0b265fb9",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "804473fd_5accba39",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15ad94fa_0b265fb9",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94144a12_5f071ff7",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
@@ -111,6 +207,24 @@
     },
     {
       "key": {
+        "uuid": "c6d58652_f6185369",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94144a12_5f071ff7",
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c760fc3a_2f1d276b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
@@ -125,6 +239,24 @@
       "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cab35e24_567fb298",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c760fc3a_2f1d276b",
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "f2bdaeb9_f19aef8b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b15efa1b_b4d10875",
+      "range": {
+        "startLine": 104,
+        "startChar": 22,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4fb63954_3009dae4",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
@@ -174,6 +330,30 @@
     },
     {
       "key": {
+        "uuid": "3e003f0e_57653730",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fb63954_3009dae4",
+      "range": {
+        "startLine": 130,
+        "startChar": 30,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d6f7e3b_958595f7",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
@@ -188,6 +368,24 @@
       "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b71be01b_45d84470",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d6f7e3b_958595f7",
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -214,6 +412,30 @@
     },
     {
       "key": {
+        "uuid": "086bc30a_e92af9ac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9e7fbd3e_c75b29b3",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 142,
+        "endChar": 16
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2ad5c236_bcb81074",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
@@ -237,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "22903f17_433bc202",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ad5c236_bcb81074",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "71cfc837_9cdfb857",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
@@ -251,6 +497,24 @@
       "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a55f845e_a69befe7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-27T00:40:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "71cfc837_9cdfb857",
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
