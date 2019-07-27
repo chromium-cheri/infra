@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "bcc5bb0d_e6cad4bc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "don\u0027t rename this package.  You don\u0027t need the builtin errors package since the luci one is a superset",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 11
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a7a407b_75c83ed8",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "don\u0027t randomly capitalize words",
+      "range": {
+        "startLine": 29,
+        "startChar": 39,
+        "endLine": 29,
+        "endChar": 67
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a038d511_436b0f27",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "lowercase to match with most of the other commands.\n\nIf you could fix the other violators that would be nice.\n\nRun skylab help to make sure all the commands are consistent.",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15ad94fa_0b265fb9",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "typo?\n\nThis should be at least as descriptive as the comment above",
+      "range": {
+        "startLine": 30,
+        "startChar": 17,
+        "endLine": 30,
+        "endChar": 20
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94144a12_5f071ff7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "there\u0027s already a flag value for comma lists https://godoc.org/go.chromium.org/luci/common/flag#CommaList",
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c760fc3a_2f1d276b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "Don\u0027t use naked returns.  Don\u0027t used named return variables without a specific reason.",
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b15efa1b_b4d10875",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "needs colon\n\n// TODO(...): blah",
+      "range": {
+        "startLine": 104,
+        "startChar": 22,
+        "endLine": 104,
+        "endChar": 23
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb63954_3009dae4",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "This param isn\u0027t used?",
+      "range": {
+        "startLine": 130,
+        "startChar": 30,
+        "endLine": 130,
+        "endChar": 40
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d6f7e3b_958595f7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices\n\nalso since you know the length of paths, you can create the specs array with the right length up front",
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9e7fbd3e_c75b29b3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "wrong name",
+      "range": {
+        "startLine": 142,
+        "startChar": 3,
+        "endLine": 142,
+        "endChar": 16
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ad5c236_bcb81074",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "Ideally verb should come first, e.g. triggerQuickDeploy",
+      "range": {
+        "startLine": 145,
+        "startChar": 5,
+        "endLine": 145,
+        "endChar": 26
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71cfc837_9cdfb857",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-27T00:11:55Z",
+      "side": 1,
+      "message": "https://github.com/golang/go/wiki/CodeReviewComments#declaring-empty-slices\n\nlike above, you know the legnth already",
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
