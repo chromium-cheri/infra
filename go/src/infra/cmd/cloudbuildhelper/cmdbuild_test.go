@@ -20,6 +20,7 @@ import (
 	"infra/cmd/cloudbuildhelper/cloudbuild"
 	"infra/cmd/cloudbuildhelper/fileset"
 	"infra/cmd/cloudbuildhelper/manifest"
+	"infra/cmd/cloudbuildhelper/registry"
 	"infra/cmd/cloudbuildhelper/storage"
 
 	. "github.com/smartystreets/goconvey/convey"
@@ -48,6 +49,7 @@ func TestBuild(t *testing.T) {
 
 		store := newStorageImplMock()
 		builder := newBuilderImplMock()
+		registry := newRegistryImplMock()
 		fs, digest := prepFileSet()
 
 		var (
@@ -71,9 +73,10 @@ func TestBuild(t *testing.T) {
 			res, err := remoteBuild(ctx, remoteBuildParams{
 				Manifest: &manifest.Manifest{Name: testTargetName},
 				Out:      fs,
-				Registry: testRegistryName,
+				Image:    testImageName,
 				Store:    store,
 				Builder:  builder,
+				Registry: registry,
 			})
 			So(err, ShouldBeNil)
 
@@ -101,9 +104,10 @@ func TestBuild(t *testing.T) {
 			res, err := remoteBuild(ctx, remoteBuildParams{
 				Manifest: &manifest.Manifest{Name: testTargetName},
 				Out:      fs,
-				Registry: testRegistryName,
+				Image:    testImageName,
 				Store:    store,
 				Builder:  builder,
+				Registry: registry,
 			})
 			So(err, ShouldBeNil)
 
@@ -130,6 +134,7 @@ func TestBuild(t *testing.T) {
 				Out:      fs,
 				Store:    store,
 				Builder:  builder,
+				Registry: registry,
 			})
 			So(err, ShouldBeNil)
 
@@ -147,9 +152,10 @@ func TestBuild(t *testing.T) {
 			_, err := remoteBuild(ctx, remoteBuildParams{
 				Manifest: &manifest.Manifest{Name: testTargetName},
 				Out:      fs,
-				Registry: testRegistryName,
+				Image:    testImageName,
 				Store:    store,
 				Builder:  builder,
+				Registry: registry,
 			})
 			So(err, ShouldErrLike, "build failed, see its logs")
 		})
@@ -161,9 +167,10 @@ func TestBuild(t *testing.T) {
 			_, err := remoteBuild(ctx, remoteBuildParams{
 				Manifest: &manifest.Manifest{Name: testTargetName},
 				Out:      fs,
-				Registry: testRegistryName,
+				Image:    testImageName,
 				Store:    store,
 				Builder:  builder,
+				Registry: registry,
 			})
 			So(err, ShouldErrLike, "when waiting for the build to finish: too many errors, the last one: boom")
 		})
@@ -320,4 +327,21 @@ func (b *builderImplMock) Check(ctx context.Context, bid string) (*cloudbuild.Bu
 	}
 	b.builds[bid] = build
 	return &build.Build, nil
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+type registryImplMock struct {
+}
+
+func newRegistryImplMock() *registryImplMock {
+	return &registryImplMock{}
+}
+
+func (r *registryImplMock) GetImage(ctx context.Context, image string) (*registry.Image, error) {
+	panic("not implemented")
+}
+
+func (r *registryImplMock) TagImage(ctx context.Context, img *registry.Image, tag string) error {
+	panic("not implemented")
 }
