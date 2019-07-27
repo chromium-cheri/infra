@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "3cd212b4_bf5007c5",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-27T04:38:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f5671a6_217bda9f",
+      "range": {
+        "startLine": 251,
+        "startChar": 21,
+        "endLine": 251,
+        "endChar": 29
+      },
+      "revId": "4d485d93d5173d928927d62d252db2d520cffe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "796eb69c_15bc4d1f",
         "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "4d485d93d5173d928927d62d252db2d520cffe4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d3594cb9_9a6cc7e9",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-27T04:38:13Z",
+      "side": 1,
+      "message": "I\u0027ll keep it as \"docker\", it looks readable in the context:\n\ncloudbuild:\n  project: blah\n  docker: 18.09.6",
+      "parentUuid": "796eb69c_15bc4d1f",
+      "range": {
+        "startLine": 141,
+        "startChar": 1,
+        "endLine": 141,
+        "endChar": 7
+      },
+      "revId": "4d485d93d5173d928927d62d252db2d520cffe4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
