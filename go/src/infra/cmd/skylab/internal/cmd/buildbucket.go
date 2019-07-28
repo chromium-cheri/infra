@@ -99,12 +99,7 @@ var getBuildFields = []string{
 	"status",
 }
 
-func bbWaitBuild(ctx context.Context, env site.Environment, authFlags authcli.Flags, buildID int64) (*buildbucket_pb.Build, error) {
-	bClient, err := bbClient(ctx, env, authFlags)
-	if err != nil {
-		return nil, err
-	}
-
+func bbWaitBuild(ctx context.Context, client buildbucket_pb.BuildsClient, buildID int64) (*buildbucket_pb.Build, error) {
 	fields := &field_mask.FieldMask{Paths: getBuildFields}
 	req := &buildbucket_pb.GetBuildRequest{
 		Id:     buildID,
@@ -112,7 +107,7 @@ func bbWaitBuild(ctx context.Context, env site.Environment, authFlags authcli.Fl
 	}
 
 	for {
-		build, err := bClient.GetBuild(ctx, req)
+		build, err := client.GetBuild(ctx, req)
 		if err != nil {
 			return nil, err
 		}
