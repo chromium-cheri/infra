@@ -1,0 +1,102 @@
+// Copyright 2019 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+package storage
+
+import (
+	"fmt"
+	"sort"
+	"strconv"
+	"strings"
+)
+
+// Metadata is an interpreted metadata dict.
+//
+// Cloud Storage object metadata is nominally key=>value map, but we need a
+// multi-map. This is accomplished by embedding timestamps inside keys (as
+// "<key>@<timestamp>"). Metadata struct handled such representation.
+type Metadata struct {
+	d map[string][]Metadatum // key => values sorted by timestamp, most recent first
+}
+
+// Metadatum is one parsed key-value metadata pair.
+type Metadatum struct {
+	Key       string // key with the timestamp stripped, if it had any
+	Timestamp int64  // timestamp extracted from the key or 0 if it had none
+	Value     string // value associated with the key
+}
+
+// ParseMetadata convert key=>value map into Metadata object.
+func ParseMetadata(m map[string]string) *Metadata {
+	out := Metadata{d: make(map[string][]Metadatum)}
+
+	for k, v := range m {
+		md := Metadatum{Key: k, Value: v}
+		if chunks := strings.Split(k, "@"); len(chunks) == 2 {
+			if ts, err := strconv.ParseInt(chunks[1], 10, 64); err == nil {
+				md.Key = chunks[0]
+				md.Timestamp = ts
+			}
+		}
+		out.d[md.Key] = append(out.d[md.Key], md)
+	}
+
+	for _, vals := range out.d {
+		sort.Slice(vals, func(i, j int) bool { return vals[i].Timestamp > vals[j].Timestamp })
+	}
+
+	return &out
+}
+
+// Values returns all values of some key, most recent first.
+func (m *Metadata) Values(k string) []Metadatum {
+	return m.d[k]
+}
+
+// Add adds (or overrides) an entry.
+func (m *Metadata) Add(md Metadatum) {
+	if m.d == nil {
+		m.d = make(map[string][]Metadatum, 1)
+	}
+
+	v := m.d[md.Key]
+
+	i := sort.Search(len(v), func(j int) bool { return v[j].Timestamp <= md.Timestamp })
+	if i < len(v) && v[i].Timestamp == md.Timestamp {
+		v[i] = md
+	} else {
+		v = append(v, Metadatum{})
+		copy(v[i+1:], v[i:])
+		v[i] = md
+	}
+
+	m.d[md.Key] = v
+}
+
+// Trim for each individual key removes oldest values until only 'keep' entries
+// remain.
+//
+// Helps to keep metadata small by "forgetting" old entries.
+func (m *Metadata) Trim(keep int) {
+	for k, v := range m.d {
+		if len(v) > keep {
+			m.d[k] = v[:keep]
+		}
+	}
+}
+
+// Assemble reconstructs back the metadata map.
+func (m *Metadata) Assemble() map[string]string {
+	out := make(map[string]string, 0)
+	for _, vals := range m.d {
+		for _, v := range vals {
+			if v.Timestamp != 0 {
+				out[fmt.Sprintf("%s@%d", v.Key, v.Timestamp)] = v.Value
+			} else {
+				out[v.Key] = v.Value
+			}
+		}
+	}
+	return out
+}
