@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	"go.chromium.org/luci/auth/client/authcli"
+	buildbucket_pb "go.chromium.org/luci/buildbucket/proto"
 	swarming_api "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
@@ -102,16 +103,8 @@ func (c *waitTaskRun) innerRunSwarming(a subcommands.Application, env subcommand
 		return nil, NewUsageError(c.Flags, "missing swarming task ID")
 	}
 
-	siteEnv := c.envFlags.Env()
 	ctx := cli.GetContext(a, c, env)
-	h, err := httpClient(ctx, &c.authFlags)
-	if err != nil {
-		return nil, errors.Annotate(err, "failed to create http client").Err()
-	}
-	client, err := swarming.New(ctx, h, siteEnv.SwarmingService)
-	if err != nil {
-		return nil, err
-	}
+	client, err := swarmingClient(ctx, c.authFlags, c.envFlags.Env())
 
 	var taskWaitCtx context.Context
 	var taskWaitCancel context.CancelFunc
@@ -132,20 +125,42 @@ func (c *waitTaskRun) innerRunSwarming(a subcommands.Application, env subcommand
 	return extractSwarmingResult(ctx, taskID, client)
 }
 
+func swarmingClient(ctx context.Context, authFlags authcli.Flags, env site.Environment) (*swarming.Client, error) {
+	h, err := httpClient(ctx, &authFlags)
+	if err != nil {
+		return nil, errors.Annotate(err, "failed to create http client").Err()
+	}
+	client, err := swarming.New(ctx, h, env.SwarmingService)
+	if err != nil {
+		return nil, err
+	}
+	return client, nil
+}
+
 func (c *waitTaskRun) innerRunBuildbucket(a subcommands.Application, env subcommands.Env) (*waitTaskResult, error) {
 	taskIDString := c.Flags.Arg(0)
 	if taskIDString == "" {
 		return nil, NewUsageError(c.Flags, "missing buildbucket task id")
 	}
 
-	buildID, err := strconv.ParseInt(taskIDString, 10, 64)
+	ctx := cli.GetContext(a, c, env)
+	// TODO(akeshet): Respect wait timeout.
+
+	bClient, err := bbClient(ctx, c.envFlags.Env(), c.authFlags)
 	if err != nil {
 		return nil, err
 	}
 
-	ctx := cli.GetContext(a, c, env)
-	// TODO(akeshet): Respect wait timeout.
-	build, err := bbWaitBuild(ctx, c.envFlags.Env(), c.authFlags, buildID)
+	return waitBuildbucketTask(ctx, taskIDString, bClient, c.envFlags.Env())
+}
+
+func waitBuildbucketTask(ctx context.Context, ID string, client buildbucket_pb.BuildsClient, env site.Environment) (*waitTaskResult, error) {
+	buildID, err := strconv.ParseInt(ID, 10, 64)
+	if err != nil {
+		return nil, err
+	}
+
+	build, err := bbWaitBuild(ctx, client, buildID)
 	if err != nil {
 		return nil, err
 	}
@@ -155,7 +170,7 @@ func (c *waitTaskRun) innerRunBuildbucket(a subcommands.Application, env subcomm
 		return nil, err
 	}
 
-	return responseToTaskResult(c.envFlags.Env(), buildID, response), nil
+	return responseToTaskResult(env, buildID, response), nil
 }
 
 func responseToTaskResult(e site.Environment, buildID int64, response *steps.ExecuteResponse) *waitTaskResult {
