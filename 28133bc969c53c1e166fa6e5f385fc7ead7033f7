@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "35d9df92_82e1baf3",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 501,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-29T21:29:54Z",
+      "side": 1,
+      "message": "Just learnt that iteritems is removed in python 3, so thinking from now on maybe I should try to reduce the usage of it.\n\nThough it really doesn\u0027t make a big difference since we can easily replace all in the datebase.",
+      "parentUuid": "33349c2a_92b05e44",
+      "range": {
+        "startLine": 501,
+        "startChar": 70,
+        "endLine": 501,
+        "endChar": 75
+      },
+      "revId": "28133bc969c53c1e166fa6e5f385fc7ead7033f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6a2e7b2d_e4222097",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "28133bc969c53c1e166fa6e5f385fc7ead7033f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "30fc81ac_c8fb9054",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-29T21:29:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a2e7b2d_e4222097",
+      "range": {
+        "startLine": 508,
+        "startChar": 12,
+        "endLine": 508,
+        "endChar": 28
+      },
+      "revId": "28133bc969c53c1e166fa6e5f385fc7ead7033f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
