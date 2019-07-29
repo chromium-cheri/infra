@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "b161ed19_4cdb4028",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-29T23:39:46Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1d53a0be_914c20c7",
+      "range": {
+        "startLine": 29,
+        "startChar": 13,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "15ad94fa_0b265fb9",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
