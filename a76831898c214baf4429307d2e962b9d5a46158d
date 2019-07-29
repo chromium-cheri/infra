@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f28e0edb_55bd715a",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-29T22:14:00Z",
+      "side": 1,
+      "message": "Unnecessary whitespace.",
+      "range": {
+        "startLine": 601,
+        "startChar": 5,
+        "endLine": 601,
+        "endChar": 6
+      },
+      "revId": "a76831898c214baf4429307d2e962b9d5a46158d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d90d46f_f214a10a",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-29T22:14:00Z",
+      "side": 1,
+      "message": "Do we want to cache it when the platform is None?",
+      "range": {
+        "startLine": 609,
+        "startChar": 42,
+        "endLine": 609,
+        "endChar": 46
+      },
+      "revId": "a76831898c214baf4429307d2e962b9d5a46158d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
