@@ -69,6 +69,30 @@
       "revId": "a76831898c214baf4429307d2e962b9d5a46158d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04e0f874_880f7de5",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-07-29T23:11:13Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "5454113b_b350ebd0",
+      "range": {
+        "startLine": 609,
+        "startChar": 42,
+        "endLine": 609,
+        "endChar": 46
+      },
+      "revId": "a76831898c214baf4429307d2e962b9d5a46158d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
