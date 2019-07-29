@@ -45,6 +45,30 @@
       "revId": "a76831898c214baf4429307d2e962b9d5a46158d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5454113b_b350ebd0",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-29T22:19:23Z",
+      "side": 1,
+      "message": "No we don\u0027t. And None value will not be cached. \n\nSee https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/findit/libs/cache_decorator.py;l\u003d185",
+      "parentUuid": "3d90d46f_f214a10a",
+      "range": {
+        "startLine": 609,
+        "startChar": 42,
+        "endLine": 609,
+        "endChar": 46
+      },
+      "revId": "a76831898c214baf4429307d2e962b9d5a46158d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
