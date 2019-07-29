@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d6dd9e27_8040324c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-29T23:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b70f3d57_fc3915cb",
+      "range": {
+        "startLine": 24,
+        "startChar": 93,
+        "endLine": 24,
+        "endChar": 94
+      },
+      "revId": "dcb409cced860bc810c92f2d39829b1d075963ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "81821568_9b5ed61f",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 8
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c71ad95b_ae9e390e",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-29T23:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81821568_9b5ed61f",
+      "range": {
+        "startLine": 29,
+        "startChar": 12,
+        "endLine": 29,
+        "endChar": 17
+      },
+      "revId": "dcb409cced860bc810c92f2d39829b1d075963ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "37f1c868_283eef04",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 8
@@ -62,6 +110,24 @@
       "revId": "dcb409cced860bc810c92f2d39829b1d075963ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bd9efd1_3caba76d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-29T23:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37f1c868_283eef04",
+      "revId": "dcb409cced860bc810c92f2d39829b1d075963ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "fdd54492_d31cef6a",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-29T23:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ae70525_45a8c44f",
+      "range": {
+        "startLine": 118,
+        "startChar": 5,
+        "endLine": 118,
+        "endChar": 8
+      },
+      "revId": "dcb409cced860bc810c92f2d39829b1d075963ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "221f1028_023b0a4b",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 8
@@ -108,6 +198,30 @@
       "revId": "dcb409cced860bc810c92f2d39829b1d075963ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23eaf6ee_072567ae",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-29T23:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "221f1028_023b0a4b",
+      "range": {
+        "startLine": 133,
+        "startChar": 5,
+        "endLine": 133,
+        "endChar": 8
+      },
+      "revId": "dcb409cced860bc810c92f2d39829b1d075963ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
