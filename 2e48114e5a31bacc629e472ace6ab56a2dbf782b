@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "372fc4f4_dd9e0346",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/storage/metadata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-29T23:11:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "125f8cca_1e0ac40c",
+      "range": {
+        "startLine": 30,
+        "startChar": 25,
+        "endLine": 30,
+        "endChar": 35
+      },
+      "revId": "2e48114e5a31bacc629e472ace6ab56a2dbf782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5caeaef7_b65d5977",
         "filename": "go/src/infra/cmd/cloudbuildhelper/storage/metadata.go",
         "patchSetId": 4
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "681f9ad8_b5c8f2e8",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/storage/metadata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-29T23:11:43Z",
+      "side": 1,
+      "message": "Added a comment.",
+      "parentUuid": "5caeaef7_b65d5977",
+      "range": {
+        "startLine": 91,
+        "startChar": 36,
+        "endLine": 91,
+        "endChar": 47
+      },
+      "revId": "2e48114e5a31bacc629e472ace6ab56a2dbf782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c27bd362_25937f61",
         "filename": "go/src/infra/cmd/cloudbuildhelper/storage/metadata.go",
         "patchSetId": 4
@@ -59,6 +107,30 @@
       "writtenOn": "2019-07-29T22:27:50Z",
       "side": 1,
       "message": "battlecry \"Metadata.Assemble!!!\"",
+      "range": {
+        "startLine": 128,
+        "startChar": 9,
+        "endLine": 128,
+        "endChar": 17
+      },
+      "revId": "2e48114e5a31bacc629e472ace6ab56a2dbf782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "63d7de72_ea04673b",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/storage/metadata.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-29T23:11:43Z",
+      "side": 1,
+      "message": ":)",
+      "parentUuid": "c27bd362_25937f61",
       "range": {
         "startLine": 128,
         "startChar": 9,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "17dbf4e7_d61bd883",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/storage/storage.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-29T23:11:43Z",
+      "side": 1,
+      "message": "Moved all metadata pretty-printing to Metadata.ToPretty().",
+      "parentUuid": "876600d2_757dd576",
+      "range": {
+        "startLine": 79,
+        "startChar": 14,
+        "endLine": 79,
+        "endChar": 21
+      },
+      "revId": "2e48114e5a31bacc629e472ace6ab56a2dbf782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "474a550a_3b0e9a35",
         "filename": "go/src/infra/cmd/cloudbuildhelper/storage/storage.go",
         "patchSetId": 4
@@ -114,6 +210,30 @@
       "revId": "2e48114e5a31bacc629e472ace6ab56a2dbf782b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a7b8ffb_240f7c1e",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/storage/storage.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-29T23:11:43Z",
+      "side": 1,
+      "message": "It is less useful than time. We log time, it looks neat. Also retries on collisions will become more complicated (what metagen to use: the original one or the one we got after refetching the metadata?).\n\nNote that a chance of accidentally override metadata is minuscule:\n  1. We won\u0027t in reality concurrently run builds that touch same tarball at all.\n  2. Even if concurrent builds happen, they override each other only when writing at the exact same microsecond.",
+      "parentUuid": "474a550a_3b0e9a35",
+      "range": {
+        "startLine": 248,
+        "startChar": 62,
+        "endLine": 248,
+        "endChar": 69
+      },
+      "revId": "2e48114e5a31bacc629e472ace6ab56a2dbf782b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
