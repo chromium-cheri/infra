@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eea2505c_ac39ec20",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-29T22:01:07Z",
+      "side": 1,
+      "message": "See comment for waitBuildbucketTask",
+      "range": {
+        "startLine": 128,
+        "startChar": 5,
+        "endLine": 128,
+        "endChar": 19
+      },
+      "revId": "7ab65f02c6c267ff41f8a89002b6c779b4d8bdd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea270db6_9229ce6c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-task.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-29T22:01:07Z",
+      "side": 1,
+      "message": "Should we put the shared methods into a separate file (e.g. buildbucket.go or common.go)?",
+      "range": {
+        "startLine": 157,
+        "startChar": 5,
+        "endLine": 157,
+        "endChar": 24
+      },
+      "revId": "7ab65f02c6c267ff41f8a89002b6c779b4d8bdd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
