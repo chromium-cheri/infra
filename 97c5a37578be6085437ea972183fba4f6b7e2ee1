@@ -22,6 +22,30 @@
       "revId": "97c5a37578be6085437ea972183fba4f6b7e2ee1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b041662_3d6a0aac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-29T19:29:17Z",
+      "side": 1,
+      "message": "I guess it is used in the follow up CL. Never mind. :)",
+      "parentUuid": "d06854da_9683493f",
+      "range": {
+        "startLine": 81,
+        "startChar": 58,
+        "endLine": 81,
+        "endChar": 71
+      },
+      "revId": "97c5a37578be6085437ea972183fba4f6b7e2ee1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
