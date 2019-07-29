@@ -244,7 +244,7 @@ func workerDone(c context.Context, req *admin.WorkerDoneRequest, isolator common
 				return errors.Annotate(err, "failed to add CommentFeedback or CommentSelection entries").Err()
 			}
 			// Monitor comment count per category.
-			commentCount.Set(c, int64(len(comments)), functionName, platformName)
+			commentCount.Add(c, int64(len(comments)), functionName, platformName)
 		}
 
 		// Update WorkerRunResult state, isolated or buildbucket output, and
