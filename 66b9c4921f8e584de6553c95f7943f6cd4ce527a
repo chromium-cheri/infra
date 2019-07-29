@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "340ea8a4_90940bd7",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-29T23:21:09Z",
+      "side": 1,
+      "message": "note that RunInTransaction may retry transaction body several time if there were collisions when landing the transaction. It will cause this metric (and other metrics set inside the transaction) to lie.",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 72
+      },
+      "revId": "66b9c4921f8e584de6553c95f7943f6cd4ce527a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
