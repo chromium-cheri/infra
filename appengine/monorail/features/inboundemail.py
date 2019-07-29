@@ -120,7 +120,7 @@ class InboundEmail(webapp2.RequestHandler):
     return None
 
   def CreateAlertIssueProperties(self, cnxn, project_id, incident_id, label,
-                                 body):
+                                 body, msg):
     """Create a dict of issue property values for the alert to be created with.
 
     Args:
@@ -131,6 +131,8 @@ class InboundEmail(webapp2.RequestHandler):
         de-dupe alert issues.
       label: the label to be added to the alert issue.
       body: the body text of the alert notification message.
+      msg: the email.Message object contains that the alert notification
+        message.
 
     Returns:
       A dict of issue property values to be used for issue creation.
@@ -146,14 +148,26 @@ class InboundEmail(webapp2.RequestHandler):
         'incident_label': '',
     }
 
+    # owner_id
+    owners = list(rfc822.AddressList(msg.get('X-Alert2Monorail-owner')))
+    if owners:
+      props['owner_id'] = get_user_id(owners[0])
+
+    # cc_ids
+    ccs = list(rfc822.AddressList(msg.get('X-Alert2Monorail-cc')))
+    if ccs:
+      props['cc_ids'] = [get_user_id(cc) for cc in ccs]
+
     # component IDs
     #
     # TODO(crbug/807064): Remove this special casing once components can be set
     # via the email header
     config = self.services.config.GetProjectConfig(cnxn, project_id)
-    components = ['Infra>Codesearch'] if 'codesearch' in body else ['Infra']
+    components = set()
+    components.add('Infra>Codesearch' if 'codesearch' in body else 'Infra')
+    components.update(msg.get('X-Alert2Monorail-component','').split(','))
     props['component_ids'] = tracker_helpers.LookupComponentIDs(
-        components, config)
+        list(components), config)
 
     # labels
     labels = set(['Restrict-View-Google', 'Pri-2'])
@@ -163,6 +177,13 @@ class InboundEmail(webapp2.RequestHandler):
       props['incident_label'] = 'Incident-Id-' + incident_id
       labels.add(props['incident_label'])
     props['labels'] = list(labels)
+
+    # status
+    props['status'] = msg.get('Alert2-Monorail-status', props['status'])
+
+    # TODO
+    # Validate all the property values!
+    VALIDATE_all(props)
 
     return props
 
@@ -314,14 +335,14 @@ class InboundEmail(webapp2.RequestHandler):
     mc.LookupLoggedInUserPerms(project)
     with work_env.WorkEnv(mc, self.services) as we:
       alert_props = self.CreateAlertIssueProperties(
-          cnxn, project.project_id, incident_id, label, body)
+          cnxn, project.project_id, incident_id, label, body, msg)
       alert_issue = self.FindAlertIssue(
           cnxn, project.project_id, alert_props['incident_label'])
 
       if alert_issue:
         # Add a reply to the existing issue for this incident.
             self.services.issue.CreateIssueComment(
-                cnxn, alert_issue, auth.user_id, formatted_body)
+                cnxn, alert_issue, auth.user_id, formatted_body, msg)
       else:
         # Create a new issue for this incident.
         alert_issue, _ = we.CreateIssue(
