@@ -46,6 +46,30 @@
       "revId": "66b9c4921f8e584de6553c95f7943f6cd4ce527a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8970b263_94682b51",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-29T23:26:52Z",
+      "side": 1,
+      "message": "Yes. It still will lie (in the opposite direction) if the process crashes after the transaction lands, but before the counter is updated, but this is rare (and unavoidable anyway, since metrics are flushed asynchronously).",
+      "parentUuid": "6ffe8606_35a9ac8f",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 72
+      },
+      "revId": "66b9c4921f8e584de6553c95f7943f6cd4ce527a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
