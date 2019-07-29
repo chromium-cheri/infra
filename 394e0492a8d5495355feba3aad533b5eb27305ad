@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8a39223d_dc41b2e5",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-29T20:05:47Z",
+      "side": 1,
+      "message": "... until the swarming task is complete.\n\n(doesn\u0027t this mean that if someone clicks the TQ \u0027clear\u0027 button, then all of these builds will be \u0027stuck\u0027 forever? Or is there some other mechanism to sync/end these builds too?)",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5f2c750c_4d4da416",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-29T20:05:47Z",
+      "side": 1,
+      "message": "It would be nice to see some docs on the args (and their types)",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 7
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d6349ddb_807d5a84",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-29T20:05:47Z",
+      "side": 1,
+      "message": "can you note which proto/API this is meant to be? I think it\u0027s SwarmingNewTaskRequest?",
+      "range": {
+        "startLine": 144,
+        "startChar": 21,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68465ad8_ed64b36e",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-29T20:05:47Z",
+      "side": 1,
+      "message": "should this include the build number if the builder has that set?",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 11
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c198e453_ca776f9e",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-29T20:05:47Z",
+      "side": 1,
+      "message": "^_^",
+      "range": {
+        "startLine": 185,
+        "startChar": 13,
+        "endLine": 185,
+        "endChar": 21
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "9bb0f5c3_034f086a",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-29T20:05:47Z",
+      "side": 1,
+      "message": "maybe _compute_command, and then this can (later) implement luci_runner computation?",
+      "range": {
+        "startLine": 238,
+        "startChar": 14,
+        "endLine": 238,
+        "endChar": 30
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f0137acf_5896d368",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-29T20:05:47Z",
+      "side": 1,
+      "message": "sorry, I think I mispoke earlier; the order of the k/v pairs doesn\u0027t matter, just the order within a given envvar, which it looks like is preserved above (via `prefixes.append`)",
+      "range": {
+        "startLine": 292,
+        "startChar": 20,
+        "endLine": 293,
+        "endChar": 18
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "14f271a4_4b146710",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-29T20:05:47Z",
+      "side": 1,
+      "message": "_compute_legacy_properties ?",
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "278b9238_da437809",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-29T20:05:47Z",
+      "side": 1,
+      "message": "can this actually happen in kitchen mode? I\u0027m actually confused about what this condition is for; even under luci_runner, recipes will still need the \u0027recipe\u0027 property to be set (but this will be moved to a property set by the user instead of a field that buildbucket/kitchen know)",
+      "range": {
+        "startLine": 378,
+        "startChar": 3,
+        "endLine": 378,
+        "endChar": 39
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
