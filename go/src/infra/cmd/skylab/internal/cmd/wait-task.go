@@ -104,18 +104,12 @@ func (c *waitTaskRun) innerRunSwarming(a subcommands.Application, env subcommand
 	}
 
 	ctx := cli.GetContext(a, c, env)
+	ctx, cancel := withTimeout(ctx, c.timeoutMins)
+	defer cancel()
+
 	client, err := swarmingClient(ctx, c.authFlags, c.envFlags.Env())
 
-	var taskWaitCtx context.Context
-	var taskWaitCancel context.CancelFunc
-	if c.timeoutMins >= 0 {
-		taskWaitCtx, taskWaitCancel = context.WithTimeout(ctx, time.Duration(c.timeoutMins)*time.Minute)
-	} else {
-		taskWaitCtx, taskWaitCancel = context.WithCancel(ctx)
-	}
-	defer taskWaitCancel()
-
-	if err = waitSwarmingTask(taskWaitCtx, taskID, client); err != nil {
+	if err = waitSwarmingTask(ctx, taskID, client); err != nil {
 		if err == context.DeadlineExceeded {
 			return nil, errors.New("timed out waiting for task to complete")
 		}
@@ -144,7 +138,8 @@ func (c *waitTaskRun) innerRunBuildbucket(a subcommands.Application, env subcomm
 	}
 
 	ctx := cli.GetContext(a, c, env)
-	// TODO(akeshet): Respect wait timeout.
+	ctx, cancel := withTimeout(ctx, c.timeoutMins)
+	defer cancel()
 
 	bClient, err := bbClient(ctx, c.envFlags.Env(), c.authFlags)
 	if err != nil {
@@ -152,6 +147,13 @@ func (c *waitTaskRun) innerRunBuildbucket(a subcommands.Application, env subcomm
 	}
 
 	return waitBuildbucketTask(ctx, taskIDString, bClient, c.envFlags.Env())
+}
+
+func withTimeout(ctx context.Context, timeoutMins int) (context.Context, context.CancelFunc) {
+	if timeoutMins >= 0 {
+		return context.WithTimeout(ctx, time.Duration(timeoutMins)*time.Minute)
+	}
+	return context.WithCancel(ctx)
 }
 
 func waitBuildbucketTask(ctx context.Context, ID string, client buildbucket_pb.BuildsClient, env site.Environment) (*waitTaskResult, error) {
