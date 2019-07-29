@@ -1,0 +1,145 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "83517faa_795424d5",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-29T18:20:37Z",
+      "side": 1,
+      "message": "It seems like there should be a 3rd clause here? Like \"check request host and redirect if necessary\"",
+      "range": {
+        "startLine": 519,
+        "startChar": 57,
+        "endLine": 519,
+        "endChar": 76
+      },
+      "revId": "b9ab5ba98aba13dc32fbc7e15f38d0172c57647f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8e2f38e_e94356f1",
+        "filename": "appengine/monorail/framework/test/servlet_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-29T18:20:37Z",
+      "side": 1,
+      "message": "\u003e \"succcess\" is a possible misspelling of \"success\".\n\nPlease Fix",
+      "parentUuid": "ec8ed2b4_41b3c1a2",
+      "range": {
+        "startLine": 249,
+        "startChar": 66,
+        "endLine": 249,
+        "endChar": 74
+      },
+      "revId": "b9ab5ba98aba13dc32fbc7e15f38d0172c57647f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea6c73df_1b2ba676",
+        "filename": "appengine/monorail/framework/test/servlet_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-29T18:20:37Z",
+      "side": 1,
+      "message": "Optionally remove this unless it\u0027s useful in testing (here and below)",
+      "range": {
+        "startLine": 250,
+        "startChar": 4,
+        "endLine": 250,
+        "endChar": 9
+      },
+      "revId": "b9ab5ba98aba13dc32fbc7e15f38d0172c57647f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f578a8_67b3fbfb",
+        "filename": "appengine/monorail/framework/test/servlet_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-29T18:20:37Z",
+      "side": 1,
+      "message": "\u003e \"succcess\" is a possible misspelling of \"success\".\n\nPlease Fix",
+      "parentUuid": "40a35aa2_f172c7c8",
+      "range": {
+        "startLine": 258,
+        "startChar": 66,
+        "endLine": 258,
+        "endChar": 74
+      },
+      "revId": "b9ab5ba98aba13dc32fbc7e15f38d0172c57647f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ee6baa96_8a3a58a0",
+        "filename": "appengine/monorail/framework/test/servlet_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-29T18:20:37Z",
+      "side": 1,
+      "message": "This might need to be updated",
+      "range": {
+        "startLine": 296,
+        "startChar": 7,
+        "endLine": 296,
+        "endChar": 76
+      },
+      "revId": "b9ab5ba98aba13dc32fbc7e15f38d0172c57647f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0eabd1ec_f4bf9a1c",
+        "filename": "appengine/monorail/framework/test/servlet_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-07-29T18:20:37Z",
+      "side": 1,
+      "message": "\u003e \"succcess\" is a possible misspelling of \"success\".\n\nPlease Fix",
+      "parentUuid": "27b56a94_41dd242a",
+      "range": {
+        "startLine": 319,
+        "startChar": 66,
+        "endLine": 319,
+        "endChar": 74
+      },
+      "revId": "b9ab5ba98aba13dc32fbc7e15f38d0172c57647f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
