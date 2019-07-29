@@ -22,6 +22,30 @@
       "revId": "66b9c4921f8e584de6553c95f7943f6cd4ce527a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ffe8606_35a9ac8f",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-07-29T23:25:02Z",
+      "side": 1,
+      "message": "Oh, good point -- It should be fine to update the counter just after the transaction, right?",
+      "parentUuid": "340ea8a4_90940bd7",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 72
+      },
+      "revId": "66b9c4921f8e584de6553c95f7943f6cd4ce527a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
