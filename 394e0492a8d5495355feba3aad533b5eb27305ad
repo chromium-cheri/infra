@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "ef6a415f_3476cb1e",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "Done\n\nand yes, it does mean that, and nobody should be doing such things. If someone deletes stuff from datastore via pantheon UI, or breaks invariants that the code relies on, that may also break the behavior. This is not supported.\n\nin general, this mechanism is secondary, a backup for the primary mechanism which is a pubsub notification from swarming",
+      "parentUuid": "8a39223d_dc41b2e5",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f2c750c_4d4da416",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73153b39_16cc3c71",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5f2c750c_4d4da416",
+      "range": {
+        "startLine": 142,
+        "startChar": 2,
+        "endLine": 142,
+        "endChar": 7
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "3a84ff3f_62d2d81d",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6349ddb_807d5a84",
+      "range": {
+        "startLine": 144,
+        "startChar": 21,
+        "endLine": 144,
+        "endChar": 25
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "68465ad8_ed64b36e",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92a91c3e_27990f46",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68465ad8_ed64b36e",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 11
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -140,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "bb2fe3ff_a652874e",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "we need a branching point in this function to decide\n1) whether to use kitchen command or luci runner command\n2) AND to decide whether to call compute_legacy_properties\n\nso i think we want this function to stay _kitchen_command, and add _luci_runner_command later",
+      "parentUuid": "9bb0f5c3_034f086a",
+      "range": {
+        "startLine": 238,
+        "startChar": 14,
+        "endLine": 238,
+        "endChar": 30
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f0137acf_5896d368",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 9
@@ -163,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "b69c941b_b2542eff",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "removed todo",
+      "parentUuid": "f0137acf_5896d368",
+      "range": {
+        "startLine": 292,
+        "startChar": 20,
+        "endLine": 293,
+        "endChar": 18
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "14f271a4_4b146710",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 9
@@ -177,6 +321,24 @@
       "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0387744_b166f6ea",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "14f271a4_4b146710",
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -200,6 +362,30 @@
       "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa639e12_4f762bd1",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "you are right. I\u0027ve removed this condition. It is always needed in kitchen, and in luci_runner case this function should be called to begin with",
+      "parentUuid": "278b9238_da437809",
+      "range": {
+        "startLine": 378,
+        "startChar": 3,
+        "endLine": 378,
+        "endChar": 39
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

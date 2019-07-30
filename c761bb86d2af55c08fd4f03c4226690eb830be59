@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "5126de27_31030a44",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "this is not user-facing documentation, but for maintainers of buildbucket. It assumes understanding of go/buildbucket-design which is the default implementation. In particular, peeking/leasing is not happening in LUCI mode. I\u0027ve clarified that",
+      "parentUuid": "d27302f7_eac6c416",
+      "range": {
+        "startLine": 9,
+        "startChar": 33,
+        "endLine": 9,
+        "endChar": 44
+      },
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94f581b5_6272545f",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -220,6 +244,24 @@
     },
     {
       "key": {
+        "uuid": "a80e16bb_e24d61a1",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "tests might mock app id in setUp() which is after module initialization. but also I don\u0027t see a reason to add a new variable when we can not have it.",
+      "parentUuid": "568c945d_fff223e2",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c1754b67_a95451e6",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 8
@@ -302,6 +344,24 @@
       "side": 1,
       "message": "How is top-level X \u003d fn() additional complexity? Regardless, the reason is that you\u0027re using this as a const in multiple places. I\u0027m not insisting.",
       "parentUuid": "5cbfaeb8_05a9eac1",
+      "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "30ace5f8_4bb0aad1",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T01:59:30Z",
+      "side": 1,
+      "message": "anything that exists is complexity. I practice a rule \"if it does not have to exist, it does not have the right for existence\"",
+      "parentUuid": "276261f4_d8b1e680",
       "revId": "c761bb86d2af55c08fd4f03c4226690eb830be59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
