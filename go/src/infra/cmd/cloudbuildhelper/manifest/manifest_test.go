@@ -5,12 +5,15 @@
 package manifest
 
 import (
+	"io/ioutil"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
 
 	. "github.com/smartystreets/goconvey/convey"
 	. "go.chromium.org/luci/common/testing/assertions"
+	"gopkg.in/yaml.v2"
 )
 
 func TestManifest(t *testing.T) {
@@ -134,5 +137,144 @@ func TestManifest(t *testing.T) {
 			"infra1": {"storage": "gs:///zzz"}
 		}}`), "")
 		So(err, ShouldErrLike, `in infra section "infra1": bad storage "gs:///zzz", bucket name is missing`)
+	})
+}
+
+func TestExtends(t *testing.T) {
+	t.Parallel()
+
+	Convey("With temp dir", t, func() {
+		dir, err := ioutil.TempDir("", "cloudbuildhelper")
+		So(err, ShouldBeNil)
+		Reset(func() { os.RemoveAll(dir) })
+
+		write := func(path string, m Manifest) {
+			blob, err := yaml.Marshal(&m)
+			So(err, ShouldBeNil)
+			p := filepath.Join(dir, filepath.FromSlash(path))
+			So(os.MkdirAll(filepath.Dir(p), 0777), ShouldBeNil)
+			So(ioutil.WriteFile(p, blob, 0666), ShouldBeNil)
+		}
+
+		abs := func(path string) string {
+			p, err := filepath.Abs(filepath.Join(dir, filepath.FromSlash(path)))
+			So(err, ShouldBeNil)
+			return p
+		}
+
+		Convey("Works", func() {
+			var falseVal = false
+
+			write("base.yaml", Manifest{
+				Name:      "base",
+				ImagePins: "pins.yaml",
+				Infra: map[string]Infra{
+					"base": {
+						Storage:  "gs://base-storage",
+						Registry: "base-registry",
+					},
+				},
+				Build: []*BuildStep{
+					{CopyBuildStep: CopyBuildStep{Copy: "base.copy"}},
+				},
+			})
+
+			write("deeper/mid.yaml", Manifest{
+				Name:          "mid",
+				Extends:       "../base.yaml",
+				Deterministic: &falseVal,
+				Infra: map[string]Infra{
+					"mid": {
+						Storage:  "gs://mid-storage",
+						Registry: "mid-registry",
+						CloudBuild: CloudBuildConfig{
+							Project: "mid-project",
+							Docker:  "mid-docker",
+						},
+					},
+				},
+				Build: []*BuildStep{
+					{CopyBuildStep: CopyBuildStep{Copy: "mid.copy"}},
+				},
+			})
+
+			write("deeper/leaf.yaml", Manifest{
+				Name:       "leaf",
+				Extends:    "mid.yaml",
+				Dockerfile: "dockerfile",
+				ContextDir: "context-dir",
+				Infra: map[string]Infra{
+					"mid": { // partial override
+						Registry: "leaf-registry",
+						CloudBuild: CloudBuildConfig{
+							Docker: "leaf-docker",
+						},
+					},
+				},
+				Build: []*BuildStep{
+					{CopyBuildStep: CopyBuildStep{Copy: "leaf.copy"}},
+				},
+			})
+
+			m, err := Load(filepath.Join(dir, "deeper", "leaf.yaml"))
+			So(err, ShouldBeNil)
+
+			// We'll deal with them separately below.
+			steps := m.Build
+			m.Build = nil
+
+			So(m, ShouldResemble, &Manifest{
+				Name:          "leaf",
+				Dockerfile:    abs("deeper/dockerfile"),
+				ContextDir:    abs("deeper/context-dir"),
+				ImagePins:     abs("pins.yaml"),
+				Deterministic: &falseVal,
+				Infra: map[string]Infra{
+					"base": {
+						Storage:  "gs://base-storage",
+						Registry: "base-registry",
+					},
+					"mid": {
+						Storage:  "gs://mid-storage",
+						Registry: "leaf-registry",
+						CloudBuild: CloudBuildConfig{
+							Project: "mid-project",
+							Docker:  "leaf-docker",
+						},
+					},
+				},
+			})
+
+			var copySrc []string
+			for _, s := range steps {
+				copySrc = append(copySrc, s.Copy)
+			}
+			So(copySrc, ShouldResemble, []string{
+				abs("base.copy"),
+				abs("deeper/mid.copy"),
+				abs("deeper/leaf.copy"),
+			})
+		})
+
+		Convey("Recursion", func() {
+			write("a.yaml", Manifest{Name: "a", Extends: "b.yaml"})
+			write("b.yaml", Manifest{Name: "b", Extends: "a.yaml"})
+
+			_, err := Load(filepath.Join(dir, "a.yaml"))
+			So(err, ShouldErrLike, "too much nesting")
+		})
+
+		Convey("Deep error", func() {
+			write("a.yaml", Manifest{Name: "a", Extends: "b.yaml"})
+			write("b.yaml", Manifest{
+				Name: "b",
+				Infra: map[string]Infra{
+					"base": {Storage: "bad url"},
+				},
+			})
+
+			_, err := Load(filepath.Join(dir, "a.yaml"))
+			So(err, ShouldErrLike, `bad storage`)
+		})
 	})
 }
