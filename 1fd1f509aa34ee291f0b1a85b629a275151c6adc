@@ -1,0 +1,238 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "33bf7125_395fa13e",
+        "filename": "appengine/findit/findit_v2/model/test_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "should we just inline?",
+      "range": {
+        "startLine": 115,
+        "startChar": 4,
+        "endLine": 115,
+        "endChar": 17
+      },
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efa063fc_06477a23",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "space before (\n\nbut stepping back, i think its ok to just refer to the docstrings of the base class. Otherwise, it is a maintenance pain: if we update the docstring in the base class, we need to update it in all subclasses\n\ni didn\u0027t review the docstrings below",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37e54d72_dbdfd30e",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "i\u0027ve just noticed this: why do we accept project_api in the func above, but not here? this is inconsistent",
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ebaad4e7_c65f7721",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "trailing space",
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a0258046_d7d1fda0",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "indentation here is misleading. Consider wrapping the expression in ()",
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b42dd39_784a2684",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "ndb.Key(luci_build.LuciFailedBuild, build.id)\n\nwe don\u0027t need to fetch build_entity just to get the key. The assert below already checks existence of test failure entities",
+      "range": {
+        "startLine": 125,
+        "startChar": 55,
+        "endLine": 125,
+        "endChar": 71
+      },
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fc503ad9_77c62fcb",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "this will return only the first page of failures. How many failures we will have realistically?",
+      "range": {
+        "startLine": 125,
+        "startChar": 73,
+        "endLine": 125,
+        "endChar": 78
+      },
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f66123f4_fc28753f",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "nit: strictly speaking with CreateAndSaveFailureAnalysis: one returns entity and the other doesn\u0027t",
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080ac3c7_c457df11",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "this mutates detailed_test_failures. The docstring of the parent class should warn about this\n\nalternatively, avoid mutation, i.e. inline this expression",
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36e571c1_293d683e",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "not sure I understand this. Why do we ignore other tests? if we sure that there will be at most one test, then let\u0027s assert that",
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ecfaf137_737fbba4",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 211,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "this seems to be not-specific to test/compile, and seems to belong to the callsite? all implementations of SaveRerunBuildResults seem to call this in the end",
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45d66ab7_adae0e77",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 198,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T02:24:18Z",
+      "side": 1,
+      "message": "same here, consider referring to the base class\n\namount_of_documentation/amount_of_code is pretty high here",
+      "range": {
+        "startLine": 174,
+        "startChar": 3,
+        "endLine": 198,
+        "endChar": 7
+      },
+      "revId": "1fd1f509aa34ee291f0b1a85b629a275151c6adc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
