@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "7a767eaf_07c4a8c9",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-30T23:26:33Z",
+      "side": 1,
+      "message": "Only effect is a larger request, right? Anyways, done. Assuming order doesn\u0027t matter.",
+      "parentUuid": "ed3648fb_b38d6a36",
+      "range": {
+        "startLine": 301,
+        "startChar": 27,
+        "endLine": 301,
+        "endChar": 33
+      },
+      "revId": "82046da1ff9c418aac9e597b7d8d050035838edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fd17f48_49c68ca9",
         "filename": "appengine/cr-buildbucket/test/swarming_test.py",
         "patchSetId": 1
