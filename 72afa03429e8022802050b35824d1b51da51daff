@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0954eef9_9eb2a149",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-30T20:10:38Z",
+      "side": 1,
+      "message": "consider `cd go/src/infra/go` ... which is relative to the git repo root.",
+      "revId": "72afa03429e8022802050b35824d1b51da51daff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39ce4e9a_4820dee5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-30T20:10:38Z",
+      "side": 1,
+      "message": "consider mentioning the path to the Makefile relative to the git repo root, which would be `go/src/infra/appengine/crosskylabadmin/Makefile` .",
+      "revId": "72afa03429e8022802050b35824d1b51da51daff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
