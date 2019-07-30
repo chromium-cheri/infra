@@ -87,7 +87,7 @@ func (h *State) memberPOST(ctx *router.Context, member *JSONMember) error {
 		return err
 	}
 	logging.Infof(ctx.Context, "res: %v", res)
-	if res.Email != member.Email {
+	if res.Email != member.Email && !IsAdmin(ctx) {
 		return status.Errorf(codes.PermissionDenied, "only changes to your own user allowed")
 	}
 

@@ -472,15 +472,22 @@ func TestMemberPOST(t *testing.T) {
 		t.Fatalf("time.Parse() failed: %v", err)
 	}
 
+	limaLoc, err := time.LoadLocation("America/Lima")
+	if err != nil {
+		t.Fatalf("time.LoadLocation(%q) failed: %v", "Australia/Sydney", err)
+	}
+
 	tests := []struct {
 		name       string
+		isAdmin    bool
 		fail       bool
 		ctx        *router.Context
 		member     *JSONMember
 		want       *rotang.Member
 		memberPool []rotang.Member
 	}{{
-		name: "Success",
+		name:    "Success",
+		isAdmin: false,
 		ctx: &router.Context{
 			Context: ctx,
 			Request: httptest.NewRequest("POST", "/memberjson", bytes.NewBufferString(`
@@ -525,8 +532,9 @@ func TestMemberPOST(t *testing.T) {
 			},
 		},
 	}, {
-		name: "Changing other member",
-		fail: true,
+		name:    "Changing other member",
+		isAdmin: false,
+		fail:    true,
 		ctx: &router.Context{
 			Context: ctx,
 			Request: httptest.NewRequest("POST", "/memberjson", bytes.NewBufferString(`
@@ -564,8 +572,49 @@ func TestMemberPOST(t *testing.T) {
 			},
 		},
 	}, {
-		name: "Broken JSON",
-		fail: true,
+		name:    "Admin changing user TZ",
+		isAdmin: true,
+		fail:    false,
+		ctx: &router.Context{
+			Context: ctx,
+			Request: httptest.NewRequest("POST", "/memberjson", bytes.NewBufferString(`
+				{ "full_name":"Test Testson",
+					"email_address":"user@user.com",
+					"TZ":"America/Lima",
+					"Preferences":null
+				}`)),
+		},
+		member: &JSONMember{
+			Member: rotang.Member{
+				Name:  "Test Testson",
+				Email: "admin@user.com",
+				OOO: []rotang.OOO{{
+					Start:    midnight,
+					Duration: time.Hour * 72,
+					Comment:  "Out and about",
+				},
+				},
+			},
+		},
+		memberPool: []rotang.Member{
+			{
+				Name:  "Test Testson",
+				Email: "admin@user.com",
+			},
+			{
+				Name:  "Test Testson",
+				Email: "user@user.com",
+			},
+		},
+		want: &rotang.Member{
+			Name:  "Test Testson",
+			Email: "user@user.com",
+			TZ:    *limaLoc,
+		},
+	}, {
+		name:    "Broken JSON",
+		isAdmin: false,
+		fail:    true,
 		ctx: &router.Context{
 			Context: ctx,
 			Request: httptest.NewRequest("POST", "/memberjson", bytes.NewBufferString(`
@@ -599,8 +648,9 @@ func TestMemberPOST(t *testing.T) {
 			},
 		},
 	}, {
-		name: "Comment missing",
-		fail: true,
+		name:    "Comment missing",
+		isAdmin: false,
+		fail:    true,
 		ctx: &router.Context{
 			Context: ctx,
 			Request: httptest.NewRequest("POST", "/memberjson", bytes.NewBufferString(`
@@ -639,6 +689,7 @@ func TestMemberPOST(t *testing.T) {
 
 	for _, tst := range tests {
 		t.Run(tst.name, func(t *testing.T) {
+			SetAdminForTest(tst.isAdmin)
 			for _, m := range tst.memberPool {
 				if err := h.memberStore(ctx).CreateMember(ctx, &m); err != nil {
 					t.Fatalf("%s: CreateMember(ctx, _) failed: %v", tst.name, err)
