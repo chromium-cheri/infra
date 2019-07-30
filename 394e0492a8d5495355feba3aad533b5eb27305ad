@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "10133c26_04b740c7",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T13:35:32Z",
+      "side": 1,
+      "message": "ah, here is what you might be missing: all sync tasks live in a dedicated queue. \n\nbut still clearing any queue is not supported by default. The only queue that might be OK to clear is MR job (\"bulkproc\")",
+      "parentUuid": "ef6a415f_3476cb1e",
+      "range": {
+        "startLine": 16,
+        "startChar": 45,
+        "endLine": 16,
+        "endChar": 51
+      },
+      "revId": "394e0492a8d5495355feba3aad533b5eb27305ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5f2c750c_4d4da416",
         "filename": "appengine/cr-buildbucket/swarming.py",
         "patchSetId": 9
