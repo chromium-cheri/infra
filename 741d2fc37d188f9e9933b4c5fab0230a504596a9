@@ -1,0 +1,308 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88d20d79_f2541033",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "Formatting style I recently picked up from Go code base,  Put each sentence on its own line.\n\n Some sentence blah blah.\n Another sentence blah blah.\n A very long sentence that can wrap\n on multiple lines.\n\nMakes diffs easier.",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13fe43d3_60d6f2d2",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "This section is a mess (although that\u0027s partly the fault of crosskylabadmin being a mess).  I think it suffices for the overview to list all of the features:\n\n This service does many things:\n\n - scheduling repair tasks\n - storing inventory config\n - other stuff\n\n Any notes about migration efforts of each feature detailed, in order.",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "da12e9ac_497bf240",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "s/golang/Go/",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7a9fc679_349c6aee",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "Google App Engine",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b8ddb4ec_bc5a18e5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "This is only part of what the skylab tool does.  I think the relationship between the tool and the service needs to be clarified.\n\n The service provides gRPC APIs for interaction.  The skylab tool provides command line access to these APIs.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 80
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "88c88bea_30392480",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "Don\u0027t randomly capitalize nouns like in 17th century English.",
+      "range": {
+        "startLine": 10,
+        "startChar": 92,
+        "endLine": 10,
+        "endChar": 96
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "92561141_b1bd1a2b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "This sentence is unrelated to the skylab tool, should be in a separate paragraph or listed as part of the feature smorgasbord suggested above.",
+      "range": {
+        "startLine": 10,
+        "startChar": 73,
+        "endLine": 10,
+        "endChar": 148
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "55944d4e_b1d8ff91",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "s/go/Go/",
+      "range": {
+        "startLine": 24,
+        "startChar": 55,
+        "endLine": 24,
+        "endChar": 57
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e10552d4_6cfdf392",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this is worth pointing out (ignoring the fact that it\u0027s wrong for the make commands).\n\nIt\u0027s a given that commands should be relative to the repo or subtree containing the relevant README file unless explicitly noted otherwise, especially commands that rely on the working directory (e.g. use relative paths).",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "63984199_9fecf040",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "Refer to the readme in the go/README rather than duplicating info here.",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41f746d9_1ec5aa7d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "This repo is public, don\u0027t include our internal setup info.\n\nEdit: although I guess we already broke that rule with the Makefile.",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aff3ccd_5947da65",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "This isn\u0027t run relative to the infra checkout.",
+      "range": {
+        "startLine": 40,
+        "startChar": 19,
+        "endLine": 40,
+        "endChar": 28
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "237c2b58_e3c40f4e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "This sentence is redundant.",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca0310d7_178a812d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "Should point out pushing dev/staging too",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57f8a139_e7eccbaa",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:30:14Z",
+      "side": 1,
+      "message": "\u003e Found empty line(s) at the end of the file\n\nPlease Fix",
+      "parentUuid": "519cbe29_1f17c933",
+      "range": {
+        "startLine": 51,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 0
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
