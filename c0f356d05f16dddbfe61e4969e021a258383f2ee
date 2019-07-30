@@ -94,6 +94,30 @@
     },
     {
       "key": {
+        "uuid": "2fc88b1e_1e671453",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.test.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-30T18:35:38Z",
+      "side": 1,
+      "message": "These tests do currently pass. Should I add await element.updateComplete; to be safe?",
+      "parentUuid": "8bf7dd30_fda84a45",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 70
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96f14a62_9baadcd5",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
         "patchSetId": 18
