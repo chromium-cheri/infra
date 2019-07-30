@@ -88,6 +88,24 @@
       "revId": "604c9b6b0b8467722952cea9a572f0e93ad064ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b5c54be_055c094f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-30T17:03:23Z",
+      "side": 1,
+      "message": "Ack. Keeping the positional API for the time being.",
+      "parentUuid": "a4f56099_c8ad709c",
+      "revId": "604c9b6b0b8467722952cea9a572f0e93ad064ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
