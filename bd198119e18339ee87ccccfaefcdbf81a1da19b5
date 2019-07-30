@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fe9af29f_087418fc",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 376,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-30T18:18:42Z",
+      "side": 1,
+      "message": "Nit: line break between these two functions?",
+      "revId": "bd198119e18339ee87ccccfaefcdbf81a1da19b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40ee7e4b_e8bfea64",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-30T18:18:42Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027d be nice to have a bit more white space around the lines in these tests. It\u0027s not super obvious where they should go but maybe around here so that the dispatched action appears as a separate block from the assertions below. \n\nFor a more general principle: I like to try to add whitespace in my tests in between logical blocks for: setting up values (ie: stubs, setting values, etc), running the functionality being tests, and checking the results (ie: assertions). I\u0027m not super strict about it, but I find that sort of organization helpful for making tests readable.",
+      "range": {
+        "startLine": 388,
+        "startChar": 6,
+        "endLine": 390,
+        "endChar": 29
+      },
+      "revId": "bd198119e18339ee87ccccfaefcdbf81a1da19b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8dececb1_07d24142",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-30T18:18:42Z",
+      "side": 1,
+      "message": "Nit: Same whitespace comment as above.",
+      "range": {
+        "startLine": 410,
+        "startChar": 0,
+        "endLine": 412,
+        "endChar": 29
+      },
+      "revId": "bd198119e18339ee87ccccfaefcdbf81a1da19b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

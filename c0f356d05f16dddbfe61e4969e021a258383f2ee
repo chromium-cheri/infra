@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74877a33_96aa8988",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-30T18:18:42Z",
+      "side": 1,
+      "message": "Nit: It\u0027d be better to call this one \u0027detail\u0027 or similar.",
+      "range": {
+        "startLine": 148,
+        "startChar": 22,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a19adf1f_cb1fa2d7",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-30T18:18:42Z",
+      "side": 1,
+      "message": "This TODO can be deleted. Your change fixes it. :)",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 46
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb3958fc_388029d8",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.test.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-30T18:18:42Z",
+      "side": 1,
+      "message": "Thanks for adding a test case for each page!",
+      "range": {
+        "startLine": 42,
+        "startChar": 5,
+        "endLine": 42,
+        "endChar": 35
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8bf7dd30_fda84a45",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.test.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-30T18:18:42Z",
+      "side": 1,
+      "message": "Do these tests currently pass? I\u0027m actually sort of surprised that they\u0027d still work without an \n\nawait element.updateComplete; \n\nAfter each loadPage function.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 70
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96f14a62_9baadcd5",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-30T18:18:42Z",
+      "side": 1,
+      "message": "Nit: ListIssues?",
+      "range": {
+        "startLine": 373,
+        "startChar": 12,
+        "endLine": 373,
+        "endChar": 21
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
