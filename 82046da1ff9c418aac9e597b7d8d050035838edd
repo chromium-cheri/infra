@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fd17f48_49c68ca9",
+        "filename": "appengine/cr-buildbucket/test/swarming_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-07-30T23:02:55Z",
+      "side": 1,
+      "message": "Presubmit insists on this formatting for \u0027key\u0027: \u0027PATH\u0027.",
+      "revId": "82046da1ff9c418aac9e597b7d8d050035838edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
