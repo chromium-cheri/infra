@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3f861d17_e2d5cc95",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T23:44:08Z",
+      "side": 1,
+      "message": "i cannot predict implications: this is going into env, so it is specific to OS. I think we better off not assuming that OS supports potentially long env variables, especially since preventing it is so simple.",
+      "parentUuid": "7a767eaf_07c4a8c9",
+      "range": {
+        "startLine": 301,
+        "startChar": 27,
+        "endLine": 301,
+        "endChar": 33
+      },
+      "revId": "82046da1ff9c418aac9e597b7d8d050035838edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2fd17f48_49c68ca9",
         "filename": "appengine/cr-buildbucket/test/swarming_test.py",
         "patchSetId": 1

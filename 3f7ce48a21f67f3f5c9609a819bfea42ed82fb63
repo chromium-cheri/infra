@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2031ddef_1c4edab9",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T23:44:08Z",
+      "side": 1,
+      "message": "strictly speaking, we are loosing order specified by settings.swarming.user_packages, but it is implicit anyway, so i think it is fine",
+      "range": {
+        "startLine": 303,
+        "startChar": 6,
+        "endLine": 303,
+        "endChar": 17
+      },
+      "revId": "3f7ce48a21f67f3f5c9609a819bfea42ed82fb63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
