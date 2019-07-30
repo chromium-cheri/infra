@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1412fdf4_915d3937",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-30T01:05:02Z",
+      "side": 1,
+      "message": "from @akeshet\n\nInstead of making this a comma delimited list (which is error prone) make it a repeated arg, or even a repeated position arg.\n\nBy the latter, I mean the usage should be:\n\nquick-add-duts [FLAGS...]  DUTFILE [DUTFILE...]",
+      "revId": "604c9b6b0b8467722952cea9a572f0e93ad064ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

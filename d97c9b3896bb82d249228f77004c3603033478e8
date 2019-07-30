@@ -249,6 +249,24 @@
     },
     {
       "key": {
+        "uuid": "7a49182e_ea2f8d90",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-30T01:05:02Z",
+      "side": 1,
+      "message": "I am going to transfer the comment to the corresponding line of the most recent patch set.",
+      "parentUuid": "83216583_fb782299",
+      "revId": "d97c9b3896bb82d249228f77004c3603033478e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94144a12_5f071ff7",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
         "patchSetId": 3
