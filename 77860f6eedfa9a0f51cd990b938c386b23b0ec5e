@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "693c55c7_31f41390",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/dockerfile/pins.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-30T19:04:27Z",
+      "side": 1,
+      "message": "(doing so will panic)",
+      "range": {
+        "startLine": 122,
+        "startChar": 59,
+        "endLine": 122,
+        "endChar": 62
+      },
+      "revId": "77860f6eedfa9a0f51cd990b938c386b23b0ec5e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
