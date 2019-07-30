@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6b5aec0f_f28cd2bf",
+        "filename": "go/src/infra/libs/skylab/common/errctx/deadline.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-07-30T23:42:16Z",
+      "side": 1,
+      "message": "Why is this code different from the upstream context code?  I think it\u0027s safer/easier to just copy that code and modify it a little.  I\u0027d rather not have to verify this code is correct when there\u0027s an already-verified copy.  The Go BSD license is compatible with the Apache license here.",
+      "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
