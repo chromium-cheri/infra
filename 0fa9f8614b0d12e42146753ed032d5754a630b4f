@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ad4a8abb_479b11c9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/infrastructure.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-30T19:09:10Z",
+      "side": 1,
+      "message": "Why not just check for srv.GetEnvironment().String() !\u003d cfg.Environment? I\u0027m a little puzzled when isQueenDrone and (srv.GetEnvironment().String() !\u003d cfg.Environment) can be true at the same time.\n\nAlso, why not return an error here? AFAIU this is triggered when a wrong instance of the app is called which means that the caller is doing smth wrong.",
+      "range": {
+        "startLine": 238,
+        "startChar": 14,
+        "endLine": 238,
+        "endChar": 17
+      },
+      "revId": "0fa9f8614b0d12e42146753ed032d5754a630b4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
