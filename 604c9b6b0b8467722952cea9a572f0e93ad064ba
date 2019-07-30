@@ -70,6 +70,24 @@
       "revId": "604c9b6b0b8467722952cea9a572f0e93ad064ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a4f56099_c8ad709c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/quick-add-duts.go",
+        "patchSetId": 10
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-30T04:02:15Z",
+      "side": 1,
+      "message": "Ah, if this is a transitional API, then it\u0027s a tough call between repeated position arg and repeated flag. I leave it up to you between the two, but either is preferred to comma-delimited string.",
+      "parentUuid": "a4e6c16b_f8269b07",
+      "revId": "604c9b6b0b8467722952cea9a572f0e93ad064ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
