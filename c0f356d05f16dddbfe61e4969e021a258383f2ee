@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "de6bf710_b4b6ae6c",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-30T18:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "74877a33_96aa8988",
+      "range": {
+        "startLine": 148,
+        "startChar": 22,
+        "endLine": 148,
+        "endChar": 28
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a19adf1f_cb1fa2d7",
         "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
         "patchSetId": 18
@@ -45,6 +69,30 @@
       "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "840099b1_508645c2",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-30T18:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a19adf1f_cb1fa2d7",
+      "range": {
+        "startLine": 184,
+        "startChar": 4,
+        "endLine": 185,
+        "endChar": 46
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -138,6 +186,30 @@
       "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6459add7_7b651ef3",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-07-30T18:42:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96f14a62_9baadcd5",
+      "range": {
+        "startLine": 373,
+        "startChar": 12,
+        "endLine": 373,
+        "endChar": 21
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
