@@ -20,7 +20,6 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/common/logging"
-	"go.chromium.org/luci/common/sync/parallel"
 	"go.chromium.org/luci/grpc/grpcutil"
 
 	"infra/qscheduler/qslib/tutils"
@@ -584,36 +583,21 @@ func fetchRequestKeysByChange(c context.Context, host, change string) ([]*ds.Key
 
 // FetchAllCommentFeedback fetches keys of CommentFeedback entities
 // that have at least one "not useful" report.
-//
-// This does multiple ancestor queries in parallel for some number of
-// AnalyzeRequest keys, and returns the keys of all CommentFeedback entities
-// with "not useful" reports.
 func fetchAllCommentFeedback(c context.Context, arKeys []*ds.Key) ([]*ds.Key, error) {
-	// There will be multiple queries running in different goroutines, and
-	// appending them to a single slice is not threadsafe. By making a 2D
-	// slice, we can add keys for each AnalyzeRequest without conflict.
-	cfKeys := make([][]*ds.Key, len(arKeys))
-
-	// It's possible that too many parallel requests will result in some
-	// aborting due to timeout. Hard-limiting number of parallel requests
-	// may help with this.
-	if err := parallel.WorkPool(8, func(taskC chan<- func() error) {
-		for i, arKey := range arKeys {
-			ancestor := arKey // Declare a new variable for the closure below.
-			taskC <- func() error {
-				q := ds.NewQuery("CommentFeedback").Ancestor(ancestor).Gt("NotUsefulReports", 0)
-				err := ds.GetAll(c, q.KeysOnly(true), &cfKeys[i])
-				return err
-			}
+	var cfKeys []*ds.Key
+	// This could potentially be done in parallel, but in practice, these
+	// queries are not a major bottleneck for this handler. Fetching the
+	// patch from Gerrit takes much longer than any of these queries, and
+	// running the queries in parallel seems to sometimes lead to incomplete
+	// results (crbug.com/988901).
+	for _, arKey := range arKeys {
+		q := ds.NewQuery("CommentFeedback").Ancestor(arKey).Gt("NotUsefulReports", 0)
+		var keys []*ds.Key
+		err := ds.GetAll(c, q.KeysOnly(true), &keys)
+		if err != nil {
+			return cfKeys, errors.Annotate(err, "failed to fetch CommentFeedback keys").Err()
 		}
-	}); err != nil {
-		return nil, errors.Annotate(err, "failed to fetch CommentFeedback keys").Err()
+		cfKeys = append(cfKeys, keys...)
 	}
-
-	// The CommentFeedback keys must be flattened before returning.
-	var ret []*ds.Key
-	for _, keys := range cfKeys {
-		ret = append(ret, keys...)
-	}
-	return ret, nil
+	return cfKeys, nil
 }
