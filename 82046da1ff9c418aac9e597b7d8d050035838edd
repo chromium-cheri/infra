@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "ed3648fb_b38d6a36",
+        "filename": "appengine/cr-buildbucket/swarming.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T23:13:21Z",
+      "side": 1,
+      "message": "this will lead to duplicates. We need to keep a set of paths we\u0027ve already added",
+      "range": {
+        "startLine": 301,
+        "startChar": 27,
+        "endLine": 301,
+        "endChar": 33
+      },
+      "revId": "82046da1ff9c418aac9e597b7d8d050035838edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2fd17f48_49c68ca9",
         "filename": "appengine/cr-buildbucket/test/swarming_test.py",
         "patchSetId": 1
@@ -13,6 +36,24 @@
       "writtenOn": "2019-07-30T23:02:55Z",
       "side": 1,
       "message": "Presubmit insists on this formatting for \u0027key\u0027: \u0027PATH\u0027.",
+      "revId": "82046da1ff9c418aac9e597b7d8d050035838edd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "dcf3024b_520a44ce",
+        "filename": "appengine/cr-buildbucket/test/swarming_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-30T23:13:21Z",
+      "side": 1,
+      "message": "yeah, it is weird",
+      "parentUuid": "2fd17f48_49c68ca9",
       "revId": "82046da1ff9c418aac9e597b7d8d050035838edd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
