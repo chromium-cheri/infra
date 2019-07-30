@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d1451ca3_1056c3a7",
+        "filename": "go/src/infra/tricium/appengine/backend/rpc_worker_done.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 605,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-30T18:24:11Z",
+      "side": 0,
+      "message": "This is the race. \u0027i\u0027 here comes from the outer scope, it changes while the loop iterates. \n\nAdd \"i :\u003d i\" in the loop body to \"freeze\" i in the closure of func().",
+      "range": {
+        "startLine": 605,
+        "startChar": 42,
+        "endLine": 605,
+        "endChar": 52
+      },
+      "revId": "0f10f03b3088b4a78d24e6540bab697a8436ecd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
