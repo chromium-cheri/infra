@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "74c39a88_1cb5d697",
+        "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-30T17:57:36Z",
+      "side": 1,
+      "message": "consider using https://godoc.org/go.chromium.org/luci/common/sync/mutexpool",
+      "range": {
+        "startLine": 404,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 26
+      },
+      "revId": "131747c7490316b132e9e66cf508f4855cecbf39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1b7ae67c_b86f051f",
         "filename": "go/src/infra/tools/recipe_bundler/cmd_bundle.go",
         "patchSetId": 2
