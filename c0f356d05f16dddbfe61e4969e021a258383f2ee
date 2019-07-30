@@ -166,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "4b7cdeee_5e84db82",
+        "filename": "appengine/monorail/static_src/elements/mr-app/mr-app.test.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-07-30T18:43:52Z",
+      "side": 1,
+      "message": "*shrug* Yes, let\u0027s add await element.updateComplete. \n\nMy guess is that what\u0027s happening is that awaiting for the load functions also generally finishes after the element has updated, so updateComplete ends up being not needed to pass. \n\nBut if my guess is correct, then it\u0027s possible that \"await element._loadListPage\" could finish before the element has updated. And in that case, it\u0027s possible that the test could end up flakily failing. ie: even if \"await element._loadListPage\" finishes first 99% of the time, there\u0027s a chance that it could end up finishing too fast and cause the test to fail. \n\nSo given that, I think it\u0027s probably a good idea to add \"await element.updateComplete;\" to be safe.",
+      "parentUuid": "2fc88b1e_1e671453",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 70
+      },
+      "revId": "c0f356d05f16dddbfe61e4969e021a258383f2ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "96f14a62_9baadcd5",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
         "patchSetId": 18
