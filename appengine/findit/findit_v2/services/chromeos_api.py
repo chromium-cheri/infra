@@ -368,6 +368,39 @@ class ChromeOSProjectAPI(ProjectAPI):
 
     return failures_with_existing_group
 
+  def GetFailuresWithMatchingTestFailureGroups(self, context, build,
+                                               first_failures_in_current_build):
+    """Gets reusable failure groups for given test failure(s).
+
+    All CrOS tests are run on the same builder, so the result will always be
+    empty.
+
+    Args:
+      context (findit_v2.services.context.Context): Scope of the analysis.
+      build (buildbucket build.proto): ALL info about the build.
+      first_failures_in_current_build (dict): A dict for failures that happened
+      the first time in current build.
+      {
+        'failures': {
+          'step1': {
+            'atomic_failures': [],
+            'last_passed_build': {
+              'id': 8765432109,
+              'number': 122,
+              'commit_id': 'git_sha1'
+            },
+          },
+        },
+        'last_passed_build': {
+          'id': 8765432109,
+          'number': 122,
+          'commit_id': 'git_sha1'
+        }
+      }
+    """
+    # pylint: disable=unused-argument
+    return {}
+
   def GetRerunBuilderId(self, build):
     """Gets builder id to run the rerun builds.
 

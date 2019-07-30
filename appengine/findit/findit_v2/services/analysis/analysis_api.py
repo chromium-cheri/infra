@@ -582,7 +582,6 @@ class AnalysisAPI(object):
         }
         _UpdateToEarlierBuild(failures_without_existing_group,
                               step_failure['last_passed_build'])
-
     return failures_without_existing_group
 
   def _UpdateFailureEntitiesWithGroupInfo(self, build,
