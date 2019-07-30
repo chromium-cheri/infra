@@ -16,6 +16,24 @@
       "revId": "51a367017fcd32cd580f604b15f371a8023ca289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85a9a306_cbc94c49",
+        "filename": "appengine/monorail/services/chart_svc.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1349335
+      },
+      "writtenOn": "2019-07-30T23:17:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7abd072d_511db1e9",
+      "revId": "51a367017fcd32cd580f604b15f371a8023ca289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
