@@ -242,7 +242,7 @@ def _compute_task_slices(build, settings):
           'dimensions':
               base_dims,
           'env_prefixes':
-              _compute_env_prefixes(build),
+              _compute_env_prefixes(build, settings),
           'env': [{
               'key': 'BUILDBUCKET_EXPERIMENTAL',
               'value': str(build.experimental).upper(),
@@ -287,16 +287,19 @@ def _compute_task_slices(build, settings):
   return task_slices
 
 
-def _compute_env_prefixes(build):
+def _compute_env_prefixes(build, settings):
   """Returns env_prefixes key in swarming properties."""
-  # TODO(nodir, smut): add SwarmingSettings.user_packages[i].subdir to
-  # env_prefixes.
   env_prefixes = {
       'PATH': [
           USER_PACKAGE_DIR,
           posixpath.join(USER_PACKAGE_DIR, 'bin'),
       ],
   }
+  for up in settings.swarming.user_packages:
+    if up.subdir:
+      path = posixpath.join(USER_PACKAGE_DIR, up.subdir)
+      env_prefixes['PATH'].append(path)
+      env_prefixes['PATH'].append(posixpath.join(path, 'bin'))
   for c in build.proto.infra.swarming.caches:
     if c.env_var:
       prefixes = env_prefixes.setdefault(c.env_var, [])
