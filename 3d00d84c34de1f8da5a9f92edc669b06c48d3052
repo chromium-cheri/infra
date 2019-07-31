@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a064d6c8_6e2cdc0d",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdpinsadd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-31T00:51:12Z",
+      "side": 1,
+      "message": "nit (opinion): I would drop the `when`. It\u0027s nice, english-wise, but it\u0027s overly verbose in actual error messages:\n\n   when doing X: when applying Z: when thinking about Y: bad stuff\n\nvs\n\n   doing X: applying Z: thinking about Y: bad stuff",
+      "range": {
+        "startLine": 78,
+        "startChar": 31,
+        "endLine": 78,
+        "endChar": 35
+      },
+      "revId": "3d00d84c34de1f8da5a9f92edc669b06c48d3052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeb212b3_a6103c64",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdpinsadd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-31T00:51:12Z",
+      "side": 1,
+      "message": "should this be `dockerfile.PinFromString(...)`?",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 12
+      },
+      "revId": "3d00d84c34de1f8da5a9f92edc669b06c48d3052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2513b90_57d6574a",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdpinsupdate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-31T00:51:12Z",
+      "side": 1,
+      "message": "nit: frozen",
+      "range": {
+        "startLine": 25,
+        "startChar": 43,
+        "endLine": 25,
+        "endChar": 48
+      },
+      "revId": "3d00d84c34de1f8da5a9f92edc669b06c48d3052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
