@@ -22,6 +22,30 @@
       "revId": "3509a8f513c107e462a3985bca004b89177c8f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6480e945_12653d2b",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-31T21:56:41Z",
+      "side": 0,
+      "message": "Thanks for the reminder. \n\nActually I need to deploy Findit for this change to take effect. So I\u0027ll land it now and deploy Findit when https://crrev.com/c/1729543 starts working.",
+      "parentUuid": "09486b35_15fb6008",
+      "range": {
+        "startLine": 407,
+        "startChar": 12,
+        "endLine": 407,
+        "endChar": 41
+      },
+      "revId": "3509a8f513c107e462a3985bca004b89177c8f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
