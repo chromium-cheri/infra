@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f7bc3071_e85d402a",
+        "filename": "build/packages/cloudbuildhelper.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-31T03:20:08Z",
+      "side": 1,
+      "message": "fyi; docker on windows is apparently pretty reasonable too (runs on hyper-v). TIL there\u0027s actually a base windows docker server image too, so you can run an NT kernel too...",
+      "range": {
+        "startLine": 5,
+        "startChar": 8,
+        "endLine": 5,
+        "endChar": 13
+      },
+      "revId": "01bf91b0197d078187ec7746663b867137e03ec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b56f5aa4_642929f0",
         "filename": "go/src/infra/cmd/cloudbuildhelper/main.go",
         "patchSetId": 2
