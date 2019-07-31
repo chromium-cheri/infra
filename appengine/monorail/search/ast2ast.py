@@ -262,6 +262,7 @@ def _MakePrefixRegex(cond):
 
 def _MakeKeyValueRegex(cond):
   """Return a regex to match the first token and remaining text separately."""
+  # pylint: disable=map-builtin-not-iterating
   keys, values = list(zip(*map(lambda x: x.split('-', 1), cond.str_values)))
   if len(set(keys)) != 1:
     raise MalformedQuery(
