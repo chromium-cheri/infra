@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 from collections import defaultdict
+import json
 
 from google.appengine.ext import ndb
 
@@ -28,9 +29,6 @@ def GetFailedTargets(compile_failures):
 
 class CompileFailure(AtomicFailure):
   """Atom failure inside a compile failure - a failed compile target."""
-  # The list of targets the build edge will produce if it succeeds.
-  output_targets = ndb.StringProperty(repeated=True)
-
   # Compile rule, e.g. ACTION, CXX, etc.
   # For chromium builds, it can be found in json.output[ninja_info] log of
   # compile step.
@@ -45,6 +43,19 @@ class CompileFailure(AtomicFailure):
   # Key to the failure that this failure merges into.
   # No analysis on current failure, instead use the results of merged_failure.
   merged_failure_key = ndb.KeyProperty(kind='CompileFailure')
+
+  @property
+  def output_targets(self):
+    """The list of targets the build edge will produce if it succeeds."""
+    entity_id = self.key.id()
+    id_parts = entity_id.split('@', 1)
+    assert len(id_parts) == 2, 'Atomic Failure ID is in wrong format: %s' % (
+        entity_id)
+    return json.loads(id_parts[1])
+
+  @classmethod
+  def _CreateID(cls, step_ui_name, output_targets):
+    return '{}@{}'.format(step_ui_name, json.dumps(output_targets or []))
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   @classmethod
@@ -61,9 +72,9 @@ class CompileFailure(AtomicFailure):
              merged_failure_key=None,
              properties=None):
     instance = super(CompileFailure, cls).Create(
-        failed_build_key, step_ui_name, first_failed_build_id,
+        failed_build_key, cls._CreateID(step_ui_name,
+                                        output_targets), first_failed_build_id,
         last_passed_build_id, failure_group_build_id, files, properties)
-    instance.output_targets = output_targets or []
     instance.rule = rule
     instance.dependencies = dependencies or []
     instance.merged_failure_key = merged_failure_key

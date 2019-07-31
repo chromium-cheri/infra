@@ -646,7 +646,6 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
         'last_passed_build': build_121_info
     }
-    print expected_res
     self.assertEqual(
         expected_res,
         self.analysis_api.GetFirstFailuresInCurrentBuild(
@@ -1025,9 +1024,6 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
         'last_passed_build': build_121_info
     }
-    print expected_result
-    print self.analysis_api.GetFirstFailuresInCurrentBuildWithoutGroup(
-        self.context, self.build, first_failures_in_current_build)
 
     self.assertEqual(
         expected_result,
