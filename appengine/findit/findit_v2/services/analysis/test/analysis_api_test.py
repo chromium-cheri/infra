@@ -646,7 +646,6 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
         'last_passed_build': build_121_info
     }
-    print expected_res
     self.assertEqual(
         expected_res,
         self.analysis_api.GetFirstFailuresInCurrentBuild(
@@ -783,7 +782,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'last_passed_build': build_120_info
     }
     self.analysis_api.SaveFailureAnalysis(
-        self.context, self.build, first_failures_in_current_build, False)
+        ChromiumProjectAPI(), self.context, self.build,
+        first_failures_in_current_build, False)
 
     analysis = CompileFailureAnalysis.GetVersion(self.build_id)
     self.assertIsNotNone(analysis)
@@ -843,7 +843,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
         'last_passed_build': build_120_info
     }
-    self.analysis_api.SaveFailureAnalysis(self.context, self.build,
+    self.analysis_api.SaveFailureAnalysis(ChromiumProjectAPI(), self.context,
+                                          self.build,
                                           first_failures_in_current_build, True)
 
     analysis = CompileFailureAnalysis.GetVersion(self.build_id)
@@ -870,7 +871,7 @@ class AnalysisAPITest(wf_testcase.TestCase):
     self.assertEqual(
         {},
         self.analysis_api.GetFirstFailuresInCurrentBuildWithoutGroup(
-            self.context, self.build, {}))
+            ChromiumProjectAPI(), self.context, self.build, {}))
 
   @mock.patch.object(
       git, 'GetCommitPositionFromRevision', side_effect=[66680, 66666, 66680])
@@ -948,7 +949,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
             'last_passed_build': None
         },
         self.analysis_api.GetFirstFailuresInCurrentBuildWithoutGroup(
-            self.context, self.build, first_failures_in_current_build))
+            ChromiumProjectAPI(), self.context, self.build,
+            first_failures_in_current_build))
 
     build = LuciFailedBuild.get_by_id(self.build_id)
     compile_failures = CompileFailure.query(ancestor=build.key).fetch()
@@ -1025,11 +1027,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
         'last_passed_build': build_121_info
     }
-    print expected_result
-    print self.analysis_api.GetFirstFailuresInCurrentBuildWithoutGroup(
-        self.context, self.build, first_failures_in_current_build)
 
     self.assertEqual(
         expected_result,
         self.analysis_api.GetFirstFailuresInCurrentBuildWithoutGroup(
-            self.context, self.build, first_failures_in_current_build))
+            ChromiumProjectAPI(), self.context, self.build,
+            first_failures_in_current_build))
