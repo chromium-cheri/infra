@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "d899361c_f27065e4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-31T15:38:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88d20d79_f2541033",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "13fe43d3_60d6f2d2",
         "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "698bf11c_5061b59a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-31T15:38:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "13fe43d3_60d6f2d2",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -79,6 +115,54 @@
       "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ebac34e_e5b20a21",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-31T15:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da12e9ac_497bf240",
+      "range": {
+        "startLine": 7,
+        "startChar": 28,
+        "endLine": 7,
+        "endChar": 34
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2bf95ead_fda6e3f1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-31T15:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7a9fc679_349c6aee",
+      "range": {
+        "startLine": 7,
+        "startChar": 35,
+        "endLine": 7,
+        "endChar": 50
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -151,6 +235,54 @@
     },
     {
       "key": {
+        "uuid": "097cad0d_d87092d1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-31T15:38:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "92561141_b1bd1a2b",
+      "range": {
+        "startLine": 10,
+        "startChar": 73,
+        "endLine": 10,
+        "endChar": 148
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "17960ca3_6b3e6d86",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-31T15:38:34Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "88c88bea_30392480",
+      "range": {
+        "startLine": 10,
+        "startChar": 92,
+        "endLine": 10,
+        "endChar": 96
+      },
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "55944d4e_b1d8ff91",
         "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
         "patchSetId": 2
@@ -191,6 +323,24 @@
     },
     {
       "key": {
+        "uuid": "90aa5128_f822171b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-31T15:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e10552d4_6cfdf392",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "63984199_9fecf040",
         "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
         "patchSetId": 2
@@ -208,6 +358,24 @@
     },
     {
       "key": {
+        "uuid": "68dcf69f_9101a88b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-31T15:38:34Z",
+      "side": 1,
+      "message": "hmm.... the indirection is hardly worth it, but sure",
+      "parentUuid": "63984199_9fecf040",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41f746d9_1ec5aa7d",
         "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
         "patchSetId": 2
@@ -219,6 +387,24 @@
       "writtenOn": "2019-07-30T23:30:14Z",
       "side": 1,
       "message": "This repo is public, don\u0027t include our internal setup info.\n\nEdit: although I guess we already broke that rule with the Makefile.",
+      "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "507950e4_b7cde5b8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-07-31T15:38:34Z",
+      "side": 1,
+      "message": "right ... that sin was already committed.\n\nwe shouldn\u0027t diminish the value of the readme because the repo wasn\u0027t structured correctly",
+      "parentUuid": "41f746d9_1ec5aa7d",
       "revId": "741d2fc37d188f9e9933b4c5fab0230a504596a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
