@@ -5,7 +5,11 @@
 package cmd
 
 import (
+	"encoding/json"
+	"io/ioutil"
+
 	"infra/libs/skylab/inventory"
+	"infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/snapshotdevice"
 	"path/filepath"
 
 	"go.chromium.org/luci/common/errors"
@@ -30,6 +34,19 @@ func loadAllLabsData(root string) (*allLabs, error) {
 		return nil, errors.Annotate(err, "load skylab lab").Err()
 	}
 	return &labs, nil
+}
+
+// SnapshotDevice refers to the structure of autotest's lab device data.
+type SnapshotDevice = snapshotdevice.SnapshotDevice
+
+func loadSnapshotData(snapshotDir string) ([]SnapshotDevice, error) {
+	var snapshotData []SnapshotDevice
+	toRead, err := ioutil.ReadFile(filepath.Join(snapshotDir, "combine_lab_data.json"))
+	if err != nil {
+		return nil, err
+	}
+	json.Unmarshal(toRead, &snapshotData)
+	return snapshotData, nil
 }
 
 func writeSkylabLabData(root string, lab *allLabs) error {
