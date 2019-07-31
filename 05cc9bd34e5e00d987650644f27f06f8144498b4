@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2fbd3d15_d3f337e2",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-31T00:46:09Z",
+      "side": 1,
+      "message": "!!DANGER WILL ROBINSON!!",
+      "range": {
+        "startLine": 42,
+        "startChar": 4,
+        "endLine": 42,
+        "endChar": 74
+      },
+      "revId": "05cc9bd34e5e00d987650644f27f06f8144498b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5955d879_e2fef4ea",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-31T00:46:09Z",
+      "side": 1,
+      "message": "lol",
+      "range": {
+        "startLine": 123,
+        "startChar": 16,
+        "endLine": 123,
+        "endChar": 20
+      },
+      "revId": "05cc9bd34e5e00d987650644f27f06f8144498b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "83252810_61175b26",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-31T00:46:09Z",
+      "side": 1,
+      "message": "`ReadSingle`? `ReadOne`?",
+      "range": {
+        "startLine": 274,
+        "startChar": 5,
+        "endLine": 274,
+        "endChar": 9
+      },
+      "revId": "05cc9bd34e5e00d987650644f27f06f8144498b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "801e26fd_7cd9b5ec",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-07-31T00:46:09Z",
+      "side": 1,
+      "message": "can we rename this to \u0027fileCount\u0027? Currently extends is `string`, but if some hapless fool made it `[]string` at some point, this could be a very deep, branchy tree. Limiting the total number of loaded files to 10 should still apply at that point.",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 11
+      },
+      "revId": "05cc9bd34e5e00d987650644f27f06f8144498b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
