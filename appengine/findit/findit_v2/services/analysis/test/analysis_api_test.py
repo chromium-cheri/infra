@@ -646,14 +646,13 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
         'last_passed_build': build_121_info
     }
-    print expected_res
     self.assertEqual(
         expected_res,
         self.analysis_api.GetFirstFailuresInCurrentBuild(
             self.context, self.build, failures))
 
   @mock.patch.object(git, 'GetCommitPositionFromRevision', return_value=67890)
-  def testSaveFailures(self, _):
+  def test_SaveFailures(self, _):
     detailed_compile_failures = {
         'compile': {
             'failures': {
@@ -688,8 +687,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
     first_failure.merged_failure_key = group_failure.key
     first_failure.put()
 
-    self.analysis_api.SaveFailures(self.context, self.build,
-                                   detailed_compile_failures)
+    self.analysis_api._SaveFailures(self.context, self.build,
+                                    detailed_compile_failures)
 
     build = LuciFailedBuild.get_by_id(self.build_id)
     self.assertIsNotNone(build)
@@ -703,7 +702,7 @@ class AnalysisAPITest(wf_testcase.TestCase):
     self.assertEqual('CXX', compile_failures[0].rule)
 
   @mock.patch.object(git, 'GetCommitPositionFromRevision', return_value=67890)
-  def testSaveFailuresOnlyStepLevelFailures(self, _):
+  def test_SaveFailuresOnlyStepLevelFailures(self, _):
     detailed_compile_failures = {
         'compile': {
             'failures': {},
@@ -720,8 +719,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
                                           'compile', None, 'CXX')
     first_failure.put()
 
-    self.analysis_api.SaveFailures(self.context, self.build,
-                                   detailed_compile_failures)
+    self.analysis_api._SaveFailures(self.context, self.build,
+                                    detailed_compile_failures)
 
     build_entity = LuciFailedBuild.get_by_id(self.build_id)
     self.assertIsNotNone(build_entity)
@@ -770,8 +769,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
     }
 
-    self.analysis_api.SaveFailures(self.context, self.build,
-                                   detailed_compile_failures)
+    self.analysis_api._SaveFailures(self.context, self.build,
+                                    detailed_compile_failures)
 
     first_failures_in_current_build = {
         'failures': {
@@ -783,7 +782,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
         'last_passed_build': build_120_info
     }
     self.analysis_api.SaveFailureAnalysis(
-        self.context, self.build, first_failures_in_current_build, False)
+        ChromiumProjectAPI(), self.context, self.build,
+        first_failures_in_current_build, False)
 
     analysis = CompileFailureAnalysis.GetVersion(self.build_id)
     self.assertIsNotNone(analysis)
@@ -831,8 +831,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
     }
 
-    self.analysis_api.SaveFailures(self.context, self.build,
-                                   detailed_compile_failures)
+    self.analysis_api._SaveFailures(self.context, self.build,
+                                    detailed_compile_failures)
 
     first_failures_in_current_build = {
         'failures': {
@@ -843,7 +843,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
         'last_passed_build': build_120_info
     }
-    self.analysis_api.SaveFailureAnalysis(self.context, self.build,
+    self.analysis_api.SaveFailureAnalysis(ChromiumProjectAPI(), self.context,
+                                          self.build,
                                           first_failures_in_current_build, True)
 
     analysis = CompileFailureAnalysis.GetVersion(self.build_id)
@@ -870,7 +871,7 @@ class AnalysisAPITest(wf_testcase.TestCase):
     self.assertEqual(
         {},
         self.analysis_api.GetFirstFailuresInCurrentBuildWithoutGroup(
-            self.context, self.build, {}))
+            ChromiumProjectAPI(), self.context, self.build, {}))
 
   @mock.patch.object(
       git, 'GetCommitPositionFromRevision', side_effect=[66680, 66666, 66680])
@@ -927,8 +928,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
     }
 
-    self.analysis_api.SaveFailures(self.context, self.build,
-                                   detailed_compile_failures)
+    self.analysis_api._SaveFailures(self.context, self.build,
+                                    detailed_compile_failures)
 
     # Prepares data for existing failure group.
     group_build = self._MockBuild(
@@ -948,7 +949,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
             'last_passed_build': None
         },
         self.analysis_api.GetFirstFailuresInCurrentBuildWithoutGroup(
-            self.context, self.build, first_failures_in_current_build))
+            ChromiumProjectAPI(), self.context, self.build,
+            first_failures_in_current_build))
 
     build = LuciFailedBuild.get_by_id(self.build_id)
     compile_failures = CompileFailure.query(ancestor=build.key).fetch()
@@ -1009,8 +1011,8 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
     }
 
-    self.analysis_api.SaveFailures(self.context, self.build,
-                                   detailed_compile_failures)
+    self.analysis_api._SaveFailures(self.context, self.build,
+                                    detailed_compile_failures)
 
     expected_result = {
         'failures': {
@@ -1025,11 +1027,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         },
         'last_passed_build': build_121_info
     }
-    print expected_result
-    print self.analysis_api.GetFirstFailuresInCurrentBuildWithoutGroup(
-        self.context, self.build, first_failures_in_current_build)
 
     self.assertEqual(
         expected_result,
         self.analysis_api.GetFirstFailuresInCurrentBuildWithoutGroup(
-            self.context, self.build, first_failures_in_current_build))
+            ChromiumProjectAPI(), self.context, self.build,
+            first_failures_in_current_build))

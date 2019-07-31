@@ -73,7 +73,7 @@ class CompileAnalysisTest(wf_testcase.TestCase):
       CompileAnalysisAPI,
       'GetFirstFailuresInCurrentBuild',
       return_value={'failures': {}})
-  @mock.patch.object(CompileAnalysisAPI, 'SaveFailures')
+  @mock.patch.object(CompileAnalysisAPI, '_SaveFailures')
   @mock.patch.object(CompileAnalysisAPI, 'UpdateFailuresWithFirstFailureInfo')
   @mock.patch.object(ChromeOSProjectAPI, 'GetCompileFailures', return_value={})
   def testAnalyzeCompileFailureNoFirstFailure(self, mock_failures,
@@ -103,7 +103,7 @@ class CompileAnalysisTest(wf_testcase.TestCase):
               }
           }
       })
-  @mock.patch.object(CompileAnalysisAPI, 'SaveFailures')
+  @mock.patch.object(CompileAnalysisAPI, '_SaveFailures')
   @mock.patch.object(CompileAnalysisAPI, 'UpdateFailuresWithFirstFailureInfo')
   @mock.patch.object(ChromeOSProjectAPI, 'GetCompileFailures', return_value={})
   def testAnalyzeCompileFailureAllFoundGroups(self, mock_failures,
@@ -118,7 +118,7 @@ class CompileAnalysisTest(wf_testcase.TestCase):
 
   @mock.patch.object(compile_failure_rerun_analysis, 'RerunBasedAnalysis')
   @mock.patch.object(CompileAnalysisAPI, 'SaveFailureAnalysis')
-  @mock.patch.object(CompileAnalysisAPI, 'SaveFailures')
+  @mock.patch.object(CompileAnalysisAPI, '_SaveFailures')
   @mock.patch.object(CompileAnalysisAPI, 'UpdateFailuresWithFirstFailureInfo')
   @mock.patch.object(ChromeOSProjectAPI, 'GetCompileFailures', return_value={})
   @mock.patch.object(CompileAnalysisAPI,
