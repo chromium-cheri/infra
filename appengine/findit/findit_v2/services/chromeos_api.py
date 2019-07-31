@@ -404,6 +404,8 @@ class ChromeOSProjectAPI(ProjectAPI):
 
     return {
         '$chromeos/cros_bisect': {
-            'targets': list(set(targets))
+            'compile': {
+                'targets': list(set(targets))
+            },
         },
     }
