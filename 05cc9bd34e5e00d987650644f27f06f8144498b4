@@ -71,6 +71,30 @@
     },
     {
       "key": {
+        "uuid": "001728ae_ce402f64",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-31T01:14:31Z",
+      "side": 1,
+      "message": "Renamed to Parse.",
+      "parentUuid": "83252810_61175b26",
+      "range": {
+        "startLine": 274,
+        "startChar": 5,
+        "endLine": 274,
+        "endChar": 9
+      },
+      "revId": "05cc9bd34e5e00d987650644f27f06f8144498b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "801e26fd_7cd9b5ec",
         "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
         "patchSetId": 2
@@ -91,6 +115,30 @@
       "revId": "05cc9bd34e5e00d987650644f27f06f8144498b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60b309d9_5daac70d",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/manifest/manifest.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 309,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-31T01:14:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "801e26fd_7cd9b5ec",
+      "range": {
+        "startLine": 309,
+        "startChar": 6,
+        "endLine": 309,
+        "endChar": 11
+      },
+      "revId": "05cc9bd34e5e00d987650644f27f06f8144498b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
