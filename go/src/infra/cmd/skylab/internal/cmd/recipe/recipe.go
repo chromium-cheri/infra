@@ -32,6 +32,7 @@ type Args struct {
 	Pool         string
 	QuotaAccount string
 	Timeout      time.Duration
+	Keyvals      map[string]string
 }
 
 // Request constructs a cros_test_platform request from the given arguments.
