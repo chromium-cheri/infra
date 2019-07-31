@@ -16,6 +16,24 @@
       "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b5893e1_433bc1b3",
+        "filename": "go/src/infra/libs/skylab/common/errctx/deadline.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-07-31T17:33:15Z",
+      "side": 1,
+      "message": "This implementation is a little simpler than the upstream context code, mainly because it doesn\u0027t:\na) have some of the optimizations used in context package when walking a context tree, that require casting context.Context to a concrete type (there\u0027s a \"slow\" path in that package instead which relies only on the interface, so it will interoperate with errctx just fine). Since errctx is external to upstream context.go, I don\u0027t have access to those concrete types anyway, so no point in trying those optimizations.\nb) optimizations regarding instant timeout of a context if its parent context is already cancelled or its deadline expired.",
+      "parentUuid": "6b5aec0f_f28cd2bf",
+      "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
