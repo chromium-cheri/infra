@@ -22,6 +22,30 @@
       "revId": "8c0019f97c24fcc29d608fad95b147386c0d1be4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a873525_36ecd149",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-31T22:40:16Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. Done.",
+      "parentUuid": "498f92ee_c3196716",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 72
+      },
+      "revId": "8c0019f97c24fcc29d608fad95b147386c0d1be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
