@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09486b35_15fb6008",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1297361
+      },
+      "writtenOn": "2019-07-31T21:37:55Z",
+      "side": 0,
+      "message": "Note that this can\u0027t be submitted until https://crrev.com/c/1729543:\n\n1) is submitted\n2) has been recipe rolled into production\n\nAlternatively you could leave the setting of targets in place, thus emitting under both, and then you could submit this CL at any time and come back to remove the unused one later.",
+      "range": {
+        "startLine": 407,
+        "startChar": 12,
+        "endLine": 407,
+        "endChar": 41
+      },
+      "revId": "3509a8f513c107e462a3985bca004b89177c8f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
