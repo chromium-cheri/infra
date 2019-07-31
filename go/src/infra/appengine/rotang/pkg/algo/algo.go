@@ -229,3 +229,23 @@ func Random(m []rotang.Member) {
 		m[i], m[swapDest] = m[swapDest], m[i]
 	}
 }
+
+func tzOffsetHrs(loc time.Location) float32 {
+	_, offsetSecs := time.Now().In(&loc).Zone()
+	offsetHrs := float32(offsetSecs) / float32(60*60)
+	if offsetHrs < 0 {
+		offsetHrs += 24
+	}
+	return offsetHrs
+}
+
+func timezoneGroup(loc time.Location) string {
+	offsetHrs := tzOffsetHrs(loc)
+	if offsetHrs < 8 {
+		return "EMEA"
+	} else if offsetHrs < 16 {
+		return "APAC"
+	} else {
+		return "AMER"
+	}
+}
