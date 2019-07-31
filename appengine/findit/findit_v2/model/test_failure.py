@@ -43,12 +43,18 @@ class TestFailure(AtomicFailure):
 
   Test failures in the same build have the same parent.
   """
-  # Name of the failed test
-  test = ndb.StringProperty()
-
   # Key to the failure that this failure merges into.
   # No analysis on current failure, instead use the results of merged_failure.
   merged_failure_key = ndb.KeyProperty(kind='TestFailure')
+
+  @property
+  def test(self):
+    """Name of the failed test."""
+    return self.key.pairs()[1][1].split('@', 1)[1] or None
+
+  @classmethod
+  def _CreateID(cls, step_ui_name, test):
+    return '{}@{}'.format(step_ui_name, test or '')
 
   # Arguments number differs from overridden method - pylint: disable=W0221
   @classmethod
@@ -62,10 +68,11 @@ class TestFailure(AtomicFailure):
              files=None,
              merged_failure_key=None,
              properties=None):
-    instance = super(TestFailure, cls).Create(
-        failed_build_key, step_ui_name, first_failed_build_id,
-        last_passed_build_id, failure_group_build_id, files, properties)
-    instance.test = test
+    instance = super(TestFailure,
+                     cls).Create(failed_build_key,
+                                 cls._CreateID(step_ui_name, test),
+                                 first_failed_build_id, last_passed_build_id,
+                                 failure_group_build_id, files, properties)
     instance.merged_failure_key = merged_failure_key
     return instance
 
