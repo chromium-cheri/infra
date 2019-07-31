@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b5238d99_20135ea6",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-31T18:21:26Z",
+      "side": 1,
+      "message": "are collected\nto keep a consistent tense throughout the list",
+      "range": {
+        "startLine": 114,
+        "startChar": 50,
+        "endLine": 114,
+        "endChar": 59
+      },
+      "revId": "844a7bbc696d444233a3aac4d7641487178a971c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
