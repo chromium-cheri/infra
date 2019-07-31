@@ -37,6 +37,7 @@ func TestRequest(t *testing.T) {
 					Name: "foo-board",
 				},
 			},
+			FreeformAttributes: &test_platform.Request_Params_FreeformAttributes{},
 			SoftwareDependencies: []*test_platform.Request_Params_SoftwareDependency{
 				{
 					Dep: &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{ChromeosBuild: "foo-image"},
