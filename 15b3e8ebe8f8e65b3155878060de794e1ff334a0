@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "016ff19b_36116727",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-31T21:45:46Z",
+      "side": 1,
+      "message": "ideally interaction with datastore service (gets and puts) are in one place. I see get here in L158, but put is in _SaveRerunBuildResults. Let\u0027s move put here.",
+      "revId": "15b3e8ebe8f8e65b3155878060de794e1ff334a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b439ff0_e4867585",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-31T21:45:46Z",
+      "side": 1,
+      "message": "same here, and in L86. These two functions have two responsiblities (https://en.wikipedia.org/wiki/Single_responsibility_principle) and vast majority of their code is about creation. Let\u0027s make it SRP by moving put() to the callsite",
+      "revId": "15b3e8ebe8f8e65b3155878060de794e1ff334a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
