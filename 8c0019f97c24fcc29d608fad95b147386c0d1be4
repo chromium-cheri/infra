@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "498f92ee_c3196716",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-07-31T16:24:09Z",
+      "side": 1,
+      "message": "this will cause a long entity key, and it will be used in all secondary indexes, and any entities that refer to this entity. Also, it is subject to json.dumps implementation details.\n\na more typical approach in such cases is to use a hash for identification, and keep output targets inside the entity (like before this CL). So I think this should be something like\n\n  h \u003d hashlib.sha256()\n  for t in output_targets:\n    h.update(t)\n    h.update(\u0027\\n\u0027)\n  return \u0027{}@{}\u0027.format(step_ui_name, h.hexdigest())",
+      "range": {
+        "startLine": 58,
+        "startChar": 40,
+        "endLine": 58,
+        "endChar": 72
+      },
+      "revId": "8c0019f97c24fcc29d608fad95b147386c0d1be4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
