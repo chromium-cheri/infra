@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "72381c1a_dabe441c",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-07-31T21:47:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f8dac635_624ce47f",
+      "revId": "65b8630289bb5539d860eca45bb26127879cbcb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5215a283_88fe5be9",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/common.go",
         "patchSetId": 3
