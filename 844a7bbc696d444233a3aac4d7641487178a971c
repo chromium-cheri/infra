@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "3512d447_7031ee5b",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-07-31T18:24:39Z",
+      "side": 1,
+      "message": "Also don\u0027t forget to change this to the reverse.",
+      "range": {
+        "startLine": 86,
+        "startChar": 40,
+        "endLine": 86,
+        "endChar": 70
+      },
+      "revId": "844a7bbc696d444233a3aac4d7641487178a971c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "b5238d99_20135ea6",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-tasks.go",
         "patchSetId": 1
