@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "d9cd769a_f660f55f",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdpinsadd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-31T01:08:11Z",
+      "side": 1,
+      "message": "Done. Removed it from all errors in cloudbuildhelper codebase.",
+      "parentUuid": "a064d6c8_6e2cdc0d",
+      "range": {
+        "startLine": 78,
+        "startChar": 31,
+        "endLine": 78,
+        "endChar": 35
+      },
+      "revId": "3d00d84c34de1f8da5a9f92edc669b06c48d3052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eeb212b3_a6103c64",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cmdpinsadd.go",
         "patchSetId": 1
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "b37b4523_a39a5041",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdpinsadd.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-31T01:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eeb212b3_a6103c64",
+      "range": {
+        "startLine": 91,
+        "startChar": 5,
+        "endLine": 91,
+        "endChar": 12
+      },
+      "revId": "3d00d84c34de1f8da5a9f92edc669b06c48d3052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c2513b90_57d6574a",
         "filename": "go/src/infra/cmd/cloudbuildhelper/cmdpinsupdate.go",
         "patchSetId": 1
@@ -68,6 +116,30 @@
       "revId": "3d00d84c34de1f8da5a9f92edc669b06c48d3052",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4f60c2b1_a57eb169",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdpinsupdate.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-07-31T01:08:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2513b90_57d6574a",
+      "range": {
+        "startLine": 25,
+        "startChar": 43,
+        "endLine": 25,
+        "endChar": 48
+      },
+      "revId": "3d00d84c34de1f8da5a9f92edc669b06c48d3052",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
