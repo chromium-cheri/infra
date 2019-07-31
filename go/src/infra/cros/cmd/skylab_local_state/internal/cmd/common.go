@@ -12,6 +12,11 @@ import (
 	"go.chromium.org/luci/common/errors"
 )
 
+const (
+	hostInfoSubDir     = "host_info_store"
+	hostInfoFileSuffix = ".store"
+)
+
 // readRequests reads a request as a proto from inFile.
 func readRequest(inFile string, request proto.Message) error {
 	r, err := os.Open(inFile)
@@ -27,8 +32,8 @@ func readRequest(inFile string, request proto.Message) error {
 	return nil
 }
 
-// writeResponse writes response as JSON encoded protobuf to outFile.
-func writeResponse(outFile string, response proto.Message) error {
+// writeJSONPb writes response as JSON encoded protobuf to outFile.
+func writeJSONPb(outFile string, response proto.Message) error {
 	w, err := os.Create(outFile)
 	if err != nil {
 		return errors.Annotate(err, "write response").Err()
