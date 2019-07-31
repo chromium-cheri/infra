@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cf66d76b_bf8fa6b6",
+        "filename": "appengine/monorail/search/ast2ast.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-31T03:58:37Z",
+      "side": 1,
+      "message": "Why not iterate instead?",
+      "range": {
+        "startLine": 265,
+        "startChar": 2,
+        "endLine": 265,
+        "endChar": 45
+      },
+      "revId": "fabeb644132fe9cfbb7f91408863bf0bf9d3dad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5715ed25_bba8f8fc",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 697,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-31T03:58:37Z",
+      "side": 1,
+      "message": "\u003e map/filter on lambda could be replaced by comprehension.\n\u003e To disable, add: # pylint: disable\u003ddeprecated-lambda\n\nPlease Consider",
+      "parentUuid": "e1bd3497_a8d0ee3f",
+      "revId": "fabeb644132fe9cfbb7f91408863bf0bf9d3dad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c675fa6b_0719720c",
+        "filename": "appengine/monorail/tracker/issuebulkedit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-07-31T03:58:37Z",
+      "side": 1,
+      "message": "Why not use key\u003dlambda issue: issue.local_id instead",
+      "range": {
+        "startLine": 344,
+        "startChar": 8,
+        "endLine": 344,
+        "endChar": 23
+      },
+      "revId": "fabeb644132fe9cfbb7f91408863bf0bf9d3dad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
