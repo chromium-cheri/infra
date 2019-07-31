@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "39a09e2b_5093567d",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-31T17:37:19Z",
+      "side": 1,
+      "message": "Maybe mention number of rows in this log?",
+      "revId": "49996d6bfb9532d764d7c91e81958d7286ef55e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3917eadf_5ecb5b24",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-31T17:37:19Z",
+      "side": 1,
+      "message": "MSan -\u003e msan",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "49996d6bfb9532d764d7c91e81958d7286ef55e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "49fc8154_ad9242a1",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-31T17:37:19Z",
+      "side": 1,
+      "message": "MSan_configuration -\u003e msan_configuration?\n\nAlso there are other memory flags: msan, asan, lsan, tsan, ubsan.",
+      "range": {
+        "startLine": 53,
+        "startChar": 2,
+        "endLine": 53,
+        "endChar": 20
+      },
+      "revId": "49996d6bfb9532d764d7c91e81958d7286ef55e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "180c4b8d_ac2c4a3e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-07-31T17:37:19Z",
+      "side": 1,
+      "message": "Correct me if I\u0027m wrong, I remembered in our sync, we decided transaction is not needed here? The reason is that in this version we\u0027re getting data from test results to only get disabled tests\u0027 info, so we don\u0027t expect any other service to update the entities besides this service.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 20
+      },
+      "revId": "49996d6bfb9532d764d7c91e81958d7286ef55e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
