@@ -16,6 +16,8 @@ package frontend
 
 import (
 	"fmt"
+	"math/rand"
+	"sort"
 	"sync"
 
 	"github.com/golang/protobuf/ptypes/duration"
@@ -34,6 +36,26 @@ import (
 	"infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/metrics/utilization"
 )
+
+func sortAndPickModulusClass(infos []*swarming.SwarmingRpcsBotInfo) []*swarming.SwarmingRpcsBotInfo {
+	modulus := 2
+	chosenClass := rand.Int() % modulus
+	var sorted []*swarming.SwarmingRpcsBotInfo
+	var out []*swarming.SwarmingRpcsBotInfo
+	for _, info := range infos {
+		sorted = append(sorted, info)
+	}
+	sorter := func(i int, j int) bool {
+		return sorted[i].BotId < sorted[j].BotId
+	}
+	sort.Slice(sorted, sorter)
+	for i, info := range sorted {
+		if i%modulus == chosenClass {
+			out = append(out, info)
+		}
+	}
+	return out
+}
 
 // TrackerServerImpl implements the fleet.TrackerServer interface.
 type TrackerServerImpl struct {
@@ -175,7 +197,7 @@ func getBotsFromSwarming(ctx context.Context, sc clients.SwarmingClient, pool st
 			}
 		}
 	})
-	return flattenAndDedpulicateBots(bots), err
+	return sortAndPickModulusClass(flattenAndDedpulicateBots(bots)), err
 }
 
 // getFilteredBotsFromSwarming lists bots for a single selector by calling the
