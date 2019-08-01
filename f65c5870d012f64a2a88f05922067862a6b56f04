@@ -1,0 +1,242 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dfea0579_b42a9fab",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "\"If it receives an error or has received messageCount messages which match the filter, it will close the \u0027done\u0027 channel and exit\"\n\nthis is incorrect, it blocks until msgs is closed or it has received enough messages; it doesn\u0027t terminate on receiving an err.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b7134621_b2ddbc3c",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "drop extraneous opening spaces.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8668a0f0_d806f971",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "generally, functions that accept a context argument are expected to terminate themselves if the context terminates. This function does not, it only terminates when msgs channel closes.\n\nEither the for m :\u003d range msgs loop needs to be turned into a for{ select{ loop, or ctx and errs should be dropped as arguments.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9221e30c_c8fc2f58",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "per our discussion, Subscribe doesn\u0027t own the done channel, and since it is a blocking function, it doesn\u0027t need a done channel to indicate that it has terminated (it indicates that by returning.\n\nDrop the done channel.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22ba6c69_436ab3b5",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "By strong convention, use variable name \"ok\" instead of \"present\" here.\n\nAlso, this check is unnecessary, the worst that happens is that you reassign m into the storedMessages map.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "218f7f4f_42ee69c3",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "From our discussions my current understanding is that subscriptions are going to be created once for a given multibot (leader or child) task, and then be re-used for all ipcpubsub calls during the life of that task.\n\nIf so, then we don\u0027t want to be Ack\u0027ing messages that we didn\u0027t handle, because those messages might be relevant instead to some other phase of the task. e.g. the \"child is ready\" messages will have some different attribute from the \"job started\" message. We want those messages to be redelivered to future invocations of ipcsubsub if they don\u0027t belong to this invocation.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f01431c9_d36f2cb3",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "per other discussions, it\u0027s unusual for a function to write to and then close a channel that it doesn\u0027t own (ie didn\u0027t create).\n\nMore normal, and also safer, would be:\n\nfunc inputMessages(ms []Message) \u003c-chan Message {\n   c :\u003d make(chan Message)\n   go func() {\n      for _, x :\u003d range ms {\n         c \u003c- x\n      }\n      close(c)\n   }()\n   return c\n}",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "05d1b236_bc68d2db",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "Don\u0027t have sleeps in tests.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "596eb1a1_8aed0dd8",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "drop extraneous space, it is inconsistent with style of all other golang code in this repo.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7acd14f7_345abfb5",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "don\u0027t create a new context here or return a cancellation function. If caller wants to cancel this, they cancel the context that they passed in.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "97fbfbb8_49a6f243",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "this races against possible messages still being written from Receive\u0027s handler.\n\nInstead, this channel should only close once sub.Receive has terminated. The two goroutines should thus be combined as:\n\ngo func() {\n    errs \u003c- sub.Receive(ctx, handler)\n    close(errs)\n    close(msgs)\n}()\n\nThere\u0027s no need to have a select or otherwise wait on ctx.Done inside that goroutine, because sub.Receive is already expected to terminate upon the context being cancelled.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5df151_c2d7a653",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "Instead of returning 2 channels (messages and errs), it\u0027s generally prefferable to return 1 channel of type MessageOrErr. That way, receivers have a simpler job, they don\u0027t need to select between two channels to read from, or worry about the order in which those two channels are closed.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d712d6e5_b6f702f9",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "this function receives a ctx, but doesn\u0027t do anything with it (in particular, doesn\u0027t terminate when the ctx is cancelled)\n\nI\u0027m also confused why both this and the other Subscribe function exist, and have such similar logic in them (including Acking and message filtering).",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "89821a52_2aa93ad3",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:10:31Z",
+      "side": 1,
+      "message": "This docstring doesn\u0027t really tell me what this function does; and defense of its test coverage doesn\u0027t belong in the docstring (\u003d API user\u0027s guide).",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
