@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "708a9442_2efd9f5d",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/snapshotdevice/snapshotDevice.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-08-01T16:34:22Z",
+      "side": 1,
+      "message": "trying to gain a bit of context....\n\nwhy was this necessary when the proto already exists for this data?",
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
