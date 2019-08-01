@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2515eba4_304efcfb",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-01T23:18:20Z",
+      "side": 1,
+      "message": "add module level docstring; this will show up in the README.md",
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12f9c164_6df9e674",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-01T23:18:20Z",
+      "side": 1,
+      "message": "do you expect this to be used in practice?",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "caa5994b_71157499",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-01T23:18:20Z",
+      "side": 1,
+      "message": "probably Path, not str",
+      "range": {
+        "startLine": 64,
+        "startChar": 16,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9bd35c06_a77d16ad",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-01T23:18:20Z",
+      "side": 1,
+      "message": "please see how this renders in the README (it\u0027s markdown, so you probably want a bulleted list)",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e9b33a92_dd07db0f",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-01T23:18:20Z",
+      "side": 1,
+      "message": "see note below about test_api",
+      "range": {
+        "startLine": 109,
+        "startChar": 10,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c25d46dd_6e65c99a",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-01T23:18:20Z",
+      "side": 1,
+      "message": "maybe want to `res.presentation.status \u003d \u0027INFRA_FAILURE\u0027` (otherwise it will be green)",
+      "range": {
+        "startLine": 113,
+        "startChar": 22,
+        "endLine": 113,
+        "endChar": 28
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b32cb955_42b18ade",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-01T23:18:20Z",
+      "side": 1,
+      "message": "put this in test_api.py (example: https://cs.chromium.org/chromium/infra/recipes-py/recipe_modules/cipd/api.py?type\u003dcs\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d552)",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 21
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
