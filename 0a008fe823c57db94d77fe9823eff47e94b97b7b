@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "410c9212_72098141",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-01T22:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a71984c9_d354399b",
+      "revId": "0a008fe823c57db94d77fe9823eff47e94b97b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2d11c356_647df9d6",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 5
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "1ab78099_7a97c3ac",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-01T22:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d11c356_647df9d6",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "0a008fe823c57db94d77fe9823eff47e94b97b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c44b9cf9_6d526d20",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 5
@@ -56,6 +98,24 @@
       "revId": "0a008fe823c57db94d77fe9823eff47e94b97b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be6cbf12_51d087a1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-01T22:55:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c44b9cf9_6d526d20",
+      "revId": "0a008fe823c57db94d77fe9823eff47e94b97b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
