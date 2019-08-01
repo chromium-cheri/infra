@@ -46,6 +46,30 @@
       "revId": "6e8fd00548bb294c4db958ddff2467c28f6fb724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a9bb02de_c962404f",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-08-01T18:27:02Z",
+      "side": 1,
+      "message": "openssh-server doesn\u0027t include ssh-keygen, it\u0027s only in openssh-client which openssh-server requires.  Switch this to openssh-client and all is good.",
+      "parentUuid": "dba30f8f_acb3d1b8",
+      "range": {
+        "startLine": 7,
+        "startChar": 54,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "6e8fd00548bb294c4db958ddff2467c28f6fb724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
