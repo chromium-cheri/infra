@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e0d40d9a_0aba8105",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-08-01T18:07:33Z",
+      "side": 1,
+      "message": "What are you using ssh for on the docker image that exec won\u0027t solve?",
+      "range": {
+        "startLine": 7,
+        "startChar": 54,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "6e8fd00548bb294c4db958ddff2467c28f6fb724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
