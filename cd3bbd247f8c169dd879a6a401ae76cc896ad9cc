@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "09a61f89_b13a227b",
+        "filename": "appengine/findit/handlers/test/check_reverted_cls_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T18:33:35Z",
+      "side": 1,
+      "message": "consider adding trailing command after True, so that formatting is better",
+      "range": {
+        "startLine": 99,
+        "startChar": 49,
+        "endLine": 99,
+        "endChar": 50
+      },
+      "revId": "cd3bbd247f8c169dd879a6a401ae76cc896ad9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6d2ddd70_8025651e",
+        "filename": "appengine/findit/infra_api_clients/codereview/codereview_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T18:33:35Z",
+      "side": 1,
+      "message": "is this an opportunity to remove this layer of indirection?",
+      "revId": "cd3bbd247f8c169dd879a6a401ae76cc896ad9cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
