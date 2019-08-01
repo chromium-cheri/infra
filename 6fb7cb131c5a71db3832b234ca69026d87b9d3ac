@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e8b856f4_0d6d7d54",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T03:37:42Z",
+      "side": 1,
+      "message": "I think this function is generic as to the proto it is reading, therefore rename to readMessage or readProto or readJsonPB ?",
+      "revId": "6fb7cb131c5a71db3832b234ca69026d87b9d3ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
