@@ -70,6 +70,30 @@
       "revId": "3509a8f513c107e462a3985bca004b89177c8f45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ebe08112_95061aff",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1297361
+      },
+      "writtenOn": "2019-08-01T15:41:42Z",
+      "side": 0,
+      "message": "Recipes now include the change to read from\n\ntargets: [],\n\nor\n\ncompile: {\n  targets: [],\n}\n\nso you are free to push this to production. Let me know when you do so that I can remove the old non-nested approach.",
+      "parentUuid": "52397432_fd25635d",
+      "range": {
+        "startLine": 407,
+        "startChar": 12,
+        "endLine": 407,
+        "endChar": 41
+      },
+      "revId": "3509a8f513c107e462a3985bca004b89177c8f45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
