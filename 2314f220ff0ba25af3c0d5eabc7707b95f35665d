@@ -2,6 +2,103 @@
   "comments": [
     {
       "key": {
+        "uuid": "368672c9_02c084ce",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "Don\u0027t use type aliases to save typing.",
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6625bdce_d8530b5f",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "the snapshots in the variable names in this function are redundant.",
+      "range": {
+        "startLine": 42,
+        "startChar": 22,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7b5867ba_e0acee29",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "s/snapshotData/devices/",
+      "range": {
+        "startLine": 43,
+        "startChar": 5,
+        "endLine": 43,
+        "endChar": 17
+      },
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "85bfdce7_b378a2bd",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "Needs error checking",
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d56642_c4e316d5",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/snapshotdevice/snapshotDevice.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "need copyright\n\nDon\u0027t camelcase file names.",
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "708a9442_2efd9f5d",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/snapshotdevice/snapshotDevice.go",
         "patchSetId": 3
@@ -13,6 +110,150 @@
       "writtenOn": "2019-08-01T16:34:22Z",
       "side": 1,
       "message": "trying to gain a bit of context....\n\nwhy was this necessary when the proto already exists for this data?",
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5f67787_8fc9be6c",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/snapshotdevice/snapshotDevice.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "Echoing this.  Protobuf defines a JSON format and serializer, so there\u0027s  no need to define a new type just to get JSON serialization.",
+      "parentUuid": "708a9442_2efd9f5d",
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b40ee10_6a62b001",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "No period, check the skylab help output for consistency.",
+      "range": {
+        "startLine": 19,
+        "startChar": 75,
+        "endLine": 19,
+        "endChar": 76
+      },
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fd3aa3d0_6b2881da",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "You can\u0027t declare maps like this unfortunately, it only applies to slices.  Maps need to be initialized or assignment will panic.",
+      "range": {
+        "startLine": 44,
+        "startChar": 1,
+        "endLine": 44,
+        "endChar": 56
+      },
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eaf5b313_59114444",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "variable name is long and redundant.  Simply devices would be sufficient.  e.g.\n\ndevices[h], devices[hostname] is self-apparent.",
+      "range": {
+        "startLine": 54,
+        "startChar": 8,
+        "endLine": 54,
+        "endChar": 33
+      },
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b5884691_112e804d",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "add doc comment",
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fb9b787_934c408c",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "This should be fine, since this is a short term command",
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "58e443fc_3a6a5800",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:14:06Z",
+      "side": 1,
+      "message": "don\u0027t use l variable name",
+      "range": {
+        "startLine": 102,
+        "startChar": 7,
+        "endLine": 102,
+        "endChar": 9
+      },
       "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
