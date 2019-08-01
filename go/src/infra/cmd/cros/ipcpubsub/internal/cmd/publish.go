@@ -5,6 +5,11 @@
 package cmd
 
 import (
+	"context"
+	"fmt"
+	"io/ioutil"
+
+	"cloud.google.com/go/pubsub"
 	"go.chromium.org/luci/common/flag"
 
 	"github.com/maruel/subcommands"
@@ -33,6 +38,45 @@ var CmdPublish = &subcommands.Command{
 }
 
 func (c *publishRun) Run(a subcommands.Application, args []string, env subcommands.Env) int {
-	_ = cli.GetContext(a, c, env)
+	ctx := cli.GetContext(a, c, env)
+	client, err := c.CreateClient(ctx)
+	t := client.Topic(c.topic)
+
+	message, err := c.getMessageBody()
+	if err != nil {
+		fmt.Fprintln(a.GetErr(), err)
+		return 1
+	}
+	if err := Publish(ctx, t, message, c.attributes); err != nil {
+		fmt.Fprintln(a.GetErr(), err)
+		return 1
+	}
 	return 0
+}
+
+func (c *publishRun) getMessageBody() ([]byte, error) {
+	var message []byte
+	var err error
+	if c.messageFile != "" {
+		message, err = ioutil.ReadFile(c.messageFile)
+		if err != nil {
+			return nil, err
+		}
+		return message, nil
+	}
+	message = []byte(c.messageString)
+	return message, nil
+}
+
+// Publish publishes a bytestream message to a topic with specified attributes
+func Publish(ctx context.Context, topic *pubsub.Topic, msg []byte, attrs map[string]string) error {
+	result := topic.Publish(ctx, &pubsub.Message{
+		Data:       msg,
+		Attributes: attrs,
+	})
+	defer topic.Stop()
+	// Block until the result is returned and a server-generated
+	// ID is returned for the published message. Discard the ID.
+	_, err := result.Get(ctx)
+	return err
 }
