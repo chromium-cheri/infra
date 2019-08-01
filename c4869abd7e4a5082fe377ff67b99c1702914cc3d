@@ -34,6 +34,41 @@
       "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04a62d90_96520f7d",
+        "filename": "go/src/infra/libs/skylab/common/errctx/deadline.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T22:52:43Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "0b5893e1_433bc1b3",
+      "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "71bde9c9_8f754bf2",
+        "filename": "go/src/infra/libs/skylab/common/errctx/errctx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T22:52:43Z",
+      "side": 1,
+      "message": "This goroutine races with calls to Err() accessing c.err, you need a mutex.  I believe the mutex also removes the need for errs which should simplify this.",
+      "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
