@@ -22,6 +22,53 @@
       "revId": "9e740eda16b539c504e0064b69611cf950650ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62899063_9630708e",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1297361
+      },
+      "writtenOn": "2019-08-01T14:35:12Z",
+      "side": 1,
+      "message": "Yes, it should, but doesn\u0027t have it now. To be with consistent with compile failures / build_target.py recipe we should do it this way. I will add this.",
+      "parentUuid": "8f76bf8c_c4493fe1",
+      "range": {
+        "startLine": 279,
+        "startChar": 38,
+        "endLine": 279,
+        "endChar": 52
+      },
+      "revId": "9e740eda16b539c504e0064b69611cf950650ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "90d8dde0_aedbf9c5",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1297361
+      },
+      "writtenOn": "2019-08-01T14:35:12Z",
+      "side": 1,
+      "message": "I\u0027m confused where do we set this?\n\nOutput for a failure is an array of:\n\n{\n  \u0027failed_step\u0027: string step name,\n  \u0027test_spec\u0027: serialized test running info,\n  \u0027suite\u0027: string suite name,\n}\n\nunder a \u0027hw_test_failures\u0027 key. Where is this failure type coming from?\n\nAssuming we later add additional types, vm_test_failures, moblab_test_failures, for example, should this method accept the key that the step failures were found under to get this value for failure_type?",
+      "range": {
+        "startLine": 316,
+        "startChar": 60,
+        "endLine": 316,
+        "endChar": 74
+      },
+      "revId": "9e740eda16b539c504e0064b69611cf950650ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
