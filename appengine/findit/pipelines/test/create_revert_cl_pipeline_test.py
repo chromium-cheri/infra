@@ -11,7 +11,7 @@ from common.waterfall import failure_type
 from infra_api_clients.codereview import codereview_util
 from infra_api_clients.codereview.cl_info import ClInfo
 from infra_api_clients.codereview.cl_info import Commit
-from infra_api_clients.codereview.rietveld import Rietveld
+from infra_api_clients.codereview.gerrit import Gerrit
 from libs import analysis_status as status
 from libs import time_util
 from model.wf_suspected_cl import WfSuspectedCL
@@ -23,7 +23,7 @@ from services.parameters import CreateRevertCLParameters
 from waterfall import buildbot
 from waterfall.test import wf_testcase
 
-_CODEREVIEW = Rietveld('codereview.chromium.org')
+_CODEREVIEW = Gerrit('codereview.chromium.org')
 
 
 class CreateRevertCLPipelineTest(wf_testcase.WaterfallTestCase):
