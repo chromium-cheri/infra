@@ -1,0 +1,377 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4706c04b_34add469",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "nit: let\u0027s stress the purpose:  \n\n  Gets the gitiles commit range to bisect",
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a48bfe1f_cc1eda2f",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "nit: indent",
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa13da39_4d779721",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 788,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "inclusive\n\nsame below",
+      "range": {
+        "startLine": 788,
+        "startChar": 6,
+        "endLine": 788,
+        "endChar": 14
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6eb52a98_cbcb0f6b",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 797,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "unindent?",
+      "range": {
+        "startLine": 797,
+        "startChar": 8,
+        "endLine": 797,
+        "endChar": 10
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "40f278d1_34c035f8",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 809,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "typo",
+      "range": {
+        "startLine": 809,
+        "startChar": 9,
+        "endLine": 809,
+        "endChar": 10
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c9c70e82_6ee2c3b9",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "(commit_position_to_git_hash_map or {}).get(bisect_commit_position)",
+      "range": {
+        "startLine": 815,
+        "startChar": 31,
+        "endLine": 816,
+        "endChar": 76
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ef591a2_659d1da5",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 847,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "maybe failure_ranges?",
+      "range": {
+        "startLine": 847,
+        "startChar": 6,
+        "endLine": 847,
+        "endChar": 25
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3d73e9c7_470d9b49",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "consider a shorter variable name: maybe rng. It is used below a lot",
+      "range": {
+        "startLine": 867,
+        "startChar": 10,
+        "endLine": 867,
+        "endChar": 28
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43bab69e_12ed8013",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "is last \u003c first? this is counter-intuitive.",
+      "range": {
+        "startLine": 870,
+        "startChar": 32,
+        "endLine": 870,
+        "endChar": 50
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d0baa01c_c2e7f7c2",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 892,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "same here",
+      "range": {
+        "startLine": 892,
+        "startChar": 44,
+        "endLine": 892,
+        "endChar": 63
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ca11aa1_c82b8797",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "nit: trailing comma",
+      "range": {
+        "startLine": 930,
+        "startChar": 36,
+        "endLine": 930,
+        "endChar": 37
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c84625_77a4b61a",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "do we have a guarantee that ranges are non-overlapping?",
+      "range": {
+        "startLine": 949,
+        "startChar": 6,
+        "endLine": 949,
+        "endChar": 46
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "227c1a72_57c76cfa",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "nit: consider saving this expression (used 3 times) to a var",
+      "range": {
+        "startLine": 952,
+        "startChar": 6,
+        "endLine": 952,
+        "endChar": 46
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea04d5d4_57e81b7a",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 997,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "nit: trailing comma",
+      "range": {
+        "startLine": 997,
+        "startChar": 60,
+        "endLine": 997,
+        "endChar": 61
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1d57015_dcc0f80f",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "nit: trailing comma",
+      "range": {
+        "startLine": 1021,
+        "startChar": 60,
+        "endLine": 1021,
+        "endChar": 61
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d65362c_51d2fc15",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1117,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "unindent?",
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0f3d8356_2c400234",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T20:37:05Z",
+      "side": 1,
+      "message": "nit: i think if , is added after }, then formatting will get better",
+      "range": {
+        "startLine": 161,
+        "startChar": 12,
+        "endLine": 161,
+        "endChar": 13
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
