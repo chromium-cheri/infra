@@ -1,0 +1,68 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e7f2b22b_2850f961",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T18:39:26Z",
+      "side": 1,
+      "message": "\u003e Unused import json.\n\u003e To disable, add: # pylint: disable\u003dunused-import\n\nPlease Fix",
+      "parentUuid": "497366da_47e09eb4",
+      "revId": "b6f34b69f8814774657a0848a6b047404f5dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dba3378_ae8a2fb2",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T18:39:26Z",
+      "side": 1,
+      "message": "forgot last time: this should be `sorted(output_targets)` to keep the id deterministic\n\nwe might also assert that targets are unique, but that might be overkill. up to you",
+      "range": {
+        "startLine": 54,
+        "startChar": 13,
+        "endLine": 54,
+        "endChar": 27
+      },
+      "revId": "b6f34b69f8814774657a0848a6b047404f5dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cc04972_d605fb9c",
+        "filename": "appengine/findit/findit_v2/model/compile_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T18:39:26Z",
+      "side": 1,
+      "message": "nit: if there is a comma after the last param, the formatting will get better",
+      "range": {
+        "startLine": 76,
+        "startChar": 71,
+        "endLine": 76,
+        "endChar": 72
+      },
+      "revId": "b6f34b69f8814774657a0848a6b047404f5dafaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
