@@ -123,6 +123,24 @@
       "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b13921_fb2ed3e3",
+        "filename": "go/src/infra/libs/skylab/common/errctx/errctx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:40:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "25776f13_07b2fd9e",
+      "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
