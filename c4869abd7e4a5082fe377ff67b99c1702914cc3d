@@ -105,6 +105,24 @@
       "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25776f13_07b2fd9e",
+        "filename": "go/src/infra/libs/skylab/common/errctx/errctx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:37:55Z",
+      "side": 1,
+      "message": "assigning to a single pointer is nonatomic? How can it be partially assigned?",
+      "parentUuid": "3dc66ac2_ac069554",
+      "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
