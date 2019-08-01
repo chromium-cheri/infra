@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "96752e8f_e9dd5d73",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T18:13:52Z",
+      "side": 1,
+      "message": "nit: trailing comma",
+      "range": {
+        "startLine": 183,
+        "startChar": 37,
+        "endLine": 183,
+        "endChar": 38
+      },
+      "revId": "220f027b3331faa13f147e2afce88ac8c3898503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ad555a9_c02ff57d",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T18:13:52Z",
+      "side": 1,
+      "message": "this means this func will return [] if len(lines) \u003d\u003d 0. Please add a test",
+      "range": {
+        "startLine": 203,
+        "startChar": 18,
+        "endLine": 203,
+        "endChar": 19
+      },
+      "revId": "220f027b3331faa13f147e2afce88ac8c3898503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "591ef010_63271e4a",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-01T18:13:52Z",
+      "side": 1,
+      "message": "it would be helpful to know if this function has changed, especially if you know that it didn\u0027t change",
+      "revId": "220f027b3331faa13f147e2afce88ac8c3898503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
