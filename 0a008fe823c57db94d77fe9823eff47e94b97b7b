@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a71984c9_d354399b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T22:45:34Z",
+      "side": 1,
+      "message": "Move this under the method that calls this.  Definitely don\u0027t put this method higher than the receiving type.\n\nAdd documenting comment",
+      "revId": "0a008fe823c57db94d77fe9823eff47e94b97b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d11c356_647df9d6",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T22:45:34Z",
+      "side": 1,
+      "message": "move this closer to where it is used to minimize lifetime",
+      "range": {
+        "startLine": 47,
+        "startChar": 5,
+        "endLine": 47,
+        "endChar": 8
+      },
+      "revId": "0a008fe823c57db94d77fe9823eff47e94b97b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c44b9cf9_6d526d20",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T22:45:34Z",
+      "side": 1,
+      "message": "this is making a copy of the input?  easier to do\n\n x :\u003d make([]foo, len(input))\n copy(input, x)  // check argument order",
+      "revId": "0a008fe823c57db94d77fe9823eff47e94b97b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
