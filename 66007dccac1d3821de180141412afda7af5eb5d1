@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c1f41f0c_39de3518",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-01T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2515eba4_304efcfb",
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "12f9c164_6df9e674",
         "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
         "patchSetId": 1
@@ -39,6 +57,30 @@
       "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "12b571ee_6c3b1d8e",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-01T23:44:56Z",
+      "side": 1,
+      "message": "Yes, in infra.git. I want CI builder to use cloudbuildhelper version installed by infra.git hooks (so CI builders use same version as developers use).",
+      "parentUuid": "12f9c164_6df9e674",
+      "range": {
+        "startLine": 50,
+        "startChar": 11,
+        "endLine": 50,
+        "endChar": 13
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -88,6 +130,54 @@
     },
     {
       "key": {
+        "uuid": "12ed148e_2b2283fc",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-01T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "caa5994b_71157499",
+      "range": {
+        "startLine": 64,
+        "startChar": 16,
+        "endLine": 64,
+        "endChar": 19
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "bef9e05c_e5dacb45",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-01T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bd35c06_a77d16ad",
+      "range": {
+        "startLine": 64,
+        "startChar": 6,
+        "endLine": 64,
+        "endChar": 14
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e9b33a92_dd07db0f",
         "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
         "patchSetId": 1
@@ -108,6 +198,30 @@
       "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4d265aec_96739c74",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-01T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9b33a92_dd07db0f",
+      "range": {
+        "startLine": 109,
+        "startChar": 10,
+        "endLine": 109,
+        "endChar": 24
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -134,6 +248,30 @@
     },
     {
       "key": {
+        "uuid": "53ef1f7d_f7ea2f8d",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-01T23:44:56Z",
+      "side": 1,
+      "message": "I assumed raising InfraFailure will somehow automagically change it too...",
+      "parentUuid": "c25d46dd_6e65c99a",
+      "range": {
+        "startLine": 113,
+        "startChar": 22,
+        "endLine": 113,
+        "endChar": 28
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b32cb955_42b18ade",
         "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
         "patchSetId": 1
@@ -154,6 +292,30 @@
       "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9892d37a_03060ad2",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-01T23:44:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b32cb955_42b18ade",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 21
+      },
+      "revId": "66007dccac1d3821de180141412afda7af5eb5d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
