@@ -16,6 +16,8 @@ package frontend
 
 import (
 	"fmt"
+    "sort"
+    "math/rand"
 	"sync"
 
 	"github.com/golang/protobuf/ptypes/duration"
@@ -34,6 +36,10 @@ import (
 	"infra/appengine/crosskylabadmin/app/frontend/internal/diagnosis"
 	"infra/appengine/crosskylabadmin/app/frontend/internal/metrics/utilization"
 )
+
+
+var Deterministic bool = false
+
 
 // TrackerServerImpl implements the fleet.TrackerServer interface.
 type TrackerServerImpl struct {
@@ -281,8 +287,26 @@ func singleBotInfoToSummary(bi *swarming.SwarmingRpcsBotInfo) (*fleet.BotSummary
 // addTaskInfoToSummaries updates the bot summaries with information
 // derived from the bot's tasks.
 func addTaskInfoToSummaries(ctx context.Context, sc clients.SwarmingClient, bsm map[string]*fleet.BotSummary) error {
+    var keys []string
+    for key := range bsm {
+        keys = append(keys, key)
+    }
+    sorter := func (i, j int) bool {
+        return keys[i] < keys[j]
+    }
+    sort.Slice(keys, sorter)
+    modulus := 2
+    // seedRandomly called in handlers.go
+    chosenClass := rand.Int() % modulus
 	return parallel.WorkPool(clients.MaxConcurrentSwarmingCalls, func(workC chan<- func() error) {
-		for bid := range bsm {
+        for i, bid := range keys {
+            if !Deterministic {
+                if (i % modulus) != chosenClass {
+                    // TODO(gregorynisbet): is it okay to use an empty BotSummary here?
+                    bsm[bid] = &fleet.BotSummary{}
+                    continue
+                }
+            }
 			// In-scope variable for goroutine closure.
 			bid := bid
 			bs := bsm[bid]
