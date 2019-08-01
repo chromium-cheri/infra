@@ -22,6 +22,30 @@
       "revId": "3883167c2ba59101374f7c21b5759d53551ee3d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8d9ba10e_c8180d7b",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1328352
+      },
+      "writtenOn": "2019-08-01T18:57:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2362e9f7_37456185",
+      "range": {
+        "startLine": 7,
+        "startChar": 32,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "3883167c2ba59101374f7c21b5759d53551ee3d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
