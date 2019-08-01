@@ -205,3 +205,26 @@ class ProjectAPI(object):  # pragma: no cover.
     """
     # pylint: disable=unused-argument
     return {}
+
+  def GetTestRerunBuildInputProperties(self, tests):
+    """Gets input properties of a rerun build for test failures.
+
+    Args:
+      tests (dict): Targets Findit wants to rerun in the build.
+      {
+        'step': {
+          'tests': [
+            {
+              'name': 'test',
+              'properties': {
+              }
+            }
+          ],
+          'properties': {}
+        }
+      }
+
+    Returns:
+      (dict): input properties of the rerun build."""
+    # pylint: disable=unused-argument
+    raise NotImplementedError

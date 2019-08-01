@@ -528,3 +528,37 @@ class ChromeOSProjectAPITest(wf_testcase.TestCase):
         {},
         ChromeOSProjectAPI().GetFailuresWithMatchingTestFailureGroups(
             self.context, build, first_failures_in_current_build))
+
+  def testGetTestRerunBuildInputProperties(self):
+    tests = {
+        'step1': {
+            'tests': [],
+            'properties': {
+                'failure_type': 'xx_test_failures',
+                'test_spec': 'test_spec1',
+            }
+        },
+        'step2': {
+            'tests': [],
+            'properties': {
+                'failure_type': 'xx_test_failures',
+                'test_spec': 'test_spec2',
+            }
+        }
+    }
+
+    expected_input = {
+        '$chromeos/cros_bisect': {
+            'test': {
+                'xx_test_failures': [{
+                    'test_spec': 'test_spec2'
+                }, {
+                    'test_spec': 'test_spec1'
+                }],
+            },
+        },
+    }
+
+    self.assertEqual(
+        expected_input,
+        ChromeOSProjectAPI().GetTestRerunBuildInputProperties(tests))
