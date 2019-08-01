@@ -167,7 +167,14 @@ class AnalysisAPI(object):
   def _FailureHappenedInRerunBuild(self, failure_entity,
                                    failures_in_rerun_build):
     """Checks if the same failure has also happened in a rerun build."""
-    raise NotImplementedError
+    if failure_entity.GetFailureIdentifier():
+      return failure_entity.GetFailureIdentifier().issubset(
+          set(failures_in_rerun_build))
+
+    # Both analyzed build and rerun build have no atomic level failure info, so
+    # the same failed step will be used to decide that the same failure happens
+    # again.
+    return not bool(failures_in_rerun_build)
 
   def _GetFailuresToRerun(self, failure_entities):
     """Gets atomic failures in a dict format.

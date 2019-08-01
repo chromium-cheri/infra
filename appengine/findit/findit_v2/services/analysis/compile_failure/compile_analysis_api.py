@@ -116,17 +116,6 @@ class CompileAnalysisAPI(AnalysisAPI):
         analyzed_build_id)
     return analysis
 
-  def _FailureHappenedInRerunBuild(self, failure_entity,
-                                   failures_in_rerun_build):
-    if failure_entity.GetFailureIdentifier():
-      return failure_entity.GetFailureIdentifier().issubset(
-          set(failures_in_rerun_build))
-
-    # Both analyzed build and rerun build have no target level failure info, so
-    # the same failed step will be used to decide that the same failure happens
-    # again.
-    return not bool(failures_in_rerun_build)
-
   def _GetFailuresToRerun(self, failure_entities):
     return compile_failure.GetFailedTargets(failure_entities)
 
