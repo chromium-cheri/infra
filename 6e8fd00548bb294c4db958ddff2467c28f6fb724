@@ -22,6 +22,30 @@
       "revId": "6e8fd00548bb294c4db958ddff2467c28f6fb724",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dba30f8f_acb3d1b8",
+        "filename": "docker/swarm_docker/Dockerfile",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1117044
+      },
+      "writtenOn": "2019-08-01T18:08:42Z",
+      "side": 1,
+      "message": "Sorry I see it in your commit message.\n\nI\u0027d prefer openssh-client instead:\n# dpkg -L openssh-client | grep keygen\n/usr/bin/ssh-keygen\n/usr/share/man/man1/ssh-keygen.1.gz",
+      "parentUuid": "e0d40d9a_0aba8105",
+      "range": {
+        "startLine": 7,
+        "startChar": 54,
+        "endLine": 7,
+        "endChar": 68
+      },
+      "revId": "6e8fd00548bb294c4db958ddff2467c28f6fb724",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
