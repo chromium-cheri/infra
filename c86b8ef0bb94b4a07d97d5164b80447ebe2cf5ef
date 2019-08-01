@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2cc48076_f0a9daf3",
+        "filename": "appengine/monorail/search/ast2ast.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-01T17:37:47Z",
+      "side": 1,
+      "message": "Verified covered by unit tests.",
+      "revId": "c86b8ef0bb94b4a07d97d5164b80447ebe2cf5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "edbed436_8202a281",
+        "filename": "appengine/monorail/services/ml_helpers.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-01T17:37:47Z",
+      "side": 1,
+      "message": "Verified via unit tests.",
+      "revId": "c86b8ef0bb94b4a07d97d5164b80447ebe2cf5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "ba9d3b9e_3405ec7d",
+        "filename": "appengine/monorail/services/usergroup_svc.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 535,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-01T17:37:47Z",
+      "side": 1,
+      "message": "Verified via UI",
+      "revId": "c86b8ef0bb94b4a07d97d5164b80447ebe2cf5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e22ded62_a5d00f8d",
+        "filename": "appengine/monorail/testing/fake.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-01T17:37:47Z",
+      "side": 1,
+      "message": "Verified all these via unit tests.",
+      "revId": "c86b8ef0bb94b4a07d97d5164b80447ebe2cf5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "18e88e2f_38971bc1",
+        "filename": "appengine/monorail/tracker/issuebulkedit.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-01T17:37:47Z",
+      "side": 1,
+      "message": "Verified via unit tests.",
+      "revId": "c86b8ef0bb94b4a07d97d5164b80447ebe2cf5ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

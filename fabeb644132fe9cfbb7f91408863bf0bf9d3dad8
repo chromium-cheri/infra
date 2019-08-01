@@ -129,6 +129,30 @@
       "revId": "fabeb644132fe9cfbb7f91408863bf0bf9d3dad8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6959deb2_fc9e5df0",
+        "filename": "appengine/monorail/tracker/issuebulkedit.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-01T17:37:47Z",
+      "side": 1,
+      "message": "Verified.",
+      "parentUuid": "ff28e8ee_8314a10a",
+      "range": {
+        "startLine": 344,
+        "startChar": 8,
+        "endLine": 344,
+        "endChar": 23
+      },
+      "revId": "fabeb644132fe9cfbb7f91408863bf0bf9d3dad8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
