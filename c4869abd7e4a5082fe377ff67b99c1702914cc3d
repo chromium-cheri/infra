@@ -87,6 +87,24 @@
       "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3dc66ac2_ac069554",
+        "filename": "go/src/infra/libs/skylab/common/errctx/errctx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-01T23:30:16Z",
+      "side": 1,
+      "message": "More than that, assigning to a variable/field is not atomic, so in theory it\u0027s possible to get a corrupted/partial value here if you read it while another goroutine is assigning to it.",
+      "parentUuid": "de40e87a_adb57c8c",
+      "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
