@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "88f8b735_5d099a6b",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/publish.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:20:45Z",
+      "side": 1,
+      "message": "Drop this argument, have a single way to specify message text.\n\nIt\u0027s always possible to specify text on the commandline anyway, by providing /dev/stdin as the file path, and piping the message in.",
+      "revId": "862aa643f36e8d28dc5c3f29e01c10d5fd0a780b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e3446f2_a99e914c",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/publish.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:20:45Z",
+      "side": 1,
+      "message": "handle this error if non-nil",
+      "revId": "862aa643f36e8d28dc5c3f29e01c10d5fd0a780b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "726ca09e_b1996b38",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/publish.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-01T23:20:45Z",
+      "side": 1,
+      "message": "this function isn\u0027t the owner of topic (didn\u0027t create it) so shouldn\u0027t be closing it, which is what I am guessing topic.Stop does.\n\nInstead, this defer belongs after line 43 above, when the topic was created.",
+      "revId": "862aa643f36e8d28dc5c3f29e01c10d5fd0a780b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
