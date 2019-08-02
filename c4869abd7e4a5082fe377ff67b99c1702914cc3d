@@ -141,6 +141,24 @@
       "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c88deae7_a255755a",
+        "filename": "go/src/infra/libs/skylab/common/errctx/errctx.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-02T00:09:37Z",
+      "side": 1,
+      "message": "pointer is 8 bytes (64 bit).\n\nold value \u003d 00 00 00 00 00 00 00 00\nnew value \u003d FF FF FF FF FF FF FF FF\nreader sees 00 00 00 00 FF FF FF FF\n\nor anything in between.\n\nBut without trying to empirically prove this, Go explicitly does not guarantee variable assignment/read to be atomic.  The ONLY things that are guaranteed to be atomic in Go are in sync/atomic package.",
+      "parentUuid": "43b13921_fb2ed3e3",
+      "revId": "c4869abd7e4a5082fe377ff67b99c1702914cc3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
