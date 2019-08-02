@@ -5,16 +5,23 @@
 package cmd
 
 import (
+	"context"
 	"fmt"
 	"os"
 	"path/filepath"
 
+	"github.com/golang/protobuf/proto"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/auth"
 	"go.chromium.org/luci/auth/client/authcli"
+	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/grpc/prpc"
 
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_local_state"
+	fleet "infra/appengine/crosskylabadmin/api/fleet/v1"
+	"infra/libs/skylab/inventory"
+	"infra/libs/skylab/inventory/autotest/labels"
 )
 
 // Load subcommand: Gather DUT labels and attributes into a host info file.
@@ -83,9 +90,28 @@ func (c *loadRun) innerRun(a subcommands.Application, args []string, env subcomm
 		return err
 	}
 
-	// TODO(zamorzaev): get host info from inventory service
-	hostInfo := skylab_local_state.AutotestHostInfo{}
-	writeHostInfo(request.ResultsDir, "dummy_name", hostInfo)
+	ctx := cli.GetContext(a, c, env)
+
+	client, err := newInventoryClient(ctx, request.Config.AdminService, &c.authFlags)
+	if err != nil {
+		return err
+	}
+
+	dut, err := getDutInfo(ctx, client, request.DutId)
+	if err != nil {
+		return err
+	}
+
+	dutName := dut.GetCommon().GetHostname()
+	if dutName == "" {
+		return fmt.Errorf("Empty host name")
+	}
+
+	hostInfo := hostInfoFromDutInfo(dut)
+
+	if err := writeHostInfo(request.ResultsDir, dutName, hostInfo); err != nil {
+		return err
+	}
 
 	response := skylab_local_state.LoadResponse{}
 	if err := writeJSONPb(c.outputPath, &response); err != nil {
@@ -115,7 +141,57 @@ func validateRequest(request *skylab_local_state.LoadRequest) error {
 	return nil
 }
 
-func writeHostInfo(resultsDir string, dutName string, hostInfo skylab_local_state.AutotestHostInfo) error {
+func newInventoryClient(ctx context.Context, adminService string, authFlags *authcli.Flags) (fleet.InventoryClient, error) {
+	authOpts, err := authFlags.Options()
+	if err != nil {
+		return nil, errors.Annotate(err, "creating new inventory client").Err()
+	}
+
+	a := auth.NewAuthenticator(ctx, auth.SilentLogin, authOpts)
+
+	httpClient, err := a.Client()
+	if err != nil {
+		return nil, errors.Annotate(err, "creating new inventory client").Err()
+	}
+
+	pc := prpc.Client{
+		C:    httpClient,
+		Host: adminService,
+	}
+
+	client := fleet.NewInventoryPRPCClient(&pc)
+
+	return client, nil
+}
+
+func getDutInfo(ctx context.Context, client fleet.InventoryClient, dutID string) (*inventory.DeviceUnderTest, error) {
+	resp, err := client.GetDutInfo(ctx, &fleet.GetDutInfoRequest{Id: dutID})
+	if err != nil {
+		return nil, errors.Annotate(err, "getting DUT info").Err()
+	}
+	var dut inventory.DeviceUnderTest
+	if err := proto.Unmarshal(resp.Spec, &dut); err != nil {
+		return nil, errors.Annotate(err, "getting DUT info").Err()
+	}
+	return &dut, nil
+}
+
+const currentSerializerVersion = 1
+
+func hostInfoFromDutInfo(dut *inventory.DeviceUnderTest) *skylab_local_state.AutotestHostInfo {
+	hostInfo := skylab_local_state.AutotestHostInfo{
+		Attributes:        map[string]string{},
+		Labels:            labels.Convert(dut.Common.GetLabels()),
+		SerializerVersion: currentSerializerVersion,
+	}
+
+	for _, attribute := range dut.Common.GetAttributes() {
+		hostInfo.Attributes[attribute.GetKey()] = attribute.GetValue()
+	}
+	return &hostInfo
+}
+
+func writeHostInfo(resultsDir string, dutName string, hostInfo *skylab_local_state.AutotestHostInfo) error {
 	hostInfoDir := filepath.Join(resultsDir, hostInfoSubDir)
 	if err := os.MkdirAll(hostInfoDir, 0755); err != nil {
 		return errors.Annotate(err, "write host info").Err()
@@ -123,7 +199,7 @@ func writeHostInfo(resultsDir string, dutName string, hostInfo skylab_local_stat
 
 	hostInfoFilePath := filepath.Join(hostInfoDir, dutName+hostInfoFileSuffix)
 
-	writeJSONPb(hostInfoFilePath, &hostInfo)
+	writeJSONPb(hostInfoFilePath, hostInfo)
 
 	return nil
 }
