@@ -1,0 +1,407 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4e7a260_5f89baa9",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "unusual to see regex as a dict key. I don\u0027t think regex objects are intended to be used like that. Code below does not actually take advantage of this being a dict. Consider simpler:\n\n_MEMORY_FLAGS_REGEX \u003d [\n    (re.compile(\u0027(ASan)\u0027, re.I), \u0027ASan:True\u0027),\n    (re.compile(\u0027(LSan)\u0027, re.I), \u0027LSan:True\u0027),\n    (re.compile(\u0027(MSan)\u0027, re.I), \u0027MSan:True\u0027),\n    (re.compile(\u0027(TSan)\u0027, re.I), \u0027TSan:True\u0027),\n    (re.compile(\u0027(UBSan)\u0027, re.I), \u0027UBSan:True\u0027),\n]\n\nand then in L49:\n\n  for pattern, flag in _MEMORY_FLAGS_REGEX:",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9c09f80_f0cd09f7",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "not sure why parenthesis are needed. This is not used below, and seems to be unintentional",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cf3e19ba_997f9e41",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "it is still hard for me to believe that this will work, because it tries to fetch all rows at once, as opposed to a loop that loads one batch (page of rows), processes it, and continues to the next batch. Did you try running this on staging?",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "94f05807_8d035736",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "\u003e Either all return statements in a function should return an expression, or none of them should..\n\u003e To disable, add: # pylint: disable\u003dinconsistent-return-statements\n\nPlease Fix",
+      "parentUuid": "2ce1b961_47142050",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aae9f138_ccf81cea",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "trailing space",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6555478b_df543965",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "unrelated to this CL: this function seems to be poorly named: it returns an os (not platform) and the return value is used as an os (in L70), yet it is called GetPlatform as opposed to GetOS",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d949f955_81df8d59",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "os?",
+      "range": {
+        "startLine": 72,
+        "startChar": 35,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cdec328_42cdb923",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "\u003e Either all return statements in a function should return an expression, or none of them should..\n\u003e To disable, add: # pylint: disable\u003dinconsistent-return-statements\n\nPlease Fix",
+      "parentUuid": "5b6a56ec_b1cdf4a7",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13bc60d7_b0c8372d",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "nit: space before (, to be consistent with other code that I\u0027ve seen in FindIt",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5e03033b_6553ca79",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "should probably mention that this parameter is mutated, and in general somehow communicate that this is the parameter where the result of this function is returned",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b667927_aa89dc44",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "nit: could be less code and less hashtable lookups\n\n  test \u003d local_tests.get(test_key)\n  if not test:\n    ...",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "78b550b0_b2a3c418",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "test",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c5a2b79e_38d2ead3",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "test \u003d test_key.get() or LuciTest(key\u003dtest_key)",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "38cb25f6_b27a6398",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "FWIW i am not sure this will scale. This tries to load thousands of tests in one go. We should try.",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fca869af_218d6b4a",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "nit: consider inlining",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 12
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "156ce412_a2adbb30",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "for remote_test, local_test in test_pairs:",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f9ca1125_fa44c0e3",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "this runs updates serially. See https://cloud.google.com/appengine/docs/standard/python/ndb/async",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "180a9b12_dd99e14b",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "in L142 we already fetch vast majority of entities. At this point, we can just fetch all of them there, and then reuse those to determine which of them should be removed. Then we won\u0027t need this extra fetch.\n\nthis assumes that fetching all entities actually works (comment at L142)",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "23792dbc_28914c4b",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T17:40:44Z",
+      "side": 1,
+      "message": "this will crash if _ExecuteQuery() returns None. Should we simply raise an exception in L40?",
+      "range": {
+        "startLine": 187,
+        "startChar": 13,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
