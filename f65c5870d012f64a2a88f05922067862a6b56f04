@@ -140,6 +140,24 @@
     },
     {
       "key": {
+        "uuid": "d0102959_c6ca84bf",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-02T00:26:07Z",
+      "side": 1,
+      "message": "I mean on a single bot, I thought we determined that we want to have a single long lived subscription there, so that the various different steps of that bot\u0027s recipe aren\u0027t susceptible to races or to missing messages that were sent prior to the Subscribe call being made.",
+      "parentUuid": "315b0138_d71fad4f",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f01431c9_d36f2cb3",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe_test.go",
         "patchSetId": 4
