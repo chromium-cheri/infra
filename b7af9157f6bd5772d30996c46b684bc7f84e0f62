@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a10b341b_48268de3",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-02T18:43:55Z",
+      "side": 0,
+      "message": "it looked ugly, this output will appear in step logs now",
+      "range": {
+        "startLine": 153,
+        "startChar": 2,
+        "endLine": 153,
+        "endChar": 32
+      },
+      "revId": "b7af9157f6bd5772d30996c46b684bc7f84e0f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2ab4b685_566b6caa",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-02T18:43:55Z",
+      "side": 0,
+      "message": "It can\u0027t be None. I think it was leftovers from Dan modifications long time ago that I tried to revert.",
+      "range": {
+        "startLine": 422,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 21
+      },
+      "revId": "b7af9157f6bd5772d30996c46b684bc7f84e0f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
