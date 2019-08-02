@@ -22,6 +22,30 @@
       "revId": "b7af9157f6bd5772d30996c46b684bc7f84e0f62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5b12b8f_439eff52",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-02T06:10:41Z",
+      "side": 0,
+      "message": "Intentional. The order of tags is sort of important now: only the first one is used in step text. You want me to put it back?",
+      "parentUuid": "1268f0ba_5730c1c0",
+      "range": {
+        "startLine": 93,
+        "startChar": 13,
+        "endLine": 93,
+        "endChar": 19
+      },
+      "revId": "b7af9157f6bd5772d30996c46b684bc7f84e0f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
