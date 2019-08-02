@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "38594453_d955cea7",
+        "filename": "infra/services/swarm_docker/main_helpers.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-08-02T16:12:13Z",
+      "side": 1,
+      "message": "K, then it\u0027s fine.",
+      "parentUuid": "87c4e853_4d7ed7af",
+      "range": {
+        "startLine": 103,
+        "startChar": 18,
+        "endLine": 103,
+        "endChar": 32
+      },
+      "revId": "3b46b80782ab65d2940b7c273ca79c44feafa9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a05bd7e9_3317c4e1",
         "filename": "infra/services/swarm_docker/main_helpers.py",
         "patchSetId": 9
