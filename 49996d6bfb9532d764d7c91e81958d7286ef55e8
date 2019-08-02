@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3e84a8c5_614cefbf",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-02T17:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "39a09e2b_5093567d",
+      "revId": "49996d6bfb9532d764d7c91e81958d7286ef55e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3917eadf_5ecb5b24",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 19
@@ -39,6 +57,30 @@
       "revId": "49996d6bfb9532d764d7c91e81958d7286ef55e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc662630_01a94838",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-02T17:13:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3917eadf_5ecb5b24",
+      "range": {
+        "startLine": 39,
+        "startChar": 2,
+        "endLine": 39,
+        "endChar": 6
+      },
+      "revId": "49996d6bfb9532d764d7c91e81958d7286ef55e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -76,6 +118,30 @@
       "writtenOn": "2019-07-31T17:37:19Z",
       "side": 1,
       "message": "Correct me if I\u0027m wrong, I remembered in our sync, we decided transaction is not needed here? The reason is that in this version we\u0027re getting data from test results to only get disabled tests\u0027 info, so we don\u0027t expect any other service to update the entities besides this service.",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 20
+      },
+      "revId": "49996d6bfb9532d764d7c91e81958d7286ef55e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a80310c_9b548342",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 19
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-02T17:13:08Z",
+      "side": 1,
+      "message": "Discussed offline: Decided to be future focused and continue using the transaction.\n\nBiggest deterrence was that it would increase the task time. But, assuming that there is not a large change in the number of disabled test entities per query, it should not be a problem.\n\nThe time in which there will be a large change is during the initial population of the data to the datastore, in which case that can be done using a one time local script.",
+      "parentUuid": "180c4b8d_ac2c4a3e",
       "range": {
         "startLine": 120,
         "startChar": 4,
