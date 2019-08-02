@@ -123,6 +123,24 @@
     },
     {
       "key": {
+        "uuid": "8a723ab2_10015e70",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-02T21:12:27Z",
+      "side": 1,
+      "message": "Following the standard helps readability for people who understand the standard. But that standard is misleading, so its hurts readability for anyone who doesn\u0027t, or who mostly understands it but has difficulty retaining that knowledge because it doesn\u0027t make any sense.\n\nThis option, in contrast, is clear and understandable to anyone, and doesn\u0027t require internalizing an illogical convention.",
+      "parentUuid": "5708f1df_40599f72",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "218f7f4f_42ee69c3",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
         "patchSetId": 4
