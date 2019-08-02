@@ -216,6 +216,9 @@ func pushInventoryToQueenCronHandler(c *router.Context) (err error) {
 func logAndSetHTTPErr(f func(c *router.Context) error) func(*router.Context) {
 	return func(c *router.Context) {
 		if err := f(c); err != nil {
+			if c.Context != nil {
+				logging.Errorf(c.Context, "logAndSetHTTPErr: %v", err)
+			}
 			http.Error(c.Writer, "Internal server error", http.StatusInternalServerError)
 		}
 	}
