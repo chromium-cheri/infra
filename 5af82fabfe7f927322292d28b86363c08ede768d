@@ -71,6 +71,29 @@
     },
     {
       "key": {
+        "uuid": "88f61757_8882f736",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-02T17:42:46Z",
+      "side": 1,
+      "message": "At the caller site, the code is trying to loop through the returned rows, which will result in a *different* exception, which may make it harder to debug. So I think it\u0027s better to throw the exception here to make it clearer exactly what the exception is.",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "94f05807_8d035736",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
