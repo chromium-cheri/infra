@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9308959b_e8a1568c",
+        "filename": "appengine/findit/services/code_coverage.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-02T17:32:57Z",
+      "side": 0,
+      "message": "renamed to services/code_coverage/code_coverage_util.py",
+      "revId": "72198b4c170504f1c47b18a583596c97355898e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

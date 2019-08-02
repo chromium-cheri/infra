@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4fb28e98_4e628bee",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-02T17:32:57Z",
+      "side": 1,
+      "message": "This file is renamed from services/code_coverage.py",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2ac28e9_18b17bef",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-02T17:32:57Z",
+      "side": 1,
+      "message": "This function and the one below are newly added, and needs review.",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ce8cc11_71567d62",
+        "filename": "appengine/findit/services/code_coverage/diff_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-02T17:32:57Z",
+      "side": 1,
+      "message": "Copy pasted from the recipe side, no code change.",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "40884e18_386a3882",
+        "filename": "appengine/findit/services/code_coverage/test/code_coverage_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-02T17:32:57Z",
+      "side": 1,
+      "message": "Renamed from services/test/code_coverage_test.py.",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8f9a3a49_0311af3c",
+        "filename": "appengine/findit/services/code_coverage/test/code_coverage_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-02T17:32:57Z",
+      "side": 1,
+      "message": "This test and the one below are newly added tests, and require review.",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
