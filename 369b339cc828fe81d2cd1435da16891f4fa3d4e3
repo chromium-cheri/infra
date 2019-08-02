@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "50332586_d2dcd899",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handlers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-08-02T20:19:46Z",
+      "side": 1,
+      "message": "do you need SetAdmingForTest and IsAdmin outside of the handers package?  If not, start names with lowercase and don\u0027t export them.",
+      "revId": "369b339cc828fe81d2cd1435da16891f4fa3d4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
