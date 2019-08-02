@@ -36,6 +36,137 @@
     },
     {
       "key": {
+        "uuid": "882dc476_6016121f",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T18:40:06Z",
+      "side": 1,
+      "message": "please remind me, given PS1 with files F1 and F2, if the developer then extracts changes of F2 to another CL and lands that, then rebases this CL, so that now there is only F1, is this a trivial rebase?",
+      "range": {
+        "startLine": 256,
+        "startChar": 65,
+        "endLine": 256,
+        "endChar": 72
+      },
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5117ad73_73da01e0",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T18:40:06Z",
+      "side": 1,
+      "message": "can we load files from two patchsets concurrently, see also below",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "afba756f_1762b932",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T18:40:06Z",
+      "side": 1,
+      "message": "not sure why this loop is separate from the one above. Both iterate over the same files. If merge them, then we won\u0027t need line_num_mappings variable?",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0cb907b2_10287d9c",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T18:40:06Z",
+      "side": 1,
+      "message": "nit: trailing comma",
+      "range": {
+        "startLine": 301,
+        "startChar": 31,
+        "endLine": 301,
+        "endChar": 32
+      },
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb778dfa_8aad8abb",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T18:40:06Z",
+      "side": 1,
+      "message": "we load same thing twice? both patchsets are on the same CL",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "15bcd496_33f6173b",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T18:40:06Z",
+      "side": 1,
+      "message": "nit: consider moving this blank line one line up, because patchset_revision is more relevant to the loop below, than the line above",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c10aec8_7881ac57",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T18:40:06Z",
+      "side": 1,
+      "message": "hm, maybe add a TODO to make this concurrent. Currently each request is done serially\n\nthis is important if this code is on the hot path",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6ce8cc11_71567d62",
         "filename": "appengine/findit/services/code_coverage/diff_util.py",
         "patchSetId": 3
@@ -50,6 +181,52 @@
       "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "48528654_a27828a8",
+        "filename": "appengine/findit/services/code_coverage/diff_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T18:40:06Z",
+      "side": 1,
+      "message": "unchanged lines",
+      "range": {
+        "startLine": 115,
+        "startChar": 28,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4cbba76_fcb246ae",
+        "filename": "appengine/findit/services/code_coverage/diff_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-02T18:40:06Z",
+      "side": 1,
+      "message": "file system is not involved here",
+      "range": {
+        "startLine": 115,
+        "startChar": 55,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
