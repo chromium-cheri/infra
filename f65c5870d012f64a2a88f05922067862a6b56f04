@@ -87,6 +87,24 @@
     },
     {
       "key": {
+        "uuid": "2f6455e0_24fb1964",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-02T00:20:34Z",
+      "side": 1,
+      "message": "I\u0027m not going to name my variables actively misleading things, no matter how strong the convention to use those misleading names is. \"ok\" is an inaccurate description of that value\u0027s meaning.\n\nBut you\u0027re right that the check is unnecessary.",
+      "parentUuid": "22ba6c69_436ab3b5",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "218f7f4f_42ee69c3",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
         "patchSetId": 4
@@ -98,6 +116,24 @@
       "writtenOn": "2019-08-01T23:10:31Z",
       "side": 1,
       "message": "From our discussions my current understanding is that subscriptions are going to be created once for a given multibot (leader or child) task, and then be re-used for all ipcpubsub calls during the life of that task.\n\nIf so, then we don\u0027t want to be Ack\u0027ing messages that we didn\u0027t handle, because those messages might be relevant instead to some other phase of the task. e.g. the \"child is ready\" messages will have some different attribute from the \"job started\" message. We want those messages to be redelivered to future invocations of ipcsubsub if they don\u0027t belong to this invocation.",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "315b0138_d71fad4f",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-02T00:20:34Z",
+      "side": 1,
+      "message": "That way lies madness. And by madness I mean enormous amounts of busywork as messages get sent many times and have to be discarded by every machine many times.\nIt\u0027s not my current plan to use any subscription more than once. There will be definitely be at least one subscription per bot, all subscribing to the same topic; each follower must have a separate subscription so that the leader can send a message to all followers and have them each receive it.",
+      "parentUuid": "218f7f4f_42ee69c3",
       "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -217,6 +253,24 @@
       "writtenOn": "2019-08-01T23:10:31Z",
       "side": 1,
       "message": "this function receives a ctx, but doesn\u0027t do anything with it (in particular, doesn\u0027t terminate when the ctx is cancelled)\n\nI\u0027m also confused why both this and the other Subscribe function exist, and have such similar logic in them (including Acking and message filtering).",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bef2fb7_195fe04f",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-02T00:20:34Z",
+      "side": 1,
+      "message": "\u003econfused\n\nThat\u0027s an artifact of a git screwup I thought I patched before requesting review.",
+      "parentUuid": "d712d6e5_b6f702f9",
       "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
