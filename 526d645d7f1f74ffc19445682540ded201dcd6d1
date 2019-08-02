@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9362b942_18d10ee9",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-02T22:00:15Z",
+      "side": 1,
+      "message": "This comment does not block this CL, but at some point we should revisit the design decisions about how these menus are populated because they have too many items in practice.",
+      "revId": "526d645d7f1f74ffc19445682540ded201dcd6d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
