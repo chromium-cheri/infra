@@ -105,6 +105,24 @@
     },
     {
       "key": {
+        "uuid": "5708f1df_40599f72",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-02T00:33:20Z",
+      "side": 1,
+      "message": "This is a standard check for a key in a map. Every single golang code snippet I\u0027ve seen that does this uses the symbol \"ok\" as the indicator for this. It\u0027s not misleading, it\u0027s the standard. Following standard conventions improves readability for other people.",
+      "parentUuid": "2f6455e0_24fb1964",
+      "revId": "f65c5870d012f64a2a88f05922067862a6b56f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "218f7f4f_42ee69c3",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/subscribe.go",
         "patchSetId": 4
