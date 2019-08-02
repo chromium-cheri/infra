@@ -79,6 +79,25 @@ type launchedTaskInfo struct {
 	} `json:"swarming"`
 }
 
+
+type notKitchenError struct {}
+
+func (e *notKitchenError) Error() string {
+	return "This job is not using Kitchen"
+}
+
+// setOutputResultPath tells the task to write its result to a JSON file in the ISOLATED_OUTDIR.
+// This is an interface for getting structured output from a task launched by led.
+func setOutputResultPath(s *Systemland) error {
+	ka := s.KitchenArgs
+	if ka == nil {
+		// TODO(iannucci): Support LUCI runner.
+		return &notKitchenError{}
+	}
+	ka.OutputResultJSONPath = "${ISOLATED_OUTDIR}/build.proto.json"
+	return nil
+}
+
 func (c *cmdLaunch) Run(a subcommands.Application, args []string, env subcommands.Env) int {
 	ctx := c.logCfg.Set(cli.GetContext(a, c, env))
 	authOpts, err := c.validateFlags(ctx, args)
@@ -92,6 +111,19 @@ func (c *cmdLaunch) Run(a subcommands.Application, args []string, env subcommand
 	if err != nil {
 		errors.Log(ctx, err)
 		return 1
+	}
+
+	ejd := jd.Edit()
+	ejd.tweakSystemland(setOutputResultPath)
+	if err = ejd.Finalize(); err != nil {
+		if _, ok := err.(*notKitchenError); ok {
+			logging.Warningf(ctx, "Not able to set output results path: %s", err.Error())
+			// Intentionally not fatal. We don't want to block users of led on LUCI runner
+			// jobs who don't need this feature.
+		} else {
+			errors.Log(ctx, err)
+			return 1
+		}
 	}
 
 	authClient, swarm, err := newSwarmClient(ctx, authOpts, jd.SwarmingHostname)
