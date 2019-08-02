@@ -45,6 +45,30 @@
       "revId": "b7af9157f6bd5772d30996c46b684bc7f84e0f62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8eded543_3930d56a",
+        "filename": "go/bootstrap.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-02T23:48:06Z",
+      "side": 0,
+      "message": "Ack",
+      "parentUuid": "2ab4b685_566b6caa",
+      "range": {
+        "startLine": 422,
+        "startChar": 2,
+        "endLine": 422,
+        "endChar": 21
+      },
+      "revId": "b7af9157f6bd5772d30996c46b684bc7f84e0f62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
