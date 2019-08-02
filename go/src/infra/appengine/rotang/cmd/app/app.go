@@ -231,6 +231,7 @@ func init() {
 	gs.Register(algo.NewTZFair())
 	gs.Register(algo.NewRecent())
 	gs.Register(algo.NewTZRecent())
+	gs.Register(algo.NewPillbox())
 
 	// And the modifiers.
 	gs.RegisterModifier(algo.NewWeekendSkip())
