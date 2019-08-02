@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "b0f9d069_415e57d3",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-02T19:33:06Z",
+      "side": 1,
+      "message": "If I understand correctly, all implementors of this api should provide implementations for all these _* private methods, right? If so, they should include a docstring specifying what they are expected to do when implemented.\n\nAs an alternative, we could include a link to any relevant documentation in the docstring of the class.",
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "4706c04b_34add469",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 1
@@ -128,6 +145,53 @@
     },
     {
       "key": {
+        "uuid": "2e6cdae8_8815e8ac",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 816,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-02T19:33:06Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "c9c70e82_6ee2c3b9",
+      "range": {
+        "startLine": 815,
+        "startChar": 31,
+        "endLine": 816,
+        "endChar": 76
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "394088aa_09c30f63",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-02T19:33:06Z",
+      "side": 1,
+      "message": "This case is not covered by the docstring. I wonder if we should raise an exception here?",
+      "range": {
+        "startLine": 822,
+        "startChar": 0,
+        "endLine": 822,
+        "endChar": 23
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3ef591a2_659d1da5",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 1
@@ -197,6 +261,53 @@
     },
     {
       "key": {
+        "uuid": "709c19b9_5c938c5f",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 870,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-02T19:33:06Z",
+      "side": 1,
+      "message": "last-passed vs first-failed, it seems weird but is accurate. I can\u0027t think of better terms, though 🤔.",
+      "parentUuid": "43bab69e_12ed8013",
+      "range": {
+        "startLine": 870,
+        "startChar": 32,
+        "endLine": 870,
+        "endChar": 50
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86f75870_5ebd0a39",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-02T19:33:06Z",
+      "side": 1,
+      "message": "Question, what happens if the re-run neither passes nor fails?",
+      "range": {
+        "startLine": 885,
+        "startChar": 8,
+        "endLine": 885,
+        "endChar": 13
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d0baa01c_c2e7f7c2",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 1
@@ -254,6 +365,30 @@
       "writtenOn": "2019-08-01T20:37:05Z",
       "side": 1,
       "message": "do we have a guarantee that ranges are non-overlapping?",
+      "range": {
+        "startLine": 949,
+        "startChar": 6,
+        "endLine": 949,
+        "endChar": 46
+      },
+      "revId": "229b702003e2a3f2a9d2b27d89ba6f0edce7b1dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fabcfc0d_c3bf9f7e",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 949,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-02T19:33:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this matters, as the ranges have to be identical for them to be grouped together.",
+      "parentUuid": "d9c84625_77a4b61a",
       "range": {
         "startLine": 949,
         "startChar": 6,
