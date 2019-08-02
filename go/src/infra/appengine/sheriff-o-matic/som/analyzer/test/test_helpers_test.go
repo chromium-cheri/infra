@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 )
 
 func TestBuilderFaker(t *testing.T) {

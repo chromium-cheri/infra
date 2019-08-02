@@ -3,8 +3,8 @@ package client
 import (
 	"golang.org/x/net/context"
 
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"infra/appengine/test-results/model"
-	"infra/monitoring/messages"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 )

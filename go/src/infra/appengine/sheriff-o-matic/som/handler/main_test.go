@@ -17,8 +17,8 @@ import (
 	"time"
 
 	testclient "infra/appengine/sheriff-o-matic/som/client/test"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"infra/appengine/sheriff-o-matic/som/model"
-	"infra/monitoring/messages"
 
 	"golang.org/x/net/context"
 

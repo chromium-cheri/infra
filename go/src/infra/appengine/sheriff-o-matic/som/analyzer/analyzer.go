@@ -19,8 +19,8 @@ import (
 	"infra/appengine/sheriff-o-matic/som/analyzer/regrange"
 	"infra/appengine/sheriff-o-matic/som/analyzer/step"
 	"infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"infra/appengine/sheriff-o-matic/som/model"
-	"infra/monitoring/messages"
 
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"

@@ -5,7 +5,7 @@ import (
 
 	"golang.org/x/net/context"
 
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 
 	clientTest "infra/appengine/sheriff-o-matic/som/client/test"
 

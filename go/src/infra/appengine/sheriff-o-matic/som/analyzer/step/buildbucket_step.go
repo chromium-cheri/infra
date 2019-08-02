@@ -13,7 +13,7 @@ import (
 	//"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"
 )

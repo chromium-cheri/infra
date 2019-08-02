@@ -7,7 +7,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 	"golang.org/x/net/context"
 	"google.golang.org/api/iterator"
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"time"
 )
 

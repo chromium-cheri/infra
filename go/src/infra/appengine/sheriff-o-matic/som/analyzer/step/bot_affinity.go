@@ -9,7 +9,7 @@ import (
 
 	"go.chromium.org/luci/common/data/stringset"
 
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 )
 
 var idPrefixes = []string{

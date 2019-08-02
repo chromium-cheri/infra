@@ -6,8 +6,8 @@ import (
 
 	"golang.org/x/net/context"
 
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"infra/appengine/test-results/model"
-	"infra/monitoring/messages"
 )
 
 func fakeNow(t time.Time) func() time.Time {

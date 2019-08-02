@@ -3,7 +3,7 @@ package client
 import (
 	"bytes"
 	"encoding/json"
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"strings"
 
 	"go.chromium.org/luci/common/logging"

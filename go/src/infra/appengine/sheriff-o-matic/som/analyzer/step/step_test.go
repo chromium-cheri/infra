@@ -10,7 +10,7 @@ import (
 
 	"golang.org/x/net/context"
 
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 
 	. "github.com/smartystreets/goconvey/convey"
 )

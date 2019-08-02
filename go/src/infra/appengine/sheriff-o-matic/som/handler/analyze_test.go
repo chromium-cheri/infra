@@ -15,8 +15,8 @@ import (
 	"infra/appengine/sheriff-o-matic/som/analyzer/step"
 	"infra/appengine/sheriff-o-matic/som/client"
 	testhelper "infra/appengine/sheriff-o-matic/som/client/test"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"infra/appengine/sheriff-o-matic/som/model"
-	"infra/monitoring/messages"
 
 	"go.chromium.org/gae/impl/dummy"
 	"go.chromium.org/gae/service/datastore"

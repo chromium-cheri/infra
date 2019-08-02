@@ -8,7 +8,7 @@ import (
 	"go.chromium.org/luci/common/data/stringset"
 	"go.chromium.org/luci/common/logging"
 
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 )
 
 // GatekeeperRules implements the rule checks that gatekeeper performs

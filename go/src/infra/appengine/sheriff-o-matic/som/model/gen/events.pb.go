@@ -30,7 +30,7 @@ var _ = math.Inf
 const _ = proto.ProtoPackageIsVersion2 // please upgrade the proto package
 
 // AlertType is the type of alert, from AlertType constants in
-// infra/monitoring/messages/alerts.go. Until those constants are replaced
+// infra/appengine/sheriff-o-matic/som/messages/alerts.go. Until those constants are replaced
 // in the analyzer code with these enum values, this list will have to be
 // manually kept in sync.
 type SOMAlertsEvent_Alert_AlertType int32

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"net/url"
 
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 )
 
 func urlParse(s string) *url.URL {

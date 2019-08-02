@@ -20,7 +20,7 @@ import (
 
 	"golang.org/x/net/context"
 
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"infra/monorail"
 
 	bbpb "go.chromium.org/luci/buildbucket/proto"

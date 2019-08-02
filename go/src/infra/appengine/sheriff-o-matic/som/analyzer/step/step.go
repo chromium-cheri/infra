@@ -8,7 +8,7 @@ import (
 	"go.chromium.org/luci/common/logging"
 
 	"infra/appengine/sheriff-o-matic/som/client"
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 )
 
 // DefaultStepAnalyzers returns a set of default step analyzers.

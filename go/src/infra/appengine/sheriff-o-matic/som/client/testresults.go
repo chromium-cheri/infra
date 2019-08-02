@@ -6,8 +6,8 @@ import (
 	"net/url"
 	"sync"
 
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"infra/appengine/test-results/model"
-	"infra/monitoring/messages"
 
 	"golang.org/x/net/context"
 

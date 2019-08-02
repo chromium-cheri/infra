@@ -14,9 +14,9 @@ import (
 
 	"infra/appengine/sheriff-o-matic/som/client"
 	testhelper "infra/appengine/sheriff-o-matic/som/client/test"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	te "infra/appengine/sheriff-o-matic/som/testexpectations"
 	"infra/appengine/test-results/model"
-	"infra/monitoring/messages"
 
 	"go.chromium.org/gae/impl/dummy"
 	"go.chromium.org/gae/service/info"

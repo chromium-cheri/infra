@@ -8,7 +8,7 @@ import (
 	"sort"
 	"strings"
 
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 )
 
 // URLToNameMapping is a mapping of URL to project name.

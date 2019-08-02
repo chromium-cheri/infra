@@ -15,8 +15,8 @@ import (
 	"golang.org/x/net/context"
 
 	"infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"infra/appengine/sheriff-o-matic/som/model"
-	"infra/monitoring/messages"
 
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/clock"

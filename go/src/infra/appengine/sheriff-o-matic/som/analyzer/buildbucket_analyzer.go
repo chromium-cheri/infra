@@ -3,7 +3,7 @@ package analyzer
 import (
 	"encoding/json"
 	"fmt"
-	"infra/monitoring/messages"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"net/url"
 	"strings"
 	"sync"

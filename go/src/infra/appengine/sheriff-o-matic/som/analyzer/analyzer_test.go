@@ -16,9 +16,9 @@ import (
 	"infra/appengine/sheriff-o-matic/som/analyzer/regrange"
 	analyzertest "infra/appengine/sheriff-o-matic/som/analyzer/test"
 	clientTest "infra/appengine/sheriff-o-matic/som/client/test"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	"infra/appengine/test-results/model"
 	"infra/libs/testing/ansidiff"
-	"infra/monitoring/messages"
 
 	. "github.com/smartystreets/goconvey/convey"
 )

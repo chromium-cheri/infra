@@ -14,9 +14,9 @@ import (
 	"golang.org/x/net/context"
 
 	"infra/appengine/sheriff-o-matic/som/client"
+	"infra/appengine/sheriff-o-matic/som/messages"
 	te "infra/appengine/sheriff-o-matic/som/testexpectations"
 	"infra/appengine/test-results/model"
-	"infra/monitoring/messages"
 )
 
 // Max number of failed tests to put in resulting json. Needed because of datastore size limits.
