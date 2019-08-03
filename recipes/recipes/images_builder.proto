@@ -1,0 +1,45 @@
+// Copyright 2019 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+
+syntax = "proto3";
+
+package recipes.infra.images_builder;
+
+// Input properties recognized by 'infra/images_builder' recipe.
+message Inputs {
+  // Mode of operation.
+  //
+  // One of:
+  //   * ci - build images from checked in code at a revision.
+  //   * ts - build images from checked in code on a schedule. (TODO)
+  //   * cl - build images from code in Gerrit CL.
+  //
+  // Required.
+  string mode = 1;
+
+  // Project with the source code: either 'infra' or 'infra_internal'.
+  //
+  // Required.
+  string project = 2;
+
+  // What instance of image building infrastructure to use, e.g. dev or prod.
+  //
+  // Will be passed as '-infra' flag to 'cloudbuildhelper'. The service account
+  // running the build should be in the corresponding ACLs.
+  //
+  // Required.
+  string infra = 3;
+
+  // For builds in 'cl' mode, a path within the gclient solution to a repo
+  // to apply CLs too, e.g. 'infra/go/src/go.chromium.org/luci.
+  //
+  // Required for 'cl' mode, must not be set in other modes.
+  string patch_root = 4;
+
+  // A path(s) within the gclient solution to a directory with *.yaml files to
+  // discover and build, e.g. 'infra/build/images/deterministic.
+  //
+  // Required.
+  repeated string manifests = 5;
+}
