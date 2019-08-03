@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "a5d9ba77_5ab6d4fc",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "c2ac28e9_18b17bef",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "882dc476_6016121f",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 3
@@ -59,6 +77,30 @@
     },
     {
       "key": {
+        "uuid": "c3ccfdf9_71245589",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "That\u0027a great question! I just tested out the behavior:\n\nPS2 will show up as trivial rebase, and request F2 from PS2 still works and the returned content is exactly the same as in PS1.\n\nTechnically, the code still works in the scope of this CL, however, it will complicate the calculations of incremental coverage percentage and the following work to send CL messages, so I think we should still filter the |coverage_data_dest| by the list of files available in PS2.\n\nI\u0027m going to leave a TODO to address in a separate CL so that I can work on it and the parallelism simultaneously.",
+      "parentUuid": "882dc476_6016121f",
+      "range": {
+        "startLine": 256,
+        "startChar": 65,
+        "endLine": 256,
+        "endChar": 72
+      },
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5117ad73_73da01e0",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 3
@@ -76,6 +118,24 @@
     },
     {
       "key": {
+        "uuid": "06ac7f15_453aed06",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "Will address these two comments in a separate CL. Beside the optimization here, one more optimization we might need to make is to pre-load the coverage data at Gerrit side.\n\nThe issue is that currently loading coverage is ONLY triggered when user tries to expand the diff view, and because loading coverage data is intentionally made to be unblocking, so if loading coverage data is too slow, it may not show up, and this is especially a problem when rebasing coverage data is required. The optimization I\u0027m thinking about is to make the Gerrit plugin register the \u0027showchange\u0027 event, so that whenever an user goes to a change, we start loading the coverage data.",
+      "parentUuid": "5117ad73_73da01e0",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "afba756f_1762b932",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 3
@@ -90,6 +150,24 @@
       "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5607ac72_bc832bf6",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afba756f_1762b932",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -116,6 +194,30 @@
     },
     {
       "key": {
+        "uuid": "943f47f6_b047dd39",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cb907b2_10287d9c",
+      "range": {
+        "startLine": 301,
+        "startChar": 31,
+        "endLine": 301,
+        "endChar": 32
+      },
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fb778dfa_8aad8abb",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 3
@@ -130,6 +232,24 @@
       "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8f914a2_742de4f7",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fb778dfa_8aad8abb",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -150,6 +270,24 @@
     },
     {
       "key": {
+        "uuid": "7359d48b_1d3d06c2",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "15bcd496_33f6173b",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5c10aec8_7881ac57",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 3
@@ -164,6 +302,24 @@
       "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e81c29ed_1521cfb0",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c10aec8_7881ac57",
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -227,6 +383,54 @@
       "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "974a694a_cd732ea2",
+        "filename": "appengine/findit/services/code_coverage/diff_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4cbba76_fcb246ae",
+      "range": {
+        "startLine": 115,
+        "startChar": 55,
+        "endLine": 115,
+        "endChar": 74
+      },
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97396c0f_a6ba9df1",
+        "filename": "appengine/findit/services/code_coverage/diff_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-03T03:29:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48528654_a27828a8",
+      "range": {
+        "startLine": 115,
+        "startChar": 28,
+        "endLine": 115,
+        "endChar": 37
+      },
+      "revId": "f7dda1464de219fed0c67693fe7ee89b667a2243",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
