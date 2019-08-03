@@ -5,6 +5,7 @@
 package main
 
 import (
+	bbpb "go.chromium.org/luci/buildbucket/proto"
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 
 	"infra/tools/kitchen/cookflags"
@@ -118,8 +119,13 @@ type RecipeCIPDSource struct {
 type Systemland struct {
 	// If non-nil, this will override the swarming_task's Properties.Command field
 	// with a `kitchen cook` invocation. If it is nil, the swarming_task's
-	// Properties.Command field will be
-	KitchenArgs *cookflags.CookFlags `json:"kitchen_args"`
+	// Properties.Command field will be left alone.
+	KitchenArgs *cookflags.CookFlags `json:"kitchen_args,omitempty"`
+
+	// If non-nil, this will override the swarming_task's Properties.Command field
+	// with a `luci_runner ...` invocation. If it is nil, the swarming_task's
+	// Properties.Command field will be left alone.
+	LUCIRunnerArgs *bbpb.RunnerArgs `json:"runner_args,omitempty"`
 
 	// This env is the one that swarming gives to kitchen. If you need an
 	// environment variable to show up in the recipe we recommend passing a recipe

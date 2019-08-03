@@ -6,7 +6,6 @@ package main
 
 import (
 	"encoding/hex"
-	"flag"
 	"regexp"
 	"strings"
 
@@ -16,14 +15,17 @@ import (
 	swarming "go.chromium.org/luci/common/api/swarming/swarming/v1"
 	"go.chromium.org/luci/common/data/rand/cryptorand"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/isolated"
 	"go.chromium.org/luci/common/isolatedclient"
 	logdog_types "go.chromium.org/luci/logdog/common/types"
-
-	"infra/tools/kitchen/cookflags"
 )
 
-const generateLogdogToken = "TRY_RECIPE_GENERATE_LOGDOG_TOKEN"
-const ledJobNamePrefix = "led: "
+const (
+	generateLogdogToken = "TRY_RECIPE_GENERATE_LOGDOG_TOKEN"
+	ledJobNamePrefix    = "led: "
+	kitchenArg0         = "kitchen${EXECUTABLE_SUFFIX}"
+	luciRunnerArg0      = "luci_runner${EXECUTABLE_SUFFIX}"
+)
 
 // JobSliceFromTaskSlice returns a JobSlice parsed from a SwarmingRpcsTaskSlice.
 func JobSliceFromTaskSlice(ts *swarming.SwarmingRpcsTaskSlice) (*JobSlice, error) {
@@ -53,51 +55,16 @@ func JobSliceFromTaskSlice(ts *swarming.SwarmingRpcsTaskSlice) (*JobSlice, error
 		props.CipdInput = nil
 	}
 
-	ret.U.Dimensions = ingestMap(&props.Dimensions)
-
 	if len(props.Command) > 2 {
-		if props.Command[0] == "kitchen${EXECUTABLE_SUFFIX}" && props.Command[1] == "cook" {
-			ret.S.KitchenArgs = &cookflags.CookFlags{}
-
-			fs := flag.NewFlagSet("kitchen_cook", flag.ContinueOnError)
-			ret.S.KitchenArgs.Register(fs)
-			if err := fs.Parse(props.Command[2:]); err != nil {
-				return nil, errors.Annotate(err, "parsing kitchen cook args").Err()
+		if props.Command[0] == kitchenArg0 && props.Command[1] == "cook" {
+			ret.U.Dimensions = ingestMap(&props.Dimensions)
+			if err := parseKitchenCLI(props, &ret.S, &ret.U); err != nil {
+				return nil, err
 			}
-			props.Command = nil
-
-			// We aren't going to be a real buildbucket job, so we won't have a way
-			// to upload build.proto's to buildbucket.
-			ret.S.KitchenArgs.CallUpdateBuild = false
-
-			if !ret.S.KitchenArgs.AnnotationURL.IsZero() {
-				// annotation urls are one-time use; if we got one as part of the new
-				// task request, the odds are that it's already been used. We do this
-				// replacement here so that when we launch the task we can generate
-				// a unique annotation url.
-				prefix, path := ret.S.KitchenArgs.AnnotationURL.Path.Split()
-				prefix = generateLogdogToken
-				ret.S.KitchenArgs.AnnotationURL.Path = prefix.AsPathPrefix(path)
-
-				if cipdRecipe, ok := ret.S.CipdPkgs[ret.S.KitchenArgs.CheckoutDir]; ok {
-					pkgname, vers := "", ""
-					for pkgname, vers = range cipdRecipe {
-						break
-					}
-					delete(ret.S.CipdPkgs[ret.S.KitchenArgs.CheckoutDir], pkgname)
-					ret.U.RecipeCIPDSource = &RecipeCIPDSource{pkgname, vers}
-				} else if iso := props.InputsRef.Isolated; iso != "" {
-					// TODO(iannucci): actually separate recipe files from the isolated
-					// instead of assuming the whole thing is recipes.
-					ret.U.RecipeIsolatedHash = iso
-					props.InputsRef.Isolated = ""
-				}
-
-				ret.U.RecipeName = ret.S.KitchenArgs.RecipeName
-				ret.S.KitchenArgs.RecipeName = ""
-
-				ret.U.RecipeProperties = ret.S.KitchenArgs.Properties
-				ret.S.KitchenArgs.Properties = nil
+		} else if props.Command[0] == luciRunnerArg0 {
+			ts.ExpirationSecs = 0
+			if err := parseLUCIRunnerCLI(props, &ret.S, &ret.U); err != nil {
+				return nil, err
 			}
 		}
 	}
@@ -124,12 +91,23 @@ func JobDefinitionFromNewTaskRequest(r *swarming.SwarmingRpcsNewTaskRequest) (*J
 		},
 		Slices: make([]*JobSlice, numSlices),
 	}
+
 	me := errors.NewLazyMultiError(numSlices)
 	var err error
 	if len(r.TaskSlices) > 0 {
 		for i := range ret.Slices {
 			ret.Slices[i], err = JobSliceFromTaskSlice(r.TaskSlices[i])
 			me.Assign(i, err)
+			if ret.Slices[i].S.LUCIRunnerArgs != nil {
+				if i != 0 {
+					// someone would have to hand craft a pretty wacky job to hit this.
+					panic("mixed luci_runner/non-luci_runner tasks not implemented")
+				}
+				// this is a luci_runner task, just keep the first slice. We'll inflate
+				// the rest at launch time.
+				ret.Slices = []*JobSlice{ret.Slices[0]}
+				break
+			}
 		}
 	} else {
 		ret.Slices[0], err = JobSliceFromTaskSlice(&swarming.SwarmingRpcsTaskSlice{
@@ -164,18 +142,29 @@ func (tl *ToplevelFields) apply(st *swarming.SwarmingRpcsNewTaskRequest) {
 	st.User = tl.User
 }
 
-func (js *JobSlice) gen(ctx context.Context, uid string, logPrefix logdog_types.StreamName, arc *archiver.Archiver) (ret *swarming.SwarmingRpcsTaskSlice, extraTags []string, err error) {
+func (js *JobSlice) gen() (ret *swarming.SwarmingRpcsTaskSlice) {
 	ret = &(*js.S.TaskSlice)
-	var userTags, systemTags []string
-	args, systemTags, err := js.S.apply(ctx, uid, logPrefix, ret)
-	if err == nil {
-		userTags, err = js.U.apply(ctx, arc, args, ret)
+
+	ret.Properties.Dimensions = exfiltrateMap(js.U.Dimensions)
+	ret.Properties.Env = exfiltrateMap(js.S.Env)
+
+	if len(js.S.CipdPkgs) > 0 {
+		if ret.Properties.CipdInput == nil {
+			ret.Properties.CipdInput = &swarming.SwarmingRpcsCipdInput{}
+		}
+		for subdir, pkgsVers := range js.S.CipdPkgs {
+			for pkg, ver := range pkgsVers {
+				ret.Properties.CipdInput.Packages = append(
+					ret.Properties.CipdInput.Packages,
+					&swarming.SwarmingRpcsCipdPackage{
+						Path:        subdir,
+						PackageName: pkg,
+						Version:     ver,
+					})
+			}
+		}
 	}
-	if err == nil && args != nil {
-		ret.Properties.Command = append([]string{"kitchen${EXECUTABLE_SUFFIX}", "cook"},
-			args.Dump()...)
-		extraTags = append(systemTags, userTags...)
-	}
+
 	return
 }
 
@@ -190,21 +179,83 @@ func (jd *JobDefinition) GetSwarmingNewTask(ctx context.Context, uid string, iso
 	if err != nil {
 		return nil, errors.Annotate(err, "generating logdog prefix").Err()
 	}
-	for i, s := range jd.Slices {
-		slc, extraTags, err := s.gen(ctx, uid, prefix, arc)
+	if jd.Slices[0].S.LUCIRunnerArgs != nil {
+		if len(jd.Slices) != 1 {
+			panic("cannot use luci_runner spec with more than once slice")
+		}
+		baseSlice := jd.Slices[0].gen()
+		extraTags, dims, err := jd.Slices[0].applyLUCIRunner(ctx, prefix, baseSlice, arc, jd)
 		if err != nil {
-			return nil, errors.Annotate(err, "generating TaskSlice %d", i).Err()
+			return nil, errors.Annotate(err, "generating TaskSlice 0").Err()
 		}
-		// HACK(iannucci): Technically the swarming task could define task slice
-		// fallbacks which had e.g. different logdog URLs or different recipe
-		// versions. In practice, with buildbucket/kitchen, we don't do this, so the
-		// `firstSliceTags` thing should be fine.
-		if i == 0 {
-			st.Tags = append(st.Tags, extraTags...)
+		st.Tags = append(st.Tags, extraTags...)
+		st.TaskSlices = dims.expand(baseSlice)
+	} else {
+		for i, s := range jd.Slices {
+			if s.S.LUCIRunnerArgs != nil {
+				panic("cannot use luci_runner spec with more than once slice")
+			}
+			slc := s.gen()
+			var extraTags []string
+			if s.S.KitchenArgs != nil {
+				if extraTags, err = s.applyKitchen(ctx, prefix, slc, arc); err != nil {
+					return nil, errors.Annotate(err, "generating TaskSlice %d", i).Err()
+				}
+			}
+			// HACK(iannucci): Technically the swarming task could define task slice
+			// fallbacks which had e.g. different logdog URLs or different recipe
+			// versions. In practice, with buildbucket/kitchen, we don't do this, so the
+			// `firstSliceTags` thing should be fine.
+			if i == 0 {
+				st.Tags = append(st.Tags, extraTags...)
+			}
+			st.TaskSlices = append(st.TaskSlices, slc)
 		}
-		st.TaskSlices = append(st.TaskSlices, slc)
 	}
 	return st, nil
+}
+
+// ResolveRecipes resolves the recipes from Userland to either a single isolated
+// hash, or a CIPD package.
+//
+// If the swarming task has an isolated hash already, this will merge the
+// isolated hash in props with the one for the recipes.
+func (u *Userland) ResolveRecipes(ctx context.Context, arc *archiver.Archiver, props *swarming.SwarmingRpcsTaskProperties) (isoHash string, cipdSource *RecipeCIPDSource, err error) {
+	if u.RecipeIsolatedHash != "" {
+		isoHash = u.RecipeIsolatedHash
+		if props.InputsRef == nil {
+			props.InputsRef = &swarming.SwarmingRpcsFilesRef{}
+		}
+		if props.InputsRef.Isolated != "" {
+			toCombine := isolated.HexDigests{
+				isolated.HexDigest(isoHash),
+				isolated.HexDigest(props.InputsRef.Isolated),
+			}
+			// TODO(maruel): Confirm the namespace here is compatible with arc's.
+			h := isolated.GetHash(props.InputsRef.Namespace)
+			var newHash isolated.HexDigest
+			newHash, err = combineIsolates(ctx, arc, h, toCombine...)
+			if err != nil {
+				err = errors.Annotate(err, "combining isolateds").Err()
+				return
+			}
+			isoHash = string(newHash)
+		}
+	} else if u.RecipeCIPDSource != nil {
+		cipdSource = u.RecipeCIPDSource
+
+		if props.CipdInput == nil {
+			props.CipdInput = &swarming.SwarmingRpcsCipdInput{}
+		}
+		props.CipdInput.Packages = append(
+			props.CipdInput.Packages, &swarming.SwarmingRpcsCipdPackage{
+				Path:        recipeCheckoutDir,
+				PackageName: cipdSource.Package,
+				Version:     cipdSource.Version,
+			})
+	}
+
+	return
 }
 
 // Private stuff
