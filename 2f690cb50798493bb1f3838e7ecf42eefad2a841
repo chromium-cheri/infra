@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a97184c8_5becbbe9",
+        "filename": "go/src/infra/tools/kitchen/cook_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2019-08-03T01:10:44Z",
+      "side": 1,
+      "message": "I hit this weird edge case by running the test with the wrong CWD. The lack of handling this error made it much harder to debug, so I put this in. I can do it in a separate CL if you prefer.",
+      "revId": "2f690cb50798493bb1f3838e7ecf42eefad2a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6a77d958_7bcd885e",
+        "filename": "go/src/infra/tools/kitchen/update_build.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2019-08-03T01:10:44Z",
+      "side": 1,
+      "message": "This made the unit testing easier. It seems like it should be harmless and makes it easier on clients to not have to check for nil.",
+      "revId": "2f690cb50798493bb1f3838e7ecf42eefad2a841",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
