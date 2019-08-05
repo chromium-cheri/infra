@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f3ff78e9_d1b5d3aa",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-05T22:21:40Z",
+      "side": 1,
+      "message": "I wasn\u0027t sure how enums are serialized in protojson... Changed to enum for now.",
+      "parentUuid": "66735156_406257a4",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "239332af_cba79bc3",
         "filename": "recipes/recipes/images_builder.proto",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "c0aa5f87_a67d41b6",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-05T22:21:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "239332af_cba79bc3",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "22ca3291_0de6f8e6",
         "filename": "recipes/recipes/images_builder.proto",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-05T20:38:54Z",
       "side": 1,
       "message": "\u003cthematically appropriate suggestion\u003e",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e5be036_f5dc07fe",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-05T22:21:40Z",
+      "side": 1,
+      "message": "hm?",
+      "parentUuid": "22ca3291_0de6f8e6",
       "range": {
         "startLine": 32,
         "startChar": 9,
@@ -94,6 +166,30 @@
     },
     {
       "key": {
+        "uuid": "ed941705_740485bd",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-05T22:21:40Z",
+      "side": 1,
+      "message": "Fine, moved it to \u0027project\u0027 enum.",
+      "parentUuid": "f1b4e516_204a9a2e",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b2257034_5030db32",
         "filename": "recipes/recipes/images_builder.proto",
         "patchSetId": 3
@@ -114,6 +210,30 @@
       "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8ca25cff_997b32ba",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-05T22:21:40Z",
+      "side": 1,
+      "message": "\u0027manifests\u0027 will be different even for same repo.\n\nThere\u0027ll be post-commit build (triggered on commits) that will have `manifests: \"infra/build/images/deterministic\"`. There\u0027ll be separate cron builder using same recipe with same repo, which will have `manifests: \"infra/build/images/daily\"` (or something).",
+      "parentUuid": "b2257034_5030db32",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
