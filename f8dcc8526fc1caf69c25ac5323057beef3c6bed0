@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "570e06be_fd8c62cd",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-05T23:32:56Z",
+      "side": 0,
+      "message": "why was this condition on CallUpdateBuild removed?",
+      "range": {
+        "startLine": 433,
+        "startChar": 6,
+        "endLine": 433,
+        "endChar": 21
+      },
+      "revId": "f8dcc8526fc1caf69c25ac5323057beef3c6bed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
