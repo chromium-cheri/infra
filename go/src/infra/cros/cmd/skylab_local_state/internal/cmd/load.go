@@ -31,7 +31,16 @@ func Load(authOpts auth.Options) *subcommands.Command {
 		ShortDesc: "Gather DUT labels and attributes into a host info file.",
 		LongDesc: `Gather DUT labels and attributes into a host info file.
 
-	Placeholder only, not yet implemented.`,
+Get static labels and attributes from the inventory service and provisionable
+labels and attributes from the local bot state cache file.
+
+Write all labels and attributes as a
+test_platform/skylab_local_state/host_info.proto JSON-pb to the host info store
+file inside the results directory.
+
+Write provisionable labels and DUT hostname as a LoadResponse JSON-pb to
+stdout.
+`,
 		CommandRun: func() subcommands.CommandRun {
 			c := &loadRun{}
 
@@ -109,20 +118,25 @@ func (c *loadRun) innerRun(a subcommands.Application, args []string, env subcomm
 
 	hostInfo := hostInfoFromDutInfo(dut)
 
-	// TODO(zamorzaev): read provisionable labels and attributes from bot state file.
+	botState, err := getBotState(request.Config.AutotestDir, request.DutId)
+	if err != nil {
+		return err
+	}
+
+	if err := addBotStateToHostInfo(hostInfo, botState); err != nil {
+		return err
+	}
+
 	if err := writeHostInfo(request.ResultsDir, dutName, hostInfo); err != nil {
 		return err
 	}
 
 	response := skylab_local_state.LoadResponse{
-		DutName: dutName,
+		DutName:             dutName,
+		ProvisionableLabels: botState.ProvisionableLabels,
 	}
 
-	if err := writeJSONPb(c.outputPath, &response); err != nil {
-		return err
-	}
-
-	return nil
+	return writeJSONPb(c.outputPath, &response)
 }
 
 func validateRequest(request *skylab_local_state.LoadRequest) error {
@@ -132,6 +146,10 @@ func validateRequest(request *skylab_local_state.LoadRequest) error {
 
 	if request.Config.GetAdminService() == "" {
 		return fmt.Errorf("no admin service provided")
+	}
+
+	if request.Config.GetAutotestDir() == "" {
+		return fmt.Errorf("no autotest dir provided")
 	}
 
 	if request.ResultsDir == "" {
@@ -197,6 +215,29 @@ func hostInfoFromDutInfo(dut *inventory.DeviceUnderTest) *skylab_local_state.Aut
 		hostInfo.Attributes[attribute.GetKey()] = attribute.GetValue()
 	}
 	return &hostInfo
+}
+
+// getBotState reads the local bot state from the cache file.
+func getBotState(autotestDir string, dutID string) (*skylab_local_state.SwarmingBotState, error) {
+	botStateFileName := dutID + botStateFileSuffix
+	botStateFilePath := filepath.Join(autotestDir, botStateSubDir, botStateFileName)
+	botState := skylab_local_state.SwarmingBotState{}
+	if err := readJSONPb(botStateFilePath, &botState); err != nil {
+		return nil, errors.Annotate(err, "get bot state").Err()
+	}
+	return &botState, nil
+}
+
+// addBotStateToHostInfo adds provisionable labels and attributes from
+// the bot state to the host info labels and attributes.
+func addBotStateToHostInfo(hostInfo *skylab_local_state.AutotestHostInfo, botState *skylab_local_state.SwarmingBotState) error {
+	for label, value := range botState.GetProvisionableLabels() {
+		hostInfo.Labels = append(hostInfo.Labels, label+":"+value)
+	}
+	for attribute, value := range botState.GetProvisionableAttributes() {
+		hostInfo.Attributes[attribute] = value
+	}
+	return nil
 }
 
 // writeHostInfo writes a JSON-encoded AutotestHostInfo proto to the

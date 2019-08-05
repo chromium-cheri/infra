@@ -59,6 +59,49 @@ func TestDutInfoToHostInfoConversion(t *testing.T) {
 	})
 }
 
+func TestAddBotStateToHostInfo(t *testing.T) {
+	Convey("When host info is updated from bot info the resulting labels and attributes are correct.", t, func() {
+		hostInfo := &skylab_local_state.AutotestHostInfo{
+			Attributes: map[string]string{
+				"attribute1": "value1",
+			},
+			Labels: []string{
+				"label2:value2",
+			},
+			SerializerVersion: 1,
+		}
+
+		botState := &skylab_local_state.SwarmingBotState{
+			State: "state_is_ignored",
+			ProvisionableAttributes: map[string]string{
+				"attribute3": "value3",
+			},
+			ProvisionableLabels: map[string]string{
+				"label4": "value4",
+			},
+		}
+
+		addBotStateToHostInfo(hostInfo, botState)
+
+		// There's no guarantee on the order.
+		sort.Strings(hostInfo.Labels)
+
+		want := &skylab_local_state.AutotestHostInfo{
+			Attributes: map[string]string{
+				"attribute1": "value1",
+				"attribute3": "value3",
+			},
+			Labels: []string{
+				"label2:value2",
+				"label4:value4",
+			},
+			SerializerVersion: 1,
+		}
+
+		So(want, ShouldResemble, hostInfo)
+	})
+}
+
 func keyValue(key string, value string) *inventory.KeyValue {
 	return &inventory.KeyValue{
 		Key:   &key,
