@@ -22,6 +22,30 @@
       "revId": "f8dcc8526fc1caf69c25ac5323057beef3c6bed0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "81af1b83_ed6a9ec2",
+        "filename": "go/src/infra/tools/kitchen/cook.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2019-08-05T23:38:38Z",
+      "side": 0,
+      "message": "The BuildUpdater contains some of the logic for build proto generation, and this if block contains the rest of it.\nIt\u0027s a little ugly to create a BuildUpdater just for the proto generation (and not actually update BuildBucket), but I tried extracting the proto generation out and it ended up being quite hairy to do so.\n\nI can try again if this is unacceptable, but it might end up requiring multiple significant CLs.",
+      "parentUuid": "570e06be_fd8c62cd",
+      "range": {
+        "startLine": 433,
+        "startChar": 6,
+        "endLine": 433,
+        "endChar": 21
+      },
+      "revId": "f8dcc8526fc1caf69c25ac5323057beef3c6bed0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
