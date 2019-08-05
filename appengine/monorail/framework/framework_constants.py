@@ -91,6 +91,9 @@ MAX_LABELS = 24
 # Other comments will be paginated.
 DEFAULT_COMMENTS_PER_PAGE = 100
 
+# Default max results to return in an issue search
+DEFAULT_MAX_ISSUES_NUM = 100
+
 # Content type to use when serving JSON.
 CONTENT_TYPE_JSON = 'application/json; charset=UTF-8'
 CONTENT_TYPE_JSON_OPTIONS = 'nosniff'
