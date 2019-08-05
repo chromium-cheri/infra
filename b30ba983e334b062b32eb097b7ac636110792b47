@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "878ba0e9_d3f7e6d2",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-05T22:25:19Z",
+      "side": 1,
+      "message": "If this was about using enum here too, then no, because recipes just pass this through to \u0027cloudbuildhelper\u0027 as is, and don\u0027t interpret it.\n\nTogether with \u0027manifests\u0027 property it can used to setup builders that reuse the recipe, but use different set of infra services (or something), e.g. \n\n{\n   infra: \u0027dedicated-project-x-build-infra\u0027,\n   manifests: [\n     \u0027infra_internal/build/images/project-x\u0027\n   ],\n}\n\n(and manifests under this dir would all have \"dedicated-project-x-build-infra\" defined in their YAMLs).",
+      "parentUuid": "4e5be036_f5dc07fe",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f1b4e516_204a9a2e",
         "filename": "recipes/recipes/images_builder.proto",
         "patchSetId": 3
