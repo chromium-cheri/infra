@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "72f6392b_fb6b0a63",
+        "filename": "go/src/infra/tools/led/cmd_launch.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2019-08-05T22:16:40Z",
+      "side": 1,
+      "message": "We could move the call to tweakSystemland down here so that we have fewer lines of error handling.",
+      "revId": "c14318cfb900ab3791b41cc95b3207b66294929b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "958edd67_20866732",
+        "filename": "go/src/infra/tools/led/job_edit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2019-08-05T22:16:40Z",
+      "side": 1,
+      "message": "It\u0027s not at all obvious to me why this is here. Could you please add a comment?",
+      "revId": "c14318cfb900ab3791b41cc95b3207b66294929b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "50a62114_7c962ff8",
+        "filename": "go/src/infra/tools/led/job_edit.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1137164
+      },
+      "writtenOn": "2019-08-05T22:16:40Z",
+      "side": 1,
+      "message": "the function above is called combineIsolates, not combineIsolateds. Can we pick one",
+      "range": {
+        "startLine": 213,
+        "startChar": 50,
+        "endLine": 213,
+        "endChar": 51
+      },
+      "revId": "c14318cfb900ab3791b41cc95b3207b66294929b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
