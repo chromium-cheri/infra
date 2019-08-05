@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ebd20ac1_14badb94",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 270,
+      "author": {
+        "id": 1002222
+      },
+      "writtenOn": "2019-08-05T18:13:05Z",
+      "side": 1,
+      "message": "I think you can do:\n  android_profile_path.join(\u0027newest.txt\u0027)",
+      "revId": "42cd02bdb59c2c4713406b1210ac806af9628aed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
