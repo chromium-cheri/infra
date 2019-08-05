@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4170aa82_29900bfd",
+        "filename": "go/src/infra/libs/skylab/common/errctx/errctx.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-05T22:48:36Z",
+      "side": 1,
+      "message": "comment: given how simple this function is, the defer is not necessary, since defer has significant runtime cost.  But this code is certainly not going to be hot path, so not concerned, just mentioning a cheap optimization.",
+      "revId": "dd8e131850432ef5ed57ef48b4fb87e8eef172ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
