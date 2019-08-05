@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d645eec0_de7c2850",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-05T23:20:58Z",
+      "side": 1,
+      "message": "you could make this a proto message too, if you care about field types",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "db797595b8036162d42df84bcaf44a6cc56abb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cfed0dd4_e417969e",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-05T23:20:58Z",
+      "side": 1,
+      "message": "imo, I would include the full commit_position (ref+number). This would allow us to build images from branches too (even though we don\u0027t currently do that, we might have to if we introduce something like lts). At the very least, I would assert that the ref is \u0027refs/heads/master\u0027 and explode with a \"we don\u0027t support this\" otherwise.",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 42
+      },
+      "revId": "db797595b8036162d42df84bcaf44a6cc56abb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
