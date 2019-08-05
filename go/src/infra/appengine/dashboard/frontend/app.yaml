@@ -1,6 +1,5 @@
 application: chopsdash
-runtime: go
-api_version: go1
+runtime: go111
 
 handlers:
 - url: /static
@@ -23,7 +22,7 @@ handlers:
     Access-Control-Allow-Origin: '*'
 
 - url: /.*
-  script: _go_app
+  script: auto
   secure: always
 
 skip_files:
