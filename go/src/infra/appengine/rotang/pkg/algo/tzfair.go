@@ -60,7 +60,7 @@ func (t *TZFair) Name() string {
 	return "TZFair"
 }
 
-// TZConsider indicates if the generator consideres the TimeZones of members.
+// TZConsider indicates if the generator considers the TimeZones of members.
 func (t *TZFair) TZConsider() bool {
 	return true
 }

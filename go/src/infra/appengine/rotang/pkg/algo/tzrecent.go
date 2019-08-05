@@ -57,7 +57,7 @@ func (t *TZRecent) Name() string {
 	return "TZRecent"
 }
 
-// TZConsider indicates if the generator consideres the TimeZones of members.
+// TZConsider indicates if the generator considers the TimeZones of members.
 func (t *TZRecent) TZConsider() bool {
 	return true
 }
