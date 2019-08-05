@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94ea40b1_10574011",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1158719
+      },
+      "writtenOn": "2019-08-05T17:01:14Z",
+      "side": 1,
+      "message": "does download_cros_provided_profile.py automatically make paths relative to $chrome_root? (and/or do we know we\u0027re there already?)\n\nif not, we should probably be using `api.path[\u0027checkout\u0027].join(\u0027chrome/android/...\u0027)` for each of these args",
+      "range": {
+        "startLine": 268,
+        "startChar": 26,
+        "endLine": 268,
+        "endChar": 29
+      },
+      "revId": "1c69f094c36e4b47d024ddf36d94a9c77e85b045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
