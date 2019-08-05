@@ -264,7 +264,14 @@ def publish_tarball(api):
       ] + update_args)
 
   api.python('fetch android AFDO profile', api.path['checkout'].join(
-      'chrome', 'android', 'profiles', 'update_afdo_profile.py'), [])
+      'tools', 'download_cros_provided_profile.py'), [
+          '--newest_state', api.path['checkout'].join(
+              'chrome', 'android', 'profiles', 'newest.txt'),
+          '--local_state', api.path['checkout'].join(
+              'chrome', 'android', 'profiles', '/local.txt'),
+          '--output_name', api.path['checkout'].join(
+              'chrome', 'android', 'profiles', '/afdo.prof'),
+          '--gs_url_base=chromeos-prebuilt/afdo-job/llvm'])
 
   node_modules_sha_path = api.path['checkout'].join(
       'third_party', 'node', 'node_modules.tar.gz.sha1')
