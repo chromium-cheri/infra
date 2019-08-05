@@ -22,6 +22,30 @@
       "revId": "1c69f094c36e4b47d024ddf36d94a9c77e85b045",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "28d9ddc6_8aace2db",
+        "filename": "recipes/recipes/publish_tarball.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1309933
+      },
+      "writtenOn": "2019-08-05T17:36:55Z",
+      "side": 1,
+      "message": "Thanks! Will fix the paths.",
+      "parentUuid": "94ea40b1_10574011",
+      "range": {
+        "startLine": 268,
+        "startChar": 26,
+        "endLine": 268,
+        "endChar": 29
+      },
+      "revId": "1c69f094c36e4b47d024ddf36d94a9c77e85b045",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
