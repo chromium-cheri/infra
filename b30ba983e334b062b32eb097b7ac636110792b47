@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "66735156_406257a4",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-05T20:38:54Z",
+      "side": 1,
+      "message": "enum?",
+      "range": {
+        "startLine": 19,
+        "startChar": 9,
+        "endLine": 19,
+        "endChar": 13
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "239332af_cba79bc3",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-05T20:38:54Z",
+      "side": 1,
+      "message": "maybe also enum since it\u0027s not like a URL or something",
+      "range": {
+        "startLine": 24,
+        "startChar": 9,
+        "endLine": 24,
+        "endChar": 16
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22ca3291_0de6f8e6",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-05T20:38:54Z",
+      "side": 1,
+      "message": "\u003cthematically appropriate suggestion\u003e",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f1b4e516_204a9a2e",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-05T20:38:54Z",
+      "side": 1,
+      "message": "yuck... since we\u0027re hard-coding available projects, can we just map based on those? How in the world is the caller of the recipe supposed to know the filesystem layout of the project better than this recipe would?",
+      "range": {
+        "startLine": 38,
+        "startChar": 9,
+        "endLine": 38,
+        "endChar": 19
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2257034_5030db32",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-05T20:38:54Z",
+      "side": 1,
+      "message": "imo, same as patch_root. If project isn\u0027t flexible, just commit to that. IMO this and patch_root aren\u0027t really \u0027options\u0027 they\u0027re traps. Given the other inputs there\u0027s only 1 correct value for these and specifying anything else is an error.\n\nUnless I\u0027m missing something.",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 27
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
