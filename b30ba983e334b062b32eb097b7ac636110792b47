@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "bd4268a2_5cc13dd9",
+        "filename": "recipes/recipes/images_builder.proto",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-05T22:23:22Z",
+      "side": 1,
+      "message": "i.e. \"use an enum\"",
+      "parentUuid": "4e5be036_f5dc07fe",
+      "range": {
+        "startLine": 32,
+        "startChar": 9,
+        "endLine": 32,
+        "endChar": 14
+      },
+      "revId": "b30ba983e334b062b32eb097b7ac636110792b47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f1b4e516_204a9a2e",
         "filename": "recipes/recipes/images_builder.proto",
         "patchSetId": 3
