@@ -164,7 +164,7 @@ function ExtractCrbugProjectAndIssueIds(match, _currentProjectName) {
 function ExtractTrackerProjectAndIssueIds(match, currentProjectName) {
   const issueRefRE = PROJECT_LOCALID_RE;
   let refMatch;
-  let refs = [];
+  const refs = [];
   while ((refMatch = issueRefRE.exec(match[0])) !== null) {
     if (refMatch[PROJECT_LOCALID_RE_PROJECT_GROUP]) {
       currentProjectName = refMatch[PROJECT_LOCALID_RE_PROJECT_GROUP];
@@ -221,7 +221,7 @@ function ReplaceTrackerIssueRef(match, components, currentProjectName) {
   components = components || {};
   const issueRefRE = PROJECT_LOCALID_RE;
   const commentId = '';
-  let textRuns = [];
+  const textRuns = [];
   let refMatch;
   let pos = 0;
   while ((refMatch = issueRefRE.exec(match[0])) !== null) {
@@ -290,7 +290,7 @@ function ReplaceLinkRef(match, _componets, _currentProjectName) {
     }
   });
   let href = content;
-  let lowerHref = href.toLowerCase();
+  const lowerHref = href.toLowerCase();
   if (!lowerHref.startsWith('http') && !lowerHref.startsWith('ftp') &&
       !lowerHref.startsWith('mailto')) {
     // Prepend google-internal short links with http to
@@ -312,7 +312,7 @@ function ReplaceLinkRef(match, _componets, _currentProjectName) {
 }
 
 function ReplaceRevisionRef(
-    match, _components, _currentProjectName, revisionUrlFormat) {
+  match, _components, _currentProjectName, revisionUrlFormat) {
   const content = match[0];
   const href = revisionUrlFormat.replace('{revnum}', match[REV_NUM_GROUP]);
   return [{content: content, tag: 'a', href: href}];
@@ -332,10 +332,10 @@ function createIssueRefRun(projectName, localId, summary, isClosed, content,
 
 function getReferencedArtifacts(comments, currentProjectName) {
   return new Promise((resolve, reject) => {
-    let fetchPromises = [];
+    const fetchPromises = [];
     Components.forEach(({lookup, extractRefs, refRegs, replacer}, componentName) => {
       if (lookup !== null) {
-        let refs = [];
+        const refs = [];
         refRegs.forEach((re) => {
           let match;
           comments.forEach((comment) => {
@@ -354,10 +354,10 @@ function getReferencedArtifacts(comments, currentProjectName) {
 }
 
 function markupAutolinks(
-    plainString, componentRefs, currentProjectName, revisionUrlFormat) {
+  plainString, componentRefs, currentProjectName, revisionUrlFormat) {
   plainString = plainString || '';
   const chunks = plainString.trim().split(NEW_LINE_OR_BOLD_REGEX);
-  let textRuns = [];
+  const textRuns = [];
   chunks.filter(Boolean).forEach((chunk) => {
     if (chunk.match(NEW_LINE_REGEX)) {
       textRuns.push({tag: 'br'});
@@ -373,7 +373,7 @@ function markupAutolinks(
 }
 
 function autolinkChunk(
-    chunk, componentRefs, currentProjectName, revisionUrlFormat) {
+  chunk, componentRefs, currentProjectName, revisionUrlFormat) {
   let textRuns = [{content: chunk}];
   Components.forEach(({refRegs, replacer}, componentName) => {
     refRegs.forEach((re) => {
@@ -386,9 +386,9 @@ function autolinkChunk(
 }
 
 function applyLinks(
-    textRuns, replacer, re, existingRefs, currentProjectName,
-    revisionUrlFormat) {
-  let resultRuns = [];
+  textRuns, replacer, re, existingRefs, currentProjectName,
+  revisionUrlFormat) {
+  const resultRuns = [];
   textRuns.forEach((textRun) => {
     if (textRun.tag) {
       resultRuns.push(textRun);
