@@ -1,0 +1,28 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57574739_a2b44ebc",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/extract-grid-data.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-06T23:01:21Z",
+      "side": 1,
+      "message": "\u003e \"abailable\" is a possible misspelling of \"available\".\n\nPlease Fix",
+      "parentUuid": "6f594c78_a2292098",
+      "range": {
+        "startLine": 49,
+        "startChar": 12,
+        "endLine": 49,
+        "endChar": 21
+      },
+      "revId": "618c3cd3f07388366651835f86623e75448c1b95",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
