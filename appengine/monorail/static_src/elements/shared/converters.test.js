@@ -7,8 +7,8 @@ import {displayNameToUserRef, labelStringToRef, labelRefToString,
   labelRefsToStrings, statusRefToString, statusRefsToStrings,
   componentStringToRef, componentRefToString, componentRefsToStrings,
   issueStringToRef, issueStringToBlockingRef, issueRefToString,
-  issueRefToUrl, fieldNameToLabelPrefix, commentListToDescriptionList,
-  valueToFieldValue,
+  issueRefToUrl, fieldNameToLabelPrefix, labelNameToLabelPrefix,
+  commentListToDescriptionList, valueToFieldValue,
 } from './converters.js';
 
 describe('displayNameToUserRef', () => {
@@ -46,6 +46,15 @@ describe('fieldNameToLabelPrefix', () => {
     assert.deepEqual(fieldNameToLabelPrefix('test'), 'test-');
     assert.deepEqual(fieldNameToLabelPrefix('test-hello'), 'test-hello-');
     assert.deepEqual(fieldNameToLabelPrefix('WHATEVER'), 'whatever-');
+  });
+});
+
+describe('labelNameToLabelPrefix', () => {
+  it('converts labelName', () => {
+    assert.deepEqual(labelNameToLabelPrefix('test'), 'test');
+    assert.deepEqual(labelNameToLabelPrefix('test-hello'), 'test');
+    assert.deepEqual(labelNameToLabelPrefix('WHATEVER-this-label-is'),
+      'WHATEVER');
   });
 });
 

@@ -9,7 +9,7 @@ export class MrGridTile extends LitElement {
   render() {
     return html`
       <a href=${this.issue.localId ?
-          issueRefToUrl(this.issue, this.queryParams) : ''}>
+    issueRefToUrl(this.issue, this.queryParams) : ''}>
         <div class="tile-header">
           ${this.issue.localId ? html`
             <div class="ids">
@@ -46,7 +46,7 @@ export class MrGridTile extends LitElement {
 
   static get styles() {
     return css`
-      a:link, a:visited{
+      a:link, a:visited {
         text-decoration: none;
         font-size: var(--chops-main-font-size);
         color: var(--chops-gray-800);
