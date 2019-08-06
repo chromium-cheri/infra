@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f5476b68_c7c7ac50",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-08-06T20:47:56Z",
+      "side": 1,
+      "message": "\u003e This line has a length of 82. Maximum allowed is 80.\n\u003e To disable, add: // eslint-disable-line max-len\n\nPlease Fix",
+      "parentUuid": "5beb8442_8058c489",
+      "revId": "4ccb22c801d1c14c17161b8f33676a0e16b8eb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
