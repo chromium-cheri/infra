@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a740b84_db67d311",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1206284
+      },
+      "writtenOn": "2019-08-06T22:38:19Z",
+      "side": 1,
+      "message": "i\u0027m disappointed in proto.Equal if canonicalize wasn\u0027t handled already",
+      "range": {
+        "startLine": 132,
+        "startChar": 14,
+        "endLine": 132,
+        "endChar": 19
+      },
+      "revId": "470ece8be2391071c6d42ca3bea2f2e6c1ce242a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
