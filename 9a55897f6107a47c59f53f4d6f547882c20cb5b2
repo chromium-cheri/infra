@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6292f1a1_fe0a20fd",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-06T23:03:28Z",
+      "side": 1,
+      "message": "comment: the swarming task should already have the dut hostname available?  At most we could check that the hostname matches here, but as I said I plan on getting rid of the dut ID.",
+      "revId": "9a55897f6107a47c59f53f4d6f547882c20cb5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b36a6a6d_925c0d74",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-06T23:03:28Z",
+      "side": 1,
+      "message": "comment: It\u0027s probably helpful to list all of the missing fields instead of one by one.",
+      "revId": "9a55897f6107a47c59f53f4d6f547882c20cb5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc8c17b7_fcd50788",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-06T23:03:28Z",
+      "side": 1,
+      "message": "These variable names are long and redundant; in Go shorter names are preferred.\n\ne.g. botState is redundant, in a function called getBotState filename obviously refers to the bot state filename unless otherwise noted.\n\nA botState typed variable doesn\u0027t need to be named botState, s is fine.\n\ngo/longnamesarelong#heading\u003dh.ql3wq19xzlvz\nhttps://github.com/golang/go/wiki/CodeReviewComments#variable-names\n\nThis also applies generally to this file",
+      "range": {
+        "startLine": 222,
+        "startChar": 1,
+        "endLine": 222,
+        "endChar": 17
+      },
+      "revId": "9a55897f6107a47c59f53f4d6f547882c20cb5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7c28db2_1cd9b4bf",
+        "filename": "go/src/infra/cros/cmd/skylab_local_state/internal/cmd/load.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-06T23:03:28Z",
+      "side": 1,
+      "message": "Why does this return error?",
+      "range": {
+        "startLine": 233,
+        "startChar": 121,
+        "endLine": 233,
+        "endChar": 126
+      },
+      "revId": "9a55897f6107a47c59f53f4d6f547882c20cb5b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
