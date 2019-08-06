@@ -69,6 +69,30 @@
       "revId": "9e740eda16b539c504e0064b69611cf950650ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0ebe95c_75e63640",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-06T00:00:52Z",
+      "side": 1,
+      "message": "Short answer is that \u0027hw_test_failures\u0027 is failure_type. This is a CrOS specific information, so to keep the entities generic, I\u0027m using properties to store it.\n\nPlease take a look at GetTestFailures for the implementation.",
+      "parentUuid": "90d8dde0_aedbf9c5",
+      "range": {
+        "startLine": 316,
+        "startChar": 60,
+        "endLine": 316,
+        "endChar": 74
+      },
+      "revId": "9e740eda16b539c504e0064b69611cf950650ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
