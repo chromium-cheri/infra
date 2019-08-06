@@ -228,6 +228,7 @@ func init() {
 	gs.Register(algo.NewLegacy())
 	gs.Register(algo.NewFair())
 	gs.Register(algo.NewRandomGen())
+	gs.Register(algo.NewTZRandom())
 	gs.Register(algo.NewTZFair())
 	gs.Register(algo.NewRecent())
 	gs.Register(algo.NewTZRecent())
