@@ -127,7 +127,7 @@ func Get(ctx context.Context, sels []*fleet.BotSelector) ([]*Entity, error) {
 			return es, err
 		}
 	}
-	es = removeStale(es)
+	es = dontRemoveStale(es)
 	return es, nil
 }
 
@@ -139,7 +139,7 @@ func GetAll(ctx context.Context) ([]*Entity, error) {
 	if err != nil {
 		return nil, errors.Annotate(err, "failed to get all bots from datastore").Err()
 	}
-	es = removeStale(es)
+	es = dontRemoveStale(es)
 	return es, nil
 }
 
@@ -187,7 +187,7 @@ func GetByDimensions(ctx context.Context, d *fleet.BotDimensions) ([]*Entity, er
 	if err := datastore.GetAll(ctx, q, &es); err != nil {
 		return nil, errors.Annotate(err, "botsummary.GetByDimensions %#v", d).Err()
 	}
-	es = removeStale(es)
+	es = dontRemoveStale(es)
 	return es, nil
 }
 
@@ -212,6 +212,12 @@ const freshDuration = 1 * time.Hour
 // ago.
 func removeStale(es []*Entity) []*Entity {
 	return removeOlderThan(es, time.Now().Add(-freshDuration))
+}
+
+// TODO(chromium:989980) selective don't honor the freshDuration
+// duration as a workaround.
+func dontRemoveStale(es []*Entity) []*Entity {
+	return es
 }
 
 func removeOlderThan(es []*Entity, t time.Time) []*Entity {
