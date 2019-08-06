@@ -42,7 +42,7 @@ func (s *Store) Close() error {
 	if new.GetUselessSwitch() {
 		*new.UselessSwitch = false
 	}
-	if proto.Equal(new, s.oldLabels) {
+	if inventory.SchedulableLabelsCanonicalizeAndEquals(new, s.oldLabels) {
 		log.Printf("Skipping label update since there are no changes")
 		return nil
 	}
