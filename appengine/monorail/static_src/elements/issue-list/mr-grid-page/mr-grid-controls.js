@@ -5,8 +5,6 @@
 import {LitElement, html, css} from 'lit-element';
 import page from 'page';
 import qs from 'qs';
-import {connectStore} from 'elements/reducers/base.js';
-import * as project from 'elements/reducers/project.js';
 import './mr-grid-dropdown';
 import './mr-choice-buttons';
 import * as issue from 'elements/reducers/issue.js';
@@ -77,9 +75,9 @@ export class MrGridControls extends connectStore(LitElement) {
     this.queryParams = {y: 'None', x: 'None'};
     this.cellType = 'tiles';
 
+    this.totalIssues = 0;
     this._fieldDefs = [];
     this._labelPrefixFields = [];
-    this.totalIssues = 0;
   };
 
   static get properties() {
@@ -103,10 +101,10 @@ export class MrGridControls extends connectStore(LitElement) {
   }
 
   update(changedProperties) {
-    if (changedProperties.has('fieldDefs')
-        || changedProperties.has('labelPrefixFields')) {
+    if (changedProperties.has('_fieldDefs')
+        || changedProperties.has('_labelPrefixFields')) {
       this.issueProperties = getAvailableGridFields(
-        this.fieldDefs, this.labelPrefixFields);
+        this._fieldDefs, this._labelPrefixFields);
     }
     if (changedProperties.has('cells') && this.queryParams.cells) {
       this.cellType = this.queryParams.cells;
