@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c8e1f806_547b3ac5",
+        "filename": "go/src/infra/cmd/cloudbuildhelper/cmdbuild.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 398,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-06T23:34:25Z",
+      "side": 1,
+      "message": "is this 16 hex chars, or 16 base64?",
+      "range": {
+        "startLine": 398,
+        "startChar": 43,
+        "endLine": 398,
+        "endChar": 45
+      },
+      "revId": "7d8f9810739e2a9a6c07fb5f0e0e645a57137786",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
