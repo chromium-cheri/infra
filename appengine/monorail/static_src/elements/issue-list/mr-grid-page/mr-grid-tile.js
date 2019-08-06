@@ -8,25 +8,18 @@ import {issueRefToUrl} from 'elements/shared/converters.js';
 export class MrGridTile extends LitElement {
   render() {
     return html`
-      <a href=${this.issue.localId ?
-          issueRefToUrl(this.issue, this.queryParams) : ''}>
+      <a href=${issueRefToUrl(this.issue, this.queryParams)}>
         <div class="tile-header">
-          ${this.issue.localId ? html`
-            <div class="ids">
-              ${this.issue.localId}
-            </div>` : html`<div class="ids"></div>
-          `}
-          ${this.issue.statusRef ? html`
-            <div class="status">
-              ${this.issue.statusRef.status}
-            </div>` : html`<div class="status"></div>
-          `}
+          <div class="ids">
+            ${this.issue.localId}
+          </div>
+          <div class="status">
+            ${this.issue.statusRef ? this.issue.statusRef.status : ''}
+          </div>
         </div>
-        ${this.issue.summary ? html`
-          <div class="summary">
-            ${this.issue.summary}
-          </div>` : html`<div class="summary"></div>
-        `}
+        <div class="summary">
+          ${this.issue.summary}
+        </div>
       </a>
     `;
   }
@@ -46,7 +39,7 @@ export class MrGridTile extends LitElement {
 
   static get styles() {
     return css`
-      a:link, a:visited{
+      a:link, a:visited {
         text-decoration: none;
         font-size: var(--chops-main-font-size);
         color: var(--chops-gray-800);

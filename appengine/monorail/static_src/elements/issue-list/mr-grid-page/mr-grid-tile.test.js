@@ -44,7 +44,7 @@ describe('mr-grid-tile', () => {
     await element.updateComplete;
     const tileStatus =
       element.shadowRoot.querySelector('.status').textContent;
-    assert.equal(tileStatus, '');
+    assert.equal(tileStatus.trim(), '');
   });
 
   it('id displays', async () => {
