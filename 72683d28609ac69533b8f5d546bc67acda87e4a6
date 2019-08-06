@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c935e5f8_1c49db57",
+        "filename": "appengine/monorail/services/project_svc.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-08-06T00:12:09Z",
+      "side": 1,
+      "message": "Maybe put this into a loop, like you did on fake.py. I think that\u0027s simpler to read.",
+      "range": {
+        "startLine": 294,
+        "startChar": 5,
+        "endLine": 299,
+        "endChar": 68
+      },
+      "revId": "72683d28609ac69533b8f5d546bc67acda87e4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f2e108a3_f500f240",
+        "filename": "appengine/monorail/sitewide/test/projectsearch_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-08-06T00:12:09Z",
+      "side": 1,
+      "message": "I\u0027d mock fake.ProjectService.GetVisibleLiveProjects in setUp and add addCleanup(mock.path.stopall()) to make sure mocks are restored.",
+      "range": {
+        "startLine": 47,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 13
+      },
+      "revId": "72683d28609ac69533b8f5d546bc67acda87e4a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
