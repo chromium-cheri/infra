@@ -182,6 +182,9 @@ export class MrIssueList extends LitElement {
     this.columns = ['ID', 'Summary'];
 
     this._boundRunNavigationHotKeys = this._runNavigationHotKeys.bind(this);
+
+    // Expose page.js for stubbing.
+    this._page = page;
   };
 
   firstUpdated() {
@@ -311,8 +314,8 @@ export class MrIssueList extends LitElement {
 
   _clickIssueRow(e) {
     const containsIgnoredElement = e.path && e.path.find(
-      (node) => node.classList
-        && node.classList.contains('ignore-navigation'));
+      (node) => (node.tagName || '').toUpperCase() === 'A' || (node.classList
+        && node.classList.contains('ignore-navigation')));
     if (containsIgnoredElement) return;
 
     const row = e.currentTarget;
@@ -320,7 +323,7 @@ export class MrIssueList extends LitElement {
     const i = Number.parseInt(row.dataset.index);
 
     if (i >= 0 && i < this.issues.length) {
-      this._navigateToIssue(this.issues[i]);
+      this._navigateToIssue(this.issues[i], e.ctrlKey);
     }
   }
 
@@ -334,9 +337,11 @@ export class MrIssueList extends LitElement {
     const link = `${url}${query}`;
 
     if (newTab) {
+      // Whether the link opens in a new tab or window is based on the
+      // user's browser preferences.
       window.open(link, '_blank', 'noopener');
     } else {
-      page(link);
+      this._page(link);
     }
   }
 };
