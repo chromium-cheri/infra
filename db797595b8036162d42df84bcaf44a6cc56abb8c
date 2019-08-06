@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a135d806_1b059e40",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-06T01:40:36Z",
+      "side": 1,
+      "message": "nah, it is too much",
+      "parentUuid": "d645eec0_de7c2850",
+      "range": {
+        "startLine": 31,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 8
+      },
+      "revId": "db797595b8036162d42df84bcaf44a6cc56abb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cfed0dd4_e417969e",
         "filename": "recipes/recipes/images_builder.py",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "db797595b8036162d42df84bcaf44a6cc56abb8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ff8d4c41_19022ae5",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-06T01:40:36Z",
+      "side": 1,
+      "message": "I don\u0027t want to deal with the problem of encoding arbitrary refs using the alphabet allowed in docker tags, and dealing with giant tags. Added check for refs/heads/master for now.",
+      "parentUuid": "cfed0dd4_e417969e",
+      "range": {
+        "startLine": 132,
+        "startChar": 10,
+        "endLine": 132,
+        "endChar": 42
+      },
+      "revId": "db797595b8036162d42df84bcaf44a6cc56abb8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
