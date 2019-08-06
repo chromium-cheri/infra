@@ -30,7 +30,7 @@ func stringToShifts(in, shiftName string) []rotang.ShiftEntry {
 					ShiftName: shiftName,
 				},
 			},
-			Comment: "stringToShifts",
+			Comment: "",
 		})
 
 	}
