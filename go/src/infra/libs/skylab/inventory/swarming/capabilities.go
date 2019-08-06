@@ -6,6 +6,7 @@ package swarming
 
 import (
 	"infra/libs/skylab/inventory"
+	"sort"
 )
 
 func init() {
@@ -72,6 +73,10 @@ func otherCapabilitiesConverter(dims Dimensions, ls *inventory.SchedulableLabels
 	if v := c.GetCarrier(); v != inventory.HardwareCapabilities_CARRIER_INVALID {
 		dims["label-carrier"] = []string{v.String()}
 	}
+	videoAcc := c.GetVideoAcceleration()
+	sort.Slice(videoAcc, func(i, j int) bool {
+		return videoAcc[i] < videoAcc[j]
+	})
 	for _, v := range c.GetVideoAcceleration() {
 		appendDim(dims, "label-video_acceleration", v.String())
 	}

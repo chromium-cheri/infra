@@ -5,6 +5,7 @@
 package labels
 
 import (
+	"sort"
 	"strings"
 
 	"infra/libs/skylab/inventory"
@@ -91,7 +92,11 @@ func otherCapabilitiesConverter(ls *inventory.SchedulableLabels) []string {
 		lv := "carrier:" + strings.ToLower(v.String()[plen:])
 		labels = append(labels, lv)
 	}
-	for _, v := range c.GetVideoAcceleration() {
+	videoAcc := c.GetVideoAcceleration()
+	sort.Slice(videoAcc, func(i, j int) bool {
+		return videoAcc[i] < videoAcc[j]
+	})
+	for _, v := range videoAcc {
 		const plen = 19 // len("VIDEO_ACCELERATION_")
 		lv := "hw_video_acc_" + strings.ToLower(v.String()[plen:])
 		labels = append(labels, lv)
