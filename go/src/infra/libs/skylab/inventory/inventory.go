@@ -10,9 +10,11 @@ import (
 	"io/ioutil"
 	"os"
 	"path/filepath"
+	"sort"
 	"strings"
 	"time"
 
+	proto "github.com/golang/protobuf/proto"
 	"go.chromium.org/luci/common/errors"
 )
 
@@ -101,4 +103,31 @@ func oneShotWriteFile(dataDir, fileName string, data string) error {
 	}
 	f = nil
 	return nil
+}
+
+// SchedulableLabelsCanonicalize takes a SchedulableLabels and destructively
+// puts it in canonical form.
+// If two SchedulableLabels, once canonicalized, are equal then they represent
+// the "same" thing.
+// For example, in order to convert a SchedulableLabels into canonical form the
+// VideoAcceleration labels are sorted.
+// In a non-canonical SchedulableLabels, the VideoAcceleration labels can be
+// in an arbitrary order.
+// Simple struct equality (proto.Equal) does not correspond to the
+// equivalence relation we want unless the SchedulableLabels are
+// canonicalized first.
+func SchedulableLabelsCanonicalize(labels *SchedulableLabels) {
+	v := labels.Capabilities.VideoAcceleration
+	sort.Slice(v, func(i, j int) bool {
+		return v[i] < v[j]
+	})
+}
+
+// SchedulableLabelsCanonicalizeAndEquals destructively canonicalize the
+// SchedulableLabels a and b and then compares them and sees
+// if they are equal.
+func SchedulableLabelsCanonicalizeAndEquals(a, b *SchedulableLabels) bool {
+	SchedulableLabelsCanonicalize(a)
+	SchedulableLabelsCanonicalize(b)
+	return proto.Equal(a, b)
 }
