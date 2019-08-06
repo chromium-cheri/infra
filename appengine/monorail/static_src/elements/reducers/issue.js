@@ -733,9 +733,10 @@ export const fetchIssueList =
         totalIssues = issueLimit;
         totalCalls = Math.ceil(issueLimit / itemsPerCall) - 1;
       }
-
-      issueList.progress =
-        issueList.issues.length / totalIssues;
+      totalIssues ?
+        issueList.progress =
+          issueList.issues.length / totalIssues :
+        issueList.progress = 1;
       dispatch({type: FETCH_ISSUE_LIST_UPDATE, issueList});
 
       // remaining api calls are made.
@@ -757,8 +758,10 @@ export const fetchIssueList =
           issuesByRequest.forEach((issue) => {
             issueList.issues = issueList.issues.concat(issue);
           });
-          issueList.progress =
-            issueList.issues.length / totalIssues;
+          totalIssues ?
+            issueList.progress =
+              issueList.issues.length / totalIssues :
+            issueList.progress = 1;
           dispatch({type: FETCH_ISSUE_LIST_UPDATE, issueList});
         })();
       }
