@@ -2,6 +2,30 @@
   "comments": [
     {
       "key": {
+        "uuid": "504b0934_3b761c20",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-06T02:13:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c096e78_a343ae9f",
+      "range": {
+        "startLine": 17,
+        "startChar": 63,
+        "endLine": 17,
+        "endChar": 71
+      },
+      "revId": "fae883f4047832a449c6d08c3a0fae08481cdcad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8b7841e6_b58d533b",
         "filename": "appengine/monorail/features/test/alert2issue_test.py",
         "patchSetId": 4
