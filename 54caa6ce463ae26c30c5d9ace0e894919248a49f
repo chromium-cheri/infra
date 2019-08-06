@@ -16,6 +16,24 @@
       "revId": "54caa6ce463ae26c30c5d9ace0e894919248a49f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0ae1758a_d89e4658",
+        "filename": "appengine/monorail/static_src/autolink.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-06T19:38:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure what\u0027s happening here - this correction is from ES Lint. I\u0027ll remove this file from the change for now since the lint fixes are unrelated and investigate the ESLint issue separately.",
+      "parentUuid": "febb1ac1_b5c4c793",
+      "revId": "54caa6ce463ae26c30c5d9ace0e894919248a49f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
