@@ -16,6 +16,24 @@
       "revId": "369b339cc828fe81d2cd1435da16891f4fa3d4e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6869dc1_c5d78b00",
+        "filename": "go/src/infra/appengine/rotang/cmd/handlers/handlers.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1115874
+      },
+      "writtenOn": "2019-08-06T16:29:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "50332586_d2dcd899",
+      "revId": "369b339cc828fe81d2cd1435da16891f4fa3d4e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
