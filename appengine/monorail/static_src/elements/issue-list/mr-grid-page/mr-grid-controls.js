@@ -77,9 +77,9 @@ export class MrGridControls extends connectStore(LitElement) {
     this.queryParams = {y: 'None', x: 'None'};
     this.cellType = 'tiles';
 
+    this.totalIssues = 0;
     this._fieldDefs = [];
     this._labelPrefixFields = [];
-    this.totalIssues = 0;
   };
 
   static get properties() {
@@ -106,7 +106,7 @@ export class MrGridControls extends connectStore(LitElement) {
     if (changedProperties.has('fieldDefs')
         || changedProperties.has('labelPrefixFields')) {
       this.issueProperties = getAvailableGridFields(
-        this.fieldDefs, this.labelPrefixFields);
+        this._fieldDefs, this._labelPrefixFields);
     }
     if (changedProperties.has('cells') && this.queryParams.cells) {
       this.cellType = this.queryParams.cells;
