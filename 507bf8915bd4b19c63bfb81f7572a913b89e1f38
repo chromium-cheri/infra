@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fd2e2206_e2ff9e54",
+        "filename": "appengine/monorail/features/inboundemail.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-06T02:12:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "21328f9d_4721367c",
+      "revId": "507bf8915bd4b19c63bfb81f7572a913b89e1f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "011f96b9_2a2a4c98",
+        "filename": "appengine/monorail/features/test/alert2issue_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-06T02:12:31Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "2f2d955d_37dd5f0e",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 1
+      },
+      "revId": "507bf8915bd4b19c63bfb81f7572a913b89e1f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
