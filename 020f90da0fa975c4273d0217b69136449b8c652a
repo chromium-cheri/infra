@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "da607130_3ef8b9b5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-07T00:02:41Z",
+      "side": 1,
+      "message": "Nit: this could be: \n\nconst noMatches \u003d this.totalIssues \u003d\u003d\u003d 0 \u0026\u0026 doneLoading;",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "020f90da0fa975c4273d0217b69136449b8c652a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "200457a2_73944c4d",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-07T00:02:41Z",
+      "side": 1,
+      "message": "When setting variable values, it\u0027s better not to use outer ternary statements. In this case, an if statement would be more readable.",
+      "revId": "020f90da0fa975c4273d0217b69136449b8c652a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "35a1cfb8_2919b040",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-07T00:02:41Z",
+      "side": 1,
+      "message": "Nit: This check is probably okay to omit since subsequent calls wouldn\u0027t be made if totalIssues is 0/undefined.",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 783,
+        "endChar": 35
+      },
+      "revId": "020f90da0fa975c4273d0217b69136449b8c652a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
