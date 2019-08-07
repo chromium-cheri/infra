@@ -152,6 +152,7 @@ export class MrGridControls extends connectStore(LitElement) {
       }
       .view-selector {
         display: inline-block;
+        color: var(--chops-gray-600);
       }
     `;
   };
