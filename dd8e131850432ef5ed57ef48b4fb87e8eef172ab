@@ -34,6 +34,24 @@
       "revId": "dd8e131850432ef5ed57ef48b4fb87e8eef172ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "44e01a12_3a9a460e",
+        "filename": "go/src/infra/libs/skylab/common/errctx/errctx.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-07T16:59:26Z",
+      "side": 1,
+      "message": "Nope, it\u0027s at runtime, you\u0027re right. https://medium.com/i0exception/runtime-overhead-of-using-defer-in-go-7140d5c40e32",
+      "parentUuid": "12732d18_15d06576",
+      "revId": "dd8e131850432ef5ed57ef48b4fb87e8eef172ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
