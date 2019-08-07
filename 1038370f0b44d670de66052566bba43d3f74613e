@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c57717d7_74837c56",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-controls.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-07T23:40:39Z",
+      "side": 1,
+      "message": "Nit: I think this should be in the button component, not just for this selector. It looks a bit odd for them to have different text colors from each other.",
+      "revId": "1038370f0b44d670de66052566bba43d3f74613e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
