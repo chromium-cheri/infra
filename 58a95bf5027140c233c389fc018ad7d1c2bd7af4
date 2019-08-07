@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "a53cabea_136772c7",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-07T22:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "adc2dac8_c94d54c3",
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "891cf6b2_a0f5ddda",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 2
@@ -39,6 +57,30 @@
       "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "01b42bf7_af0730d0",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-07T22:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "891cf6b2_a0f5ddda",
+      "range": {
+        "startLine": 1064,
+        "startChar": 15,
+        "endLine": 1064,
+        "endChar": 19
+      },
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "fe98b72a_f8d90290",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-07T22:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bd6077ed_852f4017",
+      "range": {
+        "startLine": 1181,
+        "startChar": 4,
+        "endLine": 1181,
+        "endChar": 19
+      },
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "eb4b82f6_7446c2f9",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 2
@@ -76,6 +142,24 @@
       "writtenOn": "2019-08-07T21:57:45Z",
       "side": 1,
       "message": "shouldn\u0027t it be set when analysis object is created?",
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5a0f6437_e678fcce",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-07T22:22:23Z",
+      "side": 1,
+      "message": "There is another create_time which will be set upon creation.\n\nI\u0027m thinking to use this timestamp to track the real duration of rerun analysis.\n\nIn the case where a heuristic analysis runs, create_time to start_time can be used to track heuristic analysis duration.",
+      "parentUuid": "eb4b82f6_7446c2f9",
       "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -99,6 +183,24 @@
     },
     {
       "key": {
+        "uuid": "51f81fda_00e16dc2",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-07T22:22:23Z",
+      "side": 1,
+      "message": "end_time should actually be set bellow with analysis.status, updated.",
+      "parentUuid": "68c6e278_95b802a1",
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "77b5ff45_31902f0b",
         "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
         "patchSetId": 2
@@ -119,6 +221,30 @@
       "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bfea10d1_81b15323",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-07T22:22:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b5ff45_31902f0b",
+      "range": {
+        "startLine": 1236,
+        "startChar": 28,
+        "endLine": 1236,
+        "endChar": 61
+      },
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
