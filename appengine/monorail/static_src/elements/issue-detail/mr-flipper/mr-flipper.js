@@ -52,19 +52,19 @@ export default class MrFlipper extends LitElement {
       method: 'GET',
     };
     fetch(`detail/flipper${query}`, options).then(
-      (response) => response.text()
+        (response) => response.text()
     ).then(
-      (responseBody) => {
-        let responseData;
-        try {
+        (responseBody) => {
+          let responseData;
+          try {
           // Strip XSSI prefix from response.
-          responseData = JSON.parse(responseBody.substr(5));
-        } catch (e) {
-          console.error(`Error parsing JSON response for flipper: ${e}`);
-          return;
+            responseData = JSON.parse(responseBody.substr(5));
+          } catch (e) {
+            console.error(`Error parsing JSON response for flipper: ${e}`);
+            return;
+          }
+          this._populateResponseData(responseData);
         }
-        this._populateResponseData(responseData);
-      }
     );
   }
 

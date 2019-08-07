@@ -9,7 +9,7 @@ import '../../framework/mr-star-button/mr-star-button.js';
 export class MrGridTile extends LitElement {
   render() {
     return html`
-      <div class="tile-header">
+      <div class="in-line-header">
         <mr-star-button
           .issueRef=${this.issueRef}
         ></mr-star-button>
@@ -64,7 +64,7 @@ export class MrGridTile extends LitElement {
         table-layout: fixed;
         overflow: hidden;
       }
-      .tile-header {
+      .in-line-header {
         display: flex;
       }
       a:link, a:visited {
