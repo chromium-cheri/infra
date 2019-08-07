@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3fa40c76_fc2149d0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-07T23:43:35Z",
+      "side": 1,
+      "message": "Nit: Since this is a view thing more than a logic thing, I think it\u0027d make more sense to add the default value in the render() function. \n\nFor example, near where doneLoading are defined, you could do something like: \n\nconst displayedProgress \u003d this.progress || 0.02;\n\nOne reason this design is a bit better is because it allows this.progress\u0027s value to stay \"pure\" just in case we need to use this.progress \u003d\u003d\u003d 0 as a check in the future, for example.",
+      "range": {
+        "startLine": 30,
+        "startChar": 32,
+        "endLine": 30,
+        "endChar": 45
+      },
+      "revId": "e8ad919955704b51d698c51a65889e1c5cbde22d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
