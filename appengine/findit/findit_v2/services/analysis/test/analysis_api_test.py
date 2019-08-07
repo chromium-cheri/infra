@@ -1203,7 +1203,7 @@ class AnalysisAPITest(wf_testcase.TestCase):
     self.assertEqual(1, len(culprits))
     self.assertEqual('git_hash_123', culprits[0].commit.id)
 
-  def _CreateCompileRerunBuild(self, commit_index=2):
+  def _CreateCompileRerunBuild(self, commit_index=2, build_id=None):
     rerun_commit = self.commits[commit_index]
 
     rerun_builder = BuilderID(
@@ -1213,7 +1213,7 @@ class AnalysisAPITest(wf_testcase.TestCase):
         luci_project=rerun_builder.project,
         luci_bucket=rerun_builder.bucket,
         luci_builder=rerun_builder.builder,
-        build_id=8000000000789,
+        build_id=build_id or 8000000000789,
         legacy_build_number=60789,
         gitiles_host=rerun_commit.gitiles_host,
         gitiles_project=rerun_commit.gitiles_project,
@@ -1278,6 +1278,74 @@ class AnalysisAPITest(wf_testcase.TestCase):
     output_targets = {'compile': ['a.o']}
 
     self._CreateCompileRerunBuild(commit_index=2)
+
+    self.analysis_api.TriggerRerunBuild(self.context, self.build_id,
+                                        self.analysis.key, rerun_builder,
+                                        self.commits[2], output_targets)
+
+    self.assertFalse(mock_trigger_build.called)
+
+  @mock.patch.object(
+      ChromiumProjectAPI,
+      'GetCompileRerunBuildInputProperties',
+      return_value={'recipe': 'compile'})
+  @mock.patch.object(buildbucket_client, 'TriggerV2Build')
+  def testTriggerRerunBuildFoundUnusableBuild(self, mock_trigger_build, _):
+    """This test is for the case where there's already an existing build, but it
+      ended with unusable results, so a new rerun-build should be scheduled."""
+    new_build_id = 800000024324
+    new_build = Build(id=new_build_id, number=300)
+    new_build.status = common_pb2.SCHEDULED
+    new_build.create_time.FromDatetime(datetime(2019, 4, 20))
+    rerun_builder = BuilderID(
+        project='chromium', bucket='findit', builder='findit-variables')
+    rerun_commit = self.commits[2]
+    output_targets = {'compile': ['a.o']}
+    mock_trigger_build.return_value = new_build
+
+    existing_build = self._CreateCompileRerunBuild(commit_index=2)
+    existing_build.status = common_pb2.INFRA_FAILURE
+    existing_build.put()
+
+    self.analysis_api.TriggerRerunBuild(self.context, self.build_id,
+                                        self.analysis.key, rerun_builder,
+                                        self.commits[2], output_targets)
+
+    rerun_build = CompileRerunBuild.get_by_id(
+        new_build_id, parent=self.analysis.key)
+    self.assertIsNotNone(rerun_build)
+    mock_trigger_build.assert_called_once_with(
+        rerun_builder,
+        common_pb2.GitilesCommit(
+            project=rerun_commit.gitiles_project,
+            host=rerun_commit.gitiles_host,
+            ref=rerun_commit.gitiles_ref,
+            id=rerun_commit.gitiles_id), {'recipe': 'compile'},
+        tags=[{
+            'value': 'compile-failure-culprit-finding',
+            'key': 'purpose'
+        }, {
+            'value': str(self.build_id),
+            'key': 'analyzed_build_id'
+        }])
+
+  @mock.patch.object(
+      ChromiumProjectAPI,
+      'GetCompileRerunBuildInputProperties',
+      return_value={'recipe': 'compile'})
+  @mock.patch.object(buildbucket_client, 'TriggerV2Build')
+  def testTriggerRerunBuildUnusableBuildOverLimit(self, mock_trigger_build, _):
+    """This test is for the case where there're multiple invalid rerun builds,
+      so no new rerun-build should be scheduled."""
+    rerun_builder = BuilderID(
+        project='chromium', bucket='findit', builder='findit-variables')
+    output_targets = {'compile': ['a.o']}
+
+    for i in xrange(4):
+      existing_build = self._CreateCompileRerunBuild(
+          commit_index=2, build_id=8000000000110 + i)
+      existing_build.status = common_pb2.INFRA_FAILURE
+      existing_build.put()
 
     self.analysis_api.TriggerRerunBuild(self.context, self.build_id,
                                         self.analysis.key, rerun_builder,
@@ -1378,8 +1446,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
 
     analysis = CompileFailureAnalysis.GetVersion(self.build_id)
     self.assertEqual(analysis_status.RUNNING, analysis.status)
+    self.assertIsNone(analysis.end_time)
 
-    rerun_builds = CompileRerunBuild.query(ancestor=self.analysis.key).fetch()
+    rerun_builds = CompileRerunBuild.query(ancestor=analysis.key).fetch()
     self.assertEqual(1, len(rerun_builds))
     self.assertEqual(6000002, rerun_builds[0].gitiles_commit.commit_position)
 
@@ -1411,3 +1480,14 @@ class AnalysisAPITest(wf_testcase.TestCase):
     self.assertEqual(6000001, culprit.commit_position)
     self.assertEqual([cf.key.urlsafe() for cf in compile_failures],
                      culprit.failure_urlsafe_keys)
+
+  @mock.patch.object(
+      CompileAnalysisAPI, 'TriggerRerunBuild', return_value='error')
+  @mock.patch.object(git, 'MapCommitPositionsToGitHashes')
+  def testRerunBasedAnalysisAborted(self, mock_revisions, _):
+    mock_revisions.return_value = {n: str(n) for n in xrange(6000000, 6000005)}
+
+    self.analysis_api.RerunBasedAnalysis(self.context, self.build_id)
+
+    analysis = CompileFailureAnalysis.GetVersion(self.build_id)
+    self.assertEqual(analysis_status.ERROR, analysis.status)
