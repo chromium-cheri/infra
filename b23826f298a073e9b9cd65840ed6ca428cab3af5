@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "0f5bdb16_58cb93f3",
+        "filename": "recipes/recipe_modules/cloudbuildhelper/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-07T02:55:36Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "32fb25dc_abf98016",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 61,
+        "endChar": 11
+      },
+      "revId": "b23826f298a073e9b9cd65840ed6ca428cab3af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b219d332_1320d790",
         "filename": "recipes/recipes/images_builder.py",
         "patchSetId": 1
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-07T00:46:48Z",
       "side": 1,
       "message": "🤦🏻‍♂️",
+      "range": {
+        "startLine": 234,
+        "startChar": 8,
+        "endLine": 236,
+        "endChar": 14
+      },
+      "revId": "b23826f298a073e9b9cd65840ed6ca428cab3af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "fe53c77d_b93d2f95",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-07T02:55:36Z",
+      "side": 1,
+      "message": "lol",
+      "parentUuid": "b219d332_1320d790",
       "range": {
         "startLine": 234,
         "startChar": 8,
