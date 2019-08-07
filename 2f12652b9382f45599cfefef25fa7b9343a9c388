@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c36487c6_e749ef44",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-07T22:58:48Z",
+      "side": 1,
+      "message": "this is neither running nor ended",
+      "range": {
+        "startLine": 32,
+        "startChar": 15,
+        "endLine": 32,
+        "endChar": 24
+      },
+      "revId": "2f12652b9382f45599cfefef25fa7b9343a9c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "274d37bc_988dc844",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-07T22:58:48Z",
+      "side": 1,
+      "message": "should we assert that analysis status is not ERROR or COMPLETED here? we seem to assume it below",
+      "revId": "2f12652b9382f45599cfefef25fa7b9343a9c388",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
