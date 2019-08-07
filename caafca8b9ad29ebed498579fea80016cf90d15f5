@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b84ee03d_e2764c1b",
+        "filename": "go/src/infra/monitoring/sysmon/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-08-07T18:57:14Z",
+      "side": 1,
+      "message": "Does /proc/meminfo report kilobytes or kibibytes? (It could be platform dependent, so I\u0027d verify in a cros device/VM yourself)",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "caafca8b9ad29ebed498579fea80016cf90d15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
