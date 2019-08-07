@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "784ebb97_d94238fe",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-08-07T00:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da607130_3ef8b9b5",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 5
+      },
+      "revId": "020f90da0fa975c4273d0217b69136449b8c652a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "200457a2_73944c4d",
         "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
         "patchSetId": 5
@@ -39,6 +63,24 @@
       "revId": "020f90da0fa975c4273d0217b69136449b8c652a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fac07985_c9f3c18e",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 755,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-08-07T00:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "200457a2_73944c4d",
+      "revId": "020f90da0fa975c4273d0217b69136449b8c652a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "020f90da0fa975c4273d0217b69136449b8c652a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "60825c71_10366ab1",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 783,
+      "author": {
+        "id": 1349497
+      },
+      "writtenOn": "2019-08-07T00:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35a1cfb8_2919b040",
+      "range": {
+        "startLine": 780,
+        "startChar": 0,
+        "endLine": 783,
+        "endChar": 35
+      },
+      "revId": "020f90da0fa975c4273d0217b69136449b8c652a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
