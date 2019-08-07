@@ -39,6 +39,29 @@
       "revId": "4aa4fcbaea377919006263731b1c2eb11f00e7c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32c59a4a_533eed5b",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-08-07T20:27:03Z",
+      "side": 1,
+      "message": "SchedulableLabels has a bunch of other repeated fields (cts_abi, cts_cpu etc). To be consistent we should sort those too.",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 5
+      },
+      "revId": "4aa4fcbaea377919006263731b1c2eb11f00e7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
