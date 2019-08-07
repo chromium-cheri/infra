@@ -93,6 +93,30 @@
       "revId": "9e740eda16b539c504e0064b69611cf950650ae4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "22f0bc50_68566097",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1297361
+      },
+      "writtenOn": "2019-08-07T19:13:39Z",
+      "side": 1,
+      "message": "Oh I see, line 197 and the re-packaging of the data, thanks.",
+      "parentUuid": "b0ebe95c_75e63640",
+      "range": {
+        "startLine": 316,
+        "startChar": 60,
+        "endLine": 316,
+        "endChar": 74
+      },
+      "revId": "9e740eda16b539c504e0064b69611cf950650ae4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
