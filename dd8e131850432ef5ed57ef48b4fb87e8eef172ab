@@ -16,6 +16,24 @@
       "revId": "dd8e131850432ef5ed57ef48b4fb87e8eef172ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "12732d18_15d06576",
+        "filename": "go/src/infra/libs/skylab/common/errctx/errctx.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-07T16:56:44Z",
+      "side": 1,
+      "message": "Done. Done in :62 as well.\n\nIsn\u0027t this defer computed at compile time though?",
+      "parentUuid": "4170aa82_29900bfd",
+      "revId": "dd8e131850432ef5ed57ef48b4fb87e8eef172ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
