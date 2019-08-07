@@ -73,7 +73,7 @@ export class MrGridPage extends connectStore(LitElement) {
     if (changedProperties.has('projectName')) {
       store.dispatch(issue.fetchIssueList(this.queryParams,
         this.projectName, {maxItems: 500}, 12));
-    } else if (changedProperties.has('queryParams').q) {
+    } else if (changedProperties.has('queryParams')) {
       const oldParams = changedProperties.get('queryParams');
       if (oldParams.q !== this.queryParams.q) {
         store.dispatch(issue.fetchIssueList(this.queryParams,
