@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "941c1dc6_0366ee13",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/cron.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-08-07T00:44:46Z",
+      "side": 1,
+      "message": "This edit makes sense, but I don\u0027t fully understand how the other edits in this CL apply to the change description. Could you clarify?",
+      "range": {
+        "startLine": 67,
+        "startChar": 35,
+        "endLine": 67,
+        "endChar": 48
+      },
+      "revId": "8946560791a397e3fc35a3b63a1ab7cb3041beec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
