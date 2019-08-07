@@ -414,8 +414,8 @@ class TestController(testing.AppengineTestCase):
           self._gitiles_json({'test': 3}),
           status_code=404)
 
-    with self.assertRaises(pipeline.PipelineUserError):
-      controller.make_gitiles_json_call(gitiles_base_url)
+    result = controller.make_gitiles_json_call(gitiles_base_url)
+    self.assertEqual({'status': 404}, result)
 
   def test_gitiles_call_429(self):
     gitiles_base_url = 'https://chromium.definitely_real_gitiles.com/'
