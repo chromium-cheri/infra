@@ -40,9 +40,9 @@ const readOnlyReducer = createReducer(false, {
 
 const requestsReducer = combineReducers({
   serverStatus: createRequestReducer(
-    GET_SERVER_STATUS_START,
-    GET_SERVER_STATUS_SUCCESS,
-    GET_SERVER_STATUS_FAILURE),
+      GET_SERVER_STATUS_START,
+      GET_SERVER_STATUS_SUCCESS,
+      GET_SERVER_STATUS_FAILURE),
 });
 
 export const reducer = combineReducers({
@@ -65,7 +65,7 @@ export const getServerStatus = () => async (dispatch) => {
 
   try {
     const serverStatus = await prpcClient.call(
-      'monorail.Sitewide', 'GetServerStatus', {});
+        'monorail.Sitewide', 'GetServerStatus', {});
 
     dispatch({type: GET_SERVER_STATUS_SUCCESS, serverStatus});
   } catch (error) {

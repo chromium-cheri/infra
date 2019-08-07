@@ -125,7 +125,7 @@ export class EztComments extends connectStore(LitElement) {
       // prpcClient is not defined yet, but we need it to fetch the
       // comment references for autocomplete.
       prpcClient = new AutoRefreshPrpcClient(
-        window.CS_env.token, window.CS_env.tokenExpiresSec);
+          window.CS_env.token, window.CS_env.tokenExpiresSec);
     }
 
     const allComments = [this.descriptionList[0]].concat(this.commentList);
@@ -137,7 +137,7 @@ export class EztComments extends connectStore(LitElement) {
     });
     store.dispatch(user.fetchPrefs());
     store.dispatch(issue.fetchCommentReferences(
-      allComments, this.projectName));
+        allComments, this.projectName));
   }
 }
 customElements.define('ezt-comments', EztComments);

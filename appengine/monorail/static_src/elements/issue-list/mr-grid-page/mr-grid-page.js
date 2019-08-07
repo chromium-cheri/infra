@@ -72,12 +72,12 @@ export class MrGridPage extends connectStore(LitElement) {
     // queryParams.q is changed.
     if (changedProperties.has('projectName')) {
       store.dispatch(issue.fetchIssueList(this.queryParams,
-        this.projectName, {maxItems: 500}, 12));
+          this.projectName, {maxItems: 500}, 12));
     } else if (changedProperties.has('queryParams').q) {
       const oldParams = changedProperties.get('queryParams');
       if (oldParams.q !== this.queryParams.q) {
         store.dispatch(issue.fetchIssueList(this.queryParams,
-          this.projectName, {maxItems: 500}, 12));
+            this.projectName, {maxItems: 500}, 12));
       }
     }
   }
