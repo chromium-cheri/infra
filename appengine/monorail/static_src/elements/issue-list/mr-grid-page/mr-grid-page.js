@@ -60,7 +60,7 @@ export class MrGridPage extends connectStore(LitElement) {
   constructor() {
     super();
     this.issues = [];
-    this.progress = 0;
+    this.progress = .02;
     this.queryParams = {y: 'None', x: 'None'};
   };
 
@@ -89,7 +89,7 @@ export class MrGridPage extends connectStore(LitElement) {
 
   stateChanged(state) {
     this.issues = (issue.issueList(state) || []);
-    this.progress = (issue.issueListProgress(state) || 0);
+    this.progress = (issue.issueListProgress(state) || 0.02);
     this.totalIssues = (issue.totalIssues(state) || 0);
   }
 
