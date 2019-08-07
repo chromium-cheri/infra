@@ -1,0 +1,51 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "253248fa_cc475410",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-07T20:27:39Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 6 spaces but found 8.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "86408c3d_28db91c5",
+      "range": {
+        "startLine": 87,
+        "startChar": 0,
+        "endLine": 87,
+        "endChar": 8
+      },
+      "revId": "e2cffb5f9c40c63c831fd7bb9201e70a70a3a58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80381e05_73e2a44d",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-07T20:27:39Z",
+      "side": 1,
+      "message": "Is this calledOnce because projectName has changed or elsehow? \n\nWithout more context, this seems like a bug: changing element.queryParams to a value that doesn\u0027t update \u0027q\u0027 seems like it shouldn\u0027t cause a new request to fire. \n\n\nIf the fire is happening before your changes, one thing you could do is to add an \"await element.updateComplete;\" at the very beginning of the test to cause any other pending updates to finish before you stub element._fetchMatchingIssues, so that unrelated changes aren\u0027t getting caught by your stub.",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 43
+      },
+      "revId": "e2cffb5f9c40c63c831fd7bb9201e70a70a3a58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
