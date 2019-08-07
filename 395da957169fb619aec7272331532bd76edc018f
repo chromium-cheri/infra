@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fccb31e_fe6b3e7a",
+        "filename": "recipes/recipes/images_builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 194,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-07T00:46:48Z",
+      "side": 0,
+      "message": "This image may (and will) be reused by multiple CLs, putting a single patch set coordinates inside is now confusing. CLs associated with the image will still be visible via tags (container registry has UI and API (I think) to show all tags attached to an image).",
+      "range": {
+        "startLine": 194,
+        "startChar": 10,
+        "endLine": 194,
+        "endChar": 55
+      },
+      "revId": "395da957169fb619aec7272331532bd76edc018f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
