@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85eda867_9934a190",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-07T20:30:17Z",
+      "side": 1,
+      "message": "Capitalize",
+      "revId": "6e774295d87a8e5780e726f09cbfa79ba8c15b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc31fd7f_bf7c38be",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/internal/datastore/botsummary/botsummary.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-07T20:30:17Z",
+      "side": 1,
+      "message": "I\u0027d rather you comment out this than add a new function and change all the callers.\n\nOr extend the fresh duration to a day or something",
+      "revId": "6e774295d87a8e5780e726f09cbfa79ba8c15b44",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
