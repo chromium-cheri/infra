@@ -1,0 +1,124 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adc2dac8_c94d54c3",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-07T21:57:45Z",
+      "side": 1,
+      "message": "nit: this is a bit hard to read. Consider extracting the list to a variable",
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "891cf6b2_a0f5ddda",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1064,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-07T21:57:45Z",
+      "side": 1,
+      "message": "consider returning the found build. It would be make this func more generally useful. Then caller would check and that the return value is truish",
+      "range": {
+        "startLine": 1064,
+        "startChar": 15,
+        "endLine": 1064,
+        "endChar": 19
+      },
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bd6077ed_852f4017",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-07T21:57:45Z",
+      "side": 1,
+      "message": "please add a comment explaining that analysis_errors[i] corresponds to updated_ranges[i]",
+      "range": {
+        "startLine": 1181,
+        "startChar": 4,
+        "endLine": 1181,
+        "endChar": 19
+      },
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eb4b82f6_7446c2f9",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-07T21:57:45Z",
+      "side": 1,
+      "message": "shouldn\u0027t it be set when analysis object is created?",
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "68c6e278_95b802a1",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1234,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-07T21:57:45Z",
+      "side": 1,
+      "message": "does this assume that analysis did not end already?",
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77b5ff45_31902f0b",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-07T21:57:45Z",
+      "side": 1,
+      "message": "same but shorter: all(analysis_errors)\n\ninline",
+      "range": {
+        "startLine": 1236,
+        "startChar": 28,
+        "endLine": 1236,
+        "endChar": 61
+      },
+      "revId": "58a95bf5027140c233c389fc018ad7d1c2bd7af4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
