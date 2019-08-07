@@ -4,7 +4,7 @@
 
 FROM gcr.io/distroless/static:latest
 
-# The binary is built on the host. Just copy it into the image.
+# The binary is built on the host. Just copy it into the image. zzz
 COPY qscheduler-swarming .
 
 USER nobody
