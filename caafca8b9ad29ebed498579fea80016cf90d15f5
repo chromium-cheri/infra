@@ -22,6 +22,30 @@
       "revId": "caafca8b9ad29ebed498579fea80016cf90d15f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed14f42_abb9a01d",
+        "filename": "go/src/infra/monitoring/sysmon/cros/cros.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1333207
+      },
+      "writtenOn": "2019-08-07T21:59:33Z",
+      "side": 1,
+      "message": "It is Kibibytes as it is defined in meminfo.c of linux kernel (https://chromium.googlesource.com/chromiumos/third_party/kernel/+/refs/heads/chromeos-4.4/fs/proc/meminfo.c#41). But the description is kB (kiloBytes) due to historic reasons (Someone actually tried to correct it https://lore.kernel.org/patchwork/patch/666444/, but seems to be unsuccessful). The actual \u0027kevin\u0027 device reports 3902900 kB which is 3.99 Gigabyte (device specifications say 4 Gigabyte ram)",
+      "parentUuid": "b84ee03d_e2764c1b",
+      "range": {
+        "startLine": 22,
+        "startChar": 31,
+        "endLine": 22,
+        "endChar": 46
+      },
+      "revId": "caafca8b9ad29ebed498579fea80016cf90d15f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
