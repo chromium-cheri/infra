@@ -7,14 +7,15 @@ package cmd
 import (
 	"context"
 	"fmt"
-
-	"go.chromium.org/luci/common/flag"
-
 	"time"
 
+	"infra/cmd/cros/ipcpubsub/pubsublib"
+
+	"cloud.google.com/go/pubsub"
 	"github.com/maruel/subcommands"
 	"go.chromium.org/luci/common/cli"
 	"go.chromium.org/luci/common/errors"
+	"go.chromium.org/luci/common/flag"
 )
 
 type subscribeRun struct {
@@ -25,8 +26,6 @@ type subscribeRun struct {
 	timeout      time.Duration
 	outputDir    string
 }
-
-const pubSubCompatibleTimeFormat = "2006-01-02-15-04-05.000000000"
 
 // CmdSubscribe describes the subcommand flags for subscribing to messages
 var CmdSubscribe = &subcommands.Command{
@@ -65,5 +64,18 @@ func (c *subscribeRun) Run(a subcommands.Application, args []string, env subcomm
 		c.Flags.Usage()
 		return 1
 	}
+	client, err := pubsub.NewClient(ctx, c.project)
+	if err != nil {
+		fmt.Fprintln(a.GetErr(), err.Error())
+		return 1
+	}
+	sub := client.Subscription(c.subName)
+	received, err := pubsublib.PubsubSubscribe(ctx, sub, c.messageCount, c.attributes)
+	if err != nil {
+		fmt.Fprintln(a.GetErr(), err.Error())
+		return 1
+	}
+	// Do something with received messages
+	_ = received
 	return 0
 }
