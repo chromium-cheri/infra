@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "e0c40a08_1d112ab0",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/Makefile",
+        "patchSetId": 1
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-08-07T01:01:02Z",
+      "side": 1,
+      "message": "removing this change since it\u0027s not exactly related to the rest.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 62
+      },
+      "revId": "8946560791a397e3fc35a3b63a1ab7cb3041beec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "941c1dc6_0366ee13",
         "filename": "go/src/infra/appengine/sheriff-o-matic/cron.yaml",
         "patchSetId": 1
@@ -18,6 +41,29 @@
         "startChar": 35,
         "endLine": 67,
         "endChar": 48
+      },
+      "revId": "8946560791a397e3fc35a3b63a1ab7cb3041beec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3270b99_d4e0a415",
+        "filename": "go/src/infra/appengine/sheriff-o-matic/som/analyzer/bigquery_analyzer.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1121710
+      },
+      "writtenOn": "2019-08-07T01:01:02Z",
+      "side": 1,
+      "message": "chromium.perf isn\u0027t a buildbucket project name they use (so \u0027project \u003d %q\u0027, which works for chromeos, won\u0027t work for chromium.perf).  *However*, they do emit chromium.perf as a builder property in buildbucket, so we can extract (done in a BQ view defined in the ../../../bigquery dir) that and filter for it here.",
+      "range": {
+        "startLine": 38,
+        "startChar": 1,
+        "endLine": 38,
+        "endChar": 11
       },
       "revId": "8946560791a397e3fc35a3b63a1ab7cb3041beec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
