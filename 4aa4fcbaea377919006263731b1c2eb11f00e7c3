@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "89f1a126_39146763",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-07T21:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c71a2c5a_8ab010ee",
+      "revId": "4aa4fcbaea377919006263731b1c2eb11f00e7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a97f9c97_4b58d22c",
         "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
         "patchSetId": 3
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "8c9165b3_674ae5a7",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-07T21:01:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a97f9c97_4b58d22c",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 34
+      },
+      "revId": "4aa4fcbaea377919006263731b1c2eb11f00e7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "32c59a4a_533eed5b",
         "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
         "patchSetId": 3
@@ -62,6 +104,30 @@
       "revId": "4aa4fcbaea377919006263731b1c2eb11f00e7c3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e49a0a26_e2b24c39",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-07T21:01:20Z",
+      "side": 1,
+      "message": "Done. I took every field of `[]T` that isn\u0027t a `[]byte` field and sorted it.",
+      "parentUuid": "32c59a4a_533eed5b",
+      "range": {
+        "startLine": 121,
+        "startChar": 1,
+        "endLine": 121,
+        "endChar": 5
+      },
+      "revId": "4aa4fcbaea377919006263731b1c2eb11f00e7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
