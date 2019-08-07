@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "603d92ac_ab3b19e0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-page.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-07T19:46:37Z",
+      "side": 1,
+      "message": "Nit: It would be better to name newParams/oldParams \u003d\u003e newQ and oldQ or similar when used this way since \"params\" is confusing when referring to \"q\".\n\nFor \"oldParams\", you could assign a value with something like: \n\nconst oldQ \u003d oldParams ? oldParams.q : \u0027\u0027;",
+      "range": {
+        "startLine": 78,
+        "startChar": 6,
+        "endLine": 81,
+        "endChar": 7
+      },
+      "revId": "715e3492481a7fa0e10bed8e8cec5bcd185b75aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
