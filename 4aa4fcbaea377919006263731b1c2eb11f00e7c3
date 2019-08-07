@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c71a2c5a_8ab010ee",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/clients/swarming.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-07T20:19:41Z",
+      "side": 1,
+      "message": "unintended?",
+      "revId": "4aa4fcbaea377919006263731b1c2eb11f00e7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a97f9c97_4b58d22c",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-07T20:19:41Z",
+      "side": 1,
+      "message": "verb first",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 34
+      },
+      "revId": "4aa4fcbaea377919006263731b1c2eb11f00e7c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
