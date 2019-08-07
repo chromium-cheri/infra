@@ -145,6 +145,18 @@ class CLPatchset(ndb.Model):
   patchset = ndb.IntegerProperty(indexed=True, required=True)
 
 
+class CoveragePercentage(ndb.Model):
+  """TODO"""
+
+  path = ndb.StringProperty(indexed=False, required=True)
+
+  total_lines = ndb.IntegerProperty(indexed=False, required=True)
+
+  covered_lines = ndb.IntegerProperty(indexed=False, required=True)
+
+  percentage = ndb.IntegerProperty(indexed=False, required=True)
+
+
 class PresubmitCoverageData(ndb.Model):
   """Represents the code coverage data of a change during presubmit."""
 
@@ -157,6 +169,14 @@ class PresubmitCoverageData(ndb.Model):
   # A list of file level coverage data for all the source files modified by the
   # this CL.
   data = ndb.JsonProperty(indexed=False, compressed=True, required=True)
+
+  # TODO
+  absolute_percentages = ndb.StructuredProperty(
+      CoveragePercentage, indexed=False, repeated=True)
+
+  # TODO
+  incremental_percentages = ndb.StructuredProperty(
+      CoveragePercentage, indexed=False, repeated=True)
 
   @classmethod
   def _CreateKey(cls, server_host, change, patchset):

@@ -11,6 +11,7 @@ import urllib2
 from common.findit_http_client import FinditHttpClient
 from gae_libs.caches import PickledMemCache
 from libs.cache_decorator import Cached
+from model.code_coverage import CoveragePercentage
 from services.code_coverage import diff_util
 
 # Mapping from metric names to detailed explanations, and one use case is to use
@@ -274,6 +275,9 @@ def RebasePresubmitCoverageDataBetweenPatchsets(
   change_details = _FetchChangeDetails(host, project, change)
   files_to_rebase = [line_data['path'][2:] for line_data in coverage_data_src]
 
+  print change_details
+  print files_to_rebase
+
   # TODO(crbug.com/910289): Parallelize the requests to get file content.
   files_content_src = _FetchFilesContentFromGerrit(
       host, project, change, patchset_src, files_to_rebase, change_details)
@@ -374,3 +378,113 @@ def _FetchFilesContentFromGerrit(host, project, change, patchset, file_paths,
     result.append(content)
 
   return result
+
+
+def CalculateAbsolutePercentages(coverage_data):
+  """TODO"""
+  results = []
+  for per_file_data in coverage_data:
+    covered_lines = 0
+    total_lines = 0
+    for range_data in per_file_data['lines']:
+      num_lines = range_data['last'] - range_data['first'] + 1
+      total_lines += num_lines
+      covered_lines += num_lines if range_data['count'] > 0 else 0
+
+    percentage = (100 * covered_lines) / total_lines
+    results.append(
+        CoveragePercentage(
+            path=per_file_data['path'],
+            total_lines=total_lines,
+            covered_lines=covered_lines,
+            percentage=percentage))
+
+  return results
+
+
+def CalculateIncrementalPercentages(host, project, change, patchset,
+                                    coverage_data):
+  """TODO
+
+  TOOD: test total lines 0.
+  """
+  change_details = _FetchChangeDetails(host, project, change)
+  diff = _FetchDiffForPatchset(host, project, change, patchset, change_details)
+  added_lines = diff_util.parse_added_line_num_from_unified_diff(
+      diff.splitlines())
+
+  results = []
+  for per_file_data in coverage_data:
+    path = per_file_data['path'][2:]
+    if path not in added_lines:
+      continue
+
+    covered_lines = 0
+    total_lines = 0
+    for range_data in per_file_data['lines']:
+      for line_num in range(range_data['first'], range_data['last'] + 1):
+        if line_num not in added_lines[path]:
+          continue
+
+        total_lines += 1
+        covered_lines += 1 if range_data['count'] > 0 else 0
+
+    percentage = (100 * covered_lines) / total_lines
+    results.append(
+        CoveragePercentage(
+            path=per_file_data['path'],
+            total_lines=total_lines,
+            covered_lines=covered_lines,
+            percentage=percentage))
+
+  return results
+
+
+def _FetchDiffForPatchset(host, project, change, patchset, change_details):
+  """TODO
+
+  Fetches the list of files modified, added or deleted by a patchset.
+
+  Args:
+    host (str): The url of the host.
+    project (str): The project name.
+    change (int): The change number.
+    patchset (int): The patchset number.
+    change_details (dict): The format conforms to the ChangeInfo object:
+                           https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#change-info
+
+  Returns:
+    A list of dict that conforms to the FileInfo object:
+    https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#file-info
+
+  """
+  patchset_revision = _GetPatchsetRevision(patchset, change_details)
+  url_template = 'https://%s/changes/%s/revisions/%s/patch'
+  url = url_template % (host, _GetChangeId(project, change), patchset_revision)
+  status_code, response, _ = FinditHttpClient().Get(url)
+  if status_code != 200:
+    raise RuntimeError(
+        'Failed to get change details with status code: %d' % status_code)
+
+  return base64.b64decode(response)
+
+
+def _GetPatchsetRevision(patchset, change_details):
+  """Gets the corresponding revision of a given patchset.
+
+  Args:
+    patchset (int): The patchset number.
+    change_details (dict): The format conforms to the ChangeInfo object:
+                           https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#change-info
+
+  Returns:
+    Returns a string representing the revision if found in the change details,
+    otherwise, a runtime error is raised.
+  """
+  for revision, value in change_details['revisions'].iteritems():
+    if patchset == value['_number']:
+      return revision
+
+  raise RuntimeError(
+      'Patchset %d is not found in the returned change details: %s' %
+      (patchset, json.dumps(change_details)))
