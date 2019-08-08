@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e61ec34e_ecc5d93b",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/targets.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-08T11:53:12Z",
+      "side": 0,
+      "message": "I guess that the original intent of this code is to always return false if the Target classes(schemas) of two objects are different, whether they happen to have the same set of fields or not.\n\nShouldn\u0027t we keep carrying this check?",
+      "range": {
+        "startLine": 44,
+        "startChar": 4,
+        "endLine": 45,
+        "endChar": 18
+      },
+      "revId": "16f1639e3fbaf3351fade896b04501bb00ee693d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

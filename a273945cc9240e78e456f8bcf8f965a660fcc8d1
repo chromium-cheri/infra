@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c156d3bc_fff0f095",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/targets.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-08T11:53:12Z",
+      "side": 1,
+      "message": "if this method was placed above update(), like the original location, then the diff output for both update() and to_dict() would be smaller and easier to follow.",
+      "range": {
+        "startLine": 38,
+        "startChar": 0,
+        "endLine": 40,
+        "endChar": 63
+      },
+      "revId": "a273945cc9240e78e456f8bcf8f965a660fcc8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3ad9b9c2_72aaafe8",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/targets.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-08T11:53:12Z",
+      "side": 1,
+      "message": "Because this __eq__() no longer checks the types, it becomes possible that self._fields is a subset of other._fields, but this __eq__() would return true.",
+      "range": {
+        "startLine": 43,
+        "startChar": 11,
+        "endLine": 45,
+        "endChar": 42
+      },
+      "revId": "a273945cc9240e78e456f8bcf8f965a660fcc8d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
