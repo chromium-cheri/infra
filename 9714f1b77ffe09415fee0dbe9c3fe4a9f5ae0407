@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "74b2f4b5_a69704b6",
+        "filename": "appengine/monorail/templates/tracker/web-components-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T18:11:21Z",
+      "side": 1,
+      "message": "It looks a bit odd to have twp \"View on old UI\" links: https://screenshot.googleplex.com/Mc7riADuoKs.png \n\nI think it\u0027d be best to stick with the one in master-footer-shared: https://cs.chromium.org/chromium/infra/appengine/monorail/templates/framework/master-footer-shared.ezt?q\u003dmaster-footer-sha\u0026sq\u003dpackage:chromium\u0026g\u003d0\u0026l\u003d4 \n\nI think it\u0027s okay to have the \"View in old UI\" link in a different place from the new one.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 0
+      },
+      "revId": "9714f1b77ffe09415fee0dbe9c3fe4a9f5ae0407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a97323ab_4d47c297",
+        "filename": "appengine/monorail/tracker/webcomponentspage.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T18:11:21Z",
+      "side": 1,
+      "message": "Nit: A bit of an edge case but maybe /list_new with /list, just in case someone has a query that has \"list_new\" in it or something similar.",
+      "range": {
+        "startLine": 45,
+        "startChar": 45,
+        "endLine": 45,
+        "endChar": 53
+      },
+      "revId": "9714f1b77ffe09415fee0dbe9c3fe4a9f5ae0407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
