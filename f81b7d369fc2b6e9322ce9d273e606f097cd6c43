@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "f95eb2a3_f2561520",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T01:44:08Z",
+      "side": 1,
+      "message": "Nit: empty comment?",
+      "revId": "f81b7d369fc2b6e9322ce9d273e606f097cd6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeaae2ef_3794adda",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T01:44:08Z",
+      "side": 1,
+      "message": "Nit: since th {} has no-wrap already, can this class be deleted?",
+      "revId": "f81b7d369fc2b6e9322ce9d273e606f097cd6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e498d37_99e33193",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T01:44:08Z",
+      "side": 1,
+      "message": "Does this style do anything?",
+      "revId": "f81b7d369fc2b6e9322ce9d273e606f097cd6c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
