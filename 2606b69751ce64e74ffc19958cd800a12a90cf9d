@@ -16,6 +16,24 @@
       "revId": "2606b69751ce64e74ffc19958cd800a12a90cf9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd8ee7b1_99344c77",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-flipper/mr-flipper.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T19:17:15Z",
+      "side": 1,
+      "message": "Thanks for reporting this! Filed an issue for this: http://crbug.com/monorail/6118",
+      "parentUuid": "89fa7b0f_0fc47c55",
+      "revId": "2606b69751ce64e74ffc19958cd800a12a90cf9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
