@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "89fa7b0f_0fc47c55",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/mr-flipper/mr-flipper.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-08T19:13:00Z",
+      "side": 1,
+      "message": "I saw this in the console a few times while testing.  Maybe because I navigated away without waiting for the request to finish or something.  It would be good to investigate further to see if we need to track an issue for it.",
+      "revId": "2606b69751ce64e74ffc19958cd800a12a90cf9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
