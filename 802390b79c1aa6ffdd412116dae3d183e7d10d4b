@@ -1,0 +1,361 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8b9f90ed_cc0362c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "ipc_pubsub: add pubsub wrapper and implement Subscribe",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ef00dbe_bf974c2d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "newline between paragraphs.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2d8a1d23_59ed4ff6",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/publish.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "Unrelated to this CL, drop.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4514d78c_50225119",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "add space before ID, period at end of sentence. Period at end of sentence for other docstrings too.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4fa8aab7_6e2e1a5a",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "add period at end of sentence",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "080f756c_d5c4583b",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "Naming nit: this function takes a receiver (or a subscription) and returns a channel, so clearer name would be ReceiveToChannel\n\nWill need to be turned to exported function to satisfy later comments in this file.\n\nOtherwise, LGTM.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3c11691_99f06b89",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "This method includes logic about filtering and ACK\u0027ing of messages; pubsublib\u0027s purpose is supposed to be merely to wrap pubsub in a generic testable interface.\n\nSo, while this function now LGTM in terms of logic and behavior, I think it belongs in the subscribe package, not pubsublib.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f1aa672_cbcff317",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "This should also move to the subscribe command, its unrelated to adding a thin abstraction layer around pubsub messages.\n\nNaming nit: PubsubSubscribe stutters a lot, and Subscribe is becoming an overloaded term now, easily confused with client.Subscription.\n\nRename to something like ReadMessages.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "071c6d96_c478b83a",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "When you receive a readonly channel from an asynchronous function, one of the promises you make is to consume everything that it emits (otherwise, it may deadlock or leave hanging goroutines). The standard way to accomplish this here would be\n\ndefer go func() {\n  for range ch {}\n}()\n\nThis ensures that after you are done with ch, you will consume all items from it until it closes, without blocking return from PubsubSubscribe.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c91fe90_e6d75295",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "this is might give unpredictable results, for instance if f is {\"key\": \"\"} then even with len(a) \u003d\u003d 0 the filter below would match.\n\nI think that the latter is actually WAI? If so, drop these two optimization ifs, and just rely on the loop you have.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dbcc178b_ca072866",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "when the ultimate size of a slice is known as in this case, simpler to avoid all the appends with\n\nlst :\u003d make([][]byte, len(m))\nfor i, v :\u003d range m {\n  lst[i] \u003d v.Body()\n}",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "907c8ae6_f0921396",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "boilerplate required.\n\ndon\u0027\u0027t use camelCase file names; rename to for instance read_test; or, just fold into existing test package.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "17471b9a_dfdfede8",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "You don\u0027t need this channel; just drop it and replace the loop on :27 with |for _, m :\u003d range input|",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "51101106_b73bd4df",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "this should return ctx.Err()",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4eecc0ef_3e813b27",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "increment a counter here, then outside the loop assert that the counter \u003d\u003d 1, to test that you actually read the expected number of messages.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73b218d9_29617164",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/subscribe_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "I still prefer that this function return a channel, rather than accept one that it closes (which is a bit of an ownership violation).\n\nAlso, if you make this function variadic |inputMessage( ms ...Message)| then that will simplify several of your call sites, as you won\u0027t need to create a slice in them.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd4e95d1_d28d9acf",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/subscribe_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "msg1 :\u003d \u0026dummyMessage{....\n\nsame for other messages\n\nThen 6you can drop all those repeated address-ofs on :75.\n\nDitto on other tests.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7e2aa483_8f463358",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/subscribe_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "drop \"normal thing happened\" from logs, especially in unit tests where normal thing will always happen (otherwise CLs couldn\u0027t land).",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95b4ddca_547e686a",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/subscribe_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "in tests where strings start to have some functional meaning, and distinction between strings becomes relevant to the test, it\u0027s easier to read if the strings themselves describe their relevance to the test\n\ne.g.\n\n\"required_key\": \"required_value\",",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f70427a_e12a7fdf",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/subscribe_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "\"rejected message body\"",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2516741_8a9de1d1",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/subscribe_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:27:31Z",
+      "side": 1,
+      "message": "\"irrelevant_key\": \"irrelevant_value\"",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
