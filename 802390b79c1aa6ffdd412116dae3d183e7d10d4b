@@ -138,6 +138,23 @@
     },
     {
       "key": {
+        "uuid": "43816acf_bb778c4c",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-08T00:31:21Z",
+      "side": 1,
+      "message": "change to if len(storedMessage) \u003d\u003d messageCount; and move directly below the opening of the for loop i.e. line 91.\n\nThen this function automatically behaves correctly for messageCount \u003d 0.",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "1f1aa672_cbcff317",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
         "patchSetId": 7
