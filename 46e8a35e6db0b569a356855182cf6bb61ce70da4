@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fc8b3633_c6a605a0",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-08T22:59:27Z",
+      "side": 1,
+      "message": "Can you tweak how these sentences are filled/broken up?\n\nThe sentence lengths here are unfortunately bad.\n\nI think you can use a shorter line length so they read more naturally.",
+      "revId": "46e8a35e6db0b569a356855182cf6bb61ce70da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1cd57068_27b9c742",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-08T22:59:27Z",
+      "side": 1,
+      "message": "These function names are uncomfortably long.\n\nSchedulableLabels can just be Labels as this is statically typed and we rarely/never need to work with non-schedulable labels.\n\nI think we can use another word for Canonicalize.  I think Sort is fine, or Clean.",
+      "range": {
+        "startLine": 119,
+        "startChar": 5,
+        "endLine": 119,
+        "endChar": 34
+      },
+      "revId": "46e8a35e6db0b569a356855182cf6bb61ce70da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "328debe0_eeccf514",
+        "filename": "go/src/infra/libs/skylab/inventory/inventory.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-08T22:59:27Z",
+      "side": 1,
+      "message": "The \"and\" is a code smell (a function doing multiple things).\n\nIt\u0027s especially bad since we\u0027re combining a mutation and a functional query.\n\nI don\u0027t think it\u0027s too much to ask for the callers to just do SortLabels() then proto.Equal themselves.\n\nThe sort/clean is useful to define here for reuse and testing.  I don\u0027t think this \"sortAndEqual\" is useful.",
+      "range": {
+        "startLine": 161,
+        "startChar": 34,
+        "endLine": 161,
+        "endChar": 43
+      },
+      "revId": "46e8a35e6db0b569a356855182cf6bb61ce70da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
