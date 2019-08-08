@@ -646,6 +646,12 @@ class Servlet(webapp2.RequestHandler):
     logout_url_goto_home = users.create_logout_url('/')
     version_base = _VersionBaseURL(mr.request)
 
+    is_grid = ''
+    old_url = ''
+    if mr.mode == 'grid':
+      is_grid = 'is_grid'
+      old_url = self.request.url.replace('list_new', 'list')
+
     base_data = {
         # EZT does not have constants for True and False, so we pass them in.
         'True': ezt.boolean(True),
@@ -756,6 +762,9 @@ class Servlet(webapp2.RequestHandler):
         'other_ui_path': None,
 
         'is_member': ezt.boolean(False),
+
+        'old_url': old_url,
+        'is_grid': is_grid,
         }
 
     if mr.project:

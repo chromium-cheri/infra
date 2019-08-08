@@ -151,6 +151,8 @@ class IssueList(servlet.Servlet):
     # grid view.
     user_hotlists = self.services.features.GetHotlistsByUserID(
         mr.cnxn, mr.auth.user_id)
+    old_ui_url = self.request.url
+    new_ui_url = old_ui_url.replace('list', 'list_new')
     page_data.update({
         'issue_tab_mode': 'issueList',
         'pagination': pipeline.pagination,
@@ -175,6 +177,7 @@ class IssueList(servlet.Servlet):
         'add_local_ids': '',
         'placeholder': '',
         'col_spec': '',
+        'new_ui_url': new_ui_url,
     })
 
     return page_data

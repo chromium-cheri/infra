@@ -1,6 +1,11 @@
 [# This template displays the part of the footer used by both web components and EZT pages. ]
 
 <div id="footer">
+[if-any is_grid]
+<a href=[old_url]>
+  View in old UI
+</a>
+[else]
   [if-any other_ui_path]
   <a href="/p/[projectname]/[other_ui_path]?id=[local_id]">
     [is other_ui_path "issues/detail_ezt"]
@@ -10,6 +15,7 @@
     [end]
   </a>
   [end]
+[end]
   <a href="https://bugs.chromium.org/p/monorail/adminIntro" title="Monorail [app_version]">About Monorail</a>
   <a href="https://chromium.googlesource.com/infra/infra/+/master/appengine/monorail/doc/release-notes.md">Release Notes</a>
   <a href="https://bugs.chromium.org/p/monorail/issues/entry" target="_blank">Feedback on Monorail</a>
