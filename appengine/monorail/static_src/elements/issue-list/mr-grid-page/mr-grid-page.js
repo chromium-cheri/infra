@@ -108,7 +108,6 @@ export class MrGridPage extends connectStore(LitElement) {
         text-align: center;
         padding-top: 2em;
       }
-    `;
   }
 };
 customElements.define('mr-grid-page', MrGridPage);
