@@ -16,6 +16,24 @@
       "revId": "dd065020672b82e9ae1eed1098af8c4e661453fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "14265a74_148e326b",
+        "filename": "appengine/monorail/features/dateaction.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-08T16:17:18Z",
+      "side": 1,
+      "message": "I like the writeup in issue 5897.  So, I\u0027ll just keep that one open after this CL lands.",
+      "parentUuid": "b203224e_7e8cccf7",
+      "revId": "dd065020672b82e9ae1eed1098af8c4e661453fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
