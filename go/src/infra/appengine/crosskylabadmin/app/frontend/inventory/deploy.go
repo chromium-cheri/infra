@@ -78,10 +78,14 @@ func (is *ServerImpl) DeployDut(ctx context.Context, req *fleet.DeployDutRequest
 	actions := req.GetActions()
 	options := req.GetOptions()
 
-	for _, specs := range allSpecs {
+	if len(allSpecs) <= 1 {
+		specs := allSpecs[0]
 		ds := deployDUT(ctx, s, sc, attemptID, specs, actions, options)
 		updateDeployStatusIgnoringErrors(ctx, attemptID, ds)
+		return &fleet.DeployDutResponse{DeploymentId: attemptID}, nil
 	}
+	ds := deployManyDUTs(ctx, s, sc, attemptID, allSpecs, actions, options)
+	updateDeployStatusIgnoringErrors(ctx, attemptID, ds)
 	return &fleet.DeployDutResponse{DeploymentId: attemptID}, nil
 }
 
@@ -245,6 +249,35 @@ func deployDUT(ctx context.Context, s *gitstore.InventoryStore, sc clients.Swarm
 	return ds
 }
 
+// deploy many DUTs simultaneously.
+func deployManyDUTs(ctx context.Context, s *gitstore.InventoryStore, sc clients.SwarmingClient, attemptID string, nds []*inventory.CommonDeviceSpecs, a *fleet.DutDeploymentActions, o *fleet.DutDeploymentOptions) *deploy.Status {
+	var mainErr error
+	ds := &deploy.Status{Status: fleet.GetDeploymentStatusResponse_DUT_DEPLOYMENT_STATUS_IN_PROGRESS}
+	ds.ChangeURL, mainErr = addManyDUTsToFleet(ctx, s, nds, o.GetAssignServoPortIfMissing())
+	if mainErr != nil {
+		failDeployStatus(ctx, ds, fmt.Sprintf("failed to add DUT(s) to fleet: %s", mainErr))
+		return ds
+	}
+	// TODO(gregorynisbet): make sure this completes quickly!
+	// We risk timing out if we have to do too much work per DUT to prepare it.
+	// We overwrite ds.TaskID every loop iteration. What is the right way to
+	// have more than one TaskID in a deploy.Status?
+	for _, nd := range nds {
+		taskID, err := scheduleDUTPreparationTask(ctx, sc, nd.GetId(), a)
+		ds.TaskID = taskID
+		if err != nil {
+			if mainErr == nil {
+				mainErr = err
+			}
+		}
+	}
+	if mainErr != nil {
+		failDeployStatus(ctx, ds, fmt.Sprintf("failed to create deploy task: %s", mainErr))
+		return ds
+	}
+	return ds
+}
+
 // addDUTToFleet adds a new DUT with given specs to the inventory and assigns
 // it to a drone.
 //
@@ -292,6 +325,79 @@ func addDUTToFleet(ctx context.Context, s *gitstore.InventoryStore, nd *inventor
 	}
 
 	err := retry.Retry(ctx, transientErrorRetries(), f, retry.LogCallback(ctx, "addDUTToFleet"))
+	return respURL, err
+}
+
+func addManyDUTsToFleet(
+	ctx context.Context,
+	s *gitstore.InventoryStore,
+	nds []*inventory.CommonDeviceSpecs,
+	pickServoPort bool,
+) (string, error) {
+	var respURL string
+	// TODO(gregorynisbet) -- report more than just the first error
+	//                     -- What more information should we add?
+	//                     -- total # of DUTs with at least one failure?
+	f := func() error {
+		var mainErr error
+		var hostnames []string
+		ndPtrToNewID := make(map[*inventory.CommonDeviceSpecs]string)
+		// TODO(gregorynisbet) -- is it safe to hoist this outside the for loop?
+		c := newGlobalInvCache(ctx, s)
+		for _, nd := range nds {
+			// Clone device specs before modifications so that changes don't leak
+			// across retries.
+			d := proto.Clone(nd).(*inventory.CommonDeviceSpecs)
+
+			if err := s.Refresh(ctx); err != nil {
+				if mainErr == nil {
+					mainErr = errors.Annotate(err, "add dut to fleet").Err()
+				}
+			}
+
+			hostname := d.GetHostname()
+			hostnames = append(hostnames, hostname)
+			if _, ok := c.hostnameToID[hostname]; ok {
+				if mainErr != nil {
+					mainErr = errors.Reason("dut with hostname %s already exists", hostname).Err()
+				}
+			}
+
+			if pickServoPort && !hasServoPortAttribute(d) {
+				if err := assignNewServoPort(s.Lab.Duts, d); err != nil {
+					if mainErr != nil {
+						mainErr = errors.Annotate(err, "add dut to fleet").Err()
+					}
+				}
+			}
+
+			id := addDUTToStore(s, d)
+			ndPtrToNewID[nd] = id
+			// TODO(ayatane): Implement this better than just regenerating the cache.
+			c = newGlobalInvCache(ctx, s)
+			if _, err := assignDUT(ctx, c, id); err != nil {
+				if mainErr != nil {
+					mainErr = errors.Annotate(err, "add dut to fleet").Err()
+				}
+			}
+		}
+		if mainErr != nil {
+			return mainErr
+		}
+		url, err := s.Commit(ctx, fmt.Sprintf("Add %d new DUT(s) : %s ...", len(hostnames), hostnames[0]))
+		if err != nil {
+			return errors.Annotate(err, "add dut to fleet").Err()
+		}
+
+		respURL = url
+		for _, nd := range nds {
+			id := ndPtrToNewID[nd]
+			nd.Id = &id
+		}
+		return nil
+	}
+
+	err := retry.Retry(ctx, transientErrorRetries(), f, retry.LogCallback(ctx, "addManyDUTsToFleet"))
 	return respURL, err
 }
 
@@ -361,6 +467,7 @@ func findFreePort(used []int) (int, error) {
 	return -1, errors.Reason("no free valid ports").Err()
 }
 
+// TODO(gregorynisbet) -- remove this function
 // addDUTToStore adds a new DUT with the given specs to the store.
 //
 // This function returns a new ID for the added DUT.
@@ -377,6 +484,29 @@ func addDUTToStore(s *gitstore.InventoryStore, nd *inventory.CommonDeviceSpecs) 
 		Common: nd,
 	})
 	return id
+}
+
+// addDUTToStore adds a new DUT with the given specs to the store.
+//
+// This function returns a new ID for the added DUT.
+func addManyDUTsToStore(
+	s *gitstore.InventoryStore,
+	nds []*inventory.CommonDeviceSpecs,
+) []string {
+	// TODO(crbug/912977) DUTs under deployment are not marked specially in the
+	// inventory yet. This causes two problems:
+	// - Another admin task (say repair) may get scheduled on the new bot
+	//   before the deploy task we create.
+	// - If the deploy task fails, the DUT will still enter the fleet, but may
+	//   not be ready for use.
+	ids := make([]string, len(nds))
+	for i, nd := range nds {
+		ids[i] = uuid.New().String()
+		s.Lab.Duts = append(s.Lab.Duts, &inventory.DeviceUnderTest{
+			Common: nd,
+		})
+	}
+	return ids
 }
 
 // scheduleDUTPreparationTask schedules a Skylab DUT preparation task.
