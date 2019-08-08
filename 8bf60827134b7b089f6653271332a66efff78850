@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fbcc491e_d4a9b35d",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/targets.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-08T13:08:20Z",
+      "side": 1,
+      "message": "If the type of a Target field value is none of the supported types, wouldn\u0027t it be reasonable to raise an exception instead of silently skipping to include the value in the generated proto?\n\nThe target field values can be updated, via update(), and there is no guarantee that the types of the target field values, updated via update(), will match with the types annotated in the @attr.s-decorated class.",
+      "range": {
+        "startLine": 150,
+        "startChar": 6,
+        "endLine": 156,
+        "endChar": 62
+      },
+      "revId": "8bf60827134b7b089f6653271332a66efff78850",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
