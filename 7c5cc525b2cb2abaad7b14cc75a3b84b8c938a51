@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a94c439_73b4ee7c",
+        "filename": "appengine/monorail/templates/tracker/web-components-page.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T18:51:09Z",
+      "side": 1,
+      "message": "Nit: \"View in the old UI\"? Just for consistent casing with other similar links we\u0027ve made.",
+      "range": {
+        "startLine": 21,
+        "startChar": 6,
+        "endLine": 21,
+        "endChar": 20
+      },
+      "revId": "7c5cc525b2cb2abaad7b14cc75a3b84b8c938a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "030587f3_8c26b217",
+        "filename": "appengine/monorail/tracker/issuelist.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T18:51:09Z",
+      "side": 1,
+      "message": "Nit: I think is_grid might not be necessary for this particular Servlet since \u0027grid_mode\u0027 already exists. (is_grid is still important for webcomponentspage.py though)",
+      "range": {
+        "startLine": 168,
+        "startChar": 8,
+        "endLine": 168,
+        "endChar": 53
+      },
+      "revId": "7c5cc525b2cb2abaad7b14cc75a3b84b8c938a51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
