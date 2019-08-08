@@ -2,6 +2,7 @@
 # Use of this source code is governed by a BSD-style license that can be
 # found in the LICENSE file.
 
+import attr
 import unittest
 
 from infra_libs.ts_mon.common import targets
@@ -119,6 +120,51 @@ class TaskTargetTest(unittest.TestCase):
 
   def test_update_nonexistent_field(self):
     target = targets.TaskTarget('serv', 'job', 'reg', 'host')
+    # Simulate a bug: exporting a non-existent field.
+    target._fields += ('bad',)
+    with self.assertRaises(AttributeError):
+      target.update({'bad': 'boo'})
+
+
+@attr.s
+class MyFields(object):
+  s = attr.ib(type=str)
+  i = attr.ib(type=int)
+  b = attr.ib(type=bool)
+
+
+class CustomSchemaTest(unittest.TestCase):
+
+  def test_populate_target(self):
+    pb = metrics_pb2.MetricsCollection()
+    t = targets.CustomSchema(MyFields(s='abc', i=123, b=True))
+    t.populate_target_pb(pb)
+    self.assertEquals(pb.root_labels[0].key, 's')
+    self.assertEquals(pb.root_labels[0].string_value, 'abc')
+    self.assertEquals(pb.root_labels[1].key, 'i')
+    self.assertEquals(pb.root_labels[1].int64_value, 123)
+    self.assertEquals(pb.root_labels[2].key, 'b')
+    self.assertEquals(pb.root_labels[2].bool_value, True)
+
+  def test_update_to_dict(self):
+    target = targets.CustomSchema(MyFields(s="abc", i=123, b=True))
+    self.assertEqual({
+      's': 'abc',
+      'i': 123,
+      'b': True}, target.to_dict())
+    target.update({'s': 'def', 'i': 456, 'b': False})
+    self.assertEqual({
+      's': 'def',
+      'i': 456,
+      'b': False}, target.to_dict())
+
+  def test_update_private_field(self):
+    target = targets.CustomSchema(MyFields(s="abc", i=123, b=True))
+    with self.assertRaises(AttributeError):
+      target.update({'realm': 'boo'})
+
+  def test_update_nonexistent_field(self):
+    target = targets.CustomSchema(MyFields(s="abc", i=123, b=True))
     # Simulate a bug: exporting a non-existent field.
     target._fields += ('bad',)
     with self.assertRaises(AttributeError):
