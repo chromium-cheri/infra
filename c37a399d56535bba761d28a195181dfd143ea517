@@ -22,6 +22,30 @@
       "revId": "c37a399d56535bba761d28a195181dfd143ea517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b52f8c66_bf350056",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-08T17:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a02388b_385ba425",
+      "range": {
+        "startLine": 300,
+        "startChar": 4,
+        "endLine": 300,
+        "endChar": 45
+      },
+      "revId": "c37a399d56535bba761d28a195181dfd143ea517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
