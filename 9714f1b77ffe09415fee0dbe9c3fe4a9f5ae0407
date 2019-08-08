@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "8d71adb0_a2f8db53",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-controls-bottom.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T18:18:03Z",
+      "side": 1,
+      "message": "Nit: So far we\u0027ve been using sentence casing for View in new UI/old UI links. ie\" \"View in new UI\" \n\nAlso, either way is fine, but since this is a beta meant to encourage people to try out the new view, you can use more excited language if you want. ie: \"Try out the new grid view!\"",
+      "range": {
+        "startLine": 4,
+        "startChar": 12,
+        "endLine": 4,
+        "endChar": 26
+      },
+      "revId": "9714f1b77ffe09415fee0dbe9c3fe4a9f5ae0407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "74b2f4b5_a69704b6",
         "filename": "appengine/monorail/templates/tracker/web-components-page.ezt",
         "patchSetId": 1
