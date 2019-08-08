@@ -28,6 +28,7 @@ import (
 	lflag "go.chromium.org/luci/common/flag"
 
 	"infra/cmd/skylab/internal/site"
+	"infra/libs/skylab/common/errctx"
 	"infra/libs/skylab/swarming"
 )
 
@@ -177,11 +178,11 @@ func prompt(s string) bool {
 	return answer == "y" || answer == "Y"
 }
 
-func withTimeout(ctx context.Context, timeoutMins int) (context.Context, context.CancelFunc) {
+func maybeWithTimeout(ctx context.Context, timeoutMins int) (context.Context, func(error)) {
 	if timeoutMins >= 0 {
-		return context.WithTimeout(ctx, time.Duration(timeoutMins)*time.Minute)
+		return errctx.WithTimeout(ctx, time.Duration(timeoutMins)*time.Minute, fmt.Errorf("reached wait timeout"))
 	}
-	return context.WithCancel(ctx)
+	return errctx.WithCancel(ctx)
 }
 
 // printTaskInfo displays a list of user-friendly list of tasks (with a given
