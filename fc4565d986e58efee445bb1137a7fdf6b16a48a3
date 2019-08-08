@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "97bc4317_10be29be",
+        "filename": "appengine/monorail/framework/servlet.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T02:37:44Z",
+      "side": 1,
+      "message": "Servlet is the base class for every servlet on monorail,  not just the new grid page. This should be moved to the specific servlet that serves mr-app/ the new grid page, not all servlets.",
+      "revId": "fc4565d986e58efee445bb1137a7fdf6b16a48a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d45af71_13a84cf2",
+        "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T02:37:44Z",
+      "side": 1,
+      "message": "I think this will also display the \"view in the old UI\" link in the old grid view as well",
+      "revId": "fc4565d986e58efee445bb1137a7fdf6b16a48a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "279db92f_29d53756",
+        "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T02:37:44Z",
+      "side": 1,
+      "message": "Nit: indent code inside this statement",
+      "revId": "fc4565d986e58efee445bb1137a7fdf6b16a48a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a8b0e63d_d65f158e",
+        "filename": "appengine/monorail/templates/framework/master-footer-shared.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T02:37:44Z",
+      "side": 1,
+      "message": "Nit: add a TODO to unify this with other_ui_path",
+      "revId": "fc4565d986e58efee445bb1137a7fdf6b16a48a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "13d7546b_67050703",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-controls-bottom.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-08T02:37:44Z",
+      "side": 1,
+      "message": "What does this link look like? Would it make sense to apply styles to center it/add margins?",
+      "revId": "fc4565d986e58efee445bb1137a7fdf6b16a48a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
