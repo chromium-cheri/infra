@@ -68,6 +68,30 @@
       "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43de309e_12cb8caa",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T20:49:42Z",
+      "side": 1,
+      "message": "actually, no need to turn it into a dict. A list is fine\n\n  coverage_data \u003d [\n    d for d in coverage_data_src.iteritems()\n    if d[\u0027path\u0027][2:] in patchset_dest_files  # boom, filtering just once\n  ]",
+      "parentUuid": "1ed5c436_3d1ac34a",
+      "range": {
+        "startLine": 305,
+        "startChar": 5,
+        "endLine": 307,
+        "endChar": 14
+      },
+      "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
