@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "ed236bc6_d3642140",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-09T18:35:38Z",
+      "side": 1,
+      "message": "Is this supposed to be part of this CL?",
+      "revId": "6eb29829545e2561048365d7a8f03d2ecdc48dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc91ea44_abfe889c",
+        "filename": "appengine/monorail/static_src/monitoring/client-logger.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-09T18:35:38Z",
+      "side": 1,
+      "message": "Should these be separate lines?",
+      "revId": "6eb29829545e2561048365d7a8f03d2ecdc48dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
