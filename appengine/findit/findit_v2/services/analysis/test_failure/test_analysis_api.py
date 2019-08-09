@@ -88,7 +88,7 @@ class TestAnalysisAPI(AnalysisAPI):
   def _CreateFailureAnalysis(
       self, luci_project, context, build, last_passed_gitiles_id,
       last_passed_commit_position, first_failed_commit_position,
-      rerun_builder_id, test_failure_keys):
+      rerun_builder_id, test_failure_keys, suspected_commits):
     analysis = TestFailureAnalysis.Create(
         luci_project=luci_project,
         luci_bucket=build.builder.bucket,
@@ -102,7 +102,9 @@ class TestAnalysisAPI(AnalysisAPI):
         first_failed_gitiles_id=context.gitiles_id,
         first_failed_commit_position=first_failed_commit_position,
         rerun_builder_id=rerun_builder_id,
-        test_failure_keys=test_failure_keys)
+        test_failure_keys=test_failure_keys,
+        suspected_commits=suspected_commits,
+    )
     return analysis
 
   def _GetFailuresInAnalysis(self, analysis):

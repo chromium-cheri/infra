@@ -80,10 +80,14 @@ def AnalyzeCompileFailure(context, build, compile_steps):
         ' no need to start a new analysis.', build.id)
     return False
 
+  # Attempt finding suspected culprits.
+  suspects = project_api.GetSuspectedCulprits(context, build,
+                                              first_failures_in_current_build)
+
   # Start a new analysis to analyze the first time failures.
   analysis_api.SaveFailureAnalysis(project_api, context, build,
                                    failures_without_existing_group,
-                                   should_group_failures)
+                                   should_group_failures, suspects)
   analysis_api.RerunBasedAnalysis(context, build.id)
   return True
 

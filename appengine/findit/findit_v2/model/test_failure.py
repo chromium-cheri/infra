@@ -161,7 +161,8 @@ class TestFailureAnalysis(BaseFailureAnalysis, VersionedModel):
   def Create(cls, luci_project, luci_bucket, luci_builder, build_id,
              gitiles_host, gitiles_project, gitiles_ref, last_passed_gitiles_id,
              last_passed_commit_position, first_failed_gitiles_id,
-             first_failed_commit_position, rerun_builder_id, test_failure_keys):
+             first_failed_commit_position, rerun_builder_id, test_failure_keys,
+             suspected_commits):
     instance = super(TestFailureAnalysis, cls).Create(build_id)
 
     last_passed_commit = GitilesCommit(
@@ -185,6 +186,7 @@ class TestFailureAnalysis(BaseFailureAnalysis, VersionedModel):
     instance.first_failed_commit = first_failed_commit
     instance.rerun_builder_id = rerun_builder_id
     instance.test_failure_keys = test_failure_keys
+    instance.suspected_commits = suspected_commits
 
     return instance
 

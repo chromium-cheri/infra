@@ -136,7 +136,9 @@ class TestAnalysisAPITest(wf_testcase.TestCase):
         first_failed_gitiles_id=self.context.gitiles_id,
         first_failed_commit_position=6000005,
         rerun_builder_id='chromium/findit/findit-variables',
-        test_failure_keys=[self.test_failure_1.key, self.test_failure_2.key])
+        test_failure_keys=[self.test_failure_1.key, self.test_failure_2.key],
+        suspected_commits=[],
+    )
     self.analysis.Save()
 
     self.analysis_api = TestAnalysisAPI()

@@ -52,7 +52,9 @@ class CompileAnalysisTest(wf_testcase.TestCase):
         first_failed_gitiles_id=self.context.gitiles_id,
         first_failed_commit_position=65450,
         rerun_builder_id='chromeos/postsubmit/builder-bisect',
-        compile_failure_keys=[])
+        compile_failure_keys=[],
+        suspected_commits=[],
+    )
     self.analysis.Save()
 
     self.compile_step_name = 'compile'
@@ -371,7 +373,9 @@ class CompileAnalysisTest(wf_testcase.TestCase):
         first_failed_gitiles_id='git_hash',
         first_failed_commit_position=65450,
         rerun_builder_id='chromeos/postsubmit/builder-bisect',
-        compile_failure_keys=[])
+        compile_failure_keys=[],
+        suspected_commits=[],
+    )
     analysis.status = analysis_status.COMPLETED
     analysis.Save()
 
@@ -426,7 +430,9 @@ class CompileAnalysisTest(wf_testcase.TestCase):
         first_failed_gitiles_id='git_hash',
         first_failed_commit_position=65450,
         rerun_builder_id='chromeos/postsubmit/builder-bisect',
-        compile_failure_keys=[])
+        compile_failure_keys=[],
+        suspected_commits=[],
+    )
     analysis.status = analysis_status.RUNNING
     analysis.Save()
 

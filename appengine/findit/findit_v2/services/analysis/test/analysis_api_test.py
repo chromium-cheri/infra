@@ -143,7 +143,9 @@ class AnalysisAPITest(wf_testcase.TestCase):
         rerun_builder_id='chromium/findit/findit-variables',
         compile_failure_keys=[
             self.compile_failure_1.key, self.compile_failure_2.key
-        ])
+        ],
+        suspected_commits=[],
+    )
     self.analysis.Save()
 
     self.analysis_api = CompileAnalysisAPI()
