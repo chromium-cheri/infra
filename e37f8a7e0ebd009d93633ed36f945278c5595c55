@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "addc3b28_ca79d267",
+        "filename": "appengine/findit/findit_v2/model/base_failure_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T23:00:47Z",
+      "side": 1,
+      "message": "There is suspect_commit_key in atomic_failure, see https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/findit/findit_v2/model/atomic_failure.py;l\u003d57\n\nWith that I think this field should be removed?",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 0
+      },
+      "revId": "e37f8a7e0ebd009d93633ed36f945278c5595c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48ba2701_ff0472be",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T23:00:47Z",
+      "side": 1,
+      "message": "I\u0027m thinking for any future project that wants a heuristic analysis, our solution should be reused?\n\nIf so, will it make more sense if make heuristic analysis a part of analysis_api, and each project can have a config in projects.py to enable/disable it?\n\nI think the project specific logic could be the way of getting failure logs, etc.",
+      "range": {
+        "startLine": 84,
+        "startChar": 25,
+        "endLine": 84,
+        "endChar": 45
+      },
+      "revId": "e37f8a7e0ebd009d93633ed36f945278c5595c55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
