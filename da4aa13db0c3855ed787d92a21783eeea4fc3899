@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "6b42cff8_8feccd4c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "Ah, that makes sense. I will remove the elaborated description.",
+      "parentUuid": "f7cccf1c_d3ceb0dc",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dae09456_4258717d",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "5b8c7de2_281a07a5",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "That is a good point. Thanks for pointing this out.\n\nI created a default value for max_results. A results page has a limit of 10 MB. Based on the size of the disabled tests query ~100 MB and returns ~500,000 tests, if we set the default to 25,000 that is ~5 MB per page. This number makes sense to me based on the disabled test query, however I am open to suggestions.",
+      "parentUuid": "dae09456_4258717d",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 16
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3cbe5cf4_e71dcab7",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-09T16:22:48Z",
       "side": 1,
       "message": "I\u0027m confused by this function, are we changing the definition of this function from write to read?",
+      "range": {
+        "startLine": 237,
+        "startChar": 5,
+        "endLine": 237,
+        "endChar": 50
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aaac8ac_32f36d89",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "I actually hadn\u0027t changed the description because I had not changed the logic in this function. But I will say I think it could be better. I will give it some thought and address this concern in a following patch set if necessary.",
+      "parentUuid": "3cbe5cf4_e71dcab7",
       "range": {
         "startLine": 237,
         "startChar": 5,
@@ -117,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "ad86ec6a_db1ca4de",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "It is supposed to mean that if a job_id and a \"query\" are given, it will read results from the query corresponding to job_id rather than execute \"query\".\n\nI originally edited the message, but have since made this an assertion now and added a check for it in ExecuteQuery.",
+      "parentUuid": "97df3f2a_b575ce13",
+      "range": {
+        "startLine": 272,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 77
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "72a42322_d5c7f997",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -131,6 +227,24 @@
       "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2fdb953_986f967c",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72a42322_d5c7f997",
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -157,6 +271,30 @@
     },
     {
       "key": {
+        "uuid": "780f260c_db6e3e59",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fb6c8b3_6157c3b2",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 34
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4c64c74_97f91e73",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -177,6 +315,30 @@
       "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2bc8fd24_5c2f42a8",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4c64c74_97f91e73",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 9
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -203,6 +365,30 @@
     },
     {
       "key": {
+        "uuid": "49d55099_f254c5c9",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "Yes, you\u0027re right. Thank you for catching that! :)\nI had not included tests for ensuring optional parameters are passed in. I have now added test cases for situations like this.",
+      "parentUuid": "143c6916_024580ec",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 78
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f3db02ca_b9478da9",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -223,6 +409,30 @@
       "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b2b76240_5aabe402",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "Yikes. Fixed.",
+      "parentUuid": "f3db02ca_b9478da9",
+      "range": {
+        "startLine": 327,
+        "startChar": 5,
+        "endLine": 327,
+        "endChar": 35
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -249,6 +459,30 @@
     },
     {
       "key": {
+        "uuid": "288c1bdd_7a046ce0",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19a8f440_c002f50b",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 20
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cea0b550_92a7206f",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -269,6 +503,30 @@
       "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7f0b82b8_6051b544",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T17:12:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea0b550_92a7206f",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 26
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
