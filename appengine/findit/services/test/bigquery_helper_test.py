@@ -6,6 +6,8 @@ import json
 import mock
 import unittest
 
+from parameterized import parameterized
+
 from apiclient import discovery
 from oauth2client import appengine as gae_oauth2client
 from google.protobuf import json_format
@@ -248,134 +250,312 @@ class BigqueryHelperTest(unittest.TestCase):
     self.assertFalse(success)
     self.assertTrue(mock_client.tabledata().insertAll().execute.called)
 
-  @mock.patch.object(
-      bigquery_helper, '_RowsResponseToDicts', return_value=[{
-          'foo': 1
-      }])
-  def testBigqueryQueryRequest(self, _):
+  @parameterized.expand([
+      (None, None),
+      ([('name', 'type', 'value')], [{
+          'name': 'name',
+          'parameterType': {
+              'type': 'type'
+          },
+          'parameterValue': {
+              'value': 'value'
+          }
+      }]),
+  ])
+  def testRunBigQuery(self, parameters, expected_query_params):
     mock_client = mock.Mock()
     mock_client.jobs().query().execute.return_value = {
-        "totalRows": 1,
-        "jobComplete": True,
-        "schema": {
-            "fields": 'mock_fields'
+        "jobReference": {
+            "jobId": 'job_id'
         },
-        "rows": ["rows"]
     }
-    success, rows = bigquery_helper.QueryRequest(mock_client, 'project',
-                                                 'query')
-    self.assertTrue(mock_client.jobs().query().execute.called)
-    self.assertTrue(success)
-    self.assertEqual(len(rows), 1)
-
-  @mock.patch.object(
-      bigquery_helper, '_RowsResponseToDicts', return_value=[{
-          'foo': 1
-      }])
-  def testBigqueryPagedResults(self, _):
-    mock_client = mock.Mock()
-    mock_client.jobs().query().execute.return_value = {
-        "totalRows": 2,
-        "jobComplete": True,
-        "schema": {
-            "fields": 'mock_fields'
-        },
-        "rows": ["rows"],
-        "pageToken": "dummy page token",
-        "jobReference": {"jobId": "dummy job id"},
-    }
-    mock_client.jobs().getQueryResults().execute.return_value = {
-        "schema": {
-            "fields": 'mock_fields'
-        },
-        "rows": ["rows2"],
-    }
-    success, rows = bigquery_helper.QueryRequest(mock_client, 'project',
-                                                 'query')
-    self.assertTrue(mock_client.jobs().query().execute.called)
-    self.assertTrue(mock_client.jobs().getQueryResults().execute.called)
-    self.assertTrue(success)
-    self.assertEqual(len(rows), 2)
-
-  @mock.patch.object(
-      bigquery_helper, '_RowsResponseToDicts', return_value=[{
-          'foo': 1
-      }])
-  def testBigqueryPagedResultsError(self, _):
-    mock_client = mock.Mock()
-    mock_client.jobs().query().execute.return_value = {
-        "totalRows": 2,
-        "jobComplete": True,
-        "schema": {
-            "fields": 'mock_fields'
-        },
-        "rows": ["rows"],
-        "pageToken": "dummy page token",
-        "jobReference": {"jobId": "dummy job id"},
-    }
-    mock_client.jobs().getQueryResults().execute.return_value = {
-        "errors": ["error"],
-    }
-    success, rows = bigquery_helper.QueryRequest(mock_client, 'project',
-                                                 'query')
-    self.assertTrue(mock_client.jobs().query().execute.called)
-    self.assertTrue(mock_client.jobs().getQueryResults().execute.called)
-    self.assertFalse(success)
-    self.assertEqual(rows, [])
-
-  def testBigqueryQueryRequestIncomplete(self):
-    mock_client = mock.Mock()
-    mock_client.jobs().query().execute.return_value = {}
-    success, rows = bigquery_helper.QueryRequest(mock_client, 'project',
-                                                 'query')
-    self.assertTrue(mock_client.jobs().query().execute.called)
-    self.assertFalse(success)
-    self.assertEqual(rows, [])
-
-  def testBigqueryQueryRequestNoRows(self):
-    mock_client = mock.Mock()
-    mock_client.jobs().query().execute.return_value = {
-        'jobComplete': True,
-        'totalRows': '0'
-    }
-    success, rows = bigquery_helper.QueryRequest(mock_client, 'project',
-                                                 'query')
-    self.assertTrue(mock_client.jobs().query().execute.called)
-    self.assertTrue(success)
-    self.assertEqual(rows, [])
-
-  def testBigqueryQueryRequestWithErrors(self):
-    mock_client = mock.Mock()
-    mock_client.jobs().query().execute.return_value = {'errors': ['error']}
-    success, rows = bigquery_helper.QueryRequest(mock_client, 'project',
-                                                 'query')
-    self.assertTrue(mock_client.jobs().query().execute.called)
-    self.assertFalse(success)
-    self.assertEqual(rows, [])
-
-  def testBigqueryQueryRequestWithMissingFields(self):
-    mock_client = mock.Mock()
-    mock_client.jobs().query().execute.return_value = {}
-    success, rows = bigquery_helper.QueryRequest(mock_client, 'project',
-                                                 'query')
-    self.assertTrue(mock_client.jobs().query().execute.called)
-    self.assertFalse(success)
-    self.assertEqual(rows, [])
-
-  def testBigqueryQueryRequestWithParameters(self):
-    parameters = [('name', 'type', 'value')]
-    expected_query_params = [{
-        'name': 'name',
-        'parameterType': {
-            'type': 'type'
-        },
-        'parameterValue': {
-            'value': 'value'
-        }
-    }]
     self.assertEqual(expected_query_params,
                      bigquery_helper._GenerateQueryParameters(parameters))
-    self.assertIsNone(bigquery_helper._GenerateQueryParameters(None))
+    self.assertEqual(
+        'job_id',
+        bigquery_helper.RunBigQuery(mock_client, 'project', 'query',
+                                    expected_query_params))
+
+  @parameterized.expand([
+      # No page_token
+      (  # Job did not complete
+          {
+              'response': {
+                  "totalRows": 0,
+                  "jobComplete": False,
+              },
+              'return_value': (False, [], None),
+          },),
+      (  # No results
+          {
+              'response': {
+                  "totalRows": 0,
+                  "jobComplete": True,
+                  "schema": {
+                      "fields": 'mock_fields'
+                  },
+                  "rows": ["rows"]
+              },
+              'return_value': (True, [], None),
+          },),
+      (  # Missing Fields in Response
+          {
+              'response': {
+                  "totalRows": 1,
+                  "jobComplete": True,
+              },
+              'return_value': (False, [], None),
+          },),
+      (  # Errors in Response
+          {
+              'response': {
+                  "totalRows": 0,
+                  "errors": ['error'],
+                  "jobComplete": True,
+                  "schema": {
+                      "fields": 'mock_fields'
+                  },
+                  "rows": ["rows"]
+              },
+              'return_value': (False, [], None),
+          },),
+      (  # Success
+          {
+              'response': {
+                  "totalRows": 1,
+                  "jobComplete": True,
+                  "schema": {
+                      "fields": 'mock_fields'
+                  },
+                  "rows": ["rows"]
+              },
+              'return_value': (True, ["rows"], None),
+          },),
+      # Given page_token
+      (  # Success
+          {
+              'page_token': 'mock_page',
+              'response': {
+                  "totalRows": 1,
+                  "jobComplete": True,
+                  "pageToken": 'mock_next_page',
+                  "schema": {
+                      "fields": 'mock_fields'
+                  },
+                  "rows": ["rows"]
+              },
+              'return_value': (True, ["rows"], 'mock_next_page'),
+          },),
+      (  # Errors in response, fails
+          {
+              'page_token': 'page',
+              'response': {
+                  "totalRows": 0,
+                  "errors": ['error'],
+                  "jobComplete": True,
+                  "schema": {
+                      "fields": 'mock_fields'
+                  },
+                  "rows": ["rows"]
+              },
+              'return_value': (False, [], None),
+          },),
+  ])
+  @mock.patch.object(
+      bigquery_helper, '_RowsResponseToDicts', return_value=["rows"])
+  def testReadQueryResultsPage(self, cases, _):
+    mock_client = mock.Mock()
+    mock_client.jobs().getQueryResults(
+    ).execute.return_value = cases['response']
+    self.assertEqual(
+        cases['return_value'],
+        bigquery_helper.ReadQueryResultsPage(mock_client, 'project', 'job_id',
+                                             cases.get('page_token')))
+
+  @parameterized.expand([
+      (  # Success, 1 page
+          {
+              'query_results': [(True, ['rows1'], None),],
+              'expected_return': (True, ['rows1'])
+          },),
+      (  # Success, multiple pages
+          {
+              'query_results': [
+                  (True, ['rows1'], 'page'),
+                  (True, ['rows2'], None),
+              ],
+              'expected_return': (True, ['rows1', 'rows2'])
+          },),
+      (  # Fail, 1st page
+          {
+              'query_results': [(False, [], None),],
+              'expected_return': (False, [])
+          },),
+      (  # Fail, nth page
+          {
+              'query_results': [
+                  (True, ['rows1'], 'page'),
+                  (False, [], None),
+              ],
+              'expected_return': (False, [])
+          },),
+  ])
+  @mock.patch.object(bigquery_helper, 'RunBigQuery', return_value='job_id')
+  @mock.patch.object(bigquery_helper, 'ReadQueryResultsPage')
+  def testQueryRequest(self, cases, mock_get_results, *_):
+    mock_client = mock.Mock()
+    mock_get_results.side_effect = cases['query_results']
+    self.assertEqual(
+        cases['expected_return'],
+        bigquery_helper.QueryRequest(mock_client, 'project', 'query'))
+
+  @mock.patch.object(bigquery_helper, 'RunBigQuery', return_value='job_id')
+  @mock.patch.object(
+      bigquery_helper, 'ReadQueryResultsPage', return_value=(True, [], None))
+  def testQueryRequestOptionalArgs(self, mock_get_results, mock_run_query):
+    mock_client = mock.Mock()
+    bigquery_helper.QueryRequest(mock_client, 'project', 'query')
+    self.assertIn(None, mock_run_query.call_args[0])
+    self.assertIn(bigquery_helper._TIMEOUT_MS, mock_run_query.call_args[0])
+    self.assertIn(bigquery_helper._DEFAULT_MAX_RESULTS,
+                  mock_run_query.call_args[0])
+
+    self.assertIn(bigquery_helper._DEFAULT_MAX_RESULTS,
+                  mock_get_results.call_args[0])
+    bigquery_helper.QueryRequest(mock_client, 'project', 'query', 'params', 0,
+                                 0)
+    self.assertNotIn(None, mock_run_query.call_args[0])
+    self.assertNotIn(bigquery_helper._TIMEOUT_MS, mock_run_query.call_args[0])
+    self.assertNotIn(bigquery_helper._DEFAULT_MAX_RESULTS,
+                     mock_run_query.call_args[0])
+    self.assertNotIn(bigquery_helper._DEFAULT_MAX_RESULTS,
+                     mock_get_results.call_args[0])
+
+  @parameterized.expand([
+      (  # Run query, successfully return 1st page
+          {
+              'runbigquery_call_count': 1,
+              'query': 'mock_query',
+              'query_results': (True, ['rows1'], 'mock_next_page'),
+              'expected_return': (True, ['rows1'], 'mock_job', 'mock_next_page')
+          },),
+      (  # Run query, fails.
+          {
+              'runbigquery_call_count': 1,
+              'query': 'mock_query',
+              'query_results': (False, [], None),
+              'expected_return': (False, [], 'mock_job', None)
+          },),
+      (  # No query ran, success
+          {
+              'runbigquery_call_count': 0,
+              'job_id': 'mock_job',
+              'query_results': (False, [], None),
+              'expected_return': (False, [], 'mock_job', None)
+          },),
+      (  # No query ran, fails
+          {
+              'runbigquery_call_count': 0,
+              'job_id': 'mock_job',
+              'query_results': (True, ['rows1'], 'mock_next_page'),
+              'expected_return': (True, ['rows1'], 'mock_job', 'mock_next_page')
+          },),
+      (  # Page token given, valid parameters
+          {
+              'runbigquery_call_count': 0,
+              'job_id': 'mock_job',
+              'page_token': 'mock_page',
+              'query_results': (True, ['rows1'], 'mock_next_page'),
+              'expected_return': (True, ['rows1'], 'mock_job', 'mock_next_page')
+          },),
+  ])
+  @mock.patch.object(bigquery_helper, 'RunBigQuery', return_value='mock_job')
+  @mock.patch.object(bigquery_helper, 'ReadQueryResultsPage')
+  def testQueryRequestPaging(self, cases, mock_get_results, mock_run_query):
+    mock_client = mock.Mock()
+    mock_get_results.return_value = cases['query_results']
+    self.assertEqual(
+        cases['expected_return'],
+        bigquery_helper.QueryRequestPaging(
+            mock_client,
+            'project',
+            query=cases.get('query'),
+            job_id=cases.get('job_id'),
+            page_token=cases.get('page_token')))
+    self.assertEqual(cases['runbigquery_call_count'], mock_run_query.call_count)
+    self.assertEqual(
+        (mock_client, 'project', 'mock_job', cases.get('page_token'),
+         bigquery_helper._DEFAULT_MAX_RESULTS), mock_get_results.call_args[0])
+
+  def testQueryRequestPagingInvalidParameters(self):
+    with self.assertRaises(AssertionError):
+      bigquery_helper.QueryRequestPaging('client', 'project', page_token='page')
+    with self.assertRaises(AssertionError):
+      bigquery_helper.QueryRequestPaging('client', 'project')
+    with self.assertRaises(AssertionError):
+      bigquery_helper.QueryRequestPaging(
+          'client', 'project', query='query', job_id='job_id')
+
+  @mock.patch.object(bigquery_helper, 'RunBigQuery', return_value='job_id')
+  @mock.patch.object(
+      bigquery_helper, 'ReadQueryResultsPage', return_value=(True, [], None))
+  def testQueryRequestPagingOptionalArgs(self, mock_get_results,
+                                         mock_run_query):
+    mock_client = mock.Mock()
+    bigquery_helper.QueryRequestPaging(mock_client, 'project', query='query')
+    self.assertEqual(None, mock_run_query.call_args[1].get('parameters'))
+    self.assertEqual(bigquery_helper._TIMEOUT_MS,
+                     mock_run_query.call_args[1].get('timeout'))
+    self.assertEqual(bigquery_helper._DEFAULT_MAX_RESULTS,
+                     mock_run_query.call_args[1].get('max_results'))
+    self.assertIn(bigquery_helper._DEFAULT_MAX_RESULTS,
+                  mock_get_results.call_args[0])
+
+    bigquery_helper.QueryRequestPaging(
+        mock_client,
+        'project',
+        query='query',
+        parameters='params',
+        max_results=0,
+        timeout=0)
+    self.assertNotEqual(None, mock_run_query.call_args[1].get('parameters'))
+    self.assertNotEqual(bigquery_helper._TIMEOUT_MS,
+                     mock_run_query.call_args[1].get('timeout'))
+    self.assertNotEqual(bigquery_helper._DEFAULT_MAX_RESULTS,
+                     mock_run_query.call_args[1].get('max_results'))
+    self.assertNotIn(bigquery_helper._DEFAULT_MAX_RESULTS,
+                     mock_get_results.call_args[0])
+
+  @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
+  @mock.patch.object(bigquery_helper, 'QueryRequest')
+  def testExecuteQueryNoPaging(self, mock_query_request, _):
+    bigquery_helper.ExecuteQuery('project', 'query')
+    self.assertIn(bigquery_helper._DEFAULT_MAX_RESULTS,
+                  mock_query_request.call_args[0])
+    bigquery_helper.ExecuteQuery('project', 'query', max_results=1)
+    self.assertIn(1, mock_query_request.call_args[0])
+
+  @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
+  @mock.patch.object(bigquery_helper, 'QueryRequestPaging')
+  def testExecuteQueryPaging(self, mock_query_request_paging, _):
+    bigquery_helper.ExecuteQuery('project', query='query', paging=True)
+    self.assertEqual(bigquery_helper._DEFAULT_MAX_RESULTS,
+                  mock_query_request_paging.call_args[1].get('max_results'))
+    self.assertEqual(bigquery_helper._TIMEOUT_MS,
+                  mock_query_request_paging.call_args[1].get('timeout'))
+    bigquery_helper.ExecuteQuery(
+        'project', query='query', paging=True, max_results=1, timeout=1)
+    self.assertEqual(1,
+                     mock_query_request_paging.call_args[1].get('max_results'))
+    self.assertEqual(1, mock_query_request_paging.call_args[1].get('timeout'))
+
+    bigquery_helper.ExecuteQuery('project', job_id='job_id', paging=True)
+    self.assertEqual(bigquery_helper._DEFAULT_MAX_RESULTS,
+                  mock_query_request_paging.call_args[1].get('max_results'))
+    bigquery_helper.ExecuteQuery(
+        'project', job_id='job_id', paging=True, max_results=1)
+    self.assertEqual(1,
+                     mock_query_request_paging.call_args[1].get('max_results'))
 
   @mock.patch.object(bigquery_helper, '_GetBigqueryClient')
   @mock.patch.object(json_format, 'MessageToJson')
