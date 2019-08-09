@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "bca4d889_d60acb78",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-09T18:41:55Z",
+      "side": 1,
+      "message": "Removed - I think I added this at some point by accident when merging. Thanks for reviewing and catching this!",
+      "parentUuid": "ed236bc6_d3642140",
+      "revId": "6eb29829545e2561048365d7a8f03d2ecdc48dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc91ea44_abfe889c",
         "filename": "appengine/monorail/static_src/monitoring/client-logger.test.js",
         "patchSetId": 2
@@ -33,6 +51,24 @@
       "revId": "6eb29829545e2561048365d7a8f03d2ecdc48dcd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "04006b93_8c556d4b",
+        "filename": "appengine/monorail/static_src/monitoring/client-logger.test.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-09T18:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc91ea44_abfe889c",
+      "revId": "6eb29829545e2561048365d7a8f03d2ecdc48dcd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
