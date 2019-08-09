@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "f7cccf1c_d3ceb0dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T16:22:48Z",
+      "side": 1,
+      "message": "The above are extremely helpful, but the \u0027Helper Functions\u0027 are implementation details, and should be self-explainable through the code.",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 0
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "dae09456_4258717d",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -18,6 +41,29 @@
         "startChar": 4,
         "endLine": 232,
         "endChar": 16
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3cbe5cf4_e71dcab7",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T16:22:48Z",
+      "side": 1,
+      "message": "I\u0027m confused by this function, are we changing the definition of this function from write to read?",
+      "range": {
+        "startLine": 237,
+        "startChar": 5,
+        "endLine": 237,
+        "endChar": 50
       },
       "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
@@ -173,6 +219,52 @@
         "startChar": 5,
         "endLine": 327,
         "endChar": 35
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "19a8f440_c002f50b",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T16:22:48Z",
+      "side": 1,
+      "message": "This comment is unnecessary, from |if response.get(\u0027errors\u0027)|, it\u0027s pretty clear it\u0027s checking for errors.",
+      "range": {
+        "startLine": 344,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 20
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cea0b550_92a7206f",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T16:22:48Z",
+      "side": 1,
+      "message": "This is not necessary as well, in general, code is expected to be self-documenting, and a useful comment is supposed to explain why (the intention), instead of how (implementation details).",
+      "range": {
+        "startLine": 363,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 26
       },
       "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
