@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "b376d143_2be23ce1",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T21:32:10Z",
+      "side": 1,
+      "message": "sgtm",
+      "parentUuid": "702e9b52_b328beea",
+      "range": {
+        "startLine": 688,
+        "startChar": 12,
+        "endLine": 688,
+        "endChar": 67
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d305d83d_6d786c56",
         "filename": "appengine/findit/model/code_coverage.py",
         "patchSetId": 4
@@ -260,6 +284,30 @@
     },
     {
       "key": {
+        "uuid": "7d6cd608_12f166ba",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T21:32:10Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "b70e204c_cad39029",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 25
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3af331da_4682d08b",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 4
@@ -378,6 +426,30 @@
     },
     {
       "key": {
+        "uuid": "e986f4f3_adea34d0",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T21:32:10Z",
+      "side": 1,
+      "message": "nvm",
+      "parentUuid": "685160ab_666d8f88",
+      "range": {
+        "startLine": 431,
+        "startChar": 31,
+        "endLine": 431,
+        "endChar": 62
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a86a72e0_151ddf22",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 4
@@ -454,6 +526,24 @@
       "side": 1,
       "message": "I see, that\u0027s a good point, but given that it\u0027s way more complicate in terms of implementation and the overhead of this part is negligible comparing to fetching \u0026 diff calculation, I\u0027ll keep it as it is.",
       "parentUuid": "29935a18_c6d6014f",
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c6b976df_2b4fe760",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T21:32:10Z",
+      "side": 1,
+      "message": "yep",
+      "parentUuid": "e0d2c51b_e5aec5d1",
       "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
