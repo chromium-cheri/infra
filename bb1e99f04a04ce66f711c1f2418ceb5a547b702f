@@ -1,0 +1,295 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d83649e9_055aac25",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "No period, capitalize, prepend with crosskylabadmin:\n\nCheck git log and try to be consistent (as much as possible anyway, this repo has a lot of teams working in it).\n\nFirst line should be a complete imperative sentence.",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2aaaa900_1b490c8a",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "I don\u0027t think this branch is necessary?  There is no special handling needed for the 0/1 cases compared to the main logic path.",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0926a291_21f8e176",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "This panics if allSpecs is empty",
+      "range": {
+        "startLine": 83,
+        "startChar": 11,
+        "endLine": 83,
+        "endChar": 19
+      },
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f10a27c_6ef068fc",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "DeepEqual is overkill, you can just compare actions !\u003d nil \u0026\u0026 *actions \u003d\u003d fleet.DutDeploymentActions{}\n\nIncidentally, you\u0027re not handling the nil pointer case here.",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ba4834d1_a7a832f8",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "The number of parameters is horrible.  I don\u0027t think there\u0027s an easy fix here, but it should at least look the same as deployDUT in terms of formatting.",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c58ecba7_f8ec1b2f",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "This variable is defined too away from where it is used.  The variable itself isn\u0027t providing any value, you could just inline the literal where it is used.",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a3ae65b4_0ed1bb8b",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "Using anonymous blocks is not idiomatic Go.  If you need it for readability, you should refactor.",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "06df3a77_2714d020",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "The error priority here is reversed from the original.  First vs last error takes priority.",
+      "range": {
+        "startLine": 285,
+        "startChar": 77,
+        "endLine": 285,
+        "endChar": 85
+      },
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2ac7c834_3e30d4f5",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "This can be on a single line.  It provides the right incentive to not add too many parameters.",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f5aaea78_9a16521e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "The Impl is redundant. The fact that it\u0027s an \"Impl\" doesn\u0027t provide any value to the reader.",
+      "range": {
+        "startLine": 359,
+        "startChar": 1,
+        "endLine": 359,
+        "endChar": 6
+      },
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2cd8c441_1f3319d3",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "This name is awkward.  consider how it is used\n\nndPtrToNewID[nd] \u003d id\nid :\u003d ndPtrToNewID[nd]\n\nvs\n\nnewID[nd] \u003d id\nid ;\u003d newID[nd]\n\nDon\u0027t include static type information in variable names.",
+      "range": {
+        "startLine": 362,
+        "startChar": 2,
+        "endLine": 362,
+        "endChar": 14
+      },
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46db11df_d5841b90",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "Yes (I think), but it\u0027s non-obvious.  It\u0027s probably best if you trace the code so you understand how the cache is used and updated.",
+      "range": {
+        "startLine": 363,
+        "startChar": 29,
+        "endLine": 363,
+        "endChar": 74
+      },
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a013f019_f2ec70a1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "This is pointless.  errs must have been empty at the Commit line.",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "52239bfb_8e54c65c",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 416,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "What\u0027s the point of this?  Just make the original function return the first error.",
+      "range": {
+        "startLine": 414,
+        "startChar": 0,
+        "endLine": 416,
+        "endChar": 2
+      },
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5fea9406_4a5e9485",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 509,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:07:52Z",
+      "side": 1,
+      "message": "This function isn\u0027t used?",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
