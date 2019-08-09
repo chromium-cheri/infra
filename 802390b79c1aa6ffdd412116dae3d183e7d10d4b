@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "43fff8eb_b5540789",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "AFAICT commit messages can\u0027t be edited in later patchsets in the `git cl` flow.",
+      "parentUuid": "8b9f90ed_cc0362c5",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ef00dbe_bf974c2d",
         "filename": "/COMMIT_MSG",
         "patchSetId": 7
@@ -33,6 +51,24 @@
       "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fee831aa_4fcab7cf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "See above.",
+      "parentUuid": "1ef00dbe_bf974c2d",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -53,6 +89,24 @@
     },
     {
       "key": {
+        "uuid": "d317ba35_b266d44d",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/internal/cmd/publish.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d8a1d23_59ed4ff6",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4514d78c_50225119",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
         "patchSetId": 7
@@ -67,6 +121,24 @@
       "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f7d59833_1f153f0e",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4514d78c_50225119",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -87,6 +159,24 @@
     },
     {
       "key": {
+        "uuid": "6d00475c_dafb5397",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa8aab7_6e2e1a5a",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "080f756c_d5c4583b",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
         "patchSetId": 7
@@ -101,6 +191,24 @@
       "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d8dfb5c0_51ed1c5d",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "080f756c_d5c4583b",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -136,6 +244,24 @@
       "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "571e0f08_7a93272c",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Moving to other package.",
+      "parentUuid": "d485830e_c1b1658b",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -191,6 +317,24 @@
     },
     {
       "key": {
+        "uuid": "95c758b7_b7a4fd5b",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Don\u0027t see any reasons to change \u003e\u003d to \u003d\u003d but otherwise, Done",
+      "parentUuid": "43816acf_bb778c4c",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1f1aa672_cbcff317",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
         "patchSetId": 7
@@ -205,6 +349,24 @@
       "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "399c775c_91e2cac4",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f1aa672_cbcff317",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -331,6 +493,24 @@
     },
     {
       "key": {
+        "uuid": "b4ff5b3d_7a1a2c22",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Checked: m is a map, so i is not an integer but a key. Changed to  \nvar i int\nfor _, v :\u003d range m {\n  lst[i] \u003d v.Body()\n  i++\n}",
+      "parentUuid": "198766e8_ab6fb9ed",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "907c8ae6_f0921396",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
         "patchSetId": 7
@@ -345,6 +525,24 @@
       "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8430243d_f1a66dc9",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "907c8ae6_f0921396",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -365,6 +563,24 @@
     },
     {
       "key": {
+        "uuid": "461118d5_9abaa852",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17471b9a_dfdfede8",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "51101106_b73bd4df",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
         "patchSetId": 7
@@ -382,6 +598,24 @@
     },
     {
       "key": {
+        "uuid": "6ec66bc0_b0f648dc",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51101106_b73bd4df",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "4eecc0ef_3e813b27",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
         "patchSetId": 7
@@ -396,6 +630,24 @@
       "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a1daa0af_30df900d",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/readToChannel_test.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T19:09:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4eecc0ef_3e813b27",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
