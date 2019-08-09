@@ -115,7 +115,9 @@ class CompileFailureTest(wf_testcase.WaterfallTestCase):
         first_failed_gitiles_id='first_failure_git_hash',
         first_failed_commit_position=65450,
         rerun_builder_id='findit_variables',
-        compile_failure_keys=[te.key for te in self.target_entities])
+        compile_failure_keys=[te.key for te in self.target_entities],
+        suspected_commits=[],
+    )
     analysis.Save()
     return analysis
 

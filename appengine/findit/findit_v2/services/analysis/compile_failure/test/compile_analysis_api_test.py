@@ -95,7 +95,8 @@ class CompileAnalysisAPITest(wf_testcase.TestCase):
 
     analysis = self.analysis_api._CreateFailureAnalysis(
         'chromium', self.context, self.build, 'git_sha_122', 122, 123,
-        'preject/bucket/builder', [self.compile_failure.key])
+        'preject/bucket/builder', [self.compile_failure.key],
+        suspected_commits=[])
     analysis.Save()
     analysis = self.analysis_api._GetFailureAnalysis(self.build_id)
     self.assertIsNotNone(analysis)

@@ -25,6 +25,8 @@ class BaseFailureAnalysis(ndb.Model):
   # Regression range for the analysis to analyze.
   last_passed_commit = ndb.StructuredProperty(GitilesCommit, indexed=False)
   first_failed_commit = ndb.StructuredProperty(GitilesCommit, indexed=False)
+  suspected_commits = ndb.StructuredProperty(GitilesCommit, indexed=False,
+                                             repeated=True)
 
   # Time when the analysis is created.
   create_time = ndb.DateTimeProperty(indexed=False, auto_now_add=True)
