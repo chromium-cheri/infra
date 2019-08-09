@@ -286,6 +286,30 @@
     },
     {
       "key": {
+        "uuid": "8286b0e0_15310306",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T20:47:36Z",
+      "side": 1,
+      "message": "i believe the standard approach to async programming on appengine in python is https://cloud.google.com/appengine/docs/standard/python/ndb/async\nit supports async urlfetch and async memcache operations\n\ni have never seen anyone using threads on appengine\n\n\n---\n\nbuildbucket is full of async code https://cs.chromium.org/search/?q\u003dasync+f:buildbucket\u0026sq\u003dpackage:chromium\u0026type\u003dcs\nbut i think the doc above provides better examples",
+      "parentUuid": "1d145b20_2091b25e",
+      "range": {
+        "startLine": 295,
+        "startChar": 22,
+        "endLine": 295,
+        "endChar": 26
+      },
+      "revId": "b830fb17c7c1acf2bcbb5693ba1c21ca80f042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8f5c9b0f_16def613",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 9

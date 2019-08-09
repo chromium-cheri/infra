@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "64d77b79_1001f013",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T20:47:36Z",
+      "side": 1,
+      "message": "{\n  f for f, info in patchset_dest_files.iteritems()\n  if info.get(\u0027status\u0027) !\u003d \u0027D\u0027\n}",
+      "range": {
+        "startLine": 285,
+        "startChar": 20,
+        "endLine": 288,
+        "endChar": 4
+      },
+      "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4e22a6d_0b6b7783",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T20:47:36Z",
+      "side": 1,
+      "message": "simpler:\n\n  # In coverage proto, all paths start with \u0027//\u0027.\n  files_to_rebase \u0026\u003d {d[\u0027path\u0027][2:] for d in coverage_data_src]}",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 49
+      },
+      "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1ed5c436_3d1ac34a",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T20:47:36Z",
+      "side": 1,
+      "message": "this still could be simpler. This if condition solves the same problem as the set intersection above, i.e. we have two solutions for one problem. I think, all we really need to do is to exclude files-not-modified-in-the-dest-patchset from coverage info, and then iterate over coverage information like the previous version of code did. Then we don\u0027t need this additional if statement. We\u0027d also not need if info.get(\u0027status\u0027) !\u003d \u0027D\u0027\n\nalso it would be much easier to work with all this if coverage_data_src was a dict indexed by the filename:\n\n  coverage_data \u003d {\n    d[\u0027path\u0027]: d for d in coverage_data_src.iteritems()\n    if d[\u0027path\u0027][2:] in patchset_dest_files  # boom, filtering just once\n  }\n  # fetch file content for each file in coverage_data\n  # mutate coverage_data to rebase\n  return coverage_data",
+      "range": {
+        "startLine": 305,
+        "startChar": 5,
+        "endLine": 307,
+        "endChar": 14
+      },
+      "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
