@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dae09456_4258717d",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:31:47Z",
+      "side": 1,
+      "message": "should a \u0027max_results\u0027 argument be added as well? So that we can control the page size.",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 16
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dac3ac18_148702c4",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:31:47Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "range": {
+        "startLine": 240,
+        "startChar": 24,
+        "endLine": 240,
+        "endChar": 25
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "97df3f2a_b575ce13",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:31:47Z",
+      "side": 1,
+      "message": "I don\u0027t understand this sentence.\n\nReadQueryResultsPage is a query request, isn\u0027t it?",
+      "range": {
+        "startLine": 272,
+        "startChar": 1,
+        "endLine": 272,
+        "endChar": 77
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "72a42322_d5c7f997",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 282,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:31:47Z",
+      "side": 1,
+      "message": "nit: add an empty line above",
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9fb6c8b3_6157c3b2",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:31:47Z",
+      "side": 1,
+      "message": "if these should never happen, use assertions instead",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 296,
+        "endChar": 34
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4c64c74_97f91e73",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:31:47Z",
+      "side": 1,
+      "message": "no need, since both ifs above has returns",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 9
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "143c6916_024580ec",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:31:47Z",
+      "side": 1,
+      "message": "shouldn\u0027t page_token be passed in ReadQueryResultsPage here?",
+      "range": {
+        "startLine": 306,
+        "startChar": 2,
+        "endLine": 306,
+        "endChar": 78
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3db02ca_b9478da9",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:31:47Z",
+      "side": 1,
+      "message": "unfinished sentence?",
+      "range": {
+        "startLine": 327,
+        "startChar": 5,
+        "endLine": 327,
+        "endChar": 35
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
