@@ -237,6 +237,7 @@ def RerunBasedAnalysis(context, analyzed_build_id):
       ref=context.gitiles_ref)
   analysis_completed = True
   analysis_error = None
+  suspects = analysis.suspected_commits
 
   # Gets updated regression range for the targets based on rerun build
   # results. The format is like:
@@ -258,14 +259,35 @@ def RerunBasedAnalysis(context, analyzed_build_id):
     last_passed_commit = failures_with_range['last_passed_commit']
     first_failed_commit = failures_with_range['first_failed_commit']
     failures = failures_with_range['failures']
+    rerun_commit = None
+    culprit_commit = None
 
-    rerun_commit, culprit_commit = analysis_util.BisectGitilesCommit(
-        context, last_passed_commit, first_failed_commit,
-        commit_position_to_git_hash_map)
-    if culprit_commit:
-      # Analysis for these failures has run to the end.
-      _SaveCulpritInCompileFailures(failures, culprit_commit)
-      continue
+    if (first_failed_commit in suspects
+        and first_failed_commit.commit_position
+        - last_passed_commit.commit_position > 1):
+      # Rerun with the immediate older commit, as this could confirm the
+      # suspect.
+      rerun_commit = first_failed_commit - 1
+    else:
+      for suspect in suspects:
+        if (last_passed_commit.commit_position
+            < suspect.commit_position
+            < first_failed_commit.commit_position):
+          # If there is a suspect in the regression range, trigger a rerun on it
+          # rather than bisecting.
+          # NB `suspects` is expected to be sorted from the most recent to the
+          # least recent, so we can break at the first match.
+          rerun_commit = suspect
+          break
+
+    if not rerun_commit:
+      rerun_commit, culprit_commit = analysis_util.BisectGitilesCommit(
+          context, last_passed_commit, first_failed_commit,
+          commit_position_to_git_hash_map)
+      if culprit_commit:
+        # Analysis for these failures has run to the end.
+        _SaveCulpritInCompileFailures(failures, culprit_commit)
+        continue
 
     # No culprit found for these failures, analysis continues.
     analysis_completed = False

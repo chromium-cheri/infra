@@ -161,7 +161,7 @@ class CompileFailureAnalysis(BaseFailureAnalysis, VersionedModel):
              gitiles_host, gitiles_project, gitiles_ref, last_passed_gitiles_id,
              last_passed_commit_position, first_failed_gitiles_id,
              first_failed_commit_position, rerun_builder_id,
-             compile_failure_keys):
+             compile_failure_keys, suspected_commits):
     instance = super(CompileFailureAnalysis, cls).Create(build_id)
 
     last_passed_commit = GitilesCommit(
@@ -185,6 +185,7 @@ class CompileFailureAnalysis(BaseFailureAnalysis, VersionedModel):
     instance.first_failed_commit = first_failed_commit
     instance.rerun_builder_id = rerun_builder_id
     instance.compile_failure_keys = compile_failure_keys
+    instance.suspected_commits = suspected_commits
 
     return instance
 

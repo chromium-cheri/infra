@@ -138,7 +138,7 @@ class AnalysisAPI(object):
   def _CreateFailureAnalysis(
       self, luci_project, context, build, last_passed_gitiles_id,
       last_passed_commit_position, first_failed_commit_position,
-      rerun_builder_id, failure_keys):
+      rerun_builder_id, failure_keys, suspected_commits):
     raise NotImplementedError
 
   def SaveFailures(self, context, build, detailed_failures):
@@ -668,7 +668,7 @@ class AnalysisAPI(object):
 
   def SaveFailureAnalysis(self, project_api, context, build,
                           failures_without_existing_group,
-                          should_group_failures):
+                          should_group_failures, suspected_commits=None):
     """Creates and saves failure entity for the build being analyzed if there
       are first failures in the build.
 
@@ -700,6 +700,7 @@ class AnalysisAPI(object):
       should_group_failures (bool): Project config for if failures should be
         grouped to reduce duplicated analyses.
     """
+    suspected_commits = suspected_commits or []
     rerun_builder_id = project_api.GetRerunBuilderId(build)
 
     # Gets keys to the failures that failed the first time in the build.
@@ -724,6 +725,6 @@ class AnalysisAPI(object):
     analysis = self._CreateFailureAnalysis(
         context.luci_project_name, context, build, last_passed_gitiles_id,
         last_passed_commit_position, first_failed_commit_position,
-        rerun_builder_id, failure_keys)
+        rerun_builder_id, failure_keys, suspected_commits)
     analysis.Save()
     return analysis

@@ -140,7 +140,8 @@ class TestFailureTest(wf_testcase.WaterfallTestCase):
         last_passed_commit_position=65432,
         first_failed_gitiles_id='first_failure_git_hash',
         first_failed_commit_position=65450,
-        test_failure_keys=[failure1.key, failure2.key]).put()
+        test_failure_keys=[failure1.key, failure2.key],
+    ).put()
 
     group = TestFailureGroup.get_by_id(self.build_id)
     expected_test_failures = {
@@ -172,7 +173,9 @@ class TestFailureTest(wf_testcase.WaterfallTestCase):
         first_failed_gitiles_id='first_failure_git_hash',
         first_failed_commit_position=65450,
         rerun_builder_id='findit_variables',
-        test_failure_keys=[test_failure.key])
+        test_failure_keys=[test_failure.key],
+        suspected_commits=[],
+    )
     analysis.Save()
     return analysis
 

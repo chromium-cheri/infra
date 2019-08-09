@@ -82,7 +82,9 @@ class CompileFailureRerunAnalysisTest(wf_testcase.TestCase):
         first_failed_gitiles_id=self.context.gitiles_id,
         first_failed_commit_position=6000005,
         rerun_builder_id='chromium/findit/findit-variables',
-        compile_failure_keys=[self.compile_failure.key])
+        compile_failure_keys=[self.compile_failure.key],
+        suspected_commits=[],
+    )
     self.analysis.Save()
 
   def _CreateCompileRerunBuild(self, commit_position=6000002):
@@ -282,6 +284,40 @@ class CompileFailureRerunAnalysisTest(wf_testcase.TestCase):
     rerun_builds = CompileRerunBuild.query(ancestor=self.analysis.key).fetch()
     self.assertEqual(1, len(rerun_builds))
     self.assertEqual(6000002, rerun_builds[0].gitiles_commit.commit_position)
+
+  @mock.patch.object(
+      compile_failure_rerun_analysis,
+      '_GetRerunBuildInputProperties',
+      return_value={'recipe': 'compile'})
+  @mock.patch.object(buildbucket_client, 'TriggerV2Build')
+  @mock.patch.object(git, 'MapCommitPositionsToGitHashes')
+  def testRerunBasedAnalysisTriggersSuspect(self, mock_revisions,
+                                            mock_trigger_build, _):
+    mock_revisions.return_value = {n: str(n) for n in xrange(6000000, 6000005)}
+    mock_rerun_build = Build(id=8000055000123, number=78990)
+    mock_rerun_build.create_time.FromDatetime(datetime(2019, 4, 30))
+    mock_trigger_build.return_value = mock_rerun_build
+    analysis = CompileFailureAnalysis.GetVersion(self.build_id)
+    commit_position = 6000004
+    analysis.suspected_commits = [GitilesCommit(
+        gitiles_host=self.context.gitiles_host,
+        gitiles_project=self.context.gitiles_project,
+        gitiles_ref=self.context.gitiles_ref,
+        gitiles_id=str(commit_position),
+        commit_position=commit_position)
+    ]
+    analysis.put()
+
+    compile_failure_rerun_analysis.RerunBasedAnalysis(self.context,
+                                                      self.build_id)
+    self.assertTrue(mock_trigger_build.called)
+
+    analysis = CompileFailureAnalysis.GetVersion(self.build_id)
+    self.assertEqual(analysis_status.RUNNING, analysis.status)
+
+    rerun_builds = CompileRerunBuild.query(ancestor=self.analysis.key).fetch()
+    self.assertEqual(1, len(rerun_builds))
+    self.assertEqual(6000004, rerun_builds[0].gitiles_commit.commit_position)
 
   @mock.patch.object(compile_failure_rerun_analysis, 'TriggerRerunBuild')
   @mock.patch.object(git, 'MapCommitPositionsToGitHashes')
