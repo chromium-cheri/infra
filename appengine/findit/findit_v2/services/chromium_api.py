@@ -3,8 +3,17 @@
 # found in the LICENSE file.
 """Defines the chromium-specific APIs required by Findit."""
 
+import logging
+
+
 from findit_v2.services.failure_type import StepTypeEnum
 from findit_v2.services.project_api import ProjectAPI
+
+from common.findit_http_client import FinditHttpClient
+from services import deps
+from services import git
+from services.compile_failure import extract_compile_signal
+from services.parameters import CompileFailureInfo
 
 
 class ChromiumProjectAPI(ProjectAPI):
@@ -27,3 +36,66 @@ class ChromiumProjectAPI(ProjectAPI):
 
   def GetRerunBuilderId(self, build):  # pragma: no cover.
     raise NotImplementedError
+
+  def _LegacyFailureInfo(self, context, build, first_failures_in_current_build):
+    """Creates structured object expected by heuristic analysis code."""
+    # As per common/waterfall/failure_type.py
+    LEGACY_COMPILE_TYPE = 0x08
+
+    return CompileFailureInfo.FromSerializable({
+        'failed_steps':{
+            'compile': {
+                'supported': True,
+                'last_pass': first_failures_in_current_build[
+                    'last_passed_build']['number'],
+                'current_failure': build.number,
+                'first_failure': build.number,
+            },
+        },
+        'master_name': build.input.properties['mastername'],
+        'builder_name': build.builder.builder,
+        'build_number': build.number,
+        'parent_mastername': None, # These only apply to some testers.
+        'parent_buildername': None,
+        'builds': {
+            build.number: {
+                # Construct a list of revisions since the last passing build.
+                'blame_list': git.GetCommitsBetweenRevisionsInOrder(
+                    first_failures_in_current_build['last_passed_build'][
+                        'commit_id'],
+                    context.gitiles_id, ascending=False),
+                'chromium_revision': context.gitiles_id,
+            },
+        },
+        'failure_type': LEGACY_COMPILE_TYPE,
+        'failed': True,
+        'chromium_revision': context.gitiles_id,
+        'is_luci': True,
+        'buildbucket_bucket': 'luci.%s.%s' % (build.builder.project,
+                                              build.builder.bucket),
+        'buildbucket_id': str(build.id),
+    })
+
+
+  def _GetSuspectedCompileCulprits(self, context, build,
+                           first_failures_in_current_build):
+    failure_info = self._LegacyFailureInfo(context, build,
+                                           first_failures_in_current_build)
+    signals = extract_compile_signal.ExtractSignalsForCompileFailure(
+        failure_info, FinditHttpClient())
+
+    change_logs = git.PullChangeLogs(
+        first_failures_in_current_build['last_passed_build']['commit_id'],
+        failure_info.chromium_revision)
+
+    deps_info = deps.ExtractDepsInfo(failure_info, change_logs)
+
+    return AnalyzeCompileFalure(
+        failure_info, change_logs, deps_info, signals)
+
+  def GetSuspectedCulprits(self, context, build,
+                           first_failures_in_current_build):
+    if 'compile' in first_failures_in_current_build['failures']:
+      return self._GetSuspectedCompileCulprits(
+          context, build, first_failures_in_current_build)
+    raise NotImplementedError()
