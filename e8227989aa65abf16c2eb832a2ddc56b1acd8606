@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "702e9b52_b328beea",
+        "filename": "appengine/findit/handlers/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "Yes, my original intention is to make this function consistent with the others in the code_coverage_util, wdyt?",
+      "parentUuid": "950db381_a5c5d719",
+      "range": {
+        "startLine": 688,
+        "startChar": 12,
+        "endLine": 688,
+        "endChar": 67
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "d305d83d_6d786c56",
         "filename": "appengine/findit/model/code_coverage.py",
         "patchSetId": 4
@@ -39,6 +63,24 @@
       "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e17ffe9a_35c301c5",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 149,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d305d83d_6d786c56",
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -62,6 +104,30 @@
       "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "705e3bfc_ca6f8a5d",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "608c7e3b_63febb5b",
+      "range": {
+        "startLine": 156,
+        "startChar": 53,
+        "endLine": 156,
+        "endChar": 57
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -105,6 +171,48 @@
     },
     {
       "key": {
+        "uuid": "7fb14261_2252a29e",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "Removed it, so doesn\u0027t apply anymore.",
+      "parentUuid": "58fae8fd_d36a4da7",
+      "range": {
+        "startLine": 162,
+        "startChar": 15,
+        "endLine": 162,
+        "endChar": 34
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2d28b743_3727804e",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "Good point, removed it.",
+      "parentUuid": "7dbdf8f9_9fae091c",
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "455e83f1_32c8697e",
         "filename": "appengine/findit/model/code_coverage.py",
         "patchSetId": 4
@@ -116,6 +224,30 @@
       "writtenOn": "2019-08-09T17:39:41Z",
       "side": 1,
       "message": "are absolute_percentages[i].total_lines \u003d\u003d incremental_percentages[i].total_lines?\n\ncombined with the question on percentage, it seems that it would be simpler to have one array, with element per file, where each element has path, total_lines and then a piece of data per absolute/incremental (so far, just one number).\n\nif you are concerned about arrays in arrays, consider using LocalStructuredProperty. We do not actually benefit from storing this data structurally, since we do not index any of the fields. It might also make it faster, since ds will do less work",
+      "range": {
+        "startLine": 183,
+        "startChar": 2,
+        "endLine": 183,
+        "endChar": 25
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b70e204c_cad39029",
+        "filename": "appengine/findit/model/code_coverage.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "Nope, they\u0027re different.\n1. absolute_percentages[i].total_lines: is the total number of executable lines in the file. (always expected to be \u003e 0)\n2. incremental_percentages[i].total_lines: is the total number of newly added \u0026 executable lines in the file (could be 0).\n\nGiven that there are 2 out 3 different elements now, do you still prefer combining them?\n\nChanged to LocalStructuredProperty, this applies regardless combining or not.",
+      "parentUuid": "455e83f1_32c8697e",
       "range": {
         "startLine": 183,
         "startChar": 2,
@@ -151,6 +283,30 @@
     },
     {
       "key": {
+        "uuid": "ae438cdd_369e9ce5",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "Discussed offline, we think this is a valid point, however, combining them will result in a function with multiple switches to control different behaviors, and that affects the overall readability, so decided to keep this as it is.",
+      "parentUuid": "3af331da_4682d08b",
+      "range": {
+        "startLine": 380,
+        "startChar": 0,
+        "endLine": 381,
+        "endChar": 48
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "16a531d3_c75655b4",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 4
@@ -162,6 +318,30 @@
       "writtenOn": "2019-08-09T17:39:41Z",
       "side": 1,
       "message": "passing GerritChange object here would be simpler too",
+      "range": {
+        "startLine": 431,
+        "startChar": 31,
+        "endLine": 431,
+        "endChar": 62
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "685160ab_666d8f88",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "Please see my question on the other comment regarding consistency.",
+      "parentUuid": "16a531d3_c75655b4",
       "range": {
         "startLine": 431,
         "startChar": 31,
@@ -197,6 +377,30 @@
     },
     {
       "key": {
+        "uuid": "e64b2b3e_2ea7beab",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 444,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a86a72e0_151ddf22",
+      "range": {
+        "startLine": 444,
+        "startChar": 22,
+        "endLine": 444,
+        "endChar": 27
+      },
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "29935a18_c6d6014f",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 4
@@ -208,6 +412,24 @@
       "writtenOn": "2019-08-09T17:39:41Z",
       "side": 1,
       "message": "totally ignorable comment: it would be faster to iterate over added_lines, especially if we sorted both lines and (non-overlapping) ranges",
+      "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "e0d2c51b_e5aec5d1",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T21:13:04Z",
+      "side": 1,
+      "message": "I see, that\u0027s a good point, but given that it\u0027s way more complicate in terms of implementation and the overhead of this part is negligible comparing to fetching \u0026 diff calculation, I\u0027ll keep it as it is.",
+      "parentUuid": "29935a18_c6d6014f",
       "revId": "e8227989aa65abf16c2eb832a2ddc56b1acd8606",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
