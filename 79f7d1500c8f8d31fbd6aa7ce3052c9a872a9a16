@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "63cafd2f_23bd7e4f",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 288,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T22:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "64d77b79_1001f013",
+      "range": {
+        "startLine": 285,
+        "startChar": 20,
+        "endLine": 288,
+        "endChar": 4
+      },
+      "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a4e22a6d_0b6b7783",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 12
@@ -45,6 +69,30 @@
       "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c770b13_c345826e",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T22:02:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a4e22a6d_0b6b7783",
+      "range": {
+        "startLine": 290,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 49
+      },
+      "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -92,6 +140,30 @@
       "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1bf21003_820ff2d4",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T22:02:26Z",
+      "side": 1,
+      "message": "Neat! Thanks!",
+      "parentUuid": "43de309e_12cb8caa",
+      "range": {
+        "startLine": 305,
+        "startChar": 5,
+        "endLine": 307,
+        "endChar": 14
+      },
+      "revId": "79f7d1500c8f8d31fbd6aa7ce3052c9a872a9a16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
