@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "557479e1_ff3c64d9",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T20:00:17Z",
+      "side": 1,
+      "message": "Yike! That\u0027s a good catch!",
+      "parentUuid": "ae26d8e9_f7900677",
+      "range": {
+        "startLine": 285,
+        "startChar": 0,
+        "endLine": 290,
+        "endChar": 0
+      },
+      "revId": "b830fb17c7c1acf2bcbb5693ba1c21ca80f042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "fddaec44_0e44b060",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 9
@@ -226,6 +250,30 @@
       "side": 1,
       "message": "it does not imply that:\n\n  futs \u003d [\n    _FetchFileContentFromGerritAsync(\n          host, project, change, f, _GetPatchsetRevision(ps, change_details))\n    for ps in (patchset_src, patchset_dest)\n  ]\n\n  files_content[f] \u003d yield futs",
       "parentUuid": "369f7ed2_bc61b81f",
+      "range": {
+        "startLine": 295,
+        "startChar": 22,
+        "endLine": 295,
+        "endChar": 26
+      },
+      "revId": "b830fb17c7c1acf2bcbb5693ba1c21ca80f042e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1d145b20_2091b25e",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T20:00:17Z",
+      "side": 1,
+      "message": "Interesting, my original plan was to implement using Thread, see L293 on https://chromium-review.googlesource.com/c/infra/infra/+/1737199/1/appengine/findit/services/code_coverage/code_coverage_util.py.\n\nI\u0027m not familiar with using yield, does it require FinditHttpClient to be async? Do you have an example how this is usually implemented?\n\nAnyway, I\u0027ll implement the actual parallelism in the next CL, for this one, let\u0027s follow your suggestion using a tuple.",
+      "parentUuid": "6e911299_9fdf1b29",
       "range": {
         "startLine": 295,
         "startChar": 22,
