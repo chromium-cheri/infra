@@ -53,28 +53,16 @@
         text-align: right;
       }
 
-      #flake-report-display {
-        width: 95vw;
-      }
-
       .flake-report-table {
         width: 95%;
         margin-left: 20px;
         margin-right: 20px;
       }
 
-      #flake-trend-chart {
-        margin-left: 0 auto;
-        height: 60vh;
-        max-height: calc(100vh - 310px);
-        width: 100%;
-      }
-
       #tabs-container {
         background-color: #1F78B4;
         width: 50vw;
         height: 60px;
-        margin-left: 3vw;
       }
 
       #display-tabs {
@@ -89,18 +77,14 @@
       }
 
       .table-div {
-        width: 95vw;
-        max-height: calc(100vh - 310px);
-        overflow-y: auto;
+        margin-top: 70px;
+        margin-bottom: 30px;
       }
 
       iron-pages {
         border: 3px solid #1F78B4;
-        width: 92vw;
-        height: 70vh;
-        max-height: calc(100vh - 210px);
-        margin-left: 3vw;
-        margin-right: 3vw;
+        width: auto;
+        height: auto;
       }
 
       #all-flake-span {
@@ -113,7 +97,11 @@
         color: #fff;
         background: #4285F4;
         float: right;
-        margin: 20px;
+        padding: 20px;
+      }
+
+      #flake-report-graph-div {
+        margin-top: 70px;
       }
     </style>
     <br>
@@ -125,6 +113,7 @@
     </div>
     <iron-pages selected="{{selected}}">
       <div>
+        <br>
         <paper-button noink id="btn_toggle" on-tap="toggleReportDisplay">
           <template is="dom-if" if="[[show_graph]]">show report table</template>
           <template is="dom-if" if="[[!show_graph]]">show report graph</template>
@@ -132,9 +121,21 @@
         <div id="flake-report-graph-div" hidden="[[!show_graph]]">
           <google-chart
             id="flake-trend-chart"
-            type="combo"
-            options='{{_generateChartOptions(component)}}'
-            data = '{{_getChartDataFromFlake(component_reports)}}'>
+            type="line"
+            options='{{_generateChartOptions("Weekly flake trend", 5)}}'
+            data = '{{_getFlakeChartDataFromFlake(component_reports)}}'>
+          </google-chart>
+          <google-chart
+            id="bug-trend-chart"
+            type="column"
+            options='{{_generateChartOptions("Weekly flake bug trend")}}'
+            data = '{{_getBugChartDataFromFlake(component_reports)}}'>
+          </google-chart>
+          <google-chart
+            id="cl-trend-chart"
+            type="area"
+            options='{{_generateChartOptions("Weekly flake affected CL trend")}}'
+            data = '{{_getCLChartDataFromFlake(component_reports)}}'>
           </google-chart>
         </div>
         <div id="flake-report-table-div" class="table-div"  hidden="[[show_graph]]">
@@ -165,7 +166,7 @@
           </div>
         </div>
         <div id="top-flakes-container" class="table-div">
-          <br><span id="all-flake-span"><a target="_blank" href$="{{_getLinkToFlakeDashboard()}}"><font class="all-flake-font">All Flakes</font></a></span><br>
+          <span id="all-flake-span"><a target="_blank" href$="{{_getLinkToFlakeDashboard()}}"><font class="all-flake-font">All Flakes</font></a></span>
           <table class="flake-report-table">
             <tr>
               <th class="num-cell">Flake Score</th>
@@ -228,41 +229,24 @@
           return '/p/chromium/flake-portal/flakes?flake_filter=component::' + this.component;
         },
 
-        _generateChartOptions: function (component) {
-          return {
-              title: 'Weekly flake trend on ' + component,
+        _generateChartOptions: function (title, point_size=null) {
+          let options = {
+              title: title,
               hAxes: { 0: { title: 'Weeks' } },
-              vAxes: { 0: { title: 'Counts',
-                            logScale: true} },
+              vAxes: { 0: { title: 'Counts' } },
+              width: 1150,
               chartArea: {
-                  right: '20%',
-                  width: '70%',
-                  height: '70%'
-              },
-              seriesType: 'line',
-              pointSize: 5,
-              series: {
-                  0: {
-                    color: '#174ea6',
-                    type: 'area'},
-                  1: {
-                    color: '#1a73e8',
-                    type: 'area'},
-                  2: {
-                    color: '#dc3912',
-                    type: 'bars'
-                  },
-                  3: {
-                    color: '#e37400',
-                    type: 'bars'
-                  },
-                  4: {
-                    color: '#0d652d'},
-                  5: {
-                    color: '#9b42f4'}
+                  right: '14%',
+                  width: '80%',
               }
+          };
+
+          if (point_size) {
+            options['pointSize'] = 5;
           }
+          return options;
         },
+
 
         _getReversedComponentReports(component_reports) {
             let component_reports_copy = component_reports.slice(0);
@@ -277,7 +261,47 @@
           return count;
         },
 
-        _getChartDataFromFlake: function (component_reports) {
+        _getFlakeChartDataFromFlake: function (component_reports) {
+            let data = [];
+
+            // Declares columns.
+            data.push([
+              'Week',
+              'Occurrences',
+              'Flaky Test'
+            ]);
+            for (let report of this._getReversedComponentReports(component_reports)) {
+              let row = [
+                report.report_time,
+                report.occurrence_counts.total,
+                report.test_count
+              ];
+              data.push(row);
+             }
+            return data;
+        },
+
+        _getBugChartDataFromFlake: function (component_reports) {
+            let data = [];
+
+            // Declares columns.
+            data.push([
+              'Week',
+              'Bug',
+              'New Bug',
+            ]);
+            for (let report of this._getReversedComponentReports(component_reports)) {
+              let row = [
+                report.report_time,
+                report.bug_count,
+                this._getCount(report.new_bug_count),
+              ];
+              data.push(row);
+             }
+            return data;
+        },
+
+        _getCLChartDataFromFlake: function (component_reports) {
             let data = [];
 
             // Declares columns.
@@ -285,20 +309,12 @@
               'Week',
               'False Rejected CL',
               'Distinct Impacted CL',
-              'Bug',
-              'New Bug',
-              'Occurrences',
-              'Flaky Test'
             ]);
             for (let report of this._getReversedComponentReports(component_reports)) {
               let row = [
                 report.report_time,
                 report.impacted_cl_counts.cq_false_rejection,
-                report.impacted_cl_counts.total,
-                report.bug_count,
-                this._getCount(report.new_bug_count),
-                report.occurrence_counts.total,
-                report.test_count
+                report.impacted_cl_counts.total
               ];
               data.push(row);
              }
