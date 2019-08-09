@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "17a97272_f4b58225",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T23:57:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "505b0124_02b83f6e",
+      "range": {
+        "startLine": 291,
+        "startChar": 12,
+        "endLine": 291,
+        "endChar": 25
+      },
+      "revId": "da42012d70a90c816ce4c5c8671fee401d54715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "95382f09_3d67f977",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 13
@@ -45,6 +69,30 @@
       "revId": "da42012d70a90c816ce4c5c8671fee401d54715d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "723a161e_0cb8ff0d",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T23:57:28Z",
+      "side": 1,
+      "message": "I\u0027ll keep it as it as, I personally prefer create new objects than mutating existing ones, which I feel like is less error-prone.",
+      "parentUuid": "95382f09_3d67f977",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 18
+      },
+      "revId": "da42012d70a90c816ce4c5c8671fee401d54715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
