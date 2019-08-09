@@ -3,6 +3,8 @@
 # found in the LICENSE file.
 """Utility functions for code coverage."""
 
+from collections import defaultdict
+
 import base64
 import difflib
 import json
@@ -272,19 +274,38 @@ def RebasePresubmitCoverageDataBetweenPatchsets(
     A list of File coverage data of |patchset_dest|.
   """
   change_details = _FetchChangeDetails(host, project, change)
-  files_to_rebase = [line_data['path'][2:] for line_data in coverage_data_src]
+
+  # Cannot directly use the list of files of |patchset_src| as the files to
+  # rebase because two patchsets could have different list of changed files even
+  # though they're trivial-rebase away. This could happen when for example,
+  # patchset1 of a CL modifies file1 and file2, and the changes to file2 are
+  # extracted to another CL and landed, then this CL is rebased to patchset2 so
+  # that only file1 is modified now.
+  patchset_dest_files = _FetchPatchsetFiles(
+      host, project, change, _GetPatchsetRevision(patchset_dest,
+                                                  change_details))
+  # Ignores commit message file and deleted files.
+  files_to_rebase = set([
+      f for f, info in patchset_dest_files.iteritems()
+      if f != '/COMMIT_MSG' and info.get('status') != 'D'
+  ])
 
   # TODO(crbug.com/910289): Parallelize the requests to get file content.
-  files_content_src = _FetchFilesContentFromGerrit(
-      host, project, change, patchset_src, files_to_rebase, change_details)
-  files_content_dest = _FetchFilesContentFromGerrit(
-      host, project, change, patchset_dest, files_to_rebase, change_details)
-
-  assert len(files_content_src) == len(files_content_dest)
+  files_content = defaultdict(dict)
+  for f in files_to_rebase:
+    for ps in (patchset_src, patchset_dest):
+      files_content[f][ps] = _FetchFileContentFromGerrit(
+          host, project, change, f, _GetPatchsetRevision(ps, change_details))
 
   coverage_data_dest = []
-  for line_data_src, content_src, content_dest in zip(
-      coverage_data_src, files_content_src, files_content_dest):
+  for line_data_src in coverage_data_src:
+    # In coverage proto, all paths start with '//'.
+    rel_file_path = line_data_src['path'][2:]
+    if rel_file_path not in files_to_rebase:
+      continue
+
+    content_src = files_content[rel_file_path][patchset_src]
+    content_dest = files_content[rel_file_path][patchset_dest]
     diff_lines = list(
         difflib.unified_diff(content_src.splitlines(),
                              content_dest.splitlines()))
@@ -323,54 +344,83 @@ def RebasePresubmitCoverageDataBetweenPatchsets(
 
     coverage_data_dest.append(line_data_dest)
 
-  # TODO(crbug.com/910289): Filter the coverage data by list of files that are
-  # actually changed by the patchset.
   return coverage_data_dest
 
 
-def _FetchFilesContentFromGerrit(host, project, change, patchset, file_paths,
-                                 change_details):
-  """Fetches file content for a list of files from Gerrit.
+def _FetchPatchsetFiles(host, project, change, patchset_revision):
+  """Fetches the list of files modified, added or deleted by a patchset.
 
   Args:
     host (str): The url of the host.
     project (str): The project name.
     change (int): The change number.
+    patchset_revision (str): The commit id of the patchset.
+
+  Returns:
+    A list of dict that conforms to the FileInfo object:
+    https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#file-info
+  """
+  # https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#list-files
+  template_to_get_change = 'https://%s/changes/%s/revisions/%s/files'
+  url = template_to_get_change % (host, _GetChangeId(project, change),
+                                  patchset_revision)
+  status_code, response, _ = FinditHttpClient().Get(url)
+  if status_code != 200:
+    raise RuntimeError(
+        'Failed to get change details with status code: %d, response: %s' %
+        status_code, response)
+
+  # Remove XSSI magic prefix
+  if response.startswith(')]}\''):
+    response = response[4:]
+
+  return json.loads(response)
+
+
+def _FetchFileContentFromGerrit(host, project, change, file_path,
+                                patchset_revision):
+  """Fetches file content for a given file from Gerrit.
+
+  Args:
+    host (str): The url of the host.
+    project (str): The project name.
+    change (int): The change number.
+    file_path (str): A file path that is relative to the checkout.
+    patchset_revision (str): The commit id of the patchset.
+
+  Returns:
+    A string representing the content of the file.
+  """
+  # Uses the Get Content API to get the file content from Gerrit.
+  # https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-content
+  quoted_file_path = urllib2.quote(file_path, safe='')
+  url = ('https://%s/changes/%s/revisions/%s/files/%s/content' % (
+      host, _GetChangeId(project, change), patchset_revision, quoted_file_path))
+
+  status_code, response, _ = FinditHttpClient().Get(url)
+  if status_code != 200:
+    raise RuntimeError(
+        'Failed to get change details with status code: %d' % status_code)
+
+  return base64.b64decode(response)
+
+
+def _GetPatchsetRevision(patchset, change_details):
+  """Gets the corresponding revision of a given patchset.
+
+  Args:
     patchset (int): The patchset number.
-    file_paths (list): A list of file paths that are relative to the checkout.
     change_details (dict): The format conforms to the ChangeInfo object:
                            https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#change-info
 
   Returns:
-    A list of String where each one corresponds to the content of each file.
+    Returns a string representing the revision if found in the change details,
+    otherwise, a runtime error is raised.
   """
-  patchset_revision = None
   for revision, value in change_details['revisions'].iteritems():
     if patchset == value['_number']:
-      patchset_revision = revision
-      break
+      return revision
 
-  if not patchset_revision:
-    raise RuntimeError(
-        'Patchset %d is not found in the returned change details: %s' %
-        (patchset, json.dumps(change_details)))
-
-  result = []
-  # TODO(crbug.com/910289): Parallelize the requests to get file content.
-  for file_path in file_paths:
-    # Uses the Get Content API to get the file content from Gerrit.
-    # https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-content
-    quoted_file_path = urllib2.quote(file_path, safe='')
-    url = ('https://%s/changes/%s/revisions/%s/files/%s/content' %
-           (host, _GetChangeId(project, change), patchset_revision,
-            quoted_file_path))
-
-    status_code, response, _ = FinditHttpClient().Get(url)
-    if status_code != 200:
-      raise RuntimeError(
-          'Failed to get change details with status code: %d' % status_code)
-
-    content = base64.b64decode(response)
-    result.append(content)
-
-  return result
+  raise RuntimeError(
+      'Patchset %d is not found in the returned change details: %s' %
+      (patchset, json.dumps(change_details)))
