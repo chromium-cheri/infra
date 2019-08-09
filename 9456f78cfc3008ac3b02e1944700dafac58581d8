@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "315025da_4843f780",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T23:10:48Z",
+      "side": 1,
+      "message": "the original \"creates a map\" is better, we\u0027re not changing the value in place.",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "9456f78cfc3008ac3b02e1944700dafac58581d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e7b7e53f_fa22d045",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T23:10:48Z",
+      "side": 1,
+      "message": "nit: the \u003e\u003d is pointless since the length is guaranteed to be at most 2.\n\nAs a reader, seeing the \u003e\u003d makes me double check in which cases this would be \u003e2 (no such cases). YMMV",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "9456f78cfc3008ac3b02e1944700dafac58581d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
