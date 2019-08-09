@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1a75a563_7e34a82a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T16:32:05Z",
+      "side": 1,
+      "message": "Why? Is this a bug in the test results table?",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 43
+      },
+      "revId": "4588dfd87bf8b975b6ab17dd5663b872afb2078f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1b2f1c88_46ea7dec",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T16:32:05Z",
+      "side": 1,
+      "message": "Is this essentially the same as:\nif full_step_name.startswith(step.name)?\n\nIf yes, I think we should prefer simplicity.",
+      "range": {
+        "startLine": 366,
+        "startChar": 0,
+        "endLine": 368,
+        "endChar": 44
+      },
+      "revId": "4588dfd87bf8b975b6ab17dd5663b872afb2078f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f49c883e_900bdc4f",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-09T16:32:05Z",
+      "side": 1,
+      "message": "Missing partial_match in the doc string.",
+      "revId": "4588dfd87bf8b975b6ab17dd5663b872afb2078f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
