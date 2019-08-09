@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "505b0124_02b83f6e",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T22:25:23Z",
+      "side": 1,
+      "message": "nit: i think it would be more readable if this expression was INSIDE the loop",
+      "range": {
+        "startLine": 291,
+        "startChar": 12,
+        "endLine": 291,
+        "endChar": 25
+      },
+      "revId": "da42012d70a90c816ce4c5c8671fee401d54715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95382f09_3d67f977",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-09T22:25:23Z",
+      "side": 1,
+      "message": "i meant that you\u0027d just mutate the element of coverage_data in-place, and then return coverage_data (less code; but don\u0027t forget to clone), but this also works.",
+      "range": {
+        "startLine": 330,
+        "startChar": 4,
+        "endLine": 330,
+        "endChar": 18
+      },
+      "revId": "da42012d70a90c816ce4c5c8671fee401d54715d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
