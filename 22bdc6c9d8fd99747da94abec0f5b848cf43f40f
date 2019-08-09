@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a8160563_94c5f8a9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:14:23Z",
+      "side": 1,
+      "message": "I\u0027m not really sure how often does it happen.\n\nIt could be helpful to include some examples either here or in a comment.\n\nAnd step back a little, I think we should actually ask why the step name on milo and test results are different.",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8597f621_a003cfb8",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:14:23Z",
+      "side": 1,
+      "message": "I think partial_match could be True here. Since the difference of steps on milo and test-results will affect both flake detection and disabled tests",
+      "range": {
+        "startLine": 208,
+        "startChar": 59,
+        "endLine": 208,
+        "endChar": 64
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7163f6a1_2761312b",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:14:23Z",
+      "side": 1,
+      "message": "fix inline",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 58
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b1f68cca_3d2de793",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:14:23Z",
+      "side": 1,
+      "message": "how about\n\nstep_name_pattern \u003d re.compile(re.escape(full_step_name))\nif (step.name \u003d\u003d full_step_name or (partial_match and step_name_pattern.match(step.name))):\n  ...\n\nto save the loop below?",
+      "range": {
+        "startLine": 360,
+        "startChar": 4,
+        "endLine": 360,
+        "endChar": 34
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3012ca48_8f377359",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T02:14:23Z",
+      "side": 1,
+      "message": "naming nit: step_os?",
+      "range": {
+        "startLine": 616,
+        "startChar": 15,
+        "endLine": 616,
+        "endChar": 31
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
