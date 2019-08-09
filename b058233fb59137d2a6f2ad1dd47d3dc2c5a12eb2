@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5bd29258_93f4b9ae",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-09T22:37:51Z",
+      "side": 1,
+      "message": ".get(\u0027dimensions\u0027, {})?",
+      "range": {
+        "startLine": 630,
+        "startChar": 22,
+        "endLine": 630,
+        "endChar": 40
+      },
+      "revId": "b058233fb59137d2a6f2ad1dd47d3dc2c5a12eb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
