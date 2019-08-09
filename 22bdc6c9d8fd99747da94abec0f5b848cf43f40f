@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "eb5f8293_d06d630d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T06:04:31Z",
+      "side": 1,
+      "message": "Yes, I agree with trying to investigate the source of the discrepancy more thoroughly. I have attached one screen capture showing an example in the bug related to this CL. Do you think it would be helpful to include some directly in this CL description?",
+      "parentUuid": "a8160563_94c5f8a9",
+      "range": {
+        "startLine": 9,
+        "startChar": 55,
+        "endLine": 9,
+        "endChar": 60
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "8597f621_a003cfb8",
         "filename": "appengine/findit/model/flake/flake.py",
         "patchSetId": 1
@@ -45,6 +69,30 @@
       "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3542df7c_28ec662f",
+        "filename": "appengine/findit/model/flake/flake.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T06:04:31Z",
+      "side": 1,
+      "message": "I agree, I had not considered that. I will make the change.",
+      "parentUuid": "8597f621_a003cfb8",
+      "range": {
+        "startLine": 208,
+        "startChar": 59,
+        "endLine": 208,
+        "endChar": 64
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "70b72296_b5100f09",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T06:04:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7163f6a1_2761312b",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 354,
+        "endChar": 58
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b1f68cca_3d2de793",
         "filename": "appengine/findit/services/step_util.py",
         "patchSetId": 1
@@ -82,6 +154,30 @@
       "writtenOn": "2019-08-09T02:14:23Z",
       "side": 1,
       "message": "how about\n\nstep_name_pattern \u003d re.compile(re.escape(full_step_name))\nif (step.name \u003d\u003d full_step_name or (partial_match and step_name_pattern.match(step.name))):\n  ...\n\nto save the loop below?",
+      "range": {
+        "startLine": 360,
+        "startChar": 4,
+        "endLine": 360,
+        "endChar": 34
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "efc91fd2_68a8eb91",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T06:04:31Z",
+      "side": 1,
+      "message": "I had thought about that, but I wanted to opt to return a full match if possible. For example:\n\nbuild.steps \u003d [step_name_other_stuff, step_name]\n\nIf we do one loop it might see step_name_other_stuff first and read step metadata from step_name_other_stuff because it is a partial match rather than wait for step_name which is a full match.\n\nI am not sure how often a scenario like this would happen or if it poses any concern. If we don\u0027t think it is of concern I would be happy to remove the second loop.",
+      "parentUuid": "b1f68cca_3d2de793",
       "range": {
         "startLine": 360,
         "startChar": 4,
@@ -114,6 +210,30 @@
       "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2312bad8_e727c6e4",
+        "filename": "appengine/findit/services/step_util.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 616,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-09T06:04:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3012ca48_8f377359",
+      "range": {
+        "startLine": 616,
+        "startChar": 15,
+        "endLine": 616,
+        "endChar": 31
+      },
+      "revId": "22bdc6c9d8fd99747da94abec0f5b848cf43f40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
