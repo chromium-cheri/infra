@@ -22,6 +22,30 @@
       "revId": "c3abe8dd3c8d4699a172ae73bee9fb902de811c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3860a8ea_6bc92830",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/common.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-09T22:54:12Z",
+      "side": 1,
+      "message": "This function always returns a cancellation function (timeout contexts also have a cancellation function), in either case. So it\u0027s not really TimeoutOrCancel.",
+      "parentUuid": "63bfd106_c3eda95e",
+      "range": {
+        "startLine": 181,
+        "startChar": 5,
+        "endLine": 181,
+        "endChar": 21
+      },
+      "revId": "c3abe8dd3c8d4699a172ae73bee9fb902de811c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
