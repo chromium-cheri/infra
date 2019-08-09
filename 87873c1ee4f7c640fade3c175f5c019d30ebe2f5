@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2c47ec46_615c22d7",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/common.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:17:21Z",
+      "side": 1,
+      "message": "put on same line as if",
+      "revId": "87873c1ee4f7c640fade3c175f5c019d30ebe2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea3335c4_108fb934",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/snapshotdevice/snapshotDevice.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:17:21Z",
+      "side": 1,
+      "message": "Don\u0027t camelcase file names.",
+      "revId": "87873c1ee4f7c640fade3c175f5c019d30ebe2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "285e17ee_d281f179",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:17:21Z",
+      "side": 1,
+      "message": "The function should have doc comment that the map is from hostname to device.  The type string by itself is not informative enough, and users should not have to inspect the code to figure out the return value.",
+      "revId": "87873c1ee4f7c640fade3c175f5c019d30ebe2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a25e9c4b_f2de4aba",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-09T00:17:21Z",
+      "side": 1,
+      "message": "This will panic if the label doesn\u0027t have a colon\n\nparse labels [\u0027foo\u0027] for labelName \u0027foo\u0027",
+      "revId": "87873c1ee4f7c640fade3c175f5c019d30ebe2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
