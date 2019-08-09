@@ -121,6 +121,24 @@
     },
     {
       "key": {
+        "uuid": "d485830e_c1b1658b",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T18:02:22Z",
+      "side": 1,
+      "message": "I don\u0027t agree on package boundaries. I drew the boundaries like this:\n\npubsublib: functionality which is generally useful and would be helpful as a drop-in chunk in another project\n\ninternal/cmd/*: functionality specific to our cros swarming multi-bot usecase\n\nWith that division, PubsubSubscribe is the simplest API to present for general use, so that is in pubsublib.\n\nThough looking at the package docstring here, I haven\u0027t updated it to reflect those boundaries. I will do that in the next patchset.",
+      "parentUuid": "e3c11691_99f06b89",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "f816881d_6f84b3ae",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
         "patchSetId": 7
@@ -207,6 +225,24 @@
     },
     {
       "key": {
+        "uuid": "a7d71839_ac911727",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T18:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "071c6d96_c478b83a",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c91fe90_e6d75295",
         "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
         "patchSetId": 7
@@ -239,6 +275,24 @@
       "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "773347b3_a1b3841c",
+        "filename": "go/src/infra/cmd/cros/ipcpubsub/pubsublib/pubsublib.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-09T18:02:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78e3f561_cd1c0854",
+      "revId": "802390b79c1aa6ffdd412116dae3d183e7d10d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
