@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "f5a106d6_fc13d399",
+        "filename": "go/src/infra/tricium/functions/commitcheck/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-10T00:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d01e412_55b99611",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 5
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0c715946_f449cac6",
         "filename": "go/src/infra/tricium/functions/commitcheck/Makefile",
         "patchSetId": 7
@@ -116,6 +140,30 @@
       "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "aa14af62_7e2cde80",
+        "filename": "go/src/infra/tricium/functions/commitcheck/Makefile",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-10T00:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c715946_f449cac6",
+      "range": {
+        "startLine": 10,
+        "startChar": 6,
+        "endLine": 10,
+        "endChar": 11
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -142,6 +190,30 @@
     },
     {
       "key": {
+        "uuid": "dc8d21ce_94a321d1",
+        "filename": "go/src/infra/tricium/functions/commitcheck/README.md",
+        "patchSetId": 7
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-10T00:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88314996_4654a80f",
+      "range": {
+        "startLine": 7,
+        "startChar": 70,
+        "endLine": 7,
+        "endChar": 76
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2be0b636_8788af6c",
         "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
         "patchSetId": 7
@@ -159,6 +231,24 @@
     },
     {
       "key": {
+        "uuid": "09fa52f5_b8e482f7",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-10T00:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2be0b636_8788af6c",
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "26089430_0d1d8b0b",
         "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
         "patchSetId": 7
@@ -173,6 +263,24 @@
       "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4876bb81_d34b4f53",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 61,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-10T00:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26089430_0d1d8b0b",
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -199,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "ed1d0450_7ec3d510",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-10T00:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7a54bd9_8808a16b",
+      "range": {
+        "startLine": 63,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "a49577de_bb18b734",
         "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
         "patchSetId": 7
@@ -213,6 +345,24 @@
       "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96acc79c_efe3367f",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 7
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-10T00:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a49577de_bb18b734",
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -284,6 +434,30 @@
       "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "309b816a_d48e4563",
+        "filename": "go/src/infra/tricium/functions/commitcheck/test/tricium/data/git_file_details.json",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-10T00:27:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a16524_0aa556ad",
+      "range": {
+        "startLine": 10,
+        "startChar": 20,
+        "endLine": 10,
+        "endChar": 278
+      },
+      "revId": "e843f5a534ce4a11632fcf31937b0895a7f3192d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
