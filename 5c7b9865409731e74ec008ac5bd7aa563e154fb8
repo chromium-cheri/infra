@@ -22,6 +22,30 @@
       "revId": "5c7b9865409731e74ec008ac5bd7aa563e154fb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2a21b4c6_fa4347f1",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-12T23:44:01Z",
+      "side": 1,
+      "message": "I\u0027m not sure, anyway, I\u0027ve changed to use full names to avoid confusions.",
+      "parentUuid": "8d73f7a2_4ab6fae3",
+      "range": {
+        "startLine": 298,
+        "startChar": 4,
+        "endLine": 298,
+        "endChar": 8
+      },
+      "revId": "5c7b9865409731e74ec008ac5bd7aa563e154fb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }

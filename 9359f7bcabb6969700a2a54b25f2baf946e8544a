@@ -22,6 +22,30 @@
       "revId": "9359f7bcabb6969700a2a54b25f2baf946e8544a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "74e30ed6_2a38ff81",
+        "filename": "appengine/findit/services/code_coverage/test/code_coverage_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-12T23:44:01Z",
+      "side": 0,
+      "message": "At the left side, we directly mock the http client, however, on the right hand side, we mock the helper function: get_file_content_async, which wraps b64decode.\n\nI understand this has been pretty messy with making direct requests and calling luci components helpers being mixed up together, I plan to clean this up in a separate CL.",
+      "parentUuid": "9a517a96_183111ea",
+      "range": {
+        "startLine": 409,
+        "startChar": 14,
+        "endLine": 409,
+        "endChar": 48
+      },
+      "revId": "9359f7bcabb6969700a2a54b25f2baf946e8544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
