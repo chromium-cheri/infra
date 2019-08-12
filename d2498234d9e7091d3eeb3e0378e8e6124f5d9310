@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "93878dfb_b94b8544",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-08-12T17:56:46Z",
+      "side": 1,
+      "message": "Can be optionally omitted",
+      "revId": "d2498234d9e7091d3eeb3e0378e8e6124f5d9310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "79213ce2_04a89780",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-08-12T17:56:46Z",
+      "side": 1,
+      "message": "Spelling: Results",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 15
+      },
+      "revId": "d2498234d9e7091d3eeb3e0378e8e6124f5d9310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "706b4848_a271875b",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck_test.go",
+        "patchSetId": 8
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-08-12T17:56:46Z",
+      "side": 1,
+      "message": "Possible alternative way to write this (mostly a matter of style, up to you):\n\n\texpectedResults :\u003d \u0026tricium.Data_Results{\n\t\tComments: []*tricium.Data_Comment{\n\t\t\t{\n\t\t\t\tMessage:   \"No TEST\u003d or emtpy TEST\u003d detected in commit message.\",\n\t\t\t\tCategory:  \"CommitCheck/NoTestFound\",\n\t\t\t}\n\t\t}\n\t}\n\n(Same below)",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 71
+      },
+      "revId": "d2498234d9e7091d3eeb3e0378e8e6124f5d9310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
