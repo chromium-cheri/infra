@@ -15,8 +15,11 @@ import urllib2
 from common.findit_http_client import FinditHttpClient
 from gae_libs.caches import PickledMemCache
 from libs.cache_decorator import Cached
+from luci_components import gitiles
 from model.code_coverage import CoveragePercentage
 from services.code_coverage import diff_util
+
+from google.appengine.ext import ndb
 
 # Mapping from metric names to detailed explanations, and one use case is to use
 # as the tooltips.
@@ -254,6 +257,7 @@ def CompressLines(lines):
   return line_ranges
 
 
+@ndb.synctasklet
 def RebasePresubmitCoverageDataBetweenPatchsets(
     host, project, change, patchset_src, patchset_dest, coverage_data_src):
   """Gets line-number rebased coverage data for a patchset based on another one.
@@ -288,15 +292,17 @@ def RebasePresubmitCoverageDataBetweenPatchsets(
       d for d in coverage_data_src if d['path'][2:] in patchset_dest_files
   ]
 
-  # TODO(crbug.com/910289): Parallelize the requests to get file content.
   files_content = {}
   for d in coverage_data:
     f = d['path'][2:]
-    files_content[f] = [
-        _FetchFileContentFromGerrit(host, project, change, f,
-                                    _GetPatchsetRevision(ps, change_details))
+    futs = [
+        # In luci/components, all paths start with '/'.
+        gitiles.get_file_content_async(
+            host.replace('-review', ''), project,
+            _GetPatchsetRevision(ps, change_details), '/' + f)
         for ps in (patchset_src, patchset_dest)
     ]
+    files_content[f] = yield futs
 
   coverage_data_dest = []
   for file_data_src in coverage_data:
@@ -339,7 +345,7 @@ def RebasePresubmitCoverageDataBetweenPatchsets(
 
     coverage_data_dest.append(line_data_dest)
 
-  return coverage_data_dest
+  raise ndb.Return(coverage_data_dest)
 
 
 def _FetchPatchsetFiles(host, project, change, patchset_revision):
@@ -370,33 +376,6 @@ def _FetchPatchsetFiles(host, project, change, patchset_revision):
     response = response[4:]
 
   return json.loads(response)
-
-
-def _FetchFileContentFromGerrit(host, project, change, file_path,
-                                patchset_revision):
-  """Fetches file content for a given file from Gerrit.
-
-  Args:
-    host (str): The url of the host.
-    project (str): The project name.
-    change (int): The change number.
-    file_path (str): A file path that is relative to the checkout.
-    patchset_revision (str): The commit id of the patchset.
-
-  Returns:
-    A string representing the content of the file.
-  """
-  # Uses the Get Content API to get the file content from Gerrit.
-  # https://gerrit-review.googlesource.com/Documentation/rest-api-changes.html#get-content
-  quoted_file_path = urllib2.quote(file_path, safe='')
-  url = ('https://%s/changes/%s/revisions/%s/files/%s/content' % (
-      host, _GetChangeId(project, change), patchset_revision, quoted_file_path))
-  status_code, response, _ = FinditHttpClient().Get(url)
-  if status_code != 200:
-    raise RuntimeError(
-        'Failed to get change details with status code: %d' % status_code)
-
-  return base64.b64decode(response)
 
 
 def CalculateAbsolutePercentages(coverage_data):
