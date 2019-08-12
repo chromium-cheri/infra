@@ -15,8 +15,11 @@ import urllib2
 from common.findit_http_client import FinditHttpClient
 from gae_libs.caches import PickledMemCache
 from libs.cache_decorator import Cached
+from luci_components import gitiles
 from model.code_coverage import CoveragePercentage
 from services.code_coverage import diff_util
+
+from google.appengine.ext import ndb
 
 # Mapping from metric names to detailed explanations, and one use case is to use
 # as the tooltips.
@@ -254,6 +257,7 @@ def CompressLines(lines):
   return line_ranges
 
 
+@ndb.synctasklet
 def RebasePresubmitCoverageDataBetweenPatchsets(
     host, project, change, patchset_src, patchset_dest, coverage_data_src):
   """Gets line-number rebased coverage data for a patchset based on another one.
@@ -288,15 +292,17 @@ def RebasePresubmitCoverageDataBetweenPatchsets(
       d for d in coverage_data_src if d['path'][2:] in patchset_dest_files
   ]
 
-  # TODO(crbug.com/910289): Parallelize the requests to get file content.
   files_content = {}
   for d in coverage_data:
     f = d['path'][2:]
-    files_content[f] = [
-        _FetchFileContentFromGerrit(host, project, change, f,
-                                    _GetPatchsetRevision(ps, change_details))
+    futs = [
+        # In luci/components, all paths start with '/'.
+        gitiles.get_file_content_async(
+            host.replace('-review', ''), project,
+            _GetPatchsetRevision(ps, change_details), '/' + f)
         for ps in (patchset_src, patchset_dest)
     ]
+    files_content[f] = yield futs
 
   coverage_data_dest = []
   for file_data_src in coverage_data:
@@ -339,7 +345,7 @@ def RebasePresubmitCoverageDataBetweenPatchsets(
 
     coverage_data_dest.append(line_data_dest)
 
-  return coverage_data_dest
+  raise ndb.Return(coverage_data_dest)
 
 
 def _FetchPatchsetFiles(host, project, change, patchset_revision):
@@ -372,8 +378,8 @@ def _FetchPatchsetFiles(host, project, change, patchset_revision):
   return json.loads(response)
 
 
-def _FetchFileContentFromGerrit(host, project, change, file_path,
-                                patchset_revision):
+def _FetchFileContentFromGerritAsync(host, project, change, file_path,
+                                     patchset_revision):
   """Fetches file content for a given file from Gerrit.
 
   Args:
