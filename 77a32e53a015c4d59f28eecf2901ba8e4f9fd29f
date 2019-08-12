@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "235c176d_e3137a38",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-12T21:09:38Z",
+      "side": 1,
+      "message": "Initialize how? They seem to be initialized...",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "77a32e53a015c4d59f28eecf2901ba8e4f9fd29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e286485d_1af94600",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-12T21:09:38Z",
+      "side": 1,
+      "message": "should this be Balance?\n\nIf not, please make it panic if len(initialBalance) \u003e NumPriorities",
+      "range": {
+        "startLine": 122,
+        "startChar": 104,
+        "endLine": 122,
+        "endChar": 113
+      },
+      "revId": "77a32e53a015c4d59f28eecf2901ba8e4f9fd29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
