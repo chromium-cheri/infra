@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "7df8f2a3_39e42806",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-12T22:08:34Z",
+      "side": 1,
+      "message": "not done?\n\nNote that depending on how you\u0027re uploading new patch sets, the commit message you\u0027re using locally does not get re-uploaded.",
+      "parentUuid": "df3fd70d_7b869b42",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2aaaa900_1b490c8a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
         "patchSetId": 9
@@ -186,6 +204,24 @@
       "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a7b44e53_920176e4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-12T22:08:34Z",
+      "side": 1,
+      "message": "Sorry, I wasn\u0027t saying to fix it now.  Consistency with deployDUT is most important.  If deployDUT is taking all those parameters on one line, deployManyDUTs should also do so.",
+      "parentUuid": "72e6e8d1_aa145f96",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
