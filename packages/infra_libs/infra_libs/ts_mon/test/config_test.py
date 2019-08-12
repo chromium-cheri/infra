@@ -3,6 +3,7 @@
 # found in the LICENSE file.
 
 import argparse
+import attr
 import json
 import os
 import requests
@@ -22,6 +23,13 @@ import infra_libs
 
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'data')
+
+
+@attr.s
+class MyFields(object):
+  b = attr.ib(type=bool)
+  i = attr.ib(type=int)
+  s = attr.ib(type=str)
 
 
 class GlobalsTest(auto_stub.TestCase):
@@ -58,9 +66,9 @@ class GlobalsTest(auto_stub.TestCase):
                           monitors.HttpsMonitor)
 
     self.assertIsInstance(interface.state.target, targets.DeviceTarget)
-    self.assertEquals(interface.state.target.hostname, 'slave1-a1')
-    self.assertEquals(interface.state.target.region, 'reg')
-    self.assertEquals(args.ts_mon_flush, 'auto')
+    self.assertEqual(interface.state.target.hostname, 'slave1-a1')
+    self.assertEqual(interface.state.target.region, 'reg')
+    self.assertEqual(args.ts_mon_flush, 'auto')
     self.assertIsNotNone(interface.state.flush_thread)
     self.assertTrue(standard_metrics.up.get())
 
@@ -76,8 +84,8 @@ class GlobalsTest(auto_stub.TestCase):
         '--ts-mon-endpoint', 'unsupported://www.googleapis.com/some/api'])
     config.process_argparse_options(args)
     self.assertIsInstance(interface.state.target, targets.DeviceTarget)
-    self.assertEquals(interface.state.target.hostname, 'slave1-a1')
-    self.assertEquals(interface.state.target.region, 'reg')
+    self.assertEqual(interface.state.target.hostname, 'slave1-a1')
+    self.assertEqual(interface.state.target.region, 'reg')
 
   @mock.patch('requests.get', autospec=True)
   @mock.patch('socket.getfqdn', autospec=True)
@@ -91,8 +99,8 @@ class GlobalsTest(auto_stub.TestCase):
         '--ts-mon-endpoint', 'unsupported://www.googleapis.com/some/api'])
     config.process_argparse_options(args)
     self.assertIsInstance(interface.state.target, targets.DeviceTarget)
-    self.assertEquals(interface.state.target.hostname, 'slave1-a1')
-    self.assertEquals(interface.state.target.region, '')
+    self.assertEqual(interface.state.target.hostname, 'slave1-a1')
+    self.assertEqual(interface.state.target.region, '')
 
   @mock.patch('requests.get', autospec=True)
   @mock.patch('socket.getfqdn', autospec=True)
@@ -276,6 +284,26 @@ class GlobalsTest(auto_stub.TestCase):
     with self.assertRaises(SystemExit):
       config.process_argparse_options(args)
 
+  def test_custom_target_type_not_initialised(self):
+    p = argparse.ArgumentParser()
+    config.add_argparse_options(p)
+    args = p.parse_args(['--ts-mon-credentials', '/path/to/creds.p8.json',
+                         '--ts-mon-target-type', 'custom'])
+    config.process_argparse_options(args)
+    self.assertEqual(0, len(interface.state.target._fields))
+    with self.assertRaises(AttributeError):
+      interface.state.target.update({'b': False, 'i': 456, 's': 'def'})
+
+  def test_custom_target_type_initialised(self):
+    p = argparse.ArgumentParser()
+    config.add_argparse_options(p)
+    args = p.parse_args(['--ts-mon-credentials', '/path/to/creds.p8.json',
+                         '--ts-mon-target-type', 'custom'])
+    config.process_argparse_options(args)
+    config.use_custom_schema(MyFields(b=True, i=123, s='abc'))
+    self.assertEqual(3, len(interface.state.target._fields))
+    interface.state.target.update({'b': False, 'i': 456, 's': 'def'})
+
   def test_metric_name_prefix(self):
     p = argparse.ArgumentParser()
     config.add_argparse_options(p)
@@ -301,19 +329,19 @@ class GlobalsTest(auto_stub.TestCase):
     r.status_code = 200
     r.text = 'projects/182615506979/zones/us-central1-f'
 
-    self.assertEquals('us-central1-f', config._default_region('foo.golo'))
+    self.assertEqual('us-central1-f', config._default_region('foo.golo'))
 
   @mock.patch('requests.get', autospec=True)
   def test_gce_region_timeout(self, mock_get):
     mock_get.side_effect = requests.exceptions.Timeout
-    self.assertEquals('golo', config._default_region('foo.golo'))
+    self.assertEqual('golo', config._default_region('foo.golo'))
 
   @mock.patch('requests.get', autospec=True)
   def test_gce_region_404(self, mock_get):
     r = mock_get.return_value
     r.status_code = 404
 
-    self.assertEquals('golo', config._default_region('foo.golo'))
+    self.assertEqual('golo', config._default_region('foo.golo'))
 
 
 class ConfigTest(unittest.TestCase):
@@ -324,7 +352,7 @@ class ConfigTest(unittest.TestCase):
       with open(filename, 'w') as fh:
         json.dump({'foo': 'bar'}, fh)
 
-      self.assertEquals({'foo': 'bar'}, config.load_machine_config(filename))
+      self.assertEqual({'foo': 'bar'}, config.load_machine_config(filename))
 
   def test_load_machine_config_bad(self):
     with infra_libs.temporary_directory() as temp_dir:
@@ -336,4 +364,4 @@ class ConfigTest(unittest.TestCase):
         config.load_machine_config(filename)
 
   def test_load_machine_config_not_exists(self):
-    self.assertEquals({}, config.load_machine_config('does not exist'))
+    self.assertEqual({}, config.load_machine_config('does not exist'))
