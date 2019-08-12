@@ -78,11 +78,32 @@ func (is *ServerImpl) DeployDut(ctx context.Context, req *fleet.DeployDutRequest
 	actions := req.GetActions()
 	options := req.GetOptions()
 
-	for _, specs := range allSpecs {
-		ds := deployDUT(ctx, s, sc, attemptID, specs, actions, options)
-		updateDeployStatusIgnoringErrors(ctx, attemptID, ds)
+	serial := func() *fleet.DeployDutResponse {
+		// TODO(gregorynisbet): This path might time out, potentially.
+		for _, specs := range allSpecs {
+			ds := deployDUT(ctx, s, sc, attemptID, specs, actions, options)
+			updateDeployStatusIgnoringErrors(ctx, attemptID, ds)
+		}
+		return &fleet.DeployDutResponse{DeploymentId: attemptID}
 	}
-	return &fleet.DeployDutResponse{DeploymentId: attemptID}, nil
+
+	parallel := func() *fleet.DeployDutResponse {
+		d := dutDeploymentContext{ctx, s, sc, attemptID, &allSpecs, options}
+		ds := d.deployManyDUTs()
+		updateDeployStatusIgnoringErrors(ctx, attemptID, ds)
+		return &fleet.DeployDutResponse{DeploymentId: attemptID}
+	}
+
+	// TODO(gregorynisbet): Do we need to reject cases with
+	// nontrivial actions and multiple DUTs earlier than this?
+	// TODO(gregorynisbet): how do we keep this check up to date with
+	// the definitions of the actions struct?
+	trivialActions := actions == nil || (actions.StageImageToUsb == false && actions.InstallFirmware == false && actions.InstallTestImage == false)
+
+	if len(allSpecs) > 1 && (!trivialActions) {
+		return parallel(), nil
+	}
+	return serial(), nil
 }
 
 // RedeployDut implements the method from fleet.InventoryServer interface.
@@ -245,6 +266,41 @@ func deployDUT(ctx context.Context, s *gitstore.InventoryStore, sc clients.Swarm
 	return ds
 }
 
+type dutDeploymentContext struct {
+	request  context.Context
+	git      *gitstore.InventoryStore
+	swarming clients.SwarmingClient
+	attempt  string
+	devices  *[]*inventory.CommonDeviceSpecs
+	options  *fleet.DutDeploymentOptions
+}
+
+// deploy many DUTs simultaneously.
+func (d dutDeploymentContext) deployManyDUTs() *deploy.Status {
+	var errs []error
+	ctx, s, sc, _, nds, o := d.request, d.git, d.swarming, d.attempt, d.devices, d.options
+	ds := &deploy.Status{Status: fleet.GetDeploymentStatusResponse_DUT_DEPLOYMENT_STATUS_IN_PROGRESS}
+	url, err := addManyDUTsToFleet(ctx, s, *nds, o.GetAssignServoPortIfMissing())
+	ds.ChangeURL = url
+	errs = append(errs, err)
+	if len(errs) > 0 {
+		failDeployStatus(ctx, ds, fmt.Sprintf("failed to add DUT(s) to fleet: %s", errs[0]))
+		return ds
+	}
+	for _, nd := range *nds {
+		taskID, err := scheduleDUTPreparationTask(ctx, sc, nd.GetId(), &fleet.DutDeploymentActions{})
+		ds.TaskID = taskID
+		if err != nil {
+			errs = append(errs, err)
+		}
+	}
+	if len(errs) > 0 {
+		failDeployStatus(ctx, ds, fmt.Sprintf("failed to create deploy task: %s", errs[len(errs)-1]))
+		return ds
+	}
+	return ds
+}
+
 // addDUTToFleet adds a new DUT with given specs to the inventory and assigns
 // it to a drone.
 //
@@ -292,6 +348,73 @@ func addDUTToFleet(ctx context.Context, s *gitstore.InventoryStore, nd *inventor
 	}
 
 	err := retry.Retry(ctx, transientErrorRetries(), f, retry.LogCallback(ctx, "addDUTToFleet"))
+	return respURL, err
+}
+
+func addManyDUTsToFleet(ctx context.Context, s *gitstore.InventoryStore, nds []*inventory.CommonDeviceSpecs, pickServoPort bool) (string, error) {
+	var respURL string
+	f := func() []error {
+		var errs []error
+		var hostnames []string
+		newID := make(map[*inventory.CommonDeviceSpecs]string)
+		// TODO(gregorynisbet) -- is it safe to hoist this outside the for loop?
+		// hoist cache creating outside for loop.
+		// this is safe because blah blah blah.
+		c := newGlobalInvCache(ctx, s)
+		for _, nd := range nds {
+			// Clone device specs before modifications so that changes don't leak
+			// across retries.
+			d := proto.Clone(nd).(*inventory.CommonDeviceSpecs)
+
+			if err := s.Refresh(ctx); err != nil {
+				errs = append(errs, errors.Annotate(err, "add dut to fleet").Err())
+			}
+
+			hostname := d.GetHostname()
+			hostnames = append(hostnames, hostname)
+			if _, ok := c.hostnameToID[hostname]; ok {
+				errs = append(errs, errors.Reason("dut with hostname %s already exists", hostname).Err())
+			}
+
+			if pickServoPort && !hasServoPortAttribute(d) {
+				if err := assignNewServoPort(s.Lab.Duts, d); err != nil {
+					errs = append(errs, errors.Annotate(err, "add dut to fleet").Err())
+				}
+			}
+
+			id := addDUTToStore(s, d)
+			newID[nd] = id
+			// TODO(ayatane): Implement this better than just regenerating the cache.
+			c = newGlobalInvCache(ctx, s)
+			if _, err := assignDUT(ctx, c, id); err != nil {
+				errs = append(errs, errors.Annotate(err, "add dut to fleet").Err())
+			}
+		}
+		if len(errs) > 0 {
+			return errs
+		}
+
+		url, err := s.Commit(ctx, fmt.Sprintf("Add %d new DUT(s) : %s ...", len(hostnames), hostnames[0]))
+		if err != nil {
+			errs = append(errs, errors.Annotate(err, "add dut to fleet").Err())
+			return errs
+		}
+
+		respURL = url
+		for _, nd := range nds {
+			id := newID[nd]
+			nd.Id = &id
+		}
+		return nil
+	}
+
+	err := retry.Retry(ctx, transientErrorRetries(), (func() error {
+		out := f()
+		if len(out) >= 1 {
+			return out[len(out)-1]
+		}
+		return nil
+	}), retry.LogCallback(ctx, "addManyDUTsToFleet"))
 	return respURL, err
 }
 
