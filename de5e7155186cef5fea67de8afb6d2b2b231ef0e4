@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "717cfba8_17e0d388",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-12T23:30:33Z",
+      "side": 1,
+      "message": "This needs a docstring. Maybe we can update this to be the Returns: part?",
+      "range": {
+        "startLine": 306,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 7
+      },
+      "revId": "de5e7155186cef5fea67de8afb6d2b2b231ef0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4076c2d6_44a52220",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-12T23:30:33Z",
+      "side": 1,
+      "message": "It\u0027s not clear whether the chromeos implementation gets step/tests/properties or step/properties (or both). Maybe this should be clear from the docstrings.",
+      "range": {
+        "startLine": 218,
+        "startChar": 9,
+        "endLine": 225,
+        "endChar": 39
+      },
+      "revId": "de5e7155186cef5fea67de8afb6d2b2b231ef0e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
