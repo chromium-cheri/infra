@@ -93,7 +93,7 @@ func nextBalance(balance Balance, c *AccountConfig, elapsedSecs float32, running
 		// if the account value is already above cap we want to leave it there.
 		// It likley got over cap due to preemption reimbursement.
 		if val < maxBalance {
-			val += elapsedSecs * chargeRate
+			val += elapsedSecs * c.ChargeRate[priority]
 			if val > maxBalance {
 				val = maxBalance
 			}
