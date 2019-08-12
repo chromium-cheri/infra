@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "dda23674_57f91975",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/config.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-12T21:25:14Z",
+      "side": 1,
+      "message": "Yep, forgot to remove this.",
+      "parentUuid": "235c176d_e3137a38",
+      "range": {
+        "startLine": 45,
+        "startChar": 2,
+        "endLine": 45,
+        "endChar": 37
+      },
+      "revId": "77a32e53a015c4d59f28eecf2901ba8e4f9fd29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e286485d_1af94600",
         "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "77a32e53a015c4d59f28eecf2901ba8e4f9fd29f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e5a1684f_e88a83f5",
+        "filename": "go/src/infra/qscheduler/qslib/scheduler/scheduler.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 122,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-12T21:25:14Z",
+      "side": 1,
+      "message": "Slightly more convenient for some callers if this is a slice. Added assertion.",
+      "parentUuid": "e286485d_1af94600",
+      "range": {
+        "startLine": 122,
+        "startChar": 104,
+        "endLine": 122,
+        "endChar": 113
+      },
+      "revId": "77a32e53a015c4d59f28eecf2901ba8e4f9fd29f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
