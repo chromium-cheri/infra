@@ -53,6 +53,9 @@ def RunInfraInternalFrontendTests(api, env):
         'chromiumdash generate js coverage report', ['npx', 'nyc', 'report'])
 
 def RunInfraFrontendTests(api, env):
+  cwd = api.path['checkout'].join('crdx', 'chopsui-npm')
+  RunFrontendTests(api, env, cwd, 'chopsui-npm')
+
   cwd = api.path['checkout'].join('appengine', 'findit')
   with api.context(env=env, cwd=cwd):
     api.step('findit npm install', ['npm', 'ci'])
