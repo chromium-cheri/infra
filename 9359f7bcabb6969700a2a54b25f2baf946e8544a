@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9a517a96_183111ea",
+        "filename": "appengine/findit/services/code_coverage/test/code_coverage_util_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 409,
+      "author": {
+        "id": 1333728
+      },
+      "writtenOn": "2019-08-12T23:23:27Z",
+      "side": 0,
+      "message": "Why do we no longer base64 encode the data in the new code?",
+      "range": {
+        "startLine": 409,
+        "startChar": 14,
+        "endLine": 409,
+        "endChar": 48
+      },
+      "revId": "9359f7bcabb6969700a2a54b25f2baf946e8544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
