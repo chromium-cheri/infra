@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "57238cdd_1c90cdb8",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-13T00:11:11Z",
+      "side": 1,
+      "message": "nit: please put google imports before our imports",
+      "revId": "ec644d9807e223ec6c1f1322277f8f665ef4a705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc31ec90_f0104a53",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-13T00:11:11Z",
+      "side": 1,
+      "message": "this is still pretty synchronous. Yes, we fetch the two versions of the files concurrently, but we loop over files is synchronous.\n\ni recommend making files_content futures and then use `yield` or just `myFuture.get_result()` in L309\n\nthen you don\u0027t have to decorate the func as tasklet, or change L348",
+      "revId": "ec644d9807e223ec6c1f1322277f8f665ef4a705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6883cf4b_9ad6c6ea",
+        "filename": "appengine/findit/third_party/luci_components",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-13T00:11:11Z",
+      "side": 1,
+      "message": "all other apps put symlink to the root of the application https://cs.chromium.org/search/?q\u003df:/components$+f:appengine\u0026sq\u003dpackage:chromium\u0026type\u003dcs\n\n\nI think components expect this, because they try to load other components as `from components import foo`",
+      "revId": "ec644d9807e223ec6c1f1322277f8f665ef4a705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
