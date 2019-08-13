@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2655cccc_7bbd27d4",
+        "filename": "crdx/chopsui-npm/elements/chops-header/package.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-13T00:00:09Z",
+      "side": 1,
+      "message": "I think https://github.com/google/gts should be here and in scripts",
+      "revId": "e16abd272e38137123582038a5c9d0da589cd1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7eeb679c_a7bcab01",
+        "filename": "crdx/chopsui-npm/tsconfig.build.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-13T00:00:09Z",
+      "side": 1,
+      "message": "do we plan to make it false?",
+      "revId": "e16abd272e38137123582038a5c9d0da589cd1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
