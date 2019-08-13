@@ -16,6 +16,24 @@
       "revId": "a08186dc057b3458838e5f48a4c0cf4ef4a1ac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6dd83e7e_f7e507e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-13T20:00:06Z",
+      "side": 1,
+      "message": "gologger logs to stderr by default. Updated commit message.",
+      "parentUuid": "ac1aa4c7_def0227e",
+      "revId": "a08186dc057b3458838e5f48a4c0cf4ef4a1ac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
