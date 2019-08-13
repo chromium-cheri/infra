@@ -33,6 +33,9 @@ type QScheduler struct {
 	SchedulerID string
 	Scheduler   *scheduler.Scheduler
 	Reconciler  *reconciler.State
+	// Generation is a counter that is incremented each time the QScheduler state
+	// is persisted.
+	Generation int64
 }
 
 // NewQScheduler returns a new QSchedulerState instance.
