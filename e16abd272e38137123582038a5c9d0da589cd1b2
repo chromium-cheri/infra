@@ -2,6 +2,52 @@
   "comments": [
     {
       "key": {
+        "uuid": "8e8ae7d7_249d19ea",
+        "filename": "crdx/chopsui-npm/elements/chops-header/chops-header.test.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-13T00:03:52Z",
+      "side": 1,
+      "message": "Does TypeScript assume a .ts extension if none is specified? \n\nTo me, it feels a bit odd to have filenames with and without extensions mixed together - I\u0027d probably lean towards wanting to keep file extensions explicit for readability, especially if we mix .js and .ts, but I don\u0027t have too strong of an opinion on the matter.",
+      "range": {
+        "startLine": 6,
+        "startChar": 27,
+        "endLine": 6,
+        "endChar": 41
+      },
+      "revId": "e16abd272e38137123582038a5c9d0da589cd1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "61f56c4a_a31bc2b3",
+        "filename": "crdx/chopsui-npm/elements/chops-header/chops-header.ts",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-13T00:03:52Z",
+      "side": 1,
+      "message": "Should this be moved to the default values for properties in this model?",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "e16abd272e38137123582038a5c9d0da589cd1b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "2655cccc_7bbd27d4",
         "filename": "crdx/chopsui-npm/elements/chops-header/package.json",
         "patchSetId": 5
