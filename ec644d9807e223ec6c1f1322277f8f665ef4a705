@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "aba4d194_5aac7597",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-13T16:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57238cdd_1c90cdb8",
+      "revId": "ec644d9807e223ec6c1f1322277f8f665ef4a705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "dc31ec90_f0104a53",
         "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
         "patchSetId": 5
@@ -54,6 +72,24 @@
     },
     {
       "key": {
+        "uuid": "65eb9d81_f08094fd",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-13T16:31:15Z",
+      "side": 1,
+      "message": "Done. Thanks for the pointing it out! Looks like I completely mis-understood how tasklets work :(",
+      "parentUuid": "7e96ec2f_4cbc6e78",
+      "revId": "ec644d9807e223ec6c1f1322277f8f665ef4a705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6883cf4b_9ad6c6ea",
         "filename": "appengine/findit/third_party/luci_components",
         "patchSetId": 5
@@ -68,6 +104,24 @@
       "revId": "ec644d9807e223ec6c1f1322277f8f665ef4a705",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2122b391_b76a3f90",
+        "filename": "appengine/findit/third_party/luci_components",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-13T16:31:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6883cf4b_9ad6c6ea",
+      "revId": "ec644d9807e223ec6c1f1322277f8f665ef4a705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
