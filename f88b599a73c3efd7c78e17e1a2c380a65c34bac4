@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4edc382f_972e3ed1",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-13T07:59:27Z",
+      "side": 1,
+      "message": "Oh, that\u0027s a great idea! Then we aren\u0027t racing with the other machinery that is started below! Done.",
+      "parentUuid": "d8850ea3_e33ce324",
+      "range": {
+        "startLine": 231,
+        "startChar": 5,
+        "endLine": 233,
+        "endChar": 45
+      },
+      "revId": "f88b599a73c3efd7c78e17e1a2c380a65c34bac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3c8a92af_2246ecb6",
         "filename": "packages/infra_libs/infra_libs/ts_mon/config.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "f88b599a73c3efd7c78e17e1a2c380a65c34bac4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3564976b_3e4f7b04",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-13T07:59:27Z",
+      "side": 1,
+      "message": "Fair call. Done.",
+      "parentUuid": "3c8a92af_2246ecb6",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 11
+      },
+      "revId": "f88b599a73c3efd7c78e17e1a2c380a65c34bac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
