@@ -35,6 +35,8 @@ HEADER_LINES = MINIMAL_HEADER_LINES + [
 
 ALERT_EMAIL_HEADER_LINES = HEADER_LINES + [
     ('X-Incident-Id', '1234567890123456789'),
+    ('X-Alert2Issue-owner', 'owner@example.com'),
+    ('X-Alert2Issue-cc', 'cc1@example.com,cc2@example.com'),
 ]
 
 
