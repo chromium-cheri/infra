@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21e61d7c_906eab2b",
+        "filename": "infra/config/subprojects/codesearch.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1272456
+      },
+      "writtenOn": "2019-08-13T18:07:05Z",
+      "side": 1,
+      "message": "as mentioned offline, just double-check that this should be \"out\" and not \"src/out\"",
+      "range": {
+        "startLine": 192,
+        "startChar": 25,
+        "endLine": 192,
+        "endChar": 28
+      },
+      "revId": "138d9a10822ef3e7d618ba27e60ed9341343f430",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
