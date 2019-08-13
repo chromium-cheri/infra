@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d8850ea3_e33ce324",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-13T03:27:38Z",
+      "side": 1,
+      "message": "Can it just check whether use_custom_schema() has been invoked before this function?\nIf not, then just run the following statements, like any other error handling implemented in in this function.\n\n```\nelif arg.ts_mon_target_type \u003d\u003d \u0027custom\u0027:\n  if not is_custom_target_initialized():\n    print \u003e\u003e sys.stderr, (\"invalid option.....\")\n    sys.exit(2)",
+      "range": {
+        "startLine": 231,
+        "startChar": 5,
+        "endLine": 233,
+        "endChar": 45
+      },
+      "revId": "f88b599a73c3efd7c78e17e1a2c380a65c34bac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3c8a92af_2246ecb6",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/config.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 264,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-13T03:27:38Z",
+      "side": 1,
+      "message": "The doc string starts with \"Create\".\nThe function name starts with \"use\".\nThe unit tests for this function are named with \"_initialised\".\n\nPerhaps, set_custom_schema() or initialise_custom_schema() is a better choice than use_custom_schema()?",
+      "range": {
+        "startLine": 263,
+        "startChar": 4,
+        "endLine": 264,
+        "endChar": 11
+      },
+      "revId": "f88b599a73c3efd7c78e17e1a2c380a65c34bac4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
