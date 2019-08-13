@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b9215ae7_465f5d1d",
+        "filename": "infra/config/subprojects/luci-gae.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-13T01:40:30Z",
+      "side": 1,
+      "message": "consider adding `gatekeeper_group` argument to infra.builder function",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 38,
+        "endChar": 8
+      },
+      "revId": "f2edc006315f493acd629e95e97376529dfebd7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
