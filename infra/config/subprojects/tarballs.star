@@ -21,7 +21,7 @@ def builder(name, recipe, builder_dimension=None, cores=8, **kwargs):
           'builderless': '1',
       },
       properties = {
-          '$gatekeeper': {
+          '$gateekeper': {
               'group': 'chromium.infra.cron',
           },
       },
