@@ -31,6 +31,11 @@ def ci_builder(name, os):
               repo = REPO_URL,
           ),
       ],
+      properties = {
+          '$gatekeeper': {
+              'group': 'chromium.infra',
+          },
+      },
   )
   luci.console_view_entry(
       builder = name,
