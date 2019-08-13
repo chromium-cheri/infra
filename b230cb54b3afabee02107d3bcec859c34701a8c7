@@ -1,0 +1,171 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "fef844fd_31e32d92",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-13T16:15:52Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 4 spaces but found 6.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "c1b6b1cb_92e7035e",
+      "range": {
+        "startLine": 531,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 6
+      },
+      "revId": "b230cb54b3afabee02107d3bcec859c34701a8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c2d587a3_0a4272ac",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-13T16:15:52Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 6 spaces but found 10.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "eafd48a2_35541584",
+      "range": {
+        "startLine": 532,
+        "startChar": 0,
+        "endLine": 532,
+        "endChar": 10
+      },
+      "revId": "b230cb54b3afabee02107d3bcec859c34701a8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bb52581f_fa640fa6",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-13T16:15:52Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 10 spaces but found 12.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "e65f7593_197bd367",
+      "range": {
+        "startLine": 758,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 12
+      },
+      "revId": "b230cb54b3afabee02107d3bcec859c34701a8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd958132_e457c7c3",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-13T16:15:52Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 14 spaces but found 16.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "8de9f86f_2cc6e243",
+      "range": {
+        "startLine": 793,
+        "startChar": 0,
+        "endLine": 793,
+        "endChar": 16
+      },
+      "revId": "b230cb54b3afabee02107d3bcec859c34701a8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d15d14b_ecaebae3",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 795,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-13T16:15:52Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 14 spaces but found 16.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "e90e2ee7_be9a52cb",
+      "range": {
+        "startLine": 795,
+        "startChar": 0,
+        "endLine": 795,
+        "endChar": 16
+      },
+      "revId": "b230cb54b3afabee02107d3bcec859c34701a8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e294f759_8b62ca5f",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 454,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-13T16:15:52Z",
+      "side": 1,
+      "message": "\u003e Expected indentation of 8 spaces but found 10.\n\u003e To disable, add: // eslint-disable-line indent\n\nPlease Fix",
+      "parentUuid": "24357fe6_26d9f865",
+      "range": {
+        "startLine": 454,
+        "startChar": 0,
+        "endLine": 454,
+        "endChar": 10
+      },
+      "revId": "b230cb54b3afabee02107d3bcec859c34701a8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b0269b62_82aecb15",
+        "filename": "appengine/monorail/static_src/elements/reducers/issue.test.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-13T16:15:52Z",
+      "side": 1,
+      "message": "Can you test the case where Number.parseInt(can) returns NaN?",
+      "range": {
+        "startLine": 458,
+        "startChar": 21,
+        "endLine": 458,
+        "endChar": 22
+      },
+      "revId": "b230cb54b3afabee02107d3bcec859c34701a8c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
