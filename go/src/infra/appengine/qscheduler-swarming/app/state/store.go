@@ -18,6 +18,7 @@ import (
 	"bytes"
 	"compress/zlib"
 	"context"
+	"time"
 	"io/ioutil"
 
 	"github.com/pkg/errors"
@@ -167,8 +168,11 @@ func (s *Store) RunOperationInTransaction(ctx context.Context, op types.Operatio
 
 const stateEntityKind = "qschedulerStateEntity"
 
-// datastoreEntity is the datastore entity used to store state for a given
-// qscheduler pool, in a few protobuf binaries.
+// datastoreEntity is the datastore entity used to store a pointer to the state
+// entities for a given qscheduler pool. This entity is updated transactionally.
+//
+// Note: For legacy reasons, this entity also contains fields related to state
+// data itself; these will be unused once store is fully migrated to graph
 type datastoreEntity struct {
 	_kind string `gae:"$kind,qschedulerStateEntity"`
 
@@ -179,15 +183,89 @@ type datastoreEntity struct {
 
 	// SchedulerDataZL is the the qslib/scheduler.Scheduler object serialized to
 	// protobuf binary format and then zlib-compressed.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
 	SchedulerDataZL []byte `gae:",noindex"`
 
 	// ReconcilerData is the qslib/reconciler.State object serialized to protobuf
 	// binary format.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
 	ReconcilerData []byte `gae:",noindex"`
 
 	// ConfigData is the SchedulerPoolConfig object, serialized to protobuf
 	// binary format.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
 	ConfigData []byte `gae:",noindex"`
+}
+
+// graphParentEntity is the datastore entity used to represent the parent of a
+// collection of children; the children in turn store shards of the state.
+//
+// graphParentEntity entities are append-only, and never modified.
+//
+// TODO(akeshet): Add a cleanup mechanism that removes stale graph entities.
+type graphParentEntity struct {
+	_kind string `gae:"$kind,graphParentEntity"`
+
+	// ID is a globally unique ID for this entity. Entities are append-only.
+	ID string `gae:"$id"`
+
+	// Timestamp is the time at which this entity was written. It is an indexed
+	// field, used to enable cleanup of stale entities.
+	Timestamp time.Time `gae:"$timestamp"`
+}
+
+// graphChildEntity is the datastore entity used to represent a graph child,
+// which holds a shard of the overall state.
+//
+// graphChildEntity are append-only, and never modified.
+type graphChildEntity struct {
+	_kind string `gae:"$kind,graphChildEntity"`
+
+	// ID is the integer ID and shard # of this entity, within the graph.
+	// Note thiat this is not globally unique, only unique for a given parent.
+	ID int `gae:"$id"`
+
+	// Parent will be the key of a graphParentEntity that is the parent of this
+	// child.
+	//
+	// TODO(akeshet): Is this field actually needed?
+	Parent *datastore.Key `gae:"$parent"`
+
+	// Timestamp is the time at which this entity was written. It is an indexed
+	// field, used to enable cleanup of stale entities.
+	Timestamp time.Time `gae:"$timestamp"`
+
+	// Sharded qscheduler pool data:
+
+		// Deprecated, do not use.
+		SchedulerData []byte `gae:",noindex"`
+
+		// SchedulerDataZL is the the qslib/scheduler.Scheduler object serialized to
+		// protobuf binary format and then zlib-compressed.
+		//
+		// TODO(akeshet): Deprecate this field once store is migrated to use graph
+		// entities.
+		SchedulerDataZL []byte `gae:",noindex"`
+	
+		// ReconcilerData is the qslib/reconciler.State object serialized to protobuf
+		// binary format.
+		//
+		// TODO(akeshet): Deprecate this field once store is migrated to use graph
+		// entities.
+		ReconcilerData []byte `gae:",noindex"`
+	
+		// ConfigData is the SchedulerPoolConfig object, serialized to protobuf
+		// binary format.
+		//
+		// TODO(akeshet): Deprecate this field once store is migrated to use graph
+		// entities.
+		ConfigData []byte `gae:",noindex"`
 }
 
 // operationRunner returns a read-modify-write function for an operation.
