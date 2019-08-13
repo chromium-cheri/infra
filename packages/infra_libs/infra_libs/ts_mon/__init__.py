@@ -4,6 +4,7 @@
 
 from infra_libs.ts_mon.config import add_argparse_options
 from infra_libs.ts_mon.config import process_argparse_options
+from infra_libs.ts_mon.config import init_custom_schema
 
 from infra_libs.ts_mon.common.distribution import Distribution
 from infra_libs.ts_mon.common.distribution import FixedWidthBucketer

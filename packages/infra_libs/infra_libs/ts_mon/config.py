@@ -115,10 +115,11 @@ def add_argparse_options(parser):
 
   parser.add_argument(
       '--ts-mon-target-type',
-      choices=('device', 'task'),
+      choices=('device', 'task', 'custom'),
       default='device',
-      help='the type of target that is being monitored ("device" or "task").'
-           ' (default: %(default)s)')
+      help='the type of target that is being monitored: "device"; "task"; or '
+           '"custom", which must be configured explicitly by the application '
+           'during initialisation. (default: %(default)s)')
 
   fqdn = socket.getfqdn().lower()  # foo-[a|m]N.[chrome|golo].chromium.org
   host = fqdn.split('.')[0]  # foo-[a|m]N
@@ -207,7 +208,7 @@ def process_argparse_options(args):
         args.ts_mon_device_role,
         args.ts_mon_device_network,
         hostname)
-  if args.ts_mon_target_type == 'task':
+  elif args.ts_mon_target_type == 'task':
     # Reimplement ArgumentParser.error, since we don't have access to the parser
     if not args.ts_mon_task_service_name:
       print >> sys.stderr, ('Argument --ts-mon-task-service-name must be '
@@ -226,6 +227,14 @@ def process_argparse_options(args):
         args.ts_mon_task_region,
         hostname,
         args.ts_mon_task_number)
+  elif args.ts_mon_target_type == 'custom':
+    if not interface.state.target:
+      print >> sys.stderr, ('You must call ts_mon.init_custom_schema() before '
+                            'calling ts_mon.process_argparse_options() when '
+                            'the target type is "custom".')
+      sys.exit(2)
+  else:
+    raise NotImplementedError()
 
   interface.state.metric_name_prefix = args.ts_mon_metric_name_prefix
   interface.state.global_monitor = monitors.NullMonitor()
@@ -252,3 +261,12 @@ def process_argparse_options(args):
 
   standard_metrics.init()
 
+
+def init_custom_schema(fields):
+  """Initialise a Target object exporting info with arbitrary target fields.
+
+  Args:
+    fields (object): an instance of an @attr.s-decorated class from which
+        field names and default values will be copied
+  """
+  interface.state.target = targets.CustomSchema(fields)
