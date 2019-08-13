@@ -19,16 +19,19 @@ import (
 	"compress/zlib"
 	"context"
 	"io/ioutil"
+	"time"
 
 	"github.com/pkg/errors"
 
 	"github.com/golang/protobuf/proto"
+	"github.com/google/uuid"
 	"go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/logging"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 
+	qproto "infra/appengine/qscheduler-swarming/app/state/proto"
 	"infra/appengine/qscheduler-swarming/app/state/types"
 	"infra/qscheduler/qslib/protos"
 	"infra/qscheduler/qslib/reconciler"
@@ -167,8 +170,11 @@ func (s *Store) RunOperationInTransaction(ctx context.Context, op types.Operatio
 
 const stateEntityKind = "qschedulerStateEntity"
 
-// datastoreEntity is the datastore entity used to store state for a given
-// qscheduler pool, in a few protobuf binaries.
+// datastoreEntity is the datastore entity used to store a pointer to the state
+// entities for a given qscheduler pool. This entity is updated transactionally.
+//
+// Note: For legacy reasons, this entity also contains fields related to state
+// data itself; these will be unused once store is fully migrated to graph
 type datastoreEntity struct {
 	_kind string `gae:"$kind,qschedulerStateEntity"`
 
@@ -179,15 +185,84 @@ type datastoreEntity struct {
 
 	// SchedulerDataZL is the the qslib/scheduler.Scheduler object serialized to
 	// protobuf binary format and then zlib-compressed.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
 	SchedulerDataZL []byte `gae:",noindex"`
 
 	// ReconcilerData is the qslib/reconciler.State object serialized to protobuf
 	// binary format.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
 	ReconcilerData []byte `gae:",noindex"`
 
 	// ConfigData deprecated; field exists only for backward compatibility with
 	// previously serialized datastore entities.
 	ConfigData []byte `gae:",noindex"`
+}
+
+// stateNode is the datastore entity used to represent the parent of a
+// collection of children; the children in turn store shards of the state.
+//
+// stateNode entities are append-only, and never modified.
+//
+// TODO(akeshet): Add a cleanup mechanism that removes stale graph entities.
+type stateNode struct {
+	_kind string `gae:"$kind,stateNode"`
+
+	// ID is a globally unique ID for this entity. Entities are append-only.
+	ID string `gae:"$id"`
+
+	// Timestamp is the time at which this entity was written. It is an indexed
+	// field, used to enable cleanup of stale entities.
+	Timestamp time.Time `gae:"$timestamp"`
+
+	// QSchedulerPoolStateDataShard contains this node's shard of the proto-
+	// serialized QSchedulerPoolState.
+	QSchedulerPoolStateDataShard []byte `gae:",noindex"`
+}
+
+// prepareSave writes the given state to as many stateNodes as necessary, and returns
+// their IDs.
+func prepareSave(ctx context.Context, state *qproto.QSchedulerPoolState, timestamp time.Time) ([]string, error) {
+	bytes, err := proto.Marshal(state)
+	if err != nil {
+		return nil, err
+	}
+
+	// TODO(akeshet): Tune this for a good balance between staying safely below
+	// upper limit and using fewer shards.
+	maxBytes := 900000
+	var shards [][]byte
+	for offset := 0; offset < len(bytes); offset += maxBytes {
+		start := offset
+		end := start + maxBytes
+		if end > len(bytes) {
+			end = len(bytes)
+		}
+		shards = append(shards, bytes[start:end])
+	}
+
+	nodes := make([]interface{}, len(shards))
+	IDs := make([]string, len(shards))
+	for i, shard := range shards {
+		ID := uuid.New().String()
+		node := &stateNode{
+			ID:                           ID,
+			Timestamp:                    timestamp,
+			QSchedulerPoolStateDataShard: shard,
+		}
+
+		nodes[i] = node
+		IDs[i] = ID
+	}
+
+	if err := datastore.Put(ctx, nodes...); err != nil {
+		return nil, err
+	}
+
+	return IDs, nil
 }
 
 // operationRunner returns a read-modify-write function for an operation.
