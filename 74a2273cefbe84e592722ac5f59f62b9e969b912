@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cdb24209_1e63b42b",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-13T23:50:18Z",
+      "side": 1,
+      "message": "Add max_results to doc_string?\n\nThough I\u0027m wondering is max_results useful here? In what use case we want to customize the size of a page, but not return results by page?",
+      "range": {
+        "startLine": 258,
+        "startChar": 17,
+        "endLine": 258,
+        "endChar": 28
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0fe7fead_5183307e",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-13T23:50:18Z",
+      "side": 1,
+      "message": "no need?",
+      "range": {
+        "startLine": 280,
+        "startChar": 34,
+        "endLine": 280,
+        "endChar": 49
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "553990a4_d7bf21ca",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-13T23:50:18Z",
+      "side": 1,
+      "message": "Add docstring for new arguments?",
+      "range": {
+        "startLine": 302,
+        "startChar": 22,
+        "endLine": 303,
+        "endChar": 42
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "639e8547_1b078aa6",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-13T23:50:18Z",
+      "side": 1,
+      "message": "Do we need to assert page_token here?",
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "45b71336_edab62c3",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-13T23:50:18Z",
+      "side": 1,
+      "message": "redundant? L356 already assigns maxResults",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 36
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c32c3a31_cc043366",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-13T23:50:18Z",
+      "side": 1,
+      "message": "I\u0027m wondering if we need this here.",
+      "range": {
+        "startLine": 393,
+        "startChar": 6,
+        "endLine": 393,
+        "endChar": 28
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
