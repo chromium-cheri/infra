@@ -36,6 +36,24 @@
     },
     {
       "key": {
+        "uuid": "7e96ec2f_4cbc6e78",
+        "filename": "appengine/findit/services/code_coverage/code_coverage_util.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1114299
+      },
+      "writtenOn": "2019-08-13T00:54:34Z",
+      "side": 1,
+      "message": "\u003e then you don\u0027t have to decorate the func as tasklet, or change L348\n\ni meant, if we use get_result()",
+      "parentUuid": "dc31ec90_f0104a53",
+      "revId": "ec644d9807e223ec6c1f1322277f8f665ef4a705",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6883cf4b_9ad6c6ea",
         "filename": "appengine/findit/third_party/luci_components",
         "patchSetId": 5
