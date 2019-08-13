@@ -19,11 +19,14 @@ import (
 	"compress/zlib"
 	"context"
 	"io/ioutil"
+	"time"
 
 	"github.com/pkg/errors"
 
 	"github.com/golang/protobuf/proto"
+	"github.com/google/uuid"
 	"go.chromium.org/gae/service/datastore"
+	"go.chromium.org/luci/common/clock"
 	"go.chromium.org/luci/common/logging"
 
 	"google.golang.org/grpc/codes"
@@ -112,12 +115,39 @@ func (s *Store) Save(ctx context.Context, q *types.QScheduler) error {
 		return status.Error(codes.Internal, ErrReadOnlyDatastore.Error())
 	}
 
+	if false {
+		s.putGraph(ctx, sd, rd)
+	}
+
 	if err := datastore.Put(ctx, entity); err != nil {
 		e := errors.Wrap(err, "unable to Put scheduler state")
 		return status.Error(codes.Internal, e.Error())
 	}
 
 	return nil
+}
+
+// putGraph stores the given blobs to an entity graph, and returns the graph's parent ID.
+func (s *Store) putGraph(ctx context.Context, scheduler []byte, reconciler []byte) (string, error) {
+	ID := uuid.New().String()
+	now := clock.Now(ctx)
+	parent := graphParentEntity{
+		ID:        ID,
+		Timestamp: now,
+	}
+	parentKey := datastore.KeyForObj(ctx, parent)
+	// TODO(akeshet): Shard state over multiple children.
+	child := &graphChildEntity{
+		ID:             0,
+		Parent:         parentKey,
+		Timestamp:      now,
+		SchedulerData:  scheduler,
+		ReconcilerData: reconciler,
+	}
+	if err := datastore.Put(ctx, parent, child); err != nil {
+		return "", err
+	}
+	return ID, nil
 }
 
 // Load loads the SchedulerPool with the given id from datastore and returns it.
@@ -167,8 +197,11 @@ func (s *Store) RunOperationInTransaction(ctx context.Context, op types.Operatio
 
 const stateEntityKind = "qschedulerStateEntity"
 
-// datastoreEntity is the datastore entity used to store state for a given
-// qscheduler pool, in a few protobuf binaries.
+// datastoreEntity is the datastore entity used to store a pointer to the state
+// entities for a given qscheduler pool. This entity is updated transactionally.
+//
+// Note: For legacy reasons, this entity also contains fields related to state
+// data itself; these will be unused once store is fully migrated to graph
 type datastoreEntity struct {
 	_kind string `gae:"$kind,qschedulerStateEntity"`
 
@@ -179,14 +212,71 @@ type datastoreEntity struct {
 
 	// SchedulerDataZL is the the qslib/scheduler.Scheduler object serialized to
 	// protobuf binary format and then zlib-compressed.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
 	SchedulerDataZL []byte `gae:",noindex"`
 
 	// ReconcilerData is the qslib/reconciler.State object serialized to protobuf
 	// binary format.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
 	ReconcilerData []byte `gae:",noindex"`
 
 	// ConfigData is the SchedulerPoolConfig object, serialized to protobuf
 	// binary format.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
+	ConfigData []byte `gae:",noindex"`
+}
+
+// graphParentEntity is the datastore entity used to represent the parent of a
+// collection of children; the children in turn store shards of the state.
+//
+// graphParentEntity entities are append-only, and never modified.
+//
+// TODO(akeshet): Add a cleanup mechanism that removes stale graph entities.
+type graphParentEntity struct {
+	_kind string `gae:"$kind,graphParentEntity"`
+
+	// ID is a globally unique ID for this entity. Entities are append-only.
+	ID string `gae:"$id"`
+
+	// Timestamp is the time at which this entity was written. It is an indexed
+	// field, used to enable cleanup of stale entities.
+	Timestamp time.Time `gae:"$timestamp"`
+}
+
+// graphChildEntity is the datastore entity used to represent a graph child,
+// which holds a shard of the overall state.
+//
+// graphChildEntity entities are append-only, and never modified.
+type graphChildEntity struct {
+	_kind string `gae:"$kind,graphChildEntity"`
+
+	// ID is the integer ID and shard # of this entity, within the graph.
+	// Note thiat this is not globally unique, only unique for a given parent.
+	ID int `gae:"$id"`
+
+	// Parent will be the key of a graphParentEntity that is the parent of this
+	// child.
+	Parent *datastore.Key `gae:"$parent"`
+
+	// Timestamp is the time at which this entity was written. It is an indexed
+	// field, used to enable cleanup of stale entities.
+	Timestamp time.Time `gae:"$timestamp"`
+
+	// Sharded qscheduler pool data:
+
+	// SchedulerData contains a shard of serialized Scheduler proto.
+	SchedulerData []byte `gae:",noindex"`
+
+	// ReconcilerData contains a shard of serialized Reconciler proto.
+	ReconcilerData []byte `gae:",noindex"`
+
+	// ConfigData contains a shard of ConfigData proto.
 	ConfigData []byte `gae:",noindex"`
 }
 
