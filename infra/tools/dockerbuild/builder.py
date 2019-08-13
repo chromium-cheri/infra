@@ -5,6 +5,7 @@
 import glob
 import os
 import shutil
+import subprocess
 
 from . import util
 
@@ -196,6 +197,14 @@ def BuildPackageFromSource(system, wheel, src, env=None):
   dx = system.dockcross_image(wheel.plat)
   with system.temp_subdir('%s_%s' % wheel.spec.tuple) as tdir:
     build_dir = system.repo.ensure(src, tdir)
+
+    if src.patches:
+      for patch in src.patches:
+        patch = '%s-%s-%s.patch' % (src.name, src.version, patch)
+        util.LOGGER.info('Applying patch %s', patch)
+        cmd = ['patch', '-p1', '--quiet', '-i',
+               os.path.join(util.PATCHES_DIR, patch)]
+        subprocess.check_call(cmd, cwd=build_dir)
 
     cmd = [
       'python', '-m', 'pip', 'wheel',

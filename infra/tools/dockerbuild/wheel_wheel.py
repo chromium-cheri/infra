@@ -119,7 +119,7 @@ class Universal(Builder):
 
 class UniversalSource(Builder):
   def __init__(self, name, pypi_version, pyversions=None, pypi_name=None,
-               **kwargs):
+               patches=None, **kwargs):
     """Universal wheel version of SourceOrPrebuilt that always builds from
     source.
 
@@ -138,7 +138,8 @@ class UniversalSource(Builder):
     """
     self._pypi_src = source.pypi_sdist(
         name=pypi_name or name,
-        version=pypi_version)
+        version=pypi_version,
+        patches=patches)
     super(UniversalSource, self).__init__(Spec(
         name, self._pypi_src.version,
         universal=UniversalSpec(pyversions=pyversions),

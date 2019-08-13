@@ -30,12 +30,14 @@ class Source(collections.namedtuple('Source', (
   'version', # The version of the source.
   'download_type', # Type of download function to use.
   'download_meta', # Arbitrary metadata to pass to download function.
+  'patches',
   ))):
 
   # A registry of all created Source instances.
   _REGISTRY = {}
 
   def __new__(cls, *args, **kwargs):
+    kwargs.setdefault('patches', None)
     src = super(Source, cls).__new__(cls, *args, **kwargs)
 
     # Register source with "_REGISTRY" and enforce that any source with the same
@@ -283,7 +285,7 @@ def local_directory(name, version, path):
 Repository._DOWNLOAD_MAP['local_directory'] = _download_local
 
 
-def pypi_sdist(name, version):
+def pypi_sdist(name, version, patches=None):
   """Defines a Source whose remote data is a PyPi source distribution."""
 
   return Source(
@@ -291,4 +293,5 @@ def pypi_sdist(name, version):
     version=version,
     download_type='pypi_archive',
     download_meta=(name, version),
+    patches=patches,
   )
