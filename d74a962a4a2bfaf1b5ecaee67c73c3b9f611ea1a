@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "51e6b0e8_9d3b0342",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-13T22:49:54Z",
+      "side": 1,
+      "message": "nit: can we make this default to `()`, then you can have the loop without the conditional",
+      "range": {
+        "startLine": 201,
+        "startChar": 11,
+        "endLine": 201,
+        "endChar": 18
+      },
+      "revId": "d74a962a4a2bfaf1b5ecaee67c73c3b9f611ea1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4b961c12_1ead4b07",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-13T22:49:54Z",
+      "side": 1,
+      "message": "add a comment (i.e. \u0027list of string patch \"names\" to include in this Source\u0027)",
+      "range": {
+        "startLine": 33,
+        "startChar": 0,
+        "endLine": 33,
+        "endChar": 12
+      },
+      "revId": "d74a962a4a2bfaf1b5ecaee67c73c3b9f611ea1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec606228_65a11381",
+        "filename": "infra/tools/dockerbuild/wheel_wheel.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-13T22:49:54Z",
+      "side": 1,
+      "message": "doc patches",
+      "range": {
+        "startLine": 134,
+        "startChar": 0,
+        "endLine": 134,
+        "endChar": 10
+      },
+      "revId": "d74a962a4a2bfaf1b5ecaee67c73c3b9f611ea1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
