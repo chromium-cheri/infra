@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "185c1d45_c1a09c34",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-13T21:43:00Z",
+      "side": 1,
+      "message": "I did some more research and I decided not to set a default as the REST API already has methods to do that.",
+      "parentUuid": "5b8c7de2_281a07a5",
+      "range": {
+        "startLine": 232,
+        "startChar": 4,
+        "endLine": 232,
+        "endChar": 16
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "3cbe5cf4_e71dcab7",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 3
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I actually hadn\u0027t changed the description because I had not changed the logic in this function. But I will say I think it could be better. I will give it some thought and address this concern in a following patch set if necessary.",
       "parentUuid": "3cbe5cf4_e71dcab7",
+      "range": {
+        "startLine": 237,
+        "startChar": 5,
+        "endLine": 237,
+        "endChar": 50
+      },
+      "revId": "da4aa13db0c3855ed787d92a21783eeea4fc3899",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e8d185ca_be0573b9",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-13T21:43:00Z",
+      "side": 1,
+      "message": "Description has been changed.",
+      "parentUuid": "2aaac8ac_32f36d89",
       "range": {
         "startLine": 237,
         "startChar": 5,
