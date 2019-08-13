@@ -958,6 +958,12 @@ class ServeCodeCoverageData(BaseHandler):
     logging.info('change=%d', change)
     logging.info('patchset=%d', patchset)
 
+    if host and host.replace('-review', '') not in _ALLOWED_GITILES_HOST:
+      return BaseHandler.CreateError(
+          error_message='Host "%s" is not whitelisted.' % host,
+          return_code=404,
+          allowed_origin='*')
+
     if project and project not in _PROJECTS_WHITELIST:
       kwargs = {'is_project_supported': False}
       return BaseHandler.CreateError(
