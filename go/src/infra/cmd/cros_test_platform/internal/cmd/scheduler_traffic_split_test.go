@@ -164,6 +164,18 @@ func TestTrafficSplit(t *testing.T) {
 			Request:             quotaAccountRequest("link", "link", "quota_account_cq"),
 			WantAutotestRequest: managedPoolRequest("link", "link", test_platform.Request_Params_Scheduling_MANAGED_POOL_BVT),
 		},
+		{
+			Tag: "(unmanaged pool, buildTarget) match for Skylab for multiple rules",
+			TrafficSplitConfig: trafficSplitWithRules(
+				unmanagedPoolRule("atlas", "grunt", "toolchain", scheduler.Backend_BACKEND_SKYLAB),
+				unmanagedPoolRule("barla", "grunt", "toolchain", scheduler.Backend_BACKEND_SKYLAB),
+			),
+			Request:             unmanagedPoolRequest("", "grunt", "toolchain"),
+			WantAutotestRequest: unmanagedPoolRequest("", "grunt", "toolchain"),
+		},
+		// TODO(pprabhu) Add failure case tests:
+		// - buildTarget matches, but two rules with different models point to Autotest vs Skylab.
+		// - buildTarget matches, but two rules have mismatched overrides.
 	}
 
 	for _, c := range cases {
