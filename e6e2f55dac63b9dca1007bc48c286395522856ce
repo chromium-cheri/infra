@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5d553848_32b914ce",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-14T00:35:41Z",
+      "side": 1,
+      "message": "I\u0027m not sure that this needs to be larger.  It makes the issue IDs stand out, but the color might be enough for that.",
+      "revId": "e6e2f55dac63b9dca1007bc48c286395522856ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
