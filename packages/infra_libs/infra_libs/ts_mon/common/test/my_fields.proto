@@ -1,0 +1,12 @@
+// Copyright 2019 The Chromium Authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+syntax = "proto2";
+
+package ts_mon.common.test;
+
+message MyFields {
+  optional bool b = 1;
+  optional int64 i = 2;
+  optional string s = 3;
+}
