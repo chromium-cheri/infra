@@ -22,6 +22,30 @@
       "revId": "790d0d7e471f546674cce0a476a5d26b74e730b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f1b89bdc_35699cc8",
+        "filename": "appengine/monorail/framework/emailfmt.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-14T17:15:37Z",
+      "side": 1,
+      "message": "Hmm, took a quick look and not sure of a better solution off the top of my head. Adding jrobbins@ to consider this since he has a lot more expeirnece with Python than me and might be able to speak to suggestions/best practices on how to resolve circular dependencies.",
+      "parentUuid": "d265e53a_dc5e4d0c",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "790d0d7e471f546674cce0a476a5d26b74e730b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
