@@ -37,6 +37,8 @@ class AlertEmailHeader(object):
   INCIDENT_ID = 'X-Incident-Id'
   OWNER       = _checkEmailHeaderPrefix('X-Alert2Issue-owner')
   CC          = _checkEmailHeaderPrefix('X-Alert2Issue-cc')
+  PRIORITY    = _checkEmailHeaderPrefix('X-Alert2Issue-priority')
+  STATUS      = _checkEmailHeaderPrefix('X-Alert2Issue-status')
 
 
 def IsWhitelisted(email_addr):
@@ -95,23 +97,27 @@ def GetAlertProperties(services, cnxn, project_id, incident_id, trooper_queue,
     A dict of issue property values to be used for issue creation.
   """
   proj_config = services.config.GetProjectConfig(cnxn, project_id)
-  props = {
-      'owner_id': (
-          _GetOwnerID(services.user, cnxn, msg.get(AlertEmailHeader.OWNER))),
-      'cc_ids': (
-          _GetCCIDs(services.user, cnxn, msg.get(AlertEmailHeader.CC))),
-      'component_ids': _GetComponentIDs(proj_config, body),
-      'field_values': [],
-      'status': 'Available',
+  user_svc = services.user
+  props = dict(
+      owner_id=_GetOwnerID(user_svc, cnxn, msg.get(AlertEmailHeader.OWNER)),
+      cc_ids=_GetCCIDs(user_svc, cnxn, msg.get(AlertEmailHeader.CC)),
+      component_ids=_GetComponentIDs(proj_config, body),
 
       # Props that are added as labels.
-      'incident_label': _GetIncidentLabel(incident_id),
-      'priority': 'Pri-2',
-      'trooper_queue': trooper_queue or 'Infra-Troopers-Alerts',
-  }
+      incident_label=_GetIncidentLabel(incident_id),
+      priority=_GetPriority(msg.get(AlertEmailHeader.PRIORITY)),
+      trooper_queue=(trooper_queue or 'Infra-Troopers-Alerts'),
 
-  props['labels'] = _GetLabels(
-      props['incident_label'], props['priority'], props['trooper_queue'])
+      field_values=[],
+  )
+
+  # Props that depend on other props.
+  props.update(
+      status=_GetStatus(proj_config, props['owner_id'],
+                        msg.get(AlertEmailHeader.STATUS)),
+      labels=_GetLabels(props['incident_label'], props['priority'],
+                        props['trooper_queue']),
+  )
 
   return props
 
@@ -215,3 +221,29 @@ def _GetCCIDs(user_svc, cnxn, cc_emails):
   return [userID for _, userID
           in user_svc.LookupExistingUserIDs(cnxn, emails).iteritems()
           if userID is not None]
+
+def _GetPriority(priority):
+  # Alert limits the choice of Priority to be a digit between 0 and 3.
+  if priority:
+    if priority in {'0', '1', '2', '3'}:
+      return 'Pri-%s' % priority
+    logging.info('invalid priority %s for alerts; default to Pri-2', priority)
+
+  return 'Pri-2'
+
+
+def _GetStatus(proj_config, owner_id, status):
+  if owner_id:
+    # If there is an owner, the status must be 'Assigned'.
+    if status and status != 'Assigned':
+      logging.info(
+          'invalid status %s for an alert with an owner; default to Assigned',
+          status)
+    return 'Assigned'
+
+  if status:
+    if tracker_helpers.MeansOpenInProject(status, proj_config):
+      return status
+    logging.info('invalid status %s for an alert; default to Available', status)
+
+  return 'Available'
