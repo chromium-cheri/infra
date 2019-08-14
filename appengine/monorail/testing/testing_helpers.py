@@ -10,6 +10,7 @@ from __future__ import absolute_import
 
 import email
 
+from features.alert2issue import AlertEmailHeader
 from proto import user_pb2
 from services import service_manager
 from services import template_svc
@@ -34,7 +35,9 @@ HEADER_LINES = MINIMAL_HEADER_LINES + [
 ]
 
 ALERT_EMAIL_HEADER_LINES = HEADER_LINES + [
-    ('X-Incident-Id', '1234567890123456789'),
+    (AlertEmailHeader.INCIDENT_ID, '1234567890123456789'),
+    (AlertEmailHeader.OWNER, 'owner@example.com'),
+    (AlertEmailHeader.CC, 'cc1@example.com,cc2@example.com'),
 ]
 
 
