@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d265e53a_dc5e4d0c",
+        "filename": "appengine/monorail/framework/emailfmt.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-14T04:50:32Z",
+      "side": 1,
+      "message": "Both of the following imports fail.\n\u003e\u003e from features.alert2issue import AlertEmailHeader\n\u003e\u003e from features import alert2issue\n\nI may bet that it\u0027s because of some complicated lazy imports done to resolve a circular dependency. I ran this script in a debugger and found that dir(features) does not have alert2issue at L26. Surprisingly, dir(features) doesn\u0027t have all the python modules located under features directory.\n\nHowever, At L76, where a statement refers to features.alert2issue, dir(features) contains alert2issue. I bet that it is caused by lazy-import which is possibly done to resolve complex circular dependencies.\n\nI stopped investigating further, and just made the current change.\nlen(L76) is still under \u003c 80, and I don\u0027t expect that more of the alert email headers will be referenced in this file. Thus, it\u0027s not a big deal for me.\n\nPlease let me know if you have a better idea. Thanks",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "790d0d7e471f546674cce0a476a5d26b74e730b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
