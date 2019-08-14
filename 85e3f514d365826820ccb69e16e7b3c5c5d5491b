@@ -22,6 +22,30 @@
       "revId": "85e3f514d365826820ccb69e16e7b3c5c5d5491b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca2a87e9_77828d25",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-14T17:47:49Z",
+      "side": 1,
+      "message": "OK, that\u0027s the way that I had it initially, and then I didn\u0027t like the early return, but you are right that it makes the function more robust.",
+      "parentUuid": "a37cbd99_a12c3747",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 19
+      },
+      "revId": "85e3f514d365826820ccb69e16e7b3c5c5d5491b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
