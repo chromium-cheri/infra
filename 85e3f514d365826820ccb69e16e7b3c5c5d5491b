@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a37cbd99_a12c3747",
+        "filename": "appengine/monorail/templates/tracker/template-detail-page.ezt",
+        "patchSetId": 1
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-14T17:30:59Z",
+      "side": 1,
+      "message": "I feel like toggleGatesView should handle this case itself (i.e. check if the element it needs exists and if not, return early).",
+      "range": {
+        "startLine": 239,
+        "startChar": 4,
+        "endLine": 239,
+        "endChar": 19
+      },
+      "revId": "85e3f514d365826820ccb69e16e7b3c5c5d5491b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
