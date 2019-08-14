@@ -8,6 +8,7 @@ from __future__ import print_function
 from __future__ import division
 from __future__ import absolute_import
 
+import itertools
 import logging
 import rfc822
 
@@ -37,6 +38,11 @@ class AlertEmailHeader(object):
   INCIDENT_ID = 'X-Incident-Id'
   OWNER       = _checkEmailHeaderPrefix('X-Alert2Issue-owner')
   CC          = _checkEmailHeaderPrefix('X-Alert2Issue-cc')
+  PRIORITY    = _checkEmailHeaderPrefix('X-Alert2Issue-priority')
+  STATUS      = _checkEmailHeaderPrefix('X-Alert2Issue-status')
+  COMPONENT   = _checkEmailHeaderPrefix('X-Alert2Issue-component')
+  OS          = _checkEmailHeaderPrefix('X-Alert2Issue-os')
+  TYPE        = _checkEmailHeaderPrefix('X-Alert2Issue-type')
 
 
 def IsWhitelisted(email_addr):
@@ -95,23 +101,30 @@ def GetAlertProperties(services, cnxn, project_id, incident_id, trooper_queue,
     A dict of issue property values to be used for issue creation.
   """
   proj_config = services.config.GetProjectConfig(cnxn, project_id)
-  props = {
-      'owner_id': (
-          _GetOwnerID(services.user, cnxn, msg.get(AlertEmailHeader.OWNER))),
-      'cc_ids': (
-          _GetCCIDs(services.user, cnxn, msg.get(AlertEmailHeader.CC))),
-      'component_ids': _GetComponentIDs(proj_config, body),
-      'field_values': [],
-      'status': 'Available',
+  user_svc = services.user
+  props = dict(
+      owner_id=_GetOwnerID(user_svc, cnxn, msg.get(AlertEmailHeader.OWNER)),
+      cc_ids=_GetCCIDs(user_svc, cnxn, msg.get(AlertEmailHeader.CC)),
+      component_ids=_GetComponentIDs(
+          proj_config, body, msg.get(AlertEmailHeader.COMPONENT)),
 
       # Props that are added as labels.
-      'incident_label': _GetIncidentLabel(incident_id),
-      'priority': 'Pri-2',
-      'trooper_queue': trooper_queue or 'Infra-Troopers-Alerts',
-  }
+      trooper_queue=(trooper_queue or 'Infra-Troopers-Alerts'),
+      incident_label=_GetIncidentLabel(incident_id),
+      priority=_GetPriority(msg.get(AlertEmailHeader.PRIORITY)),
+      oses=_GetOSes(msg.get(AlertEmailHeader.OS)),
+      issue_type=_GetIssueType(msg.get(AlertEmailHeader.TYPE)),
 
-  props['labels'] = _GetLabels(
-      props['incident_label'], props['priority'], props['trooper_queue'])
+      field_values=[],
+  )
+
+  # Props that depend on other props.
+  props.update(
+      status=_GetStatus(proj_config, props['owner_id'],
+                        msg.get(AlertEmailHeader.STATUS)),
+      labels=_GetLabels(props['trooper_queue'], props['incident_label'],
+                        props['priority'], props['issue_type'], props['oses']),
+  )
 
   return props
 
@@ -183,21 +196,29 @@ def ProcessEmailNotification(
       uia.Run(cnxn, services, allow_edit=True)
 
 
-def _GetComponentIDs(proj_config, body):
+def _GetComponentIDs(proj_config, body, components):
   # TODO(crbug/807064): Remove this special casing once components can be set
   # via the email header
-  return tracker_helpers.LookupComponentIDs(
-      ['Infra>Codesearch' if 'codesearch' in body else 'Infra'], proj_config)
+  comps = ['Infra']
+  if 'codesearch' in body:
+    comps = ['Infra>Codesearch']
+  elif components:
+    comps = components.split(',')
+
+  return tracker_helpers.LookupComponentIDs(comps, proj_config)
 
 
 def _GetIncidentLabel(incident_id):
   return 'Incident-Id-%s' % incident_id if incident_id else ''
 
 
-def _GetLabels(incident_label, priority, trooper_queue):
+def _GetLabels(trooper_queue, incident_label, priority, issue_type, oses):
   labels = set(['Restrict-View-Google'])
-  labels.update(label for label in [incident_label, priority, trooper_queue]
-                if label)
+  labels.update(
+      label for label in itertools.chain(
+          [trooper_queue, incident_label, priority, issue_type], oses)
+      if label
+  )
   return list(labels)
 
 
@@ -215,3 +236,43 @@ def _GetCCIDs(user_svc, cnxn, cc_emails):
   return [userID for _, userID
           in user_svc.LookupExistingUserIDs(cnxn, emails).iteritems()
           if userID is not None]
+
+def _GetPriority(priority):
+  # Alert limits the choice of Priority to be a digit between 0 and 3.
+  if priority:
+    if priority in {'0', '1', '2', '3'}:
+      return 'Pri-%s' % priority
+    logging.info('invalid priority %s for alerts; default to Pri-2', priority)
+
+  return 'Pri-2'
+
+
+def _GetStatus(proj_config, owner_id, status):
+  if owner_id:
+    # If there is an owner, the status must be 'Assigned'.
+    if status and status != 'Assigned':
+      logging.info(
+          'invalid status %s for an alert with an owner; default to Assigned',
+          status)
+    return 'Assigned'
+
+  if status:
+    if tracker_helpers.MeansOpenInProject(status, proj_config):
+      return status
+    logging.info('invalid status %s for an alert; default to Available', status)
+
+  return 'Available'
+
+def _GetOSes(oses):
+  if not oses:
+    return []
+  whitelisted_oses = ['Android', 'Chrome', 'iOS', 'Linux', 'Mac', 'Windows']
+  return ['OS-%s' % os for os in oses.split(',') if os in whitelisted_oses]
+
+
+def _GetIssueType(issue_type):
+  if not issue_type:
+    return None
+
+  whitelisted_types = ['Bug', 'Bug-Regression', 'Bug-Security', 'Task']
+  return 'Type-%s' % issue_type if issue_type in whitelisted_types else None
