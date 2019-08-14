@@ -4,8 +4,6 @@
 
 """Classes representing the monitoring interface for tasks or devices."""
 
-import attr
-
 
 class Target(object):
   """Abstract base class for a monitoring target.
@@ -128,18 +126,26 @@ class TaskTarget(Target):
 class CustomSchema(Target):
   """Monitoring interface class for using a custom schema."""
 
-  def __init__(self, fields):
-    """Create a Target object exporting info with arbitrary target fields.
+  def __init__(self, proto):
+    """Create a Target object that is merely a shim around the given proto.
 
     Args:
-      fields (object): an instance of an @attr.s-decorated class from which
-          field names and default values will be copied
+      proto (google.protobuf.message.Message): the proto that specifies the
+          target fields.
     """
     super(CustomSchema, self).__init__()
-    self._fields = tuple(field.name for field in attr.fields(type(fields)))
-    for name in self._fields:
-      value = getattr(fields, name)
-      setattr(self, name, value)
+    self._fields = tuple(field.name for field in proto.DESCRIPTOR.fields)
+    self._proto = proto
+
+  def __getattr__(self, name):
+    if not (hasattr(self, '_fields') and name in getattr(self, '_fields')):
+      raise AttributeError
+    return getattr(self._proto, name)
+
+  def __setattr__(self, name, value):
+    if not (hasattr(self, '_fields') and name in getattr(self, '_fields')):
+      return super(CustomSchema, self).__setattr__(name, value)
+    return setattr(self._proto, name, value)
 
   def populate_target_pb(self, collection):
     """Populate the target into metrics_pb2.MetricsCollection.
@@ -152,9 +158,9 @@ class CustomSchema(Target):
       value = getattr(self, name)
       if isinstance(value, bool):
         collection.root_labels.add(key=name, bool_value=value)
-      elif isinstance(value, int):
+      elif isinstance(value, (int, long)):
         collection.root_labels.add(key=name, int64_value=value)
-      elif isinstance(value, str):
+      elif isinstance(value, basestring):
         collection.root_labels.add(key=name, string_value=value)
       else:
         raise NotImplementedError()
