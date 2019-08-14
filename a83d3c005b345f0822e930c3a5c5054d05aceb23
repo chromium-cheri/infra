@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "130915a6_8b1c23e8",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-14T08:34:52Z",
+      "side": 1,
+      "message": "I copied these from crbug.com, but I believe that those are pre-configured field values for Chromium project. Is there an API in project_config that can be used to check if a given OS value is one of the pre-configured field values for the field?",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 76
+      },
+      "revId": "a83d3c005b345f0822e930c3a5c5054d05aceb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5b9649dd_e3c99453",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-14T08:34:52Z",
+      "side": 1,
+      "message": "Same here. Is there a project config API to validate a given issue type value?",
+      "range": {
+        "startLine": 277,
+        "startChar": 22,
+        "endLine": 277,
+        "endChar": 71
+      },
+      "revId": "a83d3c005b345f0822e930c3a5c5054d05aceb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
