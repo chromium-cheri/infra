@@ -22,6 +22,7 @@ from third_party import six
 
 from google.appengine.api import app_identity
 
+import features
 import settings
 from framework import framework_constants
 from services import client_config_svc
@@ -72,7 +73,7 @@ def ParseEmailMessage(msg):
   cc_addrs = _ExtractAddrs(msg.get('cc', ''))
 
   in_reply_to = msg.get('in-reply-to', '')
-  incident_id = msg.get('x-incident-id', '')
+  incident_id = msg.get(features.alert2issue.AlertEmailHeader.INCIDENT_ID, '')
   references = msg.get('references', '').split()
   references = list({ref for ref in [in_reply_to] + references if ref})
   subject = _StripSubjectPrefixes(msg.get('subject', ''))
