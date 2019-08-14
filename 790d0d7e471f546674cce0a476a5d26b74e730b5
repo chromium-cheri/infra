@@ -46,6 +46,30 @@
       "revId": "790d0d7e471f546674cce0a476a5d26b74e730b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "206bfaac_381d38dc",
+        "filename": "appengine/monorail/framework/emailfmt.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-14T19:01:15Z",
+      "side": 1,
+      "message": "I think it would be better to define INCIDENT_ID in this file and then have alert2issue import emailfmt.   It is OK for emailfmt to have anything related to email header names and formats, even if a particular header is used only in one particular feature.\n\nThe dependency rules that we aspire to follow are documented in a section of go/monorail-src-org.  We haven\u0027t kept all our dependencies quite as tidy as I would like, but were pretty good about importing from files in the framework directory rather than those files importing from elsewhere.",
+      "parentUuid": "f1b89bdc_35699cc8",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "790d0d7e471f546674cce0a476a5d26b74e730b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
