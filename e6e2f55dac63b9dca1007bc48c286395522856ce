@@ -16,6 +16,24 @@
       "revId": "e6e2f55dac63b9dca1007bc48c286395522856ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dde18717_33f130a4",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-grid-page/mr-grid-tile.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-14T01:26:38Z",
+      "side": 1,
+      "message": "Made the font size smaller: https://screenshot.googleplex.com/nwjDv32vPJN.png I think it does look a bit more balanced this way.",
+      "parentUuid": "5d553848_32b914ce",
+      "revId": "e6e2f55dac63b9dca1007bc48c286395522856ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
