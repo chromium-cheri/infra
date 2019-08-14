@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3701986e_e82ef2ea",
+        "filename": "appengine/monorail/tools/rewrite-user-id.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-08-14T00:28:48Z",
+      "side": 1,
+      "message": "2019",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "82209f117ce6e814feb62caf4f1c41c93131f235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ceb342b3_edf2aa1d",
+        "filename": "appengine/monorail/tools/rewrite-user-id.sql",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1237795
+      },
+      "writtenOn": "2019-08-14T00:28:48Z",
+      "side": 1,
+      "message": "Should IssueSnapshot.owner_ids be updated too?",
+      "revId": "82209f117ce6e814feb62caf4f1c41c93131f235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
