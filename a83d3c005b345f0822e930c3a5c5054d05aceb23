@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f32df3ba_fb45ad52",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-14T17:33:36Z",
+      "side": 1,
+      "message": "Yup, OS, Priority, and Type are all custom fields in the p/chromium project on Monorail, configured by project admins. Here\u0027s an example of where those fields are configured in the project UI: \n\n- https://bugs.chromium.org/p/chromium/fields/detail?field\u003dOS\n- https://bugs.chromium.org/p/chromium/fields/detail?field\u003dType\n- https://bugs.chromium.org/p/chromium/fields/detail?field\u003dPri\n\nThey\u0027re all custom fields of type enum. \n\nCustom fields have their behavior specified in Monorail through FieldDef objects, specified as a part of a project config. You can fetch a config for a project through GetProjectConfig: https://cs.chromium.org/chromium/infra/appengine/monorail/services/config_svc.py?q\u003dGetProjectConfig+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d783 \n\nFor a given custom enum field, the possible choices are stored as labels. For example, having a label named \"Type-Defect\" specifies the \"Defect\" option for the \"Type\" field. These are specified in LabelDef objects, also in the project config. \n\nHere\u0027s an example of some existing code in Monorail that creates a list of the options for an enum field based on labels: https://cs.chromium.org/chromium/infra/appengine/monorail/api/converters.py?q\u003denum_c+file:%5Einfra/appengine/monorail/api/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d913",
+      "parentUuid": "130915a6_8b1c23e8",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 76
+      },
+      "revId": "a83d3c005b345f0822e930c3a5c5054d05aceb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "5b9649dd_e3c99453",
         "filename": "appengine/monorail/features/alert2issue.py",
         "patchSetId": 5
@@ -45,6 +69,30 @@
       "revId": "a83d3c005b345f0822e930c3a5c5054d05aceb23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e4cb7053_2ef53caa",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-14T17:33:36Z",
+      "side": 1,
+      "message": "See answer above.",
+      "parentUuid": "5b9649dd_e3c99453",
+      "range": {
+        "startLine": 277,
+        "startChar": 22,
+        "endLine": 277,
+        "endChar": 71
+      },
+      "revId": "a83d3c005b345f0822e930c3a5c5054d05aceb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
