@@ -55,6 +55,24 @@
     },
     {
       "key": {
+        "uuid": "83cb247c_a0d3c55b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-15T17:40:49Z",
+      "side": 1,
+      "message": "good point. `git cl upload` does not change the commit message. Actually done.",
+      "parentUuid": "7df8f2a3_39e42806",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2aaaa900_1b490c8a",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
         "patchSetId": 9
@@ -222,6 +240,24 @@
       "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4a608e13_f07313d1",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-15T17:40:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7b44e53_920176e4",
+      "revId": "bb1e99f04a04ce66f711c1f2418ceb5a547b702f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
