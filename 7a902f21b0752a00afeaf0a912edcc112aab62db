@@ -49,6 +49,54 @@
     },
     {
       "key": {
+        "uuid": "ec330f4d_2eed24ad",
+        "filename": "appengine/monorail/framework/framework_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-15T17:41:43Z",
+      "side": 1,
+      "message": "Fixed the number in the comment and added a link.",
+      "parentUuid": "c425d514_fae4b013",
+      "range": {
+        "startLine": 105,
+        "startChar": 69,
+        "endLine": 105,
+        "endChar": 72
+      },
+      "revId": "7a902f21b0752a00afeaf0a912edcc112aab62db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "029a563c_31b84679",
+        "filename": "appengine/monorail/framework/framework_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-15T17:41:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "929119ef_e9f0974e",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 19
+      },
+      "revId": "7a902f21b0752a00afeaf0a912edcc112aab62db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5ed41d4e_3c8b9579",
         "filename": "appengine/monorail/framework/framework_constants.py",
         "patchSetId": 1
@@ -60,6 +108,30 @@
       "writtenOn": "2019-08-15T17:18:10Z",
       "side": 1,
       "message": "400 chars seems pretty small for a comment size limit, is that what\u0027s happening here? Is there any way to expand it in the future?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 77
+      },
+      "revId": "7a902f21b0752a00afeaf0a912edcc112aab62db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f716825b_e3f7cbb4",
+        "filename": "appengine/monorail/framework/framework_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-15T17:41:43Z",
+      "side": 1,
+      "message": "I clarified the comment.  It is not 400 chars per comment, it is 200 * 1024 chars in the search document for the whole issue.  The issues with more comment text than that just have the description and most recent comments indexed in the full-text search index.",
+      "parentUuid": "5ed41d4e_3c8b9579",
       "range": {
         "startLine": 105,
         "startChar": 0,
