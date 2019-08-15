@@ -46,6 +46,29 @@
       "revId": "7a902f21b0752a00afeaf0a912edcc112aab62db",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5ed41d4e_3c8b9579",
+        "filename": "appengine/monorail/framework/framework_constants.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1202049
+      },
+      "writtenOn": "2019-08-15T17:18:10Z",
+      "side": 1,
+      "message": "400 chars seems pretty small for a comment size limit, is that what\u0027s happening here? Is there any way to expand it in the future?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 106,
+        "endChar": 77
+      },
+      "revId": "7a902f21b0752a00afeaf0a912edcc112aab62db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
