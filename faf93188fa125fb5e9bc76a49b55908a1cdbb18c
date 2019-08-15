@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "17761e60_bc4da7c0",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-15T13:53:41Z",
+      "side": 1,
+      "message": "Same here.\n\nThere is no guarantee that which field represents the priority field, in my understanding.\nSome projects may use \u0027Priority\u0027 field.\n: e.g., Priority-Critical, Priority-Medium, etc\n\nChrome project uses \u0027Pri\u0027 field\n: e.g., Pri-0, Pri-1, Pri-2, etc.\n\nThere is no guarantee that at least one of \u0027Pri-2\u0027 and \u0027Priority-Medium\u0027 exists, either.\nPlease correct me if I misunderstood. Thanks!",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 16
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c30c6c71_d5ec6d7d",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-15T13:53:41Z",
+      "side": 1,
+      "message": "I had to hard-code the statuses magic strings here, assuming that they are valid statuses in all projects. Also, there is no guarantee that tracker_helpers.MeansOpenInProject() returns True for \u0027Assigned\u0027 and \u0027Available\u0027.\n\nHowever, I couldn\u0027t find any other alternative implementations for this function. I don\u0027t think picking up a random StatusDef with MeansOpen\u003dTrue is reasonably better either. Please let me know if you have better ideas.",
+      "range": {
+        "startLine": 230,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 20
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "2b0d36c0_c74f77b6",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-15T13:53:41Z",
+      "side": 1,
+      "message": "I am not super comfortable to do a linear search with config.well_known_statuses and well_known_labels in _GetOSes(), _GetPriority(), and GetIssueType().\n\nHowever, it seems that that\u0027s the only data-structure available for labels in config. I hope that # of items in well_known_labels is small such that it won\u0027t waste cycles too much.\n\nPlease let me know if I missed a better way of looking up labels and statuses.",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 43
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "96730006_19b2008c",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-15T13:53:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "52165b47_866e3ea3",
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}

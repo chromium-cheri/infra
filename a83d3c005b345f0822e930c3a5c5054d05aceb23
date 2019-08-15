@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "3db60b95_3e138c44",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 269,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-15T13:53:41Z",
+      "side": 1,
+      "message": "Thanks for a good suggestion. I navigated through the code and tracker/*.py to understand how it works. I updated the code to look up an input OS label in config.well_known_labels to verify that it\u0027s a valid OS.\nPTAL.",
+      "parentUuid": "f32df3ba_fb45ad52",
+      "range": {
+        "startLine": 269,
+        "startChar": 2,
+        "endLine": 269,
+        "endChar": 76
+      },
+      "revId": "a83d3c005b345f0822e930c3a5c5054d05aceb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b9649dd_e3c99453",
         "filename": "appengine/monorail/features/alert2issue.py",
         "patchSetId": 5
@@ -84,6 +108,30 @@
       "side": 1,
       "message": "See answer above.",
       "parentUuid": "5b9649dd_e3c99453",
+      "range": {
+        "startLine": 277,
+        "startChar": 22,
+        "endLine": 277,
+        "endChar": 71
+      },
+      "revId": "a83d3c005b345f0822e930c3a5c5054d05aceb23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "8803e140_8cb1e180",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-15T13:53:41Z",
+      "side": 1,
+      "message": "Same here. Now, it looks up the given type from config.well_known_labels to verify that the type is valid.",
+      "parentUuid": "e4cb7053_2ef53caa",
       "range": {
         "startLine": 277,
         "startChar": 22,
