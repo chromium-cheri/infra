@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1ae6414a_33aa13cf",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-08-15T21:40:43Z",
+      "side": 1,
+      "message": "One final comment: You could optionally change this to Commitcheck, to make it consistent with the fact that \"commitcheck\" is treated as one word elsewhere in this code. Or, alternatively, treat it as two words (directory and binary name commit-check, source file name commit_check.go)\n\nIt\u0027s also OK as-is.",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "f0d99f7a055b521cd76593e690221468b17133e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
