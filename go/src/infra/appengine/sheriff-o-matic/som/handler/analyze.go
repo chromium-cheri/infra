@@ -134,6 +134,7 @@ func generateBigQueryAlerts(c context.Context, a *analyzer.Analyzer, tree string
 	filteredBuilderAlerts := []messages.BuildFailure{}
 	for _, ba := range builderAlerts {
 		builders := []messages.AlertedBuilder{}
+		logging.Debugf(c, "ba.Builders: %d: %#v", len(ba.Builders), ba)
 		for _, b := range ba.Builders {
 			masterURL, err := url.Parse(fmt.Sprintf("https://build.chromium.org/p/%s", b.Master))
 			if err != nil {
@@ -145,6 +146,8 @@ func generateBigQueryAlerts(c context.Context, a *analyzer.Analyzer, tree string
 
 			if !gkRules.ExcludeFailure(c, tree, master, b.Name, ba.StepAtFault.Step.Name) {
 				builders = append(builders, b)
+			} else {
+			logging.Debugf(c, "filtered out step: %q %q %q",master, b.Name, ba.StepAtFault.Step.Name)
 			}
 		}
 		if len(builders) > 0 {

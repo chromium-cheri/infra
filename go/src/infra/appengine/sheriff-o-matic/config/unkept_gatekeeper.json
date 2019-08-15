@@ -11,6 +11,17 @@
         },
         "close_tree": false
       }
+    ],
+    "https://build.chromium.org/p/chromium.clang": [
+      {
+        "forgive_all": true,
+        "builders": {
+          "*": {
+            "forgiving_optional": ["*"]
+          }
+        },
+        "close_tree": false
+      }
     ]
   }
 }

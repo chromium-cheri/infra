@@ -3,5 +3,10 @@
         "masters": {
             "https://build.chromium.org/p/chromium.gpu.fyi": ["*"]
         }
+     },
+     "chromium.clang": {
+        "masters": {
+            "https://build.chromium.org/p/chromium.clang": ["*"]
+        }
      }
 }

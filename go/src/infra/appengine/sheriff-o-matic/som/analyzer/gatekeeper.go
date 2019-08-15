@@ -175,6 +175,7 @@ func (r *GatekeeperRules) ExcludeBuilder(ctx context.Context, tree string, maste
 
 	allowedBuilders := r.getAllowedBuilders(tree, master)
 	if !(contains(allowedBuilders, "*") || contains(allowedBuilders, builder)) {
+		logging.Debugf(ctx, "builder %q isn't in allowed builders %v or * isn't in allowed builders", builder, allowedBuilders)
 		return true
 	}
 
@@ -206,6 +207,7 @@ func (r *GatekeeperRules) ExcludeFailure(ctx context.Context, tree string, maste
 			logging.Errorf(ctx, "Malformed builder pattern: %s", ebName)
 			return false
 		case matched:
+			logging.Debugf(ctx, "builder %q matched excluded builder %q", builder, ebName)
 			return true
 		}
 	}
@@ -218,6 +220,7 @@ func (r *GatekeeperRules) ExcludeFailure(ctx context.Context, tree string, maste
 			logging.Errorf(ctx, "Malformed step pattern: %s", esName)
 			return false
 		case matched:
+			logging.Debugf(ctx, "step %q matched excluded step %q", step, esName)
 			return true
 		}
 	}
@@ -236,6 +239,7 @@ func (r *GatekeeperRules) ExcludeFailure(ctx context.Context, tree string, maste
 			logging.Errorf(ctx, "Malformed step pattern: %s", esName)
 			return false
 		case matched:
+			logging.Debugf(ctx, "step %q matched builder-specific excluded step %q", step, esName)
 			return true
 		}
 	}
