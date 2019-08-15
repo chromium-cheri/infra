@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "a5f260d2_ca1a6f07",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-15T21:00:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "315025da_4843f780",
+      "range": {
+        "startLine": 44,
+        "startChar": 18,
+        "endLine": 44,
+        "endChar": 23
+      },
+      "revId": "9456f78cfc3008ac3b02e1944700dafac58581d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e7b7e53f_fa22d045",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
         "patchSetId": 6

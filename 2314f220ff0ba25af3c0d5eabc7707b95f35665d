@@ -302,6 +302,24 @@
     },
     {
       "key": {
+        "uuid": "614916b0_dde2bc38",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/snapshotdevice/snapshotDevice.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-15T21:00:21Z",
+      "side": 1,
+      "message": "Done because TODO",
+      "parentUuid": "464e226f_e9bb1fdf",
+      "revId": "2314f220ff0ba25af3c0d5eabc7707b95f35665d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5b40ee10_6a62b001",
         "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
         "patchSetId": 3
