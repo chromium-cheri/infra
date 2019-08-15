@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "01a666b6_4b1b555e",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/autotest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-15T20:59:58Z",
+      "side": 1,
+      "message": "It is non-obvious at the callsite of launch() that launch() may actually do nothing if some flag is set on r.\n\nAlso, the only use o f r in launch() is to get proxyRequest().\n\nIt\u0027s cleaner to get the request at the call site of launch(), and skip calling launch altogher if dryrun is set.\nlaunch() would take the request as an argument, and will be a free function (not a method of Runner)",
+      "range": {
+        "startLine": 83,
+        "startChar": 4,
+        "endLine": 83,
+        "endChar": 43
+      },
+      "revId": "c6836ff6f6b8e775977fb37037fc71e96c00fd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0e9d2b1_a1252dd6",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/autotest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 221,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-15T20:59:58Z",
+      "side": 1,
+      "message": "Don\u0027t return early from a function if dryrun is set. This is not intuitive at the callsite. Instead, skip calling the function if dryrun is set.",
+      "range": {
+        "startLine": 221,
+        "startChar": 17,
+        "endLine": 221,
+        "endChar": 21
+      },
+      "revId": "c6836ff6f6b8e775977fb37037fc71e96c00fd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e3db0cfc_54c28992",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/autotest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-15T20:59:58Z",
+      "side": 1,
+      "message": "Don\u0027t return early from a function if dryrun is set. This is not intuitive at the callsite. Instead, skip calling the function if dryrun is set.",
+      "range": {
+        "startLine": 243,
+        "startChar": 16,
+        "endLine": 243,
+        "endChar": 23
+      },
+      "revId": "c6836ff6f6b8e775977fb37037fc71e96c00fd83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
