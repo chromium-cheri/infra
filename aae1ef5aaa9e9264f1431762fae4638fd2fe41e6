@@ -22,6 +22,30 @@
       "revId": "aae1ef5aaa9e9264f1431762fae4638fd2fe41e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "75df3fda_216fd8fc",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/targets.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-15T11:01:03Z",
+      "side": 1,
+      "message": "\u003e TypeError: Error when calling the metaclass bases\n\u003e     A Message class can only inherit from Message\n\nSo... your multiple inheritance idea was nice, but it doesn\u0027t work.\n\nAnd... why did you write a design document in paste.googleplex.com?",
+      "parentUuid": "84dec8ff_b5177aa4",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "aae1ef5aaa9e9264f1431762fae4638fd2fe41e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
