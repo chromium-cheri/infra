@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e0233bbd_53abcf6b",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-15T18:18:55Z",
+      "side": 1,
+      "message": "I had the same doubt, I will remove.",
+      "parentUuid": "cdb24209_1e63b42b",
+      "range": {
+        "startLine": 258,
+        "startChar": 17,
+        "endLine": 258,
+        "endChar": 28
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0fe7fead_5183307e",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 9
@@ -45,6 +69,30 @@
       "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a87daad4_5a0c2a89",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 280,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-15T18:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0fe7fead_5183307e",
+      "range": {
+        "startLine": 280,
+        "startChar": 34,
+        "endLine": 280,
+        "endChar": 49
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "4ab9c2fa_c2b841b0",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-15T18:18:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "553990a4_d7bf21ca",
+      "range": {
+        "startLine": 302,
+        "startChar": 22,
+        "endLine": 303,
+        "endChar": 42
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "639e8547_1b078aa6",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 9
@@ -82,6 +154,24 @@
       "writtenOn": "2019-08-13T23:50:18Z",
       "side": 1,
       "message": "Do we need to assert page_token here?",
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cac93221_3683e1de",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 323,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-15T18:18:55Z",
+      "side": 1,
+      "message": "I don\u0027t think so. If a page token is not passed in, the function sets it to None (L300) in which case it would return the first page of results.",
+      "parentUuid": "639e8547_1b078aa6",
       "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "7a66cc4d_2f7f8a0d",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-15T18:18:55Z",
+      "side": 1,
+      "message": "I will remove it from L365. This way if it is not passed max results can be determined based on the size of the data.",
+      "parentUuid": "45b71336_edab62c3",
+      "range": {
+        "startLine": 362,
+        "startChar": 0,
+        "endLine": 363,
+        "endChar": 36
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c32c3a31_cc043366",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 9
@@ -131,6 +245,30 @@
       "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9d6dadcd_7e1f0901",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-15T18:18:55Z",
+      "side": 1,
+      "message": "Discussed offline, Making RunBigQuery and ReadQueryResultsPage private functions.\n\nTherefore we will no longer need this here since the page size will be determined upon running the query.",
+      "parentUuid": "c32c3a31_cc043366",
+      "range": {
+        "startLine": 393,
+        "startChar": 6,
+        "endLine": 393,
+        "endChar": 28
+      },
+      "revId": "74a2273cefbe84e592722ac5f59f62b9e969b912",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
