@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "84dec8ff_b5177aa4",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/targets.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-15T06:36:22Z",
+      "side": 1,
+      "message": "It seems that the semantics used in CustomSchema() don\u0027t match with the ones used in TaskTarget and DeviceTarget.\n\n# DeviceTarget() and TaskTarget() are Target classes,\n# The classes themselves implement populate_target_pb(), and\n# can be used as proto-like message classes.\n# (They are actually not proto messages, but let\u0027s pretend.\n# It\u0027s just silly part of the existing implementations. They could have\n# inherit field definitions form the generated code of acqusitions.* protos.\n#\nmy_device_target \u003d DeviceTarget(device_prop1\u003d\u0027x\u0027, device_name\u003d\u0027y\u0027, ...)\nmy_task_target \u003d TaskTarget(task_prop1\u003d\u0027x\u0027, task_prop2\u003d\u0027y\u0027, ...)\n\n# SwarmingTarget() is not a Target class.\n# CustomSchema() itself is not a proto message class.\n#\n# my_swarming_target is not an instance of SwarmingTarget\n# my_swarming_target is an instance of CustomSchema, but CustomSchema itself\n# doesn\u0027t define any fields by itself.\n# CustomSchema doesn\u0027t define a schema. Actually, the given proto message\n# passed onto the __init__() defines the field specifications of the custom schema.\n#\n# This is the part that I referred above as a different semantic.\nmy_swarming_target \u003d CustomSchema(SwarmingTarget(prop1\u003d\u0027x\u0027, prop2\u003d\u0027y\u0027))\n\n# I wonder if we can make it such that a Target object can be created as following.\nmy_swarming_target \u003d SwarmingTarget(prop1\u003d\u0027x\u0027, prop2\u003d\u0027y\u0027)\n\n-----------------------------------------------------------------\nI described my initial idea in the following paste.\n: https://paste.googleplex.com/4653359237693440\n\nPlease let me know you opinion about the interface.",
+      "range": {
+        "startLine": 125,
+        "startChar": 0,
+        "endLine": 129,
+        "endChar": 28
+      },
+      "revId": "aae1ef5aaa9e9264f1431762fae4638fd2fe41e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
