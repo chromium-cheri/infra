@@ -69,6 +69,30 @@
       "revId": "9456f78cfc3008ac3b02e1944700dafac58581d8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c50a8492_3e836d0b",
+        "filename": "go/src/infra/libs/skylab/inventory/cmd/skmigration/internal/cmd/sync-skylab-labels.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-15T21:04:24Z",
+      "side": 1,
+      "message": "I think I\u0027ll stick to `\u003e\u003d` if that\u0027s okay. Using `\u003d\u003d` would suggest to me that a length 3 list is deliberately excluded, rather than simply being out-of-contract / impossible.",
+      "parentUuid": "e7b7e53f_fa22d045",
+      "range": {
+        "startLine": 105,
+        "startChar": 13,
+        "endLine": 105,
+        "endChar": 14
+      },
+      "revId": "9456f78cfc3008ac3b02e1944700dafac58581d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
