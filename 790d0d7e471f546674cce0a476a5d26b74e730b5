@@ -70,6 +70,30 @@
       "revId": "790d0d7e471f546674cce0a476a5d26b74e730b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b21f8d13_51c2f8ca",
+        "filename": "appengine/monorail/framework/emailfmt.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-15T01:31:46Z",
+      "side": 1,
+      "message": "Moved AlertEmailHeader to emailfmt.",
+      "parentUuid": "206bfaac_381d38dc",
+      "range": {
+        "startLine": 25,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 15
+      },
+      "revId": "790d0d7e471f546674cce0a476a5d26b74e730b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
