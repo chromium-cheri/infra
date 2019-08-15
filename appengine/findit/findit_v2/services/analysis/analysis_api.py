@@ -14,6 +14,7 @@ from common.waterfall import buildbucket_client
 from findit_v2.model import luci_build
 from findit_v2.model.gitiles_commit import GitilesCommit
 from findit_v2.model.gitiles_commit import Culprit
+from findit_v2.model.gitiles_commit import Suspect
 from findit_v2.model.messages.findit_result import Culprit as CulpritPb
 from findit_v2.model.messages.findit_result import (GitilesCommit as
                                                     GitilesCommitPb)
@@ -760,9 +761,13 @@ class AnalysisAPI(object):
         if f.GetFailureIdentifier() in first_failures.get(f.step_ui_name, [])
     ]
 
-  def SaveFailureAnalysis(self, project_api, context, build,
+  def SaveFailureAnalysis(self,
+                          project_api,
+                          context,
+                          build,
                           failures_without_existing_group,
-                          should_group_failures):
+                          should_group_failures,
+                          suspects=None):
     """Creates and saves failure entity for the build being analyzed if there
       are first failures in the build.
 
@@ -793,6 +798,10 @@ class AnalysisAPI(object):
         }
       should_group_failures (bool): Project config for if failures should be
         grouped to reduce duplicated analyses.
+      suspects (dict): Result of GetSuspectedCommits, mapping (step, test) or
+        (step, target) to a suspected commit: a dict with 'revision' and 'hints'
+         keys. The 'hints' value is a dict that maps a string describing the
+         hint to an integer score.
     """
     rerun_builder_id = project_api.GetRerunBuilderId(build)
 
@@ -821,6 +830,8 @@ class AnalysisAPI(object):
         last_passed_commit_position, first_failed_commit_position,
         rerun_builder_id, failure_keys)
     analysis.Save()
+    if suspects:
+      self._SaveSuspectsToFailures(context, analysis, suspects)
     return analysis
 
   def _BisectGitilesCommit(self, context, left_bound_commit, right_bound_commit,
@@ -1147,6 +1158,41 @@ class AnalysisAPI(object):
     rerun_build.put()
     return None
 
+  def _SaveSuspectsToFailures(self, context, analysis, suspects):
+    """Saves suspected commits to the failures they are suspected to cause.
+
+    The heuristic analysis identifies commits in the regression range that may
+    be associated with specific failed tests or targets and tags them with hints
+    about why those commits may be culprits.
+
+    This method tries to match the suspects to the specific failures in this
+    analysis and creates/updates appropriate records in datastore.
+
+    Args:
+        context (findit_v2.services.context.Context): Scope of the analysis.
+        analysis (findit_v2.model.BaseFailureAnalysis): analysis entity.
+        suspects (dict): Result of GetSuspectedCommits, mapping (step, test)
+          or (step, target) to a list of suspected commit: a dict with
+          'revision', 'commit_position', and 'hints' keys. The 'hints' value is
+          a dict that maps a string describing the hint to an integer score.
+
+    """
+    failures = self._GetFailuresInAnalysis(analysis)
+    for f in failures:
+      for k, v in suspects.iteritems():
+        # failed_substep can refer to a target or a test name.
+        step_name, failed_substep = k
+        if (step_name == f.step_ui_name and
+            failed_substep in f.GetFailureIdentifier()):
+          for suspect in v:
+            suspect_instance = Suspect.GetOrCreate(
+                context.gitiles_host, context.gitiles_project,
+                context.gitiles_ref, suspect['revision'],
+                suspect.get('commit_position'), suspect['hints'])
+            if suspect_instance.key not in f.suspect_commit_key:
+              f.suspect_commit_key.append(suspect_instance.key)
+      f.put()
+
   def _SaveCulpritInFailures(self, failure_entities, culprit_commit):
     """Saves the culprit to failure entities.
 
@@ -1194,6 +1240,19 @@ class AnalysisAPI(object):
         repo_url=git.GetRepoUrlFromContext(context),
         ref=context.gitiles_ref)
 
+    def parent_of(child_commit):
+      """This is for finding the parent of a commit via the mapping above."""
+      parent_cp = child_commit.commit_position - 1
+      parent_hash = (commit_position_to_git_hash_map or {}).get(parent_cp)
+      if parent_hash:
+        return GitilesCommit(
+            gitiles_host=context.gitiles_host,
+            gitiles_project=context.gitiles_project,
+            gitiles_ref=context.gitiles_ref,
+            gitiles_id=parent_hash,
+            commit_position=parent_cp)
+      return None
+
     # Flag to check if analysis completes successfully.
     # True if all failures have culprits, False otherwise.
     all_culprits_found = True
@@ -1221,14 +1280,48 @@ class AnalysisAPI(object):
       first_failed_commit = failure_ranges['first_failed_commit']
       failures = failure_ranges['failures']
 
-      rerun_commit, culprit_commit = self._BisectGitilesCommit(
-          context, last_passed_commit, first_failed_commit,
-          commit_position_to_git_hash_map)
-      if culprit_commit:
-        # Analysis for these failures has run to the end.
-        self._SaveCulpritInFailures(failures, culprit_commit)
-        analysis_errors.append(None)
-        continue
+      rerun_commit = None
+      most_recent_suspect = None
+
+      # Gather all suspect keys and deduplicate.
+      all_suspect_keys_in_failures = set(
+          sum((failure.suspect_commit_key for failure in failures), []))
+
+      # Find the most recent suspect.
+      for suspect in (s_key.get() for s_key in all_suspect_keys_in_failures):
+        if (
+            # Suspect is in range.
+            last_passed_commit.commit_position < suspect.commit_position and
+            suspect.commit_position <= first_failed_commit.commit_position
+        ) and (
+            # It is the most recent suspect in the range so far.
+            not most_recent_suspect or
+            suspect.commit_position > most_recent_suspect.commit_position):
+          most_recent_suspect = suspect
+
+      if most_recent_suspect:
+        if (most_recent_suspect.commit_position ==
+            last_passed_commit.commit_position + 1):
+          # This means that the parent of this suspect is known to be good. To
+          # confirm that this suspect is indeed the culprit, trigger a re-run at
+          # its revision.
+          rerun_commit = most_recent_suspect
+        else:
+          # Before testing the suspect, we should test its parent, because
+          # getting a failure at the suspect doesn't tell us much if its parent
+          # is not determined to be passing.
+          rerun_commit = parent_of(most_recent_suspect)
+
+      if not rerun_commit:
+        # In the absence of suspects, perform regular bisection
+        rerun_commit, culprit_commit = self._BisectGitilesCommit(
+            context, last_passed_commit, first_failed_commit,
+            commit_position_to_git_hash_map)
+        if culprit_commit:
+          # Analysis for these failures has run to the end.
+          self._SaveCulpritInFailures(failures, culprit_commit)
+          analysis_errors.append(None)
+          continue
 
       # No culprit found for these failures, analysis continues.
       all_culprits_found = False
