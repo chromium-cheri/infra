@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eb533cec_79d0d665",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-15T21:09:59Z",
+      "side": 1,
+      "message": "As I recommended at https://chromium-review.googlesource.com/c/chromiumos/infra/proto/+/1755559/2/src/test_platform/request.proto#165, these two dryrun modes are of independent value. Perhaps support them both? (and make it clear in the API what each mode does)",
+      "range": {
+        "startLine": 177,
+        "startChar": 0,
+        "endLine": 178,
+        "endChar": 28
+      },
+      "revId": "da4e670bbd4983e75df3979ced841f0f387bc83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "836abd99_3505e01a",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-15T21:09:59Z",
+      "side": 1,
+      "message": "Don\u0027t short-circuit function calls on a flag switch. Instead, skip making the function call at the callsite.",
+      "range": {
+        "startLine": 179,
+        "startChar": 1,
+        "endLine": 181,
+        "endChar": 2
+      },
+      "revId": "da4e670bbd4983e75df3979ced841f0f387bc83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cb5412bd_d040d9e9",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-15T21:09:59Z",
+      "side": 1,
+      "message": "It is very non-obvious to me why attemptCount is 0 only in the dryrun case.\nBut more importantly, in dryrun, you\u0027ll short circuit this loop for each testRun, then return (true, nil).\n\nThis would be far clearer if you simply skipped this tick() function call altogether instead.",
+      "range": {
+        "startLine": 226,
+        "startChar": 2,
+        "endLine": 229,
+        "endChar": 27
+      },
+      "revId": "da4e670bbd4983e75df3979ced841f0f387bc83e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
