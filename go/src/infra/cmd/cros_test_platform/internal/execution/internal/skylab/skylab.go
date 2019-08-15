@@ -174,6 +174,12 @@ func (r *TaskSet) launchAll(ctx context.Context, swarming swarming.Client) error
 }
 
 func (r *TaskSet) launchSingle(ctx context.Context, swarming swarming.Client, tr *testRun) error {
+	// TODO(crbug.com/994204): Once skylab_test_runner recipe supports a dry run mode,
+	// launch such child tasks.
+	if r.params.GetDebug().GetDryRun() {
+		return nil
+	}
+
 	args, err := tr.RequestArgs(r.params, r.workerConfig)
 	if err != nil {
 		return errors.Annotate(err, "launch test named %s", tr.invocation.Test.Name).Err()
@@ -215,7 +221,16 @@ func (r *TaskSet) tick(ctx context.Context, client swarming.Client, gf isolate.G
 	complete = true
 
 	for _, testRun := range r.testRuns {
-		latestAttempt := testRun.attempts[len(testRun.attempts)-1]
+		attemptCount := len(testRun.attempts)
+		if attemptCount == 0 {
+			// TODO(crbug.com/994204): This codepath is only followed by dry_run
+			// exectuions, and only because there is currently no dry_run individual
+			// test runner. Once there is one, and dry run child tasks are launched,
+			// delete this codepath.
+			continue
+		}
+
+		latestAttempt := testRun.attempts[attemptCount-1]
 		if latestAttempt.complete() {
 			continue
 		}

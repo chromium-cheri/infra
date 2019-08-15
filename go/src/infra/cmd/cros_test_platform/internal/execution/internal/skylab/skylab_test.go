@@ -485,6 +485,35 @@ func failingResult() *skylab_test_runner.Result_Autotest {
 	}
 }
 
+func TestDryRun(t *testing.T) {
+	Convey("Given a dry_run request", t, func() {
+		ctx := context.Background()
+		swarming := newFakeSwarming("")
+		getter := newFakeGetter()
+		gf := fakeGetterFactory(getter)
+
+		invs := []*steps.EnumerationResponse_AutotestInvocation{
+			invocation("name1", "foo-arg1 foo-arg2", false, &build_api.AutotestTaskDependency{Label: "cr50:pvt"}),
+		}
+
+		params := basicParams()
+		params.Debug = &test_platform.Request_Params_Debug{
+			DryRun: true,
+		}
+
+		run := skylab.NewTaskSet(invs, params, basicConfig())
+		run.LaunchAndWait(ctx, swarming, gf)
+
+		Convey("response should contain no test results.", func() {
+			resp := run.Response(swarming)
+			So(resp.TaskResults, ShouldBeEmpty)
+			// TODO(akeshet): Dry runs should have VERDICT_NO_VERDICT instead of
+			// VERDICT_PASSED.
+			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_PASSED)
+		})
+	})
+}
+
 func TestRetries(t *testing.T) {
 	Convey("Given a test with", t, func() {
 		ctx := context.Background()
