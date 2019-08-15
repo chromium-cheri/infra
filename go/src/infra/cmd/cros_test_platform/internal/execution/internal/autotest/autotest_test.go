@@ -178,6 +178,26 @@ func TestWaitAndCollect(t *testing.T) {
 	})
 }
 
+func TestDryRun(t *testing.T) {
+	Convey("Given a dry run request", t, func() {
+		ctx := context.Background()
+		swarming := NewFakeSwarming()
+		params := basicParams()
+		params.Debug = &test_platform.Request_Params_Debug{
+			DryRun: true,
+		}
+		run := autotest.New(nil, params, basicConfig())
+
+		err := run.LaunchAndWait(ctx, swarming, nil)
+		So(err, ShouldBeNil)
+		Convey("response is as expected.", func() {
+			resp := run.Response(swarming)
+			So(resp.TaskResults, ShouldBeEmpty)
+		})
+	})
+
+}
+
 func invocation(name string) *steps.EnumerationResponse_AutotestInvocation {
 	return &steps.EnumerationResponse_AutotestInvocation{
 		Test: &build_api.AutotestTest{Name: name},

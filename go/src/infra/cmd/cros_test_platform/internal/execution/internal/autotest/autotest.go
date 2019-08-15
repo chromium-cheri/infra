@@ -80,6 +80,11 @@ func (r *Runner) launch(ctx context.Context, client swarming.Client) (string, er
 		return "", errors.Annotate(err, "launch").Err()
 	}
 
+	if r.requestParams.GetDebug().GetDryRun() {
+		logging.Debugf(ctx, "Dry run. Would have launched request %+v", req)
+		return "", nil
+	}
+
 	logging.Debugf(ctx, "Launching proxy request %+v", req)
 
 	resp, err := client.CreateTask(ctx, req)
@@ -214,6 +219,10 @@ func (r *Runner) wait(ctx context.Context, client swarming.Client, taskID string
 }
 
 func (r *Runner) tick(ctx context.Context, client swarming.Client, taskID string) (complete bool, err error) {
+	if r.requestParams.GetDebug().GetDryRun() {
+		return true, nil
+	}
+
 	results, err := client.GetResults(ctx, []string{taskID})
 	if err != nil {
 		return false, err
@@ -232,6 +241,10 @@ func (r *Runner) tick(ctx context.Context, client swarming.Client, taskID string
 }
 
 func (r Runner) collect(ctx context.Context, client swarming.Client, taskID string) (*steps.ExecuteResponse, error) {
+	if r.requestParams.GetDebug().GetDryRun() {
+		return &steps.ExecuteResponse{}, nil
+	}
+
 	resps, err := client.GetTaskOutputs(ctx, []string{taskID})
 	if err != nil {
 		return nil, errors.Annotate(err, "collect results").Err()
