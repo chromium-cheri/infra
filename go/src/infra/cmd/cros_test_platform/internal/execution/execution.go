@@ -8,6 +8,8 @@ package execution
 import (
 	"context"
 
+	"github.com/maruel/subcommands"
+
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/config"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
@@ -27,8 +29,8 @@ type Runner interface {
 
 // NewSkylabRunner returns a Runner that will execute the given tests in
 // the skylab environment.
-func NewSkylabRunner(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker) Runner {
-	return skylab.NewTaskSet(tests, params, workerConfig)
+func NewSkylabRunner(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, env subcommands.Env) Runner {
+	return skylab.NewTaskSet(tests, params, workerConfig, env)
 }
 
 // NewAutotestRunner returns a Runner that will execute the given tests in

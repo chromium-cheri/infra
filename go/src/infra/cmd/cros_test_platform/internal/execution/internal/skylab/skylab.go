@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/ptypes"
+	"github.com/maruel/subcommands"
 
 	build_api "go.chromium.org/chromiumos/infra/proto/go/chromite/api"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform"
@@ -43,6 +44,7 @@ type TaskSet struct {
 	complete bool
 	// running indicates that the TaskSet is still running.
 	running bool
+	env     subcommands.Env
 }
 
 type testRun struct {
@@ -129,7 +131,7 @@ func (a *attempt) complete() bool {
 }
 
 // NewTaskSet creates a new TaskSet.
-func NewTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker) *TaskSet {
+func NewTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, env subcommands.Env) *TaskSet {
 	testRuns := make([]*testRun, len(tests))
 	for i, test := range tests {
 		testRuns[i] = &testRun{invocation: test}
@@ -139,6 +141,7 @@ func NewTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *t
 		params:       params,
 		workerConfig: workerConfig,
 		running:      true,
+		env:          env,
 	}
 }
 

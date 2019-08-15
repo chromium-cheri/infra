@@ -219,7 +219,7 @@ func TestLaunchAndWaitTest(t *testing.T) {
 		invs = append(invs, invocation("", "", false), invocation("", "", true))
 
 		Convey("when running a skylab execution", func() {
-			run := skylab.NewTaskSet(invs, basicParams(), basicConfig())
+			run := skylab.NewTaskSet(invs, basicParams(), basicConfig(), basicEnv())
 
 			err := run.LaunchAndWait(ctx, swarming, gf)
 			So(err, ShouldBeNil)
