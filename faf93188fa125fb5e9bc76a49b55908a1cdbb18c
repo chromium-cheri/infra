@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "1d7dbc39_7c51f50b",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-15T20:39:37Z",
+      "side": 1,
+      "message": "Yup, that\u0027s right - Pri is custom-configured for the Chromium project, so it\u0027s not guaranteed it will be named a specific way or have specific options. Pri-2 will still be a valid label even if it\u0027s not in well_known_labels though, so at the very least, this code wouldn\u0027t break in that case. \n\nThis is a place where generalizing to use custom fields may be helpful in the long-run - a custom field solution would still require the alerting software to know which projects use Pri vs. Priority and the like, but I think that makes sense given the degree of customization Monorail allows.",
+      "parentUuid": "17761e60_bc4da7c0",
+      "range": {
+        "startLine": 227,
+        "startChar": 2,
+        "endLine": 227,
+        "endChar": 16
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c30c6c71_d5ec6d7d",
         "filename": "appengine/monorail/features/alert2issue.py",
         "patchSetId": 9
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "88ac9c59_7ff50693",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-15T20:39:37Z",
+      "side": 1,
+      "message": "Custom statuses does make this a bit tricky - Monorail will accept undefined status values in addition to defined ones, so this would end up still setting the status to \"Available\" even if \"Available\" doesn\u0027t exist. \n\nI think long-term, a configurable solution to this might be something like adding the ability to specify a default alert issue template in Monorail. Then, users could configure what default values for different alerts are. (or maybe for the alert system to be able to specify a default template) \n\nFor now, I think having a hardcoded \u0027Available\u0027 is okay since I think a more general solution might be quite a bit of work.",
+      "parentUuid": "c30c6c71_d5ec6d7d",
+      "range": {
+        "startLine": 230,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 20
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b0d36c0_c74f77b6",
         "filename": "appengine/monorail/features/alert2issue.py",
         "patchSetId": 9
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-15T13:53:41Z",
       "side": 1,
       "message": "I am not super comfortable to do a linear search with config.well_known_statuses and well_known_labels in _GetOSes(), _GetPriority(), and GetIssueType().\n\nHowever, it seems that that\u0027s the only data-structure available for labels in config. I hope that # of items in well_known_labels is small such that it won\u0027t waste cycles too much.\n\nPlease let me know if I missed a better way of looking up labels and statuses.",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 43
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e68ea185_f07494d2",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-15T20:39:37Z",
+      "side": 1,
+      "message": "I don\u0027t know of a better way, unfortunately, though. I think most view code in Monorail currently iterates through labels to get enum field options. For example, here\u0027s the function that computes this in the legacy issue detail and issue entry pages ( https://cs.chromium.org/chromium/infra/appengine/monorail/tracker/tracker_views.py?q\u003dMakeAllFieldValueViews+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d603 ). \n\nUsually the number of labels is small enough that I think this shouldn\u0027t be a problem - One thing you could do if you want could be to initially sort labels by prefixes so that you only have to iterate through them once for all fields.",
+      "parentUuid": "2b0d36c0_c74f77b6",
       "range": {
         "startLine": 254,
         "startChar": 2,
