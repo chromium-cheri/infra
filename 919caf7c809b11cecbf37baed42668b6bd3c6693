@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4ff45d78_c43ca327",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-15T21:52:50Z",
+      "side": 1,
+      "message": "readability-wise, I think you can just inline this\n\n!isEmpty(actions) easily reads as \"actions not empty\"",
+      "range": {
+        "startLine": 92,
+        "startChar": 1,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "919caf7c809b11cecbf37baed42668b6bd3c6693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f3e7a9dd_40bba153",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-15T21:52:50Z",
+      "side": 1,
+      "message": "I think you dropped a call to deployManyDUTs here.",
+      "revId": "919caf7c809b11cecbf37baed42668b6bd3c6693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "37d89ed5_d0250ee9",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-15T21:52:50Z",
+      "side": 1,
+      "message": "You don\u0027t need this var decl",
+      "revId": "919caf7c809b11cecbf37baed42668b6bd3c6693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "00732d11_cdfe693d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-15T21:52:50Z",
+      "side": 1,
+      "message": "Not sure what this comment means.",
+      "revId": "919caf7c809b11cecbf37baed42668b6bd3c6693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8b4c140c_3d0bfb96",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 13
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-15T21:52:50Z",
+      "side": 1,
+      "message": "These five lines are redundant, you can just pass f directly to Retry().",
+      "revId": "919caf7c809b11cecbf37baed42668b6bd3c6693",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
