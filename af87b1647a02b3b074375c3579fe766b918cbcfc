@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "cddc5405_7b637139",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test/test_analysis_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-16T18:21:39Z",
+      "side": 1,
+      "message": "I wonder if it\u0027s worth testing the case where there is a failure merged into another.",
+      "revId": "af87b1647a02b3b074375c3579fe766b918cbcfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0e5badc2_d9bc93ac",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-16T18:21:39Z",
+      "side": 1,
+      "message": "summarize",
+      "range": {
+        "startLine": 204,
+        "startChar": 19,
+        "endLine": 204,
+        "endChar": 29
+      },
+      "revId": "af87b1647a02b3b074375c3579fe766b918cbcfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c7c870f_1e3a7ade",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-16T18:21:39Z",
+      "side": 1,
+      "message": "If this expected to happen at all?",
+      "range": {
+        "startLine": 212,
+        "startChar": 0,
+        "endLine": 214,
+        "endChar": 18
+      },
+      "revId": "af87b1647a02b3b074375c3579fe766b918cbcfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3eab3cc9_85adb886",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-16T18:21:39Z",
+      "side": 1,
+      "message": "Add a comment here saying that this gets the first occurrence of this failure or similar explanation. It\u0027s a little hard to tell what .GetMergedFailure() is expected to do without looking at how it\u0027s implemented.",
+      "revId": "af87b1647a02b3b074375c3579fe766b918cbcfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f89833_64626d5e",
+        "filename": "appengine/findit/findit_v2/services/api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-16T18:21:39Z",
+      "side": 1,
+      "message": "may be worth mentioning build_entity.build_failure_type ?",
+      "revId": "af87b1647a02b3b074375c3579fe766b918cbcfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
