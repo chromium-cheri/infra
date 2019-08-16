@@ -1,0 +1,234 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "67ba8576_51ead0c3",
+        "filename": "appengine/findit/findit_v2/model/gitiles_commit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "Should suspect also keep the failures it caused?",
+      "range": {
+        "startLine": 69,
+        "startChar": 6,
+        "endLine": 69,
+        "endChar": 13
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "013f3525_940af5d2",
+        "filename": "appengine/findit/findit_v2/model/gitiles_commit.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "This method may also update the suspect?",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 80,
+        "endChar": 17
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "86206502_2f7828a5",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1175,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "Should they be (step, frozenset([test])) or (step, frozenset([target, ...]))?",
+      "range": {
+        "startLine": 1174,
+        "startChar": 64,
+        "endLine": 1175,
+        "endChar": 27
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c8730f3_7606dd0b",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1186,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "failed_substep and f.GetFailureIdentifier() should match",
+      "range": {
+        "startLine": 1186,
+        "startChar": 12,
+        "endLine": 1186,
+        "endChar": 54
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd2ee72b_e00caac1",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1243,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "IIUC, this is to find a commit before another commit. How about just call it previous_commit?",
+      "range": {
+        "startLine": 1243,
+        "startChar": 8,
+        "endLine": 1243,
+        "endChar": 17
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fb21f19d_f806219e",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 1314,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "Move this piece of code to a separate method?",
+      "range": {
+        "startLine": 1283,
+        "startChar": 0,
+        "endLine": 1314,
+        "endChar": 0
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "73a567a7_7933ef1a",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "Logically I think this should be a part of analysis? How about moving it after SaveFailureAnalysis?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 92,
+        "endChar": 54
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "275119cd_25cb6b26",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "method name doesn\u0027t match? I only found a GetSuspectedCulprits in compile_analysis_api",
+      "range": {
+        "startLine": 92,
+        "startChar": 28,
+        "endLine": 92,
+        "endChar": 54
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4b22dfd_b2f01c99",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "nit: Finds suspected CLs (so the line is not over 80 chars as well)",
+      "range": {
+        "startLine": 155,
+        "startChar": 7,
+        "endLine": 155,
+        "endChar": 11
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3224678f_6bafffb6",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T00:21:07Z",
+      "side": 1,
+      "message": "nit: missing singe quote",
+      "range": {
+        "startLine": 192,
+        "startChar": 21,
+        "endLine": 192,
+        "endChar": 35
+      },
+      "revId": "5844ac87b60820d7f74711c3992d9ad895af6014",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
