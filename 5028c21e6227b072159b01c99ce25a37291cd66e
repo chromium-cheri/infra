@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c1da38b9_0e0be58e",
+        "filename": "appengine/monorail/static_src/elements/shared/gapi-loader.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-16T22:27:48Z",
+      "side": 1,
+      "message": "This is the terrible way I delineated between local/dev/staging/prod... re: our conversation do you think GetServerStatus could work? Or is that just a string that shouldn\u0027t be relied on, as you were saying?\n\nI was surprised there wasn\u0027t something on CS_env describing the environment. Ideally would we get this information from an API call? It sounds like a pretty useful piece of info, I\u0027m happy to work on an API call for that if that\u0027s the best way forward.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "5028c21e6227b072159b01c99ce25a37291cd66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
