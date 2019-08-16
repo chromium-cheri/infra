@@ -120,6 +120,30 @@
     },
     {
       "key": {
+        "uuid": "415ad2b5_dd25bc94",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-16T04:49:10Z",
+      "side": 1,
+      "message": "To be more precise, \n\n\u003e\u003e Luci-config will be easier and better than maintaining the configs in datastore.\n\nEach application caches and stores a copy of the received config object in datastore. What I meant was that maintaining the configs in luci-config would be a better option than Alert2Issue maintains a custom datastore kind to store the config objects, because Changes of an alert2issue config will be\n- Changes of an alert2issue config will be reviewable via Gerrit Codereview and trackable in git repo\n- Alert2issue doesn\u0027t have to implement UIs, ACLs, etc, to provide an admin interface for the configs. Git repo supports OWNERS, and luci-config go/python modules are quite ready to use without much hassles.",
+      "parentUuid": "29244f1b_708da8d2",
+      "range": {
+        "startLine": 230,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 20
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b0d36c0_c74f77b6",
         "filename": "appengine/monorail/features/alert2issue.py",
         "patchSetId": 9
