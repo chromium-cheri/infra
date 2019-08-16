@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "782cc759_683b779e",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 14
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-16T23:26:53Z",
+      "side": 1,
+      "message": "I still don\u0027t understand this.  If line 270 and 277 all return nil, do we not reach here?",
+      "revId": "e039fa7a7aeca1f645288f285aaa083c4eb70bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
