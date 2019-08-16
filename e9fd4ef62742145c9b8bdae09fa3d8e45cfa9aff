@@ -133,6 +133,46 @@
       "revId": "e9fd4ef62742145c9b8bdae09fa3d8e45cfa9aff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8e031ac_e30d9abf",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T21:40:34Z",
+      "side": 1,
+      "message": "Also add \"If the query takes longer to run than the timeout value, the call returns without any results and with the \u0027jobComplete\u0027 flag set to false.\"",
+      "range": {
+        "startLine": 358,
+        "startChar": 48,
+        "endLine": 359,
+        "endChar": 37
+      },
+      "revId": "e9fd4ef62742145c9b8bdae09fa3d8e45cfa9aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be3d2b31_70619718",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 360,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T21:40:34Z",
+      "side": 1,
+      "message": "nit: remove empty line",
+      "revId": "e9fd4ef62742145c9b8bdae09fa3d8e45cfa9aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
