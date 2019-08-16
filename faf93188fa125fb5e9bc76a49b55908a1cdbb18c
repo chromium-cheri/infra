@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "29244f1b_708da8d2",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-16T04:38:38Z",
+      "side": 1,
+      "message": "\u003e\u003e I think long-term, ... users could configure what default values for different alerts are. (or maybe for the alert system to be able to specify a default template) \n\nYeah, that\u0027s a great idea. Indeed, I have considered to implement Alert2Issue as an independent service: e.g., alert2service.appspot.com\n\nIt will look quite similar to alert2bug, which is one of the services that ChromeSRE has developed and maintained and now in maintenance mode.\n- go/alert2bug\n\nThere are many of interesting technical discussions in go/alert2bug-turndown-planning. I believe that a large set of the technical concerns is application to this module as well.\n\n-----------------------------------------------------------------------------------\nHere are possible features and topics that I have in my mind for alert2issue.\n\n* alert2issue needs to support multiple configs, which would most likely be per-trooper-queue.\nEach config has an owner field, so that an email notification is sent out when Alert2Issue fails to process incoming alert notifications.\n: i.e., each config has an own settings.alert_escalation_email.\n\n* Each alert2issue config can have a default set of the alert properties, just like you described in the comment.\n\n* alert2issue config can have options for deduplication and throttling.\nalert2bug actually has a number of options for those. We can steal some ideas.\n\n* alert2issue may have to track the history of received notifications associated with the incident ID in an own datastore kind to implement some complicated deduplication and throttling options.\n\n* alert2issue will invoke the pRPC interface of Monorail to create and/or update issues for alert notifications. I bet that it will be easier to manage the ACL and traffic between Alert2Issue and Monorail, if the transaction is done via pRPC other than email.\n\n* alert2issue can implement a retry logic. Monorail pRPC may fail. Monorail may not be available temporarily. alert2issue can put all the received emails in a TaskQueue or datastore, and then maintain the status of each notification. A notification will be marked as proceeded, when the pRPC call has been succeeded.\n\n* alert2issue will be monitored with an own monitoring pipeline, not as part of Monorail.\n\n* alert2issue configs can actually be pushed via luci-config.\nLuci-config will be easier and better than maintaining the configs in datastore.\nThe control of alert2issue configs is on the owner of an alert2issue config.\n\nand possibly more....but I haven\u0027t made an actual plan to start implementing it. I will seriously look into starting the project, if I find that there are enough demands for it. Otherwise, I may never, though :P",
+      "parentUuid": "88ac9c59_7ff50693",
+      "range": {
+        "startLine": 230,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 20
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b0d36c0_c74f77b6",
         "filename": "appengine/monorail/features/alert2issue.py",
         "patchSetId": 9
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "I don\u0027t know of a better way, unfortunately, though. I think most view code in Monorail currently iterates through labels to get enum field options. For example, here\u0027s the function that computes this in the legacy issue detail and issue entry pages ( https://cs.chromium.org/chromium/infra/appengine/monorail/tracker/tracker_views.py?q\u003dMakeAllFieldValueViews+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d603 ). \n\nUsually the number of labels is small enough that I think this shouldn\u0027t be a problem - One thing you could do if you want could be to initially sort labels by prefixes so that you only have to iterate through them once for all fields.",
       "parentUuid": "2b0d36c0_c74f77b6",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 43
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "18bd6823_826d78a0",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-16T04:38:38Z",
+      "side": 1,
+      "message": "Thanks for a good suggestion. I update the code to build a set() with well_known_labels. PTAL",
+      "parentUuid": "e68ea185_f07494d2",
       "range": {
         "startLine": 254,
         "startChar": 2,
