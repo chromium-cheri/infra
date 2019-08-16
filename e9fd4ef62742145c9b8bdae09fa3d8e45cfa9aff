@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4c2bcb1f_edc79f18",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-16T17:23:44Z",
+      "side": 1,
+      "message": "IIUC, |ExecuteQuery| is the main interface, is it really necessary supporting users passing in a  job id? job_id is an implementation detail, it\u0027s best not to be exposed.",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 29
+      },
+      "revId": "e9fd4ef62742145c9b8bdae09fa3d8e45cfa9aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "448a84bc_7f26c206",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 235,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-16T17:23:44Z",
+      "side": 1,
+      "message": "I think here could use some comments to explain that this is the second or later requests in a sequence of paged requests.",
+      "range": {
+        "startLine": 235,
+        "startChar": 0,
+        "endLine": 235,
+        "endChar": 12
+      },
+      "revId": "e9fd4ef62742145c9b8bdae09fa3d8e45cfa9aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4180ca7c_c6cf9658",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-16T17:23:44Z",
+      "side": 1,
+      "message": "I think both the newline on L274 and L276 can be removed, but it\u0027s fine to keep one of them if you think it increases readability.",
+      "revId": "e9fd4ef62742145c9b8bdae09fa3d8e45cfa9aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fa2c9b74_a0ce1422",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-16T17:23:44Z",
+      "side": 1,
+      "message": "If query is \"\" (empty string), this evaluates to True as well, so it might be better to explicitly assert that query is None to avoid side effects.\n\nThe same for the following asserts.",
+      "range": {
+        "startLine": 321,
+        "startChar": 4,
+        "endLine": 321,
+        "endChar": 20
+      },
+      "revId": "e9fd4ef62742145c9b8bdae09fa3d8e45cfa9aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
