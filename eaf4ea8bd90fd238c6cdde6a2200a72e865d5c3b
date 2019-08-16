@@ -16,6 +16,24 @@
       "revId": "eaf4ea8bd90fd238c6cdde6a2200a72e865d5c3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "31144dec_d7f6e89f",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-16T23:34:11Z",
+      "side": 1,
+      "message": "Good idea. Updated.",
+      "parentUuid": "71d9fdf7_d5aa84b8",
+      "revId": "eaf4ea8bd90fd238c6cdde6a2200a72e865d5c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
