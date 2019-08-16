@@ -126,8 +126,17 @@ def _main_wheel_build(args, system):
       else:
         util.LOGGER.info('Uploading CIPD package for: %s', package)
 
-      # But when we register it, we want to attach all tags.
-      system.cipd.register_package(pkg_path, package.tags, dryrun=dryrun)
+      # The version series that are generally considered "compatible".
+      # We assume semver-like semantics in that the first two dotted components
+      # make up the series.
+      # e.g. This turns 1.5.6 to 1.5.x.
+      version_series = '.'.join(buildid.split('.')[0:2] + ['x'])
+
+      # When we register it, we want to attach all tags.  Also set up some
+      # useful refs for users.
+      refs = ['latest', version_series]
+      system.cipd.register_package(pkg_path, package.tags, dryrun=dryrun,
+                                   refs=refs)
 
 
 def _main_wheel_dump(args, system):

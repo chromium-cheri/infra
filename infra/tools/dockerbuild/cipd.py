@@ -78,13 +78,15 @@ class Cipd(object):
   def install(self, name, version, root):
     self.check_run('install', '-root', root, name, version)
 
-  def register_package(self, path, tags, dryrun=False):
+  def register_package(self, path, tags, dryrun=False, refs=('latest',)):
     cmd = [
         'pkg-register',
         path,
     ]
     for tag in tags:
       cmd += ['-tag', tag]
+    for ref in refs:
+      cmd += ['-ref', ref]
     self.check_run(*cmd, dryrun=dryrun)
 
   def create_package(self, package, src_dir, pkg_path):
