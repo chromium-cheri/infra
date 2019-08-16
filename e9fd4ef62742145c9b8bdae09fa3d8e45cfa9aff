@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "5e8632a9_23ea3e47",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-16T17:31:48Z",
+      "side": 1,
+      "message": "To allow caller to get one page of data each time, job_id and page_token are needed.",
+      "parentUuid": "4c2bcb1f_edc79f18",
+      "range": {
+        "startLine": 222,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 29
+      },
+      "revId": "e9fd4ef62742145c9b8bdae09fa3d8e45cfa9aff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "448a84bc_7f26c206",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 11
