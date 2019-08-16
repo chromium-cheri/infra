@@ -144,6 +144,30 @@
     },
     {
       "key": {
+        "uuid": "be1b9c68_dbb0c9a0",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-16T15:28:54Z",
+      "side": 1,
+      "message": "Oooh, I didn\u0027t know Buganizer was planning on turning down alert2bug. Their analysis is definitely interesting, and I think you are right that some of it applies to us as well. Will be curious to see that project evolve if it ever does end up happening. :P",
+      "parentUuid": "415ad2b5_dd25bc94",
+      "range": {
+        "startLine": 230,
+        "startChar": 3,
+        "endLine": 244,
+        "endChar": 20
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2b0d36c0_c74f77b6",
         "filename": "appengine/monorail/features/alert2issue.py",
         "patchSetId": 9
@@ -212,6 +236,30 @@
       "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d9e0232f_baadb8f5",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 9
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-16T15:28:54Z",
+      "side": 1,
+      "message": "LGTM with one nit inline. :)",
+      "parentUuid": "18bd6823_826d78a0",
+      "range": {
+        "startLine": 254,
+        "startChar": 2,
+        "endLine": 254,
+        "endChar": 43
+      },
+      "revId": "faf93188fa125fb5e9bc76a49b55908a1cdbb18c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "71d9fdf7_d5aa84b8",
+        "filename": "appengine/monorail/features/alert2issue.py",
+        "patchSetId": 15
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-16T15:28:54Z",
+      "side": 1,
+      "message": "Nit: Would it make sense to make all items in the set lowercase so that a case insensitive lookup could be used? It should be fine to preserve the casing of the label, as entered by the user.",
+      "revId": "eaf4ea8bd90fd238c6cdde6a2200a72e865d5c3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
