@@ -52,8 +52,8 @@ func TestInstallXcode(t *testing.T) {
 				"-R", "u+w", "testdata/Xcode-old.app",
 			})
 
-			So(s.Calls[3].Executable, ShouldEqual, "/usr/bin/xcodebuild")
-			So(s.Calls[3].Args, ShouldResemble, []string{"-checkFirstLaunchStatus"})
+			So(s.Calls[3].Executable, ShouldEqual, "sudo")
+			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
 			So(s.Calls[4].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
 			So(s.Calls[4].Args, ShouldResemble, []string{"-status"})
@@ -72,7 +72,6 @@ func TestInstallXcode(t *testing.T) {
 			}
 			s.ReturnOutput = []string{
 				"cipd dry run",
-				"xcodebuild -checkFirstLaunchStatus prints this",
 				"original/Xcode.app",
 				"xcode-select -s prints nothing",
 				"xcodebuild -runFirstLaunch installs packages",
@@ -81,7 +80,7 @@ func TestInstallXcode(t *testing.T) {
 			}
 			err := installXcode(ctx, installArgs)
 			So(err, ShouldBeNil)
-			So(s.Calls, ShouldHaveLength, 7)
+			So(s.Calls, ShouldHaveLength, 6)
 			So(s.Calls[0].Executable, ShouldEqual, "cipd")
 			So(s.Calls[0].Args, ShouldResemble, []string{
 				"puppet-check-updates", "-ensure-file", "-", "-root", "testdata/Xcode-old.app",
@@ -89,24 +88,20 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[0].ConsumedStdin, ShouldEqual, "test/prefix/mac testVersion\n")
 			So(s.Calls[0].Env, ShouldResemble, []string(nil))
 
-			So(s.Calls[1].Executable, ShouldEqual, "/usr/bin/xcodebuild")
-			So(s.Calls[1].Args, ShouldResemble, []string{"-checkFirstLaunchStatus"})
-			So(s.Calls[1].Env, ShouldResemble, []string{"DEVELOPER_DIR=testdata/Xcode-old.app"})
+			So(s.Calls[1].Executable, ShouldEqual, "/usr/bin/xcode-select")
+			So(s.Calls[1].Args, ShouldResemble, []string{"-p"})
 
-			So(s.Calls[2].Executable, ShouldEqual, "/usr/bin/xcode-select")
-			So(s.Calls[2].Args, ShouldResemble, []string{"-p"})
+			So(s.Calls[2].Executable, ShouldEqual, "sudo")
+			So(s.Calls[2].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-old.app"})
 
 			So(s.Calls[3].Executable, ShouldEqual, "sudo")
-			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "testdata/Xcode-old.app"})
+			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
 			So(s.Calls[4].Executable, ShouldEqual, "sudo")
-			So(s.Calls[4].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
+			So(s.Calls[4].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "original/Xcode.app"})
 
-			So(s.Calls[5].Executable, ShouldEqual, "sudo")
-			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "original/Xcode.app"})
-
-			So(s.Calls[6].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
-			So(s.Calls[6].Args, ShouldResemble, []string{"-status"})
+			So(s.Calls[5].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
+			So(s.Calls[5].Args, ShouldResemble, []string{"-status"})
 		})
 
 		Convey("for already installed package with Developer mode disabled", func() {
@@ -124,9 +119,8 @@ func TestInstallXcode(t *testing.T) {
 			})
 			So(s.Calls[0].ConsumedStdin, ShouldEqual, "test/prefix/mac testVersion\n")
 
-			So(s.Calls[1].Executable, ShouldEqual, "/usr/bin/xcodebuild")
-			So(s.Calls[1].Args, ShouldResemble, []string{"-checkFirstLaunchStatus"})
-			So(s.Calls[1].Env, ShouldResemble, []string{"DEVELOPER_DIR=testdata/Xcode-old.app"})
+			So(s.Calls[1].Executable, ShouldEqual, "sudo")
+			So(s.Calls[1].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
 			So(s.Calls[2].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
 			So(s.Calls[2].Args, ShouldResemble, []string{"-status"})
@@ -162,9 +156,8 @@ func TestInstallXcode(t *testing.T) {
 				"-R", "u+w", "testdata/Xcode-old.app",
 			})
 
-			So(s.Calls[3].Executable, ShouldEqual, "/usr/bin/xcodebuild")
-			So(s.Calls[3].Args, ShouldResemble, []string{"-checkFirstLaunchStatus"})
-			So(s.Calls[3].Env, ShouldResemble, []string{"DEVELOPER_DIR=testdata/Xcode-old.app"})
+			So(s.Calls[3].Executable, ShouldEqual, "sudo")
+			So(s.Calls[3].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
 			So(s.Calls[4].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
 			So(s.Calls[4].Args, ShouldResemble, []string{"-status"})
@@ -179,7 +172,6 @@ func TestInstallXcode(t *testing.T) {
 				"cipd dry run",
 				"old/xcode/path",
 				"xcode-select -s prints nothing",
-				"xcodebuild -checkFirstLaunchStatus prints nothing",
 				"Developer mode is currently disabled.",
 			}
 
@@ -209,9 +201,8 @@ func TestInstallXcode(t *testing.T) {
 			So(s.Calls[4].Executable, ShouldEqual, "sudo")
 			So(s.Calls[4].Args, ShouldResemble, []string{"/usr/bin/xcode-select", "-s", "old/xcode/path"})
 
-			So(s.Calls[5].Executable, ShouldEqual, "/usr/bin/xcodebuild")
-			So(s.Calls[5].Args, ShouldResemble, []string{"-checkFirstLaunchStatus"})
-			So(s.Calls[5].Env, ShouldResemble, []string{"DEVELOPER_DIR=testdata/Xcode-new.app"})
+			So(s.Calls[5].Executable, ShouldEqual, "sudo")
+			So(s.Calls[5].Args, ShouldResemble, []string{"/usr/bin/xcodebuild", "-runFirstLaunch"})
 
 			So(s.Calls[6].Executable, ShouldEqual, "/usr/sbin/DevToolsSecurity")
 			So(s.Calls[6].Args, ShouldResemble, []string{"-status"})
