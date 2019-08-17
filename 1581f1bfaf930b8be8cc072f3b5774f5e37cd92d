@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99d6e6f7_fd5f055f",
+        "filename": "infra/tools/dockerbuild/builder.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-17T01:29:02Z",
+      "side": 1,
+      "message": "not needed if get_patches returns `()`",
+      "range": {
+        "startLine": 201,
+        "startChar": 4,
+        "endLine": 201,
+        "endChar": 19
+      },
+      "revId": "1581f1bfaf930b8be8cc072f3b5774f5e37cd92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dc0c5933_b9feff36",
+        "filename": "infra/tools/dockerbuild/source.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-17T01:29:02Z",
+      "side": 1,
+      "message": "return () ?",
+      "range": {
+        "startLine": 100,
+        "startChar": 11,
+        "endLine": 100,
+        "endChar": 15
+      },
+      "revId": "1581f1bfaf930b8be8cc072f3b5774f5e37cd92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
