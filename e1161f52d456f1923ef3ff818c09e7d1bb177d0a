@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dd30ba5b_4aded7ee",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/enumeration/enumeration_test.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-08-19T17:55:01Z",
+      "side": 1,
+      "message": "This function is not used anywhere. Did you forget to remove it?",
+      "range": {
+        "startLine": 105,
+        "startChar": 0,
+        "endLine": 114,
+        "endChar": 0
+      },
+      "revId": "e1161f52d456f1923ef3ff818c09e7d1bb177d0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
