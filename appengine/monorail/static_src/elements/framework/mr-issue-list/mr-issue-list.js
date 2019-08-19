@@ -7,7 +7,8 @@ import page from 'page';
 import {connectStore} from 'elements/reducers/base.js';
 import * as project from 'elements/reducers/project.js';
 import 'elements/framework/links/mr-issue-link/mr-issue-link.js';
-import {issueRefToUrl} from 'elements/shared/converters.js';
+import 'elements/framework/mr-star-button/mr-star-button.js';
+import {issueRefToUrl, issueToIssueRef} from 'elements/shared/converters.js';
 import {isTextInput} from 'elements/shared/dom-helpers';
 import {stringValuesForIssueField,
   EMPTY_FIELD_VALUE} from 'elements/shared/issue-fields.js';
@@ -21,6 +22,10 @@ export class MrIssueList extends connectStore(LitElement) {
         width: 100%;
         font-size: var(--chops-main-font-size);
       }
+      mr-star-button {
+        --mr-star-button-size: 16px;
+        display: inline-block;
+      }
       input {
         cursor: pointer;
       }
@@ -32,6 +37,10 @@ export class MrIssueList extends connectStore(LitElement) {
       }
       td.ignore-navigation {
         cursor: default;
+      }
+      td.first-column {
+        vertical-align: middle;
+        white-space: nowrap;
       }
       th {
         padding: 3px 8px;
@@ -106,6 +115,9 @@ export class MrIssueList extends connectStore(LitElement) {
               @change=${this._selectIssue}
             />
           ` : ''}
+          <mr-star-button
+            .issueRef=${issueToIssueRef(issue)}
+        ></mr-star-button>
         </td>
 
         ${this.columns.map((column) => html`
