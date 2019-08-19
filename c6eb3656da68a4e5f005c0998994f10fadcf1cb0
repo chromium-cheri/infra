@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0a7fd6b8_2b4ef633",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-19T17:48:49Z",
+      "side": 1,
+      "message": "Sitting -\u003e Setting.\nAlso, these lines have trailing spaces.",
+      "revId": "c6eb3656da68a4e5f005c0998994f10fadcf1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1adaa69e_3921bd3e",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-19T17:48:49Z",
+      "side": 1,
+      "message": "Could this be done with a material icon instead of unicode?  Not a blocker, but it is an opportunity to remove a hack.  Why an actual unicode character for the diamond whereas all other characters are \\u escapes?",
+      "revId": "c6eb3656da68a4e5f005c0998994f10fadcf1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "be9e7a66_ead21016",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-19T17:48:49Z",
+      "side": 1,
+      "message": "When I originally tried this in the old EZT UI, I had the diamond and non-diamond items lining up, similar to the \"...\" menu in this old UI mockup: https://jrobbins.users.x20web.corp.google.com/www/demetrius/dit-ui-model-1.html.\nSometime since then they stopped lining up, at least in chrome and safari on mac.  It would be better to use CSS to make them line up.",
+      "revId": "c6eb3656da68a4e5f005c0998994f10fadcf1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
