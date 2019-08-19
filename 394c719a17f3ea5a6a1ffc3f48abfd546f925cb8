@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d405a844_597f6f34",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-19T21:27:23Z",
+      "side": 1,
+      "message": "What about:\n\n   refs \u003d [\u0027latest\u0027]\n   sig_figs \u003d buildid.split(\u0027.\u0027)\n   for end_idx in xrange(1, len(sig_figs)):\n     refs.append(\u0027.\u0027.join(sig_figs[0:end_idx]))\n\n?\n\nThen:\n* \u0027224\u0027 -\u003e [\u0027latest\u0027]\n* \u00271.9\u0027 -\u003e [\u0027latest\u0027, \u00271.x\u0027]\n* \u00271.2.3\u0027 -\u003e [\u0027latest\u0027, \u00271.x\u0027, \u00271.2.x\u0027]\n* etc.\n\n\u0027224\u0027 example https://chromium.googlesource.com/infra/infra/+/master/infra/tools/dockerbuild/wheel.py#350\n\n\u00271.9\u0027 example\nhttps://chromium.googlesource.com/infra/infra/+/master/infra/tools/dockerbuild/wheel.py#413 \n\n\nThere\u0027s also a potential problem with refs in general here; the refs will be set regardless of whether or not they\u0027re really correct. If someone uploads a newer package before an older one (e.g. they upload 1.9.5 before 1.9.0), then the ref 1.9.x will point at 1.9.0. This is probably worth documenting, but I\u0027m not sure there\u0027s anything sensible we can do about it currently.",
+      "range": {
+        "startLine": 133,
+        "startChar": 51,
+        "endLine": 133,
+        "endChar": 54
+      },
+      "revId": "394c719a17f3ea5a6a1ffc3f48abfd546f925cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
