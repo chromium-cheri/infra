@@ -22,6 +22,30 @@
       "revId": "394c719a17f3ea5a6a1ffc3f48abfd546f925cb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f66b162b_12952d24",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-19T21:51:13Z",
+      "side": 1,
+      "message": "ack on just doing .x dynamically and leaving it to end user to figure out what\u0027s best.  refs are cheap!\n\nas for ordering, you\u0027re absolutely right.  as-is the \"latest\" ref is always going to be wrong which is going to mislead/confuse users.  not even in a single run either ... we don\u0027t run register_package if the wheel has already been uploaded, so if we add an older version (like i\u0027ve just done with pylint-1.5.6), then the \"latest\" ref is going to be set to that since the newer 1.8.x version was built+uploaded long ago.\n\ni don\u0027t think i\u0027ll have a choice here but to add a new/sep stage for setting refs independent of registering the package.  back to the drawing board!",
+      "parentUuid": "d405a844_597f6f34",
+      "range": {
+        "startLine": 133,
+        "startChar": 51,
+        "endLine": 133,
+        "endChar": 54
+      },
+      "revId": "394c719a17f3ea5a6a1ffc3f48abfd546f925cb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
