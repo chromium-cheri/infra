@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "319d8311_4e73b7a3",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-19T18:24:55Z",
+      "side": 1,
+      "message": "Done - Thanks, I recently re-imaged my machine and forgot to enable the setting to trim trailing whitespace on my editor.",
+      "parentUuid": "0a7fd6b8_2b4ef633",
+      "revId": "c6eb3656da68a4e5f005c0998994f10fadcf1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1adaa69e_3921bd3e",
         "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-08-19T17:48:49Z",
       "side": 1,
       "message": "Could this be done with a material icon instead of unicode?  Not a blocker, but it is an opportunity to remove a hack.  Why an actual unicode character for the diamond whereas all other characters are \\u escapes?",
+      "revId": "c6eb3656da68a4e5f005c0998994f10fadcf1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3e740fe3_1692d093",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-19T18:24:55Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! I just did it this way because I couldn\u0027t find a diamond Material icon and it was slightly easier to use unicode. \n\nI ended up switching the UI to use a Material design checkmark since that seemed most standard for this use case, open to other icon suggestions if you have any: https://screenshot.googleplex.com/x33ahjhqMBj.png",
+      "parentUuid": "1adaa69e_3921bd3e",
       "revId": "c6eb3656da68a4e5f005c0998994f10fadcf1cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
@@ -50,6 +86,24 @@
       "revId": "c6eb3656da68a4e5f005c0998994f10fadcf1cb0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4544fb84_14ec6159",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-19T18:24:55Z",
+      "side": 1,
+      "message": "Done, see above comment.",
+      "parentUuid": "be9e7a66_ead21016",
+      "revId": "c6eb3656da68a4e5f005c0998994f10fadcf1cb0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
