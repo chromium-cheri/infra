@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6109fcbc_a2f6b0fa",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-19T23:43:32Z",
+      "side": 1,
+      "message": "what\u0027s this? for the patch content-id trailer? Maybe add a comment",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "9c5e079c3db836bb1961f1b3fd67cbb7eb42f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ccb27ab3_d8a7158e",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-19T23:43:32Z",
+      "side": 1,
+      "message": "iiuc this is like\n\n  {\u0027version:1.2.3\u0027: [\u00271.2.x\u0027], \u0027version:1.3.1\u0027: [\u0027latest\u0027, \u00271.3.x\u0027, \u00271.x\u0027]}\n\n?",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "9c5e079c3db836bb1961f1b3fd67cbb7eb42f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
