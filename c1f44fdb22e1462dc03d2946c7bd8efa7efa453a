@@ -16,6 +16,24 @@
       "revId": "c1f44fdb22e1462dc03d2946c7bd8efa7efa453a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "de74060e_84b3f2f2",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-star-button/mr-star-button.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-19T18:44:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c56303ca_06a6e515",
+      "revId": "c1f44fdb22e1462dc03d2946c7bd8efa7efa453a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
