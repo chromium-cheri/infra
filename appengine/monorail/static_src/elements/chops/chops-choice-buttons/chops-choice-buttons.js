@@ -5,7 +5,7 @@
 import {LitElement, html, css} from 'lit-element';
 import 'elements/chops/chops-button/chops-button.js';
 
-export class MrChoiceButtons extends LitElement {
+export class ChopsChoiceButtons extends LitElement {
   render() {
     return html`
       ${(this.options).map((option) => html`
@@ -20,6 +20,10 @@ export class MrChoiceButtons extends LitElement {
 
   static get properties() {
     return {
+      /**
+       * Array of options where each option is an Object with keys:
+       * {value, text}
+       */
       options: {type: Array},
       value: {type: String},
     };
@@ -36,7 +40,6 @@ export class MrChoiceButtons extends LitElement {
         display: grid;
         grid-auto-flow: column;
         grid-template-columns: auto;
-        grid-gap: 2px;
       }
       chops-button {
         color: var(--chops-gray-600);
@@ -55,13 +58,16 @@ export class MrChoiceButtons extends LitElement {
     `;
   };
 
-  _setValue(e) {
-    const oldValue = this.value;
-    this.value = e.target.getAttribute('value');
-    if (oldValue != this.value) {
+  setValue(newValue) {
+    if (newValue !== this.value) {
+      this.value = newValue;
       this.dispatchEvent(new CustomEvent('change'));
     }
   }
+
+  _setValue(e) {
+    this.setValue(e.target.getAttribute('value'));
+  }
 };
 
-customElements.define('mr-choice-buttons', MrChoiceButtons);
+customElements.define('chops-choice-buttons', ChopsChoiceButtons);
