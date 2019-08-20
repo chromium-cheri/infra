@@ -6,8 +6,11 @@ package cmd
 
 import (
 	"flag"
+	"time"
 
 	flagx "go.chromium.org/luci/common/flag"
+
+	"infra/cmd/skylab/internal/cmd/recipe"
 )
 
 // createRunCommon encapsulates parameters that are common to
@@ -58,4 +61,21 @@ func (c *createRunCommon) ValidateArgs(fl flag.FlagSet) error {
 		return NewUsageError(fl, "priority should in [50,255]")
 	}
 	return nil
+}
+
+func (c *createRunCommon) recipeArgs() (recipe.Args, error) {
+	keyvalMap, err := toKeyvalMap(c.keyvals)
+	if err != nil {
+		return recipe.Args{}, err
+	}
+
+	return recipe.Args{
+		Board:        c.board,
+		Image:        c.image,
+		Model:        c.model,
+		Pool:         c.pool,
+		QuotaAccount: c.qsAccount,
+		Timeout:      time.Duration(c.timeoutMins) * time.Minute,
+		Keyvals:      keyvalMap,
+	}, nil
 }
