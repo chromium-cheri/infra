@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "904ff0d8_cf56be2f",
+        "filename": "PRESUBMIT.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-20T22:16:47Z",
+      "side": 1,
+      "message": "pylint was complaining about this:\n\nR:218, 4: Unnecessary \"else\" after \"return\" (no-else-return)",
+      "revId": "053f604f7d9e7680b20d5b109c3827d87f88d3c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
