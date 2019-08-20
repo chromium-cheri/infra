@@ -48,6 +48,54 @@
     },
     {
       "key": {
+        "uuid": "7a207d10_0393242a",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-20T23:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9356f1e1_a4c1e349",
+      "range": {
+        "startLine": 47,
+        "startChar": 39,
+        "endLine": 47,
+        "endChar": 47
+      },
+      "revId": "f0d99f7a055b521cd76593e690221468b17133e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "7bcb2c84_e3785dc2",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-20T23:04:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38458e5c_b319d63b",
+      "range": {
+        "startLine": 47,
+        "startChar": 27,
+        "endLine": 47,
+        "endChar": 32
+      },
+      "revId": "f0d99f7a055b521cd76593e690221468b17133e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1ae6414a_33aa13cf",
         "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
         "patchSetId": 9
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "c9b8a4b8_1a7f9931",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-20T23:04:26Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "1ae6414a_33aa13cf",
+      "range": {
+        "startLine": 48,
+        "startChar": 15,
+        "endLine": 48,
+        "endChar": 26
+      },
+      "revId": "f0d99f7a055b521cd76593e690221468b17133e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "637f8ede_6e0ce2fc",
         "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
         "patchSetId": 9
@@ -91,6 +163,30 @@
       "revId": "f0d99f7a055b521cd76593e690221468b17133e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "000293f1_6e3f2c6e",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1307227
+      },
+      "writtenOn": "2019-08-20T23:04:26Z",
+      "side": 1,
+      "message": "I made this in response to https://crbug.com/939677 - I don\u0027t know who or which repos might actually want to use it.\n\nWhile it would be easy enough to also accept \"Bug:\" I doubt simultaneous formats is what anyone wants. If there\u0027s actual interest in enabling this this by \u003e1 repos it would be best to support a config file specification of preset schemes or regex/message pairs.",
+      "parentUuid": "637f8ede_6e0ce2fc",
+      "range": {
+        "startLine": 56,
+        "startChar": 40,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "f0d99f7a055b521cd76593e690221468b17133e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
