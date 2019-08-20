@@ -117,6 +117,30 @@
       "revId": "5028c21e6227b072159b01c99ce25a37291cd66e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43a231d0_ad9d3ed7",
+        "filename": "appengine/monorail/static_src/elements/shared/gapi-loader.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-20T18:50:27Z",
+      "side": 1,
+      "message": "Actually now that I think about it more I like Jason\u0027s suggestion of choosing the gapi client ID in settings.py and exposing it on the front-end. I\u0027ll try it that way and re-upload.",
+      "parentUuid": "f0052ac0_ec046f60",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "5028c21e6227b072159b01c99ce25a37291cd66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
