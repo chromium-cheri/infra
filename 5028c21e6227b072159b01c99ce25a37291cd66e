@@ -93,6 +93,30 @@
       "revId": "5028c21e6227b072159b01c99ce25a37291cd66e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65f31aac_e9a45df5",
+        "filename": "appengine/monorail/static_src/elements/shared/gapi-loader.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-20T18:47:42Z",
+      "side": 1,
+      "message": "I\u0027m okay with using CS_env.app_version in the short-term for this as long as we add a TODO/file a bug to eventually replace it with Webpack builds. \n\nAn alternative would be to add this variable to Redux somewhere instead of window.CS_env to make it easier to test, but I think that would give us more code to remove down the road when we do replace this with Webpack builds instead, so I think using window.CS_env is okay. \n\nWe already have http://crbug.com/monorail/5049 to track removing window.CS_env, so you could set a new bug to block that.",
+      "parentUuid": "f0052ac0_ec046f60",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "5028c21e6227b072159b01c99ce25a37291cd66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
