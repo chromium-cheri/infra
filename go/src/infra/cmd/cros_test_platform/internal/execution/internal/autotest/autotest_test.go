@@ -104,11 +104,11 @@ func TestLaunch(t *testing.T) {
 		// immediately after launching.
 		swarming.SetResult(&swarming_api.SwarmingRpcsTaskResult{State: "COMPLETED"})
 
-		var invs []*steps.EnumerationResponse_AutotestInvocation
-		invs = append(invs, invocation("test1"), invocation("test2"))
+		enumeration := &steps.EnumerationResponse{}
+		enumeration.AutotestInvocations = append(enumeration.AutotestInvocations, invocation("test1"), invocation("test2"))
 
 		Convey("when running a autotest execution", func() {
-			run := autotest.New(invs, basicParams(), basicConfig())
+			run := autotest.New(enumeration, basicParams(), basicConfig())
 
 			run.LaunchAndWait(ctx, swarming, nil)
 			Convey("then a single run_suite proxy job is created, with correct arguments.", func() {
@@ -129,6 +129,11 @@ func TestLaunch(t *testing.T) {
 					`{"args_dict_json":"{\"job_keyvals\":{\"k1\":\"v1\"},\"name\":\"cros_test_platform\",\"test_names\":[\"test1\",\"test2\"]}"}`,
 				}
 				So(cmd, ShouldResemble, expected)
+			})
+
+			Convey("then its response includes correct enumeration.", func() {
+				resp := run.Response(swarming)
+				So(resp.Enumeration, ShouldResemble, enumeration)
 			})
 		})
 	})
@@ -164,6 +169,7 @@ func TestWaitAndCollect(t *testing.T) {
 			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_UNSPECIFIED)
+			So(resp.Enumeration, ShouldBeNil)
 		})
 
 		Convey("when the task completes with valid json, then no error is returned and response is correct", func() {
@@ -174,6 +180,7 @@ func TestWaitAndCollect(t *testing.T) {
 			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_PASSED)
+			So(resp.Enumeration, ShouldBeNil)
 		})
 	})
 }

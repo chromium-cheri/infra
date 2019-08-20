@@ -27,12 +27,12 @@ type Runner interface {
 
 // NewSkylabRunner returns a Runner that will execute the given tests in
 // the skylab environment.
-func NewSkylabRunner(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) Runner {
-	return skylab.NewTaskSet(tests, params, workerConfig, parentTaskID)
+func NewSkylabRunner(enumeration *steps.EnumerationResponse, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) Runner {
+	return skylab.NewTaskSet(enumeration, params, workerConfig, parentTaskID)
 }
 
 // NewAutotestRunner returns a Runner that will execute the given tests in
 // the autotest environment.
-func NewAutotestRunner(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, config *config.Config_AutotestBackend) Runner {
-	return autotest.New(tests, params, config)
+func NewAutotestRunner(enumeration *steps.EnumerationResponse, params *test_platform.Request_Params, config *config.Config_AutotestBackend) Runner {
+	return autotest.New(enumeration, params, config)
 }

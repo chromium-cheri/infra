@@ -35,6 +35,7 @@ import (
 // TaskSet encapsulates the running state of a set of tasks, to satisfy
 // a Skylab Execution.
 type TaskSet struct {
+	enumeration  *steps.EnumerationResponse
 	testRuns     []*testRun
 	params       *test_platform.Request_Params
 	workerConfig *config.Config_SkylabWorker
@@ -145,12 +146,14 @@ func (a *attempt) complete() bool {
 }
 
 // NewTaskSet creates a new TaskSet.
-func NewTaskSet(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) *TaskSet {
+func NewTaskSet(enumeration *steps.EnumerationResponse, params *test_platform.Request_Params, workerConfig *config.Config_SkylabWorker, parentTaskID string) *TaskSet {
+	tests := enumeration.GetAutotestInvocations()
 	testRuns := make([]*testRun, len(tests))
 	for i, test := range tests {
 		testRuns[i] = &testRun{invocation: test}
 	}
 	return &TaskSet{
+		enumeration:  enumeration,
 		testRuns:     testRuns,
 		params:       params,
 		workerConfig: workerConfig,
@@ -454,7 +457,7 @@ var taskStateToLifeCycle = map[jsonrpc.TaskState]test_platform.TaskState_LifeCyc
 // Response constructs a response based on the current state of the
 // TaskSet.
 func (r *TaskSet) Response(swarming swarming.URLer) *steps.ExecuteResponse {
-	resp := &steps.ExecuteResponse{}
+	resp := &steps.ExecuteResponse{Enumeration: r.enumeration}
 	resp.TaskResults = toTaskResults(r.testRuns, swarming)
 
 	var verdict test_platform.TaskState_Verdict

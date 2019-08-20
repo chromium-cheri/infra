@@ -32,16 +32,17 @@ const suiteName = "cros_test_platform"
 
 // Runner runs a set of tests in autotest.
 type Runner struct {
-	invocations   []*steps.EnumerationResponse_AutotestInvocation
+	enumeration   *steps.EnumerationResponse
 	requestParams *test_platform.Request_Params
 	config        *config.Config_AutotestBackend
 
+	// TODO(akeshet): This field is not concurrency-safe. Fix that.
 	response *steps.ExecuteResponse
 }
 
 // New returns a new autotest runner.
-func New(tests []*steps.EnumerationResponse_AutotestInvocation, params *test_platform.Request_Params, config *config.Config_AutotestBackend) *Runner {
-	return &Runner{invocations: tests, requestParams: params, config: config}
+func New(enumeration *steps.EnumerationResponse, params *test_platform.Request_Params, config *config.Config_AutotestBackend) *Runner {
+	return &Runner{enumeration: enumeration, requestParams: params, config: config}
 }
 
 // LaunchAndWait launches an autotest execution and waits for it to complete.
@@ -51,13 +52,13 @@ func (r *Runner) LaunchAndWait(ctx context.Context, client swarming.Client, _ is
 		return err
 	}
 
-	r.response = &steps.ExecuteResponse{State: &test_platform.TaskState{LifeCycle: test_platform.TaskState_LIFE_CYCLE_RUNNING}}
+	r.response = &steps.ExecuteResponse{Enumeration: r.enumeration, State: &test_platform.TaskState{LifeCycle: test_platform.TaskState_LIFE_CYCLE_RUNNING}}
 
 	if err = r.wait(ctx, client, taskID); err != nil {
 		return err
 	}
 
-	r.response = &steps.ExecuteResponse{State: &test_platform.TaskState{LifeCycle: test_platform.TaskState_LIFE_CYCLE_COMPLETED}}
+	r.response = &steps.ExecuteResponse{Enumeration: r.enumeration, State: &test_platform.TaskState{LifeCycle: test_platform.TaskState_LIFE_CYCLE_COMPLETED}}
 
 	resp, err := r.collect(ctx, client, taskID)
 	if err != nil {
@@ -247,12 +248,14 @@ func (r Runner) collect(ctx context.Context, client swarming.Client, taskID stri
 		return nil, errors.Annotate(err, "collect results").Err()
 	}
 
+	response.Enumeration = r.enumeration
+
 	return response, nil
 }
 
 func (r *Runner) reimageAndRunArgs() (interface{}, error) {
-	testNames := make([]string, len(r.invocations))
-	for i, v := range r.invocations {
+	testNames := make([]string, len(r.enumeration.GetAutotestInvocations()))
+	for i, v := range r.enumeration.GetAutotestInvocations() {
 		if v.TestArgs != "" {
 			return nil, errors.Reason(
 				"test args %s were specified for test %s; test args are not supported in autotest backend",

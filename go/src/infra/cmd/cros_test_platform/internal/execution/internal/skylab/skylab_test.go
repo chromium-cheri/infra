@@ -215,11 +215,11 @@ func TestLaunchAndWaitTest(t *testing.T) {
 		getter := newFakeGetter()
 		gf := fakeGetterFactory(getter)
 
-		var invs []*steps.EnumerationResponse_AutotestInvocation
-		invs = append(invs, invocation("", "", false), invocation("", "", true))
+		enumeration := &steps.EnumerationResponse{}
+		enumeration.AutotestInvocations = append(enumeration.AutotestInvocations, invocation("", "", false), invocation("", "", true))
 
 		Convey("when running a skylab execution", func() {
-			run := skylab.NewTaskSet(invs, basicParams(), basicConfig(), "foo-parent-task-id")
+			run := skylab.NewTaskSet(enumeration, basicParams(), basicConfig(), "foo-parent-task-id")
 
 			err := run.LaunchAndWait(ctx, swarming, gf)
 			So(err, ShouldBeNil)
@@ -250,8 +250,8 @@ func TestTaskStates(t *testing.T) {
 	Convey("Given a single test", t, func() {
 		ctx := context.Background()
 
-		var invs []*steps.EnumerationResponse_AutotestInvocation
-		invs = append(invs, invocation("", "", false))
+		enumeration := &steps.EnumerationResponse{}
+		enumeration.AutotestInvocations = append(enumeration.AutotestInvocations, invocation("", "", false))
 
 		cases := []struct {
 			description     string
@@ -296,7 +296,7 @@ func TestTaskStates(t *testing.T) {
 				getter.SetAutotestResult(&skylab_test_runner.Result_Autotest{})
 				gf := fakeGetterFactory(getter)
 
-				run := skylab.NewTaskSet(invs, basicParams(), basicConfig(), "foo-parent-task-id")
+				run := skylab.NewTaskSet(enumeration, basicParams(), basicConfig(), "foo-parent-task-id")
 				err := run.LaunchAndWait(ctx, swarming, gf)
 				So(err, ShouldBeNil)
 
@@ -317,8 +317,9 @@ func TestServiceError(t *testing.T) {
 		getter := newFakeGetter()
 		gf := fakeGetterFactory(getter)
 
-		invs := []*steps.EnumerationResponse_AutotestInvocation{invocation("", "", false)}
-		run := skylab.NewTaskSet(invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		enumeration := &steps.EnumerationResponse{}
+		enumeration.AutotestInvocations = []*steps.EnumerationResponse_AutotestInvocation{invocation("", "", false)}
+		run := skylab.NewTaskSet(enumeration, basicParams(), basicConfig(), "foo-parent-task-id")
 
 		Convey("when the swarming service immediately returns errors, that error is surfaced as a launch error.", func() {
 			swarming.setError(fmt.Errorf("foo error"))
@@ -347,8 +348,10 @@ func TestTaskURL(t *testing.T) {
 		getter := newFakeGetter()
 		gf := fakeGetterFactory(getter)
 
-		invs := []*steps.EnumerationResponse_AutotestInvocation{invocation("", "", false)}
-		run := skylab.NewTaskSet(invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		enumeration := &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{invocation("", "", false)},
+		}
+		run := skylab.NewTaskSet(enumeration, basicParams(), basicConfig(), "foo-parent-task-id")
 		run.LaunchAndWait(ctx, swarming, gf)
 
 		resp := run.Response(swarming)
@@ -368,8 +371,10 @@ func TestIncompleteWait(t *testing.T) {
 		getter := newFakeGetter()
 		gf := fakeGetterFactory(getter)
 
-		invs := []*steps.EnumerationResponse_AutotestInvocation{invocation("", "", false)}
-		run := skylab.NewTaskSet(invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		enumeration := &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{invocation("", "", false)},
+		}
+		run := skylab.NewTaskSet(enumeration, basicParams(), basicConfig(), "foo-parent-task-id")
 
 		wg := sync.WaitGroup{}
 		wg.Add(1)
@@ -401,11 +406,12 @@ func TestRequestArguments(t *testing.T) {
 		getter := newFakeGetter()
 		gf := fakeGetterFactory(getter)
 
-		invs := []*steps.EnumerationResponse_AutotestInvocation{
-			invocation("name1", "foo-arg1 foo-arg2", false, &build_api.AutotestTaskDependency{Label: "cr50:pvt"}),
+		enumeration := &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{
+				invocation("name1", "foo-arg1 foo-arg2", false, &build_api.AutotestTaskDependency{Label: "cr50:pvt"}),
+			},
 		}
-
-		run := skylab.NewTaskSet(invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		run := skylab.NewTaskSet(enumeration, basicParams(), basicConfig(), "foo-parent-task-id")
 		run.LaunchAndWait(ctx, swarming, gf)
 
 		Convey("the launched task request should have correct parameters.", func() {
@@ -496,7 +502,9 @@ func TestRetries(t *testing.T) {
 			ts.Add(2 * d)
 		})
 		swarming := newFakeSwarming("")
-		invs := []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)}
+		enumeration := &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)},
+		}
 		params := basicParams()
 		getter := newFakeGetter()
 		gf := fakeGetterFactory(getter)
@@ -589,10 +597,10 @@ func TestRetries(t *testing.T) {
 			Convey(c.name, func() {
 				getter.SetAutotestResult(c.autotestResult)
 				params.Retry = c.retryParams
-				invs[0].Test.AllowRetries = c.testAllowRetry
-				invs[0].Test.MaxRetries = c.testMaxRetry
+				enumeration.AutotestInvocations[0].Test.AllowRetries = c.testAllowRetry
+				enumeration.AutotestInvocations[0].Test.MaxRetries = c.testMaxRetry
 
-				run := skylab.NewTaskSet(invs, params, basicConfig(), "foo-parent-task-id")
+				run := skylab.NewTaskSet(enumeration, params, basicConfig(), "foo-parent-task-id")
 				err := run.LaunchAndWait(ctx, swarming, gf)
 				So(err, ShouldBeNil)
 				response := run.Response(swarming)
@@ -614,9 +622,10 @@ func TestClientTestArg(t *testing.T) {
 		ctx := context.Background()
 		swarming := newFakeSwarming("")
 
-		invs := []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)}
-
-		run := skylab.NewTaskSet(invs, basicParams(), basicConfig(), "foo-parent-task-id")
+		enumeration := &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)},
+		}
+		run := skylab.NewTaskSet(enumeration, basicParams(), basicConfig(), "foo-parent-task-id")
 		run.LaunchAndWait(ctx, swarming, fakeGetterFactory(newFakeGetter()))
 
 		Convey("the launched task request should have correct parameters.", func() {
@@ -635,13 +644,15 @@ func TestQuotaSchedulerAccount(t *testing.T) {
 	Convey("Given a client test and a selected quota account", t, func() {
 		ctx := context.Background()
 		swarming := newFakeSwarming("")
-		invs := []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)}
+		enumerations := &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)},
+		}
 		params := basicParams()
 		params.Scheduling.Pool = &test_platform.Request_Params_Scheduling_QuotaAccount{
 			QuotaAccount: "foo-account",
 		}
 
-		run := skylab.NewTaskSet(invs, params, basicConfig(), "foo-parent-task-id")
+		run := skylab.NewTaskSet(enumerations, params, basicConfig(), "foo-parent-task-id")
 		run.LaunchAndWait(ctx, swarming, fakeGetterFactory(newFakeGetter()))
 
 		Convey("the launched task request should have a tag specifying the correct quota account and run in the quota pool.", func() {
@@ -663,13 +674,15 @@ func TestUnmanagedPool(t *testing.T) {
 	Convey("Given a client test and an unmanaged pool.", t, func() {
 		ctx := context.Background()
 		swarming := newFakeSwarming("")
-		invs := []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)}
+		enumeration := &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)},
+		}
 		params := basicParams()
 		params.Scheduling.Pool = &test_platform.Request_Params_Scheduling_UnmanagedPool{
 			UnmanagedPool: "foo-pool",
 		}
 
-		run := skylab.NewTaskSet(invs, params, basicConfig(), "foo-parent-task-id")
+		run := skylab.NewTaskSet(enumeration, params, basicConfig(), "foo-parent-task-id")
 		run.LaunchAndWait(ctx, swarming, fakeGetterFactory(newFakeGetter()))
 
 		Convey("the launched task request run in the unmanaged pool.", func() {
@@ -700,12 +713,14 @@ func TestResponseVerdict(t *testing.T) {
 		})
 
 		swarming := newFakeSwarming("")
-		invs := []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)}
+		enumeration := &steps.EnumerationResponse{
+			AutotestInvocations: []*steps.EnumerationResponse_AutotestInvocation{invocation("name1", "", true)},
+		}
 		params := basicParams()
 		getter := newFakeGetter()
 		gf := fakeGetterFactory(getter)
 
-		run := skylab.NewTaskSet(invs, params, basicConfig(), "foo-parent-task-id")
+		run := skylab.NewTaskSet(enumeration, params, basicConfig(), "foo-parent-task-id")
 
 		Convey("when tests are still running, response verdict is correct.", func() {
 			swarming.setTaskState(jsonrpc.TaskState_RUNNING)
@@ -720,6 +735,7 @@ func TestResponseVerdict(t *testing.T) {
 			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_RUNNING)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_UNSPECIFIED)
+			So(resp.Enumeration, ShouldResemble, enumeration)
 
 			// Clean up after test.
 			cancel()
@@ -741,6 +757,7 @@ func TestResponseVerdict(t *testing.T) {
 			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_PASSED)
+			So(resp.Enumeration, ShouldResemble, enumeration)
 		})
 
 		Convey("when the test failed, response verdict is correct.", func() {
@@ -758,6 +775,7 @@ func TestResponseVerdict(t *testing.T) {
 			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_COMPLETED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_FAILED)
+			So(resp.Enumeration, ShouldResemble, enumeration)
 		})
 
 		Convey("when an error cancels the run, response verdict is correct.", func() {
@@ -778,6 +796,7 @@ func TestResponseVerdict(t *testing.T) {
 			resp := run.Response(swarming)
 			So(resp.State.LifeCycle, ShouldEqual, test_platform.TaskState_LIFE_CYCLE_ABORTED)
 			So(resp.State.Verdict, ShouldEqual, test_platform.TaskState_VERDICT_FAILED)
+			So(resp.Enumeration, ShouldResemble, enumeration)
 		})
 	})
 }

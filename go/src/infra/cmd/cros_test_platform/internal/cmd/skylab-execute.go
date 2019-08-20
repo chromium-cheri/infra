@@ -81,7 +81,7 @@ func (c *skylabExecuteRun) innerRun(a subcommands.Application, args []string, en
 		taskID = env["SWARMING_TASK_ID"].Value
 	}
 
-	runner := execution.NewSkylabRunner(request.Enumeration.AutotestInvocations, request.RequestParams, request.Config.SkylabWorker, taskID)
+	runner := execution.NewSkylabRunner(request.Enumeration, request.RequestParams, request.Config.SkylabWorker, taskID)
 
 	response, err := c.handleRequest(ctx, runner, client, gf)
 	if err != nil && response == nil {
