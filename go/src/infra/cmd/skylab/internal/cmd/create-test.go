@@ -41,6 +41,7 @@ This command does not wait for the task to start running.`,
 		// test enumeration.
 		c.Flags.BoolVar(&c.client, "client-test", false, "Task is a client-side test.")
 		c.Flags.StringVar(&c.testArgs, "test-args", "", "Test arguments string (meaning depends on test).")
+		// TODO(akeshet): Move this argument to createRunCommon, so it can be shared among create-* subcommands.
 		c.Flags.Var(flag.StringSlice(&c.provisionLabels), "provision-label",
 			`Additional provisionable labels to use for the test
 (e.g. cheets-version:git_pi-arc/cheets_x86_64).  May be specified
