@@ -134,15 +134,23 @@ export class MrIssueList extends connectStore(LitElement) {
         <mr-dropdown
           class="dropdown-${column.toLowerCase()}"
           .text=${name}
-          .items=${this._headerActions(i)}
+          .items=${this._headerActions(column, i)}
           menuAlignment="left"
         ></mr-dropdown>
       </th>`;
   }
 
-  _headerActions(i) {
+  _headerActions(column, i) {
+    const sortName = column.toLowerCase();
     return [
-      // TODO(zhangtiff): Add "Sort up" and "Sort down" features.
+      {
+        text: 'Sort up',
+        handler: () => this.setSortSpec(sortName),
+      },
+      {
+        text: 'Sort down',
+        handler: () => this.setSortSpec('-' + sortName),
+      },
       // TODO(zhangtiff): Add "Show only" feature.
       {
         text: 'Hide column',
@@ -391,6 +399,15 @@ export class MrIssueList extends connectStore(LitElement) {
   }
 
   /**
+   *
+   * @param {string} sortSpec Column to be sorted, with a "-" in front if
+   * descending order.
+   */
+  setSortSpec(sortSpec) {
+    this._updateQueryParams({sort: sortSpec});
+  }
+
+  /**
    * Removes the column at a particular index.
    *
    * @param {int} i the issue column to be removed.
@@ -417,8 +434,18 @@ export class MrIssueList extends connectStore(LitElement) {
    * @param {Array} newColumns the new colspec to set in the URL.
    */
   reloadColspec(newColumns) {
-    const params = {...this.queryParams};
-    params.colspec = newColumns.join('+');
+    this._updateQueryParams({colspec: newColumns.join('+')});
+  }
+
+  /**
+   * Navigates to the same URL as the current page, but with query
+   * params updated.
+   *
+   * @param {Object} newParams keys and values of the queryParams
+   * Object to be updated.
+   */
+  _updateQueryParams(newParams) {
+    const params = {...this.queryParams, ...newParams};
     this._page(`${this._baseUrl()}?${qs.stringify(params)}`);
   }
 

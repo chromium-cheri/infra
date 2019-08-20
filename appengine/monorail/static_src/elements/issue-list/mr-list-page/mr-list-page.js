@@ -14,6 +14,7 @@ import 'elements/framework/mr-issue-list/mr-issue-list.js';
 import 'elements/issue-detail/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js';
 import '../mr-mode-selector/mr-mode-selector.js';
 
+const PARAMS_THAT_TRIGGER_REFRESH = ['q', 'sort'];
 const COLSPEC_DELIMITER_REGEX = /[\s\+]+/;
 const SITEWIDE_DEFAULT_COLUMNS = ['ID', 'Type', 'Status',
   'Priority', 'Milestone', 'Owner', 'Summary'];
@@ -183,10 +184,15 @@ export class MrListPage extends connectStore(LitElement) {
     if (changedProperties.has('projectName')) {
       this.refresh();
     } else if (changedProperties.has('queryParams')) {
-      const oldParams = changedProperties.get('queryParams');
-      const oldQ = oldParams ? oldParams.q : '';
-      const newQ = this.queryParams.q;
-      if (oldQ !== newQ) {
+      const oldParams = changedProperties.get('queryParams') || {};
+
+      const shouldRefresh = PARAMS_THAT_TRIGGER_REFRESH.some((param) => {
+        const oldValue = oldParams[param];
+        const newValue = this.queryParams[param];
+        return oldValue !== newValue;
+      });
+
+      if (shouldRefresh) {
         this.refresh();
       }
     }
