@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c5b2de94_2fd2a776",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T19:51:55Z",
+      "side": 1,
+      "message": "This function is only used here, please move it to create-common.go",
+      "range": {
+        "startLine": 67,
+        "startChar": 19,
+        "endLine": 67,
+        "endChar": 30
+      },
+      "revId": "b3db73fd5bdd770cc672b40b489ba783d4e8c6c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
