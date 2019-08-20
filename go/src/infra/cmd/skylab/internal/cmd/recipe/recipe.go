@@ -22,9 +22,12 @@ import (
 type Args struct {
 	SuiteNames []string
 	TestNames  []string
-	Model      string
-	Image      string
-	Board      string
+	// If TestPlan is supplied, SuiteNames and TestNames, and AutotestTestArgs can not be supplied.
+	TestPlan *test_platform.Request_TestPlan
+
+	Model string
+	Image string
+	Board string
 	// Pool specifies the device pool to use. For managed pools, it can be
 	// specified as a fully qualified name (e.g. "MANAGED_POOL_CQ"), a skylab
 	// pool label value (e.g. "DUT_POOL_CQ"), or an autotest-style short name
@@ -43,25 +46,18 @@ type Args struct {
 func Request(a Args) (*test_platform.Request, error) {
 	req := &test_platform.Request{}
 
-	req.TestPlan = &test_platform.Request_TestPlan{}
-	for _, suiteName := range a.SuiteNames {
-		if a.AutotestTestArgs != "" {
-			return nil, errors.Reason("cannot specify both autotest test args and suite").Err()
+	switch a.TestPlan {
+	case nil:
+		plan, err := toPlan(a.TestNames, a.SuiteNames, a.AutotestTestArgs)
+		if err != nil {
+			return nil, err
 		}
-		req.TestPlan.Suite = append(
-			req.TestPlan.Suite,
-			&test_platform.Request_Suite{Name: suiteName},
-		)
-	}
-	for _, testName := range a.TestNames {
-		ts := &test_platform.Request_Test{}
-		ts.Harness = &test_platform.Request_Test_Autotest_{
-			Autotest: &test_platform.Request_Test_Autotest{
-				Name:     testName,
-				TestArgs: a.AutotestTestArgs,
-			},
+		req.TestPlan = plan
+	default:
+		if len(a.SuiteNames) > 0 || len(a.TestNames) > 0 || a.AutotestTestArgs != "" {
+			return nil, errors.Reason("cannot specify both test_plan and any of: suite, test name, autotest args").Err()
 		}
-		req.TestPlan.Test = append(req.TestPlan.Test, ts)
+		req.TestPlan = a.TestPlan
 	}
 
 	req.Params = &test_platform.Request_Params{}
@@ -112,6 +108,30 @@ func Request(a Args) (*test_platform.Request, error) {
 	}
 
 	return req, nil
+}
+
+func toPlan(testnames []string, suiteNames []string, autotestArgs string) (*test_platform.Request_TestPlan, error) {
+	plan := &test_platform.Request_TestPlan{}
+	for _, suiteName := range suiteNames {
+		if autotestArgs != "" {
+			return nil, errors.Reason("cannot specify both autotest test args and suite").Err()
+		}
+		plan.Suite = append(
+			plan.Suite,
+			&test_platform.Request_Suite{Name: suiteName},
+		)
+	}
+	for _, testName := range testnames {
+		ts := &test_platform.Request_Test{}
+		ts.Harness = &test_platform.Request_Test_Autotest_{
+			Autotest: &test_platform.Request_Test_Autotest{
+				Name:     testName,
+				TestArgs: autotestArgs,
+			},
+		}
+		plan.Test = append(plan.Test, ts)
+	}
+	return plan, nil
 }
 
 func toScheduling(pool string, quotaAccount string) *test_platform.Request_Params_Scheduling {
