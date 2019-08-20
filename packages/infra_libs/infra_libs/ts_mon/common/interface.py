@@ -31,6 +31,7 @@ Library usage:
     c.increment()
 """
 
+import contextlib
 import datetime
 import logging
 import random
@@ -89,6 +90,12 @@ class State(object):
     # on Appengine because it does its own thing.
     self.invoke_global_callbacks_on_flush = True
 
+    # Thread-local state.
+    self._thread_local = threading.local()
+    # The target context. Metrics with target types use this for their target
+    # fields instead of the dict that is passed when setting or incrementing.
+    self._thread_local.target_context = None
+
   def reset_for_unittest(self):
     self.metrics = {}
     self.global_metrics = {}
@@ -98,6 +105,19 @@ class State(object):
     self.store.reset_for_unittest()
 
 state = State()
+
+
+@contextlib.contextmanager
+def target_context(cls, **kwargs):
+  """Sets the target context."""
+  assert not state._thread_local.target_context, (
+      'Cannot stomp target context %r with new target context %r %r' % (
+          state._thread_local.target_context, cls, kwargs))
+  try:
+    state._thread_local.target_context = cls(**kwargs)
+    yield True  # dummy value
+  finally:
+    state._thread_local.target_context = None
 
 
 def flush():
@@ -181,7 +201,18 @@ def _generate_proto():
 
       if target not in collections:
         collections[target] = proto.metrics_collection.add()
-        target.populate_target_pb(collections[target])
+        if isinstance(target, tuple):
+          for f, v in zip(target[0].DESCRIPTOR.fields, target[1:]):
+            if isinstance(v, bool):
+              collections[target].root_labels.add(key=f.name, bool_value=v)
+            elif isinstance(v, (int, long)):
+              collections[target].root_labels.add(key=f.name, int64_value=v)
+            elif isinstance(v, basestring):
+              collections[target].root_labels.add(key=f.name, string_value=v)
+            else:
+              raise NotImplementedError()
+        else:
+          target.populate_target_pb(collections[target])
       collection = collections[target]
 
       key = (target, metric.name)
