@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "4a56fb7d_5c8373b3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T21:34:25Z",
+      "side": 1,
+      "message": "Move to common.go",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a05a266_ca51dafd",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T21:34:25Z",
+      "side": 1,
+      "message": "This description should be more helpful for prospective users. It should note that this is a more general command than create-suite and create-test and link to the test plan proto.",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5965141a_a22db5dc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T21:34:25Z",
+      "side": 1,
+      "message": "Provide a link to the testplan proto definition. Probably best to simply link to https://chromium.googlesource.com/chromiumos/infra/proto/+/master/src/test_platform/request.proto\n\nAnything more specific is unlikely to be a stable link.",
+      "range": {
+        "startLine": 35,
+        "startChar": 56,
+        "endLine": 35,
+        "endChar": 87
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "598e21be_687dd35c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T21:34:25Z",
+      "side": 1,
+      "message": "Incomplete.",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "54ea0e44_8789afba",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T21:34:25Z",
+      "side": 1,
+      "message": "Probably unnecessary, now that -bb is default, and the only available option?\n\nAlso, wording could be terser: \"-bb\u003dTrue is required\"",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ac446d76_334cd294",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T21:34:25Z",
+      "side": 1,
+      "message": "Here and below:\n\n  errors.Annotate(err, \"read test plan\").Err()",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c126bf69_49b03c19",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T21:34:25Z",
+      "side": 1,
+      "message": "No need to allocate on heap. Compiler can decide to optimize via heap allocation or return value optimization.\n\n  testPlan \u003d test_platform.Request_TestPlan{}\n  ...\n  return \u0026testPlan, nil",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e98983cc_54f1e1f3",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T21:34:25Z",
+      "side": 1,
+      "message": "This is bad. It dilutes the meaning of the Args struct. It introduces conditionals in the methods of Args such that different code-paths are followed from different entry points. This makes code less readable and prone to errors that only occur in certain conditions.\n\nInstead, keep only a TestPlan in Args and add separate helper free functions to create a test plan in create-suite and create-test entry-points: testPlanForSuite() and testPlanForTests()",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 96
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
