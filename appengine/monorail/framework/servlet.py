@@ -666,6 +666,7 @@ class Servlet(webapp2.RequestHandler):
 
         'hostport': mr.request.host,
         'absolute_base_url': '%s://%s' % (mr.request.scheme, mr.request.host),
+        'app_id': settings.app_id,
         'project_home_url': None,
         'link_rel_canonical': None,  # For specifying <link rel="canonical">
         'projectname': mr.project_name,
