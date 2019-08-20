@@ -175,6 +175,20 @@ describe('mr-issue-list', () => {
         '/p/chromium/issues/list?colspec=Summary%2BAllLabels');
   });
 
+  it('setSortSpec navigates to page with new sort option', async () => {
+    element.columns = ['ID', 'Summary'];
+    element.queryParams = {};
+
+    sinon.stub(element, '_baseUrl').returns('/p/chromium/issues/list');
+
+    await element.updateComplete;
+
+    element.setSortSpec('-summary');
+
+    sinon.assert.calledWith(element._page,
+        '/p/chromium/issues/list?sort=-summary');
+  });
+
   it('addColumn adds a column', () => {
     element.columns = ['ID', 'Summary'];
 
@@ -196,6 +210,34 @@ describe('mr-issue-list', () => {
     sinon.assert.calledWith(element.reloadColspec, ['Summary']);
   });
 
+  it('clicking sort up column header sets sort spec', async () => {
+    element.columns = ['ID', 'Summary'];
+
+    sinon.stub(element, 'setSortSpec');
+
+    await element.updateComplete;
+
+    const dropdown = element.shadowRoot.querySelector('.dropdown-summary');
+
+    dropdown.clickItem(0); // Sort up.
+
+    sinon.assert.calledWith(element.setSortSpec, 'summary');
+  });
+
+  it('clicking sort down column header sets sort spec', async () => {
+    element.columns = ['ID', 'Summary'];
+
+    sinon.stub(element, 'setSortSpec');
+
+    await element.updateComplete;
+
+    const dropdown = element.shadowRoot.querySelector('.dropdown-summary');
+
+    dropdown.clickItem(1); // Sort down.
+
+    sinon.assert.calledWith(element.setSortSpec, '-summary');
+  });
+
   it('clicking hide column in column header removes column', async () => {
     element.columns = ['ID', 'Summary'];
 
@@ -205,7 +247,7 @@ describe('mr-issue-list', () => {
 
     const dropdown = element.shadowRoot.querySelector('.dropdown-summary');
 
-    dropdown.clickItem(0);
+    dropdown.clickItem(2); // Hide column.
 
     sinon.assert.calledWith(element.removeColumn, 1);
   });

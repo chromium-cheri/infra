@@ -17,6 +17,7 @@ import 'elements/issue-detail/dialogs/mr-update-issue-hotlists/mr-update-issue-h
 import '../dialogs/mr-change-columns/mr-change-columns.js';
 import '../mr-mode-selector/mr-mode-selector.js';
 
+const PARAMS_THAT_TRIGGER_REFRESH = ['q', 'sort'];
 
 export class MrListPage extends connectStore(LitElement) {
   static get styles() {
@@ -199,10 +200,15 @@ export class MrListPage extends connectStore(LitElement) {
     if (changedProperties.has('projectName')) {
       this.refresh();
     } else if (changedProperties.has('queryParams')) {
-      const oldParams = changedProperties.get('queryParams');
-      const oldQ = oldParams ? oldParams.q : '';
-      const newQ = this.queryParams.q;
-      if (oldQ !== newQ) {
+      const oldParams = changedProperties.get('queryParams') || {};
+
+      const shouldRefresh = PARAMS_THAT_TRIGGER_REFRESH.some((param) => {
+        const oldValue = oldParams[param];
+        const newValue = this.queryParams[param];
+        return oldValue !== newValue;
+      });
+
+      if (shouldRefresh) {
         this.refresh();
       }
     }
