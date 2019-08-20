@@ -253,12 +253,16 @@ func (r Runner) collect(ctx context.Context, client swarming.Client, taskID stri
 func (r *Runner) reimageAndRunArgs() (interface{}, error) {
 	testNames := make([]string, len(r.invocations))
 	for i, v := range r.invocations {
-		if v.TestArgs != "" {
+		switch {
+		case v.DisplayName != "":
+			testNames[i] = v.DisplayName
+		case v.TestArgs != "":
 			return nil, errors.Reason(
 				"test args %s were specified for test %s; test args are not supported in autotest backend",
 				v.TestArgs, v.Test.Name).Err()
+		default:
+			testNames[i] = v.Test.Name
 		}
-		testNames[i] = v.Test.Name
 	}
 	return map[string]interface{}{
 		// test_names is in argument to reimage_and_run which, if provided, short
