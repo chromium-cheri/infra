@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "a32fe93e_6040b18c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T19:40:50Z",
+      "side": 1,
+      "message": "s/register/Register/\n\ncreateRunCommon is a member of create*Run. This is not inheritance, so all function calls should be to public functions only.",
+      "range": {
+        "startLine": 28,
+        "startChar": 26,
+        "endLine": 28,
+        "endChar": 34
+      },
+      "revId": "62b98f65ae0b7da29a96615ab7390f6e4af757ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f029b94b_5216a07f",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T19:40:50Z",
+      "side": 1,
+      "message": "s/validateArgs/ValidateArgs/\n\nSame reasoning as above.",
+      "range": {
+        "startLine": 47,
+        "startChar": 26,
+        "endLine": 47,
+        "endChar": 38
+      },
+      "revId": "62b98f65ae0b7da29a96615ab7390f6e4af757ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65bc958_a6131626",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-common.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-20T19:40:50Z",
+      "side": 1,
+      "message": "All these newlines are unnecessary (add no clarity in a short function that already has lines with trailing \"}\" that makes it look sparse enough.",
+      "revId": "62b98f65ae0b7da29a96615ab7390f6e4af757ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
