@@ -40,7 +40,7 @@ var dutmonMetric = metric.NewInt(
 //
 // The reported fields closely match those reported by dutmon, but the metrics
 // path is different.
-func ReportMetrics(ctx context.Context, bis []*swarming.SwarmingRpcsBotInfo) {
+func ReportMetrics(ctx context.Context, bis []*swarming.SwarmingRpcsBotInfo) metric.Int {
 	c := make(counter)
 	for _, bi := range bis {
 		b := getBucketForBotInfo(bi)
@@ -48,6 +48,7 @@ func ReportMetrics(ctx context.Context, bis []*swarming.SwarmingRpcsBotInfo) {
 		c.Increment(b, s)
 	}
 	c.Report(ctx)
+	return dutmonMetric
 }
 
 // bucket contains static DUT dimensions.
