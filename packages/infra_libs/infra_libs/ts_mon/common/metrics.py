@@ -5,13 +5,14 @@
 """Classes representing individual metrics that can be sent."""
 
 import copy
+import inspect
 import re
 
-from infra_libs.ts_mon.protos import metrics_pb2
-
+from google.protobuf import message
 from infra_libs.ts_mon.common import distribution
 from infra_libs.ts_mon.common import errors
 from infra_libs.ts_mon.common import interface
+from infra_libs.ts_mon.protos import metrics_pb2
 
 
 MICROSECONDS_PER_SECOND = 1000000
@@ -97,7 +98,8 @@ class Metric(object):
   See http://go/inframon-doc for help designing and using your metrics.
   """
 
-  def __init__(self, name, description, field_spec, units=None):
+  def __init__(self, name, description, field_spec, units=None,
+               target_type=None):
     """Create an instance of a Metric.
 
     Args:
@@ -110,6 +112,8 @@ class Metric(object):
       units (string): the unit used to measure data for given metric. Some
                       common units are pre-defined in the MetricsDataUnits
                       class.
+      target_type (type): the subclass of google.protobuf.message.Message that
+                          represents the target type.
     """
     field_spec = field_spec or []
 
@@ -132,12 +136,18 @@ class Metric(object):
       # Note that since a combination of 5 built-in fields is fixed, we do
       # not need to count them.
       raise errors.MonitoringTooManyFieldsError(self._name, field_spec)
+    if target_type and not(inspect.isclass(target_type) and
+                           issubclass(target_type, message.Message)):
+      raise errors.MetricDefinitionError(
+          'Metric target type must be a class (not an instance of a class) '
+          'and that must be a subclass of google.protobuf.message.Message.')
 
     self._start_time = None
     self._field_spec = field_spec
     self._sorted_field_names = sorted(x.name for x in field_spec)
     self._description = description
     self._units = units
+    self._target_type = target_type
     self._enable_cumulative_set = False
 
     interface.register(self)
@@ -162,6 +172,10 @@ class Metric(object):
   @property
   def units(self):
     return self._units
+
+  @property
+  def target_type(self):
+    return self._target_type
 
   def is_cumulative(self):
     raise NotImplementedError()
@@ -382,10 +396,10 @@ class CounterMetric(NumericMetric):
   """A metric whose value type is a monotonically increasing integer."""
 
   def __init__(self, name, description, field_spec, start_time=None,
-               units=None):
+               units=None, target_type=None):
     self._start_time = start_time
     super(CounterMetric, self).__init__(
-        name, description, field_spec, units=units)
+        name, description, field_spec, units=units, target_type=target_type)
 
   def _populate_value(self, data, value):
     data.int64_value = value
@@ -429,10 +443,10 @@ class CumulativeMetric(NumericMetric):
   """A metric whose value type is a monotonically increasing float."""
 
   def __init__(self, name, description, field_spec, start_time=None,
-               units=None):
+               units=None, target_type=None):
     self._start_time = start_time
     super(CumulativeMetric, self).__init__(
-        name, description, field_spec, units=units)
+        name, description, field_spec, units=units, target_type=target_type)
 
   def _populate_value(self, data, value):
     data.double_value = value
@@ -476,7 +490,7 @@ class _DistributionMetricBase(Metric):
   GeometricBucketer with different parameters."""
 
   def __init__(self, name, description, field_spec, is_cumulative=True,
-               bucketer=None, start_time=None, units=None):
+               bucketer=None, start_time=None, units=None, target_type=None):
     self._start_time = start_time
 
     if bucketer is None:
@@ -485,7 +499,7 @@ class _DistributionMetricBase(Metric):
     self._is_cumulative = is_cumulative
     self.bucketer = bucketer
     super(_DistributionMetricBase, self).__init__(
-        name, description, field_spec, units=units)
+        name, description, field_spec, units=units, target_type=target_type)
 
   def _populate_value(self, metric, value):
     pb = metric.distribution_value
@@ -546,23 +560,27 @@ class _DistributionMetricBase(Metric):
 class CumulativeDistributionMetric(_DistributionMetricBase):
   """A DistributionMetric with is_cumulative set to True."""
 
-  def __init__(self, name, description, field_spec, bucketer=None, units=None):
+  def __init__(self, name, description, field_spec, bucketer=None, units=None,
+               target_type=None):
     super(CumulativeDistributionMetric, self).__init__(
         name, description, field_spec,
         is_cumulative=True,
         bucketer=bucketer,
-        units=units)
+        units=units,
+        target_type=target_type)
 
 
 class NonCumulativeDistributionMetric(_DistributionMetricBase):
   """A DistributionMetric with is_cumulative set to False."""
 
-  def __init__(self, name, description, field_spec, bucketer=None, units=None):
+  def __init__(self, name, description, field_spec, bucketer=None, units=None,
+               target_type=None):
     super(NonCumulativeDistributionMetric, self).__init__(
         name, description, field_spec,
         is_cumulative=False,
         bucketer=bucketer,
-        units=units)
+        units=units,
+        target_type=target_type)
 
 
 class MetricsDataUnits(object):

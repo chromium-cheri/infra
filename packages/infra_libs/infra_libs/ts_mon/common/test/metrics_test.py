@@ -13,6 +13,7 @@ from infra_libs.ts_mon.common import interface
 from infra_libs.ts_mon.common import metric_store
 from infra_libs.ts_mon.common import metrics
 from infra_libs.ts_mon.common import targets
+from infra_libs.ts_mon.common.test import my_target_pb2
 from infra_libs.ts_mon.protos import metrics_pb2
 
 
@@ -61,14 +62,17 @@ class MetricTest(TestBase):
 
   def test_properties(self):
     field_spec = [metrics.StringField('string')]
-    m1 = metrics.Metric('/foo', 'foo', field_spec, 'us')
-    self.assertEquals(m1.name, 'foo')
-    self.assertEquals(m1.field_spec, field_spec)
-    self.assertEquals(m1.units, 'us')
+    m = metrics.Metric('/foo', 'foo', field_spec, units='us',
+                       target_type=my_target_pb2.MyTarget)
+    self.assertEquals(m.name, 'foo')
+    self.assertEquals(m.field_spec, field_spec)
+    self.assertEquals(m.units, 'us')
+    self.assertEquals(m.target_type, my_target_pb2.MyTarget)
 
   def test_equality(self):
     field_spec = [metrics.StringField('string')]
-    m = metrics.Metric('/foo', 'foo', field_spec, 'us')
+    m = metrics.Metric('/foo', 'foo', field_spec, units='us',
+                       target_type=my_target_pb2.MyTarget)
     self.assertEquals(m, m)
 
   def test_init_too_many_fields(self):
@@ -194,6 +198,15 @@ class MetricTest(TestBase):
     with self.assertRaises(errors.MetricDefinitionError):
       metrics.Metric('test', 'desc', [None])
 
+  def test_bad_target_type(self):
+    with self.assertRaises(errors.MetricDefinitionError):
+      field_spec = [metrics.StringField('string')]
+      metrics.Metric('/foo', 'foo', field_spec, units='us',
+                     target_type=my_target_pb2.MyTarget())
+    with self.assertRaises(errors.MetricDefinitionError):
+      field_spec = [metrics.StringField('string')]
+      metrics.Metric('/foo', 'foo', field_spec, units='us',
+                     target_type=metrics.StringField)
 
 class FieldValidationTest(TestBase):
   def test_string_field(self):
