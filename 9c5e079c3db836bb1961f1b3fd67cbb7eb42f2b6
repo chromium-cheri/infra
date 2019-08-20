@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "16081ec1_1da9f62c",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-20T05:17:36Z",
+      "side": 1,
+      "message": "this is for filtering out spurious versions like the pylint 1.5.6-\u003chash\u003e.  but i should expand this to handle 1.6.0b1 or 3.5.0rc1.  i don\u0027t want to create 1.6.0.b.x refs.\n\ni\u0027ll fix \u0026 add a comment.",
+      "parentUuid": "6109fcbc_a2f6b0fa",
+      "range": {
+        "startLine": 183,
+        "startChar": 0,
+        "endLine": 183,
+        "endChar": 27
+      },
+      "revId": "9c5e079c3db836bb1961f1b3fd67cbb7eb42f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ccb27ab3_d8a7158e",
         "filename": "infra/tools/dockerbuild/dockerbuild.py",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "9c5e079c3db836bb1961f1b3fd67cbb7eb42f2b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0be69aa9_68bb92ab",
+        "filename": "infra/tools/dockerbuild/dockerbuild.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1000768
+      },
+      "writtenOn": "2019-08-20T05:17:36Z",
+      "side": 1,
+      "message": "yeah i\u0027ll add another example comment",
+      "parentUuid": "ccb27ab3_d8a7158e",
+      "range": {
+        "startLine": 190,
+        "startChar": 4,
+        "endLine": 190,
+        "endChar": 16
+      },
+      "revId": "9c5e079c3db836bb1961f1b3fd67cbb7eb42f2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
