@@ -2,6 +2,29 @@
   "comments": [
     {
       "key": {
+        "uuid": "88dd0729_2893548f",
+        "filename": "appengine/monorail/static_src/elements/shared/federated.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-20T17:56:19Z",
+      "side": 1,
+      "message": "nit: maybe crbug.com/monorail/5856 or monorail:5856 so the project isn\u0027t ambiguous?",
+      "range": {
+        "startLine": 101,
+        "startChar": 12,
+        "endLine": 101,
+        "endChar": 16
+      },
+      "revId": "5028c21e6227b072159b01c99ce25a37291cd66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c1da38b9_0e0be58e",
         "filename": "appengine/monorail/static_src/elements/shared/gapi-loader.js",
         "patchSetId": 4
@@ -13,6 +36,30 @@
       "writtenOn": "2019-08-16T22:27:48Z",
       "side": 1,
       "message": "This is the terrible way I delineated between local/dev/staging/prod... re: our conversation do you think GetServerStatus could work? Or is that just a string that shouldn\u0027t be relied on, as you were saying?\n\nI was surprised there wasn\u0027t something on CS_env describing the environment. Ideally would we get this information from an API call? It sounds like a pretty useful piece of info, I\u0027m happy to work on an API call for that if that\u0027s the best way forward.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 3
+      },
+      "revId": "5028c21e6227b072159b01c99ce25a37291cd66e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cc5a634e_2fd18670",
+        "filename": "appengine/monorail/static_src/elements/shared/gapi-loader.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-20T17:56:19Z",
+      "side": 1,
+      "message": "Thinking about this, I think it\u0027s not a bad solution. ie: this solution is mentioned in this blog post here: https://daveceddia.com/multiple-environments-with-react/ \n\nIf we added an API endpoint, it\u0027d probably fetch an app-id and end up doing string comparisons anyways, ie: https://cs.chromium.org/chromium/infra/appengine/monorail/settings.py?type\u003dcs\u0026q\u003dstaging+file:%5Einfra/appengine/monorail/+package:%5Echromium$\u0026g\u003d0\u0026l\u003d297 \n\nThat said, if we do this, I think we should use more specific strings than \u0027dev\u0027 and \u0027staging\u0027. ie: \u0027monorail-dev\u0027. \n\nAlso, I do feel a bit iffy about prod being the default case rather than having localhost or similar be the default case. But I know that having multiple domains kind of complicates this, so maybe this is okay to keep. \n\nLong-term, my preferred approach would probably be to determine the environment at build time (ie: with Webpack) and to build different IDs into the frontend bundle based on what we\u0027re deploying. This approach should reliably give us the right environment info and avoid making extra server requests to get this data.",
+      "parentUuid": "c1da38b9_0e0be58e",
       "range": {
         "startLine": 21,
         "startChar": 2,
