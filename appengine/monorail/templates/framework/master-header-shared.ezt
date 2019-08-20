@@ -13,6 +13,7 @@
    [# Javascript object containing basic page data. ]
    window.CS_env = {
      'absoluteBaseUrl': '[format "js"][absolute_base_url][end]',
+     'app_id': '[format "js"][app_id][end]',
      'app_version': '[format "js"][app_version][end]',
      'token': '[format "js"][xhr_token][end]',
      'tokenExpiresSec': [format "js"][token_expires_sec][end],
