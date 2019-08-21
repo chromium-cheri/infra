@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "175b2186_95fbc49b",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-21T00:05:53Z",
+      "side": 1,
+      "message": "This needs to prepend a sort column to the sort spec (or replace the first part if the user is just changing direction) rather than replace the entire sort spec.  See https://chromium.googlesource.com/infra/infra/+/master/appengine/monorail/static/js/tracker/tracker-nav.js#148\n\nThis is needed so that the user can sort by multiple columns at the same time.  E.g., first sort by Pri, then sort by M, which gives \"sort\u003dm pri\".",
+      "revId": "b50100ed2afed702720c0f7d112aadf4205044d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
