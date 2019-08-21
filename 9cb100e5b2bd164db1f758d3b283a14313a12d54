@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7e58942_2cde1003",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-21T20:47:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "393b975d_34446bbe",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aad56622_37e37df5",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
         "patchSetId": 1
@@ -39,6 +63,24 @@
       "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ad93f21d_e7c2d11c",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-21T20:47:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aad56622_37e37df5",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -59,6 +101,24 @@
     },
     {
       "key": {
+        "uuid": "9470592e_6fda1247",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-21T20:47:27Z",
+      "side": 1,
+      "message": "Hmm, I can\u0027t seem to reproduce this issue - I\u0027ll keep trying a bit and see if I can find it later.",
+      "parentUuid": "bdc6e488_78d114b3",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41c7a0ed_4ff8b024",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
         "patchSetId": 1
@@ -73,6 +133,24 @@
       "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e1a6b38f_41886c13",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-21T20:47:27Z",
+      "side": 1,
+      "message": "Yup, there are tests for these already! But your comment made me realize that I can get rid of some async/awaits in those tests now that this is just a function.",
+      "parentUuid": "41c7a0ed_4ff8b024",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -93,6 +171,24 @@
     },
     {
       "key": {
+        "uuid": "c630f696_87791b10",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-21T20:47:27Z",
+      "side": 1,
+      "message": "Added tests for these. :)",
+      "parentUuid": "7c7b7c20_f6e06681",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ed0e96f0_3be4df03",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
         "patchSetId": 1
@@ -107,6 +203,24 @@
       "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "718c1d41_867d997b",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-21T20:47:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed0e96f0_3be4df03",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
