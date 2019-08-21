@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c508b88b_8c3b0a0c",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-21T06:47:09Z",
+      "side": 1,
+      "message": "I believe that it\u0027d probably reasonable to support nested target contexts. This restriction disallows applications to create a call flow with nested module structures.\n\ne.g.,\n```\ndef ProcessReq(req, ...):\n  with target_context(ChOps.Task, job_name\u003d\u0027x\u0027):\n    handler \u003d findHandler(req)\n\n    # This invokes ProcessBuild(), ProcessRPC(), etc...\n    result \u003d handler()\n    http_status.incr(fields\u003d{\"result\": \"result\")\n\ndef ProcessBuild(req, ...):\n  # This will raise an exception, AssertionError.\n  with target_context(Luci.Build, builder\u003dreq.builder, ...):\n    result \u003d run_business_logic()\n    build_completed.incr(fields\u003d{\"result\": result})\n```\n\nHow about declaring state._thread_local.target_context as a dict, where\n- the key is the target type, and\n- the value is a stack of target objects?\n\nFor example,\n\n```\ndef target_context(cls, **kwargs):\n  target_objs \u003d state._thread_local.target_context.setdefault(cls, [])\n  try:\n    target_objs.append(cls(**kwargs))\n    yield True\n  finally:\n    target_objs.pop()\n```",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 59
+      },
+      "revId": "1d617574846a842283eff04f8af29040767c2644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
