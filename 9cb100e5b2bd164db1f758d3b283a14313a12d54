@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "393b975d_34446bbe",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-21T17:50:05Z",
+      "side": 1,
+      "message": "On first read it\u0027s not obvious what `start` is exactly - could the variable name be more specific - maybe like startIndex?",
+      "range": {
+        "startLine": 96,
+        "startChar": 10,
+        "endLine": 96,
+        "endChar": 15
+      },
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "41c7a0ed_4ff8b024",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-21T17:50:05Z",
+      "side": 1,
+      "message": "Is this tested?",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7c7b7c20_f6e06681",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-21T17:50:05Z",
+      "side": 1,
+      "message": "Same for these two re: testing",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ed0e96f0_3be4df03",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-21T17:50:05Z",
+      "side": 1,
+      "message": "Could you also add a TODO around using a helper function to modify query params? (similar to the TODO in the CL I saw yesterday)",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
