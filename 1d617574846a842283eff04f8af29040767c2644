@@ -22,6 +22,30 @@
       "revId": "1d617574846a842283eff04f8af29040767c2644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bed70fb7_9325ad7d",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/interface.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-21T09:06:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c508b88b_8c3b0a0c",
+      "range": {
+        "startLine": 113,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 59
+      },
+      "revId": "1d617574846a842283eff04f8af29040767c2644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
