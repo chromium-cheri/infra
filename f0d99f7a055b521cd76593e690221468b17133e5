@@ -187,6 +187,30 @@
       "revId": "f0d99f7a055b521cd76593e690221468b17133e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1737ff5a_d399067d",
+        "filename": "go/src/infra/tricium/functions/commitcheck/commitcheck.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-08-21T14:55:59Z",
+      "side": 1,
+      "message": "I\u0027m OK with that. FWIW in the Chromium repo people use mostly \"Bug:\" but also \"BUG\u003d\"; both are \"accepted\" although \"Bug:\" is the default that\u0027s used when you use `git cl upload`.",
+      "parentUuid": "000293f1_6e3f2c6e",
+      "range": {
+        "startLine": 56,
+        "startChar": 40,
+        "endLine": 56,
+        "endChar": 43
+      },
+      "revId": "f0d99f7a055b521cd76593e690221468b17133e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
