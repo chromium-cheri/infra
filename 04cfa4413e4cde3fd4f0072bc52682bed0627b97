@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c3a99f41_0342c331",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/skylab/skylab.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-08-21T19:11:13Z",
+      "side": 1,
+      "message": "Do we want to explicitly prohibit specifying luci_project, log_location and qs_account in the tags field? Otherwise, two versions might be added potentially resulting in strange behavior.",
+      "range": {
+        "startLine": 143,
+        "startChar": 0,
+        "endLine": 143,
+        "endChar": 58
+      },
+      "revId": "04cfa4413e4cde3fd4f0072bc52682bed0627b97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
