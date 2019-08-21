@@ -140,6 +140,7 @@ func swarmingTags(cmd *worker.Command, conf *config.Config_SkylabWorker, params 
 	if qa := params.GetScheduling().GetQuotaAccount(); qa != "" {
 		tags = append(tags, "qs_account:"+qa)
 	}
+	tags = append(tags, params.GetDecorations().GetTags()...)
 	return tags
 }
 
