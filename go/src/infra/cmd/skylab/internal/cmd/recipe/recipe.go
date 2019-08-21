@@ -23,6 +23,8 @@ type Args struct {
 	SuiteNames []string
 	TestNames  []string
 	Model      string
+	// This Image argument is interpreted as a ChromeOS image version, and used
+	// to construct both a provisionable dimension and test metadata url.
 	Image      string
 	Board      string
 	// Pool specifies the device pool to use. For managed pools, it can be
@@ -39,6 +41,7 @@ type Args struct {
 	MaxRetries                 int
 	Priority                   int64
 	Tags                       []string
+	ProvisionLabels []string
 }
 
 // Request constructs a cros_test_platform request from the given arguments.
@@ -155,4 +158,33 @@ var nonstandardPoolNames = map[string]test_platform.Request_Params_Scheduling_Ma
 	"continuous":    test_platform.Request_Params_Scheduling_MANAGED_POOL_CONTINUOUS,
 	"arc-presubmit": test_platform.Request_Params_Scheduling_MANAGED_POOL_ARC_PRESUBMIT,
 	"quota":         test_platform.Request_Params_Scheduling_MANAGED_POOL_QUOTA,
+}
+
+func toSoftwareDependency(provisionableLabel string) (*test_platform.Request_Params_SoftwareDependency, error) {
+	parts := strings.Split(provisionableLabel, ":")
+	if len(parts) != 2 {
+		return nil, errors.Reason("invalid provisionable label %s", provisionableLabel).Err()
+	}
+	prefix := parts[0]
+	value := parts[1]
+	dep := &test_platform.Request_Params_SoftwareDependency{}
+	switch prefix {
+	// These prefixes are interpreted by autotest's provisioning behavior;
+	// they are defined in the autotest repo, at utils/labellib.py
+	case "cros-version":
+		dep.Dep = &test_platform.Request_Params_SoftwareDependency_ChromeosBuild{
+			ChromeosBuild: value,
+		}
+	case "fwro-version":
+		dep.Dep = &test_platform.Request_Params_SoftwareDependency_RoFirmwareBuild{
+			RoFirmwareBuild: value,
+		}
+	case "fwrw-version":
+		dep.Dep = &test_platform.Request_Params_SoftwareDependency_RwFirmwareBuild{
+			RwFirmwareBuild: value,
+		}
+	default:
+		return nil, errors.Reason("invalid provisionable label prefix %s", prefix).Err()
+	}
+	return dep, nil
 }
