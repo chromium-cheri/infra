@@ -78,6 +78,7 @@ class _Justification(object):
   def __init__(self):
     self._score = 0
     self._hints = defaultdict(int)
+    self._failed_targets = set()
 
   @property
   def score(self):
@@ -90,7 +91,8 @@ class _Justification(object):
                     score,
                     num_file_name_occurrences,
                     changed_line_numbers=None,
-                    check_dependencies=False):
+                    check_dependencies=False,
+                    failed_targets=None):
     """Adds a suspected file change.
 
     Args:
@@ -104,6 +106,7 @@ class _Justification(object):
           failure log and git blame.
       check_dependencies: Boolean representing if file_path_in_log is from
           dependencies found by ninja.
+      failed_targets: the targets that depend on this file.)
     """
     if num_file_name_occurrences == 1:
       changed_src_file_path = os.path.basename(changed_src_file_path)
@@ -129,9 +132,20 @@ class _Justification(object):
       self._score += score
       self._hints[hint] += score
 
-  def AddDEPSRoll(self, change_action, dep_path, dep_repo_url, dep_new_revision,
-                  dep_old_revision, file_path_in_log, score,
-                  changed_line_numbers, roll_file_change_type):
+    if failed_targets:
+      self._failed_targets.update(failed_targets)
+
+  def AddDEPSRoll(self,
+                  change_action,
+                  dep_path,
+                  dep_repo_url,
+                  dep_new_revision,
+                  dep_old_revision,
+                  file_path_in_log,
+                  score,
+                  changed_line_numbers,
+                  roll_file_change_type,
+                  failed_targets=None):
     if dep_old_revision is not None and dep_new_revision is not None:
       url_to_changes_in_roll = '%s/+log/%s..%s?pretty=fuller' % (
           dep_repo_url, dep_old_revision[:12], dep_new_revision[:12])
@@ -161,11 +175,17 @@ class _Justification(object):
     self._hints[hint] = score
     self._score += score
 
+    if failed_targets:
+      self._failed_targets.update(failed_targets)
+
   def ToDict(self):
-    return {
+    result = {
         'score': self._score,
         'hints': self._hints,
     }
+    if self._failed_targets:
+      result['failed_targets'] = sorted(self._failed_targets),
+    return result
 
 
 def _CheckFile(touched_file,
@@ -175,7 +195,8 @@ def _CheckFile(touched_file,
                line_numbers,
                repo_info,
                suspected_revision,
-               check_dependencies=False):
+               check_dependencies=False,
+               failed_targets=None):
   """Checks if the given files are related and updates the justification.
 
   Args:
@@ -190,6 +211,8 @@ def _CheckFile(touched_file,
     suspected_revision (str): Git hash revision of the suspected CL.
     check_dependencies (bool): A boolean indicating if file_path_in_log is
         from dependencies given by ninja output.
+    failed_targets(list of str): The names of the failed targets whose deps we
+        are checking the touched file against.
   """
   change_type = touched_file.change_type
 
@@ -210,10 +233,15 @@ def _CheckFile(touched_file,
       score = 1
 
     if score:
-      justification.AddFileChange('modified', changed_src_file_path,
-                                  file_path_in_log, score,
-                                  file_name_occurrences.get(file_name),
-                                  changed_line_numbers, check_dependencies)
+      justification.AddFileChange(
+          'modified',
+          changed_src_file_path,
+          file_path_in_log,
+          score,
+          file_name_occurrences.get(file_name),
+          changed_line_numbers,
+          check_dependencies,
+          failed_targets=failed_targets)
 
   if change_type in (ChangeType.ADD, ChangeType.COPY, ChangeType.RENAME):
     changed_src_file_path = touched_file.new_path
@@ -232,7 +260,8 @@ def _CheckFile(touched_file,
           file_path_in_log,
           score,
           file_name_occurrences.get(file_name),
-          check_dependencies=check_dependencies)
+          check_dependencies=check_dependencies,
+          failed_targets=failed_targets)
 
   if change_type in (ChangeType.DELETE, ChangeType.RENAME):
     changed_src_file_path = touched_file.old_path
@@ -251,7 +280,8 @@ def _CheckFile(touched_file,
           file_path_in_log,
           score,
           file_name_occurrences.get(file_name),
-          check_dependencies=check_dependencies)
+          check_dependencies=check_dependencies,
+          failed_targets=failed_targets)
 
 
 def _GetChangeTypeAndCulpritCommit(file_path_in_log, changes_between_revisions):
@@ -341,7 +371,8 @@ def _GetChangedLinesForDependencyRepo(roll, file_path_in_log, line_numbers):
 def _CheckFileInDependencyRolls(file_path_in_log,
                                 rolls,
                                 justification,
-                                line_numbers=None):
+                                line_numbers=None,
+                                failed_targets=None):
   """Checks if the file is in a dependency roll and updates the justification.
 
   Args:
@@ -397,10 +428,10 @@ def _CheckFileInDependencyRolls(file_path_in_log,
       change_action = 'deleted'
       score = 5
 
-    justification.AddDEPSRoll(change_action, dep_path, roll['repo_url'],
-                              roll['new_revision'], roll['old_revision'],
-                              file_path_in_log[len(dep_path + '/'):], score,
-                              changed_lines, roll_file_change_type)
+    justification.AddDEPSRoll(
+        change_action, dep_path, roll['repo_url'], roll['new_revision'],
+        roll['old_revision'], file_path_in_log[len(dep_path + '/'):], score,
+        changed_lines, roll_file_change_type, failed_targets)
 
 
 def CheckFiles(failure_signal, change_log, deps_info, check_dependencies=False):
@@ -452,7 +483,7 @@ def CheckFiles(failure_signal, change_log, deps_info, check_dependencies=False):
         for touched_file in change_log.touched_files:
           _CheckFile(touched_file, dependency, justification,
                      file_name_occurrences, None, repo_info,
-                     change_log.revision, True)
+                     change_log.revision, True, failed_edge.get('output_nodes'))
 
         _CheckFileInDependencyRolls(dependency, rolls, justification, [])
   if not justification.score:
@@ -482,7 +513,11 @@ def SaveFailureToMap(cl_failure_map, new_suspected_cl_dict, step_name,
   if test_name:
     cl_failure_map[cl_key].failures[step_name].append(test_name)
   else:
-    cl_failure_map[cl_key].failures[step_name] = []
+    cl_failure_map[cl_key].failures.setdefault(step_name, [])
+
+  if 'failed_targets' in new_suspected_cl_dict:
+    cl_failure_map[cl_key].failures[step_name].extend(
+        new_suspected_cl_dict['failed_targets'] or [])
   # Ignores the case where in the same build for the same cl,
   # we have different scores.
   # Not sure if we need to handle it since it should be rare.
