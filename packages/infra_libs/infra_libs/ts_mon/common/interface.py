@@ -31,6 +31,8 @@ Library usage:
     c.increment()
 """
 
+import collections
+import contextlib
 import datetime
 import logging
 import random
@@ -38,6 +40,7 @@ import threading
 import time
 import traceback
 
+from google.protobuf import message
 from infra_libs.ts_mon.common import errors
 from infra_libs.ts_mon.common import metric_store
 from infra_libs.ts_mon.protos import metrics_pb2
@@ -89,6 +92,13 @@ class State(object):
     # on Appengine because it does its own thing.
     self.invoke_global_callbacks_on_flush = True
 
+    # Thread-local state.
+    self._thread_local = threading.local()
+    # The target context. Keys are target types. Values are stacks of target
+    # fields. Metrics with target types use these to get their target fields
+    # rather than the dicts that are passed in when setting or incrementing.
+    self._thread_local.target_context = collections.defaultdict(list)
+
   def reset_for_unittest(self):
     self.metrics = {}
     self.global_metrics = {}
@@ -98,6 +108,20 @@ class State(object):
     self.store.reset_for_unittest()
 
 state = State()
+
+
+@contextlib.contextmanager
+def target_context(target_fields):
+  """Sets and unsets a target context."""
+  assert isinstance(target_fields, message.Message), (
+      'Cannot set non-protobuf target context %r' % (target_fields,))
+  typ = type(target_fields)
+  stk = state._thread_local.target_context[typ]
+  try:
+    stk.append(target_fields)
+    yield True  # dummy value, not used by the caller
+  finally:
+    stk.pop()
 
 
 def flush():
@@ -133,7 +157,7 @@ def _generate_proto():
   proto = metrics_pb2.MetricsPayload()
 
   # Key: Target, value: MetricsCollection.
-  collections = {}
+  collections = {}  # pylint: disable=redefined-outer-name
 
   # Key: (Target, metric name) tuple, value: MetricsDataSet.
   data_sets = {}
@@ -181,7 +205,18 @@ def _generate_proto():
 
       if target not in collections:
         collections[target] = proto.metrics_collection.add()
-        target.populate_target_pb(collections[target])
+        if isinstance(target, tuple):
+          for f, v in zip(target[0].DESCRIPTOR.fields, target[1:]):
+            if isinstance(v, bool):
+              collections[target].root_labels.add(key=f.name, bool_value=v)
+            elif isinstance(v, (int, long)):
+              collections[target].root_labels.add(key=f.name, int64_value=v)
+            elif isinstance(v, basestring):
+              collections[target].root_labels.add(key=f.name, string_value=v)
+            else:
+              raise NotImplementedError()
+        else:
+          target.populate_target_pb(collections[target])
       collection = collections[target]
 
       key = (target, metric.name)
