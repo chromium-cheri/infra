@@ -16,6 +16,24 @@
       "revId": "eee74e0036c957bd327b4dd977ab73e2389c35f4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d62993c_da58debd",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/autotest.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-21T13:21:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fb63dca_7e84f5a0",
+      "revId": "eee74e0036c957bd327b4dd977ab73e2389c35f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
