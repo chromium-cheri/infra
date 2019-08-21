@@ -52,6 +52,24 @@
       "revId": "b50100ed2afed702720c0f7d112aadf4205044d7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4c7f0bce_319abbd5",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-issue-list/mr-issue-list.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 406,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-21T21:04:53Z",
+      "side": 1,
+      "message": "): Good to know! Filed a bug to track this: https://crbug.com/monorail/6221",
+      "parentUuid": "9e5d85ee_68bbbae0",
+      "revId": "b50100ed2afed702720c0f7d112aadf4205044d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
