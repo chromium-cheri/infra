@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "45e45e63_395425e2",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/interface_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-21T13:00:33Z",
+      "side": 1,
+      "message": "This unit test could be split into two, as there are two different checks.\n\n```\ndef test_stacked_target_context(self):\n  ...\n  with interface.target_context(typ(s\u003d\u0027x\u0027)):\n    self.assert(\u0027x\u0027, stk[-1].s)\n    with interface.target_context(typ(s\u003d\u0027y\u0027)):\n      self.assert(\u0027y\u0027, stk[-1].s)\n    self.assert(\u0027x\u0027, stl[-1].s)\n\ndef test_target_context_with_non_proto_message_type(self):\n  with self.assertRaises(AssertionError):\n    with interface.target_context({\u0027abc\u0027: 123})\n      pass\n```",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "28159863845d420209abd14af3ba05d91942f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b608c303_dbbe7ba6",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-21T13:00:33Z",
+      "side": 1,
+      "message": "This unit test is to verify the output of _get_target_context() when the metric was created without a target type.\n\nUnit tests are expected to test public methods only, and I\u0027m not sure if its reasonable to have unit tests for _get_target_context(). Could this unit test rewritten to verify the output Metric.get(), depending on the target context and type?\n\ne.g.,\n\ndef test_without_target_type(self):\n  m \u003d metrics.CounterMetric(\u0027test\u0027, \u0027test\u0027, None)\n  ct \u003d MyTarget(x\u003d1, y\u003d2)\n\n  interface.state.store.set(m.name, m.fields, None, 1)\n  interface.state.store.set(m.name, m.fields, ct, 2)\n\n  with target_context(ct):\n    # Because m was created without target_type,\n    # m.get() should still return 1, not 2.\n    self.assertEqual(m.get(), 1)\n\ndef test_with_target_type(self):\n  m \u003d metrics.CounterMetric(\u0027test\u0027, \u0027test\u0027, target_type\u003dMyTarget)\n  ct \u003d MyTarget(x\u003d1, y\u003d2)\n\n  interface.state.store.set(m.name, m.fields, None, 1)\n  interface.state.store.set(m.name, m.fields, ct, 2)\n\n  with target_context(ct):\n    self.assertEqual(m.get(), 2)\n\ndef test_with_target_type_but_no_context(self):\n  m \u003d metrics.CounterMetric(\u0027test\u0027, \u0027test\u0027, target_type\u003dMyTarget)\n  with self.assertRaise(AssertionError):\n    m.increment_by(1)",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 54
+      },
+      "revId": "28159863845d420209abd14af3ba05d91942f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
