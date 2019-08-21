@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "c7c71c7e_72af5ca7",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-21T20:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a56fb7d_5c8373b3",
+      "range": {
+        "startLine": 19,
+        "startChar": 4,
+        "endLine": 19,
+        "endChar": 16
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6a05a266_ca51dafd",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
         "patchSetId": 4
@@ -45,6 +69,30 @@
       "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3db9ba78_636c028c",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-21T20:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6a05a266_ca51dafd",
+      "range": {
+        "startLine": 25,
+        "startChar": 13,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "f4af43a0_309e1aaa",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-21T20:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5965141a_a22db5dc",
+      "range": {
+        "startLine": 35,
+        "startChar": 56,
+        "endLine": 35,
+        "endChar": 87
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "598e21be_687dd35c",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
         "patchSetId": 4
@@ -91,6 +163,30 @@
       "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "32a0c4a6_1bb83249",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-21T20:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "598e21be_687dd35c",
+      "range": {
+        "startLine": 48,
+        "startChar": 0,
+        "endLine": 48,
+        "endChar": 59
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -117,6 +213,30 @@
     },
     {
       "key": {
+        "uuid": "13d322a5_0a1c1aff",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-21T20:57:18Z",
+      "side": 1,
+      "message": "Done. -bb not currently default, and even if it were default, users can still override.",
+      "parentUuid": "54ea0e44_8789afba",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ac446d76_334cd294",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
         "patchSetId": 4
@@ -137,6 +257,30 @@
       "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6ec79216_b8929024",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-21T20:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac446d76_334cd294",
+      "range": {
+        "startLine": 94,
+        "startChar": 8,
+        "endLine": 94,
+        "endChar": 17
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -163,6 +307,30 @@
     },
     {
       "key": {
+        "uuid": "c8ffcb9a_078442cc",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-21T20:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c126bf69_49b03c19",
+      "range": {
+        "startLine": 98,
+        "startChar": 13,
+        "endLine": 98,
+        "endChar": 14
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "e98983cc_54f1e1f3",
         "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
         "patchSetId": 4
@@ -183,6 +351,30 @@
       "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6879c83d_b61d63ac",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/recipe/recipe.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-21T20:57:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e98983cc_54f1e1f3",
+      "range": {
+        "startLine": 25,
+        "startChar": 1,
+        "endLine": 25,
+        "endChar": 96
+      },
+      "revId": "8b88ee50abf6e914dbb3a41bde989c26612732ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
