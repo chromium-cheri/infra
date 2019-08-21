@@ -13,7 +13,9 @@ import (
 	"time"
 
 	"github.com/golang/protobuf/jsonpb"
+	"github.com/golang/protobuf/proto"
 	structpb "github.com/golang/protobuf/ptypes/struct"
+	"go.chromium.org/chromiumos/infra/proto/go/test_platform/builder_properties"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/skylab_tool"
 	"go.chromium.org/chromiumos/infra/proto/go/test_platform/steps"
 	"go.chromium.org/luci/auth/client/authcli"
@@ -28,25 +30,9 @@ import (
 )
 
 func buildbucketRun(ctx context.Context, args recipe.Args, env site.Environment, authFlags authcli.Flags, jsonOut bool, w io.Writer) error {
-	req, err := recipe.Request(args)
+	properties, err := builderPropertiesForRequest(args)
 	if err != nil {
 		return err
-	}
-
-	// Do a JSON roundtrip to turn req (a proto) into a structpb.
-	m := jsonpb.Marshaler{}
-	jsonStr, err := m.MarshalToString(req)
-	if err != nil {
-		return err
-	}
-	reqStruct := &structpb.Struct{}
-	if err := jsonpb.UnmarshalString(jsonStr, reqStruct); err != nil {
-		return err
-	}
-
-	recipeStruct := &structpb.Struct{}
-	recipeStruct.Fields = map[string]*structpb.Value{
-		"request": {Kind: &structpb.Value_StructValue{StructValue: reqStruct}},
 	}
 
 	bbReq := &buildbucket_pb.ScheduleBuildRequest{
@@ -55,7 +41,7 @@ func buildbucketRun(ctx context.Context, args recipe.Args, env site.Environment,
 			Bucket:  env.BuildbucketBucket,
 			Builder: env.BuildbucketBuilder,
 		},
-		Properties: recipeStruct,
+		Properties: properties,
 	}
 
 	bClient, err := bbClient(ctx, env, authFlags)
@@ -80,6 +66,35 @@ func buildbucketRun(ctx context.Context, args recipe.Args, env site.Environment,
 	fmt.Fprintf(w, "Created request at %s\n", bbURL(env, build.Id))
 
 	return nil
+}
+
+func builderPropertiesForRequest(args recipe.Args) (*structpb.Struct, error) {
+	req, err := recipe.Request(args)
+	if err != nil {
+		return nil, err
+	}
+
+	properties := &builder_properties.CrosTestPlatformBuilderProperties{
+		Execute: &builder_properties.CrosTestPlatformBuilderProperties_Request{Request: req},
+	}
+
+	return messageToStruct(properties)
+}
+
+func messageToStruct(message proto.Message) (*structpb.Struct, error) {
+	// Do a JSONPB roundtrip to turn message into a structpb.
+	m := jsonpb.Marshaler{}
+	jsonStr, err := m.MarshalToString(message)
+	if err != nil {
+		return nil, err
+	}
+
+	s := &structpb.Struct{}
+	if err := jsonpb.UnmarshalString(jsonStr, s); err != nil {
+		return nil, err
+	}
+
+	return s, nil
 }
 
 func bbClient(ctx context.Context, env site.Environment, authFlags authcli.Flags) (buildbucket_pb.BuildsClient, error) {
