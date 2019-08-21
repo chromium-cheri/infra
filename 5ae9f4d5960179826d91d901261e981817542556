@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "29073e12_be30b2de",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/buildbucket.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-21T13:34:50Z",
+      "side": 1,
+      "message": "nit: These newlines are extraneous. The function is short (good) and the trailing curly bracket already visually separates blocks nicely.",
+      "revId": "5ae9f4d5960179826d91d901261e981817542556",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
