@@ -22,6 +22,30 @@
       "revId": "d8901279a8920461b624e0cb47e8def05bfff99f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a4074ea0_d197834e",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/my_target.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-21T05:50:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41cac507_b60044ba",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "d8901279a8920461b624e0cb47e8def05bfff99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
