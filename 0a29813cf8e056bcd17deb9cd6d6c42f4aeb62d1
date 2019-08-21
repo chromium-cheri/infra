@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "e3649ab2_b481513d",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/cron/cron.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-08-21T21:19:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b6eba8_3fbcc520",
+      "revId": "0a29813cf8e056bcd17deb9cd6d6c42f4aeb62d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d1bf2c6e_5e81ac66",
         "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
         "patchSetId": 3
@@ -30,6 +48,30 @@
       "writtenOn": "2019-08-21T15:56:07Z",
       "side": 1,
       "message": "still not sure how expensive this call is and whether it matters if we\u0027re hitting it again",
+      "range": {
+        "startLine": 95,
+        "startChar": 17,
+        "endLine": 95,
+        "endChar": 36
+      },
+      "revId": "0a29813cf8e056bcd17deb9cd6d6c42f4aeb62d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48173871_a4ddf3c4",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/tracker.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1142534
+      },
+      "writtenOn": "2019-08-21T21:19:59Z",
+      "side": 1,
+      "message": "Currently it\u0027s about 4000ms for 1000+ bots.",
+      "parentUuid": "d1bf2c6e_5e81ac66",
       "range": {
         "startLine": 95,
         "startChar": 17,
