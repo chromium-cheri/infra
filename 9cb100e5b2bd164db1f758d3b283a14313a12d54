@@ -25,6 +25,40 @@
     },
     {
       "key": {
+        "uuid": "aad56622_37e37df5",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-21T18:27:33Z",
+      "side": 1,
+      "message": "There should be a minimum of 0 for the new start.  If the user is on start\u003d10, then the prev link should have start\u003d0 rather than start\u003d-90.",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bdc6e488_78d114b3",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-21T18:27:33Z",
+      "side": 1,
+      "message": "Changing the URL parameter start\u003d0 to 1, 2, 3, etc. keeps giving the same results as if start\u003d0.  However, I think the problem is with the ListIssues API handler rather than in this code.",
+      "revId": "9cb100e5b2bd164db1f758d3b283a14313a12d54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "41c7a0ed_4ff8b024",
         "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
         "patchSetId": 1
