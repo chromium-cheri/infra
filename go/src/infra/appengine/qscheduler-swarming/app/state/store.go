@@ -167,8 +167,11 @@ func (s *Store) RunOperationInTransaction(ctx context.Context, op types.Operatio
 
 const stateEntityKind = "qschedulerStateEntity"
 
-// datastoreEntity is the datastore entity used to store state for a given
-// qscheduler pool, in a few protobuf binaries.
+// datastoreEntity is the datastore entity used to store a pointer to the state
+// entities for a given qscheduler pool. This entity is updated transactionally.
+//
+// Note: For legacy reasons, this entity also contains fields related to state
+// data itself; these will be unused once store is fully migrated to graph
 type datastoreEntity struct {
 	_kind string `gae:"$kind,qschedulerStateEntity"`
 
@@ -179,15 +182,33 @@ type datastoreEntity struct {
 
 	// SchedulerDataZL is the the qslib/scheduler.Scheduler object serialized to
 	// protobuf binary format and then zlib-compressed.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
 	SchedulerDataZL []byte `gae:",noindex"`
 
 	// ReconcilerData is the qslib/reconciler.State object serialized to protobuf
 	// binary format.
+	//
+	// TODO(akeshet): Deprecate this field once store is migrated to use graph
+	// entities.
 	ReconcilerData []byte `gae:",noindex"`
 
-	// ConfigData is the SchedulerPoolConfig object, serialized to protobuf
-	// binary format.
+	// ConfigData deprecated; field exists only for backward compatibility with
+	// previously serialized datastore entities.
 	ConfigData []byte `gae:",noindex"`
+
+	// Generation is a counter that is incremented each time the datastoreEntity
+	// is written.
+	Generation int64 `gae:",noindex"`
+
+	// StateNodeIDs is a list of state node IDs that hold the serialized state.
+	StateNodeIDs []string `gae:",noindex"`
+
+	// UseStateNodes indicates whether state data should be read from state nodes,
+	// or from the data stored in datastoreEntity; this will be used for
+	// migration purposes.
+	UseStateNodes bool `gae:",noindex"`
 }
 
 // operationRunner returns a read-modify-write function for an operation.
