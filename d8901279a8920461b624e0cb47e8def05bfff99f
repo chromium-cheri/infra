@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "41cac507_b60044ba",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/my_target.proto",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-21T00:38:50Z",
+      "side": 1,
+      "message": "Could this be written in proto3?\n\nI believe that this sample proto will be referenced as an example, and I\u0027d like to encourage engineers to write the monitoring schema in proto3.",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 1
+      },
+      "revId": "d8901279a8920461b624e0cb47e8def05bfff99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
