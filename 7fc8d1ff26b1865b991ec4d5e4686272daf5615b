@@ -22,6 +22,30 @@
       "revId": "7fc8d1ff26b1865b991ec4d5e4686272daf5615b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d26a22f7_310f532a",
+        "filename": "appengine/monorail/static_src/elements/framework/mr-keystrokes/mr-keystrokes.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-21T23:45:20Z",
+      "side": 1,
+      "message": "So far we\u0027ve been going with always use .js for local files and use plain names for imports from node_modules. ie: \u0027lit-element\u0027. \n\nThere\u0027s a few places in the code where we forgot to add a .js at some point or another, because Webpack still resolves this properly, so I\u0027ve been changing this whenever I see it.",
+      "parentUuid": "cb210b99_2618dd51",
+      "range": {
+        "startLine": 13,
+        "startChar": 49,
+        "endLine": 13,
+        "endChar": 52
+      },
+      "revId": "7fc8d1ff26b1865b991ec4d5e4686272daf5615b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
