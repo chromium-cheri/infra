@@ -38,7 +38,7 @@ const (
 	dictPath         = "dictionary.txt"
 )
 
-// state is the comment processing state machine.
+// state represents whether we're in a comment as we go through the file
 type state int
 
 const (
@@ -74,7 +74,7 @@ var (
 	// TODO(qyearsley): Pass around a dict instead of using a global variable.
 	dict map[string][]string
 
-	// Selects words i.e. consecutive letters and numbers
+	// Selects words, i.e. consecutive letters and numbers.
 	justWord = regexp.MustCompile(`[a-zA-Z0-9'-]+`)
 
 	// Patterns that indicate we don't want to flag misspellings. To prevent
@@ -191,7 +191,7 @@ func (s *state) processCommentWord(word string, patterns *commentFormat,
 			i += analyzeWords(string(word[i:]), "", lineno, startIdx+i, path, comments)
 		case (*s == blockComment && i+len(patterns.BlockEnd) <= len(word) &&
 			string(word[i:i+len(patterns.BlockEnd)]) == patterns.BlockEnd):
-			// Currently in block comment and found end of block comment character.
+			// Found end of block comment.
 			*s = noComment
 			i += len(patterns.BlockEnd)
 		case *s == blockComment:
@@ -246,7 +246,9 @@ func analyzeWords(commentWord, stopPattern string,
 	// There are places where checking spelling leads to relatively high
 	// false positives: URLs, email addresses, and TODO notes. In these
 	// cases, just skip the word.
-	if urlPattern.MatchString(commentWord) || emailPattern.MatchString(commentWord) || todoPattern.MatchString(commentWord) {
+	if urlPattern.MatchString(commentWord) ||
+		emailPattern.MatchString(commentWord) ||
+		todoPattern.MatchString(commentWord) {
 		return stopIdx
 	}
 
@@ -256,14 +258,15 @@ func analyzeWords(commentWord, stopPattern string,
 	for _, wordToCheckSplit := range splitComment(commentWord) {
 		wordToCheck := wordToCheckSplit.word
 
-		// Words that are all upper-case are likely to be initialisms,
-		// which are more likely to be false positives because they usually
-		// aren't real words, and may be constant identifiers.
+		// Words that are all upper-case are likely to be initialisms, which
+		// are more likely to be false positives because they usually aren't
+		// real words.
 		if wordToCheck == strings.ToUpper(wordToCheck) {
 			continue
 		}
 
-		// Check if the word is in the ignore list (even if camelcased).
+		// Check if the word is in the ignore list (even if it is a camel-case
+		// word with sub-words.
 		if inSlice(strings.ToLower(wordToCheck), ignoredWords) {
 			continue
 		}
@@ -272,8 +275,8 @@ func analyzeWords(commentWord, stopPattern string,
 		for _, currentWordSegment := range splitCamelCase(wordToCheck) {
 			word := currentWordSegment.word
 			if fixes, ok := dict[strings.ToLower(word)]; ok && !inSlice(word, ignoredWords) {
-				if c := buildMisspellingComment(word, fixes,
-					startIdx+wordToCheckSplit.startIndex+currentWordSegment.startIndex, lineno, path); c != nil {
+				misspellingStartIdx := startIdx + wordToCheckSplit.startIndex + currentWordSegment.startIndex
+				if c := buildMisspellingComment(word, fixes, misspellingStartIdx, lineno, path); c != nil {
 					*comments = append(*comments, c)
 				}
 			}
@@ -283,7 +286,7 @@ func analyzeWords(commentWord, stopPattern string,
 	return stopIdx
 }
 
-// Helper function to convert misspelling information into a Tricium comment.
+// buildMisspellingComment constructs a Tricium comment.
 func buildMisspellingComment(misspelling string, fixes []string, startIdx, lineno int, path string) *tricium.Data_Comment {
 	// If there is more than one fix and the last character of the last element
 	// of fixes doesn't have a comma, the word has a reason to be disabled.
@@ -293,7 +296,9 @@ func buildMisspellingComment(misspelling string, fixes []string, startIdx, linen
 		return nil
 	}
 
-	// Get rid of trailing comma in last fix.
+	// The last fix string has a trailing comma because that's how it is in the
+	// dictionary, so we remove it here. Note: this could be changed so that
+	// it's removed when building the dictionary.
 	fixes[len(fixes)-1] = strings.Replace(fixes[len(fixes)-1], ",", "", -1)
 	log.Printf("ADDING %q with fixes: %q\n", misspelling, fixes)
 
@@ -317,8 +322,10 @@ func buildMisspellingComment(misspelling string, fixes []string, startIdx, linen
 	}
 
 	return &tricium.Data_Comment{
-		Path:        path,
-		Message:     fmt.Sprintf("%q is a possible misspelling of %s.", misspelling, fixesMessage(fixes)),
+		Path: path,
+		Message: fmt.Sprintf(
+			"%q is a possible misspelling of %s.",
+			misspelling, fixesMessage(fixes)),
 		Category:    "SpellChecker",
 		StartLine:   int32(lineno),
 		EndLine:     int32(lineno),
@@ -441,6 +448,7 @@ func loadCommentsJSONFile() map[string]*commentFormat {
 	return commentsMap
 }
 
+// openFileOrDie opens a file, exiting on failure.
 func openFileOrDie(path string) *os.File {
 	f, err := os.Open(path)
 	if err != nil {
@@ -449,13 +457,14 @@ func openFileOrDie(path string) *os.File {
 	return f
 }
 
+// closeFileOrDie closes a file and exits on failure.
 func closeFileOrDie(f *os.File) {
 	if err := f.Close(); err != nil {
 		log.Fatalf("Failed to close file: %v", err)
 	}
 }
 
-// Checks whether a word is in a slice of strings (case-insensitive).
+// inSlice checks whether a word is in a slice of strings (case-insensitive).
 func inSlice(word string, arr []string) bool {
 	for _, w := range arr {
 		if strings.EqualFold(w, word) {
@@ -465,8 +474,8 @@ func inSlice(word string, arr []string) bool {
 	return false
 }
 
-// Splits a string, which may be delimited by punctuation but not whitespace,
-// into individual words.
+// splitComment splits a string, which may be delimited by punctuation but not
+// whitespace, into individual words.
 func splitComment(commentWord string) []wordSegment {
 	var segments []wordSegment
 	for _, wordIndex := range justWord.FindAllStringIndex(commentWord, -1) {
@@ -476,7 +485,7 @@ func splitComment(commentWord string) []wordSegment {
 	return segments
 }
 
-// Splits a camel-cased word into individual words.
+// splitCamelCase splits a camel-cased word into individual words.
 func splitCamelCase(word string) []wordSegment {
 	var segments []wordSegment
 	wordStart := 0
