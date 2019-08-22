@@ -74,9 +74,11 @@ var (
 	// TODO(qyearsley): Pass around a dict instead of using a global variable.
 	dict map[string][]string
 
-	// Selects non-punctuation characters. This is used to split strings that
-	// may contain comment start or end patterns.
-	nonPunct = regexp.MustCompile(`[^[:punct:]]+`)
+	// Selects word characters and other characters that shouldn't split words.
+	// Note that apostrophes and dashes can be considered part of words, as
+	// well as non-ASCII word characters, e.g. é, ç, 윤, 白, etc.
+	// See https://golang.org/s/re2syntax for the regexp syntax reference.
+	nonPunct = regexp.MustCompile("[^!-&(-,./:-@[-`_{-~]+")
 
 	// Patterns that indicate we don't want to flag misspellings. To prevent
 	// false positives, we also match when there are prefixes or suffixes.
