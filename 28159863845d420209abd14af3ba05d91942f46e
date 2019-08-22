@@ -117,6 +117,30 @@
       "revId": "28159863845d420209abd14af3ba05d91942f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ec30373f_6b574f20",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-22T08:56:38Z",
+      "side": 1,
+      "message": "There doesn\u0027t have to be a guarantee because that isn\u0027t the responsibility of the metrics. We are testing the metrics, not the metric store.",
+      "parentUuid": "199ef222_db787b48",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 54
+      },
+      "revId": "28159863845d420209abd14af3ba05d91942f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
