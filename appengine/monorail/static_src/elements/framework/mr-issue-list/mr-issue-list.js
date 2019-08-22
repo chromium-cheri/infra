@@ -394,6 +394,10 @@ export class MrIssueList extends connectStore(LitElement) {
     super.update(changedProperties);
   }
 
+  get showEditControls() {
+    if (!selectionEnabled) return false;
+  }
+
   /**
    * Compute all columns available for a given issue list.
    */
