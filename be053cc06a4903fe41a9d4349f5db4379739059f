@@ -34,6 +34,24 @@
       "revId": "be053cc06a4903fe41a9d4349f5db4379739059f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c23cc7d_fa7849d9",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-08-22T20:05:42Z",
+      "side": 1,
+      "message": "You can do (\\p{L}\\d\u0027-_) ? I prefer a passlist than a block list.",
+      "parentUuid": "337868f8_ccc63d72",
+      "revId": "be053cc06a4903fe41a9d4349f5db4379739059f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
