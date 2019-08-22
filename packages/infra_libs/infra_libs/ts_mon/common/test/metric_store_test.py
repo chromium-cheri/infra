@@ -17,6 +17,7 @@ from infra_libs.ts_mon.common import errors
 from infra_libs.ts_mon.common import metric_store
 from infra_libs.ts_mon.common import metrics
 from infra_libs.ts_mon.common import targets
+from infra_libs.ts_mon.common.test import my_target_pb2
 
 
 class DefaultModifyFnTest(unittest.TestCase):
@@ -175,6 +176,12 @@ class MetricStoreTestBase(object):
         (('value2',), 43),
         (('value2',), 44),
     ], sorted(field_values))
+
+  def test_get_all(self):
+    self.store.set('foo', ('bar'), my_target_pb2.MyTarget(s='x'), 123)
+    got = next(self.store.get_all())
+    self.assertEqual(got[0], (my_target_pb2.MyTarget, False, 0, 'x'))
+    self.assertEqual(got[4], {'bar': 123})
 
   def test_set_enforce_ge(self):
     self.store.set('foo', ('value',), None, 42, enforce_ge=True)
