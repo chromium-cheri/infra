@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "99ce1b22_efc5ad41",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T23:06:34Z",
+      "side": 1,
+      "message": "nit: consider including a docstring here and in GenerateArrayQueryParameter now that these are public functions called by other services.",
+      "revId": "b657df978d1da2d775cd92992deb766657a20ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c8cd427c_b14358bb",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T23:06:34Z",
+      "side": 1,
+      "message": "nit: naming, ele_type --\u003e array_type ?\nelements -- array_elements / array_values ?",
+      "revId": "b657df978d1da2d775cd92992deb766657a20ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "1440efe1_3d5be72c",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T23:06:34Z",
+      "side": 1,
+      "message": "update description of parameters in docstring",
+      "revId": "b657df978d1da2d775cd92992deb766657a20ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d65a0c9f_f54794f9",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T23:06:34Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "b657df978d1da2d775cd92992deb766657a20ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "26416eb6_4f1bc9cd",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T23:06:34Z",
+      "side": 1,
+      "message": "Same as above",
+      "revId": "b657df978d1da2d775cd92992deb766657a20ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
