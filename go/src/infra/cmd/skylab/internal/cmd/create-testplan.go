@@ -96,7 +96,7 @@ func (c *createTestPlanRun) innerRun(a subcommands.Application, args []string, e
 	if err != nil {
 		return err
 	}
-	buildURL := client.bbURL(buildID)
+	buildURL := client.BuildURL(buildID)
 	fmt.Fprintf(a.GetErr(), "Created request at %s\n", buildURL)
 	return printScheduledTaskJSON(a.GetOut(), "cros_test_platform", fmt.Sprintf("%d", buildID), buildURL)
 }
