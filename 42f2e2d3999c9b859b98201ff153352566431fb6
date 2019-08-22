@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5982e70c_fd56bc95",
+        "filename": "appengine/findit/services/build_failure_analysis.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T00:02:42Z",
+      "side": 1,
+      "message": "nit: remove",
+      "range": {
+        "startLine": 109,
+        "startChar": 59,
+        "endLine": 109,
+        "endChar": 60
+      },
+      "revId": "42f2e2d3999c9b859b98201ff153352566431fb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
