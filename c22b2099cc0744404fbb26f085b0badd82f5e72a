@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "9ff64c2e_42ecfca8",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T16:28:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5058ed8a_25f8036d",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "c22b2099cc0744404fbb26f085b0badd82f5e72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8c8241f3_1cf6cc45",
         "filename": "appengine/findit/services/test/bigquery_helper_test.py",
         "patchSetId": 2
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "80da5078_27ac8a1c",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T16:28:02Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "parentUuid": "8c8241f3_1cf6cc45",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 24
+      },
+      "revId": "c22b2099cc0744404fbb26f085b0badd82f5e72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5d09e2fe_3ddac28a",
         "filename": "appengine/findit/services/test/bigquery_helper_test.py",
         "patchSetId": 2
@@ -68,6 +116,30 @@
       "revId": "c22b2099cc0744404fbb26f085b0badd82f5e72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d6789e7_87ff690e",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T16:28:02Z",
+      "side": 1,
+      "message": "From https://pypi.org/project/parameterized/ :\n\"The @mock.patch(...) decorator must come below the @parameterized(...), and the mocked parameters must come last.\"\n\nI am not sure why, it is a bit confusing. I was also thrown off at first.",
+      "parentUuid": "5d09e2fe_3ddac28a",
+      "range": {
+        "startLine": 503,
+        "startChar": 29,
+        "endLine": 503,
+        "endChar": 34
+      },
+      "revId": "c22b2099cc0744404fbb26f085b0badd82f5e72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
