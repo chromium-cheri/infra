@@ -16,6 +16,24 @@
       "revId": "6880ba1f48a4962c6a3761dce45d7f417a31df19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "46cc35e5_814e2a92",
+        "filename": "docker/docker_devices/cros/Dockerfile",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1170419
+      },
+      "writtenOn": "2019-08-22T19:43:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "391eb9f7_73c4caa5",
+      "revId": "6880ba1f48a4962c6a3761dce45d7f417a31df19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
