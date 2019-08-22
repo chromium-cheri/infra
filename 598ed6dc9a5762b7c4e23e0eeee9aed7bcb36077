@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5611dc84_b141a5fe",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T23:56:08Z",
+      "side": 1,
+      "message": "Not sure if reusing suspects is a good idea...",
+      "range": {
+        "startLine": 1183,
+        "startChar": 6,
+        "endLine": 1183,
+        "endChar": 14
+      },
+      "revId": "598ed6dc9a5762b7c4e23e0eeee9aed7bcb36077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f455eeb3_e9a30f83",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T23:56:08Z",
+      "side": 1,
+      "message": "I think these methods should be defined in project_api.py as well, and by default return empty results for those projects that don\u0027t enable heuristic analysis. Just to be safe and convenient for future projects.",
+      "range": {
+        "startLine": 159,
+        "startChar": 19,
+        "endLine": 159,
+        "endChar": 45
+      },
+      "revId": "598ed6dc9a5762b7c4e23e0eeee9aed7bcb36077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "866c634d_e4dbceef",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T23:56:08Z",
+      "side": 1,
+      "message": "what\u0027s the difference between this approach and defaultdict?",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "598ed6dc9a5762b7c4e23e0eeee9aed7bcb36077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
