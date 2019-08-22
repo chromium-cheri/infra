@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "680ecb43_bf99941d",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4e7a260_5f89baa9",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 30
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d9c09f80_f0cd09f7",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -45,6 +69,30 @@
       "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5bf4f73e_dba41ada",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c09f80_f0cd09f7",
+      "range": {
+        "startLine": 25,
+        "startChar": 16,
+        "endLine": 25,
+        "endChar": 17
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -71,6 +119,30 @@
     },
     {
       "key": {
+        "uuid": "124eddcf_0e54344e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "After running on staging, you were right to be concerned.\nThis function has now been changed to process results by batch and it was able to run.",
+      "parentUuid": "cf3e19ba_997f9e41",
+      "range": {
+        "startLine": 35,
+        "startChar": 34,
+        "endLine": 35,
+        "endChar": 46
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "88f61757_8882f736",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -94,6 +166,48 @@
     },
     {
       "key": {
+        "uuid": "4600a29c_bcfba676",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88f61757_8882f736",
+      "range": {
+        "startLine": 40,
+        "startChar": 11,
+        "endLine": 40,
+        "endChar": 15
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "b16f61c2_d3b2701f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "ca2cd162_af0d2a66",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "94f05807_8d035736",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -112,6 +226,24 @@
     },
     {
       "key": {
+        "uuid": "89b89720_b39758d4",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "94f05807_8d035736",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "aae9f138_ccf81cea",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -126,6 +258,24 @@
       "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "dd63bf23_83f26900",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aae9f138_ccf81cea",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -152,6 +302,30 @@
     },
     {
       "key": {
+        "uuid": "8292f696_69cb4a61",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "The function has been changed.",
+      "parentUuid": "6555478b_df543965",
+      "range": {
+        "startLine": 68,
+        "startChar": 23,
+        "endLine": 68,
+        "endChar": 34
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d949f955_81df8d59",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -175,6 +349,30 @@
     },
     {
       "key": {
+        "uuid": "1d38f412_d7940182",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d949f955_81df8d59",
+      "range": {
+        "startLine": 72,
+        "startChar": 35,
+        "endLine": 72,
+        "endChar": 43
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "1cdec328_42cdb923",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -190,6 +388,24 @@
       "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5899a7e1_0f671c3a",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1cdec328_42cdb923",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -216,6 +432,30 @@
     },
     {
       "key": {
+        "uuid": "a1a83d29_08eb36b8",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13bc60d7_b0c8372d",
+      "range": {
+        "startLine": 85,
+        "startChar": 15,
+        "endLine": 85,
+        "endChar": 16
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "5e03033b_6553ca79",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -230,6 +470,24 @@
       "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5df9ce3b_44e5adea",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e03033b_6553ca79",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -256,6 +514,30 @@
     },
     {
       "key": {
+        "uuid": "fb03680a_82d61216",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b667927_aa89dc44",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 107,
+        "endChar": 7
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "78b550b0_b2a3c418",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -276,6 +558,30 @@
       "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "20c00507_c4654bd1",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78b550b0_b2a3c418",
+      "range": {
+        "startLine": 115,
+        "startChar": 2,
+        "endLine": 115,
+        "endChar": 23
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -302,6 +608,30 @@
     },
     {
       "key": {
+        "uuid": "a8ed4b1a_6faa5d04",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c5a2b79e_38d2ead3",
+      "range": {
+        "startLine": 127,
+        "startChar": 1,
+        "endLine": 129,
+        "endChar": 33
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38cb25f6_b27a6398",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -313,6 +643,24 @@
       "writtenOn": "2019-08-02T17:40:44Z",
       "side": 1,
       "message": "FWIW i am not sure this will scale. This tries to load thousands of tests in one go. We should try.",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a105eb9e_52a6c7c5",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "As of now, this has not been a problem on staging.",
+      "parentUuid": "38cb25f6_b27a6398",
       "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
@@ -342,6 +690,30 @@
     },
     {
       "key": {
+        "uuid": "bae1b8ac_cb0e7b36",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fca869af_218d6b4a",
+      "range": {
+        "startLine": 143,
+        "startChar": 2,
+        "endLine": 143,
+        "endChar": 12
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "156ce412_a2adbb30",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -365,6 +737,30 @@
     },
     {
       "key": {
+        "uuid": "8e0d64f7_75f6586c",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "156ce412_a2adbb30",
+      "range": {
+        "startLine": 147,
+        "startChar": 2,
+        "endLine": 148,
+        "endChar": 39
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9ca1125_fa44c0e3",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -382,6 +778,24 @@
     },
     {
       "key": {
+        "uuid": "75bdf3a1_b3297360",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "f9ca1125_fa44c0e3",
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "180a9b12_dd99e14b",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
@@ -393,6 +807,30 @@
       "writtenOn": "2019-08-02T17:40:44Z",
       "side": 1,
       "message": "in L142 we already fetch vast majority of entities. At this point, we can just fetch all of them there, and then reuse those to determine which of them should be removed. Then we won\u0027t need this extra fetch.\n\nthis assumes that fetching all entities actually works (comment at L142)",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "39bfd49d_39e29c80",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "If we fetch all entities in L142 that would require some redesigning of the logic and structure currently in place. For the time being, there are other CLs that are dependent on this CL. I can revisit this comment in a future CL once we get a functional service up.",
+      "parentUuid": "180a9b12_dd99e14b",
       "range": {
         "startLine": 171,
         "startChar": 0,
@@ -425,6 +863,30 @@
       "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fe938133_ca27b27f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T00:01:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "23792dbc_28914c4b",
+      "range": {
+        "startLine": 187,
+        "startChar": 13,
+        "endLine": 187,
+        "endChar": 17
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
