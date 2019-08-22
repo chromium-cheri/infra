@@ -867,6 +867,30 @@
     },
     {
       "key": {
+        "uuid": "1bf2f6e5_e9a1b4e7",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T18:51:52Z",
+      "side": 1,
+      "message": "Thank you, Chan :)\nI will do this in another CL along with the _ExecuteQuery refactoring.",
+      "parentUuid": "35535b77_9db7b717",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "23792dbc_28914c4b",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20

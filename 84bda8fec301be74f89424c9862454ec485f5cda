@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "c6549422_92cc68b0",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T18:51:52Z",
+      "side": 1,
+      "message": "Yes, I agree it can be simplified. I will do so in a following CL as suggested.",
+      "parentUuid": "2e543c6b_9f4e3b2e",
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f4ea1d10_f1a088fb",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 21
@@ -30,6 +48,30 @@
       "writtenOn": "2019-08-22T02:23:41Z",
       "side": 1,
       "message": "This will only raise if the last ExecuteQuery fails? Shouldn\u0027t we raise it if any ExecuteQuery fails?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 75
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e928a38_13450411",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T18:51:52Z",
+      "side": 1,
+      "message": "I believe this will raise the exception if any ExecuteQuery call fails.\n\nIf it fails ExecuteQuery returns success\u003dFalse, rows \u003d [], job_id \u003d job_id, page_token \u003d None.\nTherefore, if it fails after the first time. L48 and L53 will be false, so it will go straight to L64 where the exception is raised.\n\nIf it fails at any consequent call it will break out of the while loop in L53 and raise the exception in L64.\n\nIs there a scenario I am not addressing? I may be too close to the code and not seeing it.\nI also have tests which check for exceptions L502 (detect_disabled_tests_test.py)",
+      "parentUuid": "f4ea1d10_f1a088fb",
       "range": {
         "startLine": 64,
         "startChar": 0,
@@ -65,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "08a17879_99c801e0",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T18:51:52Z",
+      "side": 1,
+      "message": "I changed it to os_name\n\nI didn\u0027t use os because that is the name of a module we import.",
+      "parentUuid": "95229b3f_fc745c17",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "629078cf_716173a7",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 21
@@ -85,6 +151,30 @@
       "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c3a9f7e6_85622d22",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T18:51:52Z",
+      "side": 1,
+      "message": "I think that it makes sense to do so now that CL/176912 is WIP.\n(https://chromium-review.googlesource.com/c/infra/infra/+/1762912) which ensures we only get tests associated with chromium projects.\n\nDone.",
+      "parentUuid": "629078cf_716173a7",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -111,6 +201,30 @@
     },
     {
       "key": {
+        "uuid": "f5b81faa_123964cd",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T18:51:52Z",
+      "side": 1,
+      "message": "Thanks for pointing this out. This does act synchronously. Changed.",
+      "parentUuid": "36c8bfc3_c28940e0",
+      "range": {
+        "startLine": 159,
+        "startChar": 27,
+        "endLine": 159,
+        "endChar": 42
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "16717ba5_898004cb",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 21
@@ -131,6 +245,30 @@
       "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b660782b_14277d4d",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-22T18:51:52Z",
+      "side": 1,
+      "message": "Good idea :) We need to save all the memory we can.",
+      "parentUuid": "16717ba5_898004cb",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 38
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
