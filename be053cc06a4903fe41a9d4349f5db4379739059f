@@ -16,6 +16,24 @@
       "revId": "be053cc06a4903fe41a9d4349f5db4379739059f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "337868f8_ccc63d72",
+        "filename": "go/src/infra/tricium/functions/spellchecker/spellchecker.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1003190
+      },
+      "writtenOn": "2019-08-22T20:02:19Z",
+      "side": 1,
+      "message": "Add reference link since it may be helpful to readers; \\p{L} is still not quite right since we definitely want to include apostrophes, dashes, maybe digits (as in 2nd, 1st), as well as some other characters which might not be considered letters.",
+      "parentUuid": "30e388b9_2dfdb0d7",
+      "revId": "be053cc06a4903fe41a9d4349f5db4379739059f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
