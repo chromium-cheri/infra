@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2e543c6b_9f4e3b2e",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T02:23:41Z",
+      "side": 1,
+      "message": "Consider breaking this function down: each function should do only one thing, and this function is doing multiple things. This can be done in another CL.\n\nFor example:\ndef _GetQuery():\n  ...\n\ndef _ExecuteQuery(...):\n  success, rows, job_id, page_token \u003d  bigquery_helper.ExecuteQuery(...)\n  if not success:\n    raise Exception(\u0027Failed executing the query to detect disabled tests.\u0027)\n  return rows, job_id, page_token\n\ndef _QueryDisabledTests(): # current _ExecuteQuery function in your code\n  local_tests \u003d {}\n  total_rows \u003d 0\n\n  def create_local_tests_from_query_results(...):\n      total_rows +\u003d len(rows)\n      for row in rows:\n        _CreateLocalTests(row, local_tests)\n\n\n  query \u003d GetQuery()\n\n  rows, job_id, page_token \u003d _ExecuteQuery(...)\n  if rows:\n    create_local_tests_from_query_results()\n\n  while page_token:\n    rows, job_id, page_token \u003d _ExecuteQuery(...)\n    if rows:\n      create_local_tests_from_query_results\n\n  logging.info(\u0027Fetched %d rows for disabled tests from BigQuery.\u0027, total_rows)\n  return local_tests",
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f4ea1d10_f1a088fb",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T02:23:41Z",
+      "side": 1,
+      "message": "This will only raise if the last ExecuteQuery fails? Shouldn\u0027t we raise it if any ExecuteQuery fails?",
+      "range": {
+        "startLine": 64,
+        "startChar": 0,
+        "endLine": 65,
+        "endChar": 75
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95229b3f_fc745c17",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T02:23:41Z",
+      "side": 1,
+      "message": "nit: os?",
+      "range": {
+        "startLine": 93,
+        "startChar": 2,
+        "endLine": 93,
+        "endChar": 10
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "629078cf_716173a7",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T02:23:41Z",
+      "side": 1,
+      "message": "Even if we failed to obtain os, shouldn\u0027t we continue to try memory flags?",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 15
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "36c8bfc3_c28940e0",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T02:23:41Z",
+      "side": 1,
+      "message": "What\u0027s the purpose of using async here? We need remote_tests immediately, right?",
+      "range": {
+        "startLine": 159,
+        "startChar": 27,
+        "endLine": 159,
+        "endChar": 42
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "16717ba5_898004cb",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T02:23:41Z",
+      "side": 1,
+      "message": "updated_tests.append(local_test[0]) to save more memory?\n\nthen \n\nfor updated_test_key in updated_tests:\n    _UpdateDatastore(updated_test_key, local_tests[updated_test_key], query_time)",
+      "range": {
+        "startLine": 167,
+        "startChar": 6,
+        "endLine": 167,
+        "endChar": 38
+      },
+      "revId": "84bda8fec301be74f89424c9862454ec485f5cda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

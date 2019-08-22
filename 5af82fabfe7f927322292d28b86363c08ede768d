@@ -843,6 +843,30 @@
     },
     {
       "key": {
+        "uuid": "35535b77_9db7b717",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 20
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T02:23:41Z",
+      "side": 1,
+      "message": "Below are the steps to use Nodir\u0027s suggestion. \n\n# ProcessQueryForDisabledTests\n1. get all_keys\n\n# _UpdateCurrentlyDisabledTests\n2. keys_need_update \u003d all_keys.intersect(local_keys)\n3. get_multi(keys_need_update) # improvement\n4. create new entities\n5. put_multi_async(new entities + updated_entities)\n\n# _UpdateNoLongerDisabledTests\n6. no_longer_disabled_key \u003d all_keys - local_keys # improvement\n\nIt seems to be easy. But yeah you can consider to do this in another change as well.",
+      "parentUuid": "39bfd49d_39e29c80",
+      "range": {
+        "startLine": 171,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 21
+      },
+      "revId": "5af82fabfe7f927322292d28b86363c08ede768d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "23792dbc_28914c4b",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 20
