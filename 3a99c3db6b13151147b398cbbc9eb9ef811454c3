@@ -1,0 +1,202 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "6faac50b_21e6d08a",
+        "filename": "appengine/monorail/features/dateaction.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to exist on master or in this CL?",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 60
+      },
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a658ccb2_349f7ac0",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "Meta note: are there opportunities for sharing code between this and dateaction.py?",
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6c98fd6f_5409684d",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "I vaguely remember some Buganizer exploit that used a public-facing @google.com mailing list...\n\n*after looking* I was thinking of:\nhttps://www.freecodecamp.org/news/messing-with-the-google-buganizer-system-for-15-600-in-bounties-58f86cc9f9a5/\n\nIt still sounds feasible to exploit this if you add a public Buganizer bug as an auto-cc. I\u0027m not sure how they resolved this - maybe they restricted the people who can send Buganizer email to @google.com addresses.\n\nAlso just filtering on @google.com doesn\u0027t delineate between FTEs/TVCs/etc, is that okay?\n\nAnd as a separate policy question - is it okay that we\u0027re adding hard-coded @google.com handling code into Monorail?",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 37
+      },
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f72f6009_0aa2e126",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "Will restrictions always be a one-element list? Or should this be \n\n  [\u0027restrict-view-google\u0027] in restrictions",
+      "range": {
+        "startLine": 258,
+        "startChar": 19,
+        "endLine": 258,
+        "endChar": 21
+      },
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a29ad4bf_1f4e4e53",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "Is this tested?",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 49
+      },
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "bc2b6165_43df8cdd",
+        "filename": "appengine/monorail/features/test/notify_helpers_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 212,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "Tangentially related: does this cover bulk edit and API edits too?",
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d5c175da_d8924596",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1140,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nI think it wants self.assertEqual()?",
+      "parentUuid": "82113a44_2ce38031",
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "949fbaf8_2aedbc8f",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1146,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nPlease Fix",
+      "parentUuid": "372ae0ae_8aeb807c",
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "625558f9_39496826",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1149,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nPlease Fix",
+      "parentUuid": "729af4e8_2844c2c1",
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2b05c8_61a0af72",
+        "filename": "appengine/monorail/framework/test/permissions_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 1152,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-22T20:19:42Z",
+      "side": 1,
+      "message": "\u003e Using deprecated method assertEquals().\n\u003e To disable, add: # pylint: disable\u003ddeprecated-method\n\nPlease Fix",
+      "parentUuid": "e5c3a46b_0f3c9992",
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
