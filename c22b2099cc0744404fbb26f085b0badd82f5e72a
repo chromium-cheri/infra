@@ -140,6 +140,30 @@
       "revId": "c22b2099cc0744404fbb26f085b0badd82f5e72a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "06e275e4_0b707f89",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T18:14:38Z",
+      "side": 1,
+      "message": "Thanks for the reference.",
+      "parentUuid": "0d6789e7_87ff690e",
+      "range": {
+        "startLine": 503,
+        "startChar": 29,
+        "endLine": 503,
+        "endChar": 34
+      },
+      "revId": "c22b2099cc0744404fbb26f085b0badd82f5e72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
