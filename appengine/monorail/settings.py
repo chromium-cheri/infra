@@ -444,3 +444,5 @@ if app_identity.get_application_id() == 'monorail-prod':
 else:
   gapi_client_id = (
     '52759169022-6918fl1hd1qoul985cs1ohgedeb8c9a0.apps.googleusercontent.com')
+
+api_allowed_email_domains = set(['google.com'])
