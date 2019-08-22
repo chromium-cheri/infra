@@ -93,6 +93,30 @@
       "revId": "28159863845d420209abd14af3ba05d91942f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "199ef222_db787b48",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-22T08:00:13Z",
+      "side": 1,
+      "message": "\u003e\u003e What you suggested requires more components (i.e. the metric store) just to achieve the same result as testing one component in isolation.\n\nAcked, but in my opinion, the suggested tests don\u0027t necessary return the same results that these tests would return.\n\nThe suggested tests are to ensure that Metric.set/get/increment_by are target-context aware, and the value of a Metric is maintained independently for each of the Target object.\n\nEven if _get_target_context() returns the expected target object, there is no guarantee that Metric.get/set/increment_by returns or modifies the value associated with the target object specified in the context.",
+      "parentUuid": "5c03d287_525a37a7",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 54
+      },
+      "revId": "28159863845d420209abd14af3ba05d91942f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
