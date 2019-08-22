@@ -23,6 +23,14 @@ export function displayNameToUserRef(displayName) {
   return {displayName};
 }
 
+// TODO(zhangiff): Replace this with userId once userId is made
+// consistently available through the API.
+export function userRefToId(userRef) {
+  // TODO(crbug.com/monorail/6224): Fix inconsistencies in the Monorail
+  // API that make this code more complex than needed.
+  return userRef && (userRef.displayName || userRef.email);
+}
+
 export function userRefToDisplayName(userRef) {
   return userRef && userRef.displayName;
 }
