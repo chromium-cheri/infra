@@ -7,6 +7,7 @@ import {createSelector} from 'reselect';
 import {createReducer, createRequestReducer} from './redux-helpers.js';
 import {prpcClient} from 'prpc-client-instance.js';
 import {objectToMap} from 'shared/helpers.js';
+import {userRefToId} from 'shared/converters.js';
 
 // Actions
 const FETCH_START = 'user/FETCH_START';
@@ -49,11 +50,12 @@ export const SET_PREFS_FAILURE = 'user/SET_PREFS_FAILURE';
 const USER_DEFAULT = {
   groups: [],
   hotlists: [],
-  projects: {},
   prefs: {},
   prefsLoaded: false,
 };
 
+// TODO(zhangtiff): Normalize this data so that currentUser need
+// only be a user ref.
 export const currentUserReducer = createReducer(USER_DEFAULT, {
   [FETCH_SUCCESS]: (_user, action) => {
     return {
@@ -61,9 +63,6 @@ export const currentUserReducer = createReducer(USER_DEFAULT, {
       ...action.user,
       groups: action.groups,
     };
-  },
-  [FETCH_PROJECTS_SUCCESS]: (user, action) => {
-    return {...user, projects: action.projects};
   },
   [FETCH_HOTLISTS_SUCCESS]: (user, action) => {
     return {...user, hotlists: action.hotlists};
@@ -88,6 +87,31 @@ export const currentUserReducer = createReducer(USER_DEFAULT, {
   },
 });
 
+export const usersByIdReducer = createReducer({}, {
+  [FETCH_PROJECTS_SUCCESS]: (state, action) => {
+    const newState = {...state};
+
+    action.usersProjects.forEach((userProjects) => {
+      const {userRef, ownerOf, memberOf, contributorTo,
+        starredProjects} = userProjects;
+
+      const userId = userRefToId(userRef);
+
+      newState[userId] = {
+        ...newState[userId],
+        projects: {
+          ownerOf,
+          memberOf,
+          contributorTo,
+          starredProjects,
+        },
+      };
+    });
+
+    return newState;
+  },
+});
+
 const requestsReducer = combineReducers({
   // Request for getting backend metadata related to a user, such as
   // which groups they belong to and whether they're a site admin.
@@ -108,6 +132,7 @@ const requestsReducer = combineReducers({
 
 export const reducer = combineReducers({
   currentUser: currentUserReducer,
+  usersById: usersByIdReducer,
   requests: requestsReducer,
 });
 
@@ -115,6 +140,28 @@ export const reducer = combineReducers({
 export const requests = (state) => state.user.requests;
 export const user = (state) => state.user.currentUser || {};
 export const prefs = createSelector(user, (user) => objectToMap(user.prefs));
+
+const _usersById = (state) => state.user.usersById || {};
+export const usersById = createSelector(_usersById,
+    (usersById) => objectToMap(usersById));
+
+export const projectsPerUser = createSelector(usersById, (usersById) => {
+  const map = new Map();
+  for (const [key, value] of usersById.entries()) {
+    if (value.projects) {
+      map.set(key, value.projects);
+    }
+  }
+  return map;
+});
+
+// Projects for just the current user.
+export const projects = createSelector(projectsPerUser, user,
+    (projectsMap, user) => {
+      const key = userRefToId(user);
+      if (projectsMap.has(key)) return projectsMap.get(key);
+      return {};
+    });
 
 // Action Creators
 export const fetch = (displayName) => async (dispatch) => {
@@ -137,6 +184,7 @@ export const fetch = (displayName) => async (dispatch) => {
       user: resp[0],
       groups: resp[1].groupRefs || [],
     });
+
     dispatch(fetchProjects([{displayName}]));
     dispatch(fetchHotlists(displayName));
     dispatch(fetchPrefs());
@@ -151,10 +199,7 @@ export const fetchProjects = (userRefs) => async (dispatch) => {
     const resp = await prpcClient.call(
         'monorail.Users', 'GetUsersProjects', {userRefs});
 
-    // TODO(zhangtiff): Generalize this to work for multiple users. This will
-    // require refactoring the reducer and store shape a bit.
-    resp.usersProjects.forEach((proj) => delete proj.userRef);
-    dispatch({type: FETCH_PROJECTS_SUCCESS, projects: resp.usersProjects[0]});
+    dispatch({type: FETCH_PROJECTS_SUCCESS, usersProjects: resp.usersProjects});
   } catch (error) {
     dispatch({type: FETCH_PROJECTS_FAILURE, error});
   }
