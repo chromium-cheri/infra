@@ -7,7 +7,6 @@ package cmd
 import (
 	"context"
 	"fmt"
-	"io"
 	"time"
 
 	"github.com/golang/protobuf/jsonpb"
@@ -51,7 +50,7 @@ type bbClient struct {
 // ScheduleBuild returns the buildbucket build ID for the scheduled build on
 // success.
 // ScheduleBuild does not wait for the scheduled build to start.
-func (c *bbClient) ScheduleBuild(ctx context.Context, request *test_platform.Request, w io.Writer) (int64, error) {
+func (c *bbClient) ScheduleBuild(ctx context.Context, request *test_platform.Request) (int64, error) {
 	// Do a JSON roundtrip to turn req (a proto) into a structpb.
 	m := jsonpb.Marshaler{}
 	jsonStr, err := m.MarshalToString(request)
@@ -78,11 +77,7 @@ func (c *bbClient) ScheduleBuild(ctx context.Context, request *test_platform.Req
 	}
 
 	build, err := c.client.ScheduleBuild(ctx, bbReq)
-	if err != nil {
-		return -1, err
-	}
-	fmt.Fprintf(w, "Created request at %s\n", c.bbURL(build.Id))
-	return build.Id, nil
+	return build.Id, err
 }
 
 // getBuildFields is the list of buildbucket fields that are needed.

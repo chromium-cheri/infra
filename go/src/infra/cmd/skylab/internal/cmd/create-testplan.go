@@ -92,11 +92,13 @@ func (c *createTestPlanRun) innerRun(a subcommands.Application, args []string, e
 
 	recipeArgs.TestPlan = testPlan
 
-	buildID, err := client.ScheduleBuild(ctx, recipeArgs.TestPlatformRequest(), a.GetErr())
+	buildID, err := client.ScheduleBuild(ctx, recipeArgs.TestPlatformRequest())
 	if err != nil {
 		return err
 	}
-	return printScheduledTaskJSON(a.GetOut(), "cros_test_platform", fmt.Sprintf("%d", buildID), client.bbURL(buildID))
+	buildURL := client.bbURL(buildID)
+	fmt.Fprintf(a.GetErr(), "Created request at %s\n", buildURL)
+	return printScheduledTaskJSON(a.GetOut(), "cros_test_platform", fmt.Sprintf("%d", buildID), buildURL)
 }
 
 func (c *createTestPlanRun) readTestPlan(path string) (*test_platform.Request_TestPlan, error) {
