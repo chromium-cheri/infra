@@ -193,33 +193,33 @@ def InsertRequest(client, project_id, dataset_id, table_id, rows):
   return True
 
 
-def _GenerateQueryParameters(parameters):
-  """Generates query parameters using parameters.
+def GenerateSingleQueryParameter(name, p_type, p_value):
+  return {
+      'name': name,
+      'parameterType': {
+          'type': p_type
+      },
+      'parameterValue': {
+          'value': p_value
+      }
+  }
 
-  Reference: https://goo.gl/SyALkb.
 
-  Currently this function only supports parameters of a single value. To support
-  struct or array parameters, please refer to the link above.
-
-  Args:
-    parameters ([tuples]): A list of parameter tuples in the format:
-      [(name, type, value)]
-  """
-  if not parameters:
-    return None
-
-  query_params = []
-  for name, p_type, value in parameters:
-    query_params.append({
-        'name': name,
-        'parameterType': {
-            'type': p_type
-        },
-        'parameterValue': {
-            'value': value
-        }
-    })
-  return query_params
+def GenerateArrayQueryParameter(name, ele_type, elements):
+  return {
+      'name': name,
+      'parameterType': {
+          'type': 'ARRAY',
+          'arrayType': {
+              'type': ele_type
+          }
+      },
+      'parameterValue': {
+          'arrayValues': [{
+              'value': v
+          } for v in elements]
+      }
+  }
 
 
 def ExecuteQuery(project_id,
@@ -391,7 +391,7 @@ def _RunBigQuery(client,
       'timeoutMs': timeout,
       'useLegacySql': False,
       'parameterMode': 'NAMED',
-      'queryParameters': _GenerateQueryParameters(parameters) or []
+      'queryParameters': parameters or []
   }
   if max_results:
     body['maxResults'] = max_results
