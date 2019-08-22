@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "eaff5993_727f4d68",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T00:09:54Z",
+      "side": 1,
+      "message": "No need to get culprit in this method anymore, remove it?",
+      "range": {
+        "startLine": 857,
+        "startChar": 22,
+        "endLine": 857,
+        "endChar": 35
+      },
+      "revId": "a6fedbca8c1f6e6e0a6536fe50adf9b4f94ff0d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
