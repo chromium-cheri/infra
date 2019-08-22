@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "00a296ce_522f30ab",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/interface_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 51,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-22T07:20:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45e45e63_395425e2",
+      "range": {
+        "startLine": 40,
+        "startChar": 1,
+        "endLine": 51,
+        "endChar": 38
+      },
+      "revId": "28159863845d420209abd14af3ba05d91942f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b608c303_dbbe7ba6",
         "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metrics_test.py",
         "patchSetId": 8
@@ -45,6 +69,30 @@
       "revId": "28159863845d420209abd14af3ba05d91942f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5c03d287_525a37a7",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-22T07:20:34Z",
+      "side": 1,
+      "message": "Testing _get_target_context() directly is better and also simpler than testing it indirectly. What you suggested requires more components (i.e. the metric store) just to achieve the same result as testing one component in isolation.\n\nAlso, I see that _populate_field_descriptors() and _populate_fields() have tests...",
+      "parentUuid": "b608c303_dbbe7ba6",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 54
+      },
+      "revId": "28159863845d420209abd14af3ba05d91942f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
