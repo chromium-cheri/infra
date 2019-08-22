@@ -108,8 +108,14 @@ func (c *createSuiteRun) innerRunBB(ctx context.Context, a subcommands.Applicati
 		return err
 	}
 	recipeArg.TestPlan = recipe.NewTestPlanForSuites(suiteName)
-	_, err = client.ScheduleBuild(ctx, recipeArg.TestPlatformRequest(), c.json, a.GetOut())
-	return err
+	buildID, err := client.ScheduleBuild(ctx, recipeArg.TestPlatformRequest(), a.GetOut())
+	if err != nil {
+		return err
+	}
+	if c.json {
+		_ = printScheduledTaskJSON(a.GetOut(), "cros_test_platform", fmt.Sprintf("%d", buildID), client.bbURL(buildID))
+	}
+	return nil
 }
 
 func (c *createSuiteRun) validateForBB() error {

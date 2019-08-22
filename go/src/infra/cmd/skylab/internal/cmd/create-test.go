@@ -116,7 +116,7 @@ func (c *createTestRun) innerRunBB(a subcommands.Application, args []string, env
 	recipeArg.TestPlan = recipe.NewTestPlanForAutotestTests(c.testArgs, args...)
 	recipeArg.FreeformSwarmingDimensions = c.dimensions
 
-	_, err = client.ScheduleBuild(ctx, recipeArg.TestPlatformRequest(), false, a.GetOut())
+	_, err = client.ScheduleBuild(ctx, recipeArg.TestPlatformRequest(), a.GetOut())
 	return err
 }
 
