@@ -109,7 +109,7 @@ func (c *Client) ScheduleBuild(ctx context.Context, request *test_platform.Reque
 // WaitForBuild regularly logs output to stdout to pacify the logdog silence
 // checker.
 func (c *Client) WaitForBuild(ctx context.Context, ID int64) (*steps.ExecuteResponse, error) {
-	build, err := bbWaitBuild(ctx, c.client, ID)
+	build, err := waitForBuild(ctx, c.client, ID)
 	if err != nil {
 		return nil, err
 	}
@@ -130,7 +130,7 @@ var getBuildFields = []string{
 	"status",
 }
 
-func bbWaitBuild(ctx context.Context, client buildbucket_pb.BuildsClient, buildID int64) (*buildbucket_pb.Build, error) {
+func waitForBuild(ctx context.Context, client buildbucket_pb.BuildsClient, buildID int64) (*buildbucket_pb.Build, error) {
 	throttledLogger := logutils.NewThrottledInfoLogger(logging.Get(ctx), 5*time.Minute)
 	progressMessage := fmt.Sprintf("Still waiting for result from testplatform build ID %d", buildID)
 
