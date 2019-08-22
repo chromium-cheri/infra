@@ -141,6 +141,30 @@
       "revId": "28159863845d420209abd14af3ba05d91942f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b02846f_ee4bbab9",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metrics_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 638,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-22T08:57:49Z",
+      "side": 1,
+      "message": "This does highlight that I should add more tests for the metric store...",
+      "parentUuid": "ec30373f_6b574f20",
+      "range": {
+        "startLine": 624,
+        "startChar": 0,
+        "endLine": 638,
+        "endChar": 54
+      },
+      "revId": "28159863845d420209abd14af3ba05d91942f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
