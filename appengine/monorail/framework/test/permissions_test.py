@@ -1133,7 +1133,27 @@ class RestrictionLabelsTest(unittest.TestCase):
   def testGetRestrictions_NoIssue(self):
     self.assertEqual([], permissions.GetRestrictions(None))
 
-  def testGetRestrictions(self):
+  def testGetRestrictions_PermSpecified(self):
+    """We can return restiction labels related to the given perm."""
+    art = fake.MakeTestIssue(
+        789, 1, self.ORIG_SUMMARY, 'New', 0, labels=self.ORIG_LABELS)
+    self.assertEquals([], permissions.GetRestrictions(art, perm='view'))
+
+    art = fake.MakeTestIssue(
+        789, 1, self.ORIG_SUMMARY, 'New', 0,
+        labels=['Restrict-View-Core', 'Hot',
+                'Restrict-EditIssue-Commit', 'Restrict-EditIssue-Core'])
+    self.assertEquals(
+        ['restrict-view-core'],
+        permissions.GetRestrictions(art, perm='view'))
+    self.assertEquals(
+        ['restrict-view-core'],
+        permissions.GetRestrictions(art, perm='View'))
+    self.assertEquals(
+        ['restrict-editissue-commit', 'restrict-editissue-core'],
+        permissions.GetRestrictions(art, perm='EditIssue'))
+
+  def testGetRestrictions_NoPerm(self):
     art = fake.MakeTestIssue(
         789, 1, self.ORIG_SUMMARY, 'New', 0, labels=self.ORIG_LABELS)
     self.assertEquals([], permissions.GetRestrictions(art))
