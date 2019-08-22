@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "5058ed8a_25f8036d",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T00:27:42Z",
+      "side": 1,
+      "message": "nit: rename it to _POLLING_SECOND_INTERVAL?",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "c22b2099cc0744404fbb26f085b0badd82f5e72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8c8241f3_1cf6cc45",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T00:27:42Z",
+      "side": 1,
+      "message": "remove",
+      "range": {
+        "startLine": 471,
+        "startChar": 0,
+        "endLine": 471,
+        "endChar": 24
+      },
+      "revId": "c22b2099cc0744404fbb26f085b0badd82f5e72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5d09e2fe_3ddac28a",
+        "filename": "appengine/findit/services/test/bigquery_helper_test.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-22T00:27:42Z",
+      "side": 1,
+      "message": "I could be wrong, but shouldn\u0027t case be the last one in the argument list? Same for above.",
+      "range": {
+        "startLine": 503,
+        "startChar": 29,
+        "endLine": 503,
+        "endChar": 34
+      },
+      "revId": "c22b2099cc0744404fbb26f085b0badd82f5e72a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
