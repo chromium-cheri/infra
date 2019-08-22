@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "03bde0ff_623c9550",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-testplan.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-22T19:24:04Z",
+      "side": 1,
+      "message": "There is a functionality change here: before this CL, both JSON and logging were going to stderr. Now the JSON goes to stdout. This is in line with what `create-suite` does, and is more likely to be correct anyway.",
+      "range": {
+        "startLine": 99,
+        "startChar": 31,
+        "endLine": 99,
+        "endChar": 41
+      },
+      "revId": "e962c9ad7b4d9524f520a30cf70eac2ec01b364a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
