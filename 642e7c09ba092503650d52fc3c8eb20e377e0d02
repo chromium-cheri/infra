@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "dac6166d_751d2222",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-22T23:56:08Z",
+      "side": 1,
+      "message": "strictly speaking, this can break some loadState(...) in some other process:\n1. Process A reads stateRecord{} with generation N.\n2. Process B updates state to N++.\n3. Process B (or C) runs cleanup.\n4. Process A tries to load nodes matching generation N and blows up.\n\n(That\u0027s why I initially proposed to use timestamps and collect only sufficiently old entries).",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 2
+      },
+      "revId": "642e7c09ba092503650d52fc3c8eb20e377e0d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
