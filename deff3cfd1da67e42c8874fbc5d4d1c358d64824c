@@ -686,6 +686,30 @@
     },
     {
       "key": {
+        "uuid": "f545d266_9e18b3c2",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-23T00:50:47Z",
+      "side": 1,
+      "message": "I prefer this, because it ensure that the test exercises the exported API of the package (i.e. is more of a behavioral test than an implementation test). I use this is many tests in this project.\n\nI can change if you have a strong preference.",
+      "parentUuid": "522cad33_608eb377",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6faccbdf_00570630",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore_test.go",
         "patchSetId": 9
