@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "823c95aa_2b08be36",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/appengine/index.yaml",
+        "patchSetId": 10
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T17:50:17Z",
+      "side": 1,
+      "message": "Let\u0027s move it to qscheduler-swarming/index.yaml. appengine/* part is defunct and really should be deleted.",
+      "revId": "798097b52dd33e77ce1d76445b209c79f628973b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
