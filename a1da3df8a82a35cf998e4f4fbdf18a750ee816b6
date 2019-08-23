@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42de51d1_9c9abe44",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-23T21:37:05Z",
+      "side": 1,
+      "message": "Needs more context.  What behavioral change was made specifically and what motivates the change? e.g., previously we were not deploying multi dut simultaneously always? in which cases?",
+      "revId": "a1da3df8a82a35cf998e4f4fbdf18a750ee816b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
