@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7fe07757_89df0549",
+        "filename": "appengine/monorail/static_src/elements/ezt/ezt-app-base.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-23T18:09:19Z",
+      "side": 1,
+      "message": "Can this be tested?",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "dc43951ee2a1bfed6454d325e51a564e2006b495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2f277d2d_45b3e8be",
+        "filename": "appengine/monorail/templates/framework/master-footer.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-23T18:09:19Z",
+      "side": 1,
+      "message": "Style-wise it might be nice to have this all be on one line",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 6,
+        "endChar": 47
+      },
+      "revId": "dc43951ee2a1bfed6454d325e51a564e2006b495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
