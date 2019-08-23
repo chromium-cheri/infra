@@ -30,6 +30,7 @@ func GetForTests(metadata *api.AutotestTestMetadata, tests []*test_platform.Requ
 				Test:        t,
 				TestArgs:    h.Autotest.TestArgs,
 				DisplayName: h.Autotest.DisplayName,
+				Keyvals:     h.Autotest.Keyvals,
 			})
 		}
 	}
@@ -53,6 +54,7 @@ func GetForEnumeration(enumeration *test_platform.Request_Enumeration) []*steps.
 			Test:        t.GetTest(),
 			TestArgs:    t.GetTestArgs(),
 			DisplayName: t.GetDisplayName(),
+			Keyvals:     t.GetKeyvals(),
 		})
 	}
 	return ret

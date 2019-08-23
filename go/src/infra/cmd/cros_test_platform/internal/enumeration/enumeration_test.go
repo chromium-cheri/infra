@@ -96,6 +96,37 @@ func TestGetForTestsWithDisplayName(t *testing.T) {
 	}
 }
 
+func TestGetForTestsWithKeyvals(t *testing.T) {
+	wantKeyvals := map[string]string{
+		"key1": "value1",
+		"key2": "value2",
+	}
+	m := &api.AutotestTestMetadata{}
+	addTestMetadata(m, "foo-test")
+	tests, err := enumeration.GetForTests(m, []*test_platform.Request_Test{
+		{
+			Harness: &test_platform.Request_Test_Autotest_{
+				Autotest: &test_platform.Request_Test_Autotest{
+					Name: "foo-test",
+					Keyvals: map[string]string{
+						"key1": "value1",
+						"key2": "value2",
+					},
+				},
+			},
+		},
+	})
+	if err != nil {
+		t.Errorf("unexpected error %s", err.Error())
+	}
+	if len(tests) != 1 {
+		t.Fatalf("expected 1 result, got %d", len(tests))
+	}
+	if diff := pretty.Compare(wantKeyvals, tests[0].Keyvals); diff != "" {
+		t.Errorf("keyvals differ, -want +got: %s", diff)
+	}
+}
+
 // addTestMetadata adds tests to m with given names.
 func addTestMetadata(m *api.AutotestTestMetadata, tNames ...string) {
 	for _, t := range tNames {
@@ -232,5 +263,31 @@ func enumerationRequest(ns ...string) *test_platform.Request_Enumeration {
 	}
 	return &test_platform.Request_Enumeration{
 		AutotestInvocations: inv,
+	}
+}
+
+func TestGetForEnumerationWithKeyvals(t *testing.T) {
+	wantKeyvals := map[string]string{
+		"key1": "value1",
+		"key2": "value2",
+	}
+	tests := enumeration.GetForEnumeration(&test_platform.Request_Enumeration{
+		AutotestInvocations: []*test_platform.Request_Enumeration_AutotestInvocation{
+			{
+				Test: &api.AutotestTest{
+					Name: "foo-test",
+				},
+				Keyvals: map[string]string{
+					"key1": "value1",
+					"key2": "value2",
+				},
+			},
+		},
+	})
+	if len(tests) != 1 {
+		t.Fatalf("expected 1 result, got %d", len(tests))
+	}
+	if diff := pretty.Compare(wantKeyvals, tests[0].Keyvals); diff != "" {
+		t.Errorf("keyvals differ, -want +got: %s", diff)
 	}
 }
