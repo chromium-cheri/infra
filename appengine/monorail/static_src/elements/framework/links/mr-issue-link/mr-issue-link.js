@@ -5,6 +5,7 @@
 import {LitElement, html, css} from 'lit-element';
 import {ifDefined} from 'lit-html/directives/if-defined';
 import {issueRefToString, issueRefToUrl} from 'shared/converters.js';
+import './fedref-popup.js';
 
 /**
  * `<mr-issue-link>`
@@ -22,6 +23,10 @@ export class MrIssueLink extends LitElement {
   }
 
   render() {
+    let fedRefInfo;
+    if (this.issue && this.issue.extIdentifier) {
+      fedRefInfo = html`<fedref-popup />`;
+    }
     return html`
       <a
         id="bugLink"
@@ -29,6 +34,7 @@ export class MrIssueLink extends LitElement {
         title=${ifDefined(this.issue && this.issue.summary)}
         ?is-closed=${this.isClosed}
       >${this._linkText}</a>
+      ${fedRefInfo}
     `;
   }
 
