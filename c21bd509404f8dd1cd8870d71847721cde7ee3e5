@@ -22,6 +22,30 @@
       "revId": "c21bd509404f8dd1cd8870d71847721cde7ee3e5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "574152dc_2df87084",
+        "filename": "go/src/infra/appengine/crosskylabadmin/app/frontend/inventory/deploy.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1351748
+      },
+      "writtenOn": "2019-08-23T19:49:16Z",
+      "side": 0,
+      "message": "We did not offer the choice to the user directly. Currently, if `actions` is empty, all the DUTs will be deployed at once. If `actions` is not empty, the DUTs will be deployed one by one.\n\nI don\u0027t think it\u0027s necessary to deploy DUTs one by one ever, since we don\u0027t wait for the swarming task to finish.",
+      "parentUuid": "a60b9054_f86687ab",
+      "range": {
+        "startLine": 83,
+        "startChar": 1,
+        "endLine": 83,
+        "endChar": 46
+      },
+      "revId": "c21bd509404f8dd1cd8870d71847721cde7ee3e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
