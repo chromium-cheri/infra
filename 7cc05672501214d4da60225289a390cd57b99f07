@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "31f9c866_90e3c9ec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-23T20:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9bdb6529_2896671d",
+      "revId": "7cc05672501214d4da60225289a390cd57b99f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "0588b4bf_4cc8266b",
         "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
         "patchSetId": 1
@@ -42,6 +60,30 @@
     },
     {
       "key": {
+        "uuid": "82b9ab3b_1a843a2e",
+        "filename": "appengine/findit/handlers/flake/detection/detect_flakes.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-23T20:19:25Z",
+      "side": 1,
+      "message": "Based on unit_tests, this should not be a problem.",
+      "parentUuid": "0588b4bf_4cc8266b",
+      "range": {
+        "startLine": 62,
+        "startChar": 43,
+        "endLine": 62,
+        "endChar": 58
+      },
+      "revId": "7cc05672501214d4da60225289a390cd57b99f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "ee650e09_06261bbd",
         "filename": "appengine/findit/handlers/flake/detection/test/detect_flakes_test.py",
         "patchSetId": 1
@@ -62,6 +104,30 @@
       "revId": "7cc05672501214d4da60225289a390cd57b99f07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "48cebbfc_2e3fb42a",
+        "filename": "appengine/findit/handlers/flake/detection/test/detect_flakes_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-23T20:19:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ee650e09_06261bbd",
+      "range": {
+        "startLine": 77,
+        "startChar": 38,
+        "endLine": 78,
+        "endChar": 50
+      },
+      "revId": "7cc05672501214d4da60225289a390cd57b99f07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
