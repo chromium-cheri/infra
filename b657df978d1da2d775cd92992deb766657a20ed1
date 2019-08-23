@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "3f797ba5_5a8bdc6a",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-23T00:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99ce1b22_efc5ad41",
+      "revId": "b657df978d1da2d775cd92992deb766657a20ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c8cd427c_b14358bb",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 2
@@ -53,6 +71,24 @@
     },
     {
       "key": {
+        "uuid": "daccfc18_0a162676",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-23T00:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1440efe1_3d5be72c",
+      "revId": "b657df978d1da2d775cd92992deb766657a20ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d65a0c9f_f54794f9",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 2
@@ -67,6 +103,24 @@
       "revId": "b657df978d1da2d775cd92992deb766657a20ed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "fdfa7871_575c999c",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 321,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-23T00:11:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d65a0c9f_f54794f9",
+      "revId": "b657df978d1da2d775cd92992deb766657a20ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
