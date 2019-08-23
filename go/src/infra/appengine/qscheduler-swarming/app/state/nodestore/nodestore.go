@@ -98,7 +98,9 @@ func New(qsPoolID string) *NodeStore {
 
 // List returns the full list of scheduler ids.
 func List(ctx context.Context) ([]string, error) {
-	var keys []*datastore.Key
+	// Create a non-nil slice, to ensure it's address can be dereferenced
+	// in GetAll.
+	keys := make([]*datastore.Key, 0, 1)
 	query := datastore.NewQuery("stateRecord")
 	if err := datastore.GetAll(ctx, query, &keys); err != nil {
 		return nil, errors.Annotate(err, "nodestore list").Err()
