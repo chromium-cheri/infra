@@ -167,6 +167,30 @@
     },
     {
       "key": {
+        "uuid": "68890efa_0416f9da",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-23T01:01:21Z",
+      "side": 1,
+      "message": "updated docstring to clarify the contract.",
+      "parentUuid": "0f7ca838_e269f95a",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "522aab73_42b73503",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
         "patchSetId": 9
