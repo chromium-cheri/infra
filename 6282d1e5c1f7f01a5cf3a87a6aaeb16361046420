@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "f406912f_c790b05c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-23T22:44:00Z",
+      "side": 1,
+      "message": "These are no longer used, they date back to before the batcher existed. Will delete in followup CL.",
+      "parentUuid": "b67a599c_8c854619",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "6282d1e5c1f7f01a5cf3a87a6aaeb16361046420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "64eb5eba_4ee45080",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
         "patchSetId": 6
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-23T22:28:13Z",
       "side": 1,
       "message": "fyi: this will not work when we add BQ back, it will have to be in Finish(). Cloud Tasks don\u0027t support adding tasks transactionally. Maybe we should get rid of Commit() if it\u0027s the only reason it exists.",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "6282d1e5c1f7f01a5cf3a87a6aaeb16361046420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "5c387497_e2499c78",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-23T22:44:00Z",
+      "side": 1,
+      "message": "So cloud tasks outside of appendine don\u0027t support this?\n\nOk. Let\u0027s revisit once we actually re-enable BQ.",
+      "parentUuid": "64eb5eba_4ee45080",
       "range": {
         "startLine": 42,
         "startChar": 8,
@@ -68,6 +116,30 @@
       "revId": "6282d1e5c1f7f01a5cf3a87a6aaeb16361046420",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64b4ad7a_4ba2d4ba",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-23T22:44:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9d4d58d_1936503c",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 91
+      },
+      "revId": "6282d1e5c1f7f01a5cf3a87a6aaeb16361046420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
