@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "485ce373_ea70a388",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metric_store_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1147264
+      },
+      "writtenOn": "2019-08-23T03:12:44Z",
+      "side": 1,
+      "message": "I\u0027m not sure if these are the tests you mentioned in response to my comment in metric_test.py for MetricTargetTypeTest testing the output of Metric._get_target_context().\n\nI agree that it\u0027s MetricStore\u0027s responsibility to maintain the value of the metric store separately for each of the target object. However, no users are expected to access and use interface.state.store.set()/get() directly.\n\nIt\u0027s Metric\u0027s responsibility correctly glue _get_target_context() with interface.state.store.set() so that Metric promises that it\u0027s member methods are target-context aware.\n\nThat\u0027s what this CL made changes into Metric class.\nAt metrics.py:L35,\n```\n   interface.state.store.set(\n        ...\n        self._get_target_context() or target_fields,\n        ...)\n```\n\nThe suggested tests were to ensure that Metric setter functions use _get_context_target() correctly such that the functions are target-context-aware. I still believe that it\u0027s not sufficient to implement the following tests only.\n(1) Testing that store.set() and store.get() are target-context-aware\n(2) Testing that metric._get_context_target() is target-context-aware\n\nI still believe that we need the following check.\n(3) Testing metric.set() properly uses _get_context_target() with interface.state.set() such that it\u0027s setter functions, add()/increment_by()/set() are target-context aware.",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 52
+      },
+      "revId": "9e231ab0060df439e5896958b26ff0f24d5963c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
