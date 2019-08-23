@@ -3,7 +3,7 @@
 // found in the LICENSE file.
 
 import {assert} from 'chai';
-import {MrIssueLink} from './mr-issue-link.js';
+import './mr-issue-link.js';
 
 let element;
 
