@@ -39,3 +39,9 @@ cron:
 - description: Update open FlakeIssue entities to reflect on what's in Monorail.
   url: /auto-action/cron/update-open-flake-issues
   schedule: every 2 hours
+
+- description: Query and store disabled tests.
+  url: /disabled-tests/detection/cron/detect-disabled-tests
+  schedule: every 6 hours
+  retry_parameters:
+    job_retry_limit: 0
