@@ -98,7 +98,9 @@ func New(qsPoolID string) *NodeStore {
 
 // List returns the full list of scheduler ids.
 func List(ctx context.Context) ([]string, error) {
-	var keys []*datastore.Key
+	// Create a non-nil slice, to ensure it's address can be dereferenced
+	// in GetAll.
+	keys := make([]*datastore.Key, 0, 1)
 	query := datastore.NewQuery("stateRecord")
 	if err := datastore.GetAll(ctx, query, &keys); err != nil {
 		return nil, errors.Annotate(err, "nodestore list").Err()
@@ -219,7 +221,7 @@ func (n *NodeStore) Clean(ctx context.Context) (int, error) {
 	// calls from old generations.
 	query := datastore.NewQuery("stateNode").Eq("PoolID", n.qsPoolID).Lt("Generation", sg.generation-100)
 
-	var keys []*datastore.Key
+	keys := make([]*datastore.Key, 0, 1)
 	if err := datastore.GetAll(ctx, query, &keys); err != nil {
 		return 0, errors.Annotate(err, "nodestore clean").Err()
 	}
@@ -249,7 +251,7 @@ func (n *NodeStore) Delete(ctx context.Context) error {
 	}
 
 	query := datastore.NewQuery("stateNode").Eq("PoolID", n.qsPoolID)
-	var keys []*datastore.Key
+	keys := make([]*datastore.Key, 0, 1)
 	if err := datastore.GetAll(ctx, query, &keys); err != nil {
 		return errors.Annotate(err, "nodestore delete").Err()
 	}
