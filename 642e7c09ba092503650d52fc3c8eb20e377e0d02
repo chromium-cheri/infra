@@ -22,6 +22,30 @@
       "revId": "642e7c09ba092503650d52fc3c8eb20e377e0d02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ea26dcb0_1dcfe4c5",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-23T00:19:20Z",
+      "side": 1,
+      "message": "Good point. But in that case process A is already doomed; even if it were to succeed in loadState, it would then fail to commit.\n\nStill, that means it gets a nonretryable error instead of a errWrongGeneration.\n\nAs a workaround, we can only cleanup states up to current generation - 100 or something, that will make this case extremely unlikely to encounter.",
+      "parentUuid": "dac6166d_751d2222",
+      "range": {
+        "startLine": 166,
+        "startChar": 1,
+        "endLine": 175,
+        "endChar": 2
+      },
+      "revId": "642e7c09ba092503650d52fc3c8eb20e377e0d02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
