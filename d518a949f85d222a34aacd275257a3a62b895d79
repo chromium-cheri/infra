@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c473f723_2304c362",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-23T18:20:07Z",
+      "side": 1,
+      "message": "s/gogole/google/",
+      "range": {
+        "startLine": 231,
+        "startChar": 15,
+        "endLine": 231,
+        "endChar": 21
+      },
+      "revId": "d518a949f85d222a34aacd275257a3a62b895d79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
