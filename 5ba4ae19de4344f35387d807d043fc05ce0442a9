@@ -81,6 +81,30 @@
       "revId": "5ba4ae19de4344f35387d807d043fc05ce0442a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c2b128b1_bbcc9877",
+        "filename": "appengine/findit/module-disabled-test-detection-backend.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-23T20:01:02Z",
+      "side": 1,
+      "message": "Actually, after running on staging I found out the base_handler depends on jinja2.\n\nI don\u0027t think I need numpy, but I am unsure about pycrypto. I will do more investigating.",
+      "parentUuid": "2a9f9080_bbaa1ed2",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "5ba4ae19de4344f35387d807d043fc05ce0442a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
