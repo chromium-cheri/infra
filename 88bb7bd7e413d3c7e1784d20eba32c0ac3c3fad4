@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "e1bd95f5_dc3e1d29",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-23T16:28:06Z",
+      "side": 1,
+      "message": "Yes, I am strongly leaning towards using a generator after discussing offline. I am in the process of doing more investigating and plan on incorporating this soon.",
+      "parentUuid": "dc4366e6_24f7e46c",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "88bb7bd7e413d3c7e1784d20eba32c0ac3c3fad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "549417ef_0e76c543",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 24
@@ -48,6 +72,30 @@
     },
     {
       "key": {
+        "uuid": "03c416b0_a1d60095",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 172,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-23T16:28:06Z",
+      "side": 1,
+      "message": "This was unintentionally left here after debugging. I will remove in a following CL. Thanks for the catch :)",
+      "parentUuid": "549417ef_0e76c543",
+      "range": {
+        "startLine": 172,
+        "startChar": 0,
+        "endLine": 172,
+        "endChar": 34
+      },
+      "revId": "88bb7bd7e413d3c7e1784d20eba32c0ac3c3fad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "38b19fca_b7f208b8",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 24
@@ -59,6 +107,30 @@
       "writtenOn": "2019-08-23T16:21:14Z",
       "side": 1,
       "message": "Do we ever remove the entity completely if a test is NO longer disabled in any configuration? Such as the test is deleted.",
+      "range": {
+        "startLine": 179,
+        "startChar": 5,
+        "endLine": 179,
+        "endChar": 26
+      },
+      "revId": "88bb7bd7e413d3c7e1784d20eba32c0ac3c3fad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce4e70c8_5c8cda51",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-23T16:28:06Z",
+      "side": 1,
+      "message": "As of now, no. I think the decision to keep them was made with the intention of using LuciTest to also house flakes.",
+      "parentUuid": "38b19fca_b7f208b8",
       "range": {
         "startLine": 179,
         "startChar": 5,
@@ -88,6 +160,24 @@
     },
     {
       "key": {
+        "uuid": "5934b77e_a76f700f",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-23T16:28:06Z",
+      "side": 1,
+      "message": "Will remove in following CL.",
+      "parentUuid": "cf449796_b364ed36",
+      "revId": "88bb7bd7e413d3c7e1784d20eba32c0ac3c3fad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "6b1a552b_4bf8db4b",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 24
@@ -102,6 +192,24 @@
       "revId": "88bb7bd7e413d3c7e1784d20eba32c0ac3c3fad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6661a91_6caf47be",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-23T16:28:06Z",
+      "side": 1,
+      "message": "Will remove in following CL.",
+      "parentUuid": "6b1a552b_4bf8db4b",
+      "revId": "88bb7bd7e413d3c7e1784d20eba32c0ac3c3fad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -125,6 +233,30 @@
       "revId": "88bb7bd7e413d3c7e1784d20eba32c0ac3c3fad4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e6c4f631_2a8849d9",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 24
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-23T16:28:06Z",
+      "side": 1,
+      "message": "Will remove in following CL.",
+      "parentUuid": "726dd2c2_9c753b7e",
+      "range": {
+        "startLine": 199,
+        "startChar": 2,
+        "endLine": 199,
+        "endChar": 54
+      },
+      "revId": "88bb7bd7e413d3c7e1784d20eba32c0ac3c3fad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
