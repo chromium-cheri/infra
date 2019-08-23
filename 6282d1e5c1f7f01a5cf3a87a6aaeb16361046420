@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "b67a599c_8c854619",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/frontend/qscheduler.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T22:28:13Z",
+      "side": 1,
+      "message": "Where is it used? It is harmful to initialize multiple copies of nodestore.New(...). If any of this stuff is expected to receive non-trivial amount of QPS, consider introducing a process-global cache of nodestore objects to avoid some contention.",
+      "range": {
+        "startLine": 31,
+        "startChar": 3,
+        "endLine": 31,
+        "endChar": 24
+      },
+      "revId": "6282d1e5c1f7f01a5cf3a87a6aaeb16361046420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "64eb5eba_4ee45080",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T22:28:13Z",
+      "side": 1,
+      "message": "fyi: this will not work when we add BQ back, it will have to be in Finish(). Cloud Tasks don\u0027t support adding tasks transactionally. Maybe we should get rid of Commit() if it\u0027s the only reason it exists.",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "6282d1e5c1f7f01a5cf3a87a6aaeb16361046420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "f9d4d58d_1936503c",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T22:28:13Z",
+      "side": 1,
+      "message": "remove this too then",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 91
+      },
+      "revId": "6282d1e5c1f7f01a5cf3a87a6aaeb16361046420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
