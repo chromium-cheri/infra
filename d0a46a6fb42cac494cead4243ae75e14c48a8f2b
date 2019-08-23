@@ -22,6 +22,30 @@
       "revId": "d0a46a6fb42cac494cead4243ae75e14c48a8f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "29107841_aed7df50",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/buildbucket.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-23T14:30:30Z",
+      "side": 1,
+      "message": "exactly right! Thanks for being a super-reviewer.",
+      "parentUuid": "19d9d4cb_29455c7a",
+      "range": {
+        "startLine": 80,
+        "startChar": 8,
+        "endLine": 80,
+        "endChar": 16
+      },
+      "revId": "d0a46a6fb42cac494cead4243ae75e14c48a8f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
