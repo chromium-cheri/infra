@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "1f39297e_7dad610e",
+        "filename": "appengine/findit/handlers/disabled_tests/detection/detect_disabled_tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-23T17:45:07Z",
+      "side": 1,
+      "message": "Sorry I didn\u0027t point this out earlier, but I think this naming has been confusing, and I\u0027ve mistakenly treated them as test files for a few times, so I suggest rename them in a separate CL (including services/disabled_tests/detect_disabled_tests.py).\n\nWDYT of detect_test_disablement(s)?",
+      "revId": "5ba4ae19de4344f35387d807d043fc05ce0442a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "600abc26_2ec0cccf",
+        "filename": "appengine/findit/module-disabled-test-detection-backend.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1164104
+      },
+      "writtenOn": "2019-08-23T17:45:07Z",
+      "side": 1,
+      "message": "I don\u0027t think this module needs these, does it?",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 0
+      },
+      "revId": "5ba4ae19de4344f35387d807d043fc05ce0442a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
