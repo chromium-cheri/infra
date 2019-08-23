@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "c0ec6165_2bb1efad",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-issue-link/fedref-popup.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-23T17:15:24Z",
+      "side": 1,
+      "message": "TODO: I can probably just delete this component and fold the HTML into mr-issue-link.js",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 64,
+        "endChar": 1
+      },
+      "revId": "23b13640842ec4a58d5fc8d32d9b3038c9f5ba3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "42a227e1_09882dd5",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-issue-link/fedref-popup.test.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-23T17:15:24Z",
+      "side": 1,
+      "message": "If I\u0027m just using mr-dropdown and mr-cue in the previous file, do I need any tests for it? Maybe a basic one asserting the content of the cue? LMKWYT",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 52
+      },
+      "revId": "23b13640842ec4a58d5fc8d32d9b3038c9f5ba3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "43b01bb3_678ab841",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-23T17:15:24Z",
+      "side": 1,
+      "message": "This might be an awkward pattern... but I didn\u0027t want to mess up existing cues",
+      "range": {
+        "startLine": 90,
+        "startChar": 19,
+        "endLine": 90,
+        "endChar": 57
+      },
+      "revId": "23b13640842ec4a58d5fc8d32d9b3038c9f5ba3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "5cba84f5_2c60baf1",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-23T17:15:24Z",
+      "side": 1,
+      "message": "#yolo",
+      "range": {
+        "startLine": 106,
+        "startChar": 25,
+        "endLine": 106,
+        "endChar": 28
+      },
+      "revId": "23b13640842ec4a58d5fc8d32d9b3038c9f5ba3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "80476c72_a626f147",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-23T17:15:24Z",
+      "side": 1,
+      "message": "\u003cnot relevant to this CL\u003e\nWhile implementing this I was wondering if it\u0027d make sense to do this with subclassing? i.e. all these specific cues would inherit from mr-cue and change this.message. Or do you think that\u0027s too complex for this use case? Alternatively would \u003cslot\u003e make sense here?\n\u003c/not relevant to this CL\u003e",
+      "range": {
+        "startLine": 136,
+        "startChar": 4,
+        "endLine": 136,
+        "endChar": 57
+      },
+      "revId": "23b13640842ec4a58d5fc8d32d9b3038c9f5ba3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6f9187a6_00e9e945",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-23T17:15:24Z",
+      "side": 1,
+      "message": "Is there a way you prefer cue-specific styles?",
+      "range": {
+        "startLine": 139,
+        "startChar": 13,
+        "endLine": 139,
+        "endChar": 37
+      },
+      "revId": "23b13640842ec4a58d5fc8d32d9b3038c9f5ba3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
