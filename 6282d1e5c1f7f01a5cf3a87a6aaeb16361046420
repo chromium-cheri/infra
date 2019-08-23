@@ -96,6 +96,30 @@
     },
     {
       "key": {
+        "uuid": "36d59750_34959e9e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/store.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T22:54:34Z",
+      "side": 1,
+      "message": "Yes: https://cloud.google.com/tasks/docs/migrating \u003d\u003e Ctrl+F \u003d\u003e \"Transactional tasks\" \u003d\u003e\n\n\"\"\"\nCloud Tasks does not support enqueuing a task as part of a Cloud Datastore transaction, such that the task is only enqueued - and is guaranteed to be enqueued - if the transaction is committed successfully.\n\"\"\"\n\n(same for Pull Queues)",
+      "parentUuid": "5c387497_e2499c78",
+      "range": {
+        "startLine": 42,
+        "startChar": 8,
+        "endLine": 42,
+        "endChar": 27
+      },
+      "revId": "6282d1e5c1f7f01a5cf3a87a6aaeb16361046420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f9d4d58d_1936503c",
         "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
         "patchSetId": 6
@@ -131,6 +155,30 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "f9d4d58d_1936503c",
+      "range": {
+        "startLine": 35,
+        "startChar": 0,
+        "endLine": 35,
+        "endChar": 91
+      },
+      "revId": "6282d1e5c1f7f01a5cf3a87a6aaeb16361046420",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "c34ea77f_b0c419d2",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T22:54:34Z",
+      "side": 1,
+      "message": "(Don\u0027t forget to update deployments.yaml to stop passing this flag to the binary on GKE when updating the image).",
+      "parentUuid": "64b4ad7a_4ba2d4ba",
       "range": {
         "startLine": 35,
         "startChar": 0,
