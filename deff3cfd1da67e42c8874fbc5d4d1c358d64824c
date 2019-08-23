@@ -285,6 +285,30 @@
     },
     {
       "key": {
+        "uuid": "f9cea75a_51c7afa6",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-23T00:57:22Z",
+      "side": 1,
+      "message": "ah good point, moved loadState into the loop.\n\nI don\u0027t think there\u0027s much benefit in wrapper the entire Run call in a loop though; if the fast path failed once, it will very likely fail again.\n\nNote: NodeStore is concurrency-safe, but isn\u0027t intended to be used by many many concurrent callers.",
+      "parentUuid": "93c90e53_beab56a8",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92e60085_8033c36e",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
         "patchSetId": 9
