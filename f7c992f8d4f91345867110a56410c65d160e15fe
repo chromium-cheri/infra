@@ -2,6 +2,23 @@
   "comments": [
     {
       "key": {
+        "uuid": "44a2f385_c00040b3",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-23T17:46:05Z",
+      "side": 1,
+      "message": "Chan, do you mind deleting this log while you are at it? I forgot to remove it after I was done debugging.",
+      "revId": "f7c992f8d4f91345867110a56410c65d160e15fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a15e716e_801535e5",
         "filename": "appengine/findit/services/disabled_tests/disabled_tests.sql",
         "patchSetId": 3
