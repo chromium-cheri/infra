@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "8d77204b_249c31f2",
+        "filename": "appengine/monorail/static_src/elements/ezt/ezt-app-base.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-23T20:07:46Z",
+      "side": 1,
+      "message": "Added a test. It\u0027s a bit a trivial since we don\u0027t currently have a good way to directly test dispatch calls for async action creators (the action creators themselves are tested separately though).",
+      "parentUuid": "7fe07757_89df0549",
+      "range": {
+        "startLine": 24,
+        "startChar": 2,
+        "endLine": 24,
+        "endChar": 9
+      },
+      "revId": "dc43951ee2a1bfed6454d325e51a564e2006b495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "2f277d2d_45b3e8be",
         "filename": "appengine/monorail/templates/framework/master-footer.ezt",
         "patchSetId": 2
@@ -45,6 +69,30 @@
       "revId": "dc43951ee2a1bfed6454d325e51a564e2006b495",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "77790be9_a81899d0",
+        "filename": "appengine/monorail/templates/framework/master-footer.ezt",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-23T20:07:46Z",
+      "side": 1,
+      "message": "This is done this way so that there won\u0027t be an extra line break in the case when there\u0027s no logged_in_user. No strong opinions either way. I\u0027ll leave it as is for now.",
+      "parentUuid": "2f277d2d_45b3e8be",
+      "range": {
+        "startLine": 5,
+        "startChar": 14,
+        "endLine": 6,
+        "endChar": 47
+      },
+      "revId": "dc43951ee2a1bfed6454d325e51a564e2006b495",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
