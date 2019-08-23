@@ -333,6 +333,30 @@
     },
     {
       "key": {
+        "uuid": "e4c81148_a9bb8d86",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-23T01:02:00Z",
+      "side": 1,
+      "message": "resolved",
+      "parentUuid": "f9cea75a_51c7afa6",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "92e60085_8033c36e",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
         "patchSetId": 9
