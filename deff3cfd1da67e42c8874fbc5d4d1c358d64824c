@@ -143,6 +143,30 @@
     },
     {
       "key": {
+        "uuid": "0f7ca838_e269f95a",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T00:41:25Z",
+      "side": 1,
+      "message": "OK. Let\u0027s keep everything as it, just document the expected contract better:\n1. Operator is stateful.\n2. Modify can modify its state as (another) side effect. It should expect to totally reset it if its called again.\n3. Commit and Finish can use this state.\n\nWhat I\u0027m worried about is some kind of accumulator (e.g. for metrics) that is updated in Modify without being reset. Explicit Reset() method is a clear signal that Operator state can and will be reset.",
+      "parentUuid": "52b106b4_57f281f1",
+      "range": {
+        "startLine": 54,
+        "startChar": 1,
+        "endLine": 56,
+        "endChar": 68
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "522aab73_42b73503",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
         "patchSetId": 9
@@ -237,6 +261,30 @@
     },
     {
       "key": {
+        "uuid": "93c90e53_beab56a8",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T00:41:25Z",
+      "side": 1,
+      "message": "The loop body should include n.loadState(...) too. In fact I think the entire body of Run(...) should be wrapped in  a loop (considering that we accept concurrent callers of Run within the same process). \n\nIdeally there should also be some randomized sleep between retries (otherwise concurrent processes may collide with each other in lock-step, since they will run the body of the loop in about same time). Though this is not strictly necessary for correctness (will just speed up conflicts resolution a bit).",
+      "parentUuid": "3dd49d82_4d6e05b4",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 0
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "92e60085_8033c36e",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
         "patchSetId": 9
@@ -284,6 +332,30 @@
     },
     {
       "key": {
+        "uuid": "322ed5f4_60ff8347",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 165,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T00:41:25Z",
+      "side": 1,
+      "message": "Ack. Didn\u0027t realize that.",
+      "parentUuid": "588528b0_df576705",
+      "range": {
+        "startLine": 161,
+        "startChar": 1,
+        "endLine": 165,
+        "endChar": 2
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "d8d8b258_d605ffb5",
         "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
         "patchSetId": 9
@@ -328,6 +400,30 @@
       "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "87f80e57_50640aa7",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T00:41:25Z",
+      "side": 1,
+      "message": "I meant we could teach Modify() to return a signal \"I didn\u0027t do anything\". Not worth it.",
+      "parentUuid": "a2011fb9_bd222416",
+      "range": {
+        "startLine": 166,
+        "startChar": 11,
+        "endLine": 166,
+        "endChar": 19
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -422,6 +518,30 @@
       "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ca55131c_759e259b",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T00:41:25Z",
+      "side": 1,
+      "message": "Ah, several callers in the same process sharing single NodeStore? IIUC, this will actually not be happening?",
+      "parentUuid": "324fccf9_e856153a",
+      "range": {
+        "startLine": 223,
+        "startChar": 22,
+        "endLine": 223,
+        "endChar": 56
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -530,6 +650,30 @@
       "writtenOn": "2019-08-22T23:48:57Z",
       "side": 1,
       "message": "no need for _test here (in fact, I think using different package name disables code coverage collection)",
+      "range": {
+        "startLine": 15,
+        "startChar": 8,
+        "endLine": 15,
+        "endChar": 22
+      },
+      "revId": "deff3cfd1da67e42c8874fbc5d4d1c358d64824c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "522cad33_608eb377",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T00:41:25Z",
+      "side": 1,
+      "message": "Ping.",
+      "parentUuid": "1febd5a2_baf4a92e",
       "range": {
         "startLine": 15,
         "startChar": 8,
