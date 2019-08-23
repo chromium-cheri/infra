@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "9b44ffe7_3a75cf11",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/nodestore/nodestore_test.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-23T01:24:21Z",
+      "side": 1,
+      "message": "if the test complained about lack of indexes, then the same will happen when we deploy this code for real. We need to add index.yaml with composite indexes and use \"gcloud datastore indexes create\" to deploy it (see https://cloud.google.com/datastore/docs/tools/indexconfig)",
+      "range": {
+        "startLine": 114,
+        "startChar": 2,
+        "endLine": 114,
+        "endChar": 44
+      },
+      "revId": "0a08b8b90081c114787c6b6bdbf45cf591388d98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
