@@ -5,7 +5,6 @@
 package buildstatus
 
 import (
-	"encoding/json"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -15,44 +14,39 @@ import (
 
 	"go.chromium.org/luci/common/errors"
 	"go.chromium.org/luci/grpc/prpc"
-	milo "go.chromium.org/luci/milo/api/proto"
+	milo_service "go.chromium.org/luci/milo/api/proto"
 	"go.chromium.org/luci/server/auth"
 
 	"infra/libs/infraenv"
-	buildbot "infra/monitoring/messages"
 )
 
 // AuditMiloClient wraps Milo apis that are relevant to audit.
 type AuditMiloClient struct {
-	BuildbotClient milo.BuildbotClient
+	BuildInfoClient milo_service.BuildInfoClient
 }
 
-// GetBuildInfo gets the details about a specifc Buildbot build via Milo.
+// GetBuildInfo gets the details about a specific build via Milo.
 //
 // From the buildURL a master, builder and build number are extracted and used
 // to ask Milo for the build's JSON.
 //
 // A client with the appropriate authorization is expected in the parameter c.
-//
-// The response is then unmarshaled using the (very thorough) structs already
-// defined in the messages package.
-func (c *AuditMiloClient) GetBuildInfo(ctx context.Context, buildURL string) (*buildbot.Build, error) {
-	m, b, n, err := parseBuildURL(buildURL)
+func (c *AuditMiloClient) GetBuildInfo(ctx context.Context, buildURL string) (*milo_service.BuildInfoResponse, error) {
+	m, b, n, err := ParseBuildURL(buildURL)
 	if err != nil {
 		return nil, err
 	}
 
-	req := &milo.BuildbotBuildRequest{Master: m, Builder: b, BuildNum: n}
-	resp, err := c.BuildbotClient.GetBuildbotBuildJSON(ctx, req)
+	req := &milo_service.BuildInfoRequest{
+		Build: &milo_service.BuildInfoRequest_Buildbot{
+			Buildbot: &milo_service.BuildInfoRequest_BuildBot{
+				MasterName: m, BuilderName: b, BuildNumber: int64(n)}}}
+	resp, err := c.BuildInfoClient.Get(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	bi := &buildbot.Build{}
-	if err = json.Unmarshal(resp.Data, bi); err != nil {
-		return nil, err
-	}
-	return bi, nil
+	return resp, nil
 }
 
 // NewAuditMiloClient creates prpc client ready to talk to Milo.
@@ -63,7 +57,7 @@ func NewAuditMiloClient(ctx context.Context, authKind auth.RPCAuthorityKind) (*A
 		return nil, err
 	}
 	options := prpc.DefaultOptions()
-	return &AuditMiloClient{milo.NewBuildbotPRPCClient(&prpc.Client{
+	return &AuditMiloClient{milo_service.NewBuildInfoPRPCClient(&prpc.Client{
 		Host:    infraenv.ProdMiloHost,
 		C:       &http.Client{Transport: authTransport},
 		Options: options,
@@ -73,8 +67,8 @@ func NewAuditMiloClient(ctx context.Context, authKind auth.RPCAuthorityKind) (*A
 var miloPathRX = regexp.MustCompile(
 	`/buildbot/(?P<master>[^/]+)/(?P<builder>[^/]+)/(?P<buildNum>\d+)/?`)
 
-// parseBuildURL obtains master, builder and build number from the build url.
-func parseBuildURL(rawURL string) (master string, builder string, buildNum int64, err error) {
+// ParseBuildURL obtains master, builder and build number from the build url.
+func ParseBuildURL(rawURL string) (master string, builder string, buildNum int32, err error) {
 	u, err := url.Parse(rawURL)
 	if err != nil {
 		return
@@ -102,6 +96,6 @@ func parseBuildURL(rawURL string) (master string, builder string, buildNum int64
 	if err != nil {
 		return
 	}
-	buildNum = int64(buildNumI)
+	buildNum = int32(buildNumI)
 	return
 }

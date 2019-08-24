@@ -15,8 +15,8 @@ import (
 
 	ds "go.chromium.org/gae/service/datastore"
 	"go.chromium.org/luci/common/api/gerrit"
+	milo_service "go.chromium.org/luci/milo/api/proto"
 
-	buildbot "infra/monitoring/messages"
 	mr "infra/monorail"
 )
 
@@ -71,12 +71,12 @@ func fakeRelevantCommits(n int, k *ds.Key, bh string, s AuditStatus, t time.Time
 }
 
 type mockMiloClient struct {
-	q map[string]*buildbot.Build
+	q map[string]*milo_service.BuildInfoResponse
 	e error
 }
 
-func (c mockMiloClient) GetBuildInfo(ctx context.Context, URL string) (*buildbot.Build, error) {
-	return c.q[URL], c.e
+func (c mockMiloClient) GetBuildInfo(ctx context.Context, buildURL string) (*milo_service.BuildInfoResponse, error) {
+	return c.q[buildURL], c.e
 }
 
 type mockMonorailClient struct {

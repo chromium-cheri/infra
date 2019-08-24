@@ -17,6 +17,7 @@ import (
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/api/gitiles"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
+	milopb "go.chromium.org/luci/common/proto/milo"
 )
 
 // Role is an enum describing the relationship between an email account and a
@@ -231,15 +232,18 @@ func (rule CulpritInBuild) Run(ctx context.Context, ap *AuditParams, rc *Relevan
 			rc.CommitHash))
 	}
 
-	buildURL, failedBuildInfo := getFailedBuild(ctx, cs.milo, rc)
+	project, buildURL, _ := getFailedBuild(ctx, cs.milo, rc)
+	changes, err := getBlamelist(ctx, project, buildURL, cs)
+	//TODO(crbug.com/978167): Stop using panics in rules.
+	if err != nil {
+		panic(err)
+	}
 
 	changeFound := false
-	if failedBuildInfo != nil {
-		for _, c := range failedBuildInfo.SourceStamp.Changes {
-			if c.Revision == culprit.CurrentRevision {
-				changeFound = true
-				break
-			}
+	for _, c := range changes {
+		if c == culprit.CurrentRevision {
+			changeFound = true
+			break
 		}
 	}
 	if changeFound {
@@ -304,23 +308,37 @@ func (rule FailedBuildIsAppropriateFailure) GetName() string {
 	return "FailedBuildIsAppropriateFailure"
 }
 
+// traverseSteps recursively traverses the step's substeps until it finds one
+// that matches the target name.
+func traverseSteps(ctx context.Context, step *milopb.Step, target string) *milopb.Step {
+	if step.Name == target {
+		return step
+	}
+	for _, substep := range step.Substep {
+		v := substep.GetStep()
+		if v != nil {
+			res := traverseSteps(ctx, v, target)
+			if res != nil {
+				return res
+			}
+		}
+		// else it is an annotationstream, continue.
+	}
+	return nil
+}
+
 // Run executes the rule.
 func (rule FailedBuildIsAppropriateFailure) Run(ctx context.Context, ap *AuditParams, rc *RelevantCommit, cs *Clients) *RuleResult {
 	result := &RuleResult{}
 	failableStepName := getFailedSteps(rc.CommitMessage)
 
-	buildURL, failedBuildInfo := getFailedBuild(ctx, cs.milo, rc)
+	_, buildURL, failedBuildInfo := getFailedBuild(ctx, cs.milo, rc)
 
 	if failedBuildInfo != nil {
-
-		for _, s := range failedBuildInfo.Steps {
-			r, _ := s.Result()
-			if s.Name == failableStepName {
-				if int(r) == failedResultCode {
-					result.RuleResultStatus = rulePassed
-					return result
-				}
-			}
+		failableStep := traverseSteps(ctx, failedBuildInfo, failableStepName)
+		if failableStep != nil && failableStep.Status == milopb.Status_FAILURE {
+			result.RuleResultStatus = rulePassed
+			return result
 		}
 	}
 	result.RuleResultStatus = ruleFailed
