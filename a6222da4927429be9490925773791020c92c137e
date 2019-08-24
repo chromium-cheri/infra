@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "190cc64a_2cb1f13d",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-24T00:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d01d2911_228954e8",
+      "range": {
+        "startLine": 80,
+        "startChar": 71,
+        "endLine": 80,
+        "endChar": 79
+      },
+      "revId": "a6222da4927429be9490925773791020c92c137e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "b563821e_752fba1a",
         "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
         "patchSetId": 3
@@ -117,6 +141,30 @@
       "revId": "a6222da4927429be9490925773791020c92c137e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3381a324_2175b68e",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/cmd/qscheduler-swarming/main.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-24T00:51:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "547cead2_295571bb",
+      "range": {
+        "startLine": 97,
+        "startChar": 4,
+        "endLine": 102,
+        "endChar": 5
+      },
+      "revId": "a6222da4927429be9490925773791020c92c137e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
