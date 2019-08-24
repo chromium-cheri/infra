@@ -16,26 +16,30 @@ import (
 	"golang.org/x/net/context"
 
 	ds "go.chromium.org/gae/service/datastore"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/api/gitiles"
 	"go.chromium.org/luci/common/logging"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
+	milopb "go.chromium.org/luci/common/proto/milo"
+	"go.chromium.org/luci/grpc/prpc"
+	milo_service "go.chromium.org/luci/milo/api/proto"
 	"go.chromium.org/luci/server/auth"
 	"go.chromium.org/luci/server/router"
 
 	"infra/appengine/cr-audit-commits/buildstatus"
-	buildbot "infra/monitoring/messages"
 	"infra/monorail"
 )
 
 const (
 	// TODO(robertocn): Move this to the gitiles library.
-	gerritScope       = "https://www.googleapis.com/auth/gerritcodereview"
-	emailScope        = "https://www.googleapis.com/auth/userinfo.email"
-	failedBuildPrefix = "Sample Failed Build:"
-	failedStepPrefix  = "Sample Failed Step:"
-	flakyTestPrefix   = "Sample Flaky Test:"
-	bugIDRegex        = "^(?i) *bug[:= ]*(chromium[:= ]*)?(.*) *"
+	gerritScope         = "https://www.googleapis.com/auth/gerritcodereview"
+	emailScope          = "https://www.googleapis.com/auth/userinfo.email"
+	failedBuildPrefix   = "Sample Failed Build:"
+	failedStepPrefix    = "Sample Failed Step:"
+	flakyTestPrefix     = "Sample Flaky Test:"
+	bugIDRegex          = "^(?i) *bug[:= ]*(chromium[:= ]*)?(.*) *"
+	prodBuildbucketHost = "cr-buildbucket.appspot.com"
 )
 
 type gerritClientInterface interface {
@@ -46,7 +50,7 @@ type gerritClientInterface interface {
 }
 
 type miloClientInterface interface {
-	GetBuildInfo(context.Context, string) (*buildbot.Build, error)
+	GetBuildInfo(context.Context, string) (*milo_service.BuildInfoResponse, error)
 }
 
 // TODO(robertocn): move this into a dedicated file for authentication, and
@@ -219,17 +223,17 @@ func resultText(cfg *RepoConfig, rc *RelevantCommit, issueExists bool) string {
 
 }
 
-func getFailedBuild(ctx context.Context, miloClient miloClientInterface, rc *RelevantCommit) (string, *buildbot.Build) {
+func getFailedBuild(ctx context.Context, miloClient miloClientInterface, rc *RelevantCommit) (string, string, *milopb.Step) {
 	buildURL, err := failedBuildFromCommitMessage(rc.CommitMessage)
 	if err != nil {
-		return "", nil
+		return "", "", nil
 	}
 
-	failedBuildInfo, err := miloClient.GetBuildInfo(ctx, buildURL)
+	resp, err := miloClient.GetBuildInfo(ctx, buildURL)
 	if err != nil {
 		panic(err)
 	}
-	return buildURL, failedBuildInfo
+	return resp.Project, buildURL, resp.Step
 }
 
 // Clients exposes clients for external services shared throughout one request.
@@ -237,14 +241,34 @@ type Clients struct {
 
 	// Instead of actual clients, use interfaces so that tests
 	// can inject mock clients as needed.
-	gerrit gerritClientInterface
-	milo   miloClientInterface
-
+	gerrit     gerritClientInterface
+	milo       miloClientInterface
 	httpClient *http.Client
 
 	// This is already an interface so we use it as exported.
-	monorail       monorail.MonorailClient
-	gitilesFactory GitilesClientFactory
+	monorail           monorail.MonorailClient
+	gitilesFactory     GitilesClientFactory
+	buildbucketFactory BuildbucketClientFactory
+}
+
+// BuildbucketClientFactory is function type for generating new Buildbucket
+// clients, both the production client factory and any mock factories are
+// expected to implement it.
+type BuildbucketClientFactory func(httpClient *http.Client) buildbucketpb.BuildsClient
+
+// ProdBuildbucketClientFactory is a BuildbucketClientFactory used to create production
+// buildbucket PRPC clients.
+func ProdBuildbucketClientFactory(httpClient *http.Client) buildbucketpb.BuildsClient {
+	return buildbucketpb.NewBuildsPRPCClient(&prpc.Client{
+		C:    httpClient,
+		Host: prodBuildbucketHost,
+	})
+}
+
+// NewBuildbucketClient uses a factory set in the Clients object and its httpClient
+// to create a new buildbucket client.
+func (c *Clients) NewBuildbucketClient() buildbucketpb.BuildsClient {
+	return c.buildbucketFactory(c.httpClient)
 }
 
 // GitilesClientFactory is function type for generating new gitiles clients,
@@ -290,6 +314,7 @@ func (c *Clients) ConnectAll(ctx context.Context, cfg *RepoConfig, client *http.
 
 	c.monorail = monorail.NewEndpointsClient(c.httpClient, cfg.MonorailAPIURL)
 	c.gitilesFactory = ProdGitilesClientFactory
+	c.buildbucketFactory = ProdBuildbucketClientFactory
 	return nil
 }
 
@@ -435,4 +460,63 @@ func getURLAsString(ctx context.Context, url string) (string, error) {
 		return "", err
 	}
 	return string(contents), nil
+}
+
+// getBlamelist computes the list of commits in a build and not included in its previous build.
+func getBlamelist(ctx context.Context, project, buildURL string, cs *Clients) ([]string, error) {
+	_, builder, buildNumber, err := buildstatus.ParseBuildURL(buildURL)
+	if err != nil {
+		return nil, err
+	}
+	bb := cs.NewBuildbucketClient()
+	req := &buildbucketpb.GetBuildRequest{
+		Builder: &buildbucketpb.BuilderID{
+			Project: project,
+			// There doesn't seem to be a straightforward way to infer this from the
+			// build_url.
+			Bucket:  "ci",
+			Builder: builder,
+		},
+		BuildNumber: buildNumber,
+	}
+	currBuild, err := bb.GetBuild(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	req.BuildNumber = buildNumber - 1
+	prevBuild, err := bb.GetBuild(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	gc, err := cs.gitilesFactory(currBuild.Input.GitilesCommit.Host, cs.httpClient)
+	if err != nil {
+		return nil, err
+	}
+
+	logReq := &gitilespb.LogRequest{
+		Project:            currBuild.Input.GitilesCommit.Project,
+		ExcludeAncestorsOf: prevBuild.Input.GitilesCommit.Id,
+		Committish:         currBuild.Input.GitilesCommit.Id,
+	}
+	logResp, err := gc.Log(ctx, logReq)
+	result := make([]string, 0, 10)
+	if err != nil {
+		return nil, err
+	}
+	for _, commit := range logResp.Log {
+		result = append(result, commit.Id)
+	}
+	for logResp.NextPageToken != "" {
+		logReq.PageToken = logResp.NextPageToken
+		logResp, err = gc.Log(ctx, logReq)
+		if err != nil {
+			return nil, err
+		}
+		for _, commit := range logResp.Log {
+			result = append(result, commit.Id)
+		}
+	}
+	return result, nil
 }

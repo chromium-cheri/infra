@@ -17,11 +17,12 @@ import (
 	. "github.com/smartystreets/goconvey/convey"
 	"go.chromium.org/gae/impl/memory"
 	"go.chromium.org/gae/service/datastore"
+	buildbucketpb "go.chromium.org/luci/buildbucket/proto"
 	"go.chromium.org/luci/common/api/gerrit"
 	"go.chromium.org/luci/common/proto/git"
 	gitilespb "go.chromium.org/luci/common/proto/gitiles"
-
-	buildbot "infra/monitoring/messages"
+	milopb "go.chromium.org/luci/common/proto/milo"
+	milo_service "go.chromium.org/luci/milo/api/proto"
 )
 
 func TestFinditRules(t *testing.T) {
@@ -42,7 +43,7 @@ func TestFinditRules(t *testing.T) {
 			CommitTime:       time.Date(2017, time.August, 25, 15, 0, 0, 0, time.UTC),
 			CommitterAccount: "findit@sample.com",
 			AuthorAccount:    "findit@sample.com",
-			CommitMessage:    "Sample Failed Build: https://ci/fake/build",
+			CommitMessage:    "Sample Failed Build: https://ci/buildbot/m/b/42",
 		}
 		cfg := &RepoConfig{
 			BaseRepoURL: "https://a.googlesource.com/a.git",
@@ -216,76 +217,187 @@ func TestFinditRules(t *testing.T) {
 		})
 
 		Convey("Culprit in build", func() {
-			fakeBuild := &buildbot.Build{}
-			fakeBuild.SourceStamp.Changes = []buildbot.Change{
-				{Revision: "dummy"},
-				{Revision: "badc0de"},
-			}
-			testClients.milo = mockMiloClient{q: map[string]*buildbot.Build{
-				"https://ci/fake/build": fakeBuild,
+			fakeBuild := &milo_service.BuildInfoResponse{}
+			fakeBuild.Project = "chromium"
+			testClients.milo = mockMiloClient{q: map[string]*milo_service.BuildInfoResponse{
+				"https://ci/buildbot/m/b/42": fakeBuild,
 			}}
+			buildbucketMockClient := buildbucketpb.NewMockBuildsClient(gomock.NewController(t))
+			testClients.buildbucketFactory = func(httpClient *http.Client) buildbucketpb.BuildsClient {
+				return buildbucketMockClient
+			}
+			buildbucketMockClient.EXPECT().GetBuild(gomock.Any(), &buildbucketpb.GetBuildRequest{
+				Builder: &buildbucketpb.BuilderID{
+					Project: "chromium",
+					Bucket:  "ci",
+					Builder: "b",
+				},
+				BuildNumber: 42,
+			}).Return(&buildbucketpb.Build{
+				Input: &buildbucketpb.Build_Input{
+					GitilesCommit: &buildbucketpb.GitilesCommit{
+						Project: "a",
+						Id:      "c001c0de",
+					},
+				},
+			}, nil)
+
+			buildbucketMockClient.EXPECT().GetBuild(gomock.Any(), &buildbucketpb.GetBuildRequest{
+				Builder: &buildbucketpb.BuilderID{
+					Project: "chromium",
+					Bucket:  "ci",
+					Builder: "b",
+				},
+				BuildNumber: 41,
+			}).Return(&buildbucketpb.Build{
+				Input: &buildbucketpb.Build_Input{
+					GitilesCommit: &buildbucketpb.GitilesCommit{
+						Project: "a",
+						Id:      "01dc0de",
+					},
+				},
+			}, nil)
+
+			gitilesMockClient := gitilespb.NewMockGitilesClient(gomock.NewController(t))
+			testClients.gitilesFactory = func(host string, httpClient *http.Client) (gitilespb.GitilesClient, error) {
+				return gitilesMockClient, nil
+			}
+			gitilesMockClient.EXPECT().Log(gomock.Any(), &gitilespb.LogRequest{
+				Project:            "a",
+				Committish:         "c001c0de",
+				ExcludeAncestorsOf: "01dc0de",
+			}).Return(&gitilespb.LogResponse{
+				Log: []*git.Commit{
+					{
+						Id: "c001c0de",
+						Committer: &git.Commit_User{
+							Time: mustGitilesTime("Fri Aug 25 07:00:00 2017"),
+						},
+					},
+					{
+						Id: "badc0de",
+						Committer: &git.Commit_User{
+							Time: mustGitilesTime("Fri Aug 25 06:00:00 2017"),
+						},
+					},
+				},
+			}, nil)
 			rr := CulpritInBuild{}.Run(ctx, ap, rc, testClients)
 			So(rr.RuleResultStatus, ShouldEqual, rulePassed)
 
 		})
 		Convey("Culprit not in build", func() {
-			fakeBuild := &buildbot.Build{}
-			fakeBuild.SourceStamp.Changes = []buildbot.Change{
-				{Revision: "dummy"},
-			}
-			testClients.milo = mockMiloClient{q: map[string]*buildbot.Build{
-				"https://ci/fake/build": fakeBuild,
+			fakeBuild := &milo_service.BuildInfoResponse{}
+			fakeBuild.Project = "chromium"
+			testClients.milo = mockMiloClient{q: map[string]*milo_service.BuildInfoResponse{
+				"https://ci/buildbot/m/b/42": fakeBuild,
 			}}
+			buildbucketMockClient := buildbucketpb.NewMockBuildsClient(gomock.NewController(t))
+			testClients.buildbucketFactory = func(httpClient *http.Client) buildbucketpb.BuildsClient {
+				return buildbucketMockClient
+			}
+			buildbucketMockClient.EXPECT().GetBuild(gomock.Any(), &buildbucketpb.GetBuildRequest{
+				Builder: &buildbucketpb.BuilderID{
+					Project: "chromium",
+					Bucket:  "ci",
+					Builder: "b",
+				},
+				BuildNumber: 42,
+			}).Return(&buildbucketpb.Build{
+				Input: &buildbucketpb.Build_Input{
+					GitilesCommit: &buildbucketpb.GitilesCommit{
+						Project: "a",
+						Id:      "c001c0de",
+					},
+				},
+			}, nil)
+
+			buildbucketMockClient.EXPECT().GetBuild(gomock.Any(), &buildbucketpb.GetBuildRequest{
+				Builder: &buildbucketpb.BuilderID{
+					Project: "chromium",
+					Bucket:  "ci",
+					Builder: "b",
+				},
+				BuildNumber: 41,
+			}).Return(&buildbucketpb.Build{
+				Input: &buildbucketpb.Build_Input{
+					GitilesCommit: &buildbucketpb.GitilesCommit{
+						Project: "a",
+						Id:      "01dc0de",
+					},
+				},
+			}, nil)
+
+			gitilesMockClient := gitilespb.NewMockGitilesClient(gomock.NewController(t))
+			testClients.gitilesFactory = func(host string, httpClient *http.Client) (gitilespb.GitilesClient, error) {
+				return gitilesMockClient, nil
+			}
+			gitilesMockClient.EXPECT().Log(gomock.Any(), &gitilespb.LogRequest{
+				Project:            "a",
+				Committish:         "c001c0de",
+				ExcludeAncestorsOf: "01dc0de",
+			}).Return(&gitilespb.LogResponse{
+				Log: []*git.Commit{
+					{
+						Id: "c001c0de",
+						Committer: &git.Commit_User{
+							Time: mustGitilesTime("Fri Aug 25 07:00:00 2017"),
+						},
+					},
+					// Culprit absent.
+				},
+			}, nil)
 			rr := CulpritInBuild{}.Run(ctx, ap, rc, testClients)
 			So(rr.RuleResultStatus, ShouldEqual, ruleFailed)
 			So(rr.Message, ShouldContainSubstring, "not found in changes for build")
 
 		})
 		Convey("Culprit not in build - flake", func() {
-			fakeBuild := &buildbot.Build{}
-			fakeBuild.SourceStamp.Changes = []buildbot.Change{
-				{Revision: "dummy"},
-			}
-			testClients.milo = mockMiloClient{q: map[string]*buildbot.Build{
-				"https://ci/fake/build": fakeBuild,
-			}}
 			rc.CommitMessage = rc.CommitMessage + "\nSample Flaky Test: dummy_test"
 			rr := CulpritInBuild{}.Run(ctx, ap, rc, testClients)
 			So(rr.RuleResultStatus, ShouldEqual, ruleSkipped)
 
 		})
 		Convey("Failed build is compile failure Pass", func() {
-			fakeBuild := &buildbot.Build{}
-			fakeUpdateStep := buildbot.Step{}
-			fakeUpdateStep.Name = "update_scripts"
-			fakeUpdateStep.Results = []interface{}{0.0, 0}
-
-			fakeCompileStep := buildbot.Step{}
-			fakeCompileStep.Name = "compile"
-			fakeCompileStep.Results = []interface{}{2.0, 0}
-			fakeBuild.Steps = []buildbot.Step{fakeUpdateStep, fakeCompileStep}
-
-			testClients.milo = mockMiloClient{q: map[string]*buildbot.Build{
-				"https://ci/fake/build": fakeBuild,
+			fakeBuild := &milo_service.BuildInfoResponse{}
+			fakeBuild.Project = "chromium"
+			fakeBuild.Step = &milopb.Step{
+				Name: "build",
+				Substep: []*milopb.Step_Substep{
+					{
+						Substep: &milopb.Step_Substep_Step{
+							Step: &milopb.Step{
+								Name:   "compile",
+								Status: milopb.Status_FAILURE,
+							},
+						},
+					},
+				},
+			}
+			testClients.milo = mockMiloClient{q: map[string]*milo_service.BuildInfoResponse{
+				"https://ci/buildbot/m/b/42": fakeBuild,
 			}}
 			rr := FailedBuildIsAppropriateFailure{}.Run(ctx, ap, rc, testClients)
 			So(rr.RuleResultStatus, ShouldEqual, rulePassed)
 		})
 		Convey("Failed build is compile failure Fail", func() {
-			fakeBuild := &buildbot.Build{}
-			// This Step fails, but the rule shouldn't care.
-			fakeUpdateStep := buildbot.Step{}
-			fakeUpdateStep.Name = "update_scripts"
-			fakeUpdateStep.Results = []interface{}{2.0, 0}
-
-			// This compile step had warnings but did not fail.
-			fakeCompileStep := buildbot.Step{}
-			fakeCompileStep.Name = "compile"
-			fakeCompileStep.Results = []interface{}{1.0, 0}
-			fakeBuild.Steps = []buildbot.Step{fakeUpdateStep, fakeCompileStep}
-
-			testClients.milo = mockMiloClient{q: map[string]*buildbot.Build{
-				"https://ci/fake/build": fakeBuild,
+			fakeBuild := &milo_service.BuildInfoResponse{}
+			fakeBuild.Project = "chromium"
+			fakeBuild.Step = &milopb.Step{
+				Name: "build",
+				Substep: []*milopb.Step_Substep{
+					{
+						Substep: &milopb.Step_Substep_Step{
+							Step: &milopb.Step{
+								Name:   "compile",
+								Status: milopb.Status_SUCCESS,
+							},
+						},
+					},
+				},
+			}
+			testClients.milo = mockMiloClient{q: map[string]*milo_service.BuildInfoResponse{
+				"https://ci/buildbot/m/b/42": fakeBuild,
 			}}
 			rr := FailedBuildIsAppropriateFailure{}.Run(ctx, ap, rc, testClients)
 			So(rr.RuleResultStatus, ShouldEqual, ruleFailed)
@@ -293,38 +405,46 @@ func TestFinditRules(t *testing.T) {
 			So(rr.Message, ShouldContainSubstring, "compile")
 		})
 		Convey("Failed build is flaky failure Pass", func() {
-			fakeBuild := &buildbot.Build{}
-			fakeUpdateStep := buildbot.Step{}
-			fakeUpdateStep.Name = "update_scripts"
-			fakeUpdateStep.Results = []interface{}{0.0, 0}
-
-			fakeDummyStep := buildbot.Step{}
-			fakeDummyStep.Name = "dummy_step"
-			fakeDummyStep.Results = []interface{}{2.0, 0}
-			fakeBuild.Steps = []buildbot.Step{fakeUpdateStep, fakeDummyStep}
-
-			testClients.milo = mockMiloClient{q: map[string]*buildbot.Build{
-				"https://ci/fake/build": fakeBuild,
+			fakeBuild := &milo_service.BuildInfoResponse{}
+			fakeBuild.Project = "chromium"
+			fakeBuild.Step = &milopb.Step{
+				Name: "build",
+				Substep: []*milopb.Step_Substep{
+					{
+						Substep: &milopb.Step_Substep_Step{
+							Step: &milopb.Step{
+								Name:   "dummy_step",
+								Status: milopb.Status_FAILURE,
+							},
+						},
+					},
+				},
+			}
+			testClients.milo = mockMiloClient{q: map[string]*milo_service.BuildInfoResponse{
+				"https://ci/buildbot/m/b/42": fakeBuild,
 			}}
 			rc.CommitMessage = rc.CommitMessage + "\nSample Failed Step: dummy_step\nSample Flaky Test: dummy_test"
 			rr := FailedBuildIsAppropriateFailure{}.Run(ctx, ap, rc, testClients)
 			So(rr.RuleResultStatus, ShouldEqual, rulePassed)
 		})
 		Convey("Failed build is flaky failure Fail", func() {
-			fakeBuild := &buildbot.Build{}
-			// This Step fails, but the rule shouldn't care.
-			fakeUpdateStep := buildbot.Step{}
-			fakeUpdateStep.Name = "update_scripts"
-			fakeUpdateStep.Results = []interface{}{2.0, 0}
-
-			// This dummy step had warnings but did not fail.
-			fakeDummyStep := buildbot.Step{}
-			fakeDummyStep.Name = "dummy_step"
-			fakeDummyStep.Results = []interface{}{1.0, 0}
-			fakeBuild.Steps = []buildbot.Step{fakeUpdateStep, fakeDummyStep}
-
-			testClients.milo = mockMiloClient{q: map[string]*buildbot.Build{
-				"https://ci/fake/build": fakeBuild,
+			fakeBuild := &milo_service.BuildInfoResponse{}
+			fakeBuild.Project = "chromium"
+			fakeBuild.Step = &milopb.Step{
+				Name: "build",
+				Substep: []*milopb.Step_Substep{
+					{
+						Substep: &milopb.Step_Substep_Step{
+							Step: &milopb.Step{
+								Name:   "different_dummy_step",
+								Status: milopb.Status_FAILURE,
+							},
+						},
+					},
+				},
+			}
+			testClients.milo = mockMiloClient{q: map[string]*milo_service.BuildInfoResponse{
+				"https://ci/buildbot/m/b/42": fakeBuild,
 			}}
 			rc.CommitMessage = rc.CommitMessage + "\nSample Failed Step: dummy_step\nSample Flaky Test: dummy_test"
 			rr := FailedBuildIsAppropriateFailure{}.Run(ctx, ap, rc, testClients)
