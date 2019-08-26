@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "25a87784_a82aff24",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1183,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-26T21:39:24Z",
+      "side": 1,
+      "message": "Good catch. Replaced with all_suspects.",
+      "parentUuid": "5611dc84_b141a5fe",
+      "range": {
+        "startLine": 1183,
+        "startChar": 6,
+        "endLine": 1183,
+        "endChar": 14
+      },
+      "revId": "598ed6dc9a5762b7c4e23e0eeee9aed7bcb36077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "f455eeb3_e9a30f83",
         "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
         "patchSetId": 3
@@ -48,6 +72,66 @@
     },
     {
       "key": {
+        "uuid": "a6060880_879615e3",
+        "filename": "appengine/findit/findit_v2/services/analysis/compile_failure/compile_analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-26T21:39:24Z",
+      "side": 1,
+      "message": "How about defining GetFailureInfo only to return None. Then only conditionally call ExtractSignals.. and HeuristicAnalysis. That way we don\u0027t clutter the api, and it\u0027s still safe to call GetSuspectedCulprits.",
+      "parentUuid": "f455eeb3_e9a30f83",
+      "range": {
+        "startLine": 159,
+        "startChar": 19,
+        "endLine": 159,
+        "endChar": 45
+      },
+      "revId": "598ed6dc9a5762b7c4e23e0eeee9aed7bcb36077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "6b42ae05_df5dbac3",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-26T21:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f9804d17_c9c955ba",
+      "revId": "598ed6dc9a5762b7c4e23e0eeee9aed7bcb36077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "a9b30838_ed673ee9",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-26T21:39:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d6d18b14_d50ab0cc",
+      "revId": "598ed6dc9a5762b7c4e23e0eeee9aed7bcb36077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "866c634d_e4dbceef",
         "filename": "appengine/findit/findit_v2/services/chromium_api.py",
         "patchSetId": 3
@@ -59,6 +143,30 @@
       "writtenOn": "2019-08-22T23:56:08Z",
       "side": 1,
       "message": "what\u0027s the difference between this approach and defaultdict?",
+      "range": {
+        "startLine": 114,
+        "startChar": 6,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "598ed6dc9a5762b7c4e23e0eeee9aed7bcb36077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d2a6e548_b3f135fe",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-26T21:39:24Z",
+      "side": 1,
+      "message": "There should be little difference. One of the advantages is that result is a regular dict. But I changed it for consistency.",
+      "parentUuid": "866c634d_e4dbceef",
       "range": {
         "startLine": 114,
         "startChar": 6,
