@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8485a1f0_217f913f",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/appengine/devcfg/services/dev/config.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-26T21:15:26Z",
+      "side": 0,
+      "message": "it is still used by \"make run-local\" (and I use it occasionally to test the server works without fully deploying it). Please move it somewhere.",
+      "revId": "3f8b39c16cfbaf6bec3a962052083e033fc31c41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
