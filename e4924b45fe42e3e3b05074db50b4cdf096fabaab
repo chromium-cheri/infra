@@ -34,6 +34,24 @@
       "revId": "e4924b45fe42e3e3b05074db50b4cdf096fabaab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "d4d01f73_cbfada5e",
+        "filename": "recipes/recipes/luci_gae.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-08-26T13:34:08Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/infra/infra/+/1771163",
+      "parentUuid": "51306151_20f19440",
+      "revId": "e4924b45fe42e3e3b05074db50b4cdf096fabaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
