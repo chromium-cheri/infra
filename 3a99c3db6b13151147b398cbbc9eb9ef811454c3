@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "199bb6df_3e7bb990",
+        "filename": "appengine/monorail/features/dateaction.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-26T18:10:39Z",
+      "side": 1,
+      "message": "I added it in a later patchset.  Sorry to have initially forgotten it.",
+      "parentUuid": "6faac50b_21e6d08a",
+      "range": {
+        "startLine": 100,
+        "startChar": 7,
+        "endLine": 100,
+        "endChar": 60
+      },
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a658ccb2_349f7ac0",
         "filename": "appengine/monorail/features/notify.py",
         "patchSetId": 1
@@ -42,6 +66,24 @@
     },
     {
       "key": {
+        "uuid": "d8d0edee_032f6787",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-26T18:10:39Z",
+      "side": 1,
+      "message": "Yeah, all the email generation code could use some more clean up and refactoring.  Let\u0027s keep that in mind for after the web components changes are all done.",
+      "parentUuid": "a658ccb2_349f7ac0",
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "6c98fd6f_5409684d",
         "filename": "appengine/monorail/features/notify_helpers.py",
         "patchSetId": 1
@@ -53,6 +95,30 @@
       "writtenOn": "2019-08-22T20:19:42Z",
       "side": 1,
       "message": "I vaguely remember some Buganizer exploit that used a public-facing @google.com mailing list...\n\n*after looking* I was thinking of:\nhttps://www.freecodecamp.org/news/messing-with-the-google-buganizer-system-for-15-600-in-bounties-58f86cc9f9a5/\n\nIt still sounds feasible to exploit this if you add a public Buganizer bug as an auto-cc. I\u0027m not sure how they resolved this - maybe they restricted the people who can send Buganizer email to @google.com addresses.\n\nAlso just filtering on @google.com doesn\u0027t delineate between FTEs/TVCs/etc, is that okay?\n\nAnd as a separate policy question - is it okay that we\u0027re adding hard-coded @google.com handling code into Monorail?",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 233,
+        "endChar": 37
+      },
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2e307837_8572f8cf",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-26T18:10:39Z",
+      "side": 1,
+      "message": "It\u0027s good that you brought up this question, but I think that we are OK.\n\nIf an attacker can control a component definition, they could simply auto-CC their own account that had visited the site.  This CL is not trying to defend against an attack like that because we\u0027ve never had a report of something like that happening, and it would be visible on the component definition page.\n\nI don\u0027t think that we need to differentiate between FTE and TVC because in both cases they have an established relationship with Google.  We already support the everyone@google.com computed user group which also works by looking at domain name only.\n\nI\u0027m OK with hard-coding \"@google.com\" here now.  We can generalize it as a setting in the future if there is a request for that.",
+      "parentUuid": "6c98fd6f_5409684d",
       "range": {
         "startLine": 232,
         "startChar": 2,
@@ -88,6 +154,30 @@
     },
     {
       "key": {
+        "uuid": "f7517fa7_48b8ee85",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-26T18:10:39Z",
+      "side": 1,
+      "message": "No, it\u0027s specifically only matching the case where there is exactly one restriction.  If there is any other restriction label in addition to R-V-G, then even a Googler who never visited or an internal mailing list should get the link-only email.  E.g., if the issue was R-V-G and R-V-SecutiryTeam, then we don\u0027t send details of that issue to a mailing list that may be visible to all googlers.",
+      "parentUuid": "f72f6009_0aa2e126",
+      "range": {
+        "startLine": 258,
+        "startChar": 19,
+        "endLine": 258,
+        "endChar": 21
+      },
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "a29ad4bf_1f4e4e53",
         "filename": "appengine/monorail/features/notify_helpers.py",
         "patchSetId": 1
@@ -99,6 +189,30 @@
       "writtenOn": "2019-08-22T20:19:42Z",
       "side": 1,
       "message": "Is this tested?",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 290,
+        "endChar": 49
+      },
+      "revId": "3a99c3db6b13151147b398cbbc9eb9ef811454c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7cc94926_0604fa72",
+        "filename": "appengine/monorail/features/notify_helpers.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-26T18:10:39Z",
+      "side": 1,
+      "message": "Added.",
+      "parentUuid": "a29ad4bf_1f4e4e53",
       "range": {
         "startLine": 289,
         "startChar": 2,
