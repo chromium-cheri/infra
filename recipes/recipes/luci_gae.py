@@ -29,8 +29,8 @@ def RunSteps(api):
       co.run_presubmit_in_go_env()
   else:
     co.go_env_step('go', 'build', 'go.chromium.org/gae/...')
-    co.go_env_step('go', 'test', 'go.chromium.org/gae/...')
-    co.go_env_step('go', 'test', '-race', 'go.chromium.org/gae/...',
+    co.go_env_step('go', 'test', '-coever', 'go.chromium.org/gae/...')
+    co.go_env_step('go', 'test', '-cover', '-race', 'go.chromium.org/gae/...',
                    name='go test -race')
 
 
