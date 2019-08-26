@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "195740d5_64f9ce30",
+        "filename": "recipes/recipes/luci_gae.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-08-26T14:41:36Z",
+      "side": 1,
+      "message": "Exact, it\u0027s going to be faster, and using -race with -cover doesn\u0027t provide more information, as the previous one already provide the coverage.",
+      "parentUuid": "d030554f_3a2fc574",
+      "revId": "4597b023252346295c22826d9476f860f1651019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c33e7c5e_d4da1046",
         "filename": "recipes/recipes/luci_go.py",
         "patchSetId": 2
