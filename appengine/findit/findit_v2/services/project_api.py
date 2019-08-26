@@ -235,3 +235,8 @@ class ProjectAPI(object):  # pragma: no cover.
   def GetFailureKeysToAnalyzeTestFailures(self, failure_entities):
     """Gets failures that'll actually be analyzed in the analysis."""
     return [f.key for f in failure_entities]
+
+  def GetFailureInfo(self, context, build, first_failures_in_current_build):
+    """Creates a structured inbput object required by heuristic analysis."""
+    # pylint: disable=unused-argument
+    return {}
