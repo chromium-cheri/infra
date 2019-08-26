@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "adf5f9e1_acc2c095",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 5
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-08-26T17:48:47Z",
+      "side": 1,
+      "message": "In the comment it says that the builder ID is required: https://cs.chromium.org/chromium/infra/go/src/go.chromium.org/luci/buildbucket/proto/rpc.proto?l\u003d324\u0026rcl\u003d79d66f16f0580f8f3bcc8fc63f9724c70d38179c",
+      "range": {
+        "startLine": 163,
+        "startChar": 0,
+        "endLine": 163,
+        "endChar": 91
+      },
+      "revId": "485e71f3c43afcddeca4287d079e7d2b79af89aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
