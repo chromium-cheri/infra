@@ -122,7 +122,11 @@ func (c *Client) WaitForBuild(ctx context.Context, ID int64) (*steps.ExecuteResp
 	if err != nil {
 		return nil, err
 	}
-	return extractResponse(build)
+	ret, err := extractResponse(build)
+	if err != nil {
+		return nil, errors.Annotate(err, "wait for build %d", ID).Err()
+	}
+	return ret, nil
 }
 
 // BuildURL constructs the URL to a build with the given ID.
