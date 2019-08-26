@@ -19,6 +19,24 @@
     },
     {
       "key": {
+        "uuid": "ba9fd7c8_f479c168",
+        "filename": "recipes/recipes/luci_gae.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-08-26T13:56:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ac0fea1d_716e71bb",
+      "revId": "4597b023252346295c22826d9476f860f1651019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "41f7d4cd_7c6474c6",
         "filename": "recipes/recipes/luci_gae.py",
         "patchSetId": 2
@@ -30,6 +48,24 @@
       "writtenOn": "2019-08-26T13:52:41Z",
       "side": 1,
       "message": "You can\u0027t use both simultaneously, otherwise that\u0027s what we\u0027d do.",
+      "revId": "4597b023252346295c22826d9476f860f1651019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "7d14c9f9_3b1142f7",
+        "filename": "recipes/recipes/luci_gae.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-08-26T13:56:31Z",
+      "side": 1,
+      "message": "What do you mean?\nIt seems that we can use -cover and -race at the same time?",
+      "parentUuid": "41f7d4cd_7c6474c6",
       "revId": "4597b023252346295c22826d9476f860f1651019",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
