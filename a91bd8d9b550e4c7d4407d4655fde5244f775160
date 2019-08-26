@@ -22,6 +22,30 @@
       "revId": "a91bd8d9b550e4c7d4407d4655fde5244f775160",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a53c165b_321b95be",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-26T20:00:59Z",
+      "side": 1,
+      "message": "Yes, but I didn\u0027t want to do it all in one huge CL.  I\u0027ll work on on bulk edit notifications this week.",
+      "parentUuid": "94ca1e08_c6160bfe",
+      "range": {
+        "startLine": 350,
+        "startChar": 6,
+        "endLine": 350,
+        "endChar": 26
+      },
+      "revId": "a91bd8d9b550e4c7d4407d4655fde5244f775160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
