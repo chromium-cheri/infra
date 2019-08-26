@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "153123d7_db614e22",
+        "filename": "recipes/recipes/luci_gae.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-08-26T14:31:57Z",
+      "side": 1,
+      "message": "You were doing -cover as a separate CL? Sorry I lost track a bit.",
+      "revId": "6567fb8dbe05ae34870bc581d098dde7e6e05e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ce455cc7_42cacf20",
+        "filename": "recipes/recipes/luci_gae.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-08-26T14:31:57Z",
+      "side": 1,
+      "message": "More technically correct:\n\n  # Windows bots do not have gcc installed at the moment.",
+      "revId": "6567fb8dbe05ae34870bc581d098dde7e6e05e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1f68f97b_b79408f0",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-08-26T14:31:57Z",
+      "side": 1,
+      "message": "same",
+      "revId": "6567fb8dbe05ae34870bc581d098dde7e6e05e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
