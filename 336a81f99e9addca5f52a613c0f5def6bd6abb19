@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "42132bff_d9e5c3de",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-26T22:01:38Z",
+      "side": 1,
+      "message": "Should this method be renamed to GetCompileFailureInfo?",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "336a81f99e9addca5f52a613c0f5def6bd6abb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
