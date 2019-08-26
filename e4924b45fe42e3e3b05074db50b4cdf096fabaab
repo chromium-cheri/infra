@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "738e8b24_d002c2eb",
+        "filename": "recipes/recipes/luci_gae.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1000487
+      },
+      "writtenOn": "2019-08-26T13:18:59Z",
+      "side": 1,
+      "message": "The following is a bit separate from the purpose of this CL but while at it. :)\n\n- This one should use -cover, that\u0027s more useful.\n\nOne thing I just recalled is that pcg had integrated coveralls support for visualizing code coverage. It\u0027s kinda cute and I think we could recreate one. I eventually switched to codecov instead. Here\u0027s how it looks for two of my projects:\nhttps://codecov.io/gh/google/periph\nhttps://codecov.io/gh/google/periph/tree/ebc08ac5a62da59c0a374941f8f652acfc2755c9/devices\nhttps://codecov.io/gh/maruel/panicparse\nhttps://codecov.io/gh/maruel/panicparse/commits\n\nSo the idea is that we run essentially the same line, albeit with -coverprofile, then we use a small command to stream it to the (third part) web site. The caveats here are:\n- Since it\u0027s third party, it can only be done for the open source code.\n- On the other hand, it works, it\u0027s low effort and the impact isn\u0027t bad.\n\nSo to summarize:\n- I wrote the comment above just to kick start the discussion but we should take it on the team mailing list.\n- The only requested change is to add -cover, since it\u0027s useful.",
+      "revId": "e4924b45fe42e3e3b05074db50b4cdf096fabaab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
