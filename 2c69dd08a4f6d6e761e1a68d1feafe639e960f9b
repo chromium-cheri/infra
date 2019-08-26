@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "229d0f74_aa21d6e8",
+        "filename": "appengine/monorail/static_src/reducers/user.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-08-26T18:10:54Z",
+      "side": 1,
+      "message": "Why do we want to store data for different users?",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 29
+      },
+      "revId": "2c69dd08a4f6d6e761e1a68d1feafe639e960f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}

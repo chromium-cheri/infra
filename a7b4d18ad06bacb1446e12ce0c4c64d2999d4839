@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "78dec87e_c44a975f",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-08-26T18:10:54Z",
+      "side": 1,
+      "message": "Maybe split this too?",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 69
+      },
+      "revId": "a7b4d18ad06bacb1446e12ce0c4c64d2999d4839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
