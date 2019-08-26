@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7dde223b_d53b9a71",
+        "filename": "build/packages/ipcpubsub.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-26T23:06:39Z",
+      "side": 1,
+      "message": "this should be ${platform} (it will be expanded into linux-amd64 in this case)",
+      "range": {
+        "startLine": 1,
+        "startChar": 36,
+        "endLine": 1,
+        "endChar": 46
+      },
+      "revId": "43d8b9277060f56560d54b5424660b47775b27d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3730f0b4_d518a80e",
+        "filename": "build/packages/ipcpubsub.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-26T23:06:39Z",
+      "side": 1,
+      "message": "there\u0027s no such package, there\u0027s infra/cmd/cros/ipcpubsub though",
+      "range": {
+        "startLine": 6,
+        "startChar": 4,
+        "endLine": 6,
+        "endChar": 23
+      },
+      "revId": "43d8b9277060f56560d54b5424660b47775b27d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
