@@ -49,6 +49,30 @@
     },
     {
       "key": {
+        "uuid": "8ea5bf88_b5aaa36c",
+        "filename": "build/packages/ipcpubsub.yaml",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-26T23:40:50Z",
+      "side": 1,
+      "message": "${version} is undefined here. See https://chromium.googlesource.com/infra/infra/+/refs/heads/master/build/README.md#strings-interpolation for how ${...} is interpreted. \n\nBy convention CIPD packages with compiled platform-specific binaries have .../${platform} prefix. Many ChromiumOS packages are following this convention, e.g. https://chrome-infra-packages.appspot.com/p/chromiumos/infra/cros_test_platform/linux-amd64/+/\n\nA package is a collection of package instances. Each instance is an individual version (identified by SHA256 of the context). See bottom left side of https://chrome-infra-packages.appspot.com/p/chromiumos/infra/cros_test_platform/linux-amd64/+/ \n\nEach such instance can have zero or more version labels attached to it. They can be either so called mutable refs (for example \"latest\"), or immutable tags (e.g. \"version:1.2.3.5\", \u0027:\u0027 is significant).\n\nIf you wish, you can hardcode ${platform} to be linux-amd64, this is fine:\n\n   package: chromiumos/infra/ipcpubsub/linux-amd64\n\nBut ${version} is not available here because versions are NOT part of package names.",
+      "parentUuid": "965c0ba6_45504477",
+      "range": {
+        "startLine": 1,
+        "startChar": 36,
+        "endLine": 1,
+        "endChar": 46
+      },
+      "revId": "43d8b9277060f56560d54b5424660b47775b27d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "3730f0b4_d518a80e",
         "filename": "build/packages/ipcpubsub.yaml",
         "patchSetId": 1
