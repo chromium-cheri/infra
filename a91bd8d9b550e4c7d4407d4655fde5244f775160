@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "94ca1e08_c6160bfe",
+        "filename": "appengine/monorail/features/notify.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1167909
+      },
+      "writtenOn": "2019-08-26T18:50:51Z",
+      "side": 1,
+      "message": "Do we need to do the same for other notify classes in this file?",
+      "range": {
+        "startLine": 350,
+        "startChar": 6,
+        "endLine": 350,
+        "endChar": 26
+      },
+      "revId": "a91bd8d9b550e4c7d4407d4655fde5244f775160",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
