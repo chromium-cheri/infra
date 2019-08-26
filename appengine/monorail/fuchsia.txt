@@ -1,0 +1,2 @@
+update Project set revision_url_format = 'http://fuchsia.googlesource.com/fuchsia/+/{revnum}' where project_name = 'fuchsia';
+
