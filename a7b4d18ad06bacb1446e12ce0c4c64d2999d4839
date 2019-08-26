@@ -22,6 +22,30 @@
       "revId": "a7b4d18ad06bacb1446e12ce0c4c64d2999d4839",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cde85199_63b26cfe",
+        "filename": "appengine/monorail/static_src/elements/issue-detail/dialogs/mr-update-issue-hotlists/mr-update-issue-hotlists.js",
+        "patchSetId": 14
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-26T18:39:51Z",
+      "side": 1,
+      "message": "Into a separate CL? I\u0027m a bit hesitant to do that since it\u0027s not a lot of code, and it\u0027s depends on other changes in this CL: https://chromium-review.googlesource.com/c/infra/infra/+/1764888/14/appengine/monorail/static_src/reducers/user.js#189 \n\nAdded displayName \u003d\u003e userId changes to the commit message though.",
+      "parentUuid": "78dec87e_c44a975f",
+      "range": {
+        "startLine": 220,
+        "startChar": 0,
+        "endLine": 220,
+        "endChar": 69
+      },
+      "revId": "a7b4d18ad06bacb1446e12ce0c4c64d2999d4839",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }

@@ -22,6 +22,30 @@
       "revId": "2c69dd08a4f6d6e761e1a68d1feafe639e960f9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2b3ece4e_f5854274",
+        "filename": "appengine/monorail/static_src/reducers/user.js",
+        "patchSetId": 13
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-26T18:39:51Z",
+      "side": 1,
+      "message": "This is a best practice in Redux state design, described in the official docs here: https://redux.js.org/recipes/structuring-reducers/normalizing-state-shape \n\nEventually we want to move all of the data stored in the currentUser Reducer into a key in usersByIdReducer, then currentUser would only store a reference to the currentUser. \n\nThe idea is to prevent duplicate data across different parts of the state and to ensure consistency across code organization in different parts of the state. \n\nFor example, once we start adding user profiles, we will need to store hotlists for different users beyond the currently logged in user. It\u0027d be nice to be able to re-use the hotlist code for the current user for other users as well and setting up our state this way will allow us to gracefully transition into doing that in the future.",
+      "parentUuid": "229d0f74_aa21d6e8",
+      "range": {
+        "startLine": 89,
+        "startChar": 13,
+        "endLine": 89,
+        "endChar": 29
+      },
+      "revId": "2c69dd08a4f6d6e761e1a68d1feafe639e960f9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
