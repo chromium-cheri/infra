@@ -90,6 +90,24 @@
     },
     {
       "key": {
+        "uuid": "d030554f_3a2fc574",
+        "filename": "recipes/recipes/luci_gae.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1161379
+      },
+      "writtenOn": "2019-08-26T14:40:16Z",
+      "side": 1,
+      "message": "\u003e So I\u0027d still recommend to specifying -cover here. We have the data from the first call.\n\u003e \n\nSo you recommend to use -cover only in without -race or with -race?",
+      "parentUuid": "96d9b41c_3d8e7924",
+      "revId": "4597b023252346295c22826d9476f860f1651019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "c33e7c5e_d4da1046",
         "filename": "recipes/recipes/luci_go.py",
         "patchSetId": 2
