@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0ff26db0_c22391c9",
+        "filename": "recipes/recipes/luci_go.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1001907
+      },
+      "writtenOn": "2019-08-26T07:21:08Z",
+      "side": 1,
+      "message": "probably just `go test -race` would be a good name",
+      "range": {
+        "startLine": 49,
+        "startChar": 27,
+        "endLine": 49,
+        "endChar": 45
+      },
+      "revId": "8cf0a52166a03aa23b68c8308445c089004ab283",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
