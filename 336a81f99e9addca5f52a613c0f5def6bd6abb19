@@ -22,6 +22,30 @@
       "revId": "336a81f99e9addca5f52a613c0f5def6bd6abb19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "6a2086a9_3f1c6bb7",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-26T23:17:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42132bff_d9e5c3de",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 20
+      },
+      "revId": "336a81f99e9addca5f52a613c0f5def6bd6abb19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
