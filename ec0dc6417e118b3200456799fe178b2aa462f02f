@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "28b29c06_a0dd94a9",
+        "filename": "appengine/findit/findit_v2/services/chromeos_api.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1297361
+      },
+      "writtenOn": "2019-08-27T19:30:32Z",
+      "side": 1,
+      "message": "Repeating this twice (here and around 189) seems enough motivation to add a little helper function, something that would end up working like:\n\nfor failure_type, failure in test_failures(test_failure_output):\n  # test_failures(x) will only emit the xx_test_failures ones.\n\nAlso, I wonder if you should emit based on matching a ^.*_test_failures$ so may not have to change again with further proto changes.",
+      "range": {
+        "startLine": 75,
+        "startChar": 0,
+        "endLine": 77,
+        "endChar": 18
+      },
+      "revId": "ec0dc6417e118b3200456799fe178b2aa462f02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
