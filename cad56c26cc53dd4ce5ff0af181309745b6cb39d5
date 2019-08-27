@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "85ff0cad_9bc475cc",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 6
+      },
+      "lineNbr": 193,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-08-27T21:29:38Z",
+      "side": 1,
+      "message": "You\u0027re not respecting \"limit\".",
+      "revId": "cad56c26cc53dd4ce5ff0af181309745b6cb39d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
