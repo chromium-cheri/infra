@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "691be619_bdab46c8",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/app/state/operations/operations.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1002539
+      },
+      "writtenOn": "2019-08-27T21:01:07Z",
+      "side": 1,
+      "message": "nit: consider making a copy of \u0027r\u0027 (e.g. \"append([]*swarming.AssignTasksRequest(nil), r...)\"), since the func below is called asynchronously (if I understood correctly), and by the time is called \u0027r\u0027 may be different already.",
+      "range": {
+        "startLine": 43,
+        "startChar": 17,
+        "endLine": 43,
+        "endChar": 49
+      },
+      "revId": "2028e9770d0e9139f369caa581828b59d6b0caf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
