@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "25145671_5b1e56ea",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-27T17:55:51Z",
+      "side": 1,
+      "message": "this switch construction is confusing, since one branch of it does\u0027t return. Would read better as a series of ifs.",
+      "revId": "30baa6e5ab49be294c120b27fd34a90b7a679e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
