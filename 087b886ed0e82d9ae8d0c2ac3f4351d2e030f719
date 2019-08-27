@@ -16,6 +16,24 @@
       "revId": "087b886ed0e82d9ae8d0c2ac3f4351d2e030f719",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "f6fb8516_61376457",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/create-suite.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-27T20:47:30Z",
+      "side": 1,
+      "message": "Done.\n\nGood catch, thanks.",
+      "parentUuid": "15732f62_946c85d1",
+      "revId": "087b886ed0e82d9ae8d0c2ac3f4351d2e030f719",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
