@@ -1,0 +1,22 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "d30a7b3d_d7446bbc",
+        "filename": "appengine/findit/services/flake_detection/detect_flake_occurrences.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-27T17:18:46Z",
+      "side": 1,
+      "message": "removed in patch 3",
+      "parentUuid": "b818412e_b93ff66a",
+      "revId": "03d6c63d85458dcee3512d22eb70900e03c8a21d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
