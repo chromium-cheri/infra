@@ -37,6 +37,24 @@
     },
     {
       "key": {
+        "uuid": "e47ca1eb_5cfebfbb",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-08-27T23:05:21Z",
+      "side": 1,
+      "message": "Oh missed rawBuilds[:limit]. I wasn\u0027t aware of that limitation, I wonder why Buildbucket has such a requirement. This is fine then.",
+      "parentUuid": "f1606e3a_403bb4c6",
+      "revId": "ff2eb82c680295dea9574c35583edae32f558037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "33b83a4d_0734bbd8",
         "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
         "patchSetId": 9
@@ -69,6 +87,24 @@
       "revId": "ff2eb82c680295dea9574c35583edae32f558037",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "02fd308c_232146ea",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-08-27T23:05:21Z",
+      "side": 1,
+      "message": "True, but I mean it could be malformed in any other way. User could specify tags with invalid characters (e.g. \"key@#()%:value\"). Why handle whitespace specifically?",
+      "parentUuid": "e7d2d557_b8e4aa29",
+      "revId": "ff2eb82c680295dea9574c35583edae32f558037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     },
     {
       "key": {
