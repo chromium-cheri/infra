@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0d217bc5_864731c4",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-08-27T16:10:45Z",
+      "side": 1,
+      "message": "you shouldn\u0027t use Milo api at all, it ought to be Buildbucket :(",
+      "revId": "db0003f411223d55b2c1c1c99a314c31233f455b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
