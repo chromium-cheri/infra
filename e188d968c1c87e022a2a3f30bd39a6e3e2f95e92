@@ -22,6 +22,30 @@
       "revId": "e188d968c1c87e022a2a3f30bd39a6e3e2f95e92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0b809159_1446dec7",
+        "filename": "build/packages/ipcpubsub.yaml",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1238766
+      },
+      "writtenOn": "2019-08-27T18:28:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f6ed83d_171f8dcd",
+      "range": {
+        "startLine": 9,
+        "startChar": 10,
+        "endLine": 9,
+        "endChar": 18
+      },
+      "revId": "e188d968c1c87e022a2a3f30bd39a6e3e2f95e92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
