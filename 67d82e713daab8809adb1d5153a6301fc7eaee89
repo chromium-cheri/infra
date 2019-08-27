@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "4ae9692e_a3c0fd41",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/Makefile",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-27T20:29:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a84fc88c_126730fd",
+      "range": {
+        "startLine": 30,
+        "startChar": 21,
+        "endLine": 30,
+        "endChar": 76
+      },
+      "revId": "67d82e713daab8809adb1d5153a6301fc7eaee89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "c9a56036_8ef28a27",
         "filename": "go/src/infra/appengine/qscheduler-swarming/README.md",
         "patchSetId": 2
@@ -36,6 +60,30 @@
       "writtenOn": "2019-08-27T20:05:18Z",
       "side": 1,
       "message": "we should move it elsewhere at some point",
+      "range": {
+        "startLine": 4,
+        "startChar": 0,
+        "endLine": 6,
+        "endChar": 10
+      },
+      "revId": "67d82e713daab8809adb1d5153a6301fc7eaee89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "cb7b294b_646d9cb2",
+        "filename": "go/src/infra/appengine/qscheduler-swarming/README.md",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1002377
+      },
+      "writtenOn": "2019-08-27T20:29:22Z",
+      "side": 1,
+      "message": "ACK.",
+      "parentUuid": "c9a56036_8ef28a27",
       "range": {
         "startLine": 4,
         "startChar": 0,
