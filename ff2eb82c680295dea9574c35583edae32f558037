@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "260f6ab7_1a3ee541",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-08-27T22:13:55Z",
+      "side": 1,
+      "message": "Technically if limit \u003e server-side maximum page size then this is wrong. For example if limit is 100 but max page size is 99 then you will fetch 198 builds, and since you append them all on L195 you will return 198 builds too. I believe you need a page size of limit - len(rawBuilds).",
+      "revId": "ff2eb82c680295dea9574c35583edae32f558037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "33b83a4d_0734bbd8",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-08-27T22:13:55Z",
+      "side": 1,
+      "message": "Just curious, why would these have extraneous whitespace that needs to be trimmed?",
+      "revId": "ff2eb82c680295dea9574c35583edae32f558037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "341e4ce5_9b8a29f0",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 303,
+      "author": {
+        "id": 1003211
+      },
+      "writtenOn": "2019-08-27T22:13:55Z",
+      "side": 1,
+      "message": "builds :\u003d make([]*Build, len(from))\nfor i, rb :\u003d range from {\n  ...\n  builds[i] \u003d rb\n}",
+      "revId": "ff2eb82c680295dea9574c35583edae32f558037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
