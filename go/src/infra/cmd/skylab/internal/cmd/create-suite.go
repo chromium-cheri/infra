@@ -135,7 +135,7 @@ func (c *createSuiteRun) validateForBB() error {
 
 func (c *createSuiteRun) innerRunSwarming(ctx context.Context, a subcommands.Application, suiteName string) error {
 	e := c.envFlags.Env()
-	dimensions := []string{"pool:ChromeOSSkylab-suite"}
+	dimensions := append(c.createRunCommon.dimensions, "pool:ChromeOSSkylab-suite")
 	keyvals, err := toKeyvalMap(c.keyvals)
 	if err != nil {
 		return err
