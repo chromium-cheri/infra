@@ -34,6 +34,24 @@
       "revId": "db0003f411223d55b2c1c1c99a314c31233f455b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "11dc4633_2272d8da",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-08-27T23:52:38Z",
+      "side": 1,
+      "message": "I am not aware of a way to do this. Master/builder is a buildbot thing and it will stop working, too.\n\nAs discussed in person, workaround is to assume build is from e.g. \"Linux TSan Tests\" builder belonging to \"chromium/ci\" bucket will probably be good enough.\n\nHowever, the URL Fiding posts should really be just https://ci.chromium.org/b/\u003cBuildbucket Build Id\u003e. I filed a bug for this https://crbug.com/998334",
+      "parentUuid": "82519bc5_57a2af5a",
+      "revId": "db0003f411223d55b2c1c1c99a314c31233f455b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
