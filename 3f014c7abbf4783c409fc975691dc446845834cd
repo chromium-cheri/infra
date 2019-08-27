@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "0b740275_040ca43d",
+        "filename": "go/src/infra/cmd/cros_test_platform/internal/execution/internal/autotest/parse/parse.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1292473
+      },
+      "writtenOn": "2019-08-27T00:15:06Z",
+      "side": 1,
+      "message": "invalid json: %s? Otherwise it maybe hard to isolate the non-json (e.g. the unit test produces \"invalid json this isn\u0027t json\").",
+      "range": {
+        "startLine": 136,
+        "startChar": 37,
+        "endLine": 136,
+        "endChar": 41
+      },
+      "revId": "3f014c7abbf4783c409fc975691dc446845834cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
