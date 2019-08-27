@@ -16,6 +16,24 @@
       "revId": "db0003f411223d55b2c1c1c99a314c31233f455b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82519bc5_57a2af5a",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-27T16:22:29Z",
+      "side": 1,
+      "message": "Ah! I misunderstood. Is there a way to resolve a master/builder/buildnum url to a buildbucket build id not using milo? e.g. https://ci.chromium.org/buildbot/chromium.memory/Linux%20TSan%20Tests/43203\n\n(As quoted in the commit message for http://crrev.com/30f71a78 )",
+      "parentUuid": "0d217bc5_864731c4",
+      "revId": "db0003f411223d55b2c1c1c99a314c31233f455b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
