@@ -16,6 +16,24 @@
       "revId": "30baa6e5ab49be294c120b27fd34a90b7a679e31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c143b814_39d1252d",
+        "filename": "go/src/infra/cmd/skylab/internal/cmd/wait-task.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-27T22:29:06Z",
+      "side": 1,
+      "message": "Ack. Obsolete now.",
+      "parentUuid": "25145671_5b1e56ea",
+      "revId": "30baa6e5ab49be294c120b27fd34a90b7a679e31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
