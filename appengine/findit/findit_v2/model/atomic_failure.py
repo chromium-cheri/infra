@@ -126,10 +126,12 @@ class AtomicFailure(ndb.Model):
     for failure in failure_entities[referred_build_id]:
       if (failure.step_ui_name == step_ui_name and
           failure.GetFailureIdentifier() == atomic_failures):
-        # Found the same failure in the first failed build. Uses that
-        # failure's merged_failure_key or key to be the current failure's
-        # merged_failure_key.
-        return failure.merged_failure_key or failure.key
+        # Found the same failure in the referred build.
+        if (failure.build_id == failure.first_failed_build_id and
+            failure.build_id == failure.failure_group_build_id):
+          # First failure and not merged into other failures.
+          return failure.key
+        return failure.merged_failure_key
     return None
 
   def GetFailureIdentifier(self):
