@@ -1,0 +1,46 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "62737c3c_c8552598",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-issue-link/fedref-popup.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-28T22:30:22Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "d5cb7bb3_3728d04a",
+      "revId": "cc49f3fe9a53474c57881098b34f1ebdc9cd01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
+        "uuid": "19ef7b51_d5e820a6",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-issue-link/mr-issue-link.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-28T22:30:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "620fd74b_4855cfe3",
+      "range": {
+        "startLine": 8,
+        "startChar": 8,
+        "endLine": 8,
+        "endChar": 19
+      },
+      "revId": "cc49f3fe9a53474c57881098b34f1ebdc9cd01c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
