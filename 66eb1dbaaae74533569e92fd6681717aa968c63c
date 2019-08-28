@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "3133e7a7_151b8333",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-issue-link/mr-issue-link.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-28T23:03:03Z",
+      "side": 1,
+      "message": "UX nit: Consider adding menuAlignment\u003d\"left\" here. Ithink a left alignment for the menu might feel a bit more intuitive in this case.",
+      "range": {
+        "startLine": 39,
+        "startChar": 9,
+        "endLine": 39,
+        "endChar": 20
+      },
+      "revId": "66eb1dbaaae74533569e92fd6681717aa968c63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "3539bf61_f5eac40b",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-issue-link/mr-issue-link.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-28T23:03:03Z",
+      "side": 1,
+      "message": "Nit: Can this attribute be deleted now?",
+      "range": {
+        "startLine": 39,
+        "startChar": 41,
+        "endLine": 39,
+        "endChar": 57
+      },
+      "revId": "66eb1dbaaae74533569e92fd6681717aa968c63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "71990b3c_509aa029",
+        "filename": "appengine/monorail/static_src/elements/framework/links/mr-issue-link/mr-issue-link.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-28T23:03:03Z",
+      "side": 1,
+      "message": "Nit: With setting attributes to boolean values:\n\nnondismissible\u003d\"true\" -\u003e nondismissible \n\nshould be sufficient. The existence of an attribute computes as \"true\" and the non-existence of an attribute is \"false\". \n\nUnrelated side point: this is one reason lit-element has a custom attribute binding syntax for booleans in case you need to set a boolean attribute to a variable. ie: ?nondismissable\u003d${!isDismissable}",
+      "range": {
+        "startLine": 42,
+        "startChar": 12,
+        "endLine": 42,
+        "endChar": 33
+      },
+      "revId": "66eb1dbaaae74533569e92fd6681717aa968c63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "62a9d57b_0af3b0e0",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-28T23:03:03Z",
+      "side": 1,
+      "message": "Optional UX/copy consideration: Is the term \"federated reference\" meaningful to users? I wonder if this text could potentially be made more informative. Maybe an extra sentence with something like \"Clicking this link will take you to an issue hosted outside Monorail.\" or something similar might make the text explain a bit more. \n\nAnother random idea, maybe for a follow up CL/issue if its significant extra work, could be to include the name of the specific issue tracker in the text. ie: \"This is a reference to a Buganizer issue\".",
+      "range": {
+        "startLine": 137,
+        "startChar": 18,
+        "endLine": 137,
+        "endChar": 37
+      },
+      "revId": "66eb1dbaaae74533569e92fd6681717aa968c63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e0ca695e_88dd2427",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-28T23:03:03Z",
+      "side": 1,
+      "message": "Is this list of watched props complete? It\u0027s a generally good practice to make all values that would change the outcome of a computation \"watched\" for that computation. \n\nshouldBeHidden() seems to also consider this.signedIn and this.prefs. \n\nOne minor refactor that might help with readability for this would be to change this._shouldBeHidden to explicitly receive values used in its computations as function parameters - that way it wouldn\u0027t require as much code tracing to see what data the computation depends on.",
+      "range": {
+        "startLine": 154,
+        "startChar": 30,
+        "endLine": 154,
+        "endChar": 58
+      },
+      "revId": "66eb1dbaaae74533569e92fd6681717aa968c63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "eeb232aa_4b618859",
+        "filename": "appengine/monorail/static_src/elements/help/mr-cue/mr-cue.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1159599
+      },
+      "writtenOn": "2019-08-28T23:03:03Z",
+      "side": 1,
+      "message": "Optional suggestion: It might be be good to create or add a TODO to add a general helper function (in dom-helpers.js, maybe) for this. We do have a lot of \"if one of these property changes\"",
+      "range": {
+        "startLine": 155,
+        "startChar": 4,
+        "endLine": 159,
+        "endChar": 5
+      },
+      "revId": "66eb1dbaaae74533569e92fd6681717aa968c63c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
