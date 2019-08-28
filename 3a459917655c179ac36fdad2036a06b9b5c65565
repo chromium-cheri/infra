@@ -22,6 +22,30 @@
       "revId": "3a459917655c179ac36fdad2036a06b9b5c65565",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "82262ed6_85a11e92",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 3
+      },
+      "lineNbr": 297,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-28T03:51:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "956eb914_28560dc9",
+      "range": {
+        "startLine": 297,
+        "startChar": 15,
+        "endLine": 297,
+        "endChar": 17
+      },
+      "revId": "3a459917655c179ac36fdad2036a06b9b5c65565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
