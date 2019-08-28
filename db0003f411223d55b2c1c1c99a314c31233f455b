@@ -52,6 +52,24 @@
       "revId": "db0003f411223d55b2c1c1c99a314c31233f455b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "03406e42_58790063",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-28T23:10:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "11dc4633_2272d8da",
+      "revId": "db0003f411223d55b2c1c1c99a314c31233f455b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
