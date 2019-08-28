@@ -72,6 +72,17 @@ recipes.roll_trybots(
     os = 'Ubuntu-16.04',
 )
 
+# Recipe rolls from Recipe Engine that run as cron jobs during off-peak hours.
+recipes.roll_trybots(
+    upstream = 'recipe_engine',
+    downstream = [
+        'fuchsia',
+    ],
+    cq_group = 'recipes-py cq',
+    # TODO(tandrii): make this default for rollers and remove from here.
+    os = 'Ubuntu-16.04',
+    schedule = '0 5,10 * * *',
+)
 
 # External testers (defined in another projects) for recipe rolls.
 luci.cq_tryjob_verifier(
