@@ -22,6 +22,30 @@
       "revId": "9e231ab0060df439e5896958b26ff0f24d5963c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "499f13f5_382c4477",
+        "filename": "packages/infra_libs/infra_libs/ts_mon/common/test/metric_store_test.py",
+        "patchSetId": 10
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1306846
+      },
+      "writtenOn": "2019-08-28T08:29:40Z",
+      "side": 1,
+      "message": "I believe that the tests as currently written are sufficient: each piece of the puzzle is covered in isolation; and they are exercised together by test_generate_with_target_type() in interface_test.py, which provides the coverage that you want albeit not exhaustively.",
+      "parentUuid": "485ce373_ea70a388",
+      "range": {
+        "startLine": 182,
+        "startChar": 4,
+        "endLine": 184,
+        "endChar": 52
+      },
+      "revId": "9e231ab0060df439e5896958b26ff0f24d5963c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
