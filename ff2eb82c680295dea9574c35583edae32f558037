@@ -108,6 +108,24 @@
     },
     {
       "key": {
+        "uuid": "4a3b70fd_0c5e05a9",
+        "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
+        "patchSetId": 9
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1002639
+      },
+      "writtenOn": "2019-08-28T02:38:35Z",
+      "side": 1,
+      "message": "Ack. I\u0027ll replace this with a more robust cleanup closer to the CLI.",
+      "parentUuid": "02fd308c_232146ea",
+      "revId": "ff2eb82c680295dea9574c35583edae32f558037",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "341e4ce5_9b8a29f0",
         "filename": "go/src/infra/cmd/skylab/internal/bb/bb.go",
         "patchSetId": 9
