@@ -40,6 +40,7 @@ export class MrCue extends connectStore(LitElement) {
       prefsLoaded: {type: Boolean},
       jumpLocalId: {type: Number},
       loginUrl: {type: String},
+      marginless: {type: Boolean},
     };
   }
 
@@ -56,8 +57,15 @@ export class MrCue extends connectStore(LitElement) {
         border:  var(--chops-notice-border);
         text-align: center;
       }
+      .cue.marginless {
+        margin: 0;
+      }
       .cue[hidden], button[hidden] {
         visibility: hidden;
+      }
+      .cue .fedref {
+        font-size: var(--chops-main-font-size);
+        min-width: 100px;
       }
       i.material-icons {
         font-size: 14px;
@@ -82,7 +90,10 @@ export class MrCue extends connectStore(LitElement) {
   render() {
     return html`
       <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
-      <div class="cue" ?hidden=${this.hidden} id="message">
+      <div
+        class="cue ${this.marginless ? 'marginless' : ''}"
+        ?hidden=${this.hidden}
+        id="message">
         <button
           @click=${this.dismiss}
           title="Don't show this message again."
@@ -96,14 +107,14 @@ export class MrCue extends connectStore(LitElement) {
   }
 
   get message() {
-    if (this.cuePrefName == 'code_of_conduct') {
+    if (this.cuePrefName === 'code_of_conduct') {
       return html`
         Please keep discussions respectful and constructive.
         See our
         <a href="${this.codeOfConductUrl}"
            target="_blank">code of conduct</a>.
         `;
-    } else if (this.cuePrefName == 'availability_msgs') {
+    } else if (this.cuePrefName === 'availability_msgs') {
       if (this._availablityMsgsRelevant(this.issue)) {
         return html`
           <b>Note:</b>
@@ -111,7 +122,7 @@ export class MrCue extends connectStore(LitElement) {
           Tooltips show the reason.
           `;
       }
-    } else if (this.cuePrefName == 'switch_to_parent_account') {
+    } else if (this.cuePrefName === 'switch_to_parent_account') {
       if (this._switchToParentAccountRelevant()) {
         return html`
           You are signed in to a linked account.
@@ -119,13 +130,19 @@ export class MrCue extends connectStore(LitElement) {
              Switch to ${this.user.linkedParentRef.displayName}</a>.
           `;
       }
-    } else if (this.cuePrefName == 'search_for_numbers') {
+    } else if (this.cuePrefName === 'search_for_numbers') {
       if (this._searchForNumbersRelevant(this.jumpLocalId)) {
         return html`
           <b>Tip:</b>
           To find issues containing "${this.jumpLocalId}", use quotes.
           `;
       }
+    } else if (this.cuePrefName === 'federated_reference') {
+      return html`
+        <div class="fedref">
+          This is a federated reference to another issue tracker.
+        </div>
+      `;
     }
   }
 

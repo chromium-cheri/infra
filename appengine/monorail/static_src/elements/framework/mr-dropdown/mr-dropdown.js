@@ -49,6 +49,10 @@ export class MrDropdown extends LitElement {
       .menu-item > i.material-icons[hidden] {
         display: none;
       }
+      i.material-icons.smallicon {
+        /* Use "large" font size, which is smaller than the icon font size. */
+        font-size: var(--chops-large-font-size);
+      }
       .menu-item > i.material-icons {
         display: block;
         font-size: var(--mr-dropdown-menu-icon-size);
@@ -130,7 +134,9 @@ export class MrDropdown extends LitElement {
       <button class="anchor" @click=${this.toggle}
         ?disabled=${this.disabled} aria-expanded=${this.opened}>
         ${this.text}
-        <i class="material-icons">${this.icon}</i>
+        <i class="material-icons ${this.smallicon ? 'smallicon' : ''}">
+          ${this.icon}
+        </i>
       </button>
       <div class="menu ${this.menuAlignment}">
         ${this.items.map((item, index) => html`
@@ -182,6 +188,7 @@ export class MrDropdown extends LitElement {
       menuAlignment: {type: String},
       opened: {type: Boolean, reflect: true},
       disabled: {type: Boolean},
+      smallicon: {type: Boolean},
     };
   }
 
