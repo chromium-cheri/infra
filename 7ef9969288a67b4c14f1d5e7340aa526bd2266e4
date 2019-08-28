@@ -22,6 +22,30 @@
       "revId": "7ef9969288a67b4c14f1d5e7340aa526bd2266e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "57163e44_0f4181f5",
+        "filename": "go/src/infra/cmd/drone-agent/internal/tokman/tokman.go",
+        "patchSetId": 1
+      },
+      "lineNbr": 126,
+      "author": {
+        "id": 1161844
+      },
+      "writtenOn": "2019-08-28T20:49:32Z",
+      "side": 1,
+      "message": "Next case/original logic handles it",
+      "parentUuid": "2d12227e_88f53203",
+      "range": {
+        "startLine": 126,
+        "startChar": 15,
+        "endLine": 126,
+        "endChar": 16
+      },
+      "revId": "7ef9969288a67b4c14f1d5e7340aa526bd2266e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
