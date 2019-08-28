@@ -273,3 +273,29 @@ def OnTestFailureAnalysisResultRequested(request, requested_build):
       responses.append(response)
 
   return responses
+
+
+def TriggerAnalysisForPreviousFailuresIfNeeded(context, build):
+  """
+  May need to trigger analyses for previous failures if this build's
+  failures are merged into them but they weren't analyzed.
+  It's possible that previous failures were not analyzed because:
+    1. Findit just starts to support a builder (TODO: crbugt.com/);
+    2. Analysis for the previous build was skipped based on project settings.
+  """
+  luci_project = context.luci_project_name
+  project_api = projects.GetProjectAPI(luci_project)
+  analysis_api = TestAnalysisAPI()
+
+  failures = analysis_api.GetFailureEntitiesForABuild(build)
+  previous_failures_need_analysis = analysis_api.GetMergedFailuresNeedAnalysis(
+      project_api, failures)
+  if not previous_failures_need_analysis:
+    return
+
+  for prev_build_id, failures_to_analyze in (
+      previous_failures_need_analysis.iteritems()):
+    prev_build, prev_context = build_util.GetBuildAndContextForAnalysis(
+        luci_project, prev_build_id)
+    analysis_api.TriggerAnalysisForNeededPreviousBuild(
+        project_api, prev_context, prev_build, failures_to_analyze)
