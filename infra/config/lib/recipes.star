@@ -12,6 +12,7 @@ load('//lib/infra.star', 'infra')
 _KNOWN_REPOS = {
     'build': ('https://chromium.googlesource.com/chromium/tools/build', 'Build'),
     'depot_tools': ('https://chromium.googlesource.com/chromium/tools/depot_tools', 'Depot Tools'),
+    'fuchsia': ('https://fuchsia.googlesource.com/infra/recipes/', 'Fuchsia'),
     'infra': ('https://chromium.googlesource.com/infra/infra', 'Infra'),
     'recipe_engine': ('https://chromium.googlesource.com/infra/luci/recipes-py', 'Recipe Engine'),
     'skia': ('https://skia.googlesource.com/skia', 'Skia'),
@@ -65,7 +66,13 @@ def simulation_tester(
     )
 
 
-def roll_trybots(upstream, downstream, cq_group, os = 'Ubuntu-16.04'):
+def roll_trybots(
+      upstream,
+      downstream,
+      cq_group,
+      os='Ubuntu-16.04',
+      schedule=None,
+  ):
   """Defines a bunch of recipe roller trybots, one per downstream project."""
   for proj in downstream:
     name = '%s downstream Recipe Roll tester from %s' % (_friendly(proj), _friendly(upstream))
@@ -85,11 +92,13 @@ def roll_trybots(upstream, downstream, cq_group, os = 'Ubuntu-16.04'):
             'pool': 'luci.flex.try',
         },
         service_account = infra.SERVICE_ACCOUNT_TRY,
+        schedule = schedule,
     )
-    luci.cq_tryjob_verifier(
-        builder = name,
-        cq_group = cq_group,
-    )
+    if schedule == None:
+      luci.cq_tryjob_verifier(
+          builder = name,
+          cq_group = cq_group,
+      )
 
 
 def led_recipes_tester(name, cq_group, repo_name):
