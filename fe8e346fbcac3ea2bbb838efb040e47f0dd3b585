@@ -22,6 +22,30 @@
       "revId": "fe8e346fbcac3ea2bbb838efb040e47f0dd3b585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "129c0058_c7dd8d55",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T22:14:53Z",
+      "side": 1,
+      "message": "I didn\u0027t add logging here because _ReadQueryResultsPage() has pretty exhaustive error logs.",
+      "parentUuid": "2530b9fe_8b9e3352",
+      "range": {
+        "startLine": 307,
+        "startChar": 4,
+        "endLine": 307,
+        "endChar": 11
+      },
+      "revId": "fe8e346fbcac3ea2bbb838efb040e47f0dd3b585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     }
   ]
 }
