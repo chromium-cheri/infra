@@ -69,11 +69,11 @@ func TestProcessBQResults(t *testing.T) {
 					Builder: "some builder",
 					Project: "some project",
 					Bucket:  "some bucket",
-					BuildNumberBegin: bigquery.NullInt64{
+					BuildIDBegin: bigquery.NullInt64{
 						Int64: 1,
 						Valid: true,
 					},
-					BuildNumberEnd: bigquery.NullInt64{
+					BuildIDEnd: bigquery.NullInt64{
 						Int64: 10,
 						Valid: true,
 					},
@@ -97,7 +97,7 @@ func TestProcessBQResults(t *testing.T) {
 					Builder: "some builder",
 					Project: "some project",
 					Bucket:  "some bucket",
-					BuildNumberEnd: bigquery.NullInt64{
+					BuildIDEnd: bigquery.NullInt64{
 						Int64: 10,
 						Valid: true,
 					},

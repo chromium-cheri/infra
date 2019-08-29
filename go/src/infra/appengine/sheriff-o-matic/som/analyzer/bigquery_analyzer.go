@@ -17,13 +17,14 @@ import (
 // TODO: Update bigquery/ scripts to match staging!
 const selectFromWhere = `
 SELECT
-  Project,
-  Bucket,
+  #Project,
+  #Bucket,
   Builder,
   MasterName,
   StepName,
-  BuildNumberBegin,
-  BuildNumberEnd,
+  TestName,
+  BuildIdBegin,
+  BuildIdEnd,
   CPRangeOutputBegin,
   CPRangeOutputEnd,
   CPRangeInputBegin,
@@ -32,20 +33,20 @@ SELECT
   CulpritIdRangeEnd,
   StartTime
 FROM
-	` + "`%s.events.sheriffable_failures`" + `
+	` + "`%s.events.sheriffable_failures_with_tests`" + `
 WHERE
 `
 
 // TODO: customize the WHERE clause for chromium.  I suspect
 // just using the project field isn't quite right.
 const failuresQuery = selectFromWhere + `
-	(project = %q
+	(builder like "%s/%%"
 	OR
 	MasterName = %q)
-  AND bucket NOT IN ("try",
-    "cq",
-    "staging",
-    "general")
+	AND builder not like "%%/%%try%%/%%"
+	AND builder not like "%%/%%cq%%/%%"
+	AND builder not like "%%/%%staging%%/%%"
+	AND builder not like "%%/%%general%%/%%"
   AND (mastername IS NULL
 		OR mastername NOT LIKE "%%.fyi")
 	AND builder not like "%%bisect%%"
@@ -76,13 +77,14 @@ const crosFailuresQuery = selectFromWhere + `
 `
 
 type failureRow struct {
+	TestName bigquery.NullString
 	StepName            string
 	MasterName          bigquery.NullString
 	Builder             string
 	Bucket              string
 	Project             string
-	BuildNumberBegin    bigquery.NullInt64
-	BuildNumberEnd      bigquery.NullInt64
+	BuildIDBegin    bigquery.NullInt64
+	BuildIDEnd      bigquery.NullInt64
 	CPRangeInputBegin   *GitCommit
 	CPRangeInputEnd     *GitCommit
 	CPRangeOutputBegin  *GitCommit
@@ -221,13 +223,14 @@ func processBQResults(it nexter) ([]messages.BuildFailure, error) {
 			Bucket:  r.Bucket,
 			Name:    r.Builder,
 			Master:  r.MasterName.StringVal,
-			// Replace these with build IDs.
-			FirstFailure:     r.BuildNumberBegin.Int64,
-			LatestFailure:    r.BuildNumberEnd.Int64,
+			FirstFailure:     r.BuildIDBegin.Int64,
+			LatestFailure:    r.BuildIDEnd.Int64,
 			URL:              fmt.Sprintf("https://ci.chromium.org/p/%s/builders/%s/%s", r.Project, r.Bucket, r.Builder),
 			LatestPassingRev: latestPassingRev,
 			FirstFailingRev:  firstFailingRev,
 		}
+		fmt.Printf("\n\nTest name: %s\n\n", r.TestName)
+
 		forStep, ok := alertedBuildersByStep[r.StepName]
 		if !ok {
 			forStep = []messages.AlertedBuilder{}
