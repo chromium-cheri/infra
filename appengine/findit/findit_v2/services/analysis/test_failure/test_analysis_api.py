@@ -170,5 +170,19 @@ class TestAnalysisAPI(AnalysisAPI):
 
   def GetSuspectedCulprits(self, project_api, context, build,
                            first_failures_in_current_build):
-    # TODO(crbug.com/993073): Implement this method.
-    return {}
+
+    failure_info = project_api.GetFailureInfoForTest(
+        context, build, first_failures_in_current_build)
+    # Projects that support heuristic analysis must implement GetFailureInfo
+    if failure_info:
+      signals = project_api.ExtractSignalsForTestFailure(failure_info)
+
+      change_logs = git.PullChangeLogs(
+          first_failures_in_current_build['last_passed_build']['commit_id'],
+          context.gitiles_id)
+
+      deps_info = deps.ExtractDepsInfo(failure_info, change_logs)
+
+      return project_api.HeuristicAnalysisForTest(failure_info, change_logs,
+                                                  deps_info, signals)
+    return None
