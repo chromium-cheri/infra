@@ -25,6 +25,30 @@
     },
     {
       "key": {
+        "uuid": "2c06fff7_01775aa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T22:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a9c37c43_3e5906bc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 105
+      },
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "76512da6_c02f7f6c",
         "filename": "/COMMIT_MSG",
         "patchSetId": 1
@@ -83,6 +107,30 @@
     },
     {
       "key": {
+        "uuid": "d2ee00fe_0732d9b9",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T22:00:05Z",
+      "side": 1,
+      "message": "Good catch! Lost it when refactoring from my previous version.",
+      "parentUuid": "c6c1e794_160e132f",
+      "range": {
+        "startLine": 306,
+        "startChar": 54,
+        "endLine": 307,
+        "endChar": 67
+      },
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
         "uuid": "9c1dee71_8a42c8fd",
         "filename": "appengine/findit/services/bigquery_helper.py",
         "patchSetId": 1
@@ -97,6 +145,24 @@
       "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "e64226c0_d06aeb9d",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T22:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c1dee71_8a42c8fd",
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
     },
     {
       "key": {
@@ -123,6 +189,30 @@
     },
     {
       "key": {
+        "uuid": "1427e467_d40768a1",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T22:00:05Z",
+      "side": 1,
+      "message": "Left over from my previous version. removed.",
+      "parentUuid": "24754d26_b87ede3b",
+      "range": {
+        "startLine": 53,
+        "startChar": 0,
+        "endLine": 54,
+        "endChar": 11
+      },
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cc0d5e4f_75a914bb",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 1
@@ -146,6 +236,30 @@
     },
     {
       "key": {
+        "uuid": "a215441f_a77994fe",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T22:00:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc0d5e4f_75a914bb",
+      "range": {
+        "startLine": 111,
+        "startChar": 60,
+        "endLine": 111,
+        "endChar": 72
+      },
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "8419863e_2e802c01",
         "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
         "patchSetId": 1
@@ -163,6 +277,24 @@
     },
     {
       "key": {
+        "uuid": "002cf9c7_331a3b75",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T22:00:05Z",
+      "side": 1,
+      "message": "I want this log mostly to keep a record on what should\u0027ve been stored (hence the -ing). And we can always check the fact in datastore if we want.",
+      "parentUuid": "8419863e_2e802c01",
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    },
+    {
+      "key": {
         "uuid": "cdc922e4_4b5184c4",
         "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
         "patchSetId": 1
@@ -174,6 +306,24 @@
       "writtenOn": "2019-08-29T19:56:01Z",
       "side": 1,
       "message": "Delete?\n\n- This is from when an exception was thrown if ExecuteQueryPaging did not succeed. We no longer interact with ExecuteQueryPaging directly.\n\nAnother thought: Should an exception by thrown if total_rows \u003d 0? Is that in itself indication enough that the query failed or is that too much of an assumption?",
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "2211dedb_fb49db5d",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T22:00:05Z",
+      "side": 1,
+      "message": "Done.\n\nYeah I agree it\u0027s very unlikely that everything goes well but there\u0027s not even one row (at least unlikely in the near future). Added a log.",
+      "parentUuid": "cdc922e4_4b5184c4",
       "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
