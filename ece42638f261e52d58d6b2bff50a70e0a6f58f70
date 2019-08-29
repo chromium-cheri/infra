@@ -1,0 +1,167 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "21bbf936_f94d7ff5",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T02:26:19Z",
+      "side": 1,
+      "message": "Do you plan to add a test in the next patch?",
+      "revId": "ece42638f261e52d58d6b2bff50a70e0a6f58f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "456a8746_51dce64f",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T02:26:19Z",
+      "side": 1,
+      "message": "GetTestFailureInfo?",
+      "range": {
+        "startLine": 174,
+        "startChar": 31,
+        "endLine": 174,
+        "endChar": 52
+      },
+      "revId": "ece42638f261e52d58d6b2bff50a70e0a6f58f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "65bf1566_5439ed54",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T02:26:19Z",
+      "side": 1,
+      "message": "\u003e Undefined variable \u0027git\u0027.\n\u003e This check could give false positives when there are wildcard imports\n\u003e (from module import *). It is recommended to avoid wildcard imports; see\n\u003e https://www.python.org/dev/peps/pep-0008/#imports.\n\u003e To disable, add: # pylint: disable\u003dundefined-variable\n\nPlease Fix",
+      "parentUuid": "c4c4e277_c322863d",
+      "revId": "ece42638f261e52d58d6b2bff50a70e0a6f58f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "ef098bf1_7f7537ba",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T02:26:19Z",
+      "side": 1,
+      "message": "\u003e Undefined variable \u0027deps\u0027.\n\u003e This check could give false positives when there are wildcard imports\n\u003e (from module import *). It is recommended to avoid wildcard imports; see\n\u003e https://www.python.org/dev/peps/pep-0008/#imports.\n\u003e To disable, add: # pylint: disable\u003dundefined-variable\n\nPlease Fix",
+      "parentUuid": "b73f5a9b_0255de3b",
+      "revId": "ece42638f261e52d58d6b2bff50a70e0a6f58f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "546ddef4_841937fa",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T02:26:19Z",
+      "side": 1,
+      "message": "project_api should define this method as well.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 24
+      },
+      "revId": "ece42638f261e52d58d6b2bff50a70e0a6f58f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "83432813_eb4bb6b5",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T02:26:19Z",
+      "side": 1,
+      "message": "\u003e Undefined variable \u0027TestFailureInfo\u0027.\n\u003e This check could give false positives when there are wildcard imports\n\u003e (from module import *). It is recommended to avoid wildcard imports; see\n\u003e https://www.python.org/dev/peps/pep-0008/#imports.\n\u003e To disable, add: # pylint: disable\u003dundefined-variable\n\nPlease Fix",
+      "parentUuid": "d7ded43f_b6ea33ca",
+      "revId": "ece42638f261e52d58d6b2bff50a70e0a6f58f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "95373f21_57ec897c",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T02:26:19Z",
+      "side": 1,
+      "message": "Add a docstring to describe the format of returned value?",
+      "range": {
+        "startLine": 184,
+        "startChar": 6,
+        "endLine": 184,
+        "endChar": 30
+      },
+      "revId": "ece42638f261e52d58d6b2bff50a70e0a6f58f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "197f8644_399db6ce",
+        "filename": "appengine/findit/findit_v2/services/chromium_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1157909
+      },
+      "writtenOn": "2019-08-29T02:26:19Z",
+      "side": 1,
+      "message": "for test in failure.get(\u0027tests\u0027, [])\n\nbased on https://osscs.corp.google.com/chromium/infra/infra/+/master:appengine/findit/services/test_failure/test_failure_analysis.py;l\u003d132, it\u0027s not guaranteed that every step will have test level results",
+      "range": {
+        "startLine": 201,
+        "startChar": 18,
+        "endLine": 201,
+        "endChar": 34
+      },
+      "revId": "ece42638f261e52d58d6b2bff50a70e0a6f58f70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
