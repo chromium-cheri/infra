@@ -16,6 +16,75 @@
       "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
       "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4e57261e_dd7a3ba2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-29T19:56:01Z",
+      "side": 1,
+      "message": "992262 was filed and marked as fixed when paging was implemented. \nWe can reopen it and put new details in the comments. Or we can file a new one.",
+      "parentUuid": "76512da6_c02f7f6c",
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9c1dee71_8a42c8fd",
+        "filename": "appengine/findit/services/bigquery_helper.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 412,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-29T19:56:01Z",
+      "side": 1,
+      "message": "I think this may be leftover from debugging?",
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8419863e_2e802c01",
+        "filename": "appengine/findit/services/disabled_tests/detect_disabled_tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-29T19:56:01Z",
+      "side": 1,
+      "message": "I am wondering if this log (and L195) should be here or after the tests have successfully updated?",
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "cdc922e4_4b5184c4",
+        "filename": "appengine/findit/services/disabled_tests/test/detect_disabled_tests_test.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1345347
+      },
+      "writtenOn": "2019-08-29T19:56:01Z",
+      "side": 1,
+      "message": "Delete?\n\n- This is from when an exception was thrown if ExecuteQueryPaging did not succeed. We no longer interact with ExecuteQueryPaging directly.\n\nAnother thought: Should an exception by thrown if total_rows \u003d 0? Is that in itself indication enough that the query failed or is that too much of an assumption?",
+      "revId": "0e8a05dfdb82796eb2d2f1cf26a46f40d69fb501",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
     }
   ]
 }
