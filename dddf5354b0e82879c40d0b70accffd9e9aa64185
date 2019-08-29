@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "2df07d5b_c3378a37",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/findit_rules.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-08-29T19:19:33Z",
+      "side": 1,
+      "message": "doesn\u0027t need to be on the heap.",
+      "range": {
+        "startLine": 59,
+        "startChar": 20,
+        "endLine": 59,
+        "endChar": 21
+      },
+      "revId": "dddf5354b0e82879c40d0b70accffd9e9aa64185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "489c1802_ae498312",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-08-29T19:19:33Z",
+      "side": 1,
+      "message": "// TODO(crbug/998334): update to using Buildbucket ID once FindIt changes the format.",
+      "revId": "dddf5354b0e82879c40d0b70accffd9e9aa64185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "9eef0772_4527f197",
+        "filename": "go/src/infra/appengine/cr-audit-commits/app/utils.go",
+        "patchSetId": 4
+      },
+      "lineNbr": 507,
+      "author": {
+        "id": 1114919
+      },
+      "writtenOn": "2019-08-29T19:19:33Z",
+      "side": 1,
+      "message": "👍 I wish all blamelist computation everywhere was done this way. Thank you!",
+      "range": {
+        "startLine": 486,
+        "startChar": 1,
+        "endLine": 507,
+        "endChar": 32
+      },
+      "revId": "dddf5354b0e82879c40d0b70accffd9e9aa64185",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": false
+    }
+  ]
+}
