@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "7a0a6955_87075d63",
+        "filename": "appengine/monorail/static_src/shared/issue-fields.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 181,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-29T20:58:24Z",
+      "side": 1,
+      "message": "Is this supposed to be in this CL?",
+      "revId": "8b2f23d8d8e8fb12b15014c129f94f0f34c0e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a7600d4a_2ecf2eb3",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-29T20:58:24Z",
+      "side": 1,
+      "message": "This looks like an incomplete edit.",
+      "revId": "8b2f23d8d8e8fb12b15014c129f94f0f34c0e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b25c7eb3_61fd97f9",
+        "filename": "appengine/monorail/templates/tracker/issue-grid-js.ezt",
+        "patchSetId": 3
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-29T20:58:24Z",
+      "side": 1,
+      "message": "Same.",
+      "revId": "8b2f23d8d8e8fb12b15014c129f94f0f34c0e99b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
