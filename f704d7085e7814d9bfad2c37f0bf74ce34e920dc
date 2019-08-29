@@ -1,0 +1,256 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "59b64d00_18bcf1e1",
+        "filename": "appengine/findit/findit_v2/model/atomic_failure.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "I think it\u0027s worth adding a docstring here, especially with this change.",
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1291e803_c6223c68",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "GetSkippedFailures?",
+      "range": {
+        "startLine": 237,
+        "startChar": 6,
+        "endLine": 237,
+        "endChar": 35
+      },
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "0d1d3c85_65c5861e",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 242,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "Maybe this default implementation should be in project_api only.",
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "b3a330e4_6b80d1fb",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1488,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "AnalyzeSkippedFailures?",
+      "range": {
+        "startLine": 1488,
+        "startChar": 6,
+        "endLine": 1488,
+        "endChar": 43
+      },
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "c36e7066_72438c77",
+        "filename": "appengine/findit/findit_v2/services/analysis/analysis_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 1490,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "Why not call project_api.ReEnableFailures(...) directly?\nhaving _ReEnableFailures in the analysis api feels weird (it\u0027s wrapping a public method of the project in a private method of the api)",
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "25f262dd_0a0d8166",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "nit: If we are already having a wrapped first line, consider moving them to the first 2 lines of the docstring, and separate it from the rest by a blank line.",
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8773c3ce_2409532d",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "Please fix.",
+      "range": {
+        "startLine": 283,
+        "startChar": 47,
+        "endLine": 283,
+        "endChar": 67
+      },
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "8e98a2c5_b9eeea39",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "skipped_failures?",
+      "range": {
+        "startLine": 291,
+        "startChar": 2,
+        "endLine": 291,
+        "endChar": 33
+      },
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "1c9aee35_d0fcb11e",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "GetSkippedAnalyses?",
+      "range": {
+        "startLine": 291,
+        "startChar": 49,
+        "endLine": 291,
+        "endChar": 78
+      },
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "47e4a35e_71bf87ae",
+        "filename": "appengine/findit/findit_v2/services/analysis/test_failure/test_analysis.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 300,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "Something more concise like \"RedoSkippedAnalysis\"",
+      "range": {
+        "startLine": 300,
+        "startChar": 17,
+        "endLine": 300,
+        "endChar": 54
+      },
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "a88a9b5d_ae4e0a7d",
+        "filename": "appengine/findit/findit_v2/services/detection/api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "BackfillIfSkippedAnalyses?",
+      "range": {
+        "startLine": 57,
+        "startChar": 18,
+        "endLine": 57,
+        "endChar": 60
+      },
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    },
+    {
+      "key": {
+        "uuid": "4ca711d1_b1d07cff",
+        "filename": "appengine/findit/findit_v2/services/project_api.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1118104
+      },
+      "writtenOn": "2019-08-29T22:28:37Z",
+      "side": 1,
+      "message": "ClearSkipFlag?",
+      "range": {
+        "startLine": 250,
+        "startChar": 6,
+        "endLine": 250,
+        "endChar": 31
+      },
+      "revId": "f704d7085e7814d9bfad2c37f0bf74ce34e920dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
