@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "79abd12c_db6419cf",
+        "filename": "appengine/monorail/api/monorail_servicer.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1163684
+      },
+      "writtenOn": "2019-08-29T16:30:57Z",
+      "side": 1,
+      "message": "This looks OK, but here\u0027s an alternative to consider.\nendswith() can take a tuple.  So, this line could be:\nif mc.auth.user_pb.email.endswith(settings.api_allowed_email_domains):\nassuming that you change the constant to be a tuple and include \"@\" in each value,",
+      "revId": "ac607e2efa2cf33629c1ba84e43308f096ad90ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
