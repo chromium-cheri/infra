@@ -2,12 +2,15 @@ package analyzer
 
 import (
 	"cloud.google.com/go/bigquery"
+	"golang.org/x/net/context"
 	"google.golang.org/api/iterator"
 	"testing"
 
 	"infra/monitoring/messages"
 
 	. "github.com/smartystreets/goconvey/convey"
+
+	"go.chromium.org/luci/common/logging/gologger"
 )
 
 type mockResults struct {
@@ -50,9 +53,12 @@ func TestMockBQResults(t *testing.T) {
 }
 
 func TestProcessBQResults(t *testing.T) {
+	ctx := context.Background()
+	ctx = gologger.StdConfig.Use(ctx)
+
 	Convey("smoke", t, func() {
 		mr := &mockResults{}
-		got, err := processBQResults(mr)
+		got, err := processBQResults(ctx, mr)
 		So(err, ShouldEqual, nil)
 		So(got, ShouldBeEmpty)
 	})
@@ -69,18 +75,18 @@ func TestProcessBQResults(t *testing.T) {
 					Builder: "some builder",
 					Project: "some project",
 					Bucket:  "some bucket",
-					BuildNumberBegin: bigquery.NullInt64{
+					BuildIDBegin: bigquery.NullInt64{
 						Int64: 1,
 						Valid: true,
 					},
-					BuildNumberEnd: bigquery.NullInt64{
+					BuildIDEnd: bigquery.NullInt64{
 						Int64: 10,
 						Valid: true,
 					},
 				},
 			},
 		}
-		got, err := processBQResults(mr)
+		got, err := processBQResults(ctx, mr)
 		So(err, ShouldEqual, nil)
 		So(len(got), ShouldEqual, 1)
 	})
@@ -97,16 +103,395 @@ func TestProcessBQResults(t *testing.T) {
 					Builder: "some builder",
 					Project: "some project",
 					Bucket:  "some bucket",
-					BuildNumberEnd: bigquery.NullInt64{
+					BuildIDEnd: bigquery.NullInt64{
 						Int64: 10,
 						Valid: true,
 					},
 				},
 			},
 		}
-		got, err := processBQResults(mr)
+		got, err := processBQResults(ctx, mr)
 		So(err, ShouldEqual, nil)
 		So(len(got), ShouldEqual, 1)
+	})
+
+	Convey("single result, start/end build numbers, single test name", t, func() {
+		mr := &mockResults{
+			failures: []failureRow{
+				{
+					StepName: "some step",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "some builder",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+				},
+			},
+		}
+		got, err := processBQResults(ctx, mr)
+		So(err, ShouldEqual, nil)
+		So(len(got), ShouldEqual, 1)
+		reason := got[0].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:            "some step",
+			kind:            "basic",
+			severity:        messages.ReliableFailure,
+			testNamesTrunc:  []string{"some/test/name"},
+			numFailingTests: 1,
+		})
+		So(len(got[0].Builders), ShouldEqual, 1)
+	})
+
+	Convey("multiple results, start/end build numbers, same step, same test name", t, func() {
+		mr := &mockResults{
+			failures: []failureRow{
+				{
+					StepName: "some step",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 1",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+				},
+				{
+					StepName: "some step",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 2",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+				},
+			},
+		}
+		got, err := processBQResults(ctx, mr)
+		So(err, ShouldEqual, nil)
+		So(len(got), ShouldEqual, 1)
+		reason := got[0].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:            "some step",
+			kind:            "basic",
+			severity:        messages.ReliableFailure,
+			testNamesTrunc:  []string{"some/test/name"},
+			numFailingTests: 1,
+		})
+		So(len(got[0].Builders), ShouldEqual, 2)
+	})
+
+	Convey("multiple results, start/end build numbers, different steps, different sets of test names", t, func() {
+		mr := &mockResults{
+			failures: []failureRow{
+				{
+					StepName: "some step 1",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 1",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name/1\nsome/test/name/2",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 2,
+						Valid: true,
+					},
+				},
+				{
+					StepName: "some step 2",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 2",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name/3",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+				},
+			},
+		}
+		got, err := processBQResults(ctx, mr)
+		So(err, ShouldEqual, nil)
+		So(len(got), ShouldEqual, 2)
+		reason := got[0].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:     "some step 1",
+			kind:     "basic",
+			severity: messages.ReliableFailure,
+			testNamesTrunc: []string{
+				"some/test/name/1",
+				"some/test/name/2",
+			},
+			numFailingTests: 2,
+		})
+		So(len(got[0].Builders), ShouldEqual, 1)
+
+		reason = got[1].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:            "some step 2",
+			kind:            "basic",
+			severity:        messages.ReliableFailure,
+			testNamesTrunc:  []string{"some/test/name/3"},
+			numFailingTests: 1,
+		})
+		So(len(got[0].Builders), ShouldEqual, 1)
+	})
+
+	Convey("multiple results, start/end build numbers, same step, different sets of test names", t, func() {
+		mr := &mockResults{
+			failures: []failureRow{
+				{
+					StepName: "some step 1",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 1",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name/1\nsome/test/name/2",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 2,
+						Valid: true,
+					},
+				},
+				{
+					StepName: "some step 1",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 2",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name/3",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+				},
+			},
+		}
+		got, err := processBQResults(ctx, mr)
+		So(err, ShouldEqual, nil)
+		So(len(got), ShouldEqual, 2)
+		reason := got[0].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:     "some step 1",
+			kind:     "basic",
+			severity: messages.ReliableFailure,
+			testNamesTrunc: []string{
+				"some/test/name/1",
+				"some/test/name/2",
+			},
+			numFailingTests: 2,
+		})
+		So(len(got[0].Builders), ShouldEqual, 1)
+
+		reason = got[1].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:            "some step 1",
+			kind:            "basic",
+			severity:        messages.ReliableFailure,
+			testNamesTrunc:  []string{"some/test/name/3"},
+			numFailingTests: 1,
+		})
+		So(len(got[1].Builders), ShouldEqual, 1)
+	})
+
+	Convey("multiple results, start/end build numbers, different steps, same set of test names", t, func() {
+		mr := &mockResults{
+			failures: []failureRow{
+				{
+					StepName: "some step 1",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 1",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name/1\nsome/test/name/2",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 2,
+						Valid: true,
+					},
+				},
+				{
+					StepName: "some step 2",
+					MasterName: bigquery.NullString{
+						StringVal: "some master",
+						Valid:     true,
+					},
+					Builder: "builder 2",
+					Project: "some project",
+					Bucket:  "some bucket",
+					BuildIDBegin: bigquery.NullInt64{
+						Int64: 1,
+						Valid: true,
+					},
+					BuildIDEnd: bigquery.NullInt64{
+						Int64: 10,
+						Valid: true,
+					},
+					TestNamesTrunc: bigquery.NullString{
+						StringVal: "some/test/name/1\nsome/test/name/2",
+						Valid:     true,
+					},
+					NumTests: bigquery.NullInt64{
+						Int64: 2,
+						Valid: true,
+					},
+				},
+			},
+		}
+		got, err := processBQResults(ctx, mr)
+		So(err, ShouldEqual, nil)
+		So(len(got), ShouldEqual, 2)
+		reason := got[0].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:     "some step 1",
+			kind:     "basic",
+			severity: messages.ReliableFailure,
+			testNamesTrunc: []string{
+				"some/test/name/1",
+				"some/test/name/2",
+			},
+			numFailingTests: 2,
+		})
+		So(len(got[0].Builders), ShouldEqual, 1)
+
+		reason = got[1].Reason
+		So(reason, ShouldNotBeNil)
+		So(reason.Raw, ShouldResemble, &bqFailure{
+			Name:     "some step 2",
+			kind:     "basic",
+			severity: messages.ReliableFailure,
+			testNamesTrunc: []string{
+				"some/test/name/1",
+				"some/test/name/2",
+			},
+			numFailingTests: 2,
+		})
+		So(len(got[1].Builders), ShouldEqual, 1)
 	})
 }
 
