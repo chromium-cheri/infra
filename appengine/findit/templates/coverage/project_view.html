@@ -67,8 +67,8 @@
             {% endif %}
           </tr>
           <tr>
-            <th title="Commit position used to build targets and generate code coverage report.">Commit Position</th>
             <th title="Time when the revision was commited into the source tree.">Commit Time (PST)</th>
+            <th title="Commit used to build targets and generate code coverage report.">Commit</th>
             <th title="Link to code coverage report for the particular commit position.">Report</th>
             {% for m in metrics %}
               <th title="{{ m.detail }}">{{ m.name | capitalize }} </th>
@@ -85,10 +85,10 @@
           {% if user_info and user_info.is_admin or datum.visible %}
             <tr>
               <td>
-                <a href="https://crrev.com/{{datum.commit_position}}">{{datum.commit_position}}</a>
+                {{datum.commit_timestamp}}
               </td>
               <td>
-                {{datum.commit_timestamp}}
+                <a href="https://{{datum.gitiles_commit.server_host}}/{{datum.gitiles_commit.project}}/+/{{datum.gitiles_commit.revision}}">{{datum.gitiles_commit.revision}}</a>
               </td>
               <td>
                 <a href="/p/chromium/coverage/dir?host={{host}}&project={{project}}&ref={{ref}}&revision={{datum.gitiles_commit.revision}}&path=//&platform={{platform}}">Link</a>
