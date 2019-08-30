@@ -241,3 +241,9 @@ class ProjectAPI(object):  # pragma: no cover.
     """Creates input object required by heuristic analysis for compile."""
     # pylint: disable=unused-argument
     return {}
+
+  def GetTestFailureInfo(self, context, build,
+                         first_failures_in_current_build):
+    """Creates input object required by heuristic analysis for compile."""
+    # pylint: disable=unused-argument
+    return {}
