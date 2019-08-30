@@ -17,6 +17,7 @@ from model.flake.flake import Flake
 from model.test_inventory import LuciTest
 from services import bigquery_helper
 from services import step_util
+from services import test_tag_util
 from services.disabled_tests import detect_disabled_tests
 
 _DEFAULT_LUCI_PROJECT = 'chromium'
@@ -495,6 +496,63 @@ class DetectDisabledTestsTest(WaterfallTestCase):
     actual_local_tests = detect_disabled_tests._ExecuteQuery()
     self.assertEqual(local_tests, actual_local_tests)
     self.assertEqual(mock_local_call_count, mock_create_local.call_count)
+
+  @parameterized.expand([
+      ({
+          'has_flake': True,
+          'flake_component': 'component_1',
+          'location': True,
+          'location_compnent': 'component_2',
+          'expected_component': 'component_1'
+      },),
+      ({
+          'has_flake': True,
+          'flake_component': None,
+          'location': True,
+          'location_component': 'component_1',
+          'expected_component': None,
+      },),
+      ({
+          'has_flake': False,
+          'location': None,
+          'expected_component': None
+      },),
+      ({
+          'has_flake': False,
+          'location': 'location',
+          'location_component': 'component_1',
+          'expected_component': 'component_1'
+      },),
+  ])
+  @mock.patch.object(test_tag_util, '_GetTestComponentFromLocation')
+  @mock.patch.object(test_tag_util, '_GetTestLocation')
+  def testGetTestComponent(self, cases, mock_get_location, mock_get_component):
+    if cases.get('has_flake'):
+      flake = Flake.Create(detect_disabled_tests._DEFAULT_LUCI_PROJECT,
+                           'normal_step', 'normal_test', 'test_label')
+      flake.component = cases.get('flake_component')
+      flake.put()
+    mock_get_location.return_value = cases.get('location')
+    mock_get_component.return_value = cases.get('location_component')
+    self.assertEqual(
+        cases.get('expected_component'),
+        detect_disabled_tests._GetTestComponent('step', 'test', 'normal_step',
+                                                'normal_test', 123))
+
+  @parameterized.expand([
+      (['component_1', 'component_2'], 'component_1'),
+      (['component'], 'component'),
+      ([], None),
+  ])
+  @mock.patch.object(test_tag_util, '_GetTestComponentsForGPUTest')
+  def testGetTestComponentGPUTest(self, components, expected_component,
+                                  mock_get_components):
+    mock_get_components.return_value = components
+    self.assertEqual(
+        expected_component,
+        detect_disabled_tests._GetTestComponent(
+            'step', 'test', 'telemetry_gpu_integration_test', 'normal_test',
+            123))
 
   @mock.patch.object(
       time_util, 'GetUTCNow', return_value=datetime(2019, 6, 29, 0, 0, 0))
