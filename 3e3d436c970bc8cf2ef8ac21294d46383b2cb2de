@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "8f6e98bd_af8cc1e1",
+        "filename": "appengine/findit/templates/coverage/project_view.html",
+        "patchSetId": 4
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1287069
+      },
+      "writtenOn": "2019-08-30T18:13:04Z",
+      "side": 1,
+      "message": "libassistant-internal and eureka-internal use different build system. Can we add some new field for build link?",
+      "range": {
+        "startLine": 114,
+        "startChar": 25,
+        "endLine": 114,
+        "endChar": 69
+      },
+      "revId": "3e3d436c970bc8cf2ef8ac21294d46383b2cb2de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
