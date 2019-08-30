@@ -15,6 +15,7 @@ from model.flake.flake import Flake
 from model.test_inventory import LuciTest
 from services import bigquery_helper
 from services import step_util
+from services import test_tag_util
 
 _DEFAULT_LUCI_PROJECT = 'chromium'
 
@@ -196,6 +197,33 @@ def _UpdateNoLongerDisabledTests(currently_disabled_test_keys, query_time):
                len(no_longer_disabled_test_keys))
   for no_longer_disabled_test_key in no_longer_disabled_test_keys:
     _UpdateDatastore(no_longer_disabled_test_key, set(), query_time)
+
+
+def _GetTestComponent(step_name, test_name, normalized_step_name,
+                      normalized_test_name, build_id):
+  """Gets the test's component.
+
+  Args:
+    step_name (str): The name of the step.
+    test_name (str): The name of the test.
+    normalized_step_name (str): The normalized version of the step name.
+    normalized_test_name (str): The normalized version of the test name.
+    build_id (int): Build id of the build.
+  Returns:
+    The component (str) if it exists, otherwise, None.
+  """
+  flake = Flake._CreateKey('chromium', normalized_step_name,
+                           normalized_test_name).get()
+  if flake:
+    return flake.component
+  elif normalized_step_name == 'telemetry_gpu_integration_test':
+    components = test_tag_util._GetTestComponentsForGPUTest(build_id, step_name)
+    return components[0] if components else None
+  location = test_tag_util._GetTestLocation(build_id, step_name, test_name,
+                                            normalized_test_name)
+  if location:
+    return test_tag_util._GetTestComponentFromLocation(location)
+  return None
 
 
 def ProcessQueryForDisabledTests():
