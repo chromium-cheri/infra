@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "key": {
+        "uuid": "e4f6ab7d_2ba3b5c0",
+        "filename": "appengine/monorail/static_src/elements/issue-list/mr-list-page/mr-list-page.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1168241
+      },
+      "writtenOn": "2019-08-30T23:50:11Z",
+      "side": 1,
+      "message": "Are there any risks in storing the query separately here? Could it get out of sync at any point?",
+      "range": {
+        "startLine": 255,
+        "startChar": 6,
+        "endLine": 255,
+        "endChar": 18
+      },
+      "revId": "162c920e47070999387af7e64b12578d9924a046",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba",
+      "unresolved": true
+    }
+  ]
+}
