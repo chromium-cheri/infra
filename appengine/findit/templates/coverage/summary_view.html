@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <head>
   <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-  <title>Coverage Summary for {{project}} - {{data.commit_position or revision}} - {{path}}</title>
+  <title>Coverage Summary for {{project}} - {{revision}} - {{path}}</title>
   <meta charset="utf-8">
   <link rel="stylesheet" href="/common.css">
   <style>
@@ -145,7 +145,7 @@
           <tr class="coverage-header">
             <th colspan="4">
               <a href="/p/chromium/coverage?host={{host}}&project={{project}}&platform={{platform}}">{{project}}</a>
-              - {{data.commit_position or revision}}
+              - {{revision}}
               {% if data_type == 'components' %}
                 {% if path_root == path %}
                 - <a href="/p/chromium/coverage/component?host={{host}}&project={{project}}&ref={{ref}}&revision={{revision}}&path=>>&platform={{platform}}">ALL</a>
