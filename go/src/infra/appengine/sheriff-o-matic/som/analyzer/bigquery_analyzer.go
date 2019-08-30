@@ -14,7 +14,6 @@ import (
 	"time"
 )
 
-// TODO: Update bigquery/ scripts to match staging!
 const selectFromWhere = `
 SELECT
   Project,
@@ -22,8 +21,10 @@ SELECT
   Builder,
   MasterName,
   StepName,
-  BuildNumberBegin,
-  BuildNumberEnd,
+  TestNamesTrunc,
+  NumTests,
+  BuildIdBegin,
+  BuildIdEnd,
   CPRangeOutputBegin,
   CPRangeOutputEnd,
   CPRangeInputBegin,
@@ -39,16 +40,11 @@ WHERE
 // TODO: customize the WHERE clause for chromium.  I suspect
 // just using the project field isn't quite right.
 const failuresQuery = selectFromWhere + `
-	(project = %q
-	OR
-	MasterName = %q)
-  AND bucket NOT IN ("try",
-    "cq",
-    "staging",
-    "general")
-  AND (mastername IS NULL
-		OR mastername NOT LIKE "%%.fyi")
-	AND builder not like "%%bisect%%"
+	(Project = %q OR MasterName = %q)
+	AND Bucket NOT IN ("try", "cq", "staging", "general")
+    AND (Mastername IS NULL
+		OR Mastername NOT LIKE "%%.fyi")
+	AND Builder NOT LIKE "%%bisect%%"
 LIMIT
 	1000
 `
@@ -76,13 +72,15 @@ const crosFailuresQuery = selectFromWhere + `
 `
 
 type failureRow struct {
+	TestNamesTrunc      bigquery.NullString
+	NumTests            bigquery.NullInt64
 	StepName            string
 	MasterName          bigquery.NullString
 	Builder             string
 	Bucket              string
 	Project             string
-	BuildNumberBegin    bigquery.NullInt64
-	BuildNumberEnd      bigquery.NullInt64
+	BuildIDBegin        bigquery.NullInt64
+	BuildIDEnd          bigquery.NullInt64
 	CPRangeInputBegin   *GitCommit
 	CPRangeInputEnd     *GitCommit
 	CPRangeOutputBegin  *GitCommit
@@ -105,9 +103,11 @@ type GitCommit struct {
 // simpler design we wouldn't have to use this but it's here to make
 // the transition from previous analyzer logic easier.
 type bqFailure struct {
-	Name     string `json:"name"`
-	kind     string
-	severity messages.Severity
+	Name            string `json:"name"`
+	kind            string
+	severity        messages.Severity
+	testNamesTrunc  []string
+	numFailingTests int64
 }
 
 func (b *bqFailure) Signature() string {
@@ -124,11 +124,17 @@ func (b *bqFailure) Severity() messages.Severity {
 
 func (b *bqFailure) Title(bses []*messages.BuildStep) string {
 	f := bses[0]
-	if len(bses) == 1 {
-		return fmt.Sprintf("%s failing on %s/%s", f.Step.Name, f.Master.Name(), f.Build.BuilderName)
+	prefix := fmt.Sprintf("%s failing", f.Step.Name)
+
+	if b.numFailingTests > 0 {
+		prefix = fmt.Sprintf("%s (%d tests)", prefix, b.numFailingTests)
 	}
 
-	return fmt.Sprintf("%s failing on multiple builders", f.Step.Name)
+	if len(bses) == 1 {
+		return fmt.Sprintf("%s on %s/%s", prefix, f.Master.Name(), f.Build.BuilderName)
+	}
+
+	return fmt.Sprintf("%s on multiple builders", prefix)
 }
 
 // GetBigQueryAlerts generates alerts for currently failing build steps, using
@@ -170,15 +176,16 @@ func GetBigQueryAlerts(ctx context.Context, tree string) ([]messages.BuildFailur
 	if err != nil {
 		return nil, err
 	}
-	return processBQResults(it)
+	return processBQResults(ctx, it)
 }
 
 type nexter interface {
 	Next(interface{}) error
 }
 
-func processBQResults(it nexter) ([]messages.BuildFailure, error) {
+func processBQResults(ctx context.Context, it nexter) ([]messages.BuildFailure, error) {
 	alertedBuildersByStep := map[string][]messages.AlertedBuilder{}
+	alertedBuildersByStepAndTest := map[string]map[string][]messages.AlertedBuilder{}
 	for {
 		var r failureRow
 		err := it.Next(&r)
@@ -217,24 +224,40 @@ func processBQResults(it nexter) ([]messages.BuildFailure, error) {
 			}
 		}
 		ab := messages.AlertedBuilder{
-			Project: r.Project,
-			Bucket:  r.Bucket,
-			Name:    r.Builder,
-			Master:  r.MasterName.StringVal,
-			// Replace these with build IDs.
-			FirstFailure:     r.BuildNumberBegin.Int64,
-			LatestFailure:    r.BuildNumberEnd.Int64,
-			URL:              fmt.Sprintf("https://ci.chromium.org/p/%s/builders/%s/%s", r.Project, r.Bucket, r.Builder),
-			LatestPassingRev: latestPassingRev,
-			FirstFailingRev:  firstFailingRev,
+			Project:           r.Project,
+			Bucket:            r.Bucket,
+			Name:              r.Builder,
+			Master:            r.MasterName.StringVal,
+			FirstFailure:      r.BuildIDBegin.Int64,
+			LatestFailure:     r.BuildIDEnd.Int64,
+			URL:               fmt.Sprintf("https://ci.chromium.org/p/%s/builders/%s/%s", r.Project, r.Bucket, r.Builder),
+			LatestPassingRev:  latestPassingRev,
+			FirstFailingRev:   firstFailingRev,
+			FailingTestsTrunc: r.TestNamesTrunc.StringVal,
+			NumFailingTests:   r.NumTests.Int64,
 		}
+
+		// Add r.TestNamesTrunc to r.StepName to further disambiguate different sets of failing tests
+		// for the same step on different builders.
+		// Or add an extra map so it's alertedBuildersByStepAndTest map[string][string][]messages.AlertedBuilder{}.
+		// Make it 'failingTestGroupKey' that formats step name, tests names trunc and num failing tests all into one string?
 		forStep, ok := alertedBuildersByStep[r.StepName]
 		if !ok {
 			forStep = []messages.AlertedBuilder{}
 			alertedBuildersByStep[r.StepName] = forStep
+			alertedBuildersByStepAndTest[r.StepName] = map[string][]messages.AlertedBuilder{}
 		}
 		forStep = append(forStep, ab)
 		alertedBuildersByStep[r.StepName] = forStep
+		if r.TestNamesTrunc.Valid {
+			forTest, ok := alertedBuildersByStepAndTest[r.StepName][r.TestNamesTrunc.StringVal]
+			if !ok {
+				forTest = []messages.AlertedBuilder{}
+				alertedBuildersByStepAndTest[r.StepName][r.TestNamesTrunc.StringVal] = forTest
+			}
+			forTest = append(forTest, ab)
+			alertedBuildersByStepAndTest[r.StepName][r.TestNamesTrunc.StringVal] = forTest
+		}
 	}
 
 	ret := []messages.BuildFailure{}
@@ -274,25 +297,55 @@ func processBQResults(it nexter) ([]messages.BuildFailure, error) {
 			regressionRanges = append(regressionRanges, regRange)
 		}
 
-		reason := &bqFailure{
-			Name:     stepName,
-			kind:     "basic",
-			severity: messages.ReliableFailure,
-		}
-
-		bf := messages.BuildFailure{
-			StepAtFault: &messages.BuildStep{
-				Step: &messages.Step{
-					Name: stepName,
+		forTest, ok := alertedBuildersByStepAndTest[stepName]
+		if ok && len(forTest) > 0 {
+			for testNamesTrunc, buildersForTest := range forTest {
+				reason := &bqFailure{
+					Name:     stepName,
+					kind:     "basic", // TODO: "test"
+					severity: messages.ReliableFailure,
+				}
+				reason.testNamesTrunc = strings.Split(testNamesTrunc, "\n")
+				// This breaks if there are distinct sets of tests failing but they
+				// share the same first 10 tests sorted alphabetically: It treats them
+				// as though they are identical sets of failing tests.
+				for _, abForTest := range buildersForTest {
+					reason.numFailingTests = abForTest.NumFailingTests
+				}
+				bf := messages.BuildFailure{
+					StepAtFault: &messages.BuildStep{
+						Step: &messages.Step{
+							Name: stepName,
+						},
+					},
+					Builders: buildersForTest,
+					Reason: &messages.Reason{
+						Raw: reason,
+					},
+					RegressionRanges: regressionRanges,
+				}
+				ret = append(ret, bf)
+			}
+		} else {
+			reason := &bqFailure{
+				Name:     stepName,
+				kind:     "basic",
+				severity: messages.ReliableFailure,
+			}
+			bf := messages.BuildFailure{
+				StepAtFault: &messages.BuildStep{
+					Step: &messages.Step{
+						Name: stepName,
+					},
 				},
-			},
-			Builders: alertedBuilders,
-			Reason: &messages.Reason{
-				Raw: reason,
-			},
-			RegressionRanges: regressionRanges,
+				Builders: alertedBuilders,
+				Reason: &messages.Reason{
+					Raw: reason,
+				},
+				RegressionRanges: regressionRanges,
+			}
+			ret = append(ret, bf)
 		}
-		ret = append(ret, bf)
 	}
 
 	ret = filterHierarchicalSteps(ret)
